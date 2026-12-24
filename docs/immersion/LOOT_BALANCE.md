@@ -1,6 +1,6 @@
 # Attachment loot and balance
 
-**Status: proposal, not implemented by this documentation.** Source audit: `51be254022262f2f371261c3e871b62b1af7192d` (development); upstream baseline `588986c1f8542ca74b7efd8ffd84594ff065b6de`. All proposed identifiers and numbers are design contracts subject to implementation and tests; do not use new JSON keys in playable mods until enabled by the engine.
+**Status: mapgen loot implementation present; distribution and gameplay tests pending.** Source audit: `51be254022262f2f371261c3e871b62b1af7192d` (development); upstream baseline `588986c1f8542ca74b7efd8ffd84594ff065b6de`. All proposed identifiers and numbers are design contracts subject to implementation and tests; do not use new JSON keys in playable mods until enabled by the engine.
 
 ## Probability contract
 
@@ -32,3 +32,9 @@ Suggested starting probability of at least one attachment on an eligible contain
 ## Tests
 
 Use seeded tests for exact boundaries and distribution tests on >=1,000,000 eligible rolls (expect ~10,000 modified, ~900 rare and ~100 exceptional before incompatibility; tolerate random sampling using binomial intervals, test deterministic fixtures for rare cases). Test nested item groups, no eligible mods, authored mods, calendar time change, save/reload, merchant restock as new inventory only, no re-roll on pickup. Track opportunity rates separately from loose loot counts. Use item_group_test.cpp, item_spawn_test.cpp and new fixed-seed tests. Document observed rates by biome/location and compare vanilla loot value; rebalance without changing stock weapon stats.
+
+## Implemented v1 scope
+
+`spawn_flags::natural_melee_attachments` is explicitly set at existing mapgen item-group call sites only. The outer `Item_spawn_data::create` wrapper performs a single roll for each eligible final item, after nested group creation, modifiers and packing, with no rolls for maximized debug checks, mission items, already modified weapons, direct constructors, ordinary crafting, pickup or save loading. Nested containers discard an upgrade if mass or volume grows, so actual rates cannot exceed the stated targets. Non-mapgen NPC vendors, monster drops and direct/debug item spawning have not been opted in. No seeded million-roll benchmark has been executed yet. Missing rarity candidates stop rather than reroll upward. Rare budget first roll 0.09% rare + 0.01% exceptional; additional slots only common/uncommon with 10% continuation, hard cap four.
+
+Loose part groups are isolated one-item weighted distributions: 70 common / 24 uncommon / 5 rare / 1 exceptional when all tiers are available. Reviewed existing vanilla groups: tools_blacksmith (+60 relative weight), tools_hunting (+16), tools_mechanic (+25), metal_workshop (+22), and collection entries tools_workshop (4%) and tools_toolbox (2%). Distribution weights are not literal chances. The actual nearby loot rate depends on mapgen and item spawn rate; no new loot guarantees. Parts may overlap with existing shop stock because these are standard item groups; only naturally map-generated weapons receive random installed parts. No new recipes or scripted NPC traders yet.

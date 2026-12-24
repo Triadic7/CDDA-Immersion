@@ -33,6 +33,7 @@
 #include "string_formatter.h"
 #include "type_id.h"
 #include "units.h"
+#include "visitable.h"
 
 static const fault_id fault_gun_dirt( "fault_gun_dirt" );
 static const fault_id fault_gun_unlubricated( "fault_gun_unlubricated" );
@@ -41,7 +42,34 @@ std::size_t Item_spawn_data::create( ItemList &list,
                                      const time_point &birthday, spawn_flags flags ) const
 {
     RecursionList rec;
-    return create( list, birthday, rec, flags );
+    const std::size_t start = list.size();
+    const std::size_t count = create( list, birthday, rec, flags );
+    if( ( flags & spawn_flags::natural_melee_attachments ) && !( flags & spawn_flags::maximized ) ) {
+        // This outer wrapper runs once, after nested groups, authored modifiers and packaging.
+        for( std::size_t index = start; index < list.size(); ++index ) {
+            list[index].visit_items( []( item *it, item *parent ) {
+                if( !it->supports_melee_attachments() || !it->melee_attachments().empty() ||
+                    it->has_flag( STATIC( flag_id( "MISSION_ITEM" ) ) ) ) {
+                    return VisitResponse::NEXT;
+                }
+                if( !parent ) {
+                    it->randomize_melee_attachments();
+                } else {
+                    const units::mass mass = it->weight();
+                    const units::volume volume = it->volume();
+                    it->randomize_melee_attachments();
+                    // Don't invalidate already-packed holsters or containers. No second roll.
+                    if( it->weight() > mass || it->volume() > volume ) {
+                        for( const itype_id &id : it->melee_attachments() ) {
+                            it->remove_melee_attachment( id->melee_attachment->slot );
+                        }
+                    }
+                }
+                return VisitResponse::NEXT;
+            } );
+        }
+    }
+    return count;
 }
 
 item Item_spawn_data::create_single( const time_point &birthday ) const

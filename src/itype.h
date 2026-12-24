@@ -1275,6 +1275,24 @@ struct item_melee_damage {
     void deserialize( const JsonObject &jo );
 };
 
+// Immutable, data-driven modifiers for one installed melee component.
+struct melee_attachment_data {
+    std::string slot;
+    std::set<std::string> profiles;
+    std::string fit_tag;
+    int rarity = 0;
+    int bash = 0;
+    int cut = 0;
+    int stab = 0;
+    int hit = 0;
+    int moves_percent = 0;
+    int weight_grams = 0;
+    int volume_ml = 0;
+    int install_seconds = 60;
+    int fabrication = 0;
+    std::string tool_quality;
+};
+
 struct itype {
         friend class Item_factory;
         friend struct mod_tracker;
@@ -1554,6 +1572,11 @@ struct itype {
     public:
         /** Damage output in melee for zero or more damage types */
         item_melee_damage melee;
+        std::string melee_attachment_profile;
+        std::set<std::string> melee_attachment_tags;
+        std::set<std::string> melee_attachment_slots_exclude;
+        std::optional<melee_attachment_data> melee_attachment;
+        std::vector<std::string> melee_slots() const;
 
         bool default_container_sealed = true;
 

@@ -444,6 +444,8 @@
   },
   {
     "id": "hammer",
+    "melee_attachment_profile": "hammer",
+    "melee_attachment_tags": ["shaft_short", "hammer_head_small"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "name": { "str": "hammer" },
@@ -466,6 +468,8 @@
   },
   {
     "id": "hammer_bronze",
+    "melee_attachment_profile": "hammer",
+    "melee_attachment_tags": ["shaft_short", "hammer_head_small"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "name": { "str": "bronze hammer" },
@@ -698,6 +702,8 @@
   },
   {
     "id": "makeshift_hammer",
+    "melee_attachment_profile": "hammer",
+    "melee_attachment_tags": ["shaft_short", "hammer_head_small"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "name": { "str": "makeshift hammer" },
@@ -897,6 +903,8 @@
   },
   {
     "id": "pickaxe",
+    "melee_attachment_profile": "axe",
+    "melee_attachment_slots_exclude": ["head", "shaft", "edge_treatment"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "name": { "str": "pickaxe" },
@@ -918,6 +926,8 @@
   },
   {
     "id": "bronze_pickaxe",
+    "melee_attachment_profile": "axe",
+    "melee_attachment_slots_exclude": ["head", "shaft", "edge_treatment"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "name": { "str": "bronze pickaxe" },
@@ -1041,6 +1051,8 @@
   },
   {
     "id": "primitive_hammer",
+    "melee_attachment_profile": "hammer",
+    "melee_attachment_tags": ["shaft_short", "hammer_head_small"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "name": { "str": "stone hammer" },

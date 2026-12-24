@@ -963,11 +963,20 @@ float item::damage_adjusted_armor_resist( float value, const damage_type_id &dmg
 
 void item::set_damage( int qty )
 {
+    if( type->melee_attachment ) {
+        damage_ = 0;
+        return;
+    }
     damage_ = std::clamp( qty, degradation_, max_damage() );
 }
 
 void item::set_degradation( int qty )
 {
+    if( type->melee_attachment ) {
+        degradation_ = 0;
+        damage_ = 0;
+        return;
+    }
     if( type->degrade_increments() > 0 ) {
         degradation_ = std::clamp( qty, 0, max_damage() );
     } else {
@@ -1795,7 +1804,8 @@ stacking_info item::stacks_with( const item &rhs, bool check_components, bool co
               _stacks_components( *this, rhs, check_components ) );
     bits.set( tname::segments::LINK,
               link_length() == rhs.link_length() && max_link_length() == rhs.max_link_length() );
-    bits.set( tname::segments::MODS, _stacks_mods( *this, rhs ) );
+    bits.set( tname::segments::MODS, _stacks_mods( *this, rhs ) &&
+              melee_attachments() == rhs.melee_attachments() );
     //checking browsed status is not necessary, equal vars are checked earlier
     bits.set( tname::segments::EMEMORY,
               occupied_ememory() == rhs.occupied_ememory() && total_ememory() == rhs.total_ememory() );
@@ -2377,6 +2387,24 @@ double item::average_dps( const Character &guy ) const
 void item::basic_info( std::vector<iteminfo> &info, const iteminfo_query *parts, int batch,
                        bool /* debug */ ) const
 {
+    if( type->melee_attachment && parts->test( iteminfo_parts::DESCRIPTION ) ) {
+        const melee_attachment_data &mod = *type->melee_attachment;
+        insert_separation_line( info );
+        info.emplace_back( "DESCRIPTION", string_format( _( "Melee attachment: %s" ), mod.slot ) );
+        info.emplace_back( "DESCRIPTION", string_format( _( "Compatible profiles: %s" ),
+                           string_join( mod.profiles, ", " ) ) );
+        if( !mod.fit_tag.empty() ) {
+            info.emplace_back( "DESCRIPTION", string_format( _( "Required fit: %s" ), mod.fit_tag ) );
+        }
+        info.emplace_back( "DESCRIPTION", string_format( _( "Stat deltas (host caps apply): bash %+d, cut %+d, stab %+d, hit %+d, moves %+d%%." ),
+                           mod.bash, mod.cut, mod.stab, mod.hit, mod.moves_percent ) );
+        info.emplace_back( "DESCRIPTION", string_format( _( "Mass %+d g; volume %+d ml; fabrication %d; fitting time %d seconds." ),
+                           mod.weight_grams, mod.volume_ml, mod.fabrication, mod.install_seconds ) );
+        if( !mod.tool_quality.empty() ) {
+            info.emplace_back( "DESCRIPTION", string_format( _( "Tool quality: %s" ), mod.tool_quality ) );
+        }
+        info.emplace_back( "DESCRIPTION", _( "Install from a compatible weapon's inventory action (M). No independent wear." ) );
+    }
     if( parts->test( iteminfo_parts::BASE_MOD_SRC ) ) {
         info.emplace_back( "BASE", get_origin( type->src ) );
         insert_separation_line( info );
@@ -5471,6 +5499,18 @@ void item::melee_combat_info( std::vector<iteminfo> &info, const iteminfo_query 
 {
     const std::string space = "  ";
 
+    if( supports_melee_attachments() && parts->test( iteminfo_parts::BASE_DAMAGE ) ) {
+        insert_separation_line( info );
+        info.emplace_back( "DESCRIPTION", _( "Melee attachment slots (inventory: M):" ) );
+        for( const std::string &slot : type->melee_slots() ) {
+            if( type->melee_attachment_slots_exclude.count( slot ) ) {
+                continue;
+            }
+            const itype_id id = melee_attachment_in_slot( slot );
+            info.emplace_back( "DESCRIPTION", string_format( "%s: %s", slot,
+                               id.is_null() ? _( "stock" ) : id->nname( 1 ) ) );
+        }
+    }
     std::map<damage_type_id, int> dmg_types;
     for( const damage_type &dt : damage_type::get_all() ) {
         int val = damage_melee( dt.id );
@@ -7222,6 +7262,10 @@ int item::price_no_contents( bool practical, std::optional<int> price_override )
         }
     }
 
+    for( const itype_id &id : melee_attachments() ) {
+        price += units::to_cent( practical ? id->price_post : id->price );
+    }
+
     return price;
 }
 
@@ -7329,6 +7373,18 @@ units::mass item::weight( bool include_contents, bool integral ) const
         // density of 'wood' material
         const int density = 850;
         ret -= units::from_kilogram( stock_dimensions * density );
+    }
+
+    int adjustment = 0;
+    for( const itype_id &id : melee_attachments() ) {
+        adjustment += id->melee_attachment->weight_grams;
+    }
+    if( adjustment != 0 ) {
+        const int cap = std::max( 1, static_cast<int>( units::to_gram( ret ) / 5 ) );
+        ret += std::clamp( adjustment, -cap, cap ) * 1_gram;
+        if( ret < 1_gram ) {
+            ret = 1_gram;
+        }
     }
 
     return ret;
@@ -7583,6 +7639,18 @@ units::volume item::volume( bool integral, bool ignore_contents, int charges_in_
         }
     }
 
+    int adjustment = 0;
+    for( const itype_id &id : melee_attachments() ) {
+        adjustment += id->melee_attachment->volume_ml;
+    }
+    if( adjustment != 0 ) {
+        const int cap = std::max( 1, static_cast<int>( units::to_milliliter( ret ) / 5 ) );
+        ret += std::clamp( adjustment, -cap, cap ) * 1_ml;
+        if( ret < 1_ml ) {
+            ret = 1_ml;
+        }
+    }
+
     return ret;
 }
 
@@ -7592,9 +7660,158 @@ int item::lift_strength() const
     return std::max( mass / 10000, 1 );
 }
 
+// Resolve the canonical profile slots. Individual hosts may explicitly exclude slots.
+std::vector<std::string> itype::melee_slots() const
+{
+    static const std::map<std::string, std::vector<std::string>> profiles = {
+        { "sword", { "grip", "pommel", "blade", "guard", "edge_treatment", "reinforcement" } },
+        { "knife", { "grip", "pommel", "blade", "guard", "edge_treatment", "retention" } },
+        { "axe", { "grip", "shaft", "head", "end_cap", "reinforcement", "edge_treatment" } },
+        { "spear", { "grip", "shaft", "head", "end_cap", "guard", "reinforcement" } },
+        { "hammer", { "grip", "shaft", "head", "end_cap", "reinforcement" } },
+        { "bat", { "grip", "end_cap", "striking_surface", "retention", "reinforcement" } },
+        { "mace", { "grip", "shaft", "head", "end_cap", "guard", "reinforcement" } },
+        { "crowbar", { "grip" } },
+        { "improvised_club", { "grip", "end_cap", "striking_surface", "reinforcement" } }
+    };
+    const auto it = profiles.find( melee_attachment_profile );
+    return it == profiles.end() ? std::vector<std::string>{} : it->second;
+}
+
+bool item::supports_melee_attachments() const
+{
+    return !is_null() && !type->melee_attachment_profile.empty() && !is_gun() &&
+           !is_gunmod() && !is_craft() && !count_by_charges() && !type->melee_attachment;
+}
+
+static std::string melee_attachment_key( const std::string &slot )
+{
+    return "imm_melee_" + slot;
+}
+
+itype_id item::melee_attachment_in_slot( const std::string &slot ) const
+{
+    if( !supports_melee_attachments() || type->melee_attachment_slots_exclude.count( slot ) ) {
+        return itype_id::NULL_ID();
+    }
+    const std::vector<std::string> slots = type->melee_slots();
+    if( std::find( slots.begin(), slots.end(), slot ) == slots.end() ) {
+        return itype_id::NULL_ID();
+    }
+    const std::string saved = get_var( melee_attachment_key( slot ), std::string() );
+    if( saved.empty() ) {
+        return itype_id::NULL_ID();
+    }
+    const itype_id id( saved );
+    if( !id.is_valid() || item_is_blacklisted( id ) || !id->melee_attachment ||
+        id->melee_attachment->slot != slot ||
+        !id->melee_attachment->profiles.count( type->melee_attachment_profile ) ||
+        ( !id->melee_attachment->fit_tag.empty() &&
+          !type->melee_attachment_tags.count( id->melee_attachment->fit_tag ) ) ) {
+        // Leave unknown or incompatible saved IDs intact, but inert.
+        return itype_id::NULL_ID();
+    }
+    return id;
+}
+
+std::vector<itype_id> item::melee_attachments() const
+{
+    std::vector<itype_id> result;
+    if( has_var( "imm_melee_present" ) && supports_melee_attachments() ) {
+        for( const std::string &slot : type->melee_slots() ) {
+            const itype_id id = melee_attachment_in_slot( slot );
+            if( !id.is_null() ) {
+                result.push_back( id );
+            }
+        }
+    }
+    return result;
+}
+
+bool item::can_install_melee_attachment( const itype_id &part ) const
+{
+    if( !supports_melee_attachments() || !part.is_valid() || item_is_blacklisted( part ) || !part->melee_attachment ) {
+        return false;
+    }
+    const melee_attachment_data &mod = *part->melee_attachment;
+    const std::vector<std::string> slots = type->melee_slots();
+    return std::find( slots.begin(), slots.end(), mod.slot ) != slots.end() &&
+           !type->melee_attachment_slots_exclude.count( mod.slot ) &&
+           mod.profiles.count( type->melee_attachment_profile ) &&
+           ( mod.fit_tag.empty() || type->melee_attachment_tags.count( mod.fit_tag ) ) &&
+           !has_var( melee_attachment_key( mod.slot ) ) && melee_attachments().size() < 4;
+}
+
+bool item::install_melee_attachment( const itype_id &part )
+{
+    if( !can_install_melee_attachment( part ) ) {
+        return false;
+    }
+    set_var( melee_attachment_key( part->melee_attachment->slot ), part.str() );
+    set_var( "imm_melee_present", std::string( "1" ) );
+    return true;
+}
+
+itype_id item::remove_melee_attachment( const std::string &slot )
+{
+    const itype_id id = melee_attachment_in_slot( slot );
+    if( !id.is_null() ) {
+        erase_var( melee_attachment_key( slot ) );
+        bool any_saved = false;
+        for( const std::string &candidate : type->melee_slots() ) {
+            any_saved |= has_var( melee_attachment_key( candidate ) );
+        }
+        if( !any_saved ) {
+            erase_var( "imm_melee_present" );
+        }
+    }
+    return id;
+}
+
+void item::randomize_melee_attachments()
+{
+    // Only callers with an explicit map-generation spawn flag may invoke this.
+    if( !supports_melee_attachments() || !melee_attachments().empty() ) {
+        return;
+    }
+    const int roll = rng( 0, 9999 );
+    if( roll >= 100 ) {
+        return;
+    }
+    int rarity = roll < 70 ? 0 : roll < 90 ? 1 : roll < 99 ? 2 : 3;
+    for( int count = 0; count < 4; ++count ) {
+        std::vector<itype_id> candidates;
+        for( const itype *candidate : item_controller->all() ) {
+            if( candidate->melee_attachment && candidate->melee_attachment->rarity == rarity &&
+                can_install_melee_attachment( candidate->get_id() ) ) {
+                candidates.push_back( candidate->get_id() );
+            }
+        }
+        std::sort( candidates.begin(), candidates.end(), []( const itype_id &a, const itype_id &b ) {
+            return a.str() < b.str();
+        } );
+        if( candidates.empty() || !install_melee_attachment( candidates[rng( 0,
+                static_cast<int>( candidates.size() ) - 1 )] ) ) {
+            break;
+        }
+        if( !one_in( 10 ) ) {
+            break;
+        }
+        rarity = rng( 0, 99 ) < 80 ? 0 : 1;
+    }
+}
+
+// Existing scalar attack-time formula is retained; attachments apply bounded deltas.
 int item::attack_time( const Character &you ) const
 {
     int ret = 65 + ( volume() / 62.5_ml + weight() / 60_gram ) / count();
+    int moves_percent = 0;
+    for( const itype_id &id : melee_attachments() ) {
+        moves_percent += id->melee_attachment->moves_percent;
+    }
+    if( moves_percent != 0 ) {
+        ret = std::max( 1, ret * ( 100 + std::clamp( moves_percent, -15, 15 ) ) / 100 );
+    }
     ret = calculate_by_enchantment_wield( you, ret, enchant_vals::mod::ITEM_ATTACK_SPEED,
                                           true );
     return ret;
@@ -7610,6 +7827,16 @@ int item::damage_melee( const damage_type_id &dt ) const
     int res = 0;
     if( type->melee.damage_map.count( dt ) > 0 ) {
         res = type->melee.damage_map.at( dt );
+    }
+    int delta = 0;
+    static const damage_type_id stab_damage( "stab" );
+    for( const itype_id &id : melee_attachments() ) {
+        const melee_attachment_data &mod = *id->melee_attachment;
+        delta += dt == damage_bash ? mod.bash : dt == damage_cut ? mod.cut : dt == stab_damage ? mod.stab : 0;
+    }
+    if( delta != 0 ) {
+        const int cap = std::max( 1, res * 15 / 100 );
+        res = std::max( 0, res + std::clamp( delta, -cap, cap ) );
     }
     res = damage_adjusted_melee_weapon_damage( res, dt );
 
@@ -9440,6 +9667,10 @@ static int get_degrade_amount( const item &it, int dmgNow_, int dmgPrev )
 
 bool item::mod_damage( int qty )
 {
+    // Loose melee parts have no accumulating wear; catastrophic single damage can destroy them.
+    if( type->melee_attachment ) {
+        return qty > max_damage();
+    }
     if( has_flag( flag_UNBREAKABLE ) ) {
         return false;
     }
@@ -15571,6 +15802,11 @@ skill_id item::contextualize_skill( const skill_id &id ) const
 int item::get_to_hit() const
 {
     int to_hit = type->m_to_hit;
+    int attachment_hit = 0;
+    for( const itype_id &id : melee_attachments() ) {
+        attachment_hit += id->melee_attachment->hit;
+    }
+    to_hit += std::clamp( attachment_hit, -1, 1 );
     for( const item *mod : gunmods() ) {
         to_hit += mod->type->gunmod->to_hit_mod;
     }

@@ -1098,3 +1098,83 @@ TEST_CASE( "item_rotten_contents", "[item]" )
     //   butter
     CHECK( wrapper.get_category_of_contents().id == item_category_food );
 }
+
+// Immersion melee regression tests
+static const itype_id imm_bat( "bat" );
+static const itype_id imm_knife( "knife_combat" );
+static const itype_id imm_crowbar( "crowbar" );
+static const itype_id imm_grip( "imm_melee_tape_wrap" );
+static const itype_id imm_other_grip( "imm_melee_leather_wrap" );
+static const itype_id imm_cap( "imm_melee_steel_end_cap" );
+static const itype_id imm_band( "imm_melee_steel_band" );
+static const itype_id imm_loop( "imm_melee_cord_loop" );
+static const itype_id imm_fitting( "imm_melee_reinforced_joint" );
+static const itype_id imm_blade( "imm_melee_knife_service_blade" );
+static const damage_type_id imm_bash( "bash" );
+
+TEST_CASE( "immersion_melee_install_remove_roundtrip", "[immersion][melee_attachment]" )
+{
+    item stock( imm_bat );
+    item host = stock;
+    REQUIRE( host.supports_melee_attachments() );
+    const int original_damage = host.damage_melee( imm_bash );
+    REQUIRE( host.install_melee_attachment( imm_grip ) );
+    CHECK( host.tname().find( "+1" ) != std::string::npos );
+    CHECK_FALSE( host.install_melee_attachment( imm_other_grip ) );
+    CHECK_FALSE( host.install_melee_attachment( imm_blade ) );
+    CHECK_FALSE( host.stacks_with( stock ) );
+    CHECK( host.attack_time( get_avatar() ) <= stock.attack_time( get_avatar() ) );
+    REQUIRE( host.install_melee_attachment( imm_cap ) );
+    CHECK( host.damage_melee( imm_bash ) >= original_damage );
+    CHECK( host.tname().find( "+2" ) != std::string::npos );
+    item copy = host;
+    CHECK( copy.melee_attachments() == host.melee_attachments() );
+    CHECK( copy.remove_melee_attachment( "end_cap" ) == imm_cap );
+    CHECK( copy.remove_melee_attachment( "grip" ) == imm_grip );
+    CHECK( copy.melee_attachments().empty() );
+    CHECK( copy.damage_melee( imm_bash ) == original_damage );
+    CHECK( copy.weight() == stock.weight() );
+    CHECK( copy.volume() == stock.volume() );
+    CHECK( copy.get_to_hit() == stock.get_to_hit() );
+    CHECK( copy.stacks_with( stock ) );
+}
+
+TEST_CASE( "immersion_melee_profile_and_limit", "[immersion][melee_attachment]" )
+{
+    item host( imm_bat );
+    REQUIRE( host.install_melee_attachment( imm_grip ) );
+    REQUIRE( host.install_melee_attachment( imm_cap ) );
+    REQUIRE( host.install_melee_attachment( imm_band ) );
+    REQUIRE( host.install_melee_attachment( imm_loop ) );
+    CHECK_FALSE( host.install_melee_attachment( imm_fitting ) );
+    item knife( imm_knife );
+    CHECK( knife.install_melee_attachment( imm_blade ) );
+    item crowbar( imm_crowbar );
+    CHECK( crowbar.can_install_melee_attachment( imm_grip ) );
+    CHECK_FALSE( crowbar.can_install_melee_attachment( imm_cap ) );
+}
+
+TEST_CASE( "immersion_melee_parts_have_no_wear", "[immersion][melee_attachment]" )
+{
+    item part( imm_grip );
+    part.set_damage( 1000 );
+    CHECK( part.damage() == 0 );
+    CHECK_FALSE( part.mod_damage( 1000 ) );
+    CHECK( part.damage() == 0 );
+    item host( imm_bat );
+    host.set_damage( 1000 );
+    REQUIRE( host.install_melee_attachment( imm_grip ) );
+    CHECK( host.damage() == 1000 );
+    CHECK( host.remove_melee_attachment( "grip" ) == imm_grip );
+    CHECK( host.damage() == 1000 );
+}
+
+TEST_CASE( "immersion_melee_same_count_different_parts_do_not_stack", "[immersion][melee_attachment]" )
+{
+    item a( imm_bat );
+    item b( imm_bat );
+    REQUIRE( a.install_melee_attachment( imm_grip ) );
+    REQUIRE( b.install_melee_attachment( imm_other_grip ) );
+    CHECK( a.melee_attachments().size() == b.melee_attachments().size() );
+    CHECK_FALSE( a.stacks_with( b ) );
+}

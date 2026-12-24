@@ -1862,7 +1862,8 @@ void cata_tiles::draw( const point &dest, const tripoint_bub_ms &center, int wid
         // gold (45 deg HSV) as the sun climbs. Sine ease gives a smooth
         // fade in/out instead of a sudden switch at the twilight boundary.
         if( cur_zlevel >= 0 && !is_isometric() && !nv_goggles_activated &&
-            get_option<bool>( "IMM_RGB_LIGHTING" ) && ( is_dawn( calendar::turn ) || is_dusk( calendar::turn ) ) ) {
+            get_option<bool>( "IMM_RGB_LIGHTING" ) && ( is_dawn( calendar::turn ) || is_dusk( calendar::turn ) ||
+                    is_night( calendar::turn ) ) ) {
             const units::angle alt = sun_azimuth_altitude( calendar::turn ).second;
             // lo/hi: nautical twilight range in degrees below horizon
             constexpr float lo = -6.0f;
@@ -1871,16 +1872,22 @@ void cata_tiles::draw( const point &dest, const tripoint_bub_ms &center, int wid
                                        static_cast<float>( to_degrees( alt ) - lo ) / ( hi - lo ), 0.0f, 1.0f );
             const float hue = 25.0f + progress * 20.0f;
             const float ease = std::sin( progress * 3.14159f );
-            const Uint8 sun_alpha = static_cast<Uint8>( ease * 25.0f );
+            const bool moonlit = is_night( calendar::turn );
+            const int phase = static_cast<int>( get_moon_phase( calendar::turn ) );
+            const int lit_quarters = std::min( phase, static_cast<int>( MOON_PHASE_MAX ) - phase );
+            // Do not add illumination: this is a cool tint of existing outdoor moonlight.
+            const Uint8 sun_alpha = static_cast<Uint8>( moonlit ? lit_quarters * 5 : ease * 25.0f );
             if( sun_alpha > 0 ) {
-                const light_color_rgb sun_rgb = light_color_rgb::from_hsv( hue, 0.8f, 1.0f );
+                const light_color_rgb sun_rgb = moonlit ? light_color_rgb{ 0.53f, 0.68f, 1.0f } :
+                                                     light_color_rgb::from_hsv( hue, 0.8f, 1.0f );
                 const SDL_Color sun_tint = {
                     static_cast<Uint8>( sun_rgb.r * 255.0f ),
                     static_cast<Uint8>( sun_rgb.g * 255.0f ),
                     static_cast<Uint8>( sun_rgb.b * 255.0f ),
                     sun_alpha
                 };
-                const auto &outside_cache = here.access_cache( cur_zlevel ).outside_cache;
+                const level_cache &ambient_cache = here.access_cache( cur_zlevel );
+                const auto &outside_cache = ambient_cache.outside_cache;
                 SetRenderDrawBlendMode( renderer, SDL_BLENDMODE_BLEND );
                 for( int sun_row = cur_any_tile_range.p_min.y; sun_row < cur_any_tile_range.p_max.y;
                      sun_row++ ) {
@@ -1895,7 +1902,15 @@ void cata_tiles::draw( const point &dest, const tripoint_bub_ms &center, int wid
                         const SDL_Rect draw_rect = {
                             screen.x, screen.y - p.com.height_3d, tile_width, tile_height
                         };
-                        geometry->rect( renderer, draw_rect, sun_tint );
+                        SDL_Color tint = sun_tint;
+                        if( moonlit ) {
+                            const float scalar = ambient_cache.lm[p.com.pos.x()][p.com.pos.y()].max();
+                            const float natural = std::max( 0.0f, ambient_cache.natural_light_level_cache );
+                            tint.a = static_cast<Uint8>( tint.a * std::clamp( natural / std::max( 0.1f, scalar ), 0.0f, 1.0f ) );
+                        }
+                        if( tint.a > 0 ) {
+                            geometry->rect( renderer, draw_rect, tint );
+                        }
                     }
                 }
                 SetRenderDrawBlendMode( renderer, SDL_BLENDMODE_NONE );

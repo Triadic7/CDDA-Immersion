@@ -2446,8 +2446,8 @@ void options_manager::add_options_graphics()
            );
 
         add( "IMM_RGB_LIGHTING", page_id, to_translation( "Colored lighting (Immersion)" ),
-             to_translation( "Enable colored illumination in orthographic tilesets. Experimental visual feature." ),
-             false, COPT_CURSES_HIDE );
+             to_translation( "Enable colored illumination in orthographic tilesets." ),
+             true, COPT_CURSES_HIDE );
 
         add( "TILES", page_id, to_translation( "Choose tileset" ),
              to_translation( "Choose the tileset you want to use." ),

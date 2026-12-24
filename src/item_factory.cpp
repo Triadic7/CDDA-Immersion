@@ -4110,6 +4110,63 @@ void itype::load( const JsonObject &jo, std::string_view src )
     optional( jo, true, "weapon_category", weapon_category, auto_flags_reader<weapon_category_id> {} );
 
     optional( jo, was_loaded, "melee_damage", melee );
+    // Keep stock items unchanged unless a profile was explicitly authored or inherited.
+    if( jo.has_member( "melee_attachment_profile" ) ) {
+        melee_attachment_profile = jo.get_string( "melee_attachment_profile" );
+        if( !melee_attachment_profile.empty() && melee_slots().empty() ) {
+            jo.throw_error_at( "melee_attachment_profile", "Unknown melee attachment profile" );
+        }
+    }
+    if( jo.has_member( "melee_attachment_tags" ) ) {
+        melee_attachment_tags.clear();
+        for( const std::string tag : jo.get_array( "melee_attachment_tags" ) ) {
+            melee_attachment_tags.insert( tag );
+        }
+    }
+    if( jo.has_member( "melee_attachment_slots_exclude" ) ) {
+        melee_attachment_slots_exclude.clear();
+        for( const std::string slot : jo.get_array( "melee_attachment_slots_exclude" ) ) {
+            melee_attachment_slots_exclude.insert( slot );
+        }
+    }
+    if( jo.has_member( "melee_attachment" ) ) {
+        const JsonObject mod = jo.get_object( "melee_attachment" );
+        melee_attachment_data data;
+        data.slot = mod.get_string( "slot" );
+        for( const std::string profile : mod.get_array( "profiles" ) ) {
+            data.profiles.insert( profile );
+        }
+        data.fit_tag = mod.get_string( "fit_tag", "" );
+        data.rarity = mod.get_int( "rarity", 0 );
+        data.bash = mod.get_int( "bash", 0 );
+        data.cut = mod.get_int( "cut", 0 );
+        data.stab = mod.get_int( "stab", 0 );
+        data.hit = mod.get_int( "hit", 0 );
+        data.moves_percent = mod.get_int( "moves_percent", 0 );
+        data.weight_grams = mod.get_int( "weight_grams", 0 );
+        data.volume_ml = mod.get_int( "volume_ml", 0 );
+        data.install_seconds = mod.get_int( "install_seconds", 60 );
+        data.fabrication = mod.get_int( "fabrication", 0 );
+        data.tool_quality = mod.get_string( "tool_quality", "" );
+        const std::set<std::string> slots = { "grip", "pommel", "end_cap", "blade", "head", "guard",
+                                             "shaft", "striking_surface", "retention", "reinforcement", "edge_treatment" };
+        const std::set<std::string> profiles = { "sword", "knife", "axe", "spear", "hammer", "bat",
+                                                "mace", "crowbar", "improvised_club" };
+        if( !slots.count( data.slot ) || data.profiles.empty() ||
+            std::any_of( data.profiles.begin(), data.profiles.end(), [&]( const std::string &v ) {
+                return !profiles.count( v );
+            } ) || data.rarity < 0 || data.rarity > 3 ||
+            data.bash < -5 || data.bash > 5 || data.cut < -5 || data.cut > 5 ||
+            data.stab < -5 || data.stab > 5 || data.hit < -1 || data.hit > 1 ||
+            data.moves_percent < -10 || data.moves_percent > 10 ||
+            data.weight_grams < -500 || data.weight_grams > 500 ||
+            data.volume_ml < -250 || data.volume_ml > 250 ||
+            data.install_seconds < 1 || data.install_seconds > 1800 ||
+            data.fabrication < 0 || data.fabrication > 10 ) {
+            jo.throw_error_at( "melee_attachment", "Invalid slot, profile or out-of-range melee attachment stat" );
+        }
+        melee_attachment = std::move( data );
+    }
     optional( jo, was_loaded, "thrown_damage", thrown_damage );
     optional( jo, was_loaded, "explosion", explosion );
     using_legacy_to_hit = false; //required for inherited but undefined "to_hit" field

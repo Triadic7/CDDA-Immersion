@@ -29,6 +29,7 @@ enum class spawn_flags {
     none = 0,
     maximized = 1,
     use_spawn_rate = 2,
+    natural_melee_attachments = 4,
 };
 
 template<>

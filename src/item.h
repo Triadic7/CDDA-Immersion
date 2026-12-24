@@ -738,6 +738,15 @@ class item : public visitable
          */
         int attack_time( const Character &you ) const;
 
+        // Installed melee parts are saved as stable item IDs, not damageable item instances.
+        bool supports_melee_attachments() const;
+        std::vector<itype_id> melee_attachments() const;
+        itype_id melee_attachment_in_slot( const std::string &slot ) const;
+        bool can_install_melee_attachment( const itype_id &part ) const;
+        bool install_melee_attachment( const itype_id &part );
+        itype_id remove_melee_attachment( const std::string &slot );
+        void randomize_melee_attachments();
+
         /** Damage of given type caused when this item is used as melee weapon */
         int damage_melee( const damage_type_id &dt ) const;
 

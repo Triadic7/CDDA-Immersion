@@ -2296,6 +2296,9 @@ int game::inventory_item_menu( item_location locThisItem,
                 addentry( 'p', pgettext( "action", "part reload" ), u.rate_action_reload( oThisItem ) );
                 addentry( 'm', pgettext( "action", "mend" ), rate_action_mend( u, oThisItem ) );
                 addentry( 'D', pgettext( "action", "disassemble" ), rate_action_disassemble( u, oThisItem ) );
+                if( oThisItem.supports_melee_attachments() ) {
+                    addentry( 'M', _( "melee attachments" ), hint_rating::good );
+                }
                 if( oThisItem.is_container() && !oThisItem.is_corpse() ) {
                     addentry( 'i', pgettext( "action", "insert" ), rate_action_insert( u, locThisItem ) );
                     if( oThisItem.num_item_stacks() > 0 ) {
@@ -2467,6 +2470,84 @@ int game::inventory_item_menu( item_location locThisItem,
                 case 'R':
                     u.read( locThisItem );
                     break;
+                case 'M': {
+                    if( !locThisItem || !oThisItem.supports_melee_attachments() ) {
+                        break;
+                    }
+                    uilist menu;
+                    menu.text = _( "Melee attachments (maximum four)" );
+                    menu.addentry( 0, true, 'a', _( "Install a compatible part" ) );
+                    const std::vector<itype_id> installed = oThisItem.melee_attachments();
+                    for( size_t index = 0; index < installed.size(); ++index ) {
+                        menu.addentry( static_cast<int>( index ) + 1, true, -1,
+                                       string_format( _( "Remove %s" ), installed[index]->nname( 1 ) ) );
+                    }
+                    menu.query();
+                    if( menu.ret < 0 ) {
+                        break;
+                    }
+                    const auto has_tools = [&]( const melee_attachment_data &mod ) {
+                        if( u.get_skill_level( skill_id( "fabrication" ) ) < mod.fabrication ) {
+                            add_msg( m_info, _( "You need fabrication level %d." ), mod.fabrication );
+                            return false;
+                        }
+                        if( !mod.tool_quality.empty() && !u.has_quality( quality_id( mod.tool_quality ) ) ) {
+                            add_msg( m_info, _( "You need a tool with quality %s." ), mod.tool_quality );
+                            return false;
+                        }
+                        return true;
+                    };
+                    if( menu.ret == 0 ) {
+                        const std::function<bool( const item_location & )> filter =
+                        [&]( const item_location &candidate ) {
+                            return candidate && candidate.get_item() != locThisItem.get_item() &&
+                                   oThisItem.can_install_melee_attachment( candidate->typeId() ) &&
+                                   candidate->damage() <= 0;
+                        };
+                        item_location part = game_menus::inv::titled_filter_menu( filter, u,
+                                             _( "Install which compatible melee part?" ), -1,
+                                             _( "No compatible undamaged parts or available slots." ) );
+                        if( !part || !locThisItem ) {
+                            break;
+                        }
+                        const itype_id id = part->typeId();
+                        const melee_attachment_data &mod = *id->melee_attachment;
+                        if( !has_tools( mod ) ) {
+                            break;
+                        }
+                        item preview( *locThisItem );
+                        if( !preview.install_melee_attachment( id ) ||
+                            !game_menus::inv::compare_item_menu( *locThisItem, preview,
+                                    _( "Install this melee attachment?" ) ).show() ) {
+                            break;
+                        }
+                        if( locThisItem->install_melee_attachment( id ) ) {
+                            part.remove_item();
+                            u.invalidate_crafting_inventory();
+                            u.mod_moves( -to_moves<int>( mod.install_seconds * 1_seconds ) );
+                            add_msg( m_good, _( "You install the %s." ), id->nname( 1 ) );
+                        }
+                    } else if( static_cast<size_t>( menu.ret ) <= installed.size() ) {
+                        const itype_id id = installed[menu.ret - 1];
+                        const melee_attachment_data &mod = *id->melee_attachment;
+                        if( !has_tools( mod ) || !query_yn( _( "Remove the %s?" ), id->nname( 1 ) ) ) {
+                            break;
+                        }
+                        item recovered( id, calendar::turn );
+                        if( locThisItem->remove_melee_attachment( mod.slot ).is_null() ) {
+                            break;
+                        }
+                        if( !u.i_add_or_drop( recovered, 1, locThisItem.get_item() ) ) {
+                            locThisItem->install_melee_attachment( id );
+                            add_msg( m_info, _( "There is no room for the removed part." ) );
+                            break;
+                        }
+                        u.invalidate_crafting_inventory();
+                        u.mod_moves( -to_moves<int>( ( mod.install_seconds / 2 + 1 ) * 1_seconds ) );
+                        add_msg( m_good, _( "You remove the %s." ), id->nname( 1 ) );
+                    }
+                    break;
+                }
                 case 'D':
                     u.disassemble( locThisItem, false );
                     break;

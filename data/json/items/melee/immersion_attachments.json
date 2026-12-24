@@ -1,0 +1,2792 @@
+[
+  {
+    "type": "ITEM",
+    "id": "imm_melee_cloth_wrap",
+    "name": {
+      "str": "cloth grip wrap"
+    },
+    "description": "A salvaged or purpose-made cloth grip wrap for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "cotton"
+    ],
+    "weight": "35 g",
+    "volume": "40 ml",
+    "price": "12 USD",
+    "price_postapoc": "2 USD",
+    "looks_like": "leather",
+    "melee_attachment": {
+      "slot": "grip",
+      "profiles": [
+        "sword",
+        "knife",
+        "axe",
+        "spear",
+        "hammer",
+        "bat",
+        "mace",
+        "crowbar",
+        "improvised_club"
+      ],
+      "rarity": 0,
+      "moves_percent": -2,
+      "weight_grams": 10,
+      "volume_ml": 5,
+      "install_seconds": 30,
+      "fabrication": 0,
+      "tool_quality": "CUT"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_tape_wrap",
+    "name": {
+      "str": "taped grip wrap"
+    },
+    "description": "A salvaged or purpose-made taped grip wrap for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "plastic"
+    ],
+    "weight": "35 g",
+    "volume": "40 ml",
+    "price": "12 USD",
+    "price_postapoc": "2 USD",
+    "looks_like": "plastic_chunk",
+    "melee_attachment": {
+      "slot": "grip",
+      "profiles": [
+        "sword",
+        "knife",
+        "axe",
+        "spear",
+        "hammer",
+        "bat",
+        "mace",
+        "crowbar",
+        "improvised_club"
+      ],
+      "rarity": 0,
+      "moves_percent": -3,
+      "weight_grams": 15,
+      "volume_ml": 5,
+      "install_seconds": 30,
+      "fabrication": 0,
+      "tool_quality": "CUT"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_cord_wrap",
+    "name": {
+      "str": "cord grip wrap"
+    },
+    "description": "A salvaged or purpose-made cord grip wrap for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "cotton"
+    ],
+    "weight": "35 g",
+    "volume": "40 ml",
+    "price": "12 USD",
+    "price_postapoc": "2 USD",
+    "looks_like": "leather",
+    "melee_attachment": {
+      "slot": "grip",
+      "profiles": [
+        "sword",
+        "knife",
+        "axe",
+        "spear",
+        "hammer",
+        "bat",
+        "mace",
+        "crowbar",
+        "improvised_club"
+      ],
+      "rarity": 0,
+      "hit": 1,
+      "moves_percent": 2,
+      "weight_grams": 25,
+      "install_seconds": 30,
+      "fabrication": 0,
+      "tool_quality": "CUT"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_leather_wrap",
+    "name": {
+      "str": "leather grip wrap"
+    },
+    "description": "A salvaged or purpose-made leather grip wrap for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "brown",
+    "material": [
+      "leather"
+    ],
+    "weight": "35 g",
+    "volume": "40 ml",
+    "price": "12 USD",
+    "price_postapoc": "2 USD",
+    "looks_like": "leather",
+    "melee_attachment": {
+      "slot": "grip",
+      "profiles": [
+        "sword",
+        "knife",
+        "axe",
+        "spear",
+        "hammer",
+        "bat",
+        "mace",
+        "crowbar",
+        "improvised_club"
+      ],
+      "rarity": 0,
+      "moves_percent": -4,
+      "weight_grams": 35,
+      "volume_ml": 10,
+      "install_seconds": 30,
+      "fabrication": 0,
+      "tool_quality": "CUT"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_padded_leather",
+    "name": {
+      "str": "padded leather grip"
+    },
+    "description": "A salvaged or purpose-made padded leather grip for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "brown",
+    "material": [
+      "leather"
+    ],
+    "weight": "50 g",
+    "volume": "55 ml",
+    "price": "30 USD",
+    "price_postapoc": "5 USD",
+    "looks_like": "leather",
+    "melee_attachment": {
+      "slot": "grip",
+      "profiles": [
+        "sword",
+        "knife",
+        "axe",
+        "spear",
+        "hammer",
+        "bat",
+        "mace",
+        "crowbar",
+        "improvised_club"
+      ],
+      "rarity": 1,
+      "hit": 1,
+      "moves_percent": 1,
+      "weight_grams": 40,
+      "volume_ml": 15,
+      "install_seconds": 60,
+      "fabrication": 0,
+      "tool_quality": "CUT"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_rubber_grip",
+    "name": {
+      "str": "rubber grip"
+    },
+    "description": "A salvaged or purpose-made rubber grip for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "rubber"
+    ],
+    "weight": "35 g",
+    "volume": "40 ml",
+    "price": "12 USD",
+    "price_postapoc": "2 USD",
+    "looks_like": "plastic_chunk",
+    "melee_attachment": {
+      "slot": "grip",
+      "profiles": [
+        "sword",
+        "knife",
+        "axe",
+        "spear",
+        "hammer",
+        "bat",
+        "mace",
+        "crowbar",
+        "improvised_club"
+      ],
+      "rarity": 0,
+      "moves_percent": -3,
+      "weight_grams": 40,
+      "volume_ml": 8,
+      "install_seconds": 30,
+      "fabrication": 0,
+      "tool_quality": "CUT"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_textured_rubber",
+    "name": {
+      "str": "textured rubber grip"
+    },
+    "description": "A salvaged or purpose-made textured rubber grip for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "rubber"
+    ],
+    "weight": "50 g",
+    "volume": "55 ml",
+    "price": "30 USD",
+    "price_postapoc": "5 USD",
+    "looks_like": "plastic_chunk",
+    "melee_attachment": {
+      "slot": "grip",
+      "profiles": [
+        "sword",
+        "knife",
+        "axe",
+        "spear",
+        "hammer",
+        "bat",
+        "mace",
+        "crowbar",
+        "improvised_club"
+      ],
+      "rarity": 1,
+      "hit": 1,
+      "weight_grams": 25,
+      "volume_ml": 10,
+      "install_seconds": 60,
+      "fabrication": 0,
+      "tool_quality": "CUT"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_hardwood_grip",
+    "name": {
+      "str": "shaped hardwood grip"
+    },
+    "description": "A salvaged or purpose-made shaped hardwood grip for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "brown",
+    "material": [
+      "wood"
+    ],
+    "weight": "35 g",
+    "volume": "40 ml",
+    "price": "12 USD",
+    "price_postapoc": "2 USD",
+    "looks_like": "2x4",
+    "melee_attachment": {
+      "slot": "grip",
+      "profiles": [
+        "sword",
+        "knife",
+        "axe",
+        "spear",
+        "hammer",
+        "bat",
+        "mace",
+        "crowbar",
+        "improvised_club"
+      ],
+      "rarity": 0,
+      "bash": 1,
+      "moves_percent": 2,
+      "weight_grams": 35,
+      "install_seconds": 30,
+      "fabrication": 0,
+      "tool_quality": "CUT"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_checkered_wood",
+    "name": {
+      "str": "checkered wood grip"
+    },
+    "description": "A salvaged or purpose-made checkered wood grip for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "brown",
+    "material": [
+      "wood"
+    ],
+    "weight": "50 g",
+    "volume": "55 ml",
+    "price": "30 USD",
+    "price_postapoc": "5 USD",
+    "looks_like": "2x4",
+    "melee_attachment": {
+      "slot": "grip",
+      "profiles": [
+        "sword",
+        "knife",
+        "axe",
+        "spear",
+        "hammer",
+        "bat",
+        "mace",
+        "crowbar",
+        "improvised_club"
+      ],
+      "rarity": 1,
+      "hit": 1,
+      "moves_percent": -1,
+      "weight_grams": 20,
+      "install_seconds": 60,
+      "fabrication": 0,
+      "tool_quality": "CUT"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_cork_grip",
+    "name": {
+      "str": "light cork grip"
+    },
+    "description": "A salvaged or purpose-made light cork grip for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "brown",
+    "material": [
+      "wood"
+    ],
+    "weight": "50 g",
+    "volume": "55 ml",
+    "price": "30 USD",
+    "price_postapoc": "5 USD",
+    "looks_like": "2x4",
+    "melee_attachment": {
+      "slot": "grip",
+      "profiles": [
+        "sword",
+        "knife",
+        "axe",
+        "spear",
+        "hammer",
+        "bat",
+        "mace",
+        "crowbar",
+        "improvised_club"
+      ],
+      "rarity": 1,
+      "moves_percent": -5,
+      "weight_grams": -25,
+      "install_seconds": 60,
+      "fabrication": 0,
+      "tool_quality": "CUT"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_polymer_grip",
+    "name": {
+      "str": "textured polymer grip"
+    },
+    "description": "A salvaged or purpose-made textured polymer grip for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "plastic"
+    ],
+    "weight": "65 g",
+    "volume": "70 ml",
+    "price": "75 USD",
+    "price_postapoc": "12 USD",
+    "looks_like": "plastic_chunk",
+    "melee_attachment": {
+      "slot": "grip",
+      "profiles": [
+        "sword",
+        "knife",
+        "axe",
+        "spear",
+        "hammer",
+        "bat",
+        "mace",
+        "crowbar",
+        "improvised_club"
+      ],
+      "rarity": 2,
+      "moves_percent": -6,
+      "weight_grams": -15,
+      "install_seconds": 90,
+      "fabrication": 1,
+      "tool_quality": "CUT"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_ergonomic_grip",
+    "name": {
+      "str": "precision ergonomic grip"
+    },
+    "description": "A salvaged or purpose-made precision ergonomic grip for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "plastic"
+    ],
+    "weight": "80 g",
+    "volume": "85 ml",
+    "price": "160 USD",
+    "price_postapoc": "25 USD",
+    "looks_like": "plastic_chunk",
+    "melee_attachment": {
+      "slot": "grip",
+      "profiles": [
+        "sword",
+        "knife",
+        "axe",
+        "spear",
+        "hammer",
+        "bat",
+        "mace",
+        "crowbar",
+        "improvised_club"
+      ],
+      "rarity": 3,
+      "hit": 1,
+      "moves_percent": -6,
+      "weight_grams": 10,
+      "install_seconds": 120,
+      "fabrication": 2,
+      "tool_quality": "CUT"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_steel_pommel",
+    "name": {
+      "str": "steel balance pommel"
+    },
+    "description": "A salvaged or purpose-made steel balance pommel for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "35 g",
+    "volume": "40 ml",
+    "price": "12 USD",
+    "price_postapoc": "2 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "pommel",
+      "profiles": [
+        "sword",
+        "knife"
+      ],
+      "rarity": 0,
+      "bash": 1,
+      "weight_grams": 45,
+      "install_seconds": 30,
+      "fabrication": 0,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_brass_pommel",
+    "name": {
+      "str": "decorated balance pommel"
+    },
+    "description": "A salvaged or purpose-made decorated balance pommel for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "50 g",
+    "volume": "55 ml",
+    "price": "30 USD",
+    "price_postapoc": "5 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "pommel",
+      "profiles": [
+        "sword",
+        "knife"
+      ],
+      "rarity": 1,
+      "hit": 1,
+      "weight_grams": 55,
+      "moves_percent": 1,
+      "install_seconds": 60,
+      "fabrication": 0,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_weighted_pommel",
+    "name": {
+      "str": "weighted pommel"
+    },
+    "description": "A salvaged or purpose-made weighted pommel for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "50 g",
+    "volume": "55 ml",
+    "price": "30 USD",
+    "price_postapoc": "5 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "pommel",
+      "profiles": [
+        "sword",
+        "knife"
+      ],
+      "rarity": 1,
+      "bash": 2,
+      "weight_grams": 100,
+      "moves_percent": 3,
+      "install_seconds": 60,
+      "fabrication": 0,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_light_pommel",
+    "name": {
+      "str": "light alloy pommel"
+    },
+    "description": "A salvaged or purpose-made light alloy pommel for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "aluminum"
+    ],
+    "weight": "65 g",
+    "volume": "70 ml",
+    "price": "75 USD",
+    "price_postapoc": "12 USD",
+    "looks_like": "plastic_chunk",
+    "melee_attachment": {
+      "slot": "pommel",
+      "profiles": [
+        "sword",
+        "knife"
+      ],
+      "rarity": 2,
+      "moves_percent": -5,
+      "weight_grams": -50,
+      "install_seconds": 90,
+      "fabrication": 1,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_rounded_pommel",
+    "name": {
+      "str": "rounded pommel"
+    },
+    "description": "A salvaged or purpose-made rounded pommel for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "35 g",
+    "volume": "40 ml",
+    "price": "12 USD",
+    "price_postapoc": "2 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "pommel",
+      "profiles": [
+        "sword",
+        "knife"
+      ],
+      "rarity": 0,
+      "moves_percent": -1,
+      "weight_grams": 30,
+      "install_seconds": 30,
+      "fabrication": 0,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_steel_end_cap",
+    "name": {
+      "str": "steel end cap"
+    },
+    "description": "A salvaged or purpose-made steel end cap for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "35 g",
+    "volume": "40 ml",
+    "price": "12 USD",
+    "price_postapoc": "2 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "end_cap",
+      "profiles": [
+        "axe",
+        "spear",
+        "hammer",
+        "bat",
+        "mace",
+        "improvised_club"
+      ],
+      "rarity": 0,
+      "bash": 1,
+      "weight_grams": 45,
+      "install_seconds": 30,
+      "fabrication": 0,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_spiked_end_cap",
+    "name": {
+      "str": "spiked end cap"
+    },
+    "description": "A salvaged or purpose-made spiked end cap for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "65 g",
+    "volume": "70 ml",
+    "price": "75 USD",
+    "price_postapoc": "12 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "end_cap",
+      "profiles": [
+        "axe",
+        "spear",
+        "hammer",
+        "bat",
+        "mace",
+        "improvised_club"
+      ],
+      "rarity": 2,
+      "bash": 2,
+      "weight_grams": 65,
+      "moves_percent": 2,
+      "install_seconds": 90,
+      "fabrication": 1,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_flanged_cap",
+    "name": {
+      "str": "flanged end cap"
+    },
+    "description": "A salvaged or purpose-made flanged end cap for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "50 g",
+    "volume": "55 ml",
+    "price": "30 USD",
+    "price_postapoc": "5 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "end_cap",
+      "profiles": [
+        "axe",
+        "spear",
+        "hammer",
+        "bat",
+        "mace",
+        "improvised_club"
+      ],
+      "rarity": 1,
+      "hit": 1,
+      "weight_grams": 40,
+      "moves_percent": 2,
+      "install_seconds": 60,
+      "fabrication": 0,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_retention_cap",
+    "name": {
+      "str": "retention end cap"
+    },
+    "description": "A salvaged or purpose-made retention end cap for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "plastic"
+    ],
+    "weight": "35 g",
+    "volume": "40 ml",
+    "price": "12 USD",
+    "price_postapoc": "2 USD",
+    "looks_like": "plastic_chunk",
+    "melee_attachment": {
+      "slot": "end_cap",
+      "profiles": [
+        "axe",
+        "spear",
+        "hammer",
+        "bat",
+        "mace",
+        "improvised_club"
+      ],
+      "rarity": 0,
+      "moves_percent": -2,
+      "weight_grams": 15,
+      "install_seconds": 30,
+      "fabrication": 0,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_low_profile_cap",
+    "name": {
+      "str": "low-profile end cap"
+    },
+    "description": "A salvaged or purpose-made low-profile end cap for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "aluminum"
+    ],
+    "weight": "50 g",
+    "volume": "55 ml",
+    "price": "30 USD",
+    "price_postapoc": "5 USD",
+    "looks_like": "plastic_chunk",
+    "melee_attachment": {
+      "slot": "end_cap",
+      "profiles": [
+        "axe",
+        "spear",
+        "hammer",
+        "bat",
+        "mace",
+        "improvised_club"
+      ],
+      "rarity": 1,
+      "moves_percent": -4,
+      "weight_grams": -20,
+      "install_seconds": 60,
+      "fabrication": 0,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_knife_service_blade",
+    "name": {
+      "str": "service knife blade"
+    },
+    "description": "A salvaged or purpose-made service knife blade for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "180 g",
+    "volume": "150 ml",
+    "price": "12 USD",
+    "price_postapoc": "2 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "blade",
+      "profiles": [
+        "knife"
+      ],
+      "rarity": 0,
+      "fit_tag": "blade_knife",
+      "cut": 1,
+      "stab": 1,
+      "weight_grams": 5,
+      "install_seconds": 180,
+      "fabrication": 2,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_knife_precision_blade",
+    "name": {
+      "str": "precision knife blade"
+    },
+    "description": "A salvaged or purpose-made precision knife blade for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "360 g",
+    "volume": "300 ml",
+    "price": "160 USD",
+    "price_postapoc": "25 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "blade",
+      "profiles": [
+        "knife"
+      ],
+      "rarity": 3,
+      "fit_tag": "blade_knife",
+      "cut": 2,
+      "stab": 2,
+      "moves_percent": -3,
+      "weight_grams": -10,
+      "install_seconds": 180,
+      "fabrication": 5,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_knife_broad_blade",
+    "name": {
+      "str": "broad knife blade"
+    },
+    "description": "A salvaged or purpose-made broad knife blade for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "240 g",
+    "volume": "200 ml",
+    "price": "30 USD",
+    "price_postapoc": "5 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "blade",
+      "profiles": [
+        "knife"
+      ],
+      "rarity": 1,
+      "fit_tag": "blade_knife",
+      "cut": 2,
+      "stab": -1,
+      "weight_grams": 30,
+      "moves_percent": 3,
+      "install_seconds": 180,
+      "fabrication": 3,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_straight_service_blade",
+    "name": {
+      "str": "medium service sword blade"
+    },
+    "description": "A salvaged or purpose-made medium service sword blade for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "180 g",
+    "volume": "150 ml",
+    "price": "12 USD",
+    "price_postapoc": "2 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "blade",
+      "profiles": [
+        "sword"
+      ],
+      "rarity": 0,
+      "fit_tag": "blade_straight_medium",
+      "cut": 1,
+      "weight_grams": 15,
+      "install_seconds": 180,
+      "fabrication": 2,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_straight_thrust_blade",
+    "name": {
+      "str": "medium thrusting sword blade"
+    },
+    "description": "A salvaged or purpose-made medium thrusting sword blade for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "240 g",
+    "volume": "200 ml",
+    "price": "30 USD",
+    "price_postapoc": "5 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "blade",
+      "profiles": [
+        "sword"
+      ],
+      "rarity": 1,
+      "fit_tag": "blade_straight_medium",
+      "stab": 3,
+      "cut": -1,
+      "weight_grams": 30,
+      "install_seconds": 180,
+      "fabrication": 3,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_straight_precision_blade",
+    "name": {
+      "str": "medium precision sword blade"
+    },
+    "description": "A salvaged or purpose-made medium precision sword blade for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "360 g",
+    "volume": "300 ml",
+    "price": "160 USD",
+    "price_postapoc": "25 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "blade",
+      "profiles": [
+        "sword"
+      ],
+      "rarity": 3,
+      "fit_tag": "blade_straight_medium",
+      "cut": 3,
+      "stab": 1,
+      "weight_grams": -50,
+      "moves_percent": -2,
+      "install_seconds": 180,
+      "fabrication": 5,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_long_service_blade",
+    "name": {
+      "str": "long service sword blade"
+    },
+    "description": "A salvaged or purpose-made long service sword blade for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "180 g",
+    "volume": "150 ml",
+    "price": "12 USD",
+    "price_postapoc": "2 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "blade",
+      "profiles": [
+        "sword"
+      ],
+      "rarity": 0,
+      "fit_tag": "blade_straight_long",
+      "cut": 1,
+      "weight_grams": 20,
+      "install_seconds": 180,
+      "fabrication": 2,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_long_balanced_blade",
+    "name": {
+      "str": "long balanced sword blade"
+    },
+    "description": "A salvaged or purpose-made long balanced sword blade for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "300 g",
+    "volume": "250 ml",
+    "price": "75 USD",
+    "price_postapoc": "12 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "blade",
+      "profiles": [
+        "sword"
+      ],
+      "rarity": 2,
+      "fit_tag": "blade_straight_long",
+      "cut": 2,
+      "hit": 1,
+      "weight_grams": -50,
+      "moves_percent": -2,
+      "install_seconds": 180,
+      "fabrication": 4,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_curved_service_blade",
+    "name": {
+      "str": "medium curved sword blade"
+    },
+    "description": "A salvaged or purpose-made medium curved sword blade for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "180 g",
+    "volume": "150 ml",
+    "price": "12 USD",
+    "price_postapoc": "2 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "blade",
+      "profiles": [
+        "sword"
+      ],
+      "rarity": 0,
+      "fit_tag": "blade_curved_medium",
+      "cut": 1,
+      "weight_grams": 10,
+      "install_seconds": 180,
+      "fabrication": 2,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_curved_chopping_blade",
+    "name": {
+      "str": "medium chopping sword blade"
+    },
+    "description": "A salvaged or purpose-made medium chopping sword blade for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "240 g",
+    "volume": "200 ml",
+    "price": "30 USD",
+    "price_postapoc": "5 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "blade",
+      "profiles": [
+        "sword"
+      ],
+      "rarity": 1,
+      "fit_tag": "blade_curved_medium",
+      "cut": 3,
+      "stab": -1,
+      "weight_grams": 60,
+      "moves_percent": 3,
+      "install_seconds": 180,
+      "fabrication": 3,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_long_curved_blade",
+    "name": {
+      "str": "long curved sword blade"
+    },
+    "description": "A salvaged or purpose-made long curved sword blade for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "180 g",
+    "volume": "150 ml",
+    "price": "12 USD",
+    "price_postapoc": "2 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "blade",
+      "profiles": [
+        "sword"
+      ],
+      "rarity": 0,
+      "fit_tag": "blade_curved_long",
+      "cut": 1,
+      "weight_grams": 25,
+      "install_seconds": 180,
+      "fabrication": 2,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_long_curved_precision",
+    "name": {
+      "str": "long precision curved blade"
+    },
+    "description": "A salvaged or purpose-made long precision curved blade for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "300 g",
+    "volume": "250 ml",
+    "price": "75 USD",
+    "price_postapoc": "12 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "blade",
+      "profiles": [
+        "sword"
+      ],
+      "rarity": 2,
+      "fit_tag": "blade_curved_long",
+      "cut": 3,
+      "hit": 1,
+      "weight_grams": -30,
+      "moves_percent": -2,
+      "install_seconds": 180,
+      "fabrication": 4,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_hatchet_head",
+    "name": {
+      "str": "compact replacement axe head"
+    },
+    "description": "A salvaged or purpose-made compact replacement axe head for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "180 g",
+    "volume": "150 ml",
+    "price": "12 USD",
+    "price_postapoc": "2 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "head",
+      "profiles": [
+        "axe"
+      ],
+      "rarity": 0,
+      "fit_tag": "axe_head_small",
+      "cut": 1,
+      "weight_grams": 20,
+      "install_seconds": 180,
+      "fabrication": 2,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_light_hatchet_head",
+    "name": {
+      "str": "light compact axe head"
+    },
+    "description": "A salvaged or purpose-made light compact axe head for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "240 g",
+    "volume": "200 ml",
+    "price": "30 USD",
+    "price_postapoc": "5 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "head",
+      "profiles": [
+        "axe"
+      ],
+      "rarity": 1,
+      "fit_tag": "axe_head_small",
+      "cut": -1,
+      "moves_percent": -5,
+      "weight_grams": -60,
+      "install_seconds": 180,
+      "fabrication": 3,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_heavy_axe_head",
+    "name": {
+      "str": "heavy replacement axe head"
+    },
+    "description": "A salvaged or purpose-made heavy replacement axe head for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "240 g",
+    "volume": "200 ml",
+    "price": "30 USD",
+    "price_postapoc": "5 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "head",
+      "profiles": [
+        "axe"
+      ],
+      "rarity": 1,
+      "fit_tag": "axe_head_large",
+      "cut": 3,
+      "bash": 1,
+      "moves_percent": 4,
+      "weight_grams": 120,
+      "install_seconds": 180,
+      "fabrication": 3,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_precision_axe_head",
+    "name": {
+      "str": "balanced large axe head"
+    },
+    "description": "A salvaged or purpose-made balanced large axe head for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "360 g",
+    "volume": "300 ml",
+    "price": "160 USD",
+    "price_postapoc": "25 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "head",
+      "profiles": [
+        "axe"
+      ],
+      "rarity": 3,
+      "fit_tag": "axe_head_large",
+      "cut": 3,
+      "hit": 1,
+      "moves_percent": -2,
+      "weight_grams": -60,
+      "install_seconds": 180,
+      "fabrication": 5,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_flat_hammer_head",
+    "name": {
+      "str": "compact striking head"
+    },
+    "description": "A salvaged or purpose-made compact striking head for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "180 g",
+    "volume": "150 ml",
+    "price": "12 USD",
+    "price_postapoc": "2 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "head",
+      "profiles": [
+        "hammer"
+      ],
+      "rarity": 0,
+      "fit_tag": "hammer_head_small",
+      "bash": 1,
+      "weight_grams": 20,
+      "install_seconds": 180,
+      "fabrication": 2,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_light_hammer_head",
+    "name": {
+      "str": "light compact striking head"
+    },
+    "description": "A salvaged or purpose-made light compact striking head for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "240 g",
+    "volume": "200 ml",
+    "price": "30 USD",
+    "price_postapoc": "5 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "head",
+      "profiles": [
+        "hammer"
+      ],
+      "rarity": 1,
+      "fit_tag": "hammer_head_small",
+      "bash": -1,
+      "moves_percent": -5,
+      "weight_grams": -40,
+      "install_seconds": 180,
+      "fabrication": 3,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_heavy_hammer_head",
+    "name": {
+      "str": "heavy striking head"
+    },
+    "description": "A salvaged or purpose-made heavy striking head for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "240 g",
+    "volume": "200 ml",
+    "price": "30 USD",
+    "price_postapoc": "5 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "head",
+      "profiles": [
+        "hammer"
+      ],
+      "rarity": 1,
+      "fit_tag": "hammer_head_large",
+      "bash": 3,
+      "moves_percent": 5,
+      "weight_grams": 150,
+      "install_seconds": 180,
+      "fabrication": 3,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_rounded_mace_head",
+    "name": {
+      "str": "rounded replacement mace head"
+    },
+    "description": "A salvaged or purpose-made rounded replacement mace head for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "180 g",
+    "volume": "150 ml",
+    "price": "12 USD",
+    "price_postapoc": "2 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "head",
+      "profiles": [
+        "mace"
+      ],
+      "rarity": 0,
+      "fit_tag": "mace_head",
+      "bash": 1,
+      "weight_grams": 30,
+      "install_seconds": 180,
+      "fabrication": 2,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_flanged_mace_head",
+    "name": {
+      "str": "flanged replacement mace head"
+    },
+    "description": "A salvaged or purpose-made flanged replacement mace head for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "300 g",
+    "volume": "250 ml",
+    "price": "75 USD",
+    "price_postapoc": "12 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "head",
+      "profiles": [
+        "mace"
+      ],
+      "rarity": 2,
+      "fit_tag": "mace_head",
+      "bash": 3,
+      "moves_percent": 2,
+      "weight_grams": 75,
+      "install_seconds": 180,
+      "fabrication": 4,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_studded_mace_head",
+    "name": {
+      "str": "studded replacement mace head"
+    },
+    "description": "A salvaged or purpose-made studded replacement mace head for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "240 g",
+    "volume": "200 ml",
+    "price": "30 USD",
+    "price_postapoc": "5 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "head",
+      "profiles": [
+        "mace"
+      ],
+      "rarity": 1,
+      "fit_tag": "mace_head",
+      "bash": 2,
+      "moves_percent": 3,
+      "weight_grams": 60,
+      "install_seconds": 180,
+      "fabrication": 3,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_service_spear_head",
+    "name": {
+      "str": "service spear head"
+    },
+    "description": "A salvaged or purpose-made service spear head for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "180 g",
+    "volume": "150 ml",
+    "price": "12 USD",
+    "price_postapoc": "2 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "head",
+      "profiles": [
+        "spear"
+      ],
+      "rarity": 0,
+      "fit_tag": "spear_head",
+      "stab": 1,
+      "weight_grams": 20,
+      "install_seconds": 180,
+      "fabrication": 2,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_precision_spear_head",
+    "name": {
+      "str": "precision spear head"
+    },
+    "description": "A salvaged or purpose-made precision spear head for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "300 g",
+    "volume": "250 ml",
+    "price": "75 USD",
+    "price_postapoc": "12 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "head",
+      "profiles": [
+        "spear"
+      ],
+      "rarity": 2,
+      "fit_tag": "spear_head",
+      "stab": 3,
+      "weight_grams": -30,
+      "moves_percent": -2,
+      "install_seconds": 180,
+      "fabrication": 4,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_cross_guard",
+    "name": {
+      "str": "plain crossguard"
+    },
+    "description": "A salvaged or purpose-made plain crossguard for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "35 g",
+    "volume": "40 ml",
+    "price": "12 USD",
+    "price_postapoc": "2 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "guard",
+      "profiles": [
+        "sword",
+        "knife",
+        "spear",
+        "mace"
+      ],
+      "rarity": 0,
+      "hit": 1,
+      "weight_grams": 50,
+      "moves_percent": 3,
+      "install_seconds": 30,
+      "fabrication": 0,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_reinforced_guard",
+    "name": {
+      "str": "reinforced crossguard"
+    },
+    "description": "A salvaged or purpose-made reinforced crossguard for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "50 g",
+    "volume": "55 ml",
+    "price": "30 USD",
+    "price_postapoc": "5 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "guard",
+      "profiles": [
+        "sword",
+        "knife",
+        "spear",
+        "mace"
+      ],
+      "rarity": 1,
+      "bash": 1,
+      "weight_grams": 80,
+      "moves_percent": 3,
+      "install_seconds": 60,
+      "fabrication": 0,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_knuckle_guard",
+    "name": {
+      "str": "knuckle guard"
+    },
+    "description": "A salvaged or purpose-made knuckle guard for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "50 g",
+    "volume": "55 ml",
+    "price": "30 USD",
+    "price_postapoc": "5 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "guard",
+      "profiles": [
+        "sword",
+        "knife",
+        "spear",
+        "mace"
+      ],
+      "rarity": 1,
+      "hit": 1,
+      "weight_grams": 60,
+      "volume_ml": 25,
+      "install_seconds": 60,
+      "fabrication": 0,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_compact_guard",
+    "name": {
+      "str": "compact guard"
+    },
+    "description": "A salvaged or purpose-made compact guard for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "35 g",
+    "volume": "40 ml",
+    "price": "12 USD",
+    "price_postapoc": "2 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "guard",
+      "profiles": [
+        "sword",
+        "knife",
+        "spear",
+        "mace"
+      ],
+      "rarity": 0,
+      "moves_percent": -1,
+      "weight_grams": 20,
+      "install_seconds": 30,
+      "fabrication": 0,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_curved_guard",
+    "name": {
+      "str": "curved guard"
+    },
+    "description": "A salvaged or purpose-made curved guard for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "65 g",
+    "volume": "70 ml",
+    "price": "75 USD",
+    "price_postapoc": "12 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "guard",
+      "profiles": [
+        "sword",
+        "knife",
+        "spear",
+        "mace"
+      ],
+      "rarity": 2,
+      "hit": 1,
+      "moves_percent": -1,
+      "weight_grams": 30,
+      "install_seconds": 90,
+      "fabrication": 1,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_low_profile_guard",
+    "name": {
+      "str": "low-profile alloy guard"
+    },
+    "description": "A salvaged or purpose-made low-profile alloy guard for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "aluminum"
+    ],
+    "weight": "65 g",
+    "volume": "70 ml",
+    "price": "75 USD",
+    "price_postapoc": "12 USD",
+    "looks_like": "plastic_chunk",
+    "melee_attachment": {
+      "slot": "guard",
+      "profiles": [
+        "sword",
+        "knife",
+        "spear",
+        "mace"
+      ],
+      "rarity": 2,
+      "moves_percent": -4,
+      "weight_grams": -30,
+      "install_seconds": 90,
+      "fabrication": 1,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_wood_short_shaft",
+    "name": {
+      "str": "short wooden shaft"
+    },
+    "description": "A salvaged or purpose-made short wooden shaft for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "brown",
+    "material": [
+      "wood"
+    ],
+    "weight": "180 g",
+    "volume": "150 ml",
+    "price": "12 USD",
+    "price_postapoc": "2 USD",
+    "looks_like": "2x4",
+    "melee_attachment": {
+      "slot": "shaft",
+      "profiles": [
+        "axe",
+        "spear",
+        "hammer",
+        "mace"
+      ],
+      "rarity": 0,
+      "fit_tag": "shaft_short",
+      "moves_percent": -1,
+      "weight_grams": -15,
+      "install_seconds": 180,
+      "fabrication": 2,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_hardwood_short_shaft",
+    "name": {
+      "str": "short hardwood shaft"
+    },
+    "description": "A salvaged or purpose-made short hardwood shaft for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "brown",
+    "material": [
+      "wood"
+    ],
+    "weight": "240 g",
+    "volume": "200 ml",
+    "price": "30 USD",
+    "price_postapoc": "5 USD",
+    "looks_like": "2x4",
+    "melee_attachment": {
+      "slot": "shaft",
+      "profiles": [
+        "axe",
+        "spear",
+        "hammer",
+        "mace"
+      ],
+      "rarity": 1,
+      "fit_tag": "shaft_short",
+      "bash": 1,
+      "weight_grams": 45,
+      "install_seconds": 180,
+      "fabrication": 3,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_flex_short_shaft",
+    "name": {
+      "str": "short resilient shaft"
+    },
+    "description": "A salvaged or purpose-made short resilient shaft for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "brown",
+    "material": [
+      "wood"
+    ],
+    "weight": "240 g",
+    "volume": "200 ml",
+    "price": "30 USD",
+    "price_postapoc": "5 USD",
+    "looks_like": "2x4",
+    "melee_attachment": {
+      "slot": "shaft",
+      "profiles": [
+        "axe",
+        "spear",
+        "hammer",
+        "mace"
+      ],
+      "rarity": 1,
+      "fit_tag": "shaft_short",
+      "hit": 1,
+      "weight_grams": 10,
+      "moves_percent": 1,
+      "install_seconds": 180,
+      "fabrication": 3,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_alloy_short_shaft",
+    "name": {
+      "str": "short alloy shaft"
+    },
+    "description": "A salvaged or purpose-made short alloy shaft for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "aluminum"
+    ],
+    "weight": "300 g",
+    "volume": "250 ml",
+    "price": "75 USD",
+    "price_postapoc": "12 USD",
+    "looks_like": "plastic_chunk",
+    "melee_attachment": {
+      "slot": "shaft",
+      "profiles": [
+        "axe",
+        "spear",
+        "hammer",
+        "mace"
+      ],
+      "rarity": 2,
+      "fit_tag": "shaft_short",
+      "moves_percent": -5,
+      "weight_grams": -80,
+      "install_seconds": 180,
+      "fabrication": 4,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_wood_long_shaft",
+    "name": {
+      "str": "long wooden shaft"
+    },
+    "description": "A salvaged or purpose-made long wooden shaft for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "brown",
+    "material": [
+      "wood"
+    ],
+    "weight": "180 g",
+    "volume": "150 ml",
+    "price": "12 USD",
+    "price_postapoc": "2 USD",
+    "looks_like": "2x4",
+    "melee_attachment": {
+      "slot": "shaft",
+      "profiles": [
+        "axe",
+        "spear",
+        "hammer",
+        "mace"
+      ],
+      "rarity": 0,
+      "fit_tag": "shaft_long",
+      "moves_percent": -1,
+      "weight_grams": -25,
+      "install_seconds": 180,
+      "fabrication": 2,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_reinforced_long_shaft",
+    "name": {
+      "str": "long reinforced shaft"
+    },
+    "description": "A salvaged or purpose-made long reinforced shaft for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "brown",
+    "material": [
+      "wood"
+    ],
+    "weight": "240 g",
+    "volume": "200 ml",
+    "price": "30 USD",
+    "price_postapoc": "5 USD",
+    "looks_like": "2x4",
+    "melee_attachment": {
+      "slot": "shaft",
+      "profiles": [
+        "axe",
+        "spear",
+        "hammer",
+        "mace"
+      ],
+      "rarity": 1,
+      "fit_tag": "shaft_long",
+      "bash": 1,
+      "weight_grams": 90,
+      "moves_percent": 3,
+      "install_seconds": 180,
+      "fabrication": 3,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_fiberglass_long_shaft",
+    "name": {
+      "str": "long resilient composite shaft"
+    },
+    "description": "A salvaged or purpose-made long resilient composite shaft for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "plastic"
+    ],
+    "weight": "300 g",
+    "volume": "250 ml",
+    "price": "75 USD",
+    "price_postapoc": "12 USD",
+    "looks_like": "plastic_chunk",
+    "melee_attachment": {
+      "slot": "shaft",
+      "profiles": [
+        "axe",
+        "spear",
+        "hammer",
+        "mace"
+      ],
+      "rarity": 2,
+      "fit_tag": "shaft_long",
+      "moves_percent": -5,
+      "weight_grams": -100,
+      "install_seconds": 180,
+      "fabrication": 4,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_balanced_long_shaft",
+    "name": {
+      "str": "long balanced shaft"
+    },
+    "description": "A salvaged or purpose-made long balanced shaft for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "aluminum"
+    ],
+    "weight": "360 g",
+    "volume": "300 ml",
+    "price": "160 USD",
+    "price_postapoc": "25 USD",
+    "looks_like": "plastic_chunk",
+    "melee_attachment": {
+      "slot": "shaft",
+      "profiles": [
+        "axe",
+        "spear",
+        "hammer",
+        "mace"
+      ],
+      "rarity": 3,
+      "fit_tag": "shaft_long",
+      "hit": 1,
+      "moves_percent": -5,
+      "weight_grams": -90,
+      "install_seconds": 180,
+      "fabrication": 5,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_steel_band",
+    "name": {
+      "str": "steel striking band"
+    },
+    "description": "A salvaged or purpose-made steel striking band for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "35 g",
+    "volume": "40 ml",
+    "price": "12 USD",
+    "price_postapoc": "2 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "striking_surface",
+      "profiles": [
+        "bat",
+        "improvised_club"
+      ],
+      "rarity": 0,
+      "bash": 1,
+      "weight_grams": 50,
+      "install_seconds": 30,
+      "fabrication": 0,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_reinforced_collar",
+    "name": {
+      "str": "reinforced striking collar"
+    },
+    "description": "A salvaged or purpose-made reinforced striking collar for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "50 g",
+    "volume": "55 ml",
+    "price": "30 USD",
+    "price_postapoc": "5 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "striking_surface",
+      "profiles": [
+        "bat",
+        "improvised_club"
+      ],
+      "rarity": 1,
+      "bash": 2,
+      "weight_grams": 85,
+      "moves_percent": 3,
+      "install_seconds": 60,
+      "fabrication": 0,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_stud_surface",
+    "name": {
+      "str": "studded striking surface"
+    },
+    "description": "A salvaged or purpose-made studded striking surface for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "50 g",
+    "volume": "55 ml",
+    "price": "30 USD",
+    "price_postapoc": "5 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "striking_surface",
+      "profiles": [
+        "bat",
+        "improvised_club"
+      ],
+      "rarity": 1,
+      "bash": 2,
+      "weight_grams": 60,
+      "moves_percent": 2,
+      "install_seconds": 60,
+      "fabrication": 0,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_blunt_plate",
+    "name": {
+      "str": "blunt striking plate"
+    },
+    "description": "A salvaged or purpose-made blunt striking plate for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "35 g",
+    "volume": "40 ml",
+    "price": "12 USD",
+    "price_postapoc": "2 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "striking_surface",
+      "profiles": [
+        "bat",
+        "improvised_club"
+      ],
+      "rarity": 0,
+      "bash": 1,
+      "weight_grams": 75,
+      "moves_percent": 2,
+      "install_seconds": 30,
+      "fabrication": 0,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_rounded_surface",
+    "name": {
+      "str": "rounded striking surface"
+    },
+    "description": "A salvaged or purpose-made rounded striking surface for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "brown",
+    "material": [
+      "wood"
+    ],
+    "weight": "35 g",
+    "volume": "40 ml",
+    "price": "12 USD",
+    "price_postapoc": "2 USD",
+    "looks_like": "2x4",
+    "melee_attachment": {
+      "slot": "striking_surface",
+      "profiles": [
+        "bat",
+        "improvised_club"
+      ],
+      "rarity": 0,
+      "hit": 1,
+      "weight_grams": 20,
+      "moves_percent": 2,
+      "install_seconds": 30,
+      "fabrication": 0,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_rough_surface",
+    "name": {
+      "str": "roughened striking surface"
+    },
+    "description": "A salvaged or purpose-made roughened striking surface for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "rubber"
+    ],
+    "weight": "35 g",
+    "volume": "40 ml",
+    "price": "12 USD",
+    "price_postapoc": "2 USD",
+    "looks_like": "plastic_chunk",
+    "melee_attachment": {
+      "slot": "striking_surface",
+      "profiles": [
+        "bat",
+        "improvised_club"
+      ],
+      "rarity": 0,
+      "moves_percent": -2,
+      "weight_grams": 10,
+      "install_seconds": 30,
+      "fabrication": 0,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_heavy_band",
+    "name": {
+      "str": "heavy striking band"
+    },
+    "description": "A salvaged or purpose-made heavy striking band for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "50 g",
+    "volume": "55 ml",
+    "price": "30 USD",
+    "price_postapoc": "5 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "striking_surface",
+      "profiles": [
+        "bat",
+        "improvised_club"
+      ],
+      "rarity": 1,
+      "bash": 3,
+      "weight_grams": 130,
+      "moves_percent": 5,
+      "install_seconds": 60,
+      "fabrication": 0,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_spiked_surface",
+    "name": {
+      "str": "spiked striking surface"
+    },
+    "description": "A salvaged or purpose-made spiked striking surface for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "65 g",
+    "volume": "70 ml",
+    "price": "75 USD",
+    "price_postapoc": "12 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "striking_surface",
+      "profiles": [
+        "bat",
+        "improvised_club"
+      ],
+      "rarity": 2,
+      "bash": 3,
+      "weight_grams": 75,
+      "moves_percent": 3,
+      "install_seconds": 90,
+      "fabrication": 1,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_cord_loop",
+    "name": {
+      "str": "cord retention loop"
+    },
+    "description": "A salvaged or purpose-made cord retention loop for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "cotton"
+    ],
+    "weight": "35 g",
+    "volume": "40 ml",
+    "price": "12 USD",
+    "price_postapoc": "2 USD",
+    "looks_like": "leather",
+    "melee_attachment": {
+      "slot": "retention",
+      "profiles": [
+        "knife",
+        "bat"
+      ],
+      "rarity": 0,
+      "moves_percent": -1,
+      "weight_grams": 5,
+      "install_seconds": 30,
+      "fabrication": 0,
+      "tool_quality": "CUT"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_leather_loop",
+    "name": {
+      "str": "leather retention loop"
+    },
+    "description": "A salvaged or purpose-made leather retention loop for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "brown",
+    "material": [
+      "leather"
+    ],
+    "weight": "35 g",
+    "volume": "40 ml",
+    "price": "12 USD",
+    "price_postapoc": "2 USD",
+    "looks_like": "leather",
+    "melee_attachment": {
+      "slot": "retention",
+      "profiles": [
+        "knife",
+        "bat"
+      ],
+      "rarity": 0,
+      "moves_percent": -2,
+      "weight_grams": 10,
+      "install_seconds": 30,
+      "fabrication": 0,
+      "tool_quality": "CUT"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_cloth_strap",
+    "name": {
+      "str": "cloth retention strap"
+    },
+    "description": "A salvaged or purpose-made cloth retention strap for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "cotton"
+    ],
+    "weight": "35 g",
+    "volume": "40 ml",
+    "price": "12 USD",
+    "price_postapoc": "2 USD",
+    "looks_like": "leather",
+    "melee_attachment": {
+      "slot": "retention",
+      "profiles": [
+        "knife",
+        "bat"
+      ],
+      "rarity": 0,
+      "hit": 1,
+      "moves_percent": 3,
+      "weight_grams": 20,
+      "install_seconds": 30,
+      "fabrication": 0,
+      "tool_quality": "CUT"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_quick_release",
+    "name": {
+      "str": "quick-release retention strap"
+    },
+    "description": "A salvaged or purpose-made quick-release retention strap for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "plastic"
+    ],
+    "weight": "65 g",
+    "volume": "70 ml",
+    "price": "75 USD",
+    "price_postapoc": "12 USD",
+    "looks_like": "plastic_chunk",
+    "melee_attachment": {
+      "slot": "retention",
+      "profiles": [
+        "knife",
+        "bat"
+      ],
+      "rarity": 2,
+      "moves_percent": -4,
+      "weight_grams": 10,
+      "install_seconds": 90,
+      "fabrication": 1,
+      "tool_quality": "CUT"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_reinforced_joint",
+    "name": {
+      "str": "reinforced joint fitting"
+    },
+    "description": "A salvaged or purpose-made reinforced joint fitting for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "35 g",
+    "volume": "40 ml",
+    "price": "12 USD",
+    "price_postapoc": "2 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "reinforcement",
+      "profiles": [
+        "sword",
+        "axe",
+        "spear",
+        "hammer",
+        "bat",
+        "mace",
+        "improvised_club"
+      ],
+      "rarity": 0,
+      "bash": 1,
+      "weight_grams": 45,
+      "moves_percent": 1,
+      "install_seconds": 30,
+      "fabrication": 0,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_metal_sleeve",
+    "name": {
+      "str": "metal support sleeve"
+    },
+    "description": "A salvaged or purpose-made metal support sleeve for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "50 g",
+    "volume": "55 ml",
+    "price": "30 USD",
+    "price_postapoc": "5 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "reinforcement",
+      "profiles": [
+        "sword",
+        "axe",
+        "spear",
+        "hammer",
+        "bat",
+        "mace",
+        "improvised_club"
+      ],
+      "rarity": 1,
+      "bash": 2,
+      "weight_grams": 60,
+      "moves_percent": 3,
+      "install_seconds": 60,
+      "fabrication": 0,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_protective_collar",
+    "name": {
+      "str": "protective collar"
+    },
+    "description": "A salvaged or purpose-made protective collar for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "rubber"
+    ],
+    "weight": "35 g",
+    "volume": "40 ml",
+    "price": "12 USD",
+    "price_postapoc": "2 USD",
+    "looks_like": "plastic_chunk",
+    "melee_attachment": {
+      "slot": "reinforcement",
+      "profiles": [
+        "sword",
+        "axe",
+        "spear",
+        "hammer",
+        "bat",
+        "mace",
+        "improvised_club"
+      ],
+      "rarity": 0,
+      "moves_percent": -2,
+      "weight_grams": 25,
+      "install_seconds": 30,
+      "fabrication": 0,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_shank_support",
+    "name": {
+      "str": "shank support fitting"
+    },
+    "description": "A salvaged or purpose-made shank support fitting for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "50 g",
+    "volume": "55 ml",
+    "price": "30 USD",
+    "price_postapoc": "5 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "reinforcement",
+      "profiles": [
+        "sword",
+        "axe",
+        "spear",
+        "hammer",
+        "bat",
+        "mace",
+        "improvised_club"
+      ],
+      "rarity": 1,
+      "hit": 1,
+      "weight_grams": 40,
+      "moves_percent": 3,
+      "install_seconds": 60,
+      "fabrication": 0,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_shock_pad",
+    "name": {
+      "str": "shock-absorbing pad"
+    },
+    "description": "A salvaged or purpose-made shock-absorbing pad for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "rubber"
+    ],
+    "weight": "50 g",
+    "volume": "55 ml",
+    "price": "30 USD",
+    "price_postapoc": "5 USD",
+    "looks_like": "plastic_chunk",
+    "melee_attachment": {
+      "slot": "reinforcement",
+      "profiles": [
+        "sword",
+        "axe",
+        "spear",
+        "hammer",
+        "bat",
+        "mace",
+        "improvised_club"
+      ],
+      "rarity": 1,
+      "moves_percent": -4,
+      "weight_grams": 30,
+      "install_seconds": 60,
+      "fabrication": 0,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_reinforced_fitting",
+    "name": {
+      "str": "precision reinforced fitting"
+    },
+    "description": "A salvaged or purpose-made precision reinforced fitting for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "65 g",
+    "volume": "70 ml",
+    "price": "75 USD",
+    "price_postapoc": "12 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "reinforcement",
+      "profiles": [
+        "sword",
+        "axe",
+        "spear",
+        "hammer",
+        "bat",
+        "mace",
+        "improvised_club"
+      ],
+      "rarity": 2,
+      "hit": 1,
+      "moves_percent": -2,
+      "weight_grams": 25,
+      "install_seconds": 90,
+      "fabrication": 1,
+      "tool_quality": "HAMMER"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_edge_polish",
+    "name": {
+      "str": "polished edge treatment"
+    },
+    "description": "A salvaged or purpose-made polished edge treatment for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "35 g",
+    "volume": "40 ml",
+    "price": "12 USD",
+    "price_postapoc": "2 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "edge_treatment",
+      "profiles": [
+        "sword",
+        "knife",
+        "axe"
+      ],
+      "rarity": 0,
+      "cut": 1,
+      "moves_percent": 1,
+      "install_seconds": 30,
+      "fabrication": 0,
+      "tool_quality": "FILE"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "imm_melee_precision_edge",
+    "name": {
+      "str": "precision edge treatment"
+    },
+    "description": "A salvaged or purpose-made precision edge treatment for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "category": "spare_parts",
+    "symbol": ";",
+    "color": "light_gray",
+    "material": [
+      "steel"
+    ],
+    "weight": "65 g",
+    "volume": "70 ml",
+    "price": "75 USD",
+    "price_postapoc": "12 USD",
+    "looks_like": "lc_steel_chunk",
+    "melee_attachment": {
+      "slot": "edge_treatment",
+      "profiles": [
+        "sword",
+        "knife",
+        "axe"
+      ],
+      "rarity": 2,
+      "cut": 2,
+      "stab": 1,
+      "moves_percent": 1,
+      "install_seconds": 90,
+      "fabrication": 1,
+      "tool_quality": "FILE"
+    }
+  }
+]

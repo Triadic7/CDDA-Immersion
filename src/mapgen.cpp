@@ -3060,7 +3060,7 @@ class jmapgen_loot : public jmapgen_piece
                 std::vector<item> spawn;
                 spawn.reserve( 20 );
                 isd->create( spawn, calendar::start_of_cataclysm,
-                             spawn_flags::use_spawn_rate );
+                             spawn_flags::use_spawn_rate | spawn_flags::natural_melee_attachments );
                 dat.m.spawn_items( tripoint_bub_ms( rng( x.val, x.valmax ), rng( y.val, y.valmax ),
                                                     dat.zlevel() + z.get() ), spawn );
             }
@@ -7421,7 +7421,7 @@ std::vector<item *> map::place_items(
                 }
             };
 
-            for( const item &itm : item_group::items_from( group_id, turn, spawn_flags::use_spawn_rate ) ) {
+            for( const item &itm : item_group::items_from( group_id, turn, spawn_flags::use_spawn_rate | spawn_flags::natural_melee_attachments ) ) {
                 const float item_cat_spawn_rate = std::max( 0.0f, item_category_spawn_rate( itm ) );
                 if( item_cat_spawn_rate == 0.0f ) {
                     continue;
@@ -7437,7 +7437,7 @@ std::vector<item *> map::place_items(
                     if( item_cat_spawn_rate > 1.0f ) {
                         // ...then create a list with items from the same item group and remove all items with differing category from that list
                         // so if the original item was e.g. from 'guns' category, the list will contain only items from the 'guns' category...
-                        Item_list extra_spawn = item_group::items_from( group_id, turn, spawn_flags::use_spawn_rate );
+                        Item_list extra_spawn = item_group::items_from( group_id, turn, spawn_flags::use_spawn_rate | spawn_flags::natural_melee_attachments );
                         extra_spawn.erase( std::remove_if( extra_spawn.begin(), extra_spawn.end(), [&itm]( item & it ) {
                             return it.get_category_of_contents() != itm.get_category_of_contents();
                         } ), extra_spawn.end() );
@@ -7477,7 +7477,7 @@ std::vector<item *> map::put_items_from_loc( const item_group_id &group_id,
         const time_point &turn )
 {
     const std::vector<item> items =
-        item_group::items_from( group_id, turn, spawn_flags::use_spawn_rate );
+        item_group::items_from( group_id, turn, spawn_flags::use_spawn_rate | spawn_flags::natural_melee_attachments );
     return spawn_items( p, items );
 }
 

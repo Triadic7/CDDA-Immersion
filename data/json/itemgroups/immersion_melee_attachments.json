@@ -1,0 +1,727 @@
+[
+  {
+    "type": "item_group",
+    "id": "imm_melee_parts_hardware_0",
+    "subtype": "distribution",
+    "items": [
+      [
+        "imm_melee_cloth_wrap",
+        100
+      ],
+      [
+        "imm_melee_tape_wrap",
+        100
+      ],
+      [
+        "imm_melee_cord_wrap",
+        100
+      ],
+      [
+        "imm_melee_leather_wrap",
+        100
+      ],
+      [
+        "imm_melee_rubber_grip",
+        100
+      ],
+      [
+        "imm_melee_hardwood_grip",
+        100
+      ],
+      [
+        "imm_melee_steel_end_cap",
+        100
+      ],
+      [
+        "imm_melee_retention_cap",
+        100
+      ],
+      [
+        "imm_melee_steel_band",
+        100
+      ],
+      [
+        "imm_melee_blunt_plate",
+        100
+      ],
+      [
+        "imm_melee_rounded_surface",
+        100
+      ],
+      [
+        "imm_melee_rough_surface",
+        100
+      ],
+      [
+        "imm_melee_cord_loop",
+        100
+      ],
+      [
+        "imm_melee_leather_loop",
+        100
+      ],
+      [
+        "imm_melee_cloth_strap",
+        100
+      ],
+      [
+        "imm_melee_reinforced_joint",
+        100
+      ],
+      [
+        "imm_melee_protective_collar",
+        100
+      ]
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "imm_melee_parts_hardware_1",
+    "subtype": "distribution",
+    "items": [
+      [
+        "imm_melee_padded_leather",
+        100
+      ],
+      [
+        "imm_melee_textured_rubber",
+        100
+      ],
+      [
+        "imm_melee_checkered_wood",
+        100
+      ],
+      [
+        "imm_melee_cork_grip",
+        100
+      ],
+      [
+        "imm_melee_flanged_cap",
+        100
+      ],
+      [
+        "imm_melee_low_profile_cap",
+        100
+      ],
+      [
+        "imm_melee_reinforced_collar",
+        100
+      ],
+      [
+        "imm_melee_stud_surface",
+        100
+      ],
+      [
+        "imm_melee_heavy_band",
+        100
+      ],
+      [
+        "imm_melee_metal_sleeve",
+        100
+      ],
+      [
+        "imm_melee_shank_support",
+        100
+      ],
+      [
+        "imm_melee_shock_pad",
+        100
+      ]
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "imm_melee_parts_hardware_2",
+    "subtype": "distribution",
+    "items": [
+      [
+        "imm_melee_polymer_grip",
+        100
+      ],
+      [
+        "imm_melee_spiked_end_cap",
+        100
+      ],
+      [
+        "imm_melee_spiked_surface",
+        100
+      ],
+      [
+        "imm_melee_quick_release",
+        100
+      ],
+      [
+        "imm_melee_reinforced_fitting",
+        100
+      ]
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "imm_melee_parts_hardware_3",
+    "subtype": "distribution",
+    "items": [
+      [
+        "imm_melee_ergonomic_grip",
+        100
+      ]
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "imm_melee_parts_hardware",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "group": "imm_melee_parts_hardware_0",
+        "prob": 70
+      },
+      {
+        "group": "imm_melee_parts_hardware_1",
+        "prob": 24
+      },
+      {
+        "group": "imm_melee_parts_hardware_2",
+        "prob": 5
+      },
+      {
+        "group": "imm_melee_parts_hardware_3",
+        "prob": 1
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "imm_melee_parts_hunting_0",
+    "subtype": "distribution",
+    "items": [
+      [
+        "imm_melee_cloth_wrap",
+        100
+      ],
+      [
+        "imm_melee_tape_wrap",
+        100
+      ],
+      [
+        "imm_melee_cord_wrap",
+        100
+      ],
+      [
+        "imm_melee_leather_wrap",
+        100
+      ],
+      [
+        "imm_melee_rubber_grip",
+        100
+      ],
+      [
+        "imm_melee_hardwood_grip",
+        100
+      ],
+      [
+        "imm_melee_steel_pommel",
+        100
+      ],
+      [
+        "imm_melee_rounded_pommel",
+        100
+      ],
+      [
+        "imm_melee_steel_end_cap",
+        100
+      ],
+      [
+        "imm_melee_retention_cap",
+        100
+      ],
+      [
+        "imm_melee_knife_service_blade",
+        100
+      ],
+      [
+        "imm_melee_hatchet_head",
+        100
+      ],
+      [
+        "imm_melee_service_spear_head",
+        100
+      ],
+      [
+        "imm_melee_cross_guard",
+        100
+      ],
+      [
+        "imm_melee_compact_guard",
+        100
+      ],
+      [
+        "imm_melee_wood_short_shaft",
+        100
+      ],
+      [
+        "imm_melee_wood_long_shaft",
+        100
+      ],
+      [
+        "imm_melee_cord_loop",
+        100
+      ],
+      [
+        "imm_melee_leather_loop",
+        100
+      ],
+      [
+        "imm_melee_cloth_strap",
+        100
+      ],
+      [
+        "imm_melee_reinforced_joint",
+        100
+      ],
+      [
+        "imm_melee_protective_collar",
+        100
+      ],
+      [
+        "imm_melee_edge_polish",
+        100
+      ]
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "imm_melee_parts_hunting_1",
+    "subtype": "distribution",
+    "items": [
+      [
+        "imm_melee_padded_leather",
+        100
+      ],
+      [
+        "imm_melee_textured_rubber",
+        100
+      ],
+      [
+        "imm_melee_checkered_wood",
+        100
+      ],
+      [
+        "imm_melee_cork_grip",
+        100
+      ],
+      [
+        "imm_melee_brass_pommel",
+        100
+      ],
+      [
+        "imm_melee_weighted_pommel",
+        100
+      ],
+      [
+        "imm_melee_flanged_cap",
+        100
+      ],
+      [
+        "imm_melee_low_profile_cap",
+        100
+      ],
+      [
+        "imm_melee_knife_broad_blade",
+        100
+      ],
+      [
+        "imm_melee_light_hatchet_head",
+        100
+      ],
+      [
+        "imm_melee_heavy_axe_head",
+        100
+      ],
+      [
+        "imm_melee_reinforced_guard",
+        100
+      ],
+      [
+        "imm_melee_knuckle_guard",
+        100
+      ],
+      [
+        "imm_melee_hardwood_short_shaft",
+        100
+      ],
+      [
+        "imm_melee_flex_short_shaft",
+        100
+      ],
+      [
+        "imm_melee_reinforced_long_shaft",
+        100
+      ],
+      [
+        "imm_melee_metal_sleeve",
+        100
+      ],
+      [
+        "imm_melee_shank_support",
+        100
+      ],
+      [
+        "imm_melee_shock_pad",
+        100
+      ]
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "imm_melee_parts_hunting_2",
+    "subtype": "distribution",
+    "items": [
+      [
+        "imm_melee_polymer_grip",
+        100
+      ],
+      [
+        "imm_melee_light_pommel",
+        100
+      ],
+      [
+        "imm_melee_spiked_end_cap",
+        100
+      ],
+      [
+        "imm_melee_precision_spear_head",
+        100
+      ],
+      [
+        "imm_melee_curved_guard",
+        100
+      ],
+      [
+        "imm_melee_low_profile_guard",
+        100
+      ],
+      [
+        "imm_melee_alloy_short_shaft",
+        100
+      ],
+      [
+        "imm_melee_fiberglass_long_shaft",
+        100
+      ],
+      [
+        "imm_melee_quick_release",
+        100
+      ],
+      [
+        "imm_melee_reinforced_fitting",
+        100
+      ],
+      [
+        "imm_melee_precision_edge",
+        100
+      ]
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "imm_melee_parts_hunting_3",
+    "subtype": "distribution",
+    "items": [
+      [
+        "imm_melee_ergonomic_grip",
+        100
+      ],
+      [
+        "imm_melee_knife_precision_blade",
+        100
+      ],
+      [
+        "imm_melee_precision_axe_head",
+        100
+      ],
+      [
+        "imm_melee_balanced_long_shaft",
+        100
+      ]
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "imm_melee_parts_hunting",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "group": "imm_melee_parts_hunting_0",
+        "prob": 70
+      },
+      {
+        "group": "imm_melee_parts_hunting_1",
+        "prob": 24
+      },
+      {
+        "group": "imm_melee_parts_hunting_2",
+        "prob": 5
+      },
+      {
+        "group": "imm_melee_parts_hunting_3",
+        "prob": 1
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "imm_melee_parts_blacksmith_0",
+    "subtype": "distribution",
+    "items": [
+      [
+        "imm_melee_steel_pommel",
+        100
+      ],
+      [
+        "imm_melee_rounded_pommel",
+        100
+      ],
+      [
+        "imm_melee_knife_service_blade",
+        100
+      ],
+      [
+        "imm_melee_straight_service_blade",
+        100
+      ],
+      [
+        "imm_melee_long_service_blade",
+        100
+      ],
+      [
+        "imm_melee_curved_service_blade",
+        100
+      ],
+      [
+        "imm_melee_long_curved_blade",
+        100
+      ],
+      [
+        "imm_melee_hatchet_head",
+        100
+      ],
+      [
+        "imm_melee_flat_hammer_head",
+        100
+      ],
+      [
+        "imm_melee_rounded_mace_head",
+        100
+      ],
+      [
+        "imm_melee_service_spear_head",
+        100
+      ],
+      [
+        "imm_melee_cross_guard",
+        100
+      ],
+      [
+        "imm_melee_compact_guard",
+        100
+      ],
+      [
+        "imm_melee_wood_short_shaft",
+        100
+      ],
+      [
+        "imm_melee_wood_long_shaft",
+        100
+      ],
+      [
+        "imm_melee_reinforced_joint",
+        100
+      ],
+      [
+        "imm_melee_protective_collar",
+        100
+      ],
+      [
+        "imm_melee_edge_polish",
+        100
+      ]
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "imm_melee_parts_blacksmith_1",
+    "subtype": "distribution",
+    "items": [
+      [
+        "imm_melee_brass_pommel",
+        100
+      ],
+      [
+        "imm_melee_weighted_pommel",
+        100
+      ],
+      [
+        "imm_melee_knife_broad_blade",
+        100
+      ],
+      [
+        "imm_melee_straight_thrust_blade",
+        100
+      ],
+      [
+        "imm_melee_curved_chopping_blade",
+        100
+      ],
+      [
+        "imm_melee_light_hatchet_head",
+        100
+      ],
+      [
+        "imm_melee_heavy_axe_head",
+        100
+      ],
+      [
+        "imm_melee_light_hammer_head",
+        100
+      ],
+      [
+        "imm_melee_heavy_hammer_head",
+        100
+      ],
+      [
+        "imm_melee_studded_mace_head",
+        100
+      ],
+      [
+        "imm_melee_reinforced_guard",
+        100
+      ],
+      [
+        "imm_melee_knuckle_guard",
+        100
+      ],
+      [
+        "imm_melee_hardwood_short_shaft",
+        100
+      ],
+      [
+        "imm_melee_flex_short_shaft",
+        100
+      ],
+      [
+        "imm_melee_reinforced_long_shaft",
+        100
+      ],
+      [
+        "imm_melee_metal_sleeve",
+        100
+      ],
+      [
+        "imm_melee_shank_support",
+        100
+      ],
+      [
+        "imm_melee_shock_pad",
+        100
+      ]
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "imm_melee_parts_blacksmith_2",
+    "subtype": "distribution",
+    "items": [
+      [
+        "imm_melee_light_pommel",
+        100
+      ],
+      [
+        "imm_melee_long_balanced_blade",
+        100
+      ],
+      [
+        "imm_melee_long_curved_precision",
+        100
+      ],
+      [
+        "imm_melee_flanged_mace_head",
+        100
+      ],
+      [
+        "imm_melee_precision_spear_head",
+        100
+      ],
+      [
+        "imm_melee_curved_guard",
+        100
+      ],
+      [
+        "imm_melee_low_profile_guard",
+        100
+      ],
+      [
+        "imm_melee_alloy_short_shaft",
+        100
+      ],
+      [
+        "imm_melee_fiberglass_long_shaft",
+        100
+      ],
+      [
+        "imm_melee_reinforced_fitting",
+        100
+      ],
+      [
+        "imm_melee_precision_edge",
+        100
+      ]
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "imm_melee_parts_blacksmith_3",
+    "subtype": "distribution",
+    "items": [
+      [
+        "imm_melee_knife_precision_blade",
+        100
+      ],
+      [
+        "imm_melee_straight_precision_blade",
+        100
+      ],
+      [
+        "imm_melee_precision_axe_head",
+        100
+      ],
+      [
+        "imm_melee_balanced_long_shaft",
+        100
+      ]
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "imm_melee_parts_blacksmith",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "group": "imm_melee_parts_blacksmith_0",
+        "prob": 70
+      },
+      {
+        "group": "imm_melee_parts_blacksmith_1",
+        "prob": 24
+      },
+      {
+        "group": "imm_melee_parts_blacksmith_2",
+        "prob": 5
+      },
+      {
+        "group": "imm_melee_parts_blacksmith_3",
+        "prob": 1
+      }
+    ]
+  }
+]

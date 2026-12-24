@@ -320,6 +320,8 @@
   },
   {
     "id": "bronze_axe",
+    "melee_attachment_profile": "axe",
+    "melee_attachment_tags": ["shaft_long", "axe_head_large"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "name": { "str": "bronze axe" },
@@ -342,6 +344,8 @@
   {
     "type": "ITEM",
     "id": "hatchet",
+    "melee_attachment_profile": "axe",
+    "melee_attachment_tags": ["shaft_short", "axe_head_small"],
     "symbol": ";",
     "color": "light_gray",
     "name": { "str": "hatchet" },
@@ -548,6 +552,8 @@
   },
   {
     "id": "hand_axe",
+    "melee_attachment_profile": "axe",
+    "melee_attachment_tags": ["shaft_long", "axe_head_large"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "name": { "str": "stone axe head" },
@@ -566,6 +572,8 @@
   },
   {
     "id": "makeshift_axe",
+    "melee_attachment_profile": "axe",
+    "melee_attachment_tags": ["shaft_long", "axe_head_large"],
     "copy-from": "hand_axe",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
@@ -596,6 +604,8 @@
   },
   {
     "id": "primitive_axe",
+    "melee_attachment_profile": "axe",
+    "melee_attachment_tags": ["shaft_long", "axe_head_large"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "name": { "str": "stone axe" },
