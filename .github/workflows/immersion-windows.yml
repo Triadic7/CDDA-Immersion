@@ -57,6 +57,26 @@ jobs:
             "Immersion commit: $env:GITHUB_SHA"
             "Commit URL: $env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/commit/$env:GITHUB_SHA"
           ) | Set-Content -Encoding utf8 VERSION.txt
+      - name: Prefetch pinned PDCurses archive with verified SHA512
+        shell: pwsh
+        run: |
+          $downloads = Join-Path '${{ runner.workspace }}\b\vcpkg' 'downloads'
+          New-Item -ItemType Directory -Force -Path $downloads | Out-Null
+          $archive = Join-Path $downloads 'wmcbrine-PDCurses-3.9.tar.gz'
+          $expected = '4fd7c1221c5f34d94069a563dda7a796653148d903bc9023afe134b0f13bdc8b5d30000dfc80ab800e46e58b395ac2fb494d1316b80914998de5bacf0d7f3558'
+          $urls = @('https://codeload.github.com/wmcbrine/PDCurses/tar.gz/refs/tags/3.9', 'https://github.com/wmcbrine/PDCurses/archive/3.9.tar.gz')
+          foreach ($url in $urls) {
+            if ((Test-Path $archive) -and ((Get-FileHash $archive -Algorithm SHA512).Hash -eq $expected)) { break }
+            Remove-Item $archive -ErrorAction SilentlyContinue
+            try {
+              Invoke-WebRequest -Uri $url -OutFile $archive -TimeoutSec 120 -ErrorAction Stop
+            } catch { Write-Warning $_ }
+          }
+          if (!(Test-Path $archive) -or ((Get-FileHash $archive -Algorithm SHA512).Hash -ne $expected)) {
+            Remove-Item $archive -ErrorAction SilentlyContinue
+            throw 'Pinned PDCurses archive could not be downloaded or verified'
+          }
+          "VCPKG_DOWNLOADS=$downloads" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
       - name: Build game and companion tools
         shell: pwsh
         run: |
