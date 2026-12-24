@@ -1191,7 +1191,10 @@ struct mongroup_bin_eq {
                a.interest == b.interest &&
                a.dying == b.dying &&
                a.horde == b.horde &&
-               a.behaviour == b.behaviour;
+               a.behaviour == b.behaviour &&
+               a.immersion_due_turn == b.immersion_due_turn &&
+               a.immersion_siege_until == b.immersion_siege_until &&
+               a.immersion_siege_target == b.immersion_siege_target;
     }
 };
 
@@ -1205,6 +1208,9 @@ struct mongroup_hash {
         cata::hash_combine( ret, mg.dying );
         cata::hash_combine( ret, mg.horde );
         cata::hash_combine( ret, mg.behaviour );
+        cata::hash_combine( ret, mg.immersion_due_turn );
+        cata::hash_combine( ret, mg.immersion_siege_until );
+        cata::hash_combine( ret, mg.immersion_siege_target );
         return ret;
     }
 };
@@ -1478,6 +1484,9 @@ void mongroup::io( Archive &archive )
     archive.io( "nemesis_target", nemesis_target, point_abs_sm::zero );
     archive.io( "interest", interest, 0 );
     archive.io( "horde_behaviour", behaviour, horde_behaviour::none );
+    archive.io( "immersion_due_turn", immersion_due_turn, 0 );
+    archive.io( "immersion_siege_until", immersion_siege_until, 0 );
+    archive.io( "immersion_siege_target", immersion_siege_target, point_abs_sm::zero );
     archive.io( "monsters", monsters, io::empty_default_tag() );
 }
 

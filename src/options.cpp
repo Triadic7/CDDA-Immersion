@@ -2783,6 +2783,17 @@ void options_manager::add_options_world_default()
          to_translation( "Enable bounded off-screen travel and scavenging for new independent NPCs. "
                          "Does not increase NPC spawning or simulate distant combat." ), false, COPT_NO_HIDE );
 
+    add( "IMM_HORDE_MIGRATION", "world_default", to_translation( "Persistent migrating hordes (Immersion)" ),
+         to_translation( "With Living World and wandering hordes enabled, move existing distant zombie groups "
+                         "in bounded steps instead of spawning additional hordes." ), true, COPT_NO_HIDE );
+    add( "IMM_DYNAMIC_SETTLEMENTS", "world_default", to_translation( "Dynamic settlements (Immersion)" ),
+         to_translation( "With Living World enabled, track real camp residents and independent survivor shelters." ),
+         true, COPT_NO_HIDE );
+    add( "IMM_LONG_SIEGE", "world_default", to_translation( "Population-scaled sieges (Immersion)" ),
+         to_translation( "With Living World, migration and settlements enabled, nearby existing hordes "
+                         "may converge on large communities. Replaces the Long Siege mod's periodic spawn checks." ),
+         true, COPT_NO_HIDE );
+
     add( "NPC_SPAWNTIME", "world_default", translation(), translation(), 0.0, 100.0, 4.0, 0.01,
          COPT_ALWAYS_HIDE
        );

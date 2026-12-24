@@ -2,6 +2,7 @@
 #ifndef CATA_SRC_MONGROUP_H
 #define CATA_SRC_MONGROUP_H
 
+#include <cstddef>
 #include <map>
 #include <set>
 #include <string>
@@ -158,6 +159,14 @@ struct mongroup {
         last
     };
     horde_behaviour behaviour = horde_behaviour::none;
+
+    // Additional metadata only. Actual members remain exclusively in population or monsters.
+    int immersion_due_turn = 0;
+    int immersion_siege_until = 0;
+    point_abs_sm immersion_siege_target = point_abs_sm::zero;
+    bool immersion_migrates() const;
+    bool immersion_siege_active( time_point now ) const;
+    size_t immersion_member_count() const;
 
     mongroup( const mongroup_id &ptype, const tripoint_abs_sm &ppos,
               unsigned int ppop )

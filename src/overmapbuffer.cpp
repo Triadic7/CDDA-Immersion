@@ -25,6 +25,8 @@
 #include "cuboid_rectangle.h"
 #include "debug.h"
 #include "filesystem.h"
+#include "faction.h"
+#include "messages.h"
 #include "game.h"
 #include "line.h"
 #include "item.h"
@@ -105,6 +107,7 @@ overmap &overmapbuffer::get( const point_abs_om &p )
 
     // That constructor loads an existing overmap or creates a new one.
     overmap &new_om = *( overmaps[ p ] = std::make_unique<overmap>( p ) );
+    immersion_loaded_regions.insert( p );
     overmap_count++;
     new_om.populate();
     // Note: fix_mongroups might load other overmaps, so overmaps.back() is not
@@ -125,6 +128,7 @@ void overmapbuffer::create_custom_overmap( const point_abs_om &p, overmap_specia
         }
     }
     overmap &new_om = *( overmaps[ p ] = std::make_unique<overmap>( p ) );
+    immersion_loaded_regions.insert( p );
     overmap_count++;
     new_om.populate( specials );
 }
@@ -248,6 +252,11 @@ void overmapbuffer::save()
 
 void overmapbuffer::reset()
 {
+    immersion_loaded_regions.clear();
+    immersion_region_cursor.reset();
+    immersion_group_cursor.clear();
+    immersion_group_offset.clear();
+    immersion_census_due.clear();
     overmaps.clear();
     last_requested_overmap = nullptr;
 }
@@ -258,6 +267,17 @@ void overmapbuffer::clear()
     immersion_due.clear();
     immersion_sites.clear();
     immersion_regions.clear();
+    immersion_settlements.clear();
+    immersion_loaded_regions.clear();
+    immersion_region_cursor.reset();
+    immersion_group_cursor.clear();
+    immersion_group_offset.clear();
+    immersion_census_due.clear();
+    immersion_spawn_window = calendar::before_time_starts;
+    immersion_spawned = 0;
+    immersion_spawn_limit = 40;
+    immersion_noise.clear();
+    immersion_noise_since = calendar::turn_zero;
     overmaps.clear();
     known_non_existing.clear();
     placed_unique_specials.clear();
@@ -610,6 +630,16 @@ std::string overmapbuffer::get_vehicle_tile_id( const tripoint_abs_omt &omt )
 
 void overmapbuffer::signal_hordes( const tripoint_abs_sm &center, const int sig_power )
 {
+    // Record sustained local noise, never a world-wide player heat map. Cap both
+    // distinct cells and per-cell intensity between settlement censuses.
+    if( get_option<bool>( "IMM_LIVING_WORLD" ) && get_option<bool>( "IMM_DYNAMIC_SETTLEMENTS" ) &&
+        sig_power >= 15 && center.z() == 0 ) {
+        const tripoint_abs_omt pos = project_to<coords::omt>( center );
+        if( immersion_noise.size() < 1024 || immersion_noise.count( pos ) != 0 ) {
+            int &noise = immersion_noise[pos];
+            noise = std::min( 100, noise + std::min( 5, sig_power / 15 ) );
+        }
+    }
     const int radius = sig_power;
     for( overmap *&om : get_overmaps_near( center, radius ) ) {
         const point_abs_sm abs_pos_om = project_to<coords::sm>( om->pos() );
@@ -2154,6 +2184,7 @@ void overmapbuffer::advance_immersion_world( time_point now, const tripoint_abs_
     if( !get_option<bool>( "IMM_LIVING_WORLD" ) ) {
         return;
     }
+    advance_immersion_regions( now, player );
     // Oldest due first, with a fixed work budget and no repeated processing of
     // the same NPC in a single slice. Overdue work stays in the ordered queue.
     std::vector<character_id> work;
@@ -2182,7 +2213,9 @@ void overmapbuffer::advance_immersion_world( time_point now, const tripoint_abs_
             continue;
         } else if( who->is_active() || immersion_near_player( who->pos_abs_omt(), player ) ) {
             rec.position = who->pos_abs_omt();
-            rec.home = rec.position;
+            if( immersion_sites.count( rec.home ) == 0 ) {
+                rec.home = rec.position;
+            }
             rec.route.clear();
             rec.phase = 0;
             rec.due = now + 30_minutes;
@@ -2195,11 +2228,38 @@ void overmapbuffer::advance_immersion_world( time_point now, const tripoint_abs_
             }
             who->mission = NPC_MISSION_TRAVELLING;
             who->omt_path.clear();
+            const auto shelter_threat = immersion_settlements.find( rec.home );
+            if( get_option<bool>( "IMM_DYNAMIC_SETTLEMENTS" ) &&
+                shelter_threat != immersion_settlements.end() && shelter_threat->second.kind == 1 &&
+                shelter_threat->second.evacuate_until > now ) {
+                auto escape = immersion_find_route( rec.position, player, shelter_threat->second.evacuation_target );
+                if( !escape.empty() ) {
+                    rec.home = escape.front();
+                    rec.route = std::move( escape );
+                    rec.phase = 3;
+                    rec.due = now + 30_minutes;
+                    who->goal = rec.route.front();
+                    immersion_due.emplace( rec.due, id );
+                    continue;
+                }
+            }
             if( rec.phase == 0 ) {
-                rec.home = rec.position;
-                rec.route = immersion_find_route( rec.position, player, std::nullopt );
-                rec.phase = rec.route.empty() ? 0 : 1;
-                rec.due += rec.route.empty() ? 6_hours : 30_minutes;
+                // Independent survivors can converge on a real, already established
+                // shelter. No recruitment into player camps or authored settlements.
+                const auto shelter = immersion_shelter_near( id, rec.position, player );
+                if( shelter && *shelter != rec.home && *shelter != rec.position ) {
+                    rec.route = immersion_find_route( rec.position, player, *shelter );
+                    if( !rec.route.empty() ) {
+                        rec.home = *shelter;
+                        rec.phase = 3;
+                        rec.due += 30_minutes;
+                    }
+                }
+                if( rec.phase == 0 ) {
+                    rec.route = immersion_find_route( rec.position, player, std::nullopt );
+                    rec.phase = rec.route.empty() ? 0 : 1;
+                    rec.due += rec.route.empty() ? 6_hours : 30_minutes;
+                }
             } else if( rec.phase == 2 ) {
                 const auto om_it = overmaps.find( project_to<coords::om>( rec.position.xy() ) );
                 const point_om_omt local = project_remain<coords::om>( rec.position.xy() ).remainder;
@@ -2212,6 +2272,11 @@ void overmapbuffer::advance_immersion_world( time_point now, const tripoint_abs_
                         ++rec.trips;
                     }
                     immersion_count( rec.position, false );
+                    if( get_option<bool>( "IMM_DYNAMIC_SETTLEMENTS" ) &&
+                        immersion_sites.count( rec.home ) == 0 ) {
+                        // The first successfully visited ordinary site becomes a home.
+                        rec.home = rec.position;
+                    }
                 }
                 rec.route = immersion_find_route( rec.position, player, rec.home );
                 rec.phase = rec.route.empty() ? 0 : 3;
@@ -2231,7 +2296,10 @@ void overmapbuffer::advance_immersion_world( time_point now, const tripoint_abs_
                     rec.phase = 0;
                     rec.due = now + 2_hours;
                 } else {
-                    who->spawn_at_precise( project_to<coords::ms>( next ) + point_rel_ms( SEEX, SEEY ) );
+                    // Spread inhabitants of the same shelter across distinct squares.
+                    const int offset = id.get_value() % 8;
+                    who->spawn_at_precise( project_to<coords::ms>( next ) +
+                                           point_rel_ms( SEEX - 4 + offset, SEEY - 4 + offset ) );
                     rec.position = next;
                     rec.route.pop_back();
                     if( rec.route.empty() ) {
@@ -2308,7 +2376,7 @@ void overmapbuffer::reconcile_immersion_site( map &here, const tripoint_abs_omt 
 void overmapbuffer::serialize_immersion_world( JsonOut &json ) const
 {
     json.start_object();
-    json.member( "version", 1 );
+    json.member( "version", 2 );
     json.member( "actors" );
     json.start_array();
     for( const auto &entry : immersion_actors ) {
@@ -2346,6 +2414,30 @@ void overmapbuffer::serialize_immersion_world( JsonOut &json ) const
         json.end_object();
     }
     json.end_array();
+    json.member( "settlements" );
+    json.start_array();
+    for( const auto &entry : immersion_settlements ) {
+        const immersion_settlement &r = entry.second;
+        json.start_object();
+        json.member( "position", entry.first );
+        json.member( "kind", r.kind );
+        json.member( "residents", r.residents );
+        json.member( "footprint", r.footprint );
+        json.member( "defenses", r.defenses );
+        json.member( "activity", r.activity );
+        json.member( "pressure", r.pressure );
+        json.member( "desired", r.desired );
+        json.member( "dispatched", r.dispatched );
+        json.member( "sieges", r.sieges );
+        json.member( "warned", r.warned );
+        json.member( "census", r.census );
+        json.member( "next_siege", r.next_siege );
+        json.member( "mobilize_until", r.mobilize_until );
+        json.member( "evacuate_until", r.evacuate_until );
+        json.member( "evacuation_target", r.evacuation_target );
+        json.end_object();
+    }
+    json.end_array();
     json.end_object();
 }
 
@@ -2355,8 +2447,11 @@ void overmapbuffer::deserialize_immersion_world( const JsonValue &value )
     immersion_due.clear();
     immersion_sites.clear();
     immersion_regions.clear();
+    immersion_settlements.clear();
     const JsonObject data = value;
-    if( data.get_int( "version" ) != 1 ) {
+    data.allow_omitted_members();
+    const int version = data.get_int( "version" );
+    if( version != 1 && version != 2 ) {
         data.throw_error( "Unsupported Immersion world simulation save version" );
     }
     for( JsonObject row : data.get_array( "actors" ) ) {
@@ -2402,5 +2497,525 @@ void overmapbuffer::deserialize_immersion_world( const JsonValue &value )
         row.read( "position", pos );
         immersion_regions.emplace( pos, immersion_region{ std::max( 0, row.get_int( "trips", 0 ) ),
                                    std::max( 0, row.get_int( "items", 0 ) ) } );
+    }
+    if( version >= 2 && data.has_member( "settlements" ) ) {
+        for( JsonObject row : data.get_array( "settlements" ) ) {
+            if( immersion_settlements.size() >= immersion_settlement_cap ) {
+                break;
+            }
+            tripoint_abs_omt pos;
+            row.read( "position", pos );
+            immersion_settlement r;
+            r.kind = row.get_int( "kind" );
+            r.residents = std::clamp( row.get_int( "residents", 0 ), 0, 512 );
+            r.footprint = std::clamp( row.get_int( "footprint", 1 ), 1, 100 );
+            r.defenses = std::clamp( row.get_int( "defenses", 0 ), 0, 100 );
+            r.activity = std::clamp( row.get_int( "activity", 0 ), 0, 200 );
+            r.pressure = std::clamp( row.get_int( "pressure", 0 ), 0, 100 );
+            r.desired = std::clamp( row.get_int( "desired", 0 ), 0, 600 );
+            r.dispatched = std::clamp( row.get_int( "dispatched", 0 ), 0, 600 );
+            r.sieges = std::max( 0, row.get_int( "sieges", 0 ) );
+            r.warned = row.get_bool( "warned", false );
+            row.read( "census", r.census );
+            row.read( "next_siege", r.next_siege );
+            row.read( "mobilize_until", r.mobilize_until );
+            row.read( "evacuate_until", r.evacuate_until );
+            row.read( "evacuation_target", r.evacuation_target );
+            if( pos.z() == 0 && r.kind >= 0 && r.kind <= 2 ) {
+                immersion_settlements.emplace( pos, r );
+            }
+        }
+    }
+}
+
+
+int overmapbuffer::immersion_siege_demand( int residents, int footprint, int activity )
+{
+    const int community = std::clamp( residents, 0, 512 ) * 2 +
+                          std::clamp( footprint, 1, 100 );
+    return std::clamp( community * ( 50 + std::clamp( activity, 0, 200 ) ) / 100, 5, 600 );
+}
+
+bool overmapbuffer::immersion_siege_enabled() const
+{
+    return get_option<bool>( "IMM_LIVING_WORLD" ) && get_option<bool>( "IMM_HORDE_MIGRATION" ) &&
+           get_option<bool>( "WANDER_SPAWNS" ) && get_option<bool>( "IMM_DYNAMIC_SETTLEMENTS" ) &&
+           get_option<bool>( "IMM_LONG_SIEGE" );
+}
+
+bool overmapbuffer::immersion_can_materialize( time_point now )
+{
+    if( immersion_spawn_window == calendar::before_time_starts || now < immersion_spawn_window ||
+        now - immersion_spawn_window >= 150_seconds ) {
+        immersion_spawn_window = now;
+        immersion_spawned = 0;
+        // Count only once per wave window, with early exit even on crowded maps.
+        int active = 0;
+        for( monster &mon : g->all_monsters() ) {
+            if( !mon.is_dead_state() && ++active >= 80 ) {
+                break;
+            }
+        }
+        immersion_spawn_limit = std::clamp( 80 - active, 0, 40 );
+    }
+    return immersion_spawned < immersion_spawn_limit;
+}
+
+void overmapbuffer::immersion_materialized()
+{
+    ++immersion_spawned;
+}
+
+bool overmapbuffer::immersion_split_population( mongroup &group, unsigned int batch )
+{
+    if( !group.monsters.empty() || group.population <= batch ) {
+        return true;
+    }
+    const auto it = overmaps.find( project_to<coords::om>( group.abs_pos.xy() ) );
+    if( it == overmaps.end() ) {
+        return false;
+    }
+    mongroup remaining = group;
+    remaining.population -= batch;
+    group.population = batch;
+    it->second->zg.emplace( remaining.rel_pos(), std::move( remaining ) );
+    return true;
+}
+
+std::optional<tripoint_abs_omt> overmapbuffer::immersion_shelter_near( character_id id,
+        const tripoint_abs_omt &from, const tripoint_abs_omt &player ) const
+{
+    if( !get_option<bool>( "IMM_DYNAMIC_SETTLEMENTS" ) ) {
+        return std::nullopt;
+    }
+    const auto actor = immersion_actors.find( id );
+    if( actor == immersion_actors.end() ) {
+        return std::nullopt;
+    }
+    const auto home = immersion_settlements.find( actor->second.home );
+    const int own_size = home == immersion_settlements.end() ? 0 : home->second.residents;
+    std::optional<tripoint_abs_omt> best;
+    int best_size = own_size;
+    for( const auto &entry : immersion_settlements ) {
+        const auto &r = entry.second;
+        if( r.kind != 1 || r.residents <= best_size || r.residents >= 40 || r.evacuate_until > calendar::turn || rl_dist( from.xy(), entry.first.xy() ) > 6 ||
+            project_to<coords::om>( from.xy() ) != project_to<coords::om>( entry.first.xy() ) ||
+            immersion_near_player( entry.first, player ) ) {
+            continue;
+        }
+        best = entry.first;
+        best_size = r.residents;
+    }
+    return best;
+}
+
+void overmapbuffer::immersion_census( overmap &om, time_point now )
+{
+    struct snapshot {
+        int kind = 0;
+        int residents = 0;
+        int footprint = 1;
+        int defenses = 0;
+        int supplies = 0; // readiness proxy only
+    };
+    std::map<tripoint_abs_omt, snapshot> observed;
+    size_t camps_checked = 0;
+    for( basecamp &camp : om.camps ) {
+        if( ++camps_checked > 64 ) {
+            break;
+        }
+        const tripoint_abs_omt pos = camp.camp_omt_pos();
+        if( pos.z() != 0 ) {
+            continue;
+        }
+        snapshot &s = observed[pos];
+        s.footprint = 1 + static_cast<int>( std::min<size_t>( 30, camp.directions.size() ) );
+        s.defenses = static_cast<int>( std::min<size_t>( 50, camp.fortifications.size() ) ) * 2;
+        if( const faction *fac = g->faction_manager_ptr->get( camp.get_owner(), false ) ) {
+            // Faction food is shared, so use it only as a coarse readiness signal.
+            s.supplies = fac->consumes_food ? std::clamp<int>( fac->food_supply().kcal() / 2500, 0, 10000 ) : 10000;
+        }
+    }
+
+    // Refugee hubs are protected authored sites. Their actual loaded NPCs are
+    // counted, but strategic activity also reflects their existing infrastructure.
+    for( const auto &entry : immersion_settlements ) {
+        if( entry.second.kind == 2 && project_to<coords::om>( entry.first.xy() ) == om.pos() ) {
+            snapshot &s = observed[entry.first];
+            s.kind = 2;
+            s.footprint = 15;
+            s.defenses = 60;
+            s.supplies = 10000;
+        }
+    }
+    if( immersion_census_due.count( om.pos() ) == 0 ) {
+        size_t placements = 0;
+        for( const auto &entry : om.overmap_special_placements ) {
+            if( ++placements > 4096 ) {
+                break;
+            }
+            if( entry.first.z() == 0 && om.ter( entry.first )->get_type_id().str() == "evac_center_13" ) {
+                const tripoint_abs_omt pos = project_combine( om.pos(), entry.first );
+                snapshot &s = observed[pos];
+                s.kind = 2;
+                s.footprint = 15;
+                s.defenses = 60;
+                s.supplies = 10000;
+            }
+        }
+    }
+
+    // Only actual enrolled NPCs may establish an independent shelter. Their
+    // existing identities/positions are never duplicated or assigned to players.
+    for( const auto &entry : immersion_actors ) {
+        const immersion_scavenger &r = entry.second;
+        if( project_to<coords::om>( r.home.xy() ) != om.pos() || r.home.z() != 0 ||
+            immersion_sites.count( r.home ) == 0 || om.find_camp( r.home.xy() ) ) {
+            continue;
+        }
+        const shared_ptr_fast<npc> who = immersion_find_actor( entry.first, r.position );
+        if( !who || !immersion_independent( *who ) ) {
+            continue;
+        }
+        if( r.trips == 0 && r.phase == 3 && r.home != r.position ) {
+            continue; // travelling to a new home, not there yet
+        }
+        if( observed.count( r.home ) && observed.at( r.home ).kind != 1 ) {
+            continue;
+        }
+        snapshot &s = observed[r.home];
+        s.kind = 1;
+        ++s.residents;
+        s.supplies += std::min( 10, r.items );
+    }
+    size_t npcs_checked = 0;
+    for( const auto &who : om.get_npcs() ) {
+        if( ++npcs_checked > 512 ) {
+            break;
+        }
+        if( !who || who->is_dead_state() || who->marked_for_death || who->is_hallucination() ) {
+            continue;
+        }
+        if( who->assigned_camp ) {
+            auto camp = observed.find( *who->assigned_camp );
+            if( camp != observed.end() && camp->second.kind == 0 ) {
+                ++camp->second.residents;
+            }
+            continue;
+        }
+        for( auto &entry : observed ) {
+            if( entry.second.kind == 2 && rl_dist( who->pos_abs_omt().xy(), entry.first.xy() ) <= 6 ) {
+                ++entry.second.residents;
+                break;
+            }
+        }
+    }
+
+    // Remove abandoned shelters/camps only when their owning region is observed.
+    // Pending hordes are not deleted; they simply expire and resume wandering.
+    for( auto it = immersion_settlements.begin(); it != immersion_settlements.end(); ) {
+        if( project_to<coords::om>( it->first.xy() ) == om.pos() &&
+            !observed.count( it->first ) && camps_checked <= 64 && npcs_checked <= 512 ) {
+            it = immersion_settlements.erase( it );
+        } else {
+            ++it;
+        }
+    }
+    for( const auto &entry : observed ) {
+        const tripoint_abs_omt &pos = entry.first;
+        const snapshot &s = entry.second;
+        if( immersion_settlements.size() >= immersion_settlement_cap &&
+            immersion_settlements.count( pos ) == 0 ) {
+            continue;
+        }
+        immersion_settlement &r = immersion_settlements[pos];
+        r.kind = s.kind;
+        r.residents = std::min( 512, s.residents );
+        r.footprint = s.footprint;
+        r.defenses = s.defenses;
+        int noise = 0;
+        for( int x = -3; x <= 3; ++x ) {
+            for( int y = -3; y <= 3; ++y ) {
+                auto n = immersion_noise.find( pos + point_rel_omt( x, y ) );
+                if( n != immersion_noise.end() ) {
+                    noise = std::min( 100, noise + n->second );
+                    immersion_noise.erase( n );
+                }
+            }
+        }
+        const int raw_activity = std::clamp( r.residents * 3 + r.footprint * 4 + noise, 0, 200 );
+        const int raw_pressure = r.residents == 0 ? 0 :
+                                 std::clamp( 100 - 30 * s.supplies / r.residents - r.defenses / 2, 0, 100 );
+        r.activity = ( r.activity * 2 + raw_activity ) / 3;
+        r.pressure = ( r.pressure * 2 + raw_pressure ) / 3;
+        r.census = now;
+        // Never target empty camps or solitary shelters. Hubs represent real
+        // infrastructure, even if not all their scripted NPCs have materialized.
+        const bool eligible = r.kind == 2 || r.residents >= 2;
+        if( !immersion_siege_enabled() || !eligible ) {
+            r.mobilize_until = calendar::turn_zero;
+            r.desired = 0;
+            continue;
+        }
+        if( r.mobilize_until > now ) {
+            continue;
+        }
+        const time_duration grace = r.kind == 2 ? 20_days : 12_days;
+        if( now - calendar::start_of_cataclysm < grace || now < r.next_siege ) {
+            continue;
+        }
+        // A six-hour census is not an attack roll per turn. Population, size,
+        // sustained noise and actual nearby hordes determine the event.
+        r.desired = immersion_siege_demand( r.residents, r.footprint, r.activity );
+        const int chance = std::clamp( 32 - r.desired / 10, 4, 32 );
+        r.next_siege = now + 1_days;
+        if( !one_in( chance ) ) {
+            continue;
+        }
+        r.dispatched = 0;
+        r.warned = false;
+        r.mobilize_until = now + 2_days;
+        // Cooldown is committed on the first actual dispatched group, not a roll.
+    }
+}
+
+void overmapbuffer::immersion_route_horde( mongroup &group, time_point now )
+{
+    if( !immersion_siege_enabled() || group.immersion_siege_active( now ) ) {
+        return;
+    }
+    const size_t members = group.immersion_member_count();
+    if( members == 0 || members > 600 ) {
+        return;
+    }
+    // Choose one reachable nearby settlement. Never reserve the same group twice;
+    // the tag and target persist with the actual group, not in a synthetic army.
+    auto chosen = immersion_settlements.end();
+    int nearest = 61;
+    for( auto it = immersion_settlements.begin(); it != immersion_settlements.end(); ++it ) {
+        const immersion_settlement &r = it->second;
+        if( r.mobilize_until <= now || r.desired <= r.dispatched ||
+            members > static_cast<size_t>( r.desired - r.dispatched ) ||
+            now - r.census > 1_days ) {
+            continue;
+        }
+        const point_abs_sm center = project_to<coords::sm>( it->first.xy() );
+        const int distance = rl_dist( center, group.abs_pos.xy() );
+        if( distance < nearest && distance >= 4 ) {
+            nearest = distance;
+            chosen = it;
+        }
+    }
+    if( chosen == immersion_settlements.end() ) {
+        return;
+    }
+    immersion_settlement &r = chosen->second;
+    const point_abs_sm center = project_to<coords::sm>( chosen->first.xy() );
+    const point_rel_sm delta = group.abs_pos.xy() - center;
+    const int perimeter = r.kind == 2 ? 12 : 4;
+    // Refugee centers are not directly targeted; hordes approach the outside.
+    point_abs_sm destination = center;
+    if( r.kind == 2 ) {
+        if( std::abs( delta.x() ) >= std::abs( delta.y() ) ) {
+            destination += point_rel_sm( delta.x() >= 0 ? perimeter : -perimeter, 0 );
+        } else {
+            destination += point_rel_sm( 0, delta.y() >= 0 ? perimeter : -perimeter );
+        }
+    }
+    const auto om = overmaps.find( project_to<coords::om>( destination ) );
+    if( om == overmaps.end() ) {
+        return;
+    }
+    const point_om_omt local = project_remain<coords::om>( project_to<coords::omt>( destination ) ).remainder;
+    if( is_water_body( om->second->ter( { local, 0 } ) ) ) {
+        return;
+    }
+    group.immersion_siege_target = destination;
+    group.immersion_siege_until = to_turn<int>( r.mobilize_until + 2_days );
+    group.set_target( destination );
+    group.set_interest( 100 );
+    if( r.dispatched == 0 ) {
+        if( r.sieges < std::numeric_limits<int>::max() ) {
+            ++r.sieges;
+        }
+        r.next_siege = now + ( r.kind == 2 ? 21_days : r.desired >= 100 ? 18_days : 10_days );
+    }
+    r.dispatched += static_cast<int>( members );
+}
+
+void overmapbuffer::advance_immersion_regions( time_point now, const tripoint_abs_omt &player )
+{
+    const bool migration = get_option<bool>( "IMM_HORDE_MIGRATION" ) &&
+                           get_option<bool>( "WANDER_SPAWNS" );
+    const bool settlements = get_option<bool>( "IMM_DYNAMIC_SETTLEMENTS" );
+    if( ( !migration && !settlements ) || immersion_loaded_regions.empty() ) {
+        return;
+    }
+    if( now - immersion_noise_since >= 1_days ) {
+        immersion_noise.clear();
+        immersion_noise_since = now;
+    }
+    // One already-loaded region per slice, with ordered round-robin selection.
+    auto region = immersion_region_cursor ? immersion_loaded_regions.upper_bound( *immersion_region_cursor ) :
+                  immersion_loaded_regions.begin();
+    if( region == immersion_loaded_regions.end() ) {
+        region = immersion_loaded_regions.begin();
+    }
+    immersion_region_cursor = *region;
+    auto loaded = overmaps.find( *region );
+    if( loaded == overmaps.end() ) {
+        return;
+    }
+    overmap &om = *loaded->second;
+    if( settlements && ( !immersion_census_due.count( *region ) ||
+                         immersion_census_due.at( *region ) <= now ) ) {
+        immersion_census( om, now );
+        immersion_census_due[*region] = now + 6_hours;
+    }
+    // Only warn when the player is near the settlement and at least one real
+    // group has been dispatched. No world-wide alerts or invented enemies.
+    if( immersion_siege_enabled() ) {
+        for( auto &entry : immersion_settlements ) {
+            immersion_settlement &r = entry.second;
+            if( r.dispatched > 0 && !r.warned && r.mobilize_until + 2_days > now &&
+                rl_dist( player.xy(), entry.first.xy() ) <= 3 ) {
+                add_msg( m_warning, _( "The settlement's activity has drawn infected from the surrounding area." ) );
+                r.warned = true;
+            }
+        }
+    }
+    if( !migration ) {
+        return;
+    }
+    const point_abs_sm player_sm = project_to<coords::sm>( player.xy() );
+    auto it = om.zg.begin();
+    if( immersion_group_cursor.count( *region ) ) {
+        const tripoint_om_sm key = immersion_group_cursor.at( *region );
+        it = om.zg.lower_bound( key );
+        size_t skipped = 0;
+        const size_t offset = std::min<size_t>( immersion_group_offset[*region], 1024 );
+        if( immersion_group_offset[*region] > 1024 ) {
+            // Extremely dense stacked buckets are handed back to the next pass;
+            // avoid an unbounded linear resume cost.
+            it = om.zg.upper_bound( key );
+        }
+        while( it != om.zg.end() && it->first == key && skipped < offset ) {
+            ++it;
+            ++skipped;
+        }
+    }
+    // Process at most 128 keys and 16 eligible moves. Continue at the next key
+    // on the next visit; no iteration through every horde on each game turn.
+    int scanned = 0;
+    int moved = 0;
+    while( it != om.zg.end() && scanned < 128 && moved < 16 ) {
+        auto current = it++;
+        if( !immersion_group_cursor.count( *region ) ||
+            immersion_group_cursor.at( *region ) != current->first ) {
+            immersion_group_cursor[*region] = current->first;
+            immersion_group_offset[*region] = 0;
+        }
+        ++immersion_group_offset[*region];
+        ++scanned;
+        mongroup &group = current->second;
+        if( !group.immersion_migrates() || group.immersion_due_turn > to_turn<int>( now ) ) {
+            continue;
+        }
+        ++moved;
+        group.immersion_due_turn = to_turn<int>( now + 1_hours );
+        immersion_route_horde( group, now );
+        if( rl_dist( group.abs_pos.xy(), player_sm ) <= MAPSIZE * 2 ) {
+            continue; // near-player motion belongs to vanilla
+        }
+        const bool siege = group.immersion_siege_active( now );
+        if( siege ) {
+            group.set_target( group.immersion_siege_target );
+            group.set_interest( 100 );
+        } else {
+            if( group.immersion_siege_until != 0 ) {
+                group.immersion_siege_until = 0;
+                group.set_interest( 15 );
+            }
+            group.dec_interest( 4 );
+            if( group.abs_pos.xy() == group.target || group.interest <= 15 ) {
+                // Coarse dispersed wandering across loaded borders; vanilla
+                // noise targets remain authoritative until interest decays.
+                group.set_target( group.abs_pos.xy() + point_rel_sm( rng( -20, 20 ), rng( -20, 20 ) ) );
+                group.set_interest( 45 );
+            }
+        }
+        // Coarse movement at most four cardinal submap steps per scheduled hour.
+        // At an unloaded boundary stop instead of forcing a map load.
+        const int steps = group.interest >= 75 ? 4 : group.interest >= 35 ? 2 : 1;
+        for( int step = 0; step < steps; ++step ) {
+            const point_abs_sm pos = group.abs_pos.xy();
+            const point_rel_sm delta = group.target - pos;
+            const int dist = std::abs( delta.x() ) + std::abs( delta.y() );
+            // Off-screen sieges hold outside the target. Active bubble entry
+            // transfers ownership to vanilla, never rolls abstract NPC casualties.
+            if( dist <= ( siege ? 4 : 0 ) ||
+                rl_dist( pos, player_sm ) <= MAPSIZE * 2 ) {
+                break;
+            }
+            const point_rel_sm dx( delta.x() > 0 ? 1 : -1, 0 );
+            const point_rel_sm dy( 0, delta.y() > 0 ? 1 : -1 );
+            const std::array<point_rel_sm, 2> choices = std::abs( delta.x() ) >= std::abs( delta.y() ) ?
+                    std::array<point_rel_sm, 2>{ dx, dy } : std::array<point_rel_sm, 2>{ dy, dx };
+            bool advanced = false;
+            for( const point_rel_sm &dir : choices ) {
+                if( ( dir.x() != 0 && delta.x() == 0 ) || ( dir.y() != 0 && delta.y() == 0 ) ) {
+                    continue;
+                }
+                const point_abs_sm next = pos + dir;
+                const auto dest = overmaps.find( project_to<coords::om>( next ) );
+                if( dest == overmaps.end() ) {
+                    continue;
+                }
+                const point_om_omt omt = project_remain<coords::om>( project_to<coords::omt>( next ) ).remainder;
+                const oter_id terrain = dest->second->ter( { omt, 0 } );
+                if( is_water_body( terrain ) || terrain->get_travel_cost_type() == oter_travel_cost_type::water ) {
+                    continue;
+                }
+                group.abs_pos = tripoint_abs_sm( next, 0 );
+                advanced = true;
+                break;
+            }
+            if( !advanced ) {
+                break;
+            }
+        }
+        // A genuinely present, overwhelming horde can scatter an independent
+        // shelter. NPCs walk away through the normal scheduler; nobody is erased.
+        if( siege && rl_dist( group.abs_pos.xy(), group.target ) <= 4 &&
+            rl_dist( group.abs_pos.xy(), player_sm ) > MAPSIZE * 2 ) {
+            const tripoint_abs_omt center( project_to<coords::omt>( group.target ), 0 );
+            auto shelter = immersion_settlements.find( center );
+            if( shelter != immersion_settlements.end() && shelter->second.kind == 1 &&
+                group.immersion_member_count() >= static_cast<size_t>(
+                    std::max( 3, shelter->second.residents * 2 + shelter->second.defenses ) ) ) {
+                immersion_settlement &r = shelter->second;
+                const point_rel_sm away = group.target - group.abs_pos.xy();
+                const point_rel_omt escape = std::abs( away.x() ) >= std::abs( away.y() ) ?
+                                             point_rel_omt( away.x() >= 0 ? 4 : -4, 0 ) :
+                                             point_rel_omt( 0, away.y() >= 0 ? 4 : -4 );
+                r.evacuate_until = now + 3_days;
+                r.evacuation_target = center + escape;
+                r.pressure = 100;
+            }
+        }
+        // Node transfer preserves the exact group, concrete monsters and budget.
+        // No copy/population reconstruction, and no neighbouring map generation.
+        const auto destination = overmaps.find( project_to<coords::om>( group.abs_pos.xy() ) );
+        if( destination != overmaps.end() &&
+            ( destination->second.get() != &om || current->first != group.rel_pos() ) ) {
+            --immersion_group_offset[*region];
+            auto node = om.zg.extract( current );
+            node.key() = node.mapped().rel_pos();
+            destination->second->zg.insert( std::move( node ) );
+        }
+    }
+    if( it == om.zg.end() ) {
+        immersion_group_cursor.erase( *region );
+        immersion_group_offset.erase( *region );
     }
 }

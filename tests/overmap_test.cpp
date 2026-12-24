@@ -31,6 +31,7 @@
 #include "json_loader.h"
 #include "map.h"
 #include "map_iterator.h"
+#include "mongroup.h"
 #include "map_scale_constants.h"
 #include "mapbuffer.h"
 #include "omdata.h"
@@ -676,12 +677,74 @@ TEST_CASE( "immersion_world_state_round_trip_and_clear", "[overmap][immersion]" 
     copy.deserialize_immersion_world( json_loader::from_string( first ) );
     CHECK( save( copy ) == first );
     const JsonObject saved = json_loader::from_string( first );
+    saved.allow_omitted_members();
     CHECK( saved.get_array( "actors" ).size() == 1 );
     CHECK( saved.get_array( "sites" ).size() == 1 );
     CHECK( saved.get_array( "regions" ).size() == 1 );
     copy.clear();
     const JsonObject empty = json_loader::from_string( save( copy ) );
+    empty.allow_omitted_members();
     CHECK( empty.get_array( "actors" ).empty() );
     CHECK( empty.get_array( "sites" ).empty() );
     CHECK( empty.get_array( "regions" ).empty() );
+}
+
+
+TEST_CASE( "immersion_siege_demand_scales_with_real_community", "[overmap][immersion]" )
+{
+    const int small = overmapbuffer::immersion_siege_demand( 3, 1, 15 );
+    const int large = overmapbuffer::immersion_siege_demand( 80, 15, 100 );
+    const int noisy = overmapbuffer::immersion_siege_demand( 80, 15, 200 );
+    CHECK( small >= 5 );
+    CHECK( large > small );
+    CHECK( noisy > large );
+    CHECK( overmapbuffer::immersion_siege_demand( 512, 100, 200 ) == 600 );
+}
+
+TEST_CASE( "immersion_horde_metadata_round_trip_and_concrete_precedence", "[overmap][immersion]" )
+{
+    mongroup group( mongroup_id( "GROUP_ZOMBIE" ), tripoint_abs_sm( 12, 15, 0 ), 12 );
+    group.horde = true;
+    group.immersion_due_turn = 1200;
+    group.immersion_siege_until = 3500;
+    group.immersion_siege_target = point_abs_sm( 22, 30 );
+    CHECK( group.immersion_member_count() == 12 );
+    group.monsters.emplace_back( mtype_id( "mon_zombie" ) );
+    CHECK( group.immersion_member_count() == 1 );
+    std::ostringstream stream;
+    JsonOut out( stream );
+    group.serialize( out );
+    mongroup loaded;
+    const JsonObject data = json_loader::from_string( stream.str() );
+    loaded.deserialize( data );
+    CHECK( loaded.immersion_due_turn == group.immersion_due_turn );
+    CHECK( loaded.immersion_siege_until == group.immersion_siege_until );
+    CHECK( loaded.immersion_siege_target == group.immersion_siege_target );
+    CHECK( loaded.immersion_member_count() == 1 );
+}
+
+TEST_CASE( "immersion_settlements_round_trip", "[overmap][immersion]" )
+{
+    overmapbuffer buffer;
+    buffer.deserialize_immersion_world( json_loader::from_string( R"({
+        "version":2,"actors":[],"sites":[],"regions":[],
+        "settlements":[{"position":[10,20,0],"kind":1,"residents":12,
+        "footprint":3,"defenses":4,"activity":90,"pressure":30,"desired":40,
+        "dispatched":20,"sieges":1,"warned":true,"census":8000,
+        "next_siege":90000,"mobilize_until":18000,"evacuate_until":0,
+        "evacuation_target":[0,0,0]}]
+    })" ) );
+    std::ostringstream stream;
+    JsonOut out( stream );
+    buffer.serialize_immersion_world( out );
+    const JsonObject data = json_loader::from_string( stream.str() );
+    data.allow_omitted_members();
+    CHECK( data.get_int( "version" ) == 2 );
+    const JsonArray settlements = data.get_array( "settlements" );
+    REQUIRE( settlements.size() == 1 );
+    const JsonObject record = settlements.get_object( 0 );
+    record.allow_omitted_members();
+    CHECK( record.get_int( "residents" ) == 12 );
+    CHECK( record.get_int( "dispatched" ) == 20 );
+    CHECK( record.get_bool( "warned" ) );
 }

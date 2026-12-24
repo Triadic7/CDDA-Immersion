@@ -180,6 +180,12 @@ class overmapbuffer
         bool register_immersion_scavenger( npc &who );
         bool immersion_controls_npc( const npc &who ) const;
         void advance_immersion_world( time_point now, const tripoint_abs_omt &player );
+        bool immersion_siege_enabled() const;
+        static int immersion_siege_demand( int residents, int footprint, int activity );
+        // Local materialization budget is shared across all managed groups.
+        bool immersion_can_materialize( time_point now );
+        void immersion_materialized();
+        bool immersion_split_population( mongroup &group, unsigned int batch );
         void reconcile_immersion_site( map &here, const tripoint_abs_omt &site, bool fresh );
         void serialize_immersion_world( JsonOut &json ) const;
         void deserialize_immersion_world( const JsonValue &value );
@@ -617,6 +623,42 @@ class overmapbuffer
         std::set<std::pair<time_point, character_id>> immersion_due;
         std::map<tripoint_abs_omt, immersion_site> immersion_sites;
         std::map<point_abs_om, immersion_region> immersion_regions;
+
+        struct immersion_settlement {
+            int kind = 0; // 0: camp, 1: independent shelter, 2: refugee center
+            int residents = 0;
+            int footprint = 1;
+            int defenses = 0;
+            int activity = 0; // smoothed 0..200
+            int pressure = 0; // smoothed 0..100, not physical inventory
+            int desired = 0;
+            int dispatched = 0; // actual members sent, not current living count
+            int sieges = 0;
+            bool warned = false;
+            time_point census = calendar::turn_zero;
+            time_point next_siege = calendar::turn_zero;
+            time_point mobilize_until = calendar::turn_zero;
+            time_point evacuate_until = calendar::turn_zero;
+            tripoint_abs_omt evacuation_target;
+        };
+        static constexpr size_t immersion_settlement_cap = 512;
+        std::map<tripoint_abs_omt, immersion_settlement> immersion_settlements;
+        // Loaded-region roster is rebuilt naturally on load. No distant disk access.
+        std::set<point_abs_om> immersion_loaded_regions;
+        std::optional<point_abs_om> immersion_region_cursor;
+        std::map<point_abs_om, tripoint_om_sm> immersion_group_cursor;
+        std::map<point_abs_om, size_t> immersion_group_offset;
+        std::map<point_abs_om, time_point> immersion_census_due;
+        time_point immersion_spawn_window = calendar::before_time_starts;
+        int immersion_spawned = 0;
+        int immersion_spawn_limit = 40;
+        std::map<tripoint_abs_omt, int> immersion_noise;
+        time_point immersion_noise_since = calendar::turn_zero;
+        void advance_immersion_regions( time_point now, const tripoint_abs_omt &player );
+        void immersion_census( overmap &om, time_point now );
+        void immersion_route_horde( mongroup &group, time_point now );
+        std::optional<tripoint_abs_omt> immersion_shelter_near( character_id id,
+                const tripoint_abs_omt &from, const tripoint_abs_omt &player ) const;
         std::vector<tripoint_abs_omt> immersion_find_route( const tripoint_abs_omt &from,
                 const tripoint_abs_omt &player, const std::optional<tripoint_abs_omt> &destination );
         shared_ptr_fast<npc> immersion_find_actor( character_id id, const tripoint_abs_omt &pos );
