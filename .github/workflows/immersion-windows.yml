@@ -37,7 +37,7 @@ jobs:
       - uses: lukka/run-vcpkg@v11
         with:
           vcpkgDirectory: '${{ runner.workspace }}/b/vcpkg'
-          vcpkgGitCommitId: 'c3867e714dd3a51c272826eea77267876517ed99'
+          vcpkgGitCommitId: 'f6672d8e480ccdecddfad3fd1b838ba369ffe6cd'
       - name: Integrate vcpkg
         run: vcpkg integrate install --vcpkg-root '${{ runner.workspace }}\b\vcpkg'
       - uses: msys2/setup-msys2@v2
