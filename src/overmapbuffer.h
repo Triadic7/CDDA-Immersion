@@ -3,6 +3,7 @@
 #define CATA_SRC_OVERMAPBUFFER_H
 
 #include <array>
+#include <cstddef>
 #include <functional>
 #include <map>
 #include <memory>
@@ -15,6 +16,8 @@
 #include <utility>
 #include <vector>
 
+#include "calendar.h"
+#include "character_id.h"
 #include "cata_path.h"
 #include "coordinates.h"
 #include "enums.h"
@@ -26,6 +29,7 @@
 #include "simple_pathfinding.h"
 #include "type_id.h"
 
+class map;
 class JsonObject;
 class JsonOut;
 class JsonValue;
@@ -171,6 +175,14 @@ class overmapbuffer
          */
         void reset();
         void clear();
+
+        // Immersion: only naturally spawned, independent survivors are enrolled.
+        bool register_immersion_scavenger( npc &who );
+        bool immersion_controls_npc( const npc &who ) const;
+        void advance_immersion_world( time_point now, const tripoint_abs_omt &player );
+        void reconcile_immersion_site( map &here, const tripoint_abs_omt &site, bool fresh );
+        void serialize_immersion_world( JsonOut &json ) const;
+        void deserialize_immersion_world( const JsonValue &value );
         void create_custom_overmap( const point_abs_om &, overmap_special_batch &specials );
 
         /**
@@ -577,6 +589,38 @@ class overmapbuffer
          * see omt_find_params for definitions of the terms
          */
         bool is_findable_location( const tripoint_abs_omt &location, const omt_find_params &params );
+
+        // World-scoped state, saved with master.gsav. NPCs themselves remain in their
+        // original overmap's NPC collection; this is not a second population.
+        struct immersion_scavenger {
+            tripoint_abs_omt position;
+            tripoint_abs_omt home;
+            std::vector<tripoint_abs_omt> route;
+            time_point due = calendar::turn_zero;
+            int phase = 0; // 0 planning, 1 outbound, 2 scavenging, 3 return
+            int trips = 0;
+            int items = 0;
+        };
+        struct immersion_site {
+            character_id actor;
+            time_point claimed = calendar::turn_zero;
+            bool closed = false;
+        };
+        struct immersion_region {
+            int trips = 0;
+            int items = 0;
+        };
+        static constexpr size_t immersion_actor_cap = 256;
+        static constexpr size_t immersion_site_cap = 2048;
+        static constexpr size_t immersion_region_cap = 512;
+        std::map<character_id, immersion_scavenger> immersion_actors;
+        std::set<std::pair<time_point, character_id>> immersion_due;
+        std::map<tripoint_abs_omt, immersion_site> immersion_sites;
+        std::map<point_abs_om, immersion_region> immersion_regions;
+        std::vector<tripoint_abs_omt> immersion_find_route( const tripoint_abs_omt &from,
+                const tripoint_abs_omt &player, const std::optional<tripoint_abs_omt> &destination );
+        shared_ptr_fast<npc> immersion_find_actor( character_id id, const tripoint_abs_omt &pos );
+        void immersion_count( const tripoint_abs_omt &site, bool loot );
 
         std::unordered_map< point_abs_om, std::unique_ptr< overmap > > overmaps;
         /**

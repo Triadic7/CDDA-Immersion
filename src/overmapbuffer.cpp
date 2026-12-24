@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <deque>
 #include <cstdlib>
 #include <filesystem>
 #include <iterator>
@@ -11,6 +12,7 @@
 #include <string>
 #include <tuple>
 
+#include "avatar.h"
 #include "basecamp.h"
 #include "calendar.h"
 #include "cata_assert.h"
@@ -25,6 +27,11 @@
 #include "filesystem.h"
 #include "game.h"
 #include "line.h"
+#include "item.h"
+#include "item_location.h"
+#include "json.h"
+#include "flexbuffer_json.h"
+#include "options.h"
 #include "map.h"
 #include "mapgendata.h"
 #include "memory_fast.h"
@@ -247,6 +254,10 @@ void overmapbuffer::reset()
 
 void overmapbuffer::clear()
 {
+    immersion_actors.clear();
+    immersion_due.clear();
+    immersion_sites.clear();
+    immersion_regions.clear();
     overmaps.clear();
     known_non_existing.clear();
     placed_unique_specials.clear();
@@ -1961,4 +1972,435 @@ bool overmapbuffer::place_special( const overmap_special_id &special_id,
 
     // If we got this far, we've failed to make the placement.
     return false;
+}
+
+
+namespace
+{
+// Conservative whitelist: do not send scavengers into authored facilities, quest
+// sites, special houses, deep water, or underground areas.
+bool immersion_ordinary_site( const oter_id &terrain )
+{
+    const std::string id = terrain->get_type_id().str();
+    return ( id.size() == 8 && id.compare( 0, 6, "house_" ) == 0 &&
+             id[6] >= '0' && id[6] <= '9' && id[7] >= '0' && id[7] <= '9' ) ||
+           id == "s_grocery" || id == "s_grocery_1" || id == "s_pharm" ||
+           id == "s_pharm_1" || id == "s_gas_1" || id == "s_gas_rural" ||
+           id == "s_hardware" || id == "s_hardware_1" ||
+           id == "cabin" || id == "cabin_1" || id == "cabin_2";
+}
+
+bool immersion_walkable( const oter_id &terrain )
+{
+    switch( terrain->get_travel_cost_type() ) {
+        case oter_travel_cost_type::road:
+        case oter_travel_cost_type::dirt_road:
+        case oter_travel_cost_type::field:
+        case oter_travel_cost_type::trail:
+        case oter_travel_cost_type::shore:
+        case oter_travel_cost_type::forest:
+            return true;
+        default:
+            return immersion_ordinary_site( terrain );
+    }
+}
+
+bool immersion_independent( const npc &who )
+{
+    return who.get_fac_id().str().compare( 0, 5, "solo_" ) == 0 &&
+           !who.get_known_to_u() && who.get_unique_id().empty() &&
+           !who.is_player_ally() && !who.is_following() && !who.is_enemy() &&
+           !who.is_shopkeeper() && !who.has_companion_mission() &&
+           !who.assigned_camp && who.chatbin.missions_assigned.empty() &&
+           !who.marked_for_death && !who.is_dead_state() && !who.is_hallucination() &&
+           ( who.mission == NPC_MISSION_NULL || who.mission == NPC_MISSION_TRAVELLING );
+}
+
+bool immersion_common_loot( const item &it )
+{
+    const std::string id = it.typeId().str();
+    return it.mission_id < 0 && it.get_owner().is_null() &&
+           it.get_old_owner().is_null() && !it.has_flag( flag_id( "MISSION_ITEM" ) ) &&
+           ( !it.count_by_charges() || ( it.charges > 0 && it.charges <= 4 ) ) &&
+           ( id == "can_beans" || id == "can_corn" || id == "crackers" ||
+             id == "granola" || id == "aspirin" || id == "bandages" );
+}
+
+bool immersion_near_player( const tripoint_abs_omt &pos, const tripoint_abs_omt &player )
+{
+    return rl_dist( pos.xy(), player.xy() ) <= 5 || get_map().inbounds( pos );
+}
+} // namespace
+
+bool overmapbuffer::register_immersion_scavenger( npc &who )
+{
+    if( !get_option<bool>( "IMM_LIVING_WORLD" ) || !immersion_independent( who ) ||
+        who.pos_abs_omt().z() != 0 || immersion_actors.size() >= immersion_actor_cap ) {
+        return false;
+    }
+    const character_id id = who.getID();
+    if( immersion_actors.count( id ) != 0 ) {
+        return true;
+    }
+    immersion_scavenger &record = immersion_actors[id];
+    record.position = who.pos_abs_omt();
+    record.home = record.position;
+    record.due = calendar::turn + 30_minutes;
+    immersion_due.emplace( record.due, id );
+    who.mission = NPC_MISSION_TRAVELLING;
+    who.goal = npc::no_goal_point;
+    who.omt_path.clear();
+    return true;
+}
+
+bool overmapbuffer::immersion_controls_npc( const npc &who ) const
+{
+    return get_option<bool>( "IMM_LIVING_WORLD" ) && !who.is_active() &&
+           immersion_actors.count( who.getID() ) != 0 && immersion_independent( who );
+}
+
+shared_ptr_fast<npc> overmapbuffer::immersion_find_actor( character_id id,
+        const tripoint_abs_omt &pos )
+{
+    const auto it = overmaps.find( project_to<coords::om>( pos.xy() ) );
+    if( it == overmaps.end() ) {
+        return nullptr;
+    }
+    return it->second->find_npc( id );
+}
+
+void overmapbuffer::immersion_count( const tripoint_abs_omt &site, bool loot )
+{
+    const point_abs_om region = project_to<coords::om>( site.xy() );
+    if( immersion_regions.size() >= immersion_region_cap && immersion_regions.count( region ) == 0 ) {
+        return;
+    }
+    immersion_region &record = immersion_regions[region];
+    int &counter = loot ? record.items : record.trips;
+    if( counter < std::numeric_limits<int>::max() ) {
+        ++counter;
+    }
+}
+
+std::vector<tripoint_abs_omt> overmapbuffer::immersion_find_route(
+    const tripoint_abs_omt &from, const tripoint_abs_omt &player,
+    const std::optional<tripoint_abs_omt> &destination )
+{
+    // BFS is limited to one already-loaded overmap and at most 169 cells.
+    // It neither generates terrain nor pathfinds through the reality bubble.
+    const point_abs_om region = project_to<coords::om>( from.xy() );
+    const auto om_it = overmaps.find( region );
+    if( om_it == overmaps.end() || from.z() != 0 ) {
+        return {};
+    }
+    overmap &om = *om_it->second;
+    std::map<tripoint_abs_omt, tripoint_abs_omt> parent;
+    std::deque<tripoint_abs_omt> frontier;
+    parent.emplace( from, from );
+    frontier.push_back( from );
+    std::optional<tripoint_abs_omt> found;
+    std::optional<tripoint_abs_omt> fallback;
+    while( !frontier.empty() && parent.size() <= 169 ) {
+        const tripoint_abs_omt current = frontier.front();
+        frontier.pop_front();
+        const point_om_omt local = project_remain<coords::om>( current.xy() ).remainder;
+        const oter_id terrain = om.ter( { local, 0 } );
+        if( current != from ) {
+            if( destination && current == *destination ) {
+                found = current;
+                break;
+            }
+            if( !destination && immersion_ordinary_site( terrain ) &&
+                immersion_sites.count( current ) == 0 && !om.find_camp( current.xy() ) ) {
+                found = current;
+                break;
+            }
+            if( !destination && !fallback && rl_dist( current, from ) >= 3 &&
+                !immersion_ordinary_site( terrain ) ) {
+                fallback = current;
+            }
+        }
+        for( const point_rel_omt &delta : { point_rel_omt( 1, 0 ), point_rel_omt( 0, 1 ),
+                                            point_rel_omt( -1, 0 ), point_rel_omt( 0, -1 ) } ) {
+            const tripoint_abs_omt next = current + delta;
+            if( parent.count( next ) || rl_dist( from.xy(), next.xy() ) > 6 ||
+                project_to<coords::om>( next.xy() ) != region ||
+                immersion_near_player( next, player ) ) {
+                continue;
+            }
+            const point_om_omt next_local = project_remain<coords::om>( next.xy() ).remainder;
+            if( !immersion_walkable( om.ter( { next_local, 0 } ) ) ) {
+                continue;
+            }
+            parent.emplace( next, current );
+            frontier.push_back( next );
+        }
+    }
+    if( !found ) {
+        found = fallback;
+    }
+    // Reverse route: back() is always the next physically adjacent OMT.
+    std::vector<tripoint_abs_omt> route;
+    if( found ) {
+        for( tripoint_abs_omt cursor = *found; cursor != from; cursor = parent.at( cursor ) ) {
+            route.push_back( cursor );
+        }
+    }
+    return route;
+}
+
+void overmapbuffer::advance_immersion_world( time_point now, const tripoint_abs_omt &player )
+{
+    if( !get_option<bool>( "IMM_LIVING_WORLD" ) ) {
+        return;
+    }
+    // Oldest due first, with a fixed work budget and no repeated processing of
+    // the same NPC in a single slice. Overdue work stays in the ordered queue.
+    std::vector<character_id> work;
+    while( work.size() < 16 && !immersion_due.empty() && immersion_due.begin()->first <= now ) {
+        work.push_back( immersion_due.begin()->second );
+        immersion_due.erase( immersion_due.begin() );
+    }
+    for( character_id id : work ) {
+        auto it = immersion_actors.find( id );
+        if( it == immersion_actors.end() ) {
+            continue;
+        }
+        immersion_scavenger &rec = it->second;
+        const bool region_loaded = overmaps.count( project_to<coords::om>( rec.position.xy() ) ) != 0;
+        const shared_ptr_fast<npc> who = immersion_find_actor( id, rec.position );
+        if( !who ) {
+            if( region_loaded ) {
+                // Removed, dead, or moved to another region under vanilla authority.
+                immersion_actors.erase( it );
+                continue;
+            }
+            rec.due = now + 1_hours;
+        } else if( !immersion_independent( *who ) ) {
+            // Permanently release players' allies, mission participants and protected NPCs.
+            immersion_actors.erase( it );
+            continue;
+        } else if( who->is_active() || immersion_near_player( who->pos_abs_omt(), player ) ) {
+            rec.position = who->pos_abs_omt();
+            rec.home = rec.position;
+            rec.route.clear();
+            rec.phase = 0;
+            rec.due = now + 30_minutes;
+        } else {
+            if( rec.position != who->pos_abs_omt() ) {
+                rec.position = who->pos_abs_omt();
+                rec.home = rec.position;
+                rec.phase = 0;
+                rec.route.clear();
+            }
+            who->mission = NPC_MISSION_TRAVELLING;
+            who->omt_path.clear();
+            if( rec.phase == 0 ) {
+                rec.home = rec.position;
+                rec.route = immersion_find_route( rec.position, player, std::nullopt );
+                rec.phase = rec.route.empty() ? 0 : 1;
+                rec.due += rec.route.empty() ? 6_hours : 30_minutes;
+            } else if( rec.phase == 2 ) {
+                const auto om_it = overmaps.find( project_to<coords::om>( rec.position.xy() ) );
+                const point_om_omt local = project_remain<coords::om>( rec.position.xy() ).remainder;
+                if( om_it != overmaps.end() &&
+                    immersion_ordinary_site( om_it->second->ter( { local, 0 } ) ) &&
+                    !om_it->second->find_camp( rec.position.xy() ) &&
+                    immersion_sites.size() < immersion_site_cap &&
+                    immersion_sites.emplace( rec.position, immersion_site{ id, now, false } ).second ) {
+                    if( rec.trips < std::numeric_limits<int>::max() ) {
+                        ++rec.trips;
+                    }
+                    immersion_count( rec.position, false );
+                }
+                rec.route = immersion_find_route( rec.position, player, rec.home );
+                rec.phase = rec.route.empty() ? 0 : 3;
+                rec.due += rec.route.empty() ? 6_hours : 30_minutes;
+            } else if( !rec.route.empty() ) {
+                const tripoint_abs_omt next = rec.route.back();
+                const auto om_it = overmaps.find( project_to<coords::om>( rec.position.xy() ) );
+                point_abs_om region;
+                point_om_omt local;
+                std::tie( region, local ) = project_remain<coords::om>( next.xy() );
+                if( om_it == overmaps.end() || next.z() != 0 ||
+                    region != project_to<coords::om>( rec.position.xy() ) ||
+                    std::abs( next.x() - rec.position.x() ) + std::abs( next.y() - rec.position.y() ) != 1 ||
+                    immersion_near_player( next, player ) ||
+                    !immersion_walkable( om_it->second->ter( { local, 0 } ) ) ) {
+                    rec.route.clear();
+                    rec.phase = 0;
+                    rec.due = now + 2_hours;
+                } else {
+                    who->spawn_at_precise( project_to<coords::ms>( next ) + point_rel_ms( SEEX, SEEY ) );
+                    rec.position = next;
+                    rec.route.pop_back();
+                    if( rec.route.empty() ) {
+                        rec.phase = rec.phase == 1 ? 2 : 0;
+                        rec.due += rec.phase == 2 ? 3_hours : 6_hours;
+                    } else {
+                        rec.due += 30_minutes;
+                    }
+                }
+            } else {
+                rec.phase = 0;
+                rec.due = now + 6_hours;
+            }
+            who->goal = rec.route.empty() ? npc::no_goal_point : rec.route.front();
+            // A year-long jump must not replay a year of local errands. Keep at
+            // most one day of backlog; individual routes still move cardinally.
+            if( rec.due < now - 1_days ) {
+                rec.due = now - 1_days;
+            }
+        }
+        immersion_due.emplace( rec.due, id );
+    }
+}
+
+void overmapbuffer::reconcile_immersion_site( map &here, const tripoint_abs_omt &site, bool fresh )
+{
+    if( !get_option<bool>( "IMM_LIVING_WORLD" ) || immersion_sites.empty() ) {
+        return;
+    }
+    auto claim = immersion_sites.find( site );
+    if( claim == immersion_sites.end() || claim->second.closed ) {
+        return;
+    }
+    // Close even if reconciliation fails. No later retry may modify a played map.
+    claim->second.closed = true;
+    if( !fresh || calendar::turn > claim->second.claimed + 7_days ) {
+        return;
+    }
+    auto rec = immersion_actors.find( claim->second.actor );
+    if( rec == immersion_actors.end() ) {
+        return;
+    }
+    const shared_ptr_fast<npc> actor = immersion_find_actor( rec->first, rec->second.position );
+    if( !actor || actor->is_active() || !immersion_independent( *actor ) ||
+        immersion_near_player( actor->pos_abs_omt(), get_avatar().pos_abs_omt() ) ) {
+        return;
+    }
+    // Only existing ordinary loose items on the freshly generated ground floor.
+    // One item/stack at most; never vehicles, containers, rare gear, quests or owned goods.
+    for( int y = 0; y < SEEY * 2; ++y ) {
+        for( int x = 0; x < SEEX * 2; ++x ) {
+            const tripoint_bub_ms pos( x, y, 0 );
+            for( item &it : here.i_at( pos ) ) {
+                if( !immersion_common_loot( it ) || !actor->can_pickWeight( it ) ||
+                    !actor->can_pickVolume( it, true ) ) {
+                    continue;
+                }
+                item cargo = it;
+                cargo.set_owner( *actor );
+                // Never drop or auto-wield at an off-screen NPC's position.
+                if( actor->i_add( std::move( cargo ), false, nullptr, nullptr, false, false ) ) {
+                    here.i_rem( pos, &it );
+                    if( rec->second.items < std::numeric_limits<int>::max() ) {
+                        ++rec->second.items;
+                    }
+                    immersion_count( site, true );
+                    return;
+                }
+            }
+        }
+    }
+}
+
+void overmapbuffer::serialize_immersion_world( JsonOut &json ) const
+{
+    json.start_object();
+    json.member( "version", 1 );
+    json.member( "actors" );
+    json.start_array();
+    for( const auto &entry : immersion_actors ) {
+        const immersion_scavenger &r = entry.second;
+        json.start_object();
+        json.member( "id", entry.first.get_value() );
+        json.member( "position", r.position );
+        json.member( "home", r.home );
+        json.member( "route", r.route );
+        json.member( "due", r.due );
+        json.member( "phase", r.phase );
+        json.member( "trips", r.trips );
+        json.member( "items", r.items );
+        json.end_object();
+    }
+    json.end_array();
+    json.member( "sites" );
+    json.start_array();
+    for( const auto &entry : immersion_sites ) {
+        json.start_object();
+        json.member( "position", entry.first );
+        json.member( "actor", entry.second.actor.get_value() );
+        json.member( "claimed", entry.second.claimed );
+        json.member( "closed", entry.second.closed );
+        json.end_object();
+    }
+    json.end_array();
+    json.member( "regions" );
+    json.start_array();
+    for( const auto &entry : immersion_regions ) {
+        json.start_object();
+        json.member( "position", entry.first );
+        json.member( "trips", entry.second.trips );
+        json.member( "items", entry.second.items );
+        json.end_object();
+    }
+    json.end_array();
+    json.end_object();
+}
+
+void overmapbuffer::deserialize_immersion_world( const JsonValue &value )
+{
+    immersion_actors.clear();
+    immersion_due.clear();
+    immersion_sites.clear();
+    immersion_regions.clear();
+    const JsonObject data = value;
+    if( data.get_int( "version" ) != 1 ) {
+        data.throw_error( "Unsupported Immersion world simulation save version" );
+    }
+    for( JsonObject row : data.get_array( "actors" ) ) {
+        if( immersion_actors.size() >= immersion_actor_cap ) {
+            break;
+        }
+        const character_id id( row.get_int( "id" ) );
+        immersion_scavenger r;
+        row.read( "position", r.position );
+        row.read( "home", r.home );
+        row.read( "route", r.route );
+        row.read( "due", r.due );
+        r.phase = row.get_int( "phase" );
+        r.trips = std::max( 0, row.get_int( "trips", 0 ) );
+        r.items = std::max( 0, row.get_int( "items", 0 ) );
+        if( !id.is_valid() || r.position.z() != 0 || r.phase < 0 || r.phase > 3 ||
+            r.route.size() > 169 ) {
+            continue;
+        }
+        if( immersion_actors.emplace( id, r ).second ) {
+            immersion_due.emplace( r.due, id );
+        }
+    }
+    for( JsonObject row : data.get_array( "sites" ) ) {
+        if( immersion_sites.size() >= immersion_site_cap ) {
+            break;
+        }
+        tripoint_abs_omt pos;
+        row.read( "position", pos );
+        immersion_site site;
+        site.actor = character_id( row.get_int( "actor" ) );
+        row.read( "claimed", site.claimed );
+        site.closed = row.get_bool( "closed", true );
+        if( pos.z() == 0 && site.actor.is_valid() ) {
+            immersion_sites.emplace( pos, site );
+        }
+    }
+    for( JsonObject row : data.get_array( "regions" ) ) {
+        if( immersion_regions.size() >= immersion_region_cap ) {
+            break;
+        }
+        point_abs_om pos;
+        row.read( "position", pos );
+        immersion_regions.emplace( pos, immersion_region{ std::max( 0, row.get_int( "trips", 0 ) ),
+                                   std::max( 0, row.get_int( "items", 0 ) ) } );
+    }
 }

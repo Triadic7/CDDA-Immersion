@@ -8,6 +8,7 @@
 #include <optional>
 #include <regex>
 #include <set>
+#include <sstream>
 #include <string>
 #include <unordered_map>
 #include <unordered_set>
@@ -26,6 +27,8 @@
 #include "item.h"
 #include "item_factory.h"
 #include "itype.h"
+#include "json.h"
+#include "json_loader.h"
 #include "map.h"
 #include "map_iterator.h"
 #include "map_scale_constants.h"
@@ -648,4 +651,37 @@ TEST_CASE( "overmap_terrain_coverage", "[overmap][slow]" )
             }
         }
     }
+}
+
+
+TEST_CASE( "immersion_world_state_round_trip_and_clear", "[overmap][immersion]" )
+{
+    overmapbuffer buffer;
+    const std::string state = R"({
+        "version":1,
+        "actors":[{"id":23,"position":[11,12,0],"home":[10,12,0],
+                   "route":[[12,12,0]],"due":9000,"phase":1,"trips":2,"items":1}],
+        "sites":[{"position":[15,12,0],"actor":23,"claimed":7000,"closed":false}],
+        "regions":[{"position":[0,0],"trips":2,"items":1}]
+    })";
+    buffer.deserialize_immersion_world( json_loader::from_string( state ) );
+    const auto save = []( const overmapbuffer &b ) {
+        std::ostringstream stream;
+        JsonOut out( stream );
+        b.serialize_immersion_world( out );
+        return stream.str();
+    };
+    const std::string first = save( buffer );
+    overmapbuffer copy;
+    copy.deserialize_immersion_world( json_loader::from_string( first ) );
+    CHECK( save( copy ) == first );
+    const JsonObject saved = json_loader::from_string( first );
+    CHECK( saved.get_array( "actors" ).size() == 1 );
+    CHECK( saved.get_array( "sites" ).size() == 1 );
+    CHECK( saved.get_array( "regions" ).size() == 1 );
+    copy.clear();
+    const JsonObject empty = json_loader::from_string( save( copy ) );
+    CHECK( empty.get_array( "actors" ).empty() );
+    CHECK( empty.get_array( "sites" ).empty() );
+    CHECK( empty.get_array( "regions" ).empty() );
 }

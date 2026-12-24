@@ -13396,7 +13396,9 @@ void game::perhaps_add_random_npc( bool ignore_spawn_timers_and_rates )
     overmap_buffer.insert_npc( tmp );
     tmp->form_opinion( u );
     tmp->mission = NPC_MISSION_NULL;
-    tmp->long_term_goal_action();
+    if( ignore_spawn_timers_and_rates || !overmap_buffer.register_immersion_scavenger( *tmp ) ) {
+        tmp->long_term_goal_action();
+    }
     tmp->add_new_mission( mission::reserve_random( ORIGIN_ANY_NPC, tmp->pos_abs_omt(),
                           tmp->getID() ) );
     // This will make the new NPC active- if its nearby to the player

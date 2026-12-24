@@ -1575,6 +1575,8 @@ void game::unserialize_master( const JsonValue &jv )
             timed_event_manager::unserialize_all( jsin );
         } else if( name == "overmapbuffer" ) {
             overmap_buffer.deserialize_overmap_global_state( jsin );
+        } else if( name == "immersion_world" ) {
+            overmap_buffer.deserialize_immersion_world( jsin );
         } else if( name == "placed_unique_specials" ) {
             overmap_buffer.deserialize_placed_unique_specials( jsin );
         }
@@ -1706,6 +1708,8 @@ void game::serialize_master( std::ostream &fout )
         mission::serialize_all( json );
         json.member( "overmapbuffer" );
         overmap_buffer.serialize_overmap_global_state( json );
+        json.member( "immersion_world" );
+        overmap_buffer.serialize_immersion_world( json );
 
         json.member( "timed_events" );
         timed_event_manager::serialize_all( json );

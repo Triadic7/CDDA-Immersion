@@ -982,6 +982,13 @@ void map::generate( const tripoint_abs_omt &p, const time_point &when, bool save
                 }
             }
         }
+        if( gridz == 0 && save_results && run_post_process ) {
+            const bool fresh = !generated.at( get_nonant( tripoint_rel_sm{ 0, 0, 0 } ) ) &&
+                               !generated.at( get_nonant( tripoint_rel_sm{ 1, 0, 0 } ) ) &&
+                               !generated.at( get_nonant( tripoint_rel_sm{ 0, 1, 0 } ) ) &&
+                               !generated.at( get_nonant( tripoint_rel_sm{ 1, 1, 0 } ) );
+            overmap_buffer.reconcile_immersion_site( *this, { p.xy(), 0 }, fresh );
+        }
     }
 
     if( save_results ) {

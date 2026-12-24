@@ -412,7 +412,8 @@ void overmap_npc_move()
         }
         npc *npc_to_add = elem.get();
         if( ( !npc_to_add->is_active() || rl_dist( u.pos_bub(), npc_to_add->pos_bub() ) > SEEX * 2 ) &&
-            npc_to_add->mission == NPC_MISSION_TRAVELLING ) {
+            npc_to_add->mission == NPC_MISSION_TRAVELLING &&
+            !overmap_buffer.immersion_controls_npc( *npc_to_add ) ) {
             travelling_npcs.push_back( npc_to_add );
         }
     }
@@ -666,6 +667,9 @@ bool do_turn()
     monmove();
     if( calendar::once_every( time_between_npc_OM_moves ) ) {
         overmap_npc_move();
+    }
+    if( calendar::once_every( 5_minutes ) ) {
+        overmap_buffer.advance_immersion_world( calendar::turn, get_avatar().pos_abs_omt() );
     }
     if( calendar::once_every( 10_seconds ) ) {
         for( const tripoint_bub_ms &elem : m.get_furn_field_locations() ) {

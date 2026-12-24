@@ -2779,6 +2779,10 @@ void options_manager::add_options_world_default()
          COPT_ALWAYS_HIDE
        );
 
+    add( "IMM_LIVING_WORLD", "world_default", to_translation( "Living world (Immersion)" ),
+         to_translation( "Enable bounded off-screen travel and scavenging for new independent NPCs. "
+                         "Does not increase NPC spawning or simulate distant combat." ), false, COPT_NO_HIDE );
+
     add( "NPC_SPAWNTIME", "world_default", translation(), translation(), 0.0, 100.0, 4.0, 0.01,
          COPT_ALWAYS_HIDE
        );
