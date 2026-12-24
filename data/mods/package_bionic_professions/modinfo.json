@@ -1,0 +1,12 @@
+[
+  {
+    "type": "MOD_INFO",
+    "id": "package_bionic_professions",
+    "name": "Bionic Professions",
+    "authors": [ "Erk/Everyone" ],
+    "description": "Numerous bionic starting professions.",
+    "category": "content",
+    "steam_id": 0,
+    "dependencies": [ "dda" ]
+  }
+]
