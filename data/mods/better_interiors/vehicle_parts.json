@@ -1,0 +1,44 @@
+[
+  {
+    "id": "ap_ec_bi_lamp",
+    "type": "vehicle_part",
+    "name": {
+      "str": "reading lamp"
+    },
+    "item": "ec_bi_lamp",
+    "categories": [
+      "lighting"
+    ],
+    "color": "white",
+    "broken_color": "blue",
+    "durability": 20,
+    "description": "A connected lower-power white reading lamp.",
+    "epower": "-5 W",
+    "bonus": 100,
+    "damage_modifier": 10,
+    "looks_like": "ap_standing_lamp",
+    "breaks_into": [
+      {
+        "item": "cable",
+        "charges": 2
+      }
+    ],
+    "flags": [
+      "CIRCLE_LIGHT",
+      "APPLIANCE",
+      "ENABLED_DRAINS_EPOWER",
+      "CTRL_ELECTRONIC"
+    ],
+    "requirements": {
+      "removal": {
+        "time": "6 m"
+      }
+    },
+    "variants": [
+      {
+        "symbols": "*",
+        "symbols_broken": "-"
+      }
+    ]
+  }
+]

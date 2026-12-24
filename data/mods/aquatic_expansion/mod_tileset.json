@@ -1,0 +1,229 @@
+[
+  {
+    "type": "mod_tileset",
+    "compatibility": [
+      "UltiCa",
+      "UltimateCataclysm",
+      "Chibi_Ultica",
+      "Chibi Ultica"
+    ],
+    "tiles-new": [
+      {
+        "file": "mod_tileset/items.png",
+        "sprite_width": 32,
+        "sprite_height": 32,
+        "tiles": [
+          {
+            "id": "ec_aq_diesel",
+            "fg": 0,
+            "rotates": false
+          },
+          {
+            "id": "vp_ec_aq_diesel",
+            "fg": 0,
+            "rotates": true
+          },
+          {
+            "id": "ec_aq_motor",
+            "fg": 1,
+            "rotates": false
+          },
+          {
+            "id": "vp_ec_aq_motor",
+            "fg": 1,
+            "rotates": true
+          },
+          {
+            "id": "ec_aq_battery",
+            "fg": 2,
+            "rotates": false
+          },
+          {
+            "id": "vp_ec_aq_battery",
+            "fg": 2,
+            "rotates": true
+          },
+          {
+            "id": "ec_aq_steel_hull",
+            "fg": 3,
+            "rotates": false
+          },
+          {
+            "id": "vp_ec_aq_steel_hull",
+            "fg": 3,
+            "rotates": true
+          },
+          {
+            "id": "ec_aq_aluminum_hull",
+            "fg": 4,
+            "rotates": false
+          },
+          {
+            "id": "vp_ec_aq_aluminum_hull",
+            "fg": 4,
+            "rotates": true
+          },
+          {
+            "id": "ec_aq_solar",
+            "fg": 5,
+            "rotates": false
+          },
+          {
+            "id": "vp_ec_aq_solar",
+            "fg": 5,
+            "rotates": true
+          },
+          {
+            "id": "ec_aq_fridge",
+            "fg": 6,
+            "rotates": false
+          },
+          {
+            "id": "vp_ec_aq_fridge",
+            "fg": 6,
+            "rotates": true
+          },
+          {
+            "id": "ec_aq_bench",
+            "fg": 7,
+            "rotates": false
+          },
+          {
+            "id": "vp_ec_aq_bench",
+            "fg": 7,
+            "rotates": true
+          },
+          {
+            "id": "ec_aq_net",
+            "fg": 8,
+            "rotates": false
+          },
+          {
+            "id": "ec_aq_rod_rack",
+            "fg": 9,
+            "rotates": false
+          },
+          {
+            "id": "vp_ec_aq_rod_rack",
+            "fg": 9,
+            "rotates": true
+          },
+          {
+            "id": "ec_aq_locker",
+            "fg": 10,
+            "rotates": false
+          },
+          {
+            "id": "vp_ec_aq_locker",
+            "fg": 10,
+            "rotates": true
+          },
+          {
+            "id": "ec_aq_bunk",
+            "fg": 11,
+            "rotates": false
+          },
+          {
+            "id": "vp_ec_aq_bunk",
+            "fg": 11,
+            "rotates": true
+          },
+          {
+            "id": "ec_aq_console",
+            "fg": 12,
+            "rotates": false
+          },
+          {
+            "id": "ec_aq_diving_suit",
+            "fg": 13,
+            "rotates": false
+          },
+          {
+            "id": "ec_aq_life_raft",
+            "fg": 14,
+            "rotates": false
+          },
+          {
+            "id": "ec_aq_filter",
+            "fg": 15,
+            "rotates": false
+          },
+          {
+            "id": "vp_ec_aq_filter",
+            "fg": 15,
+            "rotates": true
+          }
+        ]
+      },
+      {
+        "file": "mod_tileset/enemies.png",
+        "sprite_width": 64,
+        "sprite_height": 64,
+        "sprite_offset_x": -16,
+        "sprite_offset_y": -32,
+        "tiles": [
+          {
+            "id": "ec_aq_waterlogged",
+            "fg": 0
+          },
+          {
+            "id": "ec_aq_deckhand",
+            "fg": 1
+          },
+          {
+            "id": "ec_aq_barnacle",
+            "fg": 2
+          },
+          {
+            "id": "ec_aq_undertow",
+            "fg": 3
+          },
+          {
+            "id": "ec_aq_crawler",
+            "fg": 4
+          },
+          {
+            "id": "ec_aq_drowned_brute",
+            "fg": 5
+          },
+          {
+            "id": "ec_aq_stalker",
+            "fg": 6
+          },
+          {
+            "id": "ec_aq_floater",
+            "fg": 7
+          },
+          {
+            "id": "ec_aq_lamprey",
+            "fg": 8
+          },
+          {
+            "id": "ec_aq_snapper",
+            "fg": 9
+          },
+          {
+            "id": "ec_aq_razorfin",
+            "fg": 10
+          },
+          {
+            "id": "ec_aq_eel",
+            "fg": 11
+          },
+          {
+            "id": "ec_aq_crayfish",
+            "fg": 12
+          },
+          {
+            "id": "ec_aq_gull",
+            "fg": 13
+          },
+          {
+            "id": "ec_aq_leviathan",
+            "fg": 14
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,1077 @@
+[
+  {
+    "type": "vehicle_part",
+    "name": {
+      "str": "camper cot"
+    },
+    "looks_like": "bed",
+    "categories": [
+      "passengers"
+    ],
+    "color": "magenta",
+    "broken_color": "magenta",
+    "damage_modifier": 60,
+    "durability": 70,
+    "description": "A lightweight raised canvas sleeping berth, less comfortable than a real mattress.",
+    "size": "15 L",
+    "item": "ec_ml_camp_cot_kit",
+    "comfort": 3,
+    "floor_bedding_warmth": 300,
+    "location": "center",
+    "requirements": {
+      "install": {
+        "skills": [
+          [
+            "mechanics",
+            1
+          ]
+        ],
+        "time": "20 m",
+        "using": [
+          [
+            "vehicle_nail_install",
+            1
+          ]
+        ]
+      },
+      "removal": {
+        "skills": [
+          [
+            "mechanics",
+            1
+          ]
+        ],
+        "time": "10 m",
+        "using": [
+          [
+            "vehicle_nail_removal",
+            1
+          ]
+        ]
+      },
+      "repair": {
+        "skills": [
+          [
+            "fabrication",
+            1
+          ]
+        ],
+        "time": "20 m",
+        "using": [
+          [
+            "adhesive",
+            2
+          ]
+        ]
+      }
+    },
+    "flags": [
+      "BED",
+      "BOARDABLE",
+      "CARGO",
+      "MOUNTABLE",
+      "NONBELTABLE"
+    ],
+    "breaks_into": [
+      {
+        "item": "sheet_canvas",
+        "count": 3
+      },
+      {
+        "item": "nail",
+        "charges": 4
+      }
+    ],
+    "damage_reduction": {
+      "all": 2,
+      "bash": 3
+    },
+    "variants": [
+      {
+        "symbols": "#",
+        "symbols_broken": "*"
+      }
+    ],
+    "id": "ec_ml_camp_cot"
+  },
+  {
+    "type": "vehicle_part",
+    "name": {
+      "str": "insulated camper berth"
+    },
+    "looks_like": "bed",
+    "categories": [
+      "passengers"
+    ],
+    "color": "magenta",
+    "broken_color": "magenta",
+    "damage_modifier": 60,
+    "durability": 120,
+    "description": "A real mattress on a sturdy platform, with a thick insulating quilt and pillow.  Intended for sleeping while parked.",
+    "size": "40 L",
+    "item": "ec_ml_winter_berth_kit",
+    "comfort": 5,
+    "floor_bedding_warmth": 1200,
+    "location": "center",
+    "requirements": {
+      "install": {
+        "skills": [
+          [
+            "mechanics",
+            2
+          ]
+        ],
+        "time": "20 m",
+        "using": [
+          [
+            "vehicle_bolt_install",
+            2
+          ]
+        ]
+      },
+      "removal": {
+        "skills": [
+          [
+            "mechanics",
+            1
+          ]
+        ],
+        "time": "10 m",
+        "qualities": [
+          {
+            "id": "WRENCH",
+            "level": 2
+          }
+        ]
+      },
+      "repair": {
+        "skills": [
+          [
+            "tailor",
+            1
+          ]
+        ],
+        "time": "20 m",
+        "using": [
+          [
+            "sewing_standard",
+            10
+          ]
+        ]
+      }
+    },
+    "flags": [
+      "BED",
+      "BOARDABLE",
+      "CARGO",
+      "MOUNTABLE",
+      "NONBELTABLE"
+    ],
+    "breaks_into": [
+      {
+        "item": "blanket",
+        "count": 1
+      },
+      {
+        "item": "pillow",
+        "count": 1
+      },
+      {
+        "item": "nail",
+        "charges": 8
+      }
+    ],
+    "damage_reduction": {
+      "all": 3,
+      "bash": 5
+    },
+    "variants": [
+      {
+        "symbols": "#",
+        "symbols_broken": "*"
+      }
+    ],
+    "id": "ec_ml_winter_berth"
+  },
+  {
+    "type": "vehicle_part",
+    "name": {
+      "str": "padded storage bench"
+    },
+    "looks_like": "seat_back",
+    "categories": [
+      "operations",
+      "passengers"
+    ],
+    "color": "brown",
+    "broken_color": "brown",
+    "damage_modifier": 60,
+    "durability": 140,
+    "description": "A padded, beltable passenger seat with a modest storage compartment underneath.",
+    "comfort": 2,
+    "item": "ec_ml_storage_seat_kit",
+    "location": "center",
+    "size": "100 L",
+    "requirements": {
+      "install": {
+        "skills": [
+          [
+            "mechanics",
+            1
+          ]
+        ],
+        "time": "20 m",
+        "using": [
+          [
+            "vehicle_nail_install",
+            1
+          ]
+        ]
+      },
+      "removal": {
+        "skills": [
+          [
+            "mechanics",
+            1
+          ]
+        ],
+        "time": "10 m",
+        "using": [
+          [
+            "vehicle_nail_removal",
+            1
+          ]
+        ]
+      },
+      "repair": {
+        "skills": [
+          [
+            "fabrication",
+            1
+          ]
+        ],
+        "time": "20 m",
+        "using": [
+          [
+            "adhesive",
+            2
+          ]
+        ]
+      }
+    },
+    "flags": [
+      "SEAT",
+      "BOARDABLE",
+      "BELTABLE",
+      "CARGO"
+    ],
+    "breaks_into": [
+      {
+        "item": "pillow",
+        "count": 1
+      },
+      {
+        "item": "sheet_canvas",
+        "count": 1
+      },
+      {
+        "item": "nail",
+        "charges": 8
+      }
+    ],
+    "damage_reduction": {
+      "all": 8
+    },
+    "variants": [
+      {
+        "symbols": "#",
+        "symbols_broken": "*"
+      }
+    ],
+    "id": "ec_ml_storage_seat",
+    "floor_bedding_warmth": 250
+  },
+  {
+    "type": "vehicle_part",
+    "name": {
+      "str": "camper pantry cabinet"
+    },
+    "looks_like": "f_locker",
+    "categories": [
+      "cargo"
+    ],
+    "color": "brown",
+    "broken_color": "brown",
+    "damage_modifier": 80,
+    "durability": 160,
+    "size": "240 L",
+    "item": "ec_ml_pantry_kit",
+    "location": "center",
+    "requirements": {
+      "install": {
+        "skills": [
+          [
+            "mechanics",
+            1
+          ]
+        ],
+        "time": "20 m",
+        "using": [
+          [
+            "vehicle_nail_install",
+            1
+          ]
+        ]
+      },
+      "removal": {
+        "skills": [
+          [
+            "mechanics",
+            1
+          ]
+        ],
+        "time": "10 m",
+        "using": [
+          [
+            "vehicle_nail_removal",
+            1
+          ]
+        ]
+      },
+      "repair": {
+        "skills": [
+          [
+            "fabrication",
+            1
+          ]
+        ],
+        "time": "20 m",
+        "using": [
+          [
+            "adhesive",
+            2
+          ]
+        ]
+      }
+    },
+    "flags": [
+      "CARGO",
+      "OBSTACLE",
+      "COVERED",
+      "LOCKABLE_CARGO"
+    ],
+    "breaks_into": [
+      {
+        "item": "2x4",
+        "count": 1
+      },
+      {
+        "item": "hinge",
+        "count": 1
+      },
+      {
+        "item": "nail",
+        "charges": 12
+      }
+    ],
+    "damage_reduction": {
+      "all": 10
+    },
+    "variants": [
+      {
+        "symbols": "H",
+        "symbols_broken": "#"
+      }
+    ],
+    "id": "ec_ml_pantry",
+    "description": "A secured, full-height cabinet for food and supplies.  It occupies a whole vehicle tile and provides no refrigeration."
+  },
+  {
+    "type": "vehicle_part",
+    "name": {
+      "str": "wooden floor locker"
+    },
+    "looks_like": "trunk_floor",
+    "categories": [
+      "cargo"
+    ],
+    "color": "white",
+    "durability": 170,
+    "description": "A shallow underfloor compartment with a hinged wooden lid.  You can walk over the storage space.",
+    "size": "65 L",
+    "item": "ec_ml_floor_locker_kit",
+    "location": "center",
+    "requirements": {
+      "install": {
+        "skills": [
+          [
+            "mechanics",
+            1
+          ]
+        ],
+        "time": "20 m",
+        "using": [
+          [
+            "vehicle_nail_install",
+            1
+          ]
+        ]
+      },
+      "removal": {
+        "skills": [
+          [
+            "mechanics",
+            1
+          ]
+        ],
+        "time": "10 m",
+        "using": [
+          [
+            "vehicle_nail_removal",
+            1
+          ]
+        ]
+      },
+      "repair": {
+        "skills": [
+          [
+            "fabrication",
+            1
+          ]
+        ],
+        "time": "20 m",
+        "using": [
+          [
+            "adhesive",
+            2
+          ]
+        ]
+      }
+    },
+    "flags": [
+      "AISLE",
+      "BOARDABLE",
+      "CARGO",
+      "CARGO_PASSABLE",
+      "LOCKABLE_CARGO",
+      "COVERED"
+    ],
+    "breaks_into": [
+      {
+        "item": "2x4",
+        "count": 2
+      },
+      {
+        "item": "hinge",
+        "count": 1
+      },
+      {
+        "item": "sheet_metal_small",
+        "charges": 2
+      }
+    ],
+    "damage_reduction": {
+      "all": 9
+    },
+    "variants": [
+      {
+        "symbols": "=",
+        "symbols_broken": "#"
+      }
+    ],
+    "id": "ec_ml_floor_locker"
+  },
+  {
+    "type": "vehicle_part",
+    "name": {
+      "str": "canvas cargo organizer"
+    },
+    "categories": [
+      "cargo"
+    ],
+    "broken_color": "dark_gray",
+    "damage_modifier": 60,
+    "durability": 28,
+    "folded_volume": "4 L",
+    "size": "35 L",
+    "item": "ec_ml_cargo_pockets_kit",
+    "location": "center",
+    "requirements": {
+      "install": {
+        "skills": [
+          [
+            "tailor",
+            1
+          ]
+        ],
+        "time": "10 m",
+        "using": [
+          [
+            "vehicle_screw",
+            1
+          ],
+          [
+            "sewing_standard",
+            4
+          ]
+        ]
+      },
+      "removal": {
+        "skills": [
+          [
+            "mechanics",
+            1
+          ]
+        ],
+        "time": "5 m",
+        "using": [
+          [
+            "vehicle_screw",
+            1
+          ]
+        ]
+      },
+      "repair": {
+        "skills": [
+          [
+            "tailor",
+            1
+          ]
+        ],
+        "time": "10 m",
+        "using": [
+          [
+            "sewing_standard",
+            8
+          ]
+        ]
+      }
+    },
+    "flags": [
+      "CARGO",
+      "BOARDABLE",
+      "COVERED",
+      "CARGO_PASSABLE"
+    ],
+    "breaks_into": [
+      {
+        "item": "sheet_canvas",
+        "count": 6
+      },
+      {
+        "item": "nail",
+        "charges": 3
+      }
+    ],
+    "variants": [
+      {
+        "symbols": "o",
+        "symbols_broken": "#"
+      }
+    ],
+    "id": "ec_ml_cargo_pockets",
+    "description": "A large set of secured fabric pockets for small belongings.  The low-profile cargo space is passable.",
+    "looks_like": "cargo_bag"
+  },
+  {
+    "type": "vehicle_part",
+    "name": {
+      "str": "camper dinette table"
+    },
+    "looks_like": "veh_table_wood",
+    "categories": [
+      "utility"
+    ],
+    "color": "red",
+    "damage_modifier": 60,
+    "durability": 145,
+    "size": "35 L",
+    "item": "ec_ml_dinette_kit",
+    "location": "center",
+    "requirements": {
+      "install": {
+        "skills": [
+          [
+            "mechanics",
+            1
+          ]
+        ],
+        "time": "20 m",
+        "using": [
+          [
+            "vehicle_nail_install",
+            1
+          ]
+        ]
+      },
+      "removal": {
+        "skills": [
+          [
+            "mechanics",
+            1
+          ]
+        ],
+        "time": "10 m",
+        "using": [
+          [
+            "vehicle_nail_removal",
+            1
+          ]
+        ]
+      },
+      "repair": {
+        "skills": [
+          [
+            "fabrication",
+            1
+          ]
+        ],
+        "time": "20 m",
+        "using": [
+          [
+            "adhesive",
+            2
+          ]
+        ]
+      }
+    },
+    "flags": [
+      "CARGO",
+      "OBSTACLE",
+      "FLAT_SURF",
+      "WORKBENCH"
+    ],
+    "breaks_into": [
+      {
+        "item": "2x4",
+        "count": 2
+      },
+      {
+        "item": "hinge",
+        "count": 1
+      },
+      {
+        "item": "nail",
+        "charges": 8
+      }
+    ],
+    "workbench": {
+      "multiplier": 1.1,
+      "mass": 150000,
+      "volume": "35 L"
+    },
+    "damage_reduction": {
+      "all": 16
+    },
+    "variants": [
+      {
+        "symbols": "#",
+        "symbols_broken": "#"
+      }
+    ],
+    "id": "ec_ml_dinette",
+    "description": "A compact dining and crafting surface with shallow storage under the top."
+  },
+  {
+    "type": "vehicle_part",
+    "breaks_into": [
+      {
+        "item": "sheet_metal",
+        "count": 1
+      },
+      {
+        "item": "pipe",
+        "count": 2
+      },
+      {
+        "item": "hose",
+        "count": 1
+      },
+      {
+        "item": "water_faucet",
+        "count": 1
+      },
+      {
+        "item": "power_supply",
+        "count": 1
+      }
+    ],
+    "broken_color": "light_cyan",
+    "categories": [
+      "utility"
+    ],
+    "color": "light_cyan",
+    "damage_modifier": 10,
+    "damage_reduction": {
+      "all": 20
+    },
+    "durability": 75,
+    "size": "30 L",
+    "flags": [
+      "CARGO",
+      "OBSTACLE",
+      "FLAT_SURF",
+      "VEH_TOOLS"
+    ],
+    "allowed_tools": [
+      "pot",
+      "pan",
+      "aluminum_pan",
+      "steel_pan",
+      "copper_pan",
+      "casserole",
+      "tongs",
+      "hotplate",
+      "hotplate_induction",
+      "propane_cooker",
+      "coffeemaker",
+      "water_purifier",
+      "towel"
+    ],
+    "item": "ec_ml_galley_kit",
+    "location": "center",
+    "requirements": {
+      "install": {
+        "skills": [
+          [
+            "mechanics",
+            3
+          ]
+        ],
+        "time": "30 m",
+        "using": [
+          [
+            "vehicle_bolt_install",
+            2
+          ]
+        ]
+      },
+      "removal": {
+        "skills": [
+          [
+            "mechanics",
+            2
+          ]
+        ],
+        "time": "20 m",
+        "qualities": [
+          {
+            "id": "WRENCH",
+            "level": 2
+          }
+        ]
+      },
+      "repair": {
+        "skills": [
+          [
+            "mechanics",
+            2
+          ]
+        ],
+        "time": "15 m",
+        "using": [
+          [
+            "repair_welding_standard",
+            2
+          ]
+        ]
+      }
+    },
+    "variants": [
+      {
+        "symbols": "&",
+        "symbols_broken": "x"
+      }
+    ],
+    "id": "ec_ml_galley",
+    "name": {
+      "str": "compact camper galley"
+    },
+    "description": "A compact kitchenette with a water faucet, fume hood and mounts for a limited selection of cookware and small appliances.  Appliances must be acquired and mounted separately.",
+    "looks_like": "veh_tools_kitchen",
+    "pseudo_tools": [
+      {
+        "id": "water_faucet"
+      }
+    ]
+  },
+  {
+    "type": "vehicle_part",
+    "name": {
+      "str": "camper wash counter"
+    },
+    "looks_like": "f_sink",
+    "categories": [
+      "utility"
+    ],
+    "color": "red",
+    "damage_modifier": 60,
+    "durability": 100,
+    "size": "15 L",
+    "item": "ec_ml_wash_counter_kit",
+    "location": "center",
+    "requirements": {
+      "install": {
+        "skills": [
+          [
+            "mechanics",
+            1
+          ]
+        ],
+        "time": "20 m",
+        "using": [
+          [
+            "vehicle_nail_install",
+            1
+          ]
+        ]
+      },
+      "removal": {
+        "skills": [
+          [
+            "mechanics",
+            1
+          ]
+        ],
+        "time": "10 m",
+        "using": [
+          [
+            "vehicle_nail_removal",
+            1
+          ]
+        ]
+      },
+      "repair": {
+        "skills": [
+          [
+            "fabrication",
+            1
+          ]
+        ],
+        "time": "20 m",
+        "using": [
+          [
+            "adhesive",
+            2
+          ]
+        ]
+      }
+    },
+    "flags": [
+      "CARGO",
+      "OBSTACLE",
+      "FLAT_SURF",
+      "WORKBENCH"
+    ],
+    "breaks_into": [
+      {
+        "item": "2x4",
+        "count": 1
+      },
+      {
+        "item": "water_faucet",
+        "count": 1
+      },
+      {
+        "item": "hose",
+        "count": 1
+      }
+    ],
+    "workbench": {
+      "multiplier": 1.05,
+      "mass": 100000,
+      "volume": "15 L"
+    },
+    "damage_reduction": {
+      "all": 8
+    },
+    "variants": [
+      {
+        "symbols": "#",
+        "symbols_broken": "#"
+      }
+    ],
+    "id": "ec_ml_wash_counter",
+    "description": "A compact counter with a faucet connected to the vehicle water tanks.  It offers water access and a small storage space, not automatic cleaning.",
+    "pseudo_tools": [
+      {
+        "id": "water_faucet"
+      }
+    ]
+  },
+  {
+    "type": "vehicle_part",
+    "name": {
+      "str": "camper reading lamp"
+    },
+    "item": "ec_ml_reading_lamp_kit",
+    "location": "on_ceiling",
+    "categories": [
+      "lighting"
+    ],
+    "color": "white",
+    "durability": 20,
+    "epower": "-5 W",
+    "bonus": 15,
+    "folded_volume": "400 ml",
+    "breaks_into": [
+      {
+        "item": "plastic_chunk",
+        "count": 1
+      }
+    ],
+    "requirements": {
+      "install": {
+        "skills": [
+          [
+            "mechanics",
+            1
+          ]
+        ],
+        "time": "200 s",
+        "using": [
+          [
+            "vehicle_screw",
+            1
+          ]
+        ]
+      },
+      "removal": {
+        "skills": [
+          [
+            "mechanics",
+            1
+          ]
+        ],
+        "time": "200 s",
+        "using": [
+          [
+            "vehicle_screw",
+            1
+          ]
+        ]
+      },
+      "repair": {
+        "skills": [
+          [
+            "mechanics",
+            1
+          ]
+        ],
+        "time": "20 s",
+        "using": [
+          [
+            "adhesive",
+            1
+          ],
+          [
+            "soldering_standard",
+            4
+          ]
+        ]
+      }
+    },
+    "flags": [
+      "AISLE_LIGHT",
+      "ENABLED_DRAINS_EPOWER"
+    ],
+    "variants": [
+      {
+        "symbols": "*",
+        "symbols_broken": "*"
+      }
+    ],
+    "id": "ec_ml_reading_lamp",
+    "description": "A dim, low-power white ceiling light for a camper interior.  Uses the standard vehicle aisle-light controls.",
+    "looks_like": "aisle_lights"
+  },
+  {
+    "type": "vehicle_part",
+    "name": {
+      "str": "camper privacy curtain"
+    },
+    "looks_like": "aisle_curtain",
+    "categories": [
+      "other"
+    ],
+    "color": "dark_gray",
+    "damage_modifier": 1,
+    "durability": 180,
+    "description": "A thick opaque curtain to divide a camper aisle into separate spaces.  It opens and closes using the usual curtain controls.",
+    "bonus": 25,
+    "item": "ec_ml_privacy_curtain_kit",
+    "location": "on_ceiling",
+    "requirements": {
+      "install": {
+        "skills": [
+          [
+            "tailor",
+            1
+          ]
+        ],
+        "time": "10 m",
+        "using": [
+          [
+            "vehicle_screw",
+            1
+          ],
+          [
+            "sewing_standard",
+            4
+          ]
+        ]
+      },
+      "removal": {
+        "skills": [
+          [
+            "mechanics",
+            1
+          ]
+        ],
+        "time": "5 m",
+        "using": [
+          [
+            "vehicle_screw",
+            1
+          ]
+        ]
+      },
+      "repair": {
+        "skills": [
+          [
+            "tailor",
+            1
+          ]
+        ],
+        "time": "10 m",
+        "using": [
+          [
+            "sewing_standard",
+            8
+          ]
+        ]
+      }
+    },
+    "flags": [
+      "OPENABLE",
+      "OPAQUE",
+      "OPENCLOSE_INSIDE",
+      "CURTAIN",
+      "MULTISQUARE",
+      "SIMPLE_PART"
+    ],
+    "breaks_into": [
+      {
+        "item": "sheet_cotton",
+        "count": 2
+      }
+    ],
+    "variants": [
+      {
+        "symbols": "\"",
+        "symbols_broken": "0"
+      }
+    ],
+    "id": "ec_ml_privacy_curtain"
+  }
+]

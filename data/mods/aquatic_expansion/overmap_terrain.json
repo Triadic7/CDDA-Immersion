@@ -1,0 +1,3104 @@
+[
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_0_0_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_1_0_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_2_0_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_3_0_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_4_0_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_5_0_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_6_0_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_7_0_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_8_0_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_9_0_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_0_1_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_1_1_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_2_1_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_3_1_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_4_1_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_5_1_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_6_1_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_7_1_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_8_1_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_9_1_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_0_2_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_1_2_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_2_2_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_3_2_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_4_2_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_5_2_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_6_2_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_7_2_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_8_2_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_9_2_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_0_3_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_1_3_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_2_3_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_3_3_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_4_3_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_5_3_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_6_3_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_7_3_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_8_3_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_9_3_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_0_4_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_1_4_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_2_4_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_3_4_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_4_4_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_5_4_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_6_4_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_7_4_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_8_4_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_9_4_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_0_5_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_1_5_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_2_5_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_3_5_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_4_5_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_5_5_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_6_5_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_7_5_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_8_5_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_9_5_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_0_6_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_1_6_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_2_6_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_3_6_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_4_6_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_5_6_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_6_6_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_7_6_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_8_6_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_9_6_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_0_7_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_1_7_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_2_7_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_3_7_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_4_7_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_5_7_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_6_7_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_7_7_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_8_7_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_terminal_9_7_0",
+    "name": "International Cargo Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_shipyard_0_0_0",
+    "name": "Industrial Shipyard",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_shipyard_1_0_0",
+    "name": "Industrial Shipyard",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_shipyard_2_0_0",
+    "name": "Industrial Shipyard",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_shipyard_3_0_0",
+    "name": "Industrial Shipyard",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_shipyard_4_0_0",
+    "name": "Industrial Shipyard",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_shipyard_5_0_0",
+    "name": "Industrial Shipyard",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_shipyard_6_0_0",
+    "name": "Industrial Shipyard",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_shipyard_0_1_0",
+    "name": "Industrial Shipyard",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_shipyard_1_1_0",
+    "name": "Industrial Shipyard",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_shipyard_2_1_0",
+    "name": "Industrial Shipyard",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_shipyard_3_1_0",
+    "name": "Industrial Shipyard",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_shipyard_4_1_0",
+    "name": "Industrial Shipyard",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_shipyard_5_1_0",
+    "name": "Industrial Shipyard",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_shipyard_6_1_0",
+    "name": "Industrial Shipyard",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_shipyard_0_2_0",
+    "name": "Industrial Shipyard",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_shipyard_1_2_0",
+    "name": "Industrial Shipyard",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_shipyard_2_2_0",
+    "name": "Industrial Shipyard",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_shipyard_3_2_0",
+    "name": "Industrial Shipyard",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_shipyard_4_2_0",
+    "name": "Industrial Shipyard",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_shipyard_5_2_0",
+    "name": "Industrial Shipyard",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_shipyard_6_2_0",
+    "name": "Industrial Shipyard",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_shipyard_0_3_0",
+    "name": "Industrial Shipyard",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_shipyard_1_3_0",
+    "name": "Industrial Shipyard",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_shipyard_2_3_0",
+    "name": "Industrial Shipyard",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_shipyard_3_3_0",
+    "name": "Industrial Shipyard",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_shipyard_4_3_0",
+    "name": "Industrial Shipyard",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_shipyard_5_3_0",
+    "name": "Industrial Shipyard",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_shipyard_6_3_0",
+    "name": "Industrial Shipyard",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_shipyard_0_4_0",
+    "name": "Industrial Shipyard",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_shipyard_1_4_0",
+    "name": "Industrial Shipyard",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_shipyard_2_4_0",
+    "name": "Industrial Shipyard",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_shipyard_3_4_0",
+    "name": "Industrial Shipyard",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_shipyard_4_4_0",
+    "name": "Industrial Shipyard",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_shipyard_5_4_0",
+    "name": "Industrial Shipyard",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_shipyard_6_4_0",
+    "name": "Industrial Shipyard",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_shipyard_0_5_0",
+    "name": "Industrial Shipyard",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_shipyard_1_5_0",
+    "name": "Industrial Shipyard",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_shipyard_2_5_0",
+    "name": "Industrial Shipyard",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_shipyard_3_5_0",
+    "name": "Industrial Shipyard",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_shipyard_4_5_0",
+    "name": "Industrial Shipyard",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_shipyard_5_5_0",
+    "name": "Industrial Shipyard",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_shipyard_6_5_0",
+    "name": "Industrial Shipyard",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_stranded_0_0_0",
+    "name": "Stranded Container Ship",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_stranded_1_0_0",
+    "name": "Stranded Container Ship",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_stranded_2_0_0",
+    "name": "Stranded Container Ship",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_stranded_3_0_0",
+    "name": "Stranded Container Ship",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_stranded_4_0_0",
+    "name": "Stranded Container Ship",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_stranded_5_0_0",
+    "name": "Stranded Container Ship",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_stranded_6_0_0",
+    "name": "Stranded Container Ship",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_stranded_7_0_0",
+    "name": "Stranded Container Ship",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_stranded_0_1_0",
+    "name": "Stranded Container Ship",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_stranded_1_1_0",
+    "name": "Stranded Container Ship",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_stranded_2_1_0",
+    "name": "Stranded Container Ship",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_stranded_3_1_0",
+    "name": "Stranded Container Ship",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_stranded_4_1_0",
+    "name": "Stranded Container Ship",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_stranded_5_1_0",
+    "name": "Stranded Container Ship",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_stranded_6_1_0",
+    "name": "Stranded Container Ship",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_stranded_7_1_0",
+    "name": "Stranded Container Ship",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_stranded_0_2_0",
+    "name": "Stranded Container Ship",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_stranded_1_2_0",
+    "name": "Stranded Container Ship",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_stranded_2_2_0",
+    "name": "Stranded Container Ship",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_stranded_3_2_0",
+    "name": "Stranded Container Ship",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_stranded_4_2_0",
+    "name": "Stranded Container Ship",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_stranded_5_2_0",
+    "name": "Stranded Container Ship",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_stranded_6_2_0",
+    "name": "Stranded Container Ship",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_stranded_7_2_0",
+    "name": "Stranded Container Ship",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_stranded_1_1_1",
+    "name": "Stranded Container Ship (upper deck)",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME",
+      "KNOWN_UP",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_stranded_2_1_1",
+    "name": "Stranded Container Ship (upper deck)",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME",
+      "KNOWN_UP",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_stranded_3_1_1",
+    "name": "Stranded Container Ship (upper deck)",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME",
+      "KNOWN_UP",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_stranded_4_1_1",
+    "name": "Stranded Container Ship (upper deck)",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_stranded_5_1_1",
+    "name": "Stranded Container Ship (upper deck)",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_stranded_6_1_1",
+    "name": "Stranded Container Ship (upper deck)",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_stranded_1_1_2",
+    "name": "Stranded Container Ship (upper deck)",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_stranded_2_1_2",
+    "name": "Stranded Container Ship (upper deck)",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_stranded_3_1_2",
+    "name": "Stranded Container Ship (upper deck)",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_platform_0_0_0",
+    "name": "Offshore Research Platform",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_platform_1_0_0",
+    "name": "Offshore Research Platform",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_platform_2_0_0",
+    "name": "Offshore Research Platform",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_platform_3_0_0",
+    "name": "Offshore Research Platform",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_platform_0_1_0",
+    "name": "Offshore Research Platform",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_platform_1_1_0",
+    "name": "Offshore Research Platform",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_platform_2_1_0",
+    "name": "Offshore Research Platform",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_platform_3_1_0",
+    "name": "Offshore Research Platform",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_platform_0_2_0",
+    "name": "Offshore Research Platform",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_platform_1_2_0",
+    "name": "Offshore Research Platform",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_platform_2_2_0",
+    "name": "Offshore Research Platform",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_platform_3_2_0",
+    "name": "Offshore Research Platform",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_platform_0_3_0",
+    "name": "Offshore Research Platform",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_platform_1_3_0",
+    "name": "Offshore Research Platform",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_platform_2_3_0",
+    "name": "Offshore Research Platform",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_platform_3_3_0",
+    "name": "Offshore Research Platform",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_platform_1_1_1",
+    "name": "Offshore Research Platform (upper deck)",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_platform_2_1_1",
+    "name": "Offshore Research Platform (upper deck)",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_platform_1_2_1",
+    "name": "Offshore Research Platform (upper deck)",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_platform_2_2_1",
+    "name": "Offshore Research Platform (upper deck)",
+    "vision_levels": "isolated_building",
+    "sym": "S",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_fishing_0_0_0",
+    "name": "Commercial Fishing Port",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_fishing_1_0_0",
+    "name": "Commercial Fishing Port",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_fishing_2_0_0",
+    "name": "Commercial Fishing Port",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_fishing_3_0_0",
+    "name": "Commercial Fishing Port",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_fishing_0_1_0",
+    "name": "Commercial Fishing Port",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_fishing_1_1_0",
+    "name": "Commercial Fishing Port",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_fishing_2_1_0",
+    "name": "Commercial Fishing Port",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_fishing_3_1_0",
+    "name": "Commercial Fishing Port",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_fishing_0_2_0",
+    "name": "Commercial Fishing Port",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_fishing_1_2_0",
+    "name": "Commercial Fishing Port",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_fishing_2_2_0",
+    "name": "Commercial Fishing Port",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_fishing_3_2_0",
+    "name": "Commercial Fishing Port",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_fishing_0_3_0",
+    "name": "Commercial Fishing Port",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_fishing_1_3_0",
+    "name": "Commercial Fishing Port",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_fishing_2_3_0",
+    "name": "Commercial Fishing Port",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_fishing_3_3_0",
+    "name": "Commercial Fishing Port",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_naval_0_0_0",
+    "name": "Naval Supply Depot",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_naval_1_0_0",
+    "name": "Naval Supply Depot",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_naval_2_0_0",
+    "name": "Naval Supply Depot",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_naval_3_0_0",
+    "name": "Naval Supply Depot",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_naval_4_0_0",
+    "name": "Naval Supply Depot",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_naval_0_1_0",
+    "name": "Naval Supply Depot",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_naval_1_1_0",
+    "name": "Naval Supply Depot",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_naval_2_1_0",
+    "name": "Naval Supply Depot",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_naval_3_1_0",
+    "name": "Naval Supply Depot",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_naval_4_1_0",
+    "name": "Naval Supply Depot",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_naval_0_2_0",
+    "name": "Naval Supply Depot",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_naval_1_2_0",
+    "name": "Naval Supply Depot",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_naval_2_2_0",
+    "name": "Naval Supply Depot",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_naval_3_2_0",
+    "name": "Naval Supply Depot",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_naval_4_2_0",
+    "name": "Naval Supply Depot",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_naval_0_3_0",
+    "name": "Naval Supply Depot",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_naval_1_3_0",
+    "name": "Naval Supply Depot",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_naval_2_3_0",
+    "name": "Naval Supply Depot",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_naval_3_3_0",
+    "name": "Naval Supply Depot",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_naval_4_3_0",
+    "name": "Naval Supply Depot",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_ferry_terminal_0_0_0",
+    "name": "Abandoned Ferry Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_ferry_terminal_1_0_0",
+    "name": "Abandoned Ferry Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_ferry_terminal_2_0_0",
+    "name": "Abandoned Ferry Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_ferry_terminal_0_1_0",
+    "name": "Abandoned Ferry Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_ferry_terminal_1_1_0",
+    "name": "Abandoned Ferry Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_ferry_terminal_2_1_0",
+    "name": "Abandoned Ferry Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_ferry_terminal_0_2_0",
+    "name": "Abandoned Ferry Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_ferry_terminal_1_2_0",
+    "name": "Abandoned Ferry Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_ferry_terminal_2_2_0",
+    "name": "Abandoned Ferry Terminal",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_yacht_club_0_0_0",
+    "name": "Abandoned Yacht Club",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_yacht_club_1_0_0",
+    "name": "Abandoned Yacht Club",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_yacht_club_2_0_0",
+    "name": "Abandoned Yacht Club",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_yacht_club_0_1_0",
+    "name": "Abandoned Yacht Club",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_yacht_club_1_1_0",
+    "name": "Abandoned Yacht Club",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_yacht_club_2_1_0",
+    "name": "Abandoned Yacht Club",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_lighthouse_0_0_0",
+    "name": "Remote Lighthouse Station",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_lighthouse_1_0_0",
+    "name": "Remote Lighthouse Station",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_lighthouse_0_1_0",
+    "name": "Remote Lighthouse Station",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_lighthouse_1_1_0",
+    "name": "Remote Lighthouse Station",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_lighthouse_1_1_1",
+    "name": "Remote Lighthouse Station (upper deck)",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH",
+      "KNOWN_UP",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_lighthouse_1_1_2",
+    "name": "Remote Lighthouse Station (upper deck)",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_houseboats_0_0_0",
+    "name": "Houseboat Mooring",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_houseboats_1_0_0",
+    "name": "Houseboat Mooring",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_houseboats_2_0_0",
+    "name": "Houseboat Mooring",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_houseboats_0_1_0",
+    "name": "Houseboat Mooring",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_houseboats_1_1_0",
+    "name": "Houseboat Mooring",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_houseboats_2_1_0",
+    "name": "Houseboat Mooring",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_coastguard_0_0_0",
+    "name": "Coast Guard Station",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_coastguard_1_0_0",
+    "name": "Coast Guard Station",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_coastguard_2_0_0",
+    "name": "Coast Guard Station",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_coastguard_0_1_0",
+    "name": "Coast Guard Station",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_coastguard_1_1_0",
+    "name": "Coast Guard Station",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_coastguard_2_1_0",
+    "name": "Coast Guard Station",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_repair_0_0_0",
+    "name": "Marine Repair Shop",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_repair_1_0_0",
+    "name": "Marine Repair Shop",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_repair_0_1_0",
+    "name": "Marine Repair Shop",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_repair_1_1_0",
+    "name": "Marine Repair Shop",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_fishcamp_0_0_0",
+    "name": "Floating Fishing Camp",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_fishcamp_1_0_0",
+    "name": "Floating Fishing Camp",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_fishcamp_0_1_0",
+    "name": "Floating Fishing Camp",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_fishcamp_1_1_0",
+    "name": "Floating Fishing Camp",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_fuel_station_0_0_0",
+    "name": "Lakeside Fuel Station",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_fuel_station_1_0_0",
+    "name": "Lakeside Fuel Station",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_fuel_station_0_1_0",
+    "name": "Lakeside Fuel Station",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_aq_fuel_station_1_1_0",
+    "name": "Lakeside Fuel Station",
+    "vision_levels": "isolated_building",
+    "sym": "D",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_HIGH"
+    ]
+  }
+]

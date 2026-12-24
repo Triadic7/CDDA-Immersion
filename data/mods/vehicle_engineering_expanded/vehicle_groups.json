@@ -1,0 +1,166 @@
+[
+  {
+    "type": "vehicle_group",
+    "id": "campground_vehicles",
+    "vehicles": [
+      [
+        "ec_vee_homestead",
+        91
+      ],
+      [
+        "ec_vee_overland",
+        91
+      ],
+      [
+        "ec_vee_wayfarer",
+        46
+      ]
+    ]
+  },
+  {
+    "type": "vehicle_group",
+    "id": "city_vehicles",
+    "vehicles": [
+      [
+        "ec_vee_mercy",
+        214
+      ]
+    ]
+  },
+  {
+    "type": "vehicle_group",
+    "id": "dirtlot",
+    "vehicles": [
+      [
+        "ec_vee_timberline",
+        3
+      ],
+      [
+        "ec_vee_wayfarer",
+        2
+      ],
+      [
+        "ec_vee_reclaimer",
+        3
+      ]
+    ]
+  },
+  {
+    "type": "vehicle_group",
+    "id": "highway",
+    "vehicles": [
+      [
+        "ec_vee_frontier",
+        30
+      ],
+      [
+        "ec_vee_mercy",
+        30
+      ],
+      [
+        "ec_vee_homestead",
+        30
+      ],
+      [
+        "ec_vee_timberline",
+        30
+      ],
+      [
+        "ec_vee_overland",
+        30
+      ],
+      [
+        "ec_vee_reclaimer",
+        30
+      ]
+    ]
+  },
+  {
+    "type": "vehicle_group",
+    "id": "industrial_transport",
+    "vehicles": [
+      [
+        "ec_vee_frontier",
+        24
+      ]
+    ]
+  },
+  {
+    "type": "vehicle_group",
+    "id": "industrial_transport_no_truck",
+    "vehicles": [
+      [
+        "ec_vee_frontier",
+        17
+      ]
+    ]
+  },
+  {
+    "type": "vehicle_group",
+    "id": "industrial_vehicles",
+    "vehicles": [
+      [
+        "ec_vee_timberline",
+        2
+      ],
+      [
+        "ec_vee_reclaimer",
+        2
+      ]
+    ]
+  },
+  {
+    "type": "vehicle_group",
+    "id": "lake",
+    "vehicles": [
+      [
+        "ec_vee_harbor",
+        2
+      ]
+    ]
+  },
+  {
+    "type": "vehicle_group",
+    "id": "parkinglot",
+    "vehicles": [
+      [
+        "ec_vee_frontier",
+        32
+      ],
+      [
+        "ec_vee_mercy",
+        32
+      ],
+      [
+        "ec_vee_homestead",
+        32
+      ],
+      [
+        "ec_vee_overland",
+        32
+      ],
+      [
+        "ec_vee_wayfarer",
+        32
+      ]
+    ]
+  },
+  {
+    "type": "vehicle_group",
+    "id": "suburban_home",
+    "vehicles": [
+      [
+        "ec_vee_homestead",
+        62
+      ],
+      [
+        "ec_vee_timberline",
+        31
+      ],
+      [
+        "ec_vee_overland",
+        31
+      ]
+    ]
+  }
+]

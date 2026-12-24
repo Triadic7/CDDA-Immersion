@@ -1,0 +1,5782 @@
+[
+  {
+    "id": "ec_vv_weekend_camper",
+    "type": "vehicle",
+    "name": "Weekend Camper Van",
+    "parts": [
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "reclining_seat#windshield_front",
+          "seatbelt",
+          "controls",
+          "integrated_heater_small",
+          "integrated_cooler"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "stereo",
+          "dashboard",
+          "vehicle_alarm"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "horn_car",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "door#nw"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "reclining_seat#windshield_front",
+          "seatbelt",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "parts": [
+          "frame#vertical_right",
+          "door#ne"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "frame#vertical_T_left",
+          "windshield#wheel_left"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "wheel_mount_medium_steerable",
+          "wheel_wide"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "parts": [
+          "frame#horizontal_2",
+          "windshield#cover_left"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "parts": [
+          "frame#horizontal_2",
+          "windshield#cover_right"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "parts": [
+          "frame#vertical_T_right",
+          "windshield#wheel_right"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "parts": [
+          "wheel_mount_medium_steerable",
+          "wheel_wide"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -1,
+        "parts": [
+          "frame#nw",
+          "halfboard#nw",
+          "headlight"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "parts": [
+          "frame#horizontal_front",
+          "halfboard#cover_left",
+          "engine_v6",
+          "alternator_car"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "parts": [
+          "frame#horizontal_front",
+          "halfboard#cover_right",
+          "battery_car"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "parts": [
+          "frame#ne",
+          "halfboard#ne",
+          "headlight"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "board#nw_edge"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          {
+            "part": "veh_tools_kitchen",
+            "tools": [
+              "pot",
+              "pan"
+            ]
+          },
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "aisle",
+          "roof",
+          "aisle_lights"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 2,
+        "parts": [
+          "frame#vertical_right",
+          "board#ne_edge"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "board#vertical_left"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -1,
+        "parts": [
+          {
+            "part": "tank",
+            "fuel": "gasoline"
+          }
+        ]
+      },
+      {
+        "x": -2,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "bed",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 2,
+        "parts": [
+          "frame#vertical_right",
+          "door_opaque#full_right",
+          "door_motor"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "board#wheel_left",
+          "wheel_mount_medium",
+          "wheel_wide"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "bed",
+          "roof"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "trunk_floor",
+          "roof"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 2,
+        "parts": [
+          "frame#vertical_right",
+          "board#wheel_right",
+          "wheel_mount_medium",
+          "wheel_wide"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -1,
+        "parts": [
+          "frame#sw",
+          "board#sw"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 0,
+        "parts": [
+          "frame#horizontal_rear",
+          "door_opaque#rear",
+          "door_motor",
+          "muffler"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 1,
+        "parts": [
+          "frame#horizontal_rear",
+          "door_opaque#rear",
+          "door_motor"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 2,
+        "parts": [
+          "frame#se",
+          "board#se"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "x": -3,
+        "y": 1,
+        "chance": 22,
+        "items": [
+          "blanket"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 0,
+        "chance": 15,
+        "items": [
+          "pillow"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ec_vv_courier",
+    "type": "vehicle",
+    "name": "Parcel Delivery Van",
+    "parts": [
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "reclining_seat#windshield_front",
+          "seatbelt",
+          "controls",
+          "integrated_heater_small",
+          "integrated_cooler"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "stereo",
+          "dashboard",
+          "vehicle_alarm"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "horn_car",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "door#nw"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "reclining_seat#windshield_front",
+          "seatbelt",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "parts": [
+          "frame#vertical_right",
+          "door#ne"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "frame#vertical_T_left",
+          "windshield#wheel_left"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "wheel_mount_medium_steerable",
+          "wheel_wide"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "parts": [
+          "frame#horizontal_2",
+          "windshield#cover_left"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "parts": [
+          "frame#horizontal_2",
+          "windshield#cover_right"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "parts": [
+          "frame#vertical_T_right",
+          "windshield#wheel_right"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "parts": [
+          "wheel_mount_medium_steerable",
+          "wheel_wide"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -1,
+        "parts": [
+          "frame#nw",
+          "halfboard#nw",
+          "headlight"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "parts": [
+          "frame#horizontal_front",
+          "halfboard#cover_left",
+          "engine_v6",
+          "alternator_car"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "parts": [
+          "frame#horizontal_front",
+          "halfboard#cover_right",
+          "battery_car"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "parts": [
+          "frame#ne",
+          "halfboard#ne",
+          "headlight"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "board#nw_edge"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "box",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "trunk_floor",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 2,
+        "parts": [
+          "frame#vertical_right",
+          "board#ne_edge"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "board#vertical_left"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -1,
+        "parts": [
+          {
+            "part": "tank",
+            "fuel": "gasoline"
+          }
+        ]
+      },
+      {
+        "x": -2,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "box",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "trunk_floor",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 2,
+        "parts": [
+          "frame#vertical_right",
+          "door_opaque#full_right",
+          "door_motor"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "board#wheel_left",
+          "wheel_mount_medium",
+          "wheel_wide"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "box",
+          "roof"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "trunk_floor",
+          "roof"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 2,
+        "parts": [
+          "frame#vertical_right",
+          "board#wheel_right",
+          "wheel_mount_medium",
+          "wheel_wide"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -1,
+        "parts": [
+          "frame#sw",
+          "board#sw"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 0,
+        "parts": [
+          "frame#horizontal_rear",
+          "door_opaque#rear",
+          "door_motor",
+          "muffler"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 1,
+        "parts": [
+          "frame#horizontal_rear",
+          "door_opaque#rear",
+          "door_motor"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 2,
+        "parts": [
+          "frame#se",
+          "board#se"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "x": -1,
+        "y": 0,
+        "chance": 20,
+        "items": [
+          "duct_tape"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 0,
+        "chance": 20,
+        "item_groups": [
+          "office"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ec_vv_electrician",
+    "type": "vehicle",
+    "name": "Electrical Service Van",
+    "parts": [
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "reclining_seat#windshield_front",
+          "seatbelt",
+          "controls",
+          "integrated_heater_small",
+          "integrated_cooler"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "stereo",
+          "dashboard",
+          "vehicle_alarm"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "horn_car",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "door#nw"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "reclining_seat#windshield_front",
+          "seatbelt",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "parts": [
+          "frame#vertical_right",
+          "door#ne"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "frame#vertical_T_left",
+          "windshield#wheel_left"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "wheel_mount_medium_steerable",
+          "wheel_wide"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "parts": [
+          "frame#horizontal_2",
+          "windshield#cover_left"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "parts": [
+          "frame#horizontal_2",
+          "windshield#cover_right"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "parts": [
+          "frame#vertical_T_right",
+          "windshield#wheel_right"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "parts": [
+          "wheel_mount_medium_steerable",
+          "wheel_wide"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -1,
+        "parts": [
+          "frame#nw",
+          "halfboard#nw",
+          "headlight"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "parts": [
+          "frame#horizontal_front",
+          "halfboard#cover_left",
+          "engine_v6",
+          "alternator_car"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "parts": [
+          "frame#horizontal_front",
+          "halfboard#cover_right",
+          "battery_car"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "parts": [
+          "frame#ne",
+          "halfboard#ne",
+          "headlight"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "board#nw_edge"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "workbench",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 2,
+        "parts": [
+          "frame#vertical_right",
+          "board#ne_edge"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "board#vertical_left"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -1,
+        "parts": [
+          {
+            "part": "tank",
+            "fuel": "gasoline"
+          }
+        ]
+      },
+      {
+        "x": -2,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "veh_tools_workshop",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "trunk_floor",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 2,
+        "parts": [
+          "frame#vertical_right",
+          "door_opaque#full_right",
+          "door_motor"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "board#wheel_left",
+          "wheel_mount_medium",
+          "wheel_wide"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "box",
+          "roof"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "trunk_floor",
+          "roof"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 2,
+        "parts": [
+          "frame#vertical_right",
+          "board#wheel_right",
+          "wheel_mount_medium",
+          "wheel_wide"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -1,
+        "parts": [
+          "frame#sw",
+          "board#sw"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 0,
+        "parts": [
+          "frame#horizontal_rear",
+          "door_opaque#rear",
+          "door_motor",
+          "muffler"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 1,
+        "parts": [
+          "frame#horizontal_rear",
+          "door_opaque#rear",
+          "door_motor"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 2,
+        "parts": [
+          "frame#se",
+          "board#se"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "x": -3,
+        "y": 0,
+        "chance": 25,
+        "item_groups": [
+          "supplies_electronics"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 1,
+        "chance": 12,
+        "item_groups": [
+          "tools_electronics"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ec_vv_plumber",
+    "type": "vehicle",
+    "name": "Plumbing Service Pickup",
+    "parts": [
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "seat#windshield_front",
+          "seatbelt",
+          "controls",
+          "stereo"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "dashboard",
+          "vehicle_alarm",
+          "horn_car"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "door#nw"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "seat#windshield_front",
+          "seatbelt",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "parts": [
+          "frame#vertical_right",
+          "door#ne"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "frame#vertical_T_left",
+          "windshield#wheel_left"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "wheel_mount_medium_steerable",
+          "wheel"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "parts": [
+          "frame#horizontal_2",
+          "windshield#cover_left"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "parts": [
+          "frame#horizontal_2",
+          "windshield#cover_right"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "parts": [
+          "frame#vertical_T_right",
+          "windshield#wheel_right"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "parts": [
+          "wheel_mount_medium_steerable",
+          "wheel"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -1,
+        "parts": [
+          "frame#nw",
+          "halfboard#nw",
+          "headlight"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "parts": [
+          "frame#horizontal_front",
+          "halfboard#cover_left"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "parts": [
+          "engine_v6",
+          "alternator_truck",
+          "battery_car"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "parts": [
+          "frame#horizontal_front",
+          "halfboard#cover_right"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "parts": [
+          "frame#ne",
+          "halfboard#ne",
+          "headlight"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "windshield#sw"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "windshield#horizontal_rear",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "windshield#horizontal_rear",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 2,
+        "parts": [
+          "frame#vertical_right",
+          "windshield#se"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -1,
+        "parts": [
+          {
+            "part": "tank",
+            "fuel": "gasoline"
+          }
+        ]
+      },
+      {
+        "x": -2,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "workbench",
+          "muffler"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "box"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 2,
+        "parts": [
+          "frame#vertical_right",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "halfboard#wheel_left"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -1,
+        "parts": [
+          "wheel_mount_medium",
+          "wheel"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "box"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "cargo_space"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 2,
+        "parts": [
+          "frame#vertical_right",
+          "halfboard#wheel_right"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 2,
+        "parts": [
+          "wheel_mount_medium",
+          "wheel"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -1,
+        "parts": [
+          "frame#sw",
+          "halfboard#sw"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 0,
+        "parts": [
+          "frame#horizontal_rear",
+          "trunk"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 1,
+        "parts": [
+          "frame#horizontal_rear",
+          "trunk"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 2,
+        "parts": [
+          "frame#se",
+          "halfboard#se"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "x": -2,
+        "y": 1,
+        "chance": 25,
+        "item_groups": [
+          "hardware_plumbing"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 0,
+        "chance": 15,
+        "item_groups": [
+          "tools_plumbing"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ec_vv_landscaper",
+    "type": "vehicle",
+    "name": "Landscaping Crew Pickup",
+    "parts": [
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "seat",
+          "seatbelt"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "door#nw"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "seat",
+          "seatbelt",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "parts": [
+          "frame#vertical_right",
+          "door#ne"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "seat#windshield_front",
+          "seatbelt",
+          "controls",
+          "stereo"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "parts": [
+          "dashboard",
+          "vehicle_alarm",
+          "horn_car"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "parts": [
+          "roof"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "door#nw"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "seat#windshield_front",
+          "seatbelt",
+          "roof"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "parts": [
+          "frame#vertical_right",
+          "door#ne"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -1,
+        "parts": [
+          "frame#vertical_T_left",
+          "windshield#wheel_left"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -1,
+        "parts": [
+          "wheel_mount_medium_steerable",
+          "wheel"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "parts": [
+          "frame#horizontal_2",
+          "windshield#cover_left"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "parts": [
+          "frame#horizontal_2",
+          "windshield#cover_right"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "parts": [
+          "frame#vertical_T_right",
+          "windshield#wheel_right"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "parts": [
+          "wheel_mount_medium_steerable",
+          "wheel"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -1,
+        "parts": [
+          "frame#nw",
+          "halfboard#nw",
+          "headlight"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 0,
+        "parts": [
+          "frame#horizontal_front",
+          "halfboard#cover_left"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 0,
+        "parts": [
+          "engine_v6",
+          "alternator_truck",
+          "battery_car"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "parts": [
+          "frame#horizontal_front",
+          "halfboard#cover_right"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "parts": [
+          "frame#ne",
+          "halfboard#ne",
+          "headlight"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "windshield#sw"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "windshield#horizontal_rear",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "windshield#horizontal_rear",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 2,
+        "parts": [
+          "frame#vertical_right",
+          "windshield#se"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -1,
+        "parts": [
+          {
+            "part": "tank",
+            "fuel": "gasoline"
+          }
+        ]
+      },
+      {
+        "x": -2,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "trunk_floor",
+          "muffler"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "box"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 2,
+        "parts": [
+          "frame#vertical_right",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "halfboard#wheel_left"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -1,
+        "parts": [
+          "wheel_mount_medium",
+          "wheel"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "cargo_space"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "cargo_space"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 2,
+        "parts": [
+          "frame#vertical_right",
+          "halfboard#wheel_right"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 2,
+        "parts": [
+          "wheel_mount_medium",
+          "wheel"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -1,
+        "parts": [
+          "frame#sw",
+          "halfboard#sw"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 0,
+        "parts": [
+          "frame#horizontal_rear",
+          "trunk"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 1,
+        "parts": [
+          "frame#horizontal_rear",
+          "trunk"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 2,
+        "parts": [
+          "frame#se",
+          "halfboard#se"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "x": -2,
+        "y": 1,
+        "chance": 25,
+        "item_groups": [
+          "garden_shed"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 1,
+        "chance": 10,
+        "item_groups": [
+          "farming_tools"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ec_vv_survey",
+    "type": "vehicle",
+    "name": "Field Survey SUV",
+    "parts": [
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "reclining_seat#windshield_front",
+          "seatbelt",
+          "controls"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "dashboard",
+          "integrated_heater_small",
+          "integrated_cooler",
+          "vehicle_alarm",
+          "stereo"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "horn_car",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "door#nw"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "reclining_seat#windshield_front",
+          "seatbelt",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "parts": [
+          "frame#vertical_right",
+          "door#ne"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "frame#vertical_T_left",
+          "windshield#wheel_left"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "wheel_mount_medium_steerable",
+          "wheel"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "parts": [
+          "frame#horizontal_2",
+          "windshield#cover_left"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "parts": [
+          "frame#horizontal_2",
+          "windshield#cover_right"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "parts": [
+          "frame#vertical_T_right",
+          "windshield#wheel_right"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "parts": [
+          "wheel_mount_medium_steerable",
+          "wheel"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -1,
+        "parts": [
+          "frame#nw",
+          "halfboard#nw",
+          "headlight"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "parts": [
+          "frame#horizontal_front",
+          "halfboard#cover_left"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "parts": [
+          "engine_v6",
+          "alternator_car",
+          "battery_car"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "parts": [
+          "frame#horizontal_front",
+          "halfboard#cover_right"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "parts": [
+          "frame#ne",
+          "halfboard#ne",
+          "headlight"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "door#sw"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "veh_table_wood",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "trunk_floor",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 2,
+        "parts": [
+          "frame#vertical_right",
+          "door#se"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -1,
+        "parts": [
+          {
+            "part": "tank",
+            "fuel": "gasoline"
+          }
+        ]
+      },
+      {
+        "x": -2,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "box",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "trunk_floor",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 2,
+        "parts": [
+          "frame#vertical_right",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "halfboard#wheel_left"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -1,
+        "parts": [
+          {
+            "part": "tank",
+            "fuel": "gasoline"
+          }
+        ]
+      },
+      {
+        "x": -3,
+        "y": -1,
+        "parts": [
+          "wheel_mount_medium",
+          "wheel"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "trunk",
+          "muffler",
+          "roof"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "trunk",
+          "roof"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 2,
+        "parts": [
+          "frame#vertical_right",
+          "halfboard#wheel_right"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 2,
+        "parts": [
+          "wheel_mount_medium",
+          "wheel"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -1,
+        "parts": [
+          "frame#sw",
+          "halfboard#sw"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 0,
+        "parts": [
+          "frame#horizontal_rear",
+          "door_trunk"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 1,
+        "parts": [
+          "frame#horizontal_rear",
+          "door_trunk"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 2,
+        "parts": [
+          "frame#se",
+          "halfboard#se"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "x": -2,
+        "y": 0,
+        "chance": 30,
+        "items": [
+          "roadmap"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 1,
+        "chance": 8,
+        "items": [
+          "binoculars"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ec_vv_wagon",
+    "type": "vehicle",
+    "name": "Backcountry Sleeper Wagon",
+    "parts": [
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "reclining_seat#windshield_front",
+          "seatbelt",
+          "controls"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "dashboard",
+          "integrated_heater_small",
+          "integrated_cooler",
+          "vehicle_alarm",
+          "stereo"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "horn_car",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "door#nw"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "reclining_seat#windshield_front",
+          "seatbelt",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "parts": [
+          "frame#vertical_right",
+          "door#ne"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "frame#vertical_T_left",
+          "windshield#wheel_left"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "wheel_mount_medium_steerable",
+          "wheel"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "parts": [
+          "frame#horizontal_2",
+          "windshield#cover_left"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "parts": [
+          "frame#horizontal_2",
+          "windshield#cover_right"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "parts": [
+          "frame#vertical_T_right",
+          "windshield#wheel_right"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "parts": [
+          "wheel_mount_medium_steerable",
+          "wheel"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -1,
+        "parts": [
+          "frame#nw",
+          "halfboard#nw",
+          "headlight"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "parts": [
+          "frame#horizontal_front",
+          "halfboard#cover_left"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "parts": [
+          "engine_v6",
+          "alternator_car",
+          "battery_car"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "parts": [
+          "frame#horizontal_front",
+          "halfboard#cover_right"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "parts": [
+          "frame#ne",
+          "halfboard#ne",
+          "headlight"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "door#sw"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "bed",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "trunk_floor",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 2,
+        "parts": [
+          "frame#vertical_right",
+          "door#se"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -1,
+        "parts": [
+          {
+            "part": "tank",
+            "fuel": "gasoline"
+          }
+        ]
+      },
+      {
+        "x": -2,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "trunk_floor",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "box",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 2,
+        "parts": [
+          "frame#vertical_right",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "halfboard#wheel_left"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -1,
+        "parts": [
+          {
+            "part": "tank",
+            "fuel": "gasoline"
+          }
+        ]
+      },
+      {
+        "x": -3,
+        "y": -1,
+        "parts": [
+          "wheel_mount_medium",
+          "wheel"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "cargo_space",
+          "muffler",
+          "roof"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "trunk",
+          "roof"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 2,
+        "parts": [
+          "frame#vertical_right",
+          "halfboard#wheel_right"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 2,
+        "parts": [
+          "wheel_mount_medium",
+          "wheel"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -1,
+        "parts": [
+          "frame#sw",
+          "halfboard#sw"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 0,
+        "parts": [
+          "frame#horizontal_rear",
+          "door_trunk"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 1,
+        "parts": [
+          "frame#horizontal_rear",
+          "door_trunk"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 2,
+        "parts": [
+          "frame#se",
+          "halfboard#se"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "x": -2,
+        "y": 1,
+        "chance": 25,
+        "items": [
+          "blanket"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 1,
+        "chance": 15,
+        "item_groups": [
+          "snacks"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ec_vv_clinic",
+    "type": "vehicle",
+    "name": "Community Clinic Transport",
+    "parts": [
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "seat#windshield_front",
+          "seatbelt",
+          "controls",
+          "integrated_heater_small",
+          "dashboard"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "vehicle_alarm",
+          "horn_big",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "door#front_left"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "roof",
+          "box"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "seat#windshield_front",
+          "seatbelt",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 3,
+        "parts": [
+          "frame#vertical_right",
+          "door#front_right"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "frame#vertical_T_left",
+          "windshield#wheel_left"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -2,
+        "parts": [
+          "wing_mirror#left"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "parts": [
+          "frame#horizontal_2",
+          "windshield#cover_left"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "parts": [
+          "frame#horizontal_2",
+          "windshield#horizontal_front"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "parts": [
+          "frame#horizontal_2",
+          "windshield#cover_right"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "parts": [
+          "frame#vertical_T_right",
+          "windshield#wheel_right"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 4,
+        "parts": [
+          "wing_mirror#right"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -1,
+        "parts": [
+          "frame#nw",
+          "halfboard#nw",
+          "headlight"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "wheel_mount_medium_steerable",
+          "wheel_wide"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "parts": [
+          "frame#horizontal_2",
+          "halfboard#cover_left"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover",
+          "engine_v8"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "parts": [
+          "alternator_truck",
+          "battery_car"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "parts": [
+          "frame#horizontal_2",
+          "halfboard#cover_right"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "parts": [
+          "frame#ne",
+          "halfboard#ne",
+          "headlight"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "parts": [
+          "wheel_mount_medium_steerable",
+          "wheel_wide"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -1,
+        "parts": [
+          "frame#nw",
+          "board#nw"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -1,
+        "parts": [
+          {
+            "part": "tank",
+            "fuel": "gasoline"
+          }
+        ]
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "parts": [
+          "frame#horizontal",
+          "board#horizontal_front"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "parts": [
+          "frame#horizontal",
+          "board#horizontal_front"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 2,
+        "parts": [
+          "frame#horizontal",
+          "board#horizontal_front"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 3,
+        "parts": [
+          "frame#ne",
+          "board#ne"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 3,
+        "parts": [
+          {
+            "part": "tank",
+            "fuel": "gasoline"
+          }
+        ]
+      },
+      {
+        "x": -2,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "board#vertical_left",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "veh_table_wood",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "reclining_seat",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "aisle",
+          "aisle_lights",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 3,
+        "parts": [
+          "frame#vertical_right",
+          "door_opaque#full_right",
+          "roof"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "board#vertical_left",
+          "roof"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "trunk_floor",
+          "roof"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "bed",
+          "roof"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical",
+          "roof"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 3,
+        "parts": [
+          "frame#vertical_right",
+          "board#vertical_right",
+          "roof"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "board#wheel_left",
+          "roof"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -1,
+        "parts": [
+          "wheel_mount_medium",
+          "wheel_wide"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "trunk_floor",
+          "roof"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "box",
+          "roof"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical",
+          "roof"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 3,
+        "parts": [
+          "frame#vertical_right",
+          "board#wheel_right",
+          "roof"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 3,
+        "parts": [
+          "wheel_mount_medium",
+          "wheel_wide"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -1,
+        "parts": [
+          "frame#sw",
+          "board#sw",
+          "roof"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 0,
+        "parts": [
+          "frame#horizontal_rear",
+          "board#horizontal_rear",
+          "roof"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 1,
+        "parts": [
+          "frame#horizontal_rear",
+          "door#rear",
+          "roof"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 2,
+        "parts": [
+          "frame#horizontal_rear",
+          "board#horizontal_rear",
+          "roof"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 2,
+        "parts": [
+          "beeper"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 3,
+        "parts": [
+          "frame#se",
+          "board#se",
+          "roof"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "x": -4,
+        "y": 1,
+        "chance": 20,
+        "items": [
+          "bandages"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 0,
+        "chance": 12,
+        "item_groups": [
+          "drugs_heal_simple"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ec_vv_mobile_bakery",
+    "type": "vehicle",
+    "name": "Mobile Catering Truck",
+    "parts": [
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "seat#windshield_front",
+          "seatbelt",
+          "controls",
+          "integrated_heater_small",
+          "integrated_cooler",
+          "stereo"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "dashboard",
+          "vehicle_alarm",
+          "horn_car",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "door#front_left"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "box",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "seat#windshield_front",
+          "seatbelt",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 3,
+        "parts": [
+          "frame#vertical_right",
+          "door#front_right"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "frame#vertical_T_left",
+          "windshield#wheel_left"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "wheel_mount_medium_steerable",
+          "wheel_wide"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -2,
+        "parts": [
+          "wing_mirror#left"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "parts": [
+          "frame#horizontal_2",
+          "windshield#cover_left"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "parts": [
+          "frame#horizontal_2",
+          "windshield#horizontal_front"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "parts": [
+          "frame#horizontal_2",
+          "windshield#cover_right"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "parts": [
+          "frame#vertical_T_right",
+          "windshield#wheel_right"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "parts": [
+          "wheel_mount_medium_steerable",
+          "wheel_wide"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 4,
+        "parts": [
+          "wing_mirror#right"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -1,
+        "parts": [
+          "frame#nw",
+          "halfboard#nw",
+          "headlight"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "parts": [
+          "frame#horizontal_front",
+          "halfboard#cover_left"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover",
+          "engine_v6"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "parts": [
+          "alternator_car",
+          "battery_car"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "parts": [
+          "frame#horizontal_front",
+          "halfboard#cover_right"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "parts": [
+          "frame#ne",
+          "halfboard#ne",
+          "headlight"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -1,
+        "parts": [
+          "frame#sw",
+          "board#nw"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -1,
+        "parts": [
+          {
+            "part": "tank",
+            "fuel": "gasoline"
+          }
+        ]
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "board#horizontal_front"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "board#horizontal_front"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "board#horizontal_front"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 3,
+        "parts": [
+          "frame#se",
+          "board#ne"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 3,
+        "parts": [
+          {
+            "part": "tank",
+            "fuel": "gasoline"
+          }
+        ]
+      },
+      {
+        "x": -2,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "board#vertical_left",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          {
+            "part": "veh_tools_kitchen",
+            "tools": [
+              "pot",
+              "pan"
+            ]
+          },
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "veh_table_wood",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 3,
+        "parts": [
+          "frame#vertical_right",
+          "board#vertical_right",
+          "roof"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "board#vertical_left",
+          "roof"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "box",
+          "roof"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical",
+          "roof"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "veh_table_wood",
+          "roof"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 3,
+        "parts": [
+          "frame#vertical_right",
+          "board#vertical_right",
+          "roof"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "board#wheel_left"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -1,
+        "parts": [
+          "wheel_mount_medium",
+          "wheel_wide",
+          "roof"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "trunk_floor",
+          "roof"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical",
+          "roof"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "box",
+          "roof"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 3,
+        "parts": [
+          "frame#vertical_right",
+          "board#wheel_right"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 3,
+        "parts": [
+          "wheel_mount_medium",
+          "wheel_wide",
+          "roof"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -1,
+        "parts": [
+          "frame#sw",
+          "board#sw",
+          "roof"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 0,
+        "parts": [
+          "frame#horizontal_rear",
+          "door_shutter",
+          "roof"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 1,
+        "parts": [
+          "frame#horizontal_rear",
+          "door_shutter",
+          "beeper",
+          "roof"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 2,
+        "parts": [
+          "frame#horizontal_rear",
+          "door_shutter",
+          "roof"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 3,
+        "parts": [
+          "frame#se",
+          "board#se",
+          "roof"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "x": -3,
+        "y": 0,
+        "chance": 25,
+        "item_groups": [
+          "kitchen_nonfood"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 2,
+        "chance": 15,
+        "item_groups": [
+          "cannedfood"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ec_vv_mobile_library",
+    "type": "vehicle",
+    "name": "Mobile Library Truck",
+    "parts": [
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "seat#windshield_front",
+          "seatbelt",
+          "controls",
+          "integrated_heater_small",
+          "integrated_cooler",
+          "stereo"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "dashboard",
+          "vehicle_alarm",
+          "horn_car",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "door#front_left"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "box",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "seat#windshield_front",
+          "seatbelt",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 3,
+        "parts": [
+          "frame#vertical_right",
+          "door#front_right"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "frame#vertical_T_left",
+          "windshield#wheel_left"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "wheel_mount_medium_steerable",
+          "wheel_wide"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -2,
+        "parts": [
+          "wing_mirror#left"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "parts": [
+          "frame#horizontal_2",
+          "windshield#cover_left"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "parts": [
+          "frame#horizontal_2",
+          "windshield#horizontal_front"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "parts": [
+          "frame#horizontal_2",
+          "windshield#cover_right"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "parts": [
+          "frame#vertical_T_right",
+          "windshield#wheel_right"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "parts": [
+          "wheel_mount_medium_steerable",
+          "wheel_wide"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 4,
+        "parts": [
+          "wing_mirror#right"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -1,
+        "parts": [
+          "frame#nw",
+          "halfboard#nw",
+          "headlight"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "parts": [
+          "frame#horizontal_front",
+          "halfboard#cover_left"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover",
+          "engine_v6"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "parts": [
+          "alternator_car",
+          "battery_car"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "parts": [
+          "frame#horizontal_front",
+          "halfboard#cover_right"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "parts": [
+          "frame#ne",
+          "halfboard#ne",
+          "headlight"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -1,
+        "parts": [
+          "frame#sw",
+          "board#nw"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -1,
+        "parts": [
+          {
+            "part": "tank",
+            "fuel": "gasoline"
+          }
+        ]
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "board#horizontal_front"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "board#horizontal_front"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "board#horizontal_front"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 3,
+        "parts": [
+          "frame#se",
+          "board#ne"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 3,
+        "parts": [
+          {
+            "part": "tank",
+            "fuel": "gasoline"
+          }
+        ]
+      },
+      {
+        "x": -2,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "board#vertical_left",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "veh_table_wood",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "trunk_floor",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "box",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 3,
+        "parts": [
+          "frame#vertical_right",
+          "board#vertical_right",
+          "roof"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "board#vertical_left",
+          "roof"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "box",
+          "roof"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical",
+          "roof"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "box",
+          "roof"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 3,
+        "parts": [
+          "frame#vertical_right",
+          "board#vertical_right",
+          "roof"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "board#wheel_left"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -1,
+        "parts": [
+          "wheel_mount_medium",
+          "wheel_wide",
+          "roof"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "box",
+          "roof"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical",
+          "roof"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "box",
+          "roof"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 3,
+        "parts": [
+          "frame#vertical_right",
+          "board#wheel_right"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 3,
+        "parts": [
+          "wheel_mount_medium",
+          "wheel_wide",
+          "roof"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -1,
+        "parts": [
+          "frame#sw",
+          "board#sw",
+          "roof"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 0,
+        "parts": [
+          "frame#horizontal_rear",
+          "door_shutter",
+          "roof"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 1,
+        "parts": [
+          "frame#horizontal_rear",
+          "door_shutter",
+          "beeper",
+          "roof"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 2,
+        "parts": [
+          "frame#horizontal_rear",
+          "door_shutter",
+          "roof"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 3,
+        "parts": [
+          "frame#se",
+          "board#se",
+          "roof"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "x": -3,
+        "y": 0,
+        "chance": 25,
+        "item_groups": [
+          "homebooks"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 2,
+        "chance": 25,
+        "item_groups": [
+          "homebooks"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 0,
+        "chance": 25,
+        "item_groups": [
+          "homebooks"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 2,
+        "chance": 25,
+        "item_groups": [
+          "homebooks"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ec_vv_family_rv",
+    "type": "vehicle",
+    "name": "Family Touring RV",
+    "parts": [
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "seat#windshield_front",
+          "seatbelt",
+          "controls",
+          "integrated_heater_small",
+          "integrated_cooler",
+          "stereo"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "dashboard",
+          "vehicle_alarm",
+          "horn_car"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "door#front_left",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "parts": [
+          "frame#cover",
+          "aisle#horizontal",
+          "engine_v6"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "parts": [
+          "alternator_truck",
+          "battery_car",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "seat#windshield_front",
+          "seatbelt",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 3,
+        "parts": [
+          "frame#vertical_right",
+          "door#front_right",
+          "roof"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "windshield#wheel_left"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "wheel_mount_medium_steerable",
+          "wheel_wide"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -2,
+        "parts": [
+          "wing_mirror#left"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "parts": [
+          "frame#vertical_2",
+          "windshield#cover_left"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "parts": [
+          "frame#vertical_2",
+          "windshield#horizontal_front"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "parts": [
+          "frame#vertical_2",
+          "windshield#cover_right"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "parts": [
+          "frame#vertical_right",
+          "windshield#wheel_right"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "parts": [
+          "wheel_mount_medium_steerable",
+          "wheel_wide"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 4,
+        "parts": [
+          "wing_mirror#right"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -1,
+        "parts": [
+          "frame#nw",
+          "halfboard#nw"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "parts": [
+          "frame#horizontal_front",
+          "halfboard#cover_left"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "parts": [
+          "headlight"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "parts": [
+          "frame#horizontal_front",
+          "halfboard#horizontal_front"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "parts": [
+          "headlight"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "parts": [
+          "frame#horizontal_front",
+          "halfboard#cover_right"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "parts": [
+          "headlight"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "parts": [
+          "frame#ne",
+          "halfboard#ne"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "board#nw",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "board#horizontal_front",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "door_internal#front",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "board#horizontal_front",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 3,
+        "parts": [
+          "frame#vertical_right",
+          "board#ne",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "board#vertical_left",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "seat",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "aisle",
+          "aisle_lights",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "veh_table_wood",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 3,
+        "parts": [
+          "frame#vertical_right",
+          "door_opaque#full_right"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 3,
+        "parts": [
+          "roof"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "board#vertical_left"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -1,
+        "parts": [
+          {
+            "part": "tank",
+            "fuel": "water_clean"
+          },
+          "roof"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "trunk",
+          "roof"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "aisle",
+          "aisle_lights",
+          "roof"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "bed",
+          "roof"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 3,
+        "parts": [
+          "frame#vertical_right",
+          "board#vertical_right",
+          "roof"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "board#wheel_left"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -1,
+        "parts": [
+          "storage_battery",
+          "wheel_mount_medium",
+          "wheel_wide"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -1,
+        "parts": [
+          "roof"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "minifridge",
+          "roof"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "aisle",
+          "aisle_lights",
+          "roof"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "trunk_floor",
+          "roof"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 3,
+        "parts": [
+          "frame#vertical_right",
+          "board#wheel_right"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 3,
+        "parts": [
+          "wheel_mount_medium",
+          "wheel_wide",
+          "roof"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "board#wheel_left"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -1,
+        "parts": [
+          {
+            "part": "tank",
+            "fuel": "gasoline"
+          }
+        ]
+      },
+      {
+        "x": -5,
+        "y": -1,
+        "parts": [
+          "wheel_mount_medium",
+          "wheel_wide",
+          "roof"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "towel_hanger",
+          "roof"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 0,
+        "parts": [
+          {
+            "part": "veh_tools_kitchen",
+            "tools": [
+              "hotplate",
+              "pan",
+              "pot"
+            ]
+          }
+        ]
+      },
+      {
+        "x": -5,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "aisle",
+          "aisle_lights",
+          "roof"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "bed",
+          "roof"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 3,
+        "parts": [
+          "frame#vertical_right",
+          "board#wheel_right"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 3,
+        "parts": [
+          "wheel_mount_medium",
+          "wheel_wide",
+          "roof"
+        ]
+      },
+      {
+        "x": -6,
+        "y": -1,
+        "parts": [
+          "frame#sw",
+          "board#sw",
+          "roof"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 0,
+        "parts": [
+          "frame#horizontal_rear",
+          "board#horizontal_rear",
+          "beeper"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 0,
+        "parts": [
+          "roof"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 1,
+        "parts": [
+          "frame#horizontal_rear",
+          "board#horizontal_rear",
+          "roof"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 2,
+        "parts": [
+          "frame#horizontal_rear",
+          "board#horizontal_rear",
+          "roof"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 3,
+        "parts": [
+          "frame#se",
+          "board#se",
+          "roof"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "x": -3,
+        "y": 0,
+        "chance": 20,
+        "item_groups": [
+          "kitchen_nonfood"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 2,
+        "chance": 25,
+        "items": [
+          "blanket"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ec_vv_work_rv",
+    "type": "vehicle",
+    "name": "Field Workshop Motorhome",
+    "parts": [
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "seat#windshield_front",
+          "seatbelt",
+          "controls",
+          "integrated_heater_small",
+          "integrated_cooler",
+          "stereo"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "dashboard",
+          "vehicle_alarm",
+          "horn_car"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "door#front_left",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "parts": [
+          "frame#cover",
+          "aisle#horizontal",
+          "engine_v6"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "parts": [
+          "alternator_truck",
+          "battery_car",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "seat#windshield_front",
+          "seatbelt",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 3,
+        "parts": [
+          "frame#vertical_right",
+          "door#front_right",
+          "roof"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "windshield#wheel_left"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "wheel_mount_medium_steerable",
+          "wheel_wide"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -2,
+        "parts": [
+          "wing_mirror#left"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "parts": [
+          "frame#vertical_2",
+          "windshield#cover_left"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "parts": [
+          "frame#vertical_2",
+          "windshield#horizontal_front"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "parts": [
+          "frame#vertical_2",
+          "windshield#cover_right"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "parts": [
+          "frame#vertical_right",
+          "windshield#wheel_right"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "parts": [
+          "wheel_mount_medium_steerable",
+          "wheel_wide"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 4,
+        "parts": [
+          "wing_mirror#right"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -1,
+        "parts": [
+          "frame#nw",
+          "halfboard#nw"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "parts": [
+          "frame#horizontal_front",
+          "halfboard#cover_left"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "parts": [
+          "headlight"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "parts": [
+          "frame#horizontal_front",
+          "halfboard#horizontal_front"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "parts": [
+          "headlight"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "parts": [
+          "frame#horizontal_front",
+          "halfboard#cover_right"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "parts": [
+          "headlight"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "parts": [
+          "frame#ne",
+          "halfboard#ne"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "board#nw",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "board#horizontal_front",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "door_internal#front",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "board#horizontal_front",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 3,
+        "parts": [
+          "frame#vertical_right",
+          "board#ne",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "board#vertical_left",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "seat",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "aisle",
+          "aisle_lights",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "aisle#horizontal",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 3,
+        "parts": [
+          "frame#vertical_right",
+          "door_opaque#full_right"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 3,
+        "parts": [
+          "roof"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "board#vertical_left"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -1,
+        "parts": [
+          {
+            "part": "tank",
+            "fuel": "water_clean"
+          },
+          "roof"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "workbench",
+          "roof"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "aisle",
+          "aisle_lights",
+          "roof"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "veh_tools_workshop",
+          "roof"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 3,
+        "parts": [
+          "frame#vertical_right",
+          "board#vertical_right",
+          "roof"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "board#wheel_left"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -1,
+        "parts": [
+          "storage_battery",
+          "wheel_mount_medium",
+          "wheel_wide"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -1,
+        "parts": [
+          "roof"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "box",
+          "roof"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "aisle",
+          "aisle_lights",
+          "roof"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "trunk_floor",
+          "roof"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 3,
+        "parts": [
+          "frame#vertical_right",
+          "board#wheel_right"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 3,
+        "parts": [
+          "wheel_mount_medium",
+          "wheel_wide",
+          "roof"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "board#wheel_left"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -1,
+        "parts": [
+          {
+            "part": "tank",
+            "fuel": "gasoline"
+          }
+        ]
+      },
+      {
+        "x": -5,
+        "y": -1,
+        "parts": [
+          "wheel_mount_medium",
+          "wheel_wide",
+          "roof"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "towel_hanger",
+          "roof"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 0,
+        "parts": [
+          {
+            "part": "veh_tools_kitchen",
+            "tools": [
+              "hotplate",
+              "pan",
+              "pot"
+            ]
+          }
+        ]
+      },
+      {
+        "x": -5,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "aisle",
+          "aisle_lights",
+          "roof"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "bed",
+          "roof"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 3,
+        "parts": [
+          "frame#vertical_right",
+          "board#wheel_right"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 3,
+        "parts": [
+          "wheel_mount_medium",
+          "wheel_wide",
+          "roof"
+        ]
+      },
+      {
+        "x": -6,
+        "y": -1,
+        "parts": [
+          "frame#sw",
+          "board#sw",
+          "roof"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 0,
+        "parts": [
+          "frame#horizontal_rear",
+          "board#horizontal_rear",
+          "beeper"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 0,
+        "parts": [
+          "roof"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 1,
+        "parts": [
+          "frame#horizontal_rear",
+          "board#horizontal_rear",
+          "roof"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 2,
+        "parts": [
+          "frame#horizontal_rear",
+          "board#horizontal_rear",
+          "roof"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 3,
+        "parts": [
+          "frame#se",
+          "board#se",
+          "roof"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "x": -4,
+        "y": 0,
+        "chance": 15,
+        "item_groups": [
+          "tools_common_small"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 2,
+        "chance": 20,
+        "item_groups": [
+          "clutter_basement"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ec_vv_camper_bus",
+    "type": "vehicle",
+    "name": "Converted Touring Bus",
+    "parts": [
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "seat#windshield_front",
+          "seatbelt",
+          "roof",
+          "controls"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "dashboard",
+          "vehicle_alarm",
+          "horn_car"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "windshield#nw_edge",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "roof",
+          "aisle#vertical"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "aisle#horizontal",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 3,
+        "parts": [
+          "frame#vertical_right",
+          "door#front_right",
+          "roof"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "frame#vertical_T_left",
+          "windshield#wheel_left"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "wheel_mount_medium_steerable",
+          "wheel_wide"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -2,
+        "parts": [
+          "wing_mirror#left"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "parts": [
+          "frame#horizontal_2",
+          "windshield#cover_left"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "parts": [
+          "frame#horizontal_2",
+          "windshield#horizontal_front"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "parts": [
+          "frame#horizontal_2",
+          "windshield#cover_right"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "parts": [
+          "frame#vertical_T_right",
+          "windshield#wheel_right"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "parts": [
+          "wheel_mount_medium_steerable",
+          "wheel_wide"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 4,
+        "parts": [
+          "wing_mirror#right"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -1,
+        "parts": [
+          "frame#nw",
+          "halfboard#nw",
+          "headlight"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "parts": [
+          "frame#horizontal_front",
+          "halfboard#cover_left"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "parts": [
+          "frame#cover",
+          "halfboard#horizontal_front"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "parts": [
+          "diesel_engine_v6",
+          "alternator_truck",
+          "battery_car"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "parts": [
+          "frame#horizontal_front",
+          "halfboard#cover_right"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "parts": [
+          "frame#ne",
+          "halfboard#ne",
+          "headlight"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "windshield#vertical_left",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "seat",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "seat",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 3,
+        "parts": [
+          "frame#vertical_right",
+          "windshield#vertical_right"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 3,
+        "parts": [
+          "roof",
+          {
+            "part": "tank",
+            "fuel": "diesel"
+          }
+        ]
+      },
+      {
+        "x": -2,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "windshield#vertical_left",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "seat",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "trunk_floor",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "seat",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 3,
+        "parts": [
+          "frame#vertical_right",
+          "windshield#vertical_right"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 3,
+        "parts": [
+          "roof",
+          {
+            "part": "tank",
+            "fuel": "diesel"
+          }
+        ]
+      },
+      {
+        "x": -3,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "windshield#vertical_left",
+          "roof"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "veh_table_wood",
+          "roof"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical",
+          "roof"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "veh_table_wood",
+          "roof"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 3,
+        "parts": [
+          "frame#vertical_right",
+          "windshield#vertical_right"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 3,
+        "parts": [
+          "roof"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "windshield#vertical_left",
+          "roof"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "box",
+          "roof"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical",
+          "mountable_heater",
+          "integrated_cooler",
+          "roof"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "box",
+          "roof"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 3,
+        "parts": [
+          "frame#vertical_right",
+          "windshield#vertical_right"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 3,
+        "parts": [
+          "roof"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "windshield#vertical_2_left"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -1,
+        "parts": [
+          "roof",
+          "wheel_mount_medium",
+          "wheel_wide"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "trunk_floor",
+          "roof"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 0,
+        "parts": [
+          "wheel_mount_medium",
+          "wheel_wide"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "trunk_floor",
+          "roof"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "trunk_floor",
+          "roof"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 2,
+        "parts": [
+          "wheel_mount_medium",
+          "wheel_wide"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 3,
+        "parts": [
+          "frame#vertical_right",
+          "windshield#vertical_2_right"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 3,
+        "parts": [
+          "roof",
+          "wheel_mount_medium",
+          "wheel_wide"
+        ]
+      },
+      {
+        "x": -6,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "windshield#vertical_left",
+          "roof"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "bed",
+          "roof"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical",
+          "roof"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "bed",
+          "roof"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 3,
+        "parts": [
+          "frame#vertical_right",
+          "windshield#vertical_right"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 3,
+        "parts": [
+          "roof"
+        ]
+      },
+      {
+        "x": -7,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "windshield#vertical_left",
+          "roof"
+        ]
+      },
+      {
+        "x": -7,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "bed",
+          "roof"
+        ]
+      },
+      {
+        "x": -7,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical",
+          "roof"
+        ]
+      },
+      {
+        "x": -7,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "box",
+          "roof"
+        ]
+      },
+      {
+        "x": -7,
+        "y": 3,
+        "parts": [
+          "frame#vertical_right",
+          "windshield#vertical_right"
+        ]
+      },
+      {
+        "x": -7,
+        "y": 3,
+        "parts": [
+          "roof"
+        ]
+      },
+      {
+        "x": -8,
+        "y": -1,
+        "parts": [
+          "frame#sw",
+          "windshield#sw_edge",
+          "roof"
+        ]
+      },
+      {
+        "x": -8,
+        "y": 0,
+        "parts": [
+          "frame#horizontal_rear",
+          "windshield#horizontal_rear_edge"
+        ]
+      },
+      {
+        "x": -8,
+        "y": 0,
+        "parts": [
+          "muffler",
+          "roof"
+        ]
+      },
+      {
+        "x": -8,
+        "y": 1,
+        "parts": [
+          "frame#horizontal_rear",
+          "door_trunk",
+          "roof"
+        ]
+      },
+      {
+        "x": -8,
+        "y": 2,
+        "parts": [
+          "frame#horizontal_rear",
+          "windshield#horizontal_rear_edge"
+        ]
+      },
+      {
+        "x": -8,
+        "y": 2,
+        "parts": [
+          "beeper",
+          "roof"
+        ]
+      },
+      {
+        "x": -8,
+        "y": 3,
+        "parts": [
+          "frame#se",
+          "windshield#se_edge",
+          "roof"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "x": -4,
+        "y": 0,
+        "chance": 22,
+        "items": [
+          "blanket"
+        ]
+      },
+      {
+        "x": -7,
+        "y": 2,
+        "chance": 20,
+        "item_groups": [
+          "clutter_basement"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ec_vv_estate_cart",
+    "type": "vehicle",
+    "name": "Estate Maintenance Cart",
+    "parts": [
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "frame#vertical_T_left",
+          "seat_back#left",
+          "roof",
+          "engine_electric"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "controls"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "parts": [
+          "frame#vertical_T_right",
+          "seat_back#right",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "parts": [
+          "storage_battery"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "parts": [
+          "frame#nw",
+          "halfboard#nw",
+          "wheel_mount_light_steerable"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "parts": [
+          "wheel_small"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "parts": [
+          "frame#ne",
+          "halfboard#ne",
+          "wheel_mount_light_steerable"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "parts": [
+          "wheel_small"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "parts": [
+          "frame#sw",
+          "trunk_floor",
+          "wheel_mount_light",
+          "wheel_small"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "parts": [
+          "frame#se",
+          "cargo_space",
+          "wheel_mount_light",
+          "wheel_small"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "x": -1,
+        "y": 1,
+        "chance": 20,
+        "item_groups": [
+          "garden_shed"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ec_vv_trail_quad",
+    "type": "vehicle",
+    "name": "Trail Maintenance ATV",
+    "parts": [
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "frame#vertical_2",
+          "saddle#motor",
+          "controls",
+          "controls_electronic",
+          "horn_car"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "parts": [
+          "frame#cover",
+          "engine_vtwin",
+          "alternator_motorbike",
+          "battery_motorbike"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "parts": [
+          "motorcycle_headlight",
+          {
+            "part": "tank_small",
+            "fuel": "gasoline"
+          },
+          "plating_steel",
+          "directed_floodlight"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "parts": [
+          "frame#horizontal",
+          "muffler",
+          "trunk"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "parts": [
+          "frame#horizontal",
+          "wheel_mount_light_steerable",
+          "wheel_motorbike_or"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "frame#horizontal",
+          "wheel_mount_light_steerable",
+          "wheel_motorbike_or"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -1,
+        "parts": [
+          "frame#horizontal",
+          "wheel_mount_light",
+          "wheel_motorbike_or#rear"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "parts": [
+          "frame#horizontal",
+          "wheel_mount_light",
+          "wheel_motorbike_or#rear"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "x": -1,
+        "y": 0,
+        "chance": 15,
+        "item_groups": [
+          "tools_common_small"
+        ]
+      }
+    ]
+  }
+]

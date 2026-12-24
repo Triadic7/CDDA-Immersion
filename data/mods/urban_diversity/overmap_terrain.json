@@ -1,0 +1,250 @@
+[
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ud_laundry",
+    "copy-from": "generic_city_building",
+    "name": "neighborhood laundromat",
+    "looks_like": "s_laundromat",
+    "color": "light_blue"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ud_laundry_roof",
+    "copy-from": "generic_city_building_roof",
+    "name": "neighborhood laundromat roof",
+    "looks_like": "s_laundromat_roof",
+    "color": "light_blue"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ud_cafe",
+    "copy-from": "generic_city_building",
+    "name": "corner cafe",
+    "looks_like": "s_restaurant_coffee",
+    "color": "light_blue"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ud_cafe_roof",
+    "copy-from": "generic_city_building_roof",
+    "name": "corner cafe roof",
+    "looks_like": "s_restaurant_coffee_roof",
+    "color": "light_blue"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ud_thrift",
+    "copy-from": "generic_city_building",
+    "name": "secondhand clothing shop",
+    "looks_like": "s_thrift",
+    "color": "light_blue"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ud_thrift_roof",
+    "copy-from": "generic_city_building_roof",
+    "name": "secondhand clothing shop roof",
+    "looks_like": "s_thrift_roof",
+    "color": "light_blue"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ud_grocer",
+    "copy-from": "generic_city_building",
+    "name": "small neighborhood grocery",
+    "looks_like": "s_grocery",
+    "color": "light_blue"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ud_grocer_roof",
+    "copy-from": "generic_city_building_roof",
+    "name": "small neighborhood grocery roof",
+    "looks_like": "s_grocery_roof",
+    "color": "light_blue"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ud_bike",
+    "copy-from": "generic_city_building",
+    "name": "bicycle repair shop",
+    "looks_like": "s_bike_shop",
+    "color": "light_blue"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ud_bike_roof",
+    "copy-from": "generic_city_building_roof",
+    "name": "bicycle repair shop roof",
+    "looks_like": "s_bike_shop_roof",
+    "color": "light_blue"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ud_tailor",
+    "copy-from": "generic_city_building",
+    "name": "alterations and sewing shop",
+    "looks_like": "s_thrift",
+    "color": "light_blue"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ud_tailor_roof",
+    "copy-from": "generic_city_building_roof",
+    "name": "alterations and sewing shop roof",
+    "looks_like": "s_thrift_roof",
+    "color": "light_blue"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ud_barber",
+    "copy-from": "generic_city_building",
+    "name": "neighborhood barber shop",
+    "looks_like": "barber_shop",
+    "color": "light_blue"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ud_barber_roof",
+    "copy-from": "generic_city_building_roof",
+    "name": "neighborhood barber shop roof",
+    "looks_like": "barber_shop_roof",
+    "color": "light_blue"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ud_books",
+    "copy-from": "generic_city_building",
+    "name": "used bookshop",
+    "looks_like": "s_bookstore",
+    "color": "light_blue"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ud_books_roof",
+    "copy-from": "generic_city_building_roof",
+    "name": "used bookshop roof",
+    "looks_like": "s_bookstore_roof",
+    "color": "light_blue"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ud_office",
+    "copy-from": "generic_city_building",
+    "name": "small shared office",
+    "looks_like": "small_office",
+    "color": "light_blue"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ud_office_roof",
+    "copy-from": "generic_city_building_roof",
+    "name": "small shared office roof",
+    "looks_like": "small_office_roof",
+    "color": "light_blue"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ud_bakery",
+    "copy-from": "generic_city_building",
+    "name": "neighborhood bakery",
+    "looks_like": "bakery",
+    "color": "light_blue"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ud_bakery_roof",
+    "copy-from": "generic_city_building_roof",
+    "name": "neighborhood bakery roof",
+    "looks_like": "bakery_roof",
+    "color": "light_blue"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ud_pet",
+    "copy-from": "generic_city_building",
+    "name": "pet supply shop",
+    "looks_like": "s_petstore",
+    "color": "light_blue"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ud_pet_roof",
+    "copy-from": "generic_city_building_roof",
+    "name": "pet supply shop roof",
+    "looks_like": "s_petstore_roof",
+    "color": "light_blue"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ud_electronics",
+    "copy-from": "generic_city_building",
+    "name": "electronics repair shop",
+    "looks_like": "s_electronics",
+    "color": "light_blue"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ud_electronics_roof",
+    "copy-from": "generic_city_building_roof",
+    "name": "electronics repair shop roof",
+    "looks_like": "s_electronics_roof",
+    "color": "light_blue"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ud_diner",
+    "copy-from": "generic_city_building",
+    "name": "family diner",
+    "looks_like": "s_diner",
+    "color": "light_blue"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ud_diner_roof",
+    "copy-from": "generic_city_building_roof",
+    "name": "family diner roof",
+    "looks_like": "s_diner_roof",
+    "color": "light_blue"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ud_art",
+    "copy-from": "generic_city_building",
+    "name": "art supply shop and studio",
+    "looks_like": "art_gallery",
+    "color": "light_blue"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ud_art_roof",
+    "copy-from": "generic_city_building_roof",
+    "name": "art supply shop and studio roof",
+    "looks_like": "art_gallery_roof",
+    "color": "light_blue"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ud_apartments",
+    "copy-from": "generic_city_house",
+    "name": "four-unit apartment building",
+    "looks_like": "house_01",
+    "color": "light_green"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ud_apartments_upper",
+    "copy-from": "generic_city_house_no_sidewalk",
+    "name": "four-unit apartment building upper floor",
+    "looks_like": "house_01",
+    "color": "light_green"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ud_apartments_roof",
+    "copy-from": "generic_city_building_roof",
+    "name": "four-unit apartment building roof",
+    "looks_like": "house_01_roof",
+    "color": "light_blue"
+  }
+]

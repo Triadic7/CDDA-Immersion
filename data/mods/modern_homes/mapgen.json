@@ -1,0 +1,1849 @@
+[
+  {
+    "type": "mapgen",
+    "om_terrain": "ec_mh_ranch_basement",
+    "weight": 80,
+    "object": {
+      "fill_ter": "t_rock",
+      "rows": [
+        "bbbbbbbbbbbbbbbbbbbbbbbb",
+        "bbbbbbbbbbbbbbbbbbbbbbbb",
+        "bbbbbbbbbbbbbbbbbbbbbbbb",
+        "bbbbbbbbbbbbbbbbbbbbbbbb",
+        "bbbbbbbbbbbbbbbbbbbbbbbb",
+        "bbbbbbbbbbbbbbbbbbbbbbbb",
+        "bbbbbiidddddleddddjbbbbb",
+        "bbbbbdddddddldddddjbbbbb",
+        "bbbbbfddddddldddgddbbbbb",
+        "bbbbbfddddcdlddddddbbbbb",
+        "bbbbbdddddddaddddddbbbbb",
+        "bbbbbdddddddlddddddbbbbb",
+        "bbbbbdddddddlddddddbbbbb",
+        "bbbbbdddddddlddddddbbbbb",
+        "bbbbbdddddddlddddddbbbbb",
+        "bbbbbdkhddddldddddibbbbb",
+        "bbbbbdddddddlddddddbbbbb",
+        "bbbbbbbbbbbbbbbbbbbbbbbb",
+        "bbbbbbbbbbbbbbbbbbbbbbbb",
+        "bbbbbbbbbbbbbbbbbbbbbbbb",
+        "bbbbbbbbbbbbbbbbbbbbbbbb",
+        "bbbbbbbbbbbbbbbbbbbbbbbb",
+        "bbbbbbbbbbbbbbbbbbbbbbbb",
+        "bbbbbbbbbbbbbbbbbbbbbbbb"
+      ],
+      "terrain": {
+        "a": "t_door_c",
+        "b": "t_rock",
+        "c": "t_stairs_up",
+        "d": "t_thconc_floor",
+        "e": "t_thconc_floor",
+        "f": "t_thconc_floor",
+        "g": "t_thconc_floor",
+        "h": "t_thconc_floor",
+        "i": "t_thconc_floor",
+        "j": "t_thconc_floor",
+        "k": "t_thconc_floor",
+        "l": "t_wall"
+      },
+      "furniture": {
+        "e": "f_bookcase",
+        "f": "f_cardboard_box",
+        "g": "f_coffee_table",
+        "h": "f_dryer",
+        "i": "f_rack",
+        "j": "f_sofa",
+        "k": "f_washer"
+      },
+      "place_items": [
+        {
+          "item": "tools_home",
+          "x": 5,
+          "y": 6,
+          "chance": 30
+        },
+        {
+          "item": "cleaning",
+          "x": 6,
+          "y": 6,
+          "chance": 25
+        },
+        {
+          "item": "clutter_basement",
+          "x": 5,
+          "y": 8,
+          "chance": 45
+        },
+        {
+          "item": "clutter_basement",
+          "x": 5,
+          "y": 9,
+          "chance": 35
+        },
+        {
+          "item": "homebooks",
+          "x": 13,
+          "y": 6,
+          "chance": 35
+        },
+        {
+          "item": "livingroom",
+          "x": 16,
+          "y": 8,
+          "chance": 35
+        },
+        {
+          "item": "clutter_basement",
+          "x": 18,
+          "y": 15,
+          "chance": 35
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "ec_mh_ranch_basement",
+    "weight": 20,
+    "object": {
+      "fill_ter": "t_rock",
+      "rows": [
+        "bbbbbbbbbbbbbbbbbbbbbbbb",
+        "bbbbbbbbbbbbbbbbbbbbbbbb",
+        "bbbbbbbbbbbbbbbbbbbbbbbb",
+        "bbbbbbbbbbbbbbbbbbbbbbbb",
+        "bbbbbbbbbbbbbbbbbbbbbbbb",
+        "bbbbbbbbbbbbbbbbbbbbbbbb",
+        "bbbbbiidddddleddddjbbbbb",
+        "bbbbbdddddddldddddjbbbbb",
+        "bbbbbfddddddldddgddbbbbb",
+        "bbbbbfddddcdlddddddbbbbb",
+        "bbbbbdddddddaddddddbbbbb",
+        "bbbbbdddddddlddddddbbbbb",
+        "bbbbbdddddddlddddddbbbbb",
+        "bbbbbdddddddlddddddbbbbb",
+        "bbbbbdddddddlddddddbbbbb",
+        "bbbbbdkhddddldddddibbbbb",
+        "bbbbbdddddddlddddddbbbbb",
+        "bbbbbbbbbbbbbbbbbbbbbbbb",
+        "bbbbbbbbbbbbbbbbbbbbbbbb",
+        "bbbbbbbbbbbbbbbbbbbbbbbb",
+        "bbbbbbbbbbbbbbbbbbbbbbbb",
+        "bbbbbbbbbbbbbbbbbbbbbbbb",
+        "bbbbbbbbbbbbbbbbbbbbbbbb",
+        "bbbbbbbbbbbbbbbbbbbbbbbb"
+      ],
+      "terrain": {
+        "a": "t_door_c",
+        "b": "t_rock",
+        "c": "t_stairs_up",
+        "d": "t_thconc_floor",
+        "e": "t_thconc_floor",
+        "f": "t_thconc_floor",
+        "g": "t_thconc_floor",
+        "h": "t_thconc_floor",
+        "i": "t_thconc_floor",
+        "j": "t_thconc_floor",
+        "k": "t_thconc_floor",
+        "l": "t_wall"
+      },
+      "furniture": {
+        "e": "f_bookcase",
+        "f": "f_cardboard_box",
+        "g": "f_coffee_table",
+        "h": "f_dryer",
+        "i": "f_rack",
+        "j": "f_sofa",
+        "k": "f_washer"
+      },
+      "place_items": [
+        {
+          "item": "tools_home",
+          "x": 5,
+          "y": 6,
+          "chance": 14
+        },
+        {
+          "item": "cleaning",
+          "x": 6,
+          "y": 6,
+          "chance": 11
+        },
+        {
+          "item": "clutter_basement",
+          "x": 5,
+          "y": 8,
+          "chance": 20
+        },
+        {
+          "item": "clutter_basement",
+          "x": 5,
+          "y": 9,
+          "chance": 16
+        },
+        {
+          "item": "homebooks",
+          "x": 13,
+          "y": 6,
+          "chance": 16
+        },
+        {
+          "item": "livingroom",
+          "x": 16,
+          "y": 8,
+          "chance": 16
+        },
+        {
+          "item": "clutter_basement",
+          "x": 18,
+          "y": 15,
+          "chance": 16
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "ec_mh_ranch",
+    "weight": 80,
+    "object": {
+      "fill_ter": "t_grass",
+      "rows": [
+        "ooooooooyyoooooooooooooo",
+        "ooooooooyyoooooooooooooo",
+        "ooooooooyyoooooooooooooo",
+        "ooooooooyyoooooooooooooo",
+        "oooAABBAgAAAAAAABBAAAooo",
+        "oooAmmhhhlhhhqswqqvuAooo",
+        "oooAhhhhhhhhhqqqqqqqAooo",
+        "oooAhhkhhhhhhqqqqqqtBooo",
+        "oooBhhhhhhhjnqqqqqqqAooo",
+        "oooAihhhhhzhjqqqqqqqAooo",
+        "oooAhhhhhhhhhqqqqqqqAooo",
+        "oooAAAAeAAAAAeAAAAeAAooo",
+        "oooAaaaaaaaAaaaaAqqxAooo",
+        "oooAbbaaaaaAbaaaAqqqAooo",
+        "oooAaaaaaaaAaaaaAqqwBooo",
+        "oooBaaaaaaaAaaaaAqqqAooo",
+        "oooAcaaaaadAaaacArrqAooo",
+        "oooAaaaaaaaAaaaaAqqqAooo",
+        "oooAAABAAAAABAfAAAAAAooo",
+        "oooooooooooooooooooooooo",
+        "oooooooooooooooooooooooo",
+        "ooooopoooooooooooooooooo",
+        "oooooooooooooooooooooooo",
+        "oooooooooooooooooooooooo"
+      ],
+      "terrain": {
+        "a": "t_carpet_wood_green",
+        "b": "t_carpet_wood_green",
+        "c": "t_carpet_wood_green",
+        "d": "t_carpet_wood_green",
+        "e": "t_door_c",
+        "f": "t_door_glass_c",
+        "g": "t_door_locked",
+        "h": "t_floor",
+        "i": "t_floor",
+        "j": "t_floor",
+        "k": "t_floor",
+        "l": "t_floor",
+        "m": "t_floor",
+        "n": "t_floor",
+        "o": "t_grass",
+        "p": "t_grass",
+        "q": "t_linoleum_gray",
+        "r": "t_linoleum_gray",
+        "s": "t_linoleum_gray",
+        "t": "t_linoleum_gray",
+        "u": "t_linoleum_gray",
+        "v": "t_linoleum_gray",
+        "w": "t_linoleum_gray",
+        "x": "t_linoleum_gray",
+        "y": "t_sidewalk",
+        "z": "t_stairs_down",
+        "A": "t_wall",
+        "B": "t_window_domestic"
+      },
+      "furniture": {
+        "b": "f_bed",
+        "c": "f_dresser",
+        "d": "f_wardrobe",
+        "i": "f_bookcase",
+        "j": "f_chair",
+        "k": "f_coffee_table",
+        "l": "f_floor_lamp",
+        "m": "f_sofa",
+        "n": "f_table",
+        "p": "f_bench",
+        "r": "f_bathtub",
+        "s": "f_counter",
+        "t": "f_cupboard",
+        "u": "f_fridge",
+        "v": "f_oven",
+        "w": "f_sink"
+      },
+      "place_items": [
+        {
+          "item": "livingroom",
+          "x": 6,
+          "y": 7,
+          "chance": 45
+        },
+        {
+          "item": "homebooks",
+          "x": 4,
+          "y": 9,
+          "chance": 45
+        },
+        {
+          "item": "kitchen",
+          "x": 14,
+          "y": 5,
+          "chance": 50
+        },
+        {
+          "item": "cleaning",
+          "x": 15,
+          "y": 5,
+          "chance": 25
+        },
+        {
+          "item": "SUS_fridge",
+          "x": 19,
+          "y": 5,
+          "chance": 25
+        },
+        {
+          "item": "cannedfood",
+          "x": 19,
+          "y": 7,
+          "chance": 35
+        },
+        {
+          "item": "dresser",
+          "x": 4,
+          "y": 16,
+          "chance": 55
+        },
+        {
+          "item": "bedroom",
+          "x": 10,
+          "y": 16,
+          "chance": 40
+        },
+        {
+          "item": "dresser",
+          "x": 15,
+          "y": 16,
+          "chance": 45
+        },
+        {
+          "item": "drugs_heal_simple",
+          "x": 19,
+          "y": 14,
+          "chance": 22
+        },
+        {
+          "item": "ec_mh_reserve",
+          "x": 10,
+          "y": 16,
+          "chance": 7
+        }
+      ],
+      "place_toilets": [
+        {
+          "x": 19,
+          "y": 12
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "ec_mh_ranch",
+    "weight": 20,
+    "object": {
+      "fill_ter": "t_grass",
+      "rows": [
+        "ooooooooyyoooooooooooooo",
+        "ooooooooyyoooooooooooooo",
+        "ooooooooyyoooooooooooooo",
+        "ooooooooyyoooooooooooooo",
+        "oooAACBAgAAAAAAABBAAAooo",
+        "oooAmmhhhlhhhqswqqvuAooo",
+        "oooAhhhhhhhhhqqqqqqqAooo",
+        "oooAhhkhhhhhhqqqqqqtBooo",
+        "oooBhhhhhhhjnqqqqqqqAooo",
+        "oooAihhhhhzhjqqqqqqqAooo",
+        "oooAhhhhhhhhhqqqqqqqAooo",
+        "oooAAAAeAAAAAeAAAAeAAooo",
+        "oooAaaaaaaaAaaaaAqqxAooo",
+        "oooAbbaaaaaAbaaaAqqqAooo",
+        "oooAaaaaaaaAaaaaAqqwBooo",
+        "oooBaaaaaaaAaaaaAqqqAooo",
+        "oooAcaaaaadAaaacArrqAooo",
+        "oooAaaaaaaaAaaaaAqqqAooo",
+        "oooAAABAAAAABAfAAAAAAooo",
+        "oooooooooooooooooooooooo",
+        "oooooooooooooooooooooooo",
+        "ooooopoooooooooooooooooo",
+        "oooooooooooooooooooooooo",
+        "oooooooooooooooooooooooo"
+      ],
+      "terrain": {
+        "a": "t_carpet_wood_green",
+        "b": "t_carpet_wood_green",
+        "c": "t_carpet_wood_green",
+        "d": "t_carpet_wood_green",
+        "e": "t_door_c",
+        "f": "t_door_glass_c",
+        "g": "t_door_locked",
+        "h": "t_floor",
+        "i": "t_floor",
+        "j": "t_floor",
+        "k": "t_floor",
+        "l": "t_floor",
+        "m": "t_floor",
+        "n": "t_floor",
+        "o": "t_grass",
+        "p": "t_grass",
+        "q": "t_linoleum_gray",
+        "r": "t_linoleum_gray",
+        "s": "t_linoleum_gray",
+        "t": "t_linoleum_gray",
+        "u": "t_linoleum_gray",
+        "v": "t_linoleum_gray",
+        "w": "t_linoleum_gray",
+        "x": "t_linoleum_gray",
+        "y": "t_sidewalk",
+        "z": "t_stairs_down",
+        "A": "t_wall",
+        "B": "t_window_domestic",
+        "C": "t_window_frame"
+      },
+      "furniture": {
+        "b": "f_bed",
+        "c": "f_dresser",
+        "d": "f_wardrobe",
+        "i": "f_bookcase",
+        "j": "f_chair",
+        "k": "f_coffee_table",
+        "l": "f_floor_lamp",
+        "m": "f_sofa",
+        "n": "f_table",
+        "p": "f_bench",
+        "r": "f_bathtub",
+        "s": "f_counter",
+        "t": "f_cupboard",
+        "u": "f_fridge",
+        "v": "f_oven",
+        "w": "f_sink"
+      },
+      "place_items": [
+        {
+          "item": "livingroom",
+          "x": 6,
+          "y": 7,
+          "chance": 20
+        },
+        {
+          "item": "homebooks",
+          "x": 4,
+          "y": 9,
+          "chance": 20
+        },
+        {
+          "item": "kitchen",
+          "x": 14,
+          "y": 5,
+          "chance": 22
+        },
+        {
+          "item": "cleaning",
+          "x": 15,
+          "y": 5,
+          "chance": 11
+        },
+        {
+          "item": "SUS_fridge",
+          "x": 19,
+          "y": 5,
+          "chance": 11
+        },
+        {
+          "item": "cannedfood",
+          "x": 19,
+          "y": 7,
+          "chance": 16
+        },
+        {
+          "item": "dresser",
+          "x": 4,
+          "y": 16,
+          "chance": 25
+        },
+        {
+          "item": "bedroom",
+          "x": 10,
+          "y": 16,
+          "chance": 18
+        },
+        {
+          "item": "dresser",
+          "x": 15,
+          "y": 16,
+          "chance": 20
+        },
+        {
+          "item": "drugs_heal_simple",
+          "x": 19,
+          "y": 14,
+          "chance": 10
+        },
+        {
+          "item": "ec_mh_reserve",
+          "x": 10,
+          "y": 16,
+          "chance": 3
+        }
+      ],
+      "place_toilets": [
+        {
+          "x": 19,
+          "y": 12
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "ec_mh_ranch_roof",
+    "object": {
+      "fill_ter": "t_open_air",
+      "rows": [
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "terrain": {
+        "R": "t_shingle_flat_roof",
+        "a": "t_open_air"
+      }
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "ec_mh_garage",
+    "weight": 80,
+    "object": {
+      "fill_ter": "t_grass",
+      "rows": [
+        "nnnwwwwwnnnnxxnnnnnnnnnn",
+        "nnnwwwwwnnnnxxnnnnnnnnnn",
+        "nnnwwwwwnnnnxxnnnnnnnnnn",
+        "nnnwwwwwnnnnxxnnnnnnnnnn",
+        "nnDDgggDDDEDfDDEDDDDEDnn",
+        "nnDyyyyyyDlhhhhhpuosrDnn",
+        "nnDyyyyyyDlhhhhhoooooDnn",
+        "nnDyyyyyyDhhkhhhooooqEnn",
+        "nnDyyyyyyDhhhhjmoooooDnn",
+        "nnDyyyyyyDhhhhhjoooooDnn",
+        "nnDyyyyyydhhhhhhoooooDnn",
+        "nnDyyyyyyDihhhhhhhhhhDnn",
+        "nnDyyyyyyDDDdDDDdDDdDDnn",
+        "nnEyyyyyyDaaaaDaaaDovDnn",
+        "nnDyyyyyzDbbaaDbaaDooDnn",
+        "nnDByyyyyDaaaaDaaaDouEnn",
+        "nnEyyyyyyDaaaaDaaaDooDnn",
+        "nnDyByyCADaaaaDcaaDotDnn",
+        "nnDyyyyyyDcaaaDaaaDooDnn",
+        "nnDDDDDDDDDEDEDDeDDDDDnn",
+        "nnnnnnnnnnnnnnnnnnnnnnnn",
+        "nnnnnnnnnnnnnnnnnnnnnnnn",
+        "nnnnnnnnnnnnnnnnnnnnnnnn",
+        "nnnnnnnnnnnnnnnnnnnnnnnn"
+      ],
+      "terrain": {
+        "a": "t_carpet_wood_red",
+        "b": "t_carpet_wood_red",
+        "c": "t_carpet_wood_red",
+        "d": "t_door_c",
+        "e": "t_door_glass_c",
+        "f": "t_door_locked",
+        "g": "t_door_metal_corrugated_c",
+        "h": "t_floor",
+        "i": "t_floor",
+        "j": "t_floor",
+        "k": "t_floor",
+        "l": "t_floor",
+        "m": "t_floor",
+        "n": "t_grass",
+        "o": "t_linoleum_gray",
+        "p": "t_linoleum_gray",
+        "q": "t_linoleum_gray",
+        "r": "t_linoleum_gray",
+        "s": "t_linoleum_gray",
+        "t": "t_linoleum_gray",
+        "u": "t_linoleum_gray",
+        "v": "t_linoleum_gray",
+        "w": "t_pavement",
+        "x": "t_sidewalk",
+        "y": "t_thconc_floor",
+        "z": "t_thconc_floor",
+        "A": "t_thconc_floor",
+        "B": "t_thconc_floor",
+        "C": "t_thconc_floor",
+        "D": "t_wall",
+        "E": "t_window_domestic"
+      },
+      "furniture": {
+        "b": "f_bed",
+        "c": "f_dresser",
+        "i": "f_bookcase",
+        "j": "f_chair",
+        "k": "f_coffee_table",
+        "l": "f_sofa",
+        "m": "f_table",
+        "p": "f_counter",
+        "q": "f_cupboard",
+        "r": "f_fridge",
+        "s": "f_oven",
+        "t": "f_shower",
+        "u": "f_sink",
+        "z": "f_counter",
+        "A": "f_dryer",
+        "B": "f_rack",
+        "C": "f_washer"
+      },
+      "place_items": [
+        {
+          "item": "tools_common",
+          "x": 3,
+          "y": 15,
+          "chance": 35
+        },
+        {
+          "item": "tools_home",
+          "x": 4,
+          "y": 17,
+          "chance": 35
+        },
+        {
+          "item": "cleaning",
+          "x": 8,
+          "y": 14,
+          "chance": 35
+        },
+        {
+          "item": "livingroom",
+          "x": 12,
+          "y": 7,
+          "chance": 45
+        },
+        {
+          "item": "homebooks",
+          "x": 10,
+          "y": 11,
+          "chance": 40
+        },
+        {
+          "item": "kitchen",
+          "x": 16,
+          "y": 5,
+          "chance": 50
+        },
+        {
+          "item": "SUS_fridge",
+          "x": 20,
+          "y": 5,
+          "chance": 25
+        },
+        {
+          "item": "cannedfood",
+          "x": 20,
+          "y": 7,
+          "chance": 35
+        },
+        {
+          "item": "dresser",
+          "x": 10,
+          "y": 18,
+          "chance": 50
+        },
+        {
+          "item": "dresser",
+          "x": 15,
+          "y": 17,
+          "chance": 45
+        },
+        {
+          "item": "drugs_heal_simple",
+          "x": 20,
+          "y": 15,
+          "chance": 20
+        },
+        {
+          "item": "ec_mh_reserve",
+          "x": 4,
+          "y": 17,
+          "chance": 8
+        }
+      ],
+      "place_toilets": [
+        {
+          "x": 20,
+          "y": 13
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "ec_mh_garage",
+    "weight": 20,
+    "object": {
+      "fill_ter": "t_grass",
+      "rows": [
+        "nnnwwwwwnnnnxxnnnnnnnnnn",
+        "nnnwwwwwnnnnxxnnnnnnnnnn",
+        "nnnwwwwwnnnnxxnnnnnnnnnn",
+        "nnnwwwwwnnnnxxnnnnnnnnnn",
+        "nnDDgggDDDFDfDDEDDDDEDnn",
+        "nnDyyyyyyDlhhhhhpuosrDnn",
+        "nnDyyyyyyDlhhhhhoooooDnn",
+        "nnDyyyyyyDhhkhhhooooqEnn",
+        "nnDyyyyyyDhhhhjmoooooDnn",
+        "nnDyyyyyyDhhhhhjoooooDnn",
+        "nnDyyyyyydhhhhhhoooooDnn",
+        "nnDyyyyyyDihhhhhhhhhhDnn",
+        "nnDyyyyyyDDDdDDDdDDdDDnn",
+        "nnEyyyyyyDaaaaDaaaDovDnn",
+        "nnDyyyyyzDbbaaDbaaDooDnn",
+        "nnDByyyyyDaaaaDaaaDouEnn",
+        "nnEyyyyyyDaaaaDaaaDooDnn",
+        "nnDyByyCADaaaaDcaaDotDnn",
+        "nnDyyyyyyDcaaaDaaaDooDnn",
+        "nnDDDDDDDDDEDEDDeDDDDDnn",
+        "nnnnnnnnnnnnnnnnnnnnnnnn",
+        "nnnnnnnnnnnnnnnnnnnnnnnn",
+        "nnnnnnnnnnnnnnnnnnnnnnnn",
+        "nnnnnnnnnnnnnnnnnnnnnnnn"
+      ],
+      "terrain": {
+        "a": "t_carpet_wood_red",
+        "b": "t_carpet_wood_red",
+        "c": "t_carpet_wood_red",
+        "d": "t_door_c",
+        "e": "t_door_glass_c",
+        "f": "t_door_locked",
+        "g": "t_door_metal_corrugated_c",
+        "h": "t_floor",
+        "i": "t_floor",
+        "j": "t_floor",
+        "k": "t_floor",
+        "l": "t_floor",
+        "m": "t_floor",
+        "n": "t_grass",
+        "o": "t_linoleum_gray",
+        "p": "t_linoleum_gray",
+        "q": "t_linoleum_gray",
+        "r": "t_linoleum_gray",
+        "s": "t_linoleum_gray",
+        "t": "t_linoleum_gray",
+        "u": "t_linoleum_gray",
+        "v": "t_linoleum_gray",
+        "w": "t_pavement",
+        "x": "t_sidewalk",
+        "y": "t_thconc_floor",
+        "z": "t_thconc_floor",
+        "A": "t_thconc_floor",
+        "B": "t_thconc_floor",
+        "C": "t_thconc_floor",
+        "D": "t_wall",
+        "E": "t_window_domestic",
+        "F": "t_window_frame"
+      },
+      "furniture": {
+        "b": "f_bed",
+        "c": "f_dresser",
+        "i": "f_bookcase",
+        "j": "f_chair",
+        "k": "f_coffee_table",
+        "l": "f_sofa",
+        "m": "f_table",
+        "p": "f_counter",
+        "q": "f_cupboard",
+        "r": "f_fridge",
+        "s": "f_oven",
+        "t": "f_shower",
+        "u": "f_sink",
+        "z": "f_counter",
+        "A": "f_dryer",
+        "B": "f_rack",
+        "C": "f_washer"
+      },
+      "place_items": [
+        {
+          "item": "tools_common",
+          "x": 3,
+          "y": 15,
+          "chance": 16
+        },
+        {
+          "item": "tools_home",
+          "x": 4,
+          "y": 17,
+          "chance": 16
+        },
+        {
+          "item": "cleaning",
+          "x": 8,
+          "y": 14,
+          "chance": 16
+        },
+        {
+          "item": "livingroom",
+          "x": 12,
+          "y": 7,
+          "chance": 20
+        },
+        {
+          "item": "homebooks",
+          "x": 10,
+          "y": 11,
+          "chance": 18
+        },
+        {
+          "item": "kitchen",
+          "x": 16,
+          "y": 5,
+          "chance": 22
+        },
+        {
+          "item": "SUS_fridge",
+          "x": 20,
+          "y": 5,
+          "chance": 11
+        },
+        {
+          "item": "cannedfood",
+          "x": 20,
+          "y": 7,
+          "chance": 16
+        },
+        {
+          "item": "dresser",
+          "x": 10,
+          "y": 18,
+          "chance": 22
+        },
+        {
+          "item": "dresser",
+          "x": 15,
+          "y": 17,
+          "chance": 20
+        },
+        {
+          "item": "drugs_heal_simple",
+          "x": 20,
+          "y": 15,
+          "chance": 9
+        },
+        {
+          "item": "ec_mh_reserve",
+          "x": 4,
+          "y": 17,
+          "chance": 4
+        }
+      ],
+      "place_toilets": [
+        {
+          "x": 20,
+          "y": 13
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "ec_mh_garage_roof",
+    "object": {
+      "fill_ter": "t_open_air",
+      "rows": [
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaRRRRRRRRRRRRRRRRRRRRaa",
+        "aaRRRRRRRRRRRRRRRRRRRRaa",
+        "aaRRRRRRRRRRRRRRRRRRRRaa",
+        "aaRRRRRRRRRRRRRRRRRRRRaa",
+        "aaRRRRRRRRRRRRRRRRRRRRaa",
+        "aaRRRRRRRRRRRRRRRRRRRRaa",
+        "aaRRRRRRRRRRRRRRRRRRRRaa",
+        "aaRRRRRRRRRRRRRRRRRRRRaa",
+        "aaRRRRRRRRRRRRRRRRRRRRaa",
+        "aaRRRRRRRRRRRRRRRRRRRRaa",
+        "aaRRRRRRRRRRRRRRRRRRRRaa",
+        "aaRRRRRRRRRRRRRRRRRRRRaa",
+        "aaRRRRRRRRRRRRRRRRRRRRaa",
+        "aaRRRRRRRRRRRRRRRRRRRRaa",
+        "aaRRRRRRRRRRRRRRRRRRRRaa",
+        "aaRRRRRRRRRRRRRRRRRRRRaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "terrain": {
+        "R": "t_shingle_flat_roof",
+        "a": "t_open_air"
+      }
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "ec_mh_courtyard",
+    "weight": 80,
+    "object": {
+      "fill_ter": "t_grass",
+      "rows": [
+        "qqqqqqqqqqqBBqqqqqqqqqqq",
+        "qqqqqqqqqqqBBqqqqqqqqqqq",
+        "qqqqqqqqqqqBBqqqqqqqqqqq",
+        "qqqCCEECCCCgCCCCEECCCqqq",
+        "qqqCoohhhhhhhhhhhhhjCqqq",
+        "qqqChhlhhhhhhhhhhihhCqqq",
+        "qqqChhhhhhhhhhhhhhhhCqqq",
+        "qqqCCCeCDDDfDDDDCeCCCqqq",
+        "qqqCaaaaDqqqqqqDwttuCqqq",
+        "qqqEbbaaDqrqqqqDvttzEqqq",
+        "qqqCaaaaDqqqqqqDtttxCqqq",
+        "qqqCaaaafqqqqqqfttttCqqq",
+        "qqqEaaaaDqqqqqqDCeCCCqqq",
+        "qqqCcaadDqqqqsqDtttACqqq",
+        "qqqCaaaaDqqqqqqDzttyEqqq",
+        "qqqCCCeCDDDfDDDDCeCCCqqq",
+        "qqqChhhhhhhhhhhhhhhhCqqq",
+        "qqqChmhhhhhhhhhkphhhCqqq",
+        "qqqChkhhhhhhhhhhkhhhCqqq",
+        "qqqCjhhhhhhhhhhhhhhnCqqq",
+        "qqqCCCCECCCCfCCCECCCCqqq",
+        "qqqqqqqqqqqqqqqqqqqqqqqq",
+        "qqqqqqqqqqqqqqqqqqqqqqqq",
+        "qqqqqqqqqqqqqqqqqqqqqqqq"
+      ],
+      "terrain": {
+        "a": "t_carpet_wood_purple",
+        "b": "t_carpet_wood_purple",
+        "c": "t_carpet_wood_purple",
+        "d": "t_carpet_wood_purple",
+        "e": "t_door_c",
+        "f": "t_door_glass_c",
+        "g": "t_door_locked",
+        "h": "t_floor",
+        "i": "t_floor",
+        "j": "t_floor",
+        "k": "t_floor",
+        "l": "t_floor",
+        "m": "t_floor",
+        "n": "t_floor",
+        "o": "t_floor",
+        "p": "t_floor",
+        "q": "t_grass",
+        "r": "t_grass",
+        "s": "t_grass",
+        "t": "t_linoleum_gray",
+        "u": "t_linoleum_gray",
+        "v": "t_linoleum_gray",
+        "w": "t_linoleum_gray",
+        "x": "t_linoleum_gray",
+        "y": "t_linoleum_gray",
+        "z": "t_linoleum_gray",
+        "A": "t_linoleum_gray",
+        "B": "t_sidewalk",
+        "C": "t_wall",
+        "D": "t_wall_glass",
+        "E": "t_window_domestic"
+      },
+      "furniture": {
+        "b": "f_bed",
+        "c": "f_dresser",
+        "d": "f_wardrobe",
+        "i": "f_armchair",
+        "j": "f_bookcase",
+        "k": "f_chair",
+        "l": "f_coffee_table",
+        "m": "f_desk",
+        "n": "f_indoor_plant",
+        "o": "f_sofa",
+        "p": "f_table",
+        "r": "f_bench",
+        "s": "f_indoor_plant",
+        "u": "f_counter",
+        "v": "f_cupboard",
+        "w": "f_fridge",
+        "x": "f_oven",
+        "y": "f_shower",
+        "z": "f_sink"
+      },
+      "place_items": [
+        {
+          "item": "livingroom",
+          "x": 6,
+          "y": 5,
+          "chance": 45
+        },
+        {
+          "item": "homebooks",
+          "x": 19,
+          "y": 4,
+          "chance": 40
+        },
+        {
+          "item": "dresser",
+          "x": 4,
+          "y": 13,
+          "chance": 55
+        },
+        {
+          "item": "bedroom",
+          "x": 7,
+          "y": 13,
+          "chance": 35
+        },
+        {
+          "item": "kitchen",
+          "x": 19,
+          "y": 8,
+          "chance": 40
+        },
+        {
+          "item": "SUS_fridge",
+          "x": 16,
+          "y": 8,
+          "chance": 25
+        },
+        {
+          "item": "cannedfood",
+          "x": 16,
+          "y": 9,
+          "chance": 30
+        },
+        {
+          "item": "drugs_heal_simple",
+          "x": 16,
+          "y": 14,
+          "chance": 20
+        },
+        {
+          "item": "office",
+          "x": 5,
+          "y": 17,
+          "chance": 30
+        },
+        {
+          "item": "homebooks",
+          "x": 4,
+          "y": 19,
+          "chance": 30
+        },
+        {
+          "item": "ec_mh_reserve",
+          "x": 4,
+          "y": 13,
+          "chance": 7
+        }
+      ],
+      "place_toilets": [
+        {
+          "x": 19,
+          "y": 13
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "ec_mh_courtyard",
+    "weight": 20,
+    "object": {
+      "fill_ter": "t_grass",
+      "rows": [
+        "qqqqqqqqqqqBBqqqqqqqqqqq",
+        "qqqqqqqqqqqBBqqqqqqqqqqq",
+        "qqqqqqqqqqqBBqqqqqqqqqqq",
+        "qqqCCFECCCCgCCCCEECCCqqq",
+        "qqqCoohhhhhhhhhhhhhjCqqq",
+        "qqqChhlhhhhhhhhhhihhCqqq",
+        "qqqChhhhhhhhhhhhhhhhCqqq",
+        "qqqCCCeCDDDfDDDDCeCCCqqq",
+        "qqqCaaaaDqqqqqqDwttuCqqq",
+        "qqqEbbaaDqrqqqqDvttzEqqq",
+        "qqqCaaaaDqqqqqqDtttxCqqq",
+        "qqqCaaaafqqqqqqfttttCqqq",
+        "qqqEaaaaDqqqqqqDCeCCCqqq",
+        "qqqCcaadDqqqqsqDtttACqqq",
+        "qqqCaaaaDqqqqqqDzttyEqqq",
+        "qqqCCCeCDDDfDDDDCeCCCqqq",
+        "qqqChhhhhhhhhhhhhhhhCqqq",
+        "qqqChmhhhhhhhhhkphhhCqqq",
+        "qqqChkhhhhhhhhhhkhhhCqqq",
+        "qqqCjhhhhhhhhhhhhhhnCqqq",
+        "qqqCCCCECCCCfCCCECCCCqqq",
+        "qqqqqqqqqqqqqqqqqqqqqqqq",
+        "qqqqqqqqqqqqqqqqqqqqqqqq",
+        "qqqqqqqqqqqqqqqqqqqqqqqq"
+      ],
+      "terrain": {
+        "a": "t_carpet_wood_purple",
+        "b": "t_carpet_wood_purple",
+        "c": "t_carpet_wood_purple",
+        "d": "t_carpet_wood_purple",
+        "e": "t_door_c",
+        "f": "t_door_glass_c",
+        "g": "t_door_locked",
+        "h": "t_floor",
+        "i": "t_floor",
+        "j": "t_floor",
+        "k": "t_floor",
+        "l": "t_floor",
+        "m": "t_floor",
+        "n": "t_floor",
+        "o": "t_floor",
+        "p": "t_floor",
+        "q": "t_grass",
+        "r": "t_grass",
+        "s": "t_grass",
+        "t": "t_linoleum_gray",
+        "u": "t_linoleum_gray",
+        "v": "t_linoleum_gray",
+        "w": "t_linoleum_gray",
+        "x": "t_linoleum_gray",
+        "y": "t_linoleum_gray",
+        "z": "t_linoleum_gray",
+        "A": "t_linoleum_gray",
+        "B": "t_sidewalk",
+        "C": "t_wall",
+        "D": "t_wall_glass",
+        "E": "t_window_domestic",
+        "F": "t_window_frame"
+      },
+      "furniture": {
+        "b": "f_bed",
+        "c": "f_dresser",
+        "d": "f_wardrobe",
+        "i": "f_armchair",
+        "j": "f_bookcase",
+        "k": "f_chair",
+        "l": "f_coffee_table",
+        "m": "f_desk",
+        "n": "f_indoor_plant",
+        "o": "f_sofa",
+        "p": "f_table",
+        "r": "f_bench",
+        "s": "f_indoor_plant",
+        "u": "f_counter",
+        "v": "f_cupboard",
+        "w": "f_fridge",
+        "x": "f_oven",
+        "y": "f_shower",
+        "z": "f_sink"
+      },
+      "place_items": [
+        {
+          "item": "livingroom",
+          "x": 6,
+          "y": 5,
+          "chance": 20
+        },
+        {
+          "item": "homebooks",
+          "x": 19,
+          "y": 4,
+          "chance": 18
+        },
+        {
+          "item": "dresser",
+          "x": 4,
+          "y": 13,
+          "chance": 25
+        },
+        {
+          "item": "bedroom",
+          "x": 7,
+          "y": 13,
+          "chance": 16
+        },
+        {
+          "item": "kitchen",
+          "x": 19,
+          "y": 8,
+          "chance": 18
+        },
+        {
+          "item": "SUS_fridge",
+          "x": 16,
+          "y": 8,
+          "chance": 11
+        },
+        {
+          "item": "cannedfood",
+          "x": 16,
+          "y": 9,
+          "chance": 14
+        },
+        {
+          "item": "drugs_heal_simple",
+          "x": 16,
+          "y": 14,
+          "chance": 9
+        },
+        {
+          "item": "office",
+          "x": 5,
+          "y": 17,
+          "chance": 14
+        },
+        {
+          "item": "homebooks",
+          "x": 4,
+          "y": 19,
+          "chance": 14
+        },
+        {
+          "item": "ec_mh_reserve",
+          "x": 4,
+          "y": 13,
+          "chance": 3
+        }
+      ],
+      "place_toilets": [
+        {
+          "x": 19,
+          "y": 13
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "ec_mh_courtyard_roof",
+    "object": {
+      "fill_ter": "t_open_air",
+      "rows": [
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRaaaaaaRRRRRRaaa",
+        "aaaRRRRRRaaaaaaRRRRRRaaa",
+        "aaaRRRRRRaaaaaaRRRRRRaaa",
+        "aaaRRRRRRaaaaaaRRRRRRaaa",
+        "aaaRRRRRRaaaaaaRRRRRRaaa",
+        "aaaRRRRRRaaaaaaRRRRRRaaa",
+        "aaaRRRRRRaaaaaaRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "terrain": {
+        "R": "t_flat_roof",
+        "a": "t_open_air"
+      }
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "ec_mh_two_story",
+    "weight": 80,
+    "object": {
+      "fill_ter": "t_grass",
+      "rows": [
+        "lllllllllllwwlllllllllll",
+        "lllllllllllwwlllllllllll",
+        "lllllllllllwwlllllllllll",
+        "lllllllllllwwlllllllllll",
+        "lllllyyzzyycyyyzyyylllll",
+        "lllllyjjddddddotrqylllll",
+        "lllllyddddddddmmmmylllll",
+        "lllllyddgdddddmmmpylllll",
+        "lllllzddddddddmmmmzlllll",
+        "lllllyddddddddnummylllll",
+        "lllllyeddddxddmnmmylllll",
+        "lllllyddddddddmmmmylllll",
+        "lllllyyyyyyayyyyayylllll",
+        "lllllyddddddddymmvylllll",
+        "lllllyhdddddddymmmylllll",
+        "lllllyfdddddddymmtzlllll",
+        "lllllzddddddddammmylllll",
+        "lllllyddddddddymmmylllll",
+        "lllllykiddddddymsmylllll",
+        "lllllyyzyyyybyyyzyylllll",
+        "llllllllllllllllllllllll",
+        "llllllllllllllllllllllll",
+        "llllllllllllllllllllllll",
+        "llllllllllllllllllllllll"
+      ],
+      "terrain": {
+        "a": "t_door_c",
+        "b": "t_door_glass_c",
+        "c": "t_door_locked",
+        "d": "t_floor",
+        "e": "t_floor",
+        "f": "t_floor",
+        "g": "t_floor",
+        "h": "t_floor",
+        "i": "t_floor",
+        "j": "t_floor",
+        "k": "t_floor",
+        "l": "t_grass",
+        "m": "t_linoleum_gray",
+        "n": "t_linoleum_gray",
+        "o": "t_linoleum_gray",
+        "p": "t_linoleum_gray",
+        "q": "t_linoleum_gray",
+        "r": "t_linoleum_gray",
+        "s": "t_linoleum_gray",
+        "t": "t_linoleum_gray",
+        "u": "t_linoleum_gray",
+        "v": "t_linoleum_gray",
+        "w": "t_sidewalk",
+        "x": "t_stairs_up",
+        "y": "t_wall",
+        "z": "t_window_domestic"
+      },
+      "furniture": {
+        "e": "f_bookcase",
+        "f": "f_chair",
+        "g": "f_coffee_table",
+        "h": "f_desk",
+        "i": "f_dryer",
+        "j": "f_sofa",
+        "k": "f_washer",
+        "n": "f_chair",
+        "o": "f_counter",
+        "p": "f_cupboard",
+        "q": "f_fridge",
+        "r": "f_oven",
+        "s": "f_shower",
+        "t": "f_sink",
+        "u": "f_table"
+      },
+      "place_items": [
+        {
+          "item": "livingroom",
+          "x": 8,
+          "y": 7,
+          "chance": 45
+        },
+        {
+          "item": "homebooks",
+          "x": 6,
+          "y": 10,
+          "chance": 40
+        },
+        {
+          "item": "kitchen",
+          "x": 14,
+          "y": 5,
+          "chance": 45
+        },
+        {
+          "item": "SUS_fridge",
+          "x": 17,
+          "y": 5,
+          "chance": 25
+        },
+        {
+          "item": "cannedfood",
+          "x": 17,
+          "y": 7,
+          "chance": 30
+        },
+        {
+          "item": "office",
+          "x": 6,
+          "y": 14,
+          "chance": 30
+        },
+        {
+          "item": "drugs_heal_simple",
+          "x": 17,
+          "y": 15,
+          "chance": 20
+        }
+      ],
+      "place_toilets": [
+        {
+          "x": 17,
+          "y": 13
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "ec_mh_two_story",
+    "weight": 20,
+    "object": {
+      "fill_ter": "t_grass",
+      "rows": [
+        "lllllllllllwwlllllllllll",
+        "lllllllllllwwlllllllllll",
+        "lllllllllllwwlllllllllll",
+        "lllllllllllwwlllllllllll",
+        "lllllyyAzyycyyyzyyylllll",
+        "lllllyjjddddddotrqylllll",
+        "lllllyddddddddmmmmylllll",
+        "lllllyddgdddddmmmpylllll",
+        "lllllzddddddddmmmmzlllll",
+        "lllllyddddddddnummylllll",
+        "lllllyeddddxddmnmmylllll",
+        "lllllyddddddddmmmmylllll",
+        "lllllyyyyyyayyyyayylllll",
+        "lllllyddddddddymmvylllll",
+        "lllllyhdddddddymmmylllll",
+        "lllllyfdddddddymmtzlllll",
+        "lllllzddddddddammmylllll",
+        "lllllyddddddddymmmylllll",
+        "lllllykiddddddymsmylllll",
+        "lllllyyzyyyybyyyzyylllll",
+        "llllllllllllllllllllllll",
+        "llllllllllllllllllllllll",
+        "llllllllllllllllllllllll",
+        "llllllllllllllllllllllll"
+      ],
+      "terrain": {
+        "a": "t_door_c",
+        "b": "t_door_glass_c",
+        "c": "t_door_locked",
+        "d": "t_floor",
+        "e": "t_floor",
+        "f": "t_floor",
+        "g": "t_floor",
+        "h": "t_floor",
+        "i": "t_floor",
+        "j": "t_floor",
+        "k": "t_floor",
+        "l": "t_grass",
+        "m": "t_linoleum_gray",
+        "n": "t_linoleum_gray",
+        "o": "t_linoleum_gray",
+        "p": "t_linoleum_gray",
+        "q": "t_linoleum_gray",
+        "r": "t_linoleum_gray",
+        "s": "t_linoleum_gray",
+        "t": "t_linoleum_gray",
+        "u": "t_linoleum_gray",
+        "v": "t_linoleum_gray",
+        "w": "t_sidewalk",
+        "x": "t_stairs_up",
+        "y": "t_wall",
+        "z": "t_window_domestic",
+        "A": "t_window_frame"
+      },
+      "furniture": {
+        "e": "f_bookcase",
+        "f": "f_chair",
+        "g": "f_coffee_table",
+        "h": "f_desk",
+        "i": "f_dryer",
+        "j": "f_sofa",
+        "k": "f_washer",
+        "n": "f_chair",
+        "o": "f_counter",
+        "p": "f_cupboard",
+        "q": "f_fridge",
+        "r": "f_oven",
+        "s": "f_shower",
+        "t": "f_sink",
+        "u": "f_table"
+      },
+      "place_items": [
+        {
+          "item": "livingroom",
+          "x": 8,
+          "y": 7,
+          "chance": 20
+        },
+        {
+          "item": "homebooks",
+          "x": 6,
+          "y": 10,
+          "chance": 18
+        },
+        {
+          "item": "kitchen",
+          "x": 14,
+          "y": 5,
+          "chance": 20
+        },
+        {
+          "item": "SUS_fridge",
+          "x": 17,
+          "y": 5,
+          "chance": 11
+        },
+        {
+          "item": "cannedfood",
+          "x": 17,
+          "y": 7,
+          "chance": 14
+        },
+        {
+          "item": "office",
+          "x": 6,
+          "y": 14,
+          "chance": 14
+        },
+        {
+          "item": "drugs_heal_simple",
+          "x": 17,
+          "y": 15,
+          "chance": 9
+        }
+      ],
+      "place_toilets": [
+        {
+          "x": 17,
+          "y": 13
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "ec_mh_two_story_upper",
+    "weight": 80,
+    "object": {
+      "fill_ter": "t_open_air",
+      "rows": [
+        "vvvvvvvvvvvvvvvvvvvvvvvv",
+        "vvvvvvvvvvvvvvvvvvvvvvvv",
+        "vvvvvvvvvvvvvvvvvvvvvvvv",
+        "vvvvvvvvvvvvvvvvvvvvvvvv",
+        "vvvvvxxyxxxxxxxyxxxvvvvv",
+        "vvvvvxbbaadxkjjjjnxvvvvv",
+        "vvvvvxaaaaaxjjjjjjxvvvvv",
+        "vvvvvyaaaaaxjjjjmjyvvvvv",
+        "vvvvvxcaaaaxjjjjljxvvvvv",
+        "vvvvvxxxoxxxxxoxxxxvvvvv",
+        "vvvvvxpppppwppppppxvvvvv",
+        "vvvvvxqpppppppppppxvvvvv",
+        "vvvvvxppppppppppppxvvvvv",
+        "vvvvvxxxoxxxxxoxxxxvvvvv",
+        "vvvvvxheeeexrrrrruxvvvvv",
+        "vvvvvxgeeeexrrrrrrxvvvvv",
+        "vvvvvyeeeeexrrrrrtyvvvvv",
+        "vvvvvxeeeeexrrrrrrxvvvvv",
+        "vvvvvxfeeeixrrrrssxvvvvv",
+        "vvvvvxxyxxxxxxxxyxxvvvvv",
+        "vvvvvvvvvvvvvvvvvvvvvvvv",
+        "vvvvvvvvvvvvvvvvvvvvvvvv",
+        "vvvvvvvvvvvvvvvvvvvvvvvv",
+        "vvvvvvvvvvvvvvvvvvvvvvvv"
+      ],
+      "terrain": {
+        "a": "t_carpet_wood_green",
+        "b": "t_carpet_wood_green",
+        "c": "t_carpet_wood_green",
+        "d": "t_carpet_wood_green",
+        "e": "t_carpet_wood_purple",
+        "f": "t_carpet_wood_purple",
+        "g": "t_carpet_wood_purple",
+        "h": "t_carpet_wood_purple",
+        "i": "t_carpet_wood_purple",
+        "j": "t_carpet_wood_red",
+        "k": "t_carpet_wood_red",
+        "l": "t_carpet_wood_red",
+        "m": "t_carpet_wood_red",
+        "n": "t_carpet_wood_red",
+        "o": "t_door_c",
+        "p": "t_floor",
+        "q": "t_floor",
+        "r": "t_linoleum_gray",
+        "s": "t_linoleum_gray",
+        "t": "t_linoleum_gray",
+        "u": "t_linoleum_gray",
+        "v": "t_open_air",
+        "w": "t_stairs_down",
+        "x": "t_wall",
+        "y": "t_window_domestic"
+      },
+      "furniture": {
+        "b": "f_bed",
+        "c": "f_dresser",
+        "d": "f_wardrobe",
+        "f": "f_bookcase",
+        "g": "f_chair",
+        "h": "f_desk",
+        "i": "f_sofa",
+        "k": "f_bed",
+        "l": "f_chair",
+        "m": "f_desk",
+        "n": "f_dresser",
+        "q": "f_floor_lamp",
+        "s": "f_bathtub",
+        "t": "f_sink"
+      },
+      "place_items": [
+        {
+          "item": "dresser",
+          "x": 6,
+          "y": 8,
+          "chance": 55
+        },
+        {
+          "item": "bedroom",
+          "x": 10,
+          "y": 5,
+          "chance": 40
+        },
+        {
+          "item": "dresser",
+          "x": 17,
+          "y": 5,
+          "chance": 45
+        },
+        {
+          "item": "office",
+          "x": 16,
+          "y": 7,
+          "chance": 25
+        },
+        {
+          "item": "office",
+          "x": 6,
+          "y": 14,
+          "chance": 35
+        },
+        {
+          "item": "homebooks",
+          "x": 6,
+          "y": 18,
+          "chance": 45
+        },
+        {
+          "item": "drugs_heal_simple",
+          "x": 17,
+          "y": 16,
+          "chance": 20
+        },
+        {
+          "item": "ec_mh_reserve",
+          "x": 10,
+          "y": 5,
+          "chance": 7
+        }
+      ],
+      "place_toilets": [
+        {
+          "x": 17,
+          "y": 14
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "ec_mh_two_story_upper",
+    "weight": 20,
+    "object": {
+      "fill_ter": "t_open_air",
+      "rows": [
+        "vvvvvvvvvvvvvvvvvvvvvvvv",
+        "vvvvvvvvvvvvvvvvvvvvvvvv",
+        "vvvvvvvvvvvvvvvvvvvvvvvv",
+        "vvvvvvvvvvvvvvvvvvvvvvvv",
+        "vvvvvxxzxxxxxxxyxxxvvvvv",
+        "vvvvvxbbaadxkjjjjnxvvvvv",
+        "vvvvvxaaaaaxjjjjjjxvvvvv",
+        "vvvvvyaaaaaxjjjjmjyvvvvv",
+        "vvvvvxcaaaaxjjjjljxvvvvv",
+        "vvvvvxxxoxxxxxoxxxxvvvvv",
+        "vvvvvxpppppwppppppxvvvvv",
+        "vvvvvxqpppppppppppxvvvvv",
+        "vvvvvxppppppppppppxvvvvv",
+        "vvvvvxxxoxxxxxoxxxxvvvvv",
+        "vvvvvxheeeexrrrrruxvvvvv",
+        "vvvvvxgeeeexrrrrrrxvvvvv",
+        "vvvvvyeeeeexrrrrrtyvvvvv",
+        "vvvvvxeeeeexrrrrrrxvvvvv",
+        "vvvvvxfeeeixrrrrssxvvvvv",
+        "vvvvvxxyxxxxxxxxyxxvvvvv",
+        "vvvvvvvvvvvvvvvvvvvvvvvv",
+        "vvvvvvvvvvvvvvvvvvvvvvvv",
+        "vvvvvvvvvvvvvvvvvvvvvvvv",
+        "vvvvvvvvvvvvvvvvvvvvvvvv"
+      ],
+      "terrain": {
+        "a": "t_carpet_wood_green",
+        "b": "t_carpet_wood_green",
+        "c": "t_carpet_wood_green",
+        "d": "t_carpet_wood_green",
+        "e": "t_carpet_wood_purple",
+        "f": "t_carpet_wood_purple",
+        "g": "t_carpet_wood_purple",
+        "h": "t_carpet_wood_purple",
+        "i": "t_carpet_wood_purple",
+        "j": "t_carpet_wood_red",
+        "k": "t_carpet_wood_red",
+        "l": "t_carpet_wood_red",
+        "m": "t_carpet_wood_red",
+        "n": "t_carpet_wood_red",
+        "o": "t_door_c",
+        "p": "t_floor",
+        "q": "t_floor",
+        "r": "t_linoleum_gray",
+        "s": "t_linoleum_gray",
+        "t": "t_linoleum_gray",
+        "u": "t_linoleum_gray",
+        "v": "t_open_air",
+        "w": "t_stairs_down",
+        "x": "t_wall",
+        "y": "t_window_domestic",
+        "z": "t_window_frame"
+      },
+      "furniture": {
+        "b": "f_bed",
+        "c": "f_dresser",
+        "d": "f_wardrobe",
+        "f": "f_bookcase",
+        "g": "f_chair",
+        "h": "f_desk",
+        "i": "f_sofa",
+        "k": "f_bed",
+        "l": "f_chair",
+        "m": "f_desk",
+        "n": "f_dresser",
+        "q": "f_floor_lamp",
+        "s": "f_bathtub",
+        "t": "f_sink"
+      },
+      "place_items": [
+        {
+          "item": "dresser",
+          "x": 6,
+          "y": 8,
+          "chance": 25
+        },
+        {
+          "item": "bedroom",
+          "x": 10,
+          "y": 5,
+          "chance": 18
+        },
+        {
+          "item": "dresser",
+          "x": 17,
+          "y": 5,
+          "chance": 20
+        },
+        {
+          "item": "office",
+          "x": 16,
+          "y": 7,
+          "chance": 11
+        },
+        {
+          "item": "office",
+          "x": 6,
+          "y": 14,
+          "chance": 16
+        },
+        {
+          "item": "homebooks",
+          "x": 6,
+          "y": 18,
+          "chance": 20
+        },
+        {
+          "item": "drugs_heal_simple",
+          "x": 17,
+          "y": 16,
+          "chance": 9
+        },
+        {
+          "item": "ec_mh_reserve",
+          "x": 10,
+          "y": 5,
+          "chance": 3
+        }
+      ],
+      "place_toilets": [
+        {
+          "x": 17,
+          "y": 14
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "ec_mh_two_story_roof",
+    "object": {
+      "fill_ter": "t_open_air",
+      "rows": [
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaRRRRRRRRRRRRRRaaaaa",
+        "aaaaaRRRRRRRRRRRRRRaaaaa",
+        "aaaaaRRRRRRRRRRRRRRaaaaa",
+        "aaaaaRRRRRRRRRRRRRRaaaaa",
+        "aaaaaRRRRRRRRRRRRRRaaaaa",
+        "aaaaaRRRRRRRRRRRRRRaaaaa",
+        "aaaaaRRRRRRRRRRRRRRaaaaa",
+        "aaaaaRRRRRRRRRRRRRRaaaaa",
+        "aaaaaRRRRRRRRRRRRRRaaaaa",
+        "aaaaaRRRRRRRRRRRRRRaaaaa",
+        "aaaaaRRRRRRRRRRRRRRaaaaa",
+        "aaaaaRRRRRRRRRRRRRRaaaaa",
+        "aaaaaRRRRRRRRRRRRRRaaaaa",
+        "aaaaaRRRRRRRRRRRRRRaaaaa",
+        "aaaaaRRRRRRRRRRRRRRaaaaa",
+        "aaaaaRRRRRRRRRRRRRRaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "terrain": {
+        "R": "t_flat_roof",
+        "a": "t_open_air"
+      }
+    }
+  }
+]

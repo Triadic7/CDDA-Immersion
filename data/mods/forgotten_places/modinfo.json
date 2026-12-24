@@ -1,0 +1,13 @@
+[
+  {
+    "type": "MOD_INFO",
+    "id": "everyday_forgotten_places",
+    "name": "Everyday Cataclysm: Forgotten Places",
+    "description": "Six rare original rural and roadside exploration locations, grounded loot, and environmental storytelling.",
+    "category": "content",
+    "dependencies": [
+      "dda"
+    ],
+    "version": "1.0.0"
+  }
+]

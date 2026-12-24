@@ -1,0 +1,230 @@
+[
+  {
+    "type": "MONSTER",
+    "id": "ec_lp_breaker",
+    "copy-from": "mon_zombie_brute",
+    "name": {
+      "str": "Containment Breaker"
+    },
+    "description": "The armored ridges of this subject seem to pin the remnants of its clothes against its body. Its apparent bulk is misleading: the thick legs tense before each sudden advance.",
+    "looks_like": "mon_zombie_brute",
+    "upgrades": false,
+    "death_drops": {},
+    "hp": 230,
+    "speed": 108,
+    "weight": "260 kg",
+    "volume": "185 L",
+    "melee_skill": 7,
+    "melee_dice": 4,
+    "melee_dice_sides": 6,
+    "armor": {
+      "bash": 11,
+      "cut": 11,
+      "stab": 8,
+      "bullet": 8
+    },
+    "special_attacks": [
+      {
+        "type": "leap",
+        "cooldown": 14,
+        "max_range": 3
+      },
+      {
+        "id": "smash",
+        "cooldown": 9
+      },
+      {
+        "id": "push_away",
+        "cooldown": 13,
+        "throw_strength": 20
+      }
+    ]
+  },
+  {
+    "type": "MONSTER",
+    "id": "ec_lp_nullstalker",
+    "copy-from": "mon_zombie_hunter",
+    "name": {
+      "str": "Nullstalker"
+    },
+    "description": "An alarmingly thin shape unfolds from the darkness. Its dangling fingers can scrape the floor even while it prepares to spring forward.",
+    "looks_like": "mon_zombie_hunter",
+    "upgrades": false,
+    "death_drops": {},
+    "hp": 115,
+    "speed": 145,
+    "dodge": 4,
+    "melee_skill": 7,
+    "melee_dice": 2,
+    "melee_dice_sides": 7,
+    "armor": {
+      "bash": 2,
+      "cut": 2,
+      "bullet": 1
+    },
+    "special_attacks": [
+      {
+        "type": "leap",
+        "cooldown": 5,
+        "max_range": 3
+      },
+      {
+        "id": "stretch_attack",
+        "cooldown": 7,
+        "range": 2,
+        "damage_max_instance": [
+          {
+            "damage_type": "cut",
+            "amount": 15
+          }
+        ]
+      },
+      {
+        "id": "scratch_humanoid"
+      }
+    ]
+  },
+  {
+    "type": "MONSTER",
+    "id": "ec_lp_revenant",
+    "copy-from": "mon_zombie_soldier",
+    "name": {
+      "str": "Aegis Revenant"
+    },
+    "description": "A battered suit holds this corpse in an oddly upright stance. Its armored fists rise as it moves toward you.",
+    "looks_like": "mon_zombie_soldier",
+    "upgrades": false,
+    "death_drops": {},
+    "hp": 220,
+    "speed": 80,
+    "melee_skill": 8,
+    "melee_dice": 3,
+    "melee_dice_sides": 7,
+    "armor": {
+      "bash": 15,
+      "cut": 17,
+      "stab": 12,
+      "bullet": 12
+    },
+    "special_attacks": [
+      {
+        "id": "grab",
+        "cooldown": 7
+      },
+      {
+        "id": "smash",
+        "cooldown": 9
+      }
+    ]
+  },
+  {
+    "type": "MONSTER",
+    "id": "ec_lp_host",
+    "copy-from": "mon_zombie_fat",
+    "name": {
+      "str": "Aberrant Host"
+    },
+    "description": "Cloudy fluid shifts inside translucent growths on its shoulders and distended torso. A thin, irritating vapor escapes wherever the growths rupture.",
+    "looks_like": "mon_zombie_fat",
+    "upgrades": false,
+    "death_drops": {},
+    "hp": 140,
+    "speed": 94,
+    "melee_skill": 6,
+    "melee_dice": 3,
+    "melee_dice_sides": 5,
+    "armor": {
+      "bash": 4,
+      "cut": 3,
+      "bullet": 2
+    },
+    "emit_fields": [
+      {
+        "emit_id": "ec_lp_host_mist",
+        "delay": "6 s"
+      }
+    ],
+    "special_attacks": [
+      {
+        "id": "grab",
+        "cooldown": 10
+      },
+      {
+        "id": "scratch_humanoid"
+      }
+    ]
+  },
+  {
+    "type": "MONSTER",
+    "id": "ec_lp_sentinel",
+    "copy-from": "mon_secubot",
+    "name": {
+      "str": "Sentinel-X"
+    },
+    "description": "The worn industrial test frame swivels toward you. A flickering amber light remains steady as its powered limbs snap into motion.",
+    "looks_like": "mon_secubot",
+    "upgrades": false,
+    "death_drops": {},
+    "hp": 175,
+    "speed": 127,
+    "melee_skill": 8,
+    "melee_dice": 4,
+    "melee_dice_sides": 5,
+    "armor": {
+      "bash": 10,
+      "cut": 13,
+      "stab": 10,
+      "bullet": 9,
+      "electric": 0
+    },
+    "special_attacks": [
+      {
+        "id": "push_away",
+        "cooldown": 8,
+        "throw_strength": 17
+      },
+      {
+        "id": "smash",
+        "cooldown": 11
+      }
+    ],
+    "starting_ammo": {}
+  },
+  {
+    "type": "MONSTER",
+    "id": "ec_lp_feral",
+    "copy-from": "mon_feral_human_pipe",
+    "name": {
+      "str": "Feral Test Subject"
+    },
+    "description": "A living former subject, still wearing the remnants of a torn protective uniform. It moves in abrupt, purposeful bursts, teeth clenched and fists raised.",
+    "looks_like": "mon_feral_human_pipe",
+    "upgrades": false,
+    "death_drops": {},
+    "hp": 105,
+    "speed": 139,
+    "dodge": 3,
+    "melee_skill": 8,
+    "melee_dice": 3,
+    "melee_dice_sides": 5,
+    "armor": {
+      "bash": 3,
+      "cut": 2,
+      "bullet": 1
+    },
+    "special_attacks": [
+      {
+        "id": "leg_sweep",
+        "cooldown": 9
+      },
+      {
+        "id": "grab",
+        "cooldown": 8
+      },
+      {
+        "id": "scratch_humanoid"
+      }
+    ],
+    "starting_ammo": {}
+  }
+]

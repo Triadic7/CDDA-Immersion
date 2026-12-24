@@ -1,0 +1,13 @@
+[
+  {
+    "type": "MOD_INFO",
+    "id": "everyday_survivor_camp_plus",
+    "name": "Everyday Cataclysm: Survivor Camp Plus",
+    "description": "Six buildable faction camp expansions, NPC crafting decks and a rare abandoned work camp.",
+    "category": "content",
+    "dependencies": [
+      "dda"
+    ],
+    "version": "1.0.0"
+  }
+]

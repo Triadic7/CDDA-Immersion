@@ -1,0 +1,402 @@
+[
+  {
+    "type": "vehicle_group",
+    "id": "buses",
+    "vehicles": [
+      [
+        "ec_vv_camper_bus",
+        29
+      ]
+    ]
+  },
+  {
+    "type": "vehicle_group",
+    "id": "campground_vehicles",
+    "vehicles": [
+      [
+        "ec_vv_weekend_camper",
+        100
+      ],
+      [
+        "ec_vv_survey",
+        100
+      ],
+      [
+        "ec_vv_wagon",
+        100
+      ],
+      [
+        "ec_vv_family_rv",
+        100
+      ],
+      [
+        "ec_vv_work_rv",
+        100
+      ],
+      [
+        "ec_vv_camper_bus",
+        100
+      ],
+      [
+        "ec_vv_trail_quad",
+        40
+      ]
+    ]
+  },
+  {
+    "type": "vehicle_group",
+    "id": "city_vehicles",
+    "vehicles": [
+      [
+        "ec_vv_courier",
+        206
+      ],
+      [
+        "ec_vv_electrician",
+        206
+      ],
+      [
+        "ec_vv_plumber",
+        206
+      ],
+      [
+        "ec_vv_landscaper",
+        206
+      ],
+      [
+        "ec_vv_survey",
+        206
+      ],
+      [
+        "ec_vv_clinic",
+        206
+      ],
+      [
+        "ec_vv_mobile_bakery",
+        206
+      ],
+      [
+        "ec_vv_mobile_library",
+        206
+      ]
+    ]
+  },
+  {
+    "type": "vehicle_group",
+    "id": "dirtlot",
+    "vehicles": [
+      [
+        "ec_vv_landscaper",
+        10
+      ],
+      [
+        "ec_vv_estate_cart",
+        5
+      ],
+      [
+        "ec_vv_trail_quad",
+        10
+      ]
+    ]
+  },
+  {
+    "type": "vehicle_group",
+    "id": "food_trucks",
+    "vehicles": [
+      [
+        "ec_vv_mobile_bakery",
+        1
+      ]
+    ]
+  },
+  {
+    "type": "vehicle_group",
+    "id": "garage",
+    "vehicles": [
+      [
+        "ec_vv_trail_quad",
+        9
+      ]
+    ]
+  },
+  {
+    "type": "vehicle_group",
+    "id": "golf_carts",
+    "vehicles": [
+      [
+        "ec_vv_estate_cart",
+        4
+      ]
+    ]
+  },
+  {
+    "type": "vehicle_group",
+    "id": "highway",
+    "vehicles": [
+      [
+        "ec_vv_weekend_camper",
+        100
+      ],
+      [
+        "ec_vv_courier",
+        100
+      ],
+      [
+        "ec_vv_electrician",
+        100
+      ],
+      [
+        "ec_vv_plumber",
+        100
+      ],
+      [
+        "ec_vv_landscaper",
+        100
+      ],
+      [
+        "ec_vv_survey",
+        200
+      ],
+      [
+        "ec_vv_wagon",
+        100
+      ],
+      [
+        "ec_vv_clinic",
+        100
+      ],
+      [
+        "ec_vv_mobile_bakery",
+        100
+      ],
+      [
+        "ec_vv_mobile_library",
+        100
+      ],
+      [
+        "ec_vv_family_rv",
+        100
+      ],
+      [
+        "ec_vv_work_rv",
+        100
+      ],
+      [
+        "ec_vv_camper_bus",
+        100
+      ]
+    ]
+  },
+  {
+    "type": "vehicle_group",
+    "id": "industrial_transport",
+    "vehicles": [
+      [
+        "ec_vv_courier",
+        11
+      ],
+      [
+        "ec_vv_electrician",
+        11
+      ],
+      [
+        "ec_vv_plumber",
+        11
+      ],
+      [
+        "ec_vv_mobile_bakery",
+        11
+      ],
+      [
+        "ec_vv_mobile_library",
+        11
+      ],
+      [
+        "ec_vv_work_rv",
+        11
+      ]
+    ]
+  },
+  {
+    "type": "vehicle_group",
+    "id": "industrial_transport_no_truck",
+    "vehicles": [
+      [
+        "ec_vv_courier",
+        8
+      ],
+      [
+        "ec_vv_electrician",
+        8
+      ],
+      [
+        "ec_vv_plumber",
+        8
+      ],
+      [
+        "ec_vv_mobile_bakery",
+        8
+      ],
+      [
+        "ec_vv_mobile_library",
+        8
+      ],
+      [
+        "ec_vv_work_rv",
+        8
+      ]
+    ]
+  },
+  {
+    "type": "vehicle_group",
+    "id": "industrial_vehicles",
+    "vehicles": [
+      [
+        "ec_vv_courier",
+        2
+      ],
+      [
+        "ec_vv_electrician",
+        2
+      ],
+      [
+        "ec_vv_plumber",
+        2
+      ],
+      [
+        "ec_vv_mobile_bakery",
+        2
+      ],
+      [
+        "ec_vv_mobile_library",
+        2
+      ],
+      [
+        "ec_vv_work_rv",
+        2
+      ]
+    ]
+  },
+  {
+    "type": "vehicle_group",
+    "id": "parkinglot",
+    "vehicles": [
+      [
+        "ec_vv_weekend_camper",
+        54
+      ],
+      [
+        "ec_vv_courier",
+        109
+      ],
+      [
+        "ec_vv_electrician",
+        109
+      ],
+      [
+        "ec_vv_plumber",
+        109
+      ],
+      [
+        "ec_vv_landscaper",
+        109
+      ],
+      [
+        "ec_vv_survey",
+        163
+      ],
+      [
+        "ec_vv_wagon",
+        54
+      ],
+      [
+        "ec_vv_clinic",
+        109
+      ],
+      [
+        "ec_vv_mobile_bakery",
+        109
+      ],
+      [
+        "ec_vv_mobile_library",
+        109
+      ],
+      [
+        "ec_vv_family_rv",
+        54
+      ],
+      [
+        "ec_vv_work_rv",
+        54
+      ],
+      [
+        "ec_vv_camper_bus",
+        54
+      ],
+      [
+        "ec_vv_trail_quad",
+        54
+      ]
+    ]
+  },
+  {
+    "type": "vehicle_group",
+    "id": "parkinglotbasic",
+    "vehicles": [
+      [
+        "ec_vv_weekend_camper",
+        176
+      ],
+      [
+        "ec_vv_plumber",
+        176
+      ],
+      [
+        "ec_vv_landscaper",
+        176
+      ],
+      [
+        "ec_vv_survey",
+        176
+      ],
+      [
+        "ec_vv_wagon",
+        176
+      ],
+      [
+        "ec_vv_clinic",
+        88
+      ],
+      [
+        "ec_vv_estate_cart",
+        88
+      ]
+    ]
+  },
+  {
+    "type": "vehicle_group",
+    "id": "suburban_home",
+    "vehicles": [
+      [
+        "ec_vv_weekend_camper",
+        190
+      ],
+      [
+        "ec_vv_plumber",
+        190
+      ],
+      [
+        "ec_vv_landscaper",
+        190
+      ],
+      [
+        "ec_vv_survey",
+        190
+      ],
+      [
+        "ec_vv_wagon",
+        190
+      ]
+    ]
+  }
+]

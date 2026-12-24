@@ -1,0 +1,13 @@
+[
+  {
+    "type": "MOD_INFO",
+    "id": "everyday_underground_expansion",
+    "name": "Everyday Cataclysm: Underground Expansion",
+    "description": "Ten rare subterranean locations with accessible entrances, aligned staircases, and original underground plans.",
+    "category": "content",
+    "dependencies": [
+      "dda"
+    ],
+    "version": "1.0.0"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "type": "requirement",
+    "id": "ec_lp_vehicle_service",
+    "components": [
+      [
+        [
+          "ec_lp_alloy_stock",
+          1
+        ]
+      ],
+      [
+        [
+          "ec_lp_circuit_stock",
+          1
+        ]
+      ]
+    ]
+  }
+]

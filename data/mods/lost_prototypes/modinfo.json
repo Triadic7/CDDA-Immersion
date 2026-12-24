@@ -1,0 +1,13 @@
+[
+  {
+    "type": "MOD_INFO",
+    "id": "everyday_lost_prototypes",
+    "name": "Everyday Cataclysm: Lost Prototypes",
+    "description": "Seven world-unique research sites, 30 scarce prototypes, supporting research recipes, and six specialized site enemies.",
+    "category": "content",
+    "dependencies": [
+      "dda"
+    ],
+    "version": "1.0.0"
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "type": "monstergroup",
+    "id": "GROUP_EC_LE_LOCAL",
+    "default": "mon_zombie",
+    "monsters": [
+      {
+        "monster": "mon_zombie",
+        "weight": 65
+      },
+      {
+        "monster": "mon_zombie_tough",
+        "weight": 10
+      },
+      {
+        "monster": "mon_zombie_brainless",
+        "weight": 8
+      },
+      {
+        "monster": "mon_ec_le_quarantined",
+        "weight": 7
+      },
+      {
+        "monster": "mon_ec_le_responder",
+        "weight": 5
+      },
+      {
+        "monster": "mon_ec_le_medic",
+        "weight": 3
+      },
+      {
+        "monster": "mon_ec_le_enforcer",
+        "weight": 2
+      }
+    ]
+  }
+]

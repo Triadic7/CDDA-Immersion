@@ -1,0 +1,13 @@
+[
+  {
+    "type": "MOD_INFO",
+    "id": "everyday_megastructures",
+    "name": "Everyday Cataclysm: Megastructures",
+    "description": "Extremely rare major landmarks with distinct site plans and salvage.",
+    "category": "content",
+    "dependencies": [
+      "dda"
+    ],
+    "version": "1.0.0"
+  }
+]

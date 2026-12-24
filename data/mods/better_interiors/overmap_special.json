@@ -1,0 +1,66 @@
+[
+  {
+    "type": "overmap_special",
+    "id": "ec_bi_renovated_cottage",
+    "overmaps": [
+      {
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "overmap": "ec_bi_cottage_north"
+      },
+      {
+        "point": [
+          0,
+          0,
+          1
+        ],
+        "overmap": "ec_bi_cottage_roof_north"
+      },
+      {
+        "point": [
+          0,
+          -1,
+          0
+        ],
+        "locations": [
+          "land",
+          "road"
+        ]
+      }
+    ],
+    "connections": [
+      {
+        "point": [
+          0,
+          -1,
+          0
+        ],
+        "terrain": "road",
+        "connection": "local_road"
+      }
+    ],
+    "locations": [
+      "land"
+    ],
+    "city_distance": [
+      2,
+      12
+    ],
+    "city_sizes": [
+      2,
+      -1
+    ],
+    "occurrences": [
+      0,
+      2
+    ],
+    "flags": [
+      "CLASSIC",
+      "URBAN",
+      "MAN_MADE"
+    ]
+  }
+]

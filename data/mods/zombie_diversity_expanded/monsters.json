@@ -1,0 +1,606 @@
+[
+  {
+    "type": "MONSTER",
+    "id": "mon_ec_zde_heelhook",
+    "copy-from": "mon_zombie_crawler",
+    "name": {
+      "str": "zombie heelhook"
+    },
+    "description": "The legs of this corpse have withered into useless cords. Its overlong fingers rake the ground, curling around anything that comes within reach. It seems to favor your ankles.",
+    "looks_like": "mon_zombie_crawler",
+    "upgrades": {
+      "half_life": 135,
+      "into": "mon_ec_zde_ravel"
+    },
+    "hp": 52,
+    "speed": 34,
+    "color": "brown",
+    "melee_skill": 3,
+    "special_attacks": [
+      {
+        "id": "leg_sweep",
+        "cooldown": 18,
+        "damage_max_instance": [
+          {
+            "damage_type": "bash",
+            "amount": 7
+          }
+        ]
+      },
+      {
+        "id": "scratch_humanoid",
+        "attack_upper": false
+      }
+    ]
+  },
+  {
+    "type": "MONSTER",
+    "id": "mon_ec_zde_ravel",
+    "copy-from": "mon_zombie_crawler",
+    "name": {
+      "str": "zombie ravel"
+    },
+    "description": "Shreds of gray skin hang from a flattened body, woven into translucent strands that drape over its shoulders and trail behind its fingers. The strands catch on the floor and cling to it like old glue.",
+    "looks_like": "mon_zombie_crawler",
+    "upgrades": false,
+    "hp": 72,
+    "speed": 38,
+    "color": "light_gray",
+    "emit_fields": [
+      {
+        "emit_id": "ec_zde_web",
+        "delay": "14 s"
+      }
+    ],
+    "special_attacks": [
+      {
+        "id": "leg_sweep",
+        "cooldown": 20,
+        "damage_max_instance": [
+          {
+            "damage_type": "bash",
+            "amount": 8
+          }
+        ]
+      },
+      {
+        "id": "scratch_humanoid",
+        "attack_upper": false
+      }
+    ],
+    "extend": {
+      "flags": [
+        "WEBWALK"
+      ]
+    }
+  },
+  {
+    "type": "MONSTER",
+    "id": "mon_ec_zde_ballast",
+    "copy-from": "mon_zombie_brute",
+    "name": {
+      "str": "zombie ballast"
+    },
+    "description": "The swollen torso of this corpse hangs between two thick, bowed legs. Heavy folds of flesh sway almost independently as it advances. It looks more like an obstruction than a creature built for pursuit.",
+    "looks_like": "mon_zombie_brute",
+    "upgrades": {
+      "half_life": 170,
+      "into": "mon_ec_zde_rampart"
+    },
+    "hp": 155,
+    "speed": 45,
+    "weight": "190 kg",
+    "volume": "135 L",
+    "color": "brown",
+    "melee_dice": 3,
+    "melee_dice_sides": 5,
+    "armor": {
+      "bash": 9,
+      "cut": 5,
+      "stab": 3,
+      "bullet": 4,
+      "electric": 2
+    },
+    "special_attacks": [
+      {
+        "id": "push_away",
+        "cooldown": 18,
+        "throw_strength": 12
+      },
+      {
+        "id": "scratch_humanoid"
+      }
+    ]
+  },
+  {
+    "type": "MONSTER",
+    "id": "mon_ec_zde_rampart",
+    "copy-from": "mon_zombie_brute",
+    "name": {
+      "str": "zombie rampart"
+    },
+    "description": "An immense torso braced by legs as thick as tree trunks. Its forearms have spread into heavy slabs of callused flesh. It lurches toward you with both arms raised like a warped barricade.",
+    "looks_like": "mon_zombie_brute",
+    "upgrades": false,
+    "hp": 195,
+    "speed": 39,
+    "weight": "230 kg",
+    "volume": "180 L",
+    "color": "brown",
+    "melee_dice": 3,
+    "melee_dice_sides": 6,
+    "armor": {
+      "bash": 12,
+      "cut": 8,
+      "stab": 4,
+      "bullet": 6,
+      "electric": 2
+    },
+    "special_attacks": [
+      {
+        "id": "push_away",
+        "cooldown": 13,
+        "throw_strength": 23
+      },
+      {
+        "id": "scratch_humanoid"
+      }
+    ]
+  },
+  {
+    "type": "MONSTER",
+    "id": "mon_ec_zde_frostlung",
+    "copy-from": "mon_zombie_fat",
+    "name": {
+      "str": "zombie frostlung"
+    },
+    "description": "A pallid corpse with an enormous ribcage. Frost clings to the cracks around its mouth, and a faint cloud of cold vapor escapes with each convulsive heave of its chest.",
+    "looks_like": "mon_zombie_fat",
+    "upgrades": {
+      "half_life": 170,
+      "into": "mon_ec_zde_rimehide"
+    },
+    "hp": 80,
+    "speed": 50,
+    "color": "light_cyan",
+    "emit_fields": [
+      {
+        "emit_id": "ec_zde_chill",
+        "delay": "12 s"
+      }
+    ],
+    "extend": {
+      "flags": [
+        "COLDPROOF"
+      ]
+    }
+  },
+  {
+    "type": "MONSTER",
+    "id": "mon_ec_zde_rimehide",
+    "copy-from": "mon_zombie_fat",
+    "name": {
+      "str": "zombie rimehide"
+    },
+    "description": "Pale crusts of ice have formed across its slack skin, especially around the swollen chest. Every movement sheds small flakes, and the air immediately around it feels unnaturally cold.",
+    "looks_like": "mon_zombie_fat",
+    "upgrades": false,
+    "hp": 110,
+    "speed": 45,
+    "color": "light_cyan",
+    "armor": {
+      "bash": 3,
+      "cut": 8,
+      "stab": 4,
+      "bullet": 4,
+      "electric": 2
+    },
+    "emit_fields": [
+      {
+        "emit_id": "ec_zde_chill",
+        "delay": "6 s"
+      }
+    ],
+    "extend": {
+      "flags": [
+        "COLDPROOF"
+      ]
+    }
+  },
+  {
+    "type": "MONSTER",
+    "id": "mon_ec_zde_pitchgut",
+    "copy-from": "mon_zombie_fat",
+    "name": {
+      "str": "zombie pitchgut"
+    },
+    "description": "Black, viscous liquid wells up through seams in its distended abdomen. Each drag of its feet leaves a tacky smear behind the corpse.",
+    "looks_like": "mon_zombie_fat",
+    "upgrades": false,
+    "hp": 92,
+    "speed": 50,
+    "color": "dark_gray",
+    "emit_fields": [
+      {
+        "emit_id": "ec_zde_sap",
+        "delay": "12 s"
+      }
+    ]
+  },
+  {
+    "type": "MONSTER",
+    "id": "mon_ec_zde_grout",
+    "copy-from": "mon_zombie_miner",
+    "name": {
+      "str": "zombie grout"
+    },
+    "description": "Its work clothes have been incorporated into a chalk-colored crust over its torso. Powder drifts from the creases of its limbs as it moves, clouding the air close to the body.",
+    "looks_like": "mon_zombie_miner",
+    "upgrades": {
+      "half_life": 155,
+      "into": "mon_ec_zde_scree"
+    },
+    "hp": 90,
+    "speed": 63,
+    "color": "light_gray",
+    "emit_fields": [
+      {
+        "emit_id": "ec_zde_dust",
+        "delay": "11 s"
+      }
+    ]
+  },
+  {
+    "type": "MONSTER",
+    "id": "mon_ec_zde_scree",
+    "copy-from": "mon_zombie_brute",
+    "name": {
+      "str": "zombie scree"
+    },
+    "description": "Angular ridges protrude through its ash-gray skin. Its arms are grotesquely elongated, dangling near the ground and sweeping in broad, ponderous arcs that scatter dust wherever they strike.",
+    "looks_like": "mon_zombie_brute",
+    "upgrades": false,
+    "hp": 140,
+    "speed": 53,
+    "color": "light_gray",
+    "emit_fields": [
+      {
+        "emit_id": "ec_zde_dust",
+        "delay": "8 s"
+      }
+    ],
+    "special_attacks": [
+      {
+        "id": "stretch_attack",
+        "cooldown": 15,
+        "range": 2,
+        "damage_max_instance": [
+          {
+            "damage_type": "bash",
+            "amount": 8
+          }
+        ]
+      },
+      {
+        "id": "scratch_humanoid"
+      }
+    ],
+    "armor": {
+      "bash": 5,
+      "cut": 5,
+      "stab": 4,
+      "bullet": 3,
+      "electric": 2
+    }
+  },
+  {
+    "type": "MONSTER",
+    "id": "mon_ec_zde_lantern",
+    "copy-from": "mon_zombie",
+    "name": {
+      "str": "zombie lantern"
+    },
+    "description": "Light pulses through the translucent skin of this corpse in irregular bursts. Its eyes are lost behind two white patches of tissue, and the glare is unpleasant to look at directly.",
+    "looks_like": "mon_zombie",
+    "upgrades": false,
+    "hp": 75,
+    "speed": 65,
+    "color": "yellow",
+    "luminance": 5,
+    "emit_fields": [
+      {
+        "emit_id": "ec_zde_dazzle",
+        "delay": "12 s"
+      }
+    ]
+  },
+  {
+    "type": "MONSTER",
+    "id": "mon_ec_zde_glassbone",
+    "copy-from": "mon_skeleton",
+    "name": {
+      "str": "zombie glassbone"
+    },
+    "description": "Its bones have grown into a thin lattice of angular, almost translucent protrusions. It moves with an uncanny lightness, each step accompanied by the sound of cracking glass.",
+    "looks_like": "mon_skeleton",
+    "upgrades": false,
+    "hp": 60,
+    "speed": 91,
+    "dodge": 2,
+    "color": "white",
+    "armor": {
+      "bash": 1,
+      "cut": 7,
+      "stab": 6,
+      "bullet": 4,
+      "acid": 2,
+      "electric": 2
+    }
+  },
+  {
+    "type": "MONSTER",
+    "id": "mon_ec_zde_rivet",
+    "copy-from": "mon_zombie_rust",
+    "name": {
+      "str": "zombie rivet"
+    },
+    "description": "Small corroded knobs are clustered over this corpse's wrists, shoulders and spine. Bare skin between them remains soft. Its arms swing awkwardly under the additional weight.",
+    "looks_like": "mon_zombie_rust",
+    "upgrades": false,
+    "hp": 93,
+    "speed": 60,
+    "color": "brown",
+    "armor": {
+      "bash": 8,
+      "cut": 3,
+      "stab": 2,
+      "bullet": 3,
+      "electric": 1
+    },
+    "special_attacks": [
+      {
+        "id": "scratch_humanoid"
+      },
+      {
+        "id": "stretch_attack",
+        "range": 1,
+        "cooldown": 12,
+        "damage_max_instance": [
+          {
+            "damage_type": "bash",
+            "amount": 7
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "MONSTER",
+    "id": "mon_ec_zde_scaldskin",
+    "copy-from": "mon_zombie_nomex",
+    "name": {
+      "str": "zombie scaldskin"
+    },
+    "description": "The melted fabric across its chest is mottled with patches of bright red tissue. Waves of warm air ripple immediately around it, and its ruined mask seems fused into the flesh.",
+    "looks_like": "mon_zombie_nomex",
+    "upgrades": {
+      "half_life": 175,
+      "into": "mon_ec_zde_kiln"
+    },
+    "hp": 105,
+    "speed": 60,
+    "color": "light_red",
+    "emit_fields": [
+      {
+        "emit_id": "ec_zde_heat",
+        "delay": "12 s"
+      }
+    ],
+    "armor": {
+      "bash": 6,
+      "cut": 8,
+      "stab": 4,
+      "heat": 18,
+      "bullet": 5,
+      "electric": 3
+    }
+  },
+  {
+    "type": "MONSTER",
+    "id": "mon_ec_zde_kiln",
+    "copy-from": "mon_zombie_nomex",
+    "name": {
+      "str": "zombie kiln"
+    },
+    "description": "This corpse is broad, bowed and coated in a dark crust of fused fabric. Orange light shows through cracks in its swollen chest. Heat radiates from it in steady, oppressive waves.",
+    "looks_like": "mon_zombie_nomex",
+    "upgrades": false,
+    "hp": 145,
+    "speed": 43,
+    "color": "red",
+    "emit_fields": [
+      {
+        "emit_id": "ec_zde_heat",
+        "delay": "6 s"
+      }
+    ],
+    "armor": {
+      "bash": 8,
+      "cut": 10,
+      "stab": 5,
+      "heat": 20,
+      "bullet": 6,
+      "electric": 3
+    }
+  },
+  {
+    "type": "MONSTER",
+    "id": "mon_ec_zde_sanitation",
+    "copy-from": "mon_zombie",
+    "name": {
+      "str": "sanitation worker zombie"
+    },
+    "description": "A corpse in a stained reflective vest and filthy work gloves. Clumps of old refuse cling to the material, and its face is barely recognizable beneath the grime.",
+    "looks_like": "mon_zombie",
+    "upgrades": {
+      "half_life": 125,
+      "into_group": "GROUP_ZOMBIE_UPGRADE"
+    },
+    "hp": 80,
+    "speed": 67,
+    "color": "green"
+  },
+  {
+    "type": "MONSTER",
+    "id": "mon_ec_zde_groundskeeper",
+    "copy-from": "mon_zombie",
+    "name": {
+      "str": "groundskeeper zombie"
+    },
+    "description": "A weathered corpse in torn outdoor work clothes. Grass and dried leaves are caught in the seams of its trousers, and its boots are caked with old mud.",
+    "looks_like": "mon_zombie",
+    "upgrades": {
+      "half_life": 125,
+      "into_group": "GROUP_ZOMBIE_UPGRADE"
+    },
+    "hp": 80,
+    "speed": 67,
+    "color": "green"
+  },
+  {
+    "type": "MONSTER",
+    "id": "mon_ec_zde_welder",
+    "copy-from": "mon_zombie",
+    "name": {
+      "str": "welder zombie"
+    },
+    "description": "The raised face shield on this shambling corpse is streaked with soot. Scorched work clothes hang loosely over its wasted shoulders.",
+    "looks_like": "mon_zombie",
+    "upgrades": {
+      "half_life": 125,
+      "into_group": "GROUP_ZOMBIE_UPGRADE"
+    },
+    "hp": 80,
+    "speed": 67,
+    "color": "brown"
+  },
+  {
+    "type": "MONSTER",
+    "id": "mon_ec_zde_postal",
+    "copy-from": "mon_zombie",
+    "name": {
+      "str": "postal worker zombie"
+    },
+    "description": "A corpse dressed in the faded remains of a postal uniform. A torn mail satchel hangs uselessly from one shoulder, dragging against its leg as it walks.",
+    "looks_like": "mon_zombie",
+    "upgrades": {
+      "half_life": 125,
+      "into_group": "GROUP_ZOMBIE_UPGRADE"
+    },
+    "hp": 80,
+    "speed": 67,
+    "color": "blue"
+  },
+  {
+    "type": "MONSTER",
+    "id": "mon_ec_zde_roadworker",
+    "copy-from": "mon_zombie",
+    "name": {
+      "str": "road worker zombie"
+    },
+    "description": "Tattered strips of fluorescent fabric stand out against a filthy hard hat and scuffed work boots. It looks as though it wandered away from a road crew.",
+    "looks_like": "mon_zombie",
+    "upgrades": {
+      "half_life": 125,
+      "into_group": "GROUP_ZOMBIE_UPGRADE"
+    },
+    "hp": 80,
+    "speed": 67,
+    "color": "yellow"
+  },
+  {
+    "type": "MONSTER",
+    "id": "mon_ec_zde_baggage",
+    "copy-from": "mon_zombie",
+    "name": {
+      "str": "baggage handler zombie"
+    },
+    "description": "A shambling corpse in a dark work uniform and torn high-visibility vest. A useless identification badge still hangs from its chest.",
+    "looks_like": "mon_zombie",
+    "upgrades": {
+      "half_life": 125,
+      "into_group": "GROUP_ZOMBIE_UPGRADE"
+    },
+    "hp": 80,
+    "speed": 67,
+    "color": "blue"
+  },
+  {
+    "type": "MONSTER",
+    "id": "mon_ec_zde_warehouse",
+    "copy-from": "mon_zombie",
+    "name": {
+      "str": "warehouse worker zombie"
+    },
+    "description": "Its work gloves are torn at the fingertips and the knees of its uniform are badly scuffed. The remains of a worn lifting belt slump around its abdomen.",
+    "looks_like": "mon_zombie",
+    "upgrades": {
+      "half_life": 125,
+      "into_group": "GROUP_ZOMBIE_UPGRADE"
+    },
+    "hp": 80,
+    "speed": 67,
+    "color": "brown"
+  },
+  {
+    "type": "MONSTER",
+    "id": "mon_ec_zde_cook",
+    "copy-from": "mon_zombie",
+    "name": {
+      "str": "line cook zombie"
+    },
+    "description": "The stained remains of a white kitchen coat and a torn apron cover this corpse. A crumpled cap remains perched on its matted hair.",
+    "looks_like": "mon_zombie",
+    "upgrades": {
+      "half_life": 125,
+      "into_group": "GROUP_ZOMBIE_UPGRADE"
+    },
+    "hp": 80,
+    "speed": 67,
+    "color": "white"
+  },
+  {
+    "type": "MONSTER",
+    "id": "mon_ec_zde_logger",
+    "copy-from": "mon_zombie",
+    "name": {
+      "str": "logger zombie"
+    },
+    "description": "Damp flannel hangs from its shoulders, and thick work trousers are ripped open at the knees. Mud and bark cling to its heavy boots.",
+    "looks_like": "mon_zombie",
+    "upgrades": {
+      "half_life": 125,
+      "into_group": "GROUP_ZOMBIE_UPGRADE"
+    },
+    "hp": 80,
+    "speed": 67,
+    "color": "red"
+  },
+  {
+    "type": "MONSTER",
+    "id": "mon_ec_zde_janitor",
+    "copy-from": "mon_zombie",
+    "name": {
+      "str": "janitor zombie"
+    },
+    "description": "A decayed figure in a faded work jumpsuit. One trouser leg is soaked with a dried stain, and a loose key-ring clip swings from its belt.",
+    "looks_like": "mon_zombie",
+    "upgrades": {
+      "half_life": 125,
+      "into_group": "GROUP_ZOMBIE_UPGRADE"
+    },
+    "hp": 80,
+    "speed": 67,
+    "color": "cyan"
+  }
+]

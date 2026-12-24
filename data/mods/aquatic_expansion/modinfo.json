@@ -1,0 +1,13 @@
+[
+  {
+    "type": "MOD_INFO",
+    "id": "everyday_aquatic_expansion",
+    "name": "Everyday Cataclysm: Aquatic Expansion",
+    "description": "Massive waterfront landmarks, rare ships, maritime equipment, and localized aquatic enemies.",
+    "category": "content",
+    "dependencies": [
+      "dda"
+    ],
+    "version": "1.0.0"
+  }
+]

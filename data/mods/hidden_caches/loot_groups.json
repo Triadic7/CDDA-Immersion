@@ -1,0 +1,911 @@
+[
+  {
+    "type": "item_group",
+    "id": "ec_hc_forest_partial",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "matches",
+        "count": 1
+      },
+      {
+        "item": "string_6",
+        "count": 2
+      },
+      {
+        "item": "ec_hc_forest_note",
+        "prob": 25
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_hc_forest_ordinary",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "can_beans",
+        "count": 1
+      },
+      {
+        "item": "water_clean",
+        "charges": 1
+      },
+      {
+        "item": "bandages",
+        "count": 1
+      },
+      {
+        "item": "ec_hc_forest_note",
+        "prob": 25
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_hc_forest_well",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "can_tuna",
+        "count": 1
+      },
+      {
+        "item": "water_clean",
+        "charges": 2
+      },
+      {
+        "item": "lighter",
+        "count": 1
+      },
+      {
+        "item": "bandages",
+        "count": 2
+      },
+      {
+        "item": "ec_hc_forest_note",
+        "prob": 25
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_hc_forest_exceptional",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "flashlight",
+        "count": 1
+      },
+      {
+        "item": "medium_battery_cell",
+        "count": 1
+      },
+      {
+        "item": "can_beans",
+        "count": 2
+      },
+      {
+        "item": "bandages",
+        "count": 3
+      },
+      {
+        "item": "water_clean",
+        "charges": 2
+      },
+      {
+        "item": "ec_hc_forest_note",
+        "prob": 25
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_hc_forest",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "ec_hc_forest_bag",
+        "prob": 15
+      },
+      {
+        "item": "ec_hc_forest_bag",
+        "prob": 40,
+        "contents-group": "ec_hc_forest_partial"
+      },
+      {
+        "item": "ec_hc_forest_bag",
+        "prob": 35,
+        "contents-group": "ec_hc_forest_ordinary"
+      },
+      {
+        "item": "ec_hc_forest_bag",
+        "prob": 9,
+        "contents-group": "ec_hc_forest_well"
+      },
+      {
+        "item": "ec_hc_forest_bag",
+        "prob": 1,
+        "contents-group": "ec_hc_forest_exceptional"
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_hc_hunter_partial",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "string_6",
+        "count": 2
+      },
+      {
+        "item": "matches",
+        "count": 1
+      },
+      {
+        "item": "ec_hc_hunter_note",
+        "prob": 25
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_hc_hunter_ordinary",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "jerky",
+        "count": 1
+      },
+      {
+        "item": "gloves_leather",
+        "count": 1
+      },
+      {
+        "item": "bandages",
+        "count": 1
+      },
+      {
+        "item": "ec_hc_hunter_note",
+        "prob": 25
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_hc_hunter_well",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "jerky",
+        "count": 2
+      },
+      {
+        "item": "lighter",
+        "count": 1
+      },
+      {
+        "item": "water_clean",
+        "charges": 1
+      },
+      {
+        "item": "bandages",
+        "count": 2
+      },
+      {
+        "item": "ec_hc_hunter_note",
+        "prob": 25
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_hc_hunter_exceptional",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "multitool",
+        "count": 1
+      },
+      {
+        "item": "gloves_leather",
+        "count": 1
+      },
+      {
+        "item": "can_tuna",
+        "count": 2
+      },
+      {
+        "item": "bandages",
+        "count": 2
+      },
+      {
+        "item": "water_clean",
+        "charges": 1
+      },
+      {
+        "item": "ec_hc_hunter_note",
+        "prob": 25
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_hc_hunter",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "ec_hc_hunter_bag",
+        "prob": 15
+      },
+      {
+        "item": "ec_hc_hunter_bag",
+        "prob": 40,
+        "contents-group": "ec_hc_hunter_partial"
+      },
+      {
+        "item": "ec_hc_hunter_bag",
+        "prob": 35,
+        "contents-group": "ec_hc_hunter_ordinary"
+      },
+      {
+        "item": "ec_hc_hunter_bag",
+        "prob": 9,
+        "contents-group": "ec_hc_hunter_well"
+      },
+      {
+        "item": "ec_hc_hunter_bag",
+        "prob": 1,
+        "contents-group": "ec_hc_hunter_exceptional"
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_hc_road_partial",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "granola",
+        "count": 1
+      },
+      {
+        "item": "ec_hc_road_note",
+        "prob": 25
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_hc_road_ordinary",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "water_clean",
+        "charges": 1
+      },
+      {
+        "item": "can_tuna",
+        "count": 1
+      },
+      {
+        "item": "bandages",
+        "count": 1
+      },
+      {
+        "item": "ec_hc_road_note",
+        "prob": 25
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_hc_road_well",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "water_clean",
+        "charges": 2
+      },
+      {
+        "item": "granola",
+        "count": 2
+      },
+      {
+        "item": "flashlight",
+        "count": 1
+      },
+      {
+        "item": "ec_hc_road_note",
+        "prob": 25
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_hc_road_exceptional",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "water_clean",
+        "charges": 2
+      },
+      {
+        "item": "can_beans",
+        "count": 2
+      },
+      {
+        "item": "bandages",
+        "count": 3
+      },
+      {
+        "item": "lighter",
+        "count": 1
+      },
+      {
+        "item": "medium_battery_cell",
+        "count": 1
+      },
+      {
+        "item": "ec_hc_road_note",
+        "prob": 25
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_hc_road",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "ec_hc_road_bag",
+        "prob": 15
+      },
+      {
+        "item": "ec_hc_road_bag",
+        "prob": 40,
+        "contents-group": "ec_hc_road_partial"
+      },
+      {
+        "item": "ec_hc_road_bag",
+        "prob": 35,
+        "contents-group": "ec_hc_road_ordinary"
+      },
+      {
+        "item": "ec_hc_road_bag",
+        "prob": 9,
+        "contents-group": "ec_hc_road_well"
+      },
+      {
+        "item": "ec_hc_road_bag",
+        "prob": 1,
+        "contents-group": "ec_hc_road_exceptional"
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_hc_basement_partial",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "cotton_patchwork",
+        "count": 1
+      },
+      {
+        "item": "ec_hc_basement_note",
+        "prob": 25
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_hc_basement_ordinary",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "can_beans",
+        "count": 1
+      },
+      {
+        "item": "matches",
+        "count": 1
+      },
+      {
+        "item": "bandages",
+        "count": 1
+      },
+      {
+        "item": "ec_hc_basement_note",
+        "prob": 25
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_hc_basement_well",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "can_tuna",
+        "count": 2
+      },
+      {
+        "item": "water_clean",
+        "charges": 1
+      },
+      {
+        "item": "flashlight",
+        "count": 1
+      },
+      {
+        "item": "ec_hc_basement_note",
+        "prob": 25
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_hc_basement_exceptional",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "can_beans",
+        "count": 2
+      },
+      {
+        "item": "water_clean",
+        "charges": 2
+      },
+      {
+        "item": "bandages",
+        "count": 3
+      },
+      {
+        "item": "sewing_kit",
+        "count": 1
+      },
+      {
+        "item": "ec_hc_basement_note",
+        "prob": 25
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_hc_basement",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "ec_hc_basement_bag",
+        "prob": 15
+      },
+      {
+        "item": "ec_hc_basement_bag",
+        "prob": 40,
+        "contents-group": "ec_hc_basement_partial"
+      },
+      {
+        "item": "ec_hc_basement_bag",
+        "prob": 35,
+        "contents-group": "ec_hc_basement_ordinary"
+      },
+      {
+        "item": "ec_hc_basement_bag",
+        "prob": 9,
+        "contents-group": "ec_hc_basement_well"
+      },
+      {
+        "item": "ec_hc_basement_bag",
+        "prob": 1,
+        "contents-group": "ec_hc_basement_exceptional"
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_hc_maintenance_partial",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "cotton_patchwork",
+        "count": 2
+      },
+      {
+        "item": "ec_hc_maintenance_note",
+        "prob": 25
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_hc_maintenance_ordinary",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "screwdriver",
+        "count": 1
+      },
+      {
+        "item": "duct_tape",
+        "charges": 20
+      },
+      {
+        "item": "ec_hc_maintenance_note",
+        "prob": 25
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_hc_maintenance_well",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "pliers",
+        "count": 1
+      },
+      {
+        "item": "duct_tape",
+        "charges": 40
+      },
+      {
+        "item": "gloves_work",
+        "count": 1
+      },
+      {
+        "item": "ec_hc_maintenance_note",
+        "prob": 25
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_hc_maintenance_exceptional",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "multitool",
+        "count": 1
+      },
+      {
+        "item": "duct_tape",
+        "charges": 60
+      },
+      {
+        "item": "gloves_work",
+        "count": 1
+      },
+      {
+        "item": "medium_battery_cell",
+        "count": 1
+      },
+      {
+        "item": "ec_hc_maintenance_note",
+        "prob": 25
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_hc_maintenance",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "ec_hc_maintenance_bag",
+        "prob": 15
+      },
+      {
+        "item": "ec_hc_maintenance_bag",
+        "prob": 40,
+        "contents-group": "ec_hc_maintenance_partial"
+      },
+      {
+        "item": "ec_hc_maintenance_bag",
+        "prob": 35,
+        "contents-group": "ec_hc_maintenance_ordinary"
+      },
+      {
+        "item": "ec_hc_maintenance_bag",
+        "prob": 9,
+        "contents-group": "ec_hc_maintenance_well"
+      },
+      {
+        "item": "ec_hc_maintenance_bag",
+        "prob": 1,
+        "contents-group": "ec_hc_maintenance_exceptional"
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_hc_garden_partial",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "seed_beans",
+        "count": 2
+      },
+      {
+        "item": "ec_hc_garden_note",
+        "prob": 25
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_hc_garden_ordinary",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "seed_beans",
+        "count": 4
+      },
+      {
+        "item": "seed_corn",
+        "count": 4
+      },
+      {
+        "item": "string_6",
+        "count": 2
+      },
+      {
+        "item": "ec_hc_garden_note",
+        "prob": 25
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_hc_garden_well",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "seed_tomato",
+        "count": 6
+      },
+      {
+        "item": "seed_corn",
+        "count": 6
+      },
+      {
+        "item": "gloves_work",
+        "count": 1
+      },
+      {
+        "item": "ec_hc_garden_note",
+        "prob": 25
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_hc_garden_exceptional",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "seed_beans",
+        "count": 8
+      },
+      {
+        "item": "seed_tomato",
+        "count": 8
+      },
+      {
+        "item": "seed_corn",
+        "count": 8
+      },
+      {
+        "item": "gloves_work",
+        "count": 1
+      },
+      {
+        "item": "ec_hc_garden_note",
+        "prob": 25
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_hc_garden",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "ec_hc_garden_bag",
+        "prob": 15
+      },
+      {
+        "item": "ec_hc_garden_bag",
+        "prob": 40,
+        "contents-group": "ec_hc_garden_partial"
+      },
+      {
+        "item": "ec_hc_garden_bag",
+        "prob": 35,
+        "contents-group": "ec_hc_garden_ordinary"
+      },
+      {
+        "item": "ec_hc_garden_bag",
+        "prob": 9,
+        "contents-group": "ec_hc_garden_well"
+      },
+      {
+        "item": "ec_hc_garden_bag",
+        "prob": 1,
+        "contents-group": "ec_hc_garden_exceptional"
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_hc_medical_partial",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "adhesive_bandages",
+        "count": 2
+      },
+      {
+        "item": "ec_hc_medical_note",
+        "prob": 25
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_hc_medical_ordinary",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "bandages",
+        "count": 2
+      },
+      {
+        "item": "adhesive_bandages",
+        "count": 3
+      },
+      {
+        "item": "ec_hc_medical_note",
+        "prob": 25
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_hc_medical_well",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "bandages",
+        "count": 3
+      },
+      {
+        "item": "disinfectant",
+        "charges": 3
+      },
+      {
+        "item": "medical_gauze",
+        "count": 1
+      },
+      {
+        "item": "ec_hc_medical_note",
+        "prob": 25
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_hc_medical_exceptional",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "bandages",
+        "count": 5
+      },
+      {
+        "item": "disinfectant",
+        "charges": 6
+      },
+      {
+        "item": "medical_gauze",
+        "count": 2
+      },
+      {
+        "item": "adhesive_bandages",
+        "count": 5
+      },
+      {
+        "item": "ec_hc_medical_note",
+        "prob": 25
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_hc_medical",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "ec_hc_medical_bag",
+        "prob": 15
+      },
+      {
+        "item": "ec_hc_medical_bag",
+        "prob": 40,
+        "contents-group": "ec_hc_medical_partial"
+      },
+      {
+        "item": "ec_hc_medical_bag",
+        "prob": 35,
+        "contents-group": "ec_hc_medical_ordinary"
+      },
+      {
+        "item": "ec_hc_medical_bag",
+        "prob": 9,
+        "contents-group": "ec_hc_medical_well"
+      },
+      {
+        "item": "ec_hc_medical_bag",
+        "prob": 1,
+        "contents-group": "ec_hc_medical_exceptional"
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "clutter_basement",
+    "copy-from": "clutter_basement",
+    "subtype": "distribution",
+    "extend": {
+      "entries": [
+        {
+          "group": "ec_hc_basement",
+          "prob": 5
+        }
+      ]
+    }
+  },
+  {
+    "type": "item_group",
+    "id": "SUS_janitors_closet",
+    "copy-from": "SUS_janitors_closet",
+    "subtype": "collection",
+    "extend": {
+      "entries": [
+        {
+          "group": "ec_hc_maintenance",
+          "prob": 2
+        }
+      ]
+    }
+  },
+  {
+    "type": "item_group",
+    "id": "garden_shed",
+    "copy-from": "garden_shed",
+    "subtype": "distribution",
+    "extend": {
+      "entries": [
+        {
+          "group": "ec_hc_garden",
+          "prob": 13
+        }
+      ]
+    }
+  },
+  {
+    "type": "item_group",
+    "id": "drugs_heal_simple",
+    "copy-from": "drugs_heal_simple",
+    "subtype": "old",
+    "extend": {
+      "items": [
+        {
+          "group": "ec_hc_medical",
+          "prob": 4
+        }
+      ]
+    }
+  }
+]

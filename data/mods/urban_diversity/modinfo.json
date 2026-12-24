@@ -1,0 +1,13 @@
+[
+  {
+    "type": "MOD_INFO",
+    "id": "everyday_urban_diversity",
+    "name": "Everyday Cataclysm: Urban Diversity",
+    "description": "Original small businesses and urban apartments, with sparse natural generation, matching roofs and variable loot.",
+    "category": "content",
+    "dependencies": [
+      "dda"
+    ],
+    "version": "1.0.0"
+  }
+]

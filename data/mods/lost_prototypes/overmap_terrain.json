@@ -1,0 +1,1033 @@
+[
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_blacksite_0_0_b2",
+    "name": "Blacksite Research Annex / lower level 2",
+    "vision_levels": "underground_dirt",
+    "sym": "O",
+    "color": "dark_gray",
+    "see_cost": "full_high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_blacksite_1_0_b2",
+    "name": "Blacksite Research Annex / lower level 2",
+    "vision_levels": "underground_dirt",
+    "sym": "O",
+    "color": "dark_gray",
+    "see_cost": "full_high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_blacksite_0_0_b1",
+    "name": "Blacksite Research Annex / lower level 1",
+    "vision_levels": "underground_dirt",
+    "sym": "O",
+    "color": "dark_gray",
+    "see_cost": "full_high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_UP",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_blacksite_1_0_b1",
+    "name": "Blacksite Research Annex / lower level 1",
+    "vision_levels": "underground_dirt",
+    "sym": "O",
+    "color": "dark_gray",
+    "see_cost": "full_high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_UP",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_blacksite_2_0_b1",
+    "name": "Blacksite Research Annex / lower level 1",
+    "vision_levels": "underground_dirt",
+    "sym": "O",
+    "color": "dark_gray",
+    "see_cost": "full_high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_blacksite_0_1_b1",
+    "name": "Blacksite Research Annex / lower level 1",
+    "vision_levels": "underground_dirt",
+    "sym": "O",
+    "color": "dark_gray",
+    "see_cost": "full_high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_blacksite_1_1_b1",
+    "name": "Blacksite Research Annex / lower level 1",
+    "vision_levels": "underground_dirt",
+    "sym": "O",
+    "color": "dark_gray",
+    "see_cost": "full_high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_blacksite_0_0_g",
+    "name": "Blacksite Research Annex",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_blacksite_1_0_g",
+    "name": "Blacksite Research Annex",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_blacksite_2_0_g",
+    "name": "Blacksite Research Annex",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_blacksite_0_1_g",
+    "name": "Blacksite Research Annex",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_blacksite_1_1_g",
+    "name": "Blacksite Research Annex",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_blacksite_2_1_g",
+    "name": "Blacksite Research Annex",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_blacksite_0_2_g",
+    "name": "Blacksite Research Annex",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_blacksite_1_2_g",
+    "name": "Blacksite Research Annex",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_blacksite_2_2_g",
+    "name": "Blacksite Research Annex",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_convoy_0_0_g",
+    "name": "Lost Prototype Convoy",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_convoy_1_0_g",
+    "name": "Lost Prototype Convoy",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_convoy_0_1_g",
+    "name": "Lost Prototype Convoy",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_convoy_1_1_g",
+    "name": "Lost Prototype Convoy",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_biomed_0_0_b1",
+    "name": "Advanced Biomedical Research Center / lower level 1",
+    "vision_levels": "underground_dirt",
+    "sym": "O",
+    "color": "dark_gray",
+    "see_cost": "full_high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_biomed_1_0_b1",
+    "name": "Advanced Biomedical Research Center / lower level 1",
+    "vision_levels": "underground_dirt",
+    "sym": "O",
+    "color": "dark_gray",
+    "see_cost": "full_high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_biomed_0_1_b1",
+    "name": "Advanced Biomedical Research Center / lower level 1",
+    "vision_levels": "underground_dirt",
+    "sym": "O",
+    "color": "dark_gray",
+    "see_cost": "full_high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_biomed_1_1_b1",
+    "name": "Advanced Biomedical Research Center / lower level 1",
+    "vision_levels": "underground_dirt",
+    "sym": "O",
+    "color": "dark_gray",
+    "see_cost": "full_high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_biomed_0_0_g",
+    "name": "Advanced Biomedical Research Center",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_UP",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_biomed_1_0_g",
+    "name": "Advanced Biomedical Research Center",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_UP",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_biomed_0_1_g",
+    "name": "Advanced Biomedical Research Center",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_biomed_1_1_g",
+    "name": "Advanced Biomedical Research Center",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_biomed_0_2_g",
+    "name": "Advanced Biomedical Research Center",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_biomed_1_2_g",
+    "name": "Advanced Biomedical Research Center",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_biomed_0_0_u1",
+    "name": "Advanced Biomedical Research Center / upper level 1",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "dark_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_biomed_1_0_u1",
+    "name": "Advanced Biomedical Research Center / upper level 1",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "dark_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_engineering_0_0_g",
+    "name": "Experimental Engineering Complex",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_HIGH",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_engineering_1_0_g",
+    "name": "Experimental Engineering Complex",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_HIGH",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_engineering_2_0_g",
+    "name": "Experimental Engineering Complex",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_HIGH",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_engineering_0_1_g",
+    "name": "Experimental Engineering Complex",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_engineering_1_1_g",
+    "name": "Experimental Engineering Complex",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_engineering_2_1_g",
+    "name": "Experimental Engineering Complex",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_engineering_0_0_u1",
+    "name": "Experimental Engineering Complex / upper level 1",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "dark_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_HIGH",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_engineering_1_0_u1",
+    "name": "Experimental Engineering Complex / upper level 1",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "dark_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_HIGH",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_engineering_2_0_u1",
+    "name": "Experimental Engineering Complex / upper level 1",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "dark_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_HIGH",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_shelter_0_0_b2",
+    "name": "Executive Survival Shelter / lower level 2",
+    "vision_levels": "underground_dirt",
+    "sym": "O",
+    "color": "dark_gray",
+    "see_cost": "full_high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_LOW",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_shelter_1_0_b2",
+    "name": "Executive Survival Shelter / lower level 2",
+    "vision_levels": "underground_dirt",
+    "sym": "O",
+    "color": "dark_gray",
+    "see_cost": "full_high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_LOW",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_shelter_0_0_b1",
+    "name": "Executive Survival Shelter / lower level 1",
+    "vision_levels": "underground_dirt",
+    "sym": "O",
+    "color": "dark_gray",
+    "see_cost": "full_high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_LOW",
+      "KNOWN_UP",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_shelter_1_0_b1",
+    "name": "Executive Survival Shelter / lower level 1",
+    "vision_levels": "underground_dirt",
+    "sym": "O",
+    "color": "dark_gray",
+    "see_cost": "full_high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_LOW",
+      "KNOWN_UP",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_shelter_0_0_g",
+    "name": "Executive Survival Shelter",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_LOW",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_shelter_1_0_g",
+    "name": "Executive Survival Shelter",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_LOW",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_shelter_0_1_g",
+    "name": "Executive Survival Shelter",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_LOW"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_shelter_1_1_g",
+    "name": "Executive Survival Shelter",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_LOW"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_expo_0_0_g",
+    "name": "Technology Exhibition Center",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_HIGH",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_expo_1_0_g",
+    "name": "Technology Exhibition Center",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_HIGH",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_expo_2_0_g",
+    "name": "Technology Exhibition Center",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_HIGH",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_expo_0_1_g",
+    "name": "Technology Exhibition Center",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_expo_1_1_g",
+    "name": "Technology Exhibition Center",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_expo_2_1_g",
+    "name": "Technology Exhibition Center",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_expo_0_2_g",
+    "name": "Technology Exhibition Center",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_expo_1_2_g",
+    "name": "Technology Exhibition Center",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_expo_2_2_g",
+    "name": "Technology Exhibition Center",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_HIGH"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_expo_0_0_u1",
+    "name": "Technology Exhibition Center / upper level 1",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "dark_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_HIGH",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_expo_1_0_u1",
+    "name": "Technology Exhibition Center / upper level 1",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "dark_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_HIGH",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_expo_2_0_u1",
+    "name": "Technology Exhibition Center / upper level 1",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "dark_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_HIGH",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_testing_0_0_b1",
+    "name": "Remote Prototype Testing Site / lower level 1",
+    "vision_levels": "underground_dirt",
+    "sym": "O",
+    "color": "dark_gray",
+    "see_cost": "full_high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_testing_1_0_b1",
+    "name": "Remote Prototype Testing Site / lower level 1",
+    "vision_levels": "underground_dirt",
+    "sym": "O",
+    "color": "dark_gray",
+    "see_cost": "full_high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_testing_2_0_b1",
+    "name": "Remote Prototype Testing Site / lower level 1",
+    "vision_levels": "underground_dirt",
+    "sym": "O",
+    "color": "dark_gray",
+    "see_cost": "full_high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_testing_0_1_b1",
+    "name": "Remote Prototype Testing Site / lower level 1",
+    "vision_levels": "underground_dirt",
+    "sym": "O",
+    "color": "dark_gray",
+    "see_cost": "full_high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_testing_1_1_b1",
+    "name": "Remote Prototype Testing Site / lower level 1",
+    "vision_levels": "underground_dirt",
+    "sym": "O",
+    "color": "dark_gray",
+    "see_cost": "full_high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_testing_0_0_g",
+    "name": "Remote Prototype Testing Site",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_testing_1_0_g",
+    "name": "Remote Prototype Testing Site",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_testing_2_0_g",
+    "name": "Remote Prototype Testing Site",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_testing_0_1_g",
+    "name": "Remote Prototype Testing Site",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_testing_1_1_g",
+    "name": "Remote Prototype Testing Site",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_testing_2_1_g",
+    "name": "Remote Prototype Testing Site",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_testing_0_2_g",
+    "name": "Remote Prototype Testing Site",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_testing_1_2_g",
+    "name": "Remote Prototype Testing Site",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_testing_2_2_g",
+    "name": "Remote Prototype Testing Site",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME"
+    ]
+  }
+]

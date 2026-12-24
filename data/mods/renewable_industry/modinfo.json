@@ -1,0 +1,13 @@
+[
+  {
+    "type": "MOD_INFO",
+    "id": "everyday_renewable_industry",
+    "name": "Everyday Cataclysm: Renewable Industry",
+    "description": "Slow material recovery, renewable fertilizer, manual oil extraction, rainfall collection and stationary resource handling; rare community recycling depot.",
+    "category": "content",
+    "dependencies": [
+      "dda"
+    ],
+    "version": "1.0.0"
+  }
+]

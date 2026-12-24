@@ -1,0 +1,66 @@
+[
+  {
+    "type": "overmap_special",
+    "id": "ec_ri_recycling_depot",
+    "overmaps": [
+      {
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "overmap": "ec_ri_depot_north"
+      },
+      {
+        "point": [
+          0,
+          0,
+          1
+        ],
+        "overmap": "ec_ri_depot_roof_north"
+      },
+      {
+        "point": [
+          0,
+          -1,
+          0
+        ],
+        "locations": [
+          "land",
+          "road"
+        ]
+      }
+    ],
+    "connections": [
+      {
+        "point": [
+          0,
+          -1,
+          0
+        ],
+        "terrain": "road",
+        "connection": "local_road"
+      }
+    ],
+    "locations": [
+      "land"
+    ],
+    "city_distance": [
+      1,
+      10
+    ],
+    "city_sizes": [
+      3,
+      -1
+    ],
+    "occurrences": [
+      0,
+      1
+    ],
+    "flags": [
+      "CLASSIC",
+      "URBAN",
+      "MAN_MADE"
+    ]
+  }
+]

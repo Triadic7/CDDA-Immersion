@@ -1,0 +1,13 @@
+[
+  {
+    "type": "MOD_INFO",
+    "id": "everyday_modern_homes",
+    "name": "Everyday Cataclysm: Modern Homes",
+    "description": "Four rare original modern residential buildings with matching roofs, ordinary loot, garage, courtyard, and multilevel layouts.",
+    "category": "content",
+    "dependencies": [
+      "dda"
+    ],
+    "version": "1.0.0"
+  }
+]

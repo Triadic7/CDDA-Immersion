@@ -1,0 +1,382 @@
+[
+  {
+    "type": "npc_class",
+    "id": "NC_EC_SS_MEDIC",
+    "name": {
+      "str": "field medic"
+    },
+    "job_description": "I used to work in emergency care.",
+    "common": false,
+    "traits": [
+      {
+        "group": "NPC_starting_traits"
+      },
+      {
+        "group": "Appearance_demographics"
+      }
+    ],
+    "worn_override": "ec_ss_medic_worn",
+    "carry_override": "ec_ss_medic_carry",
+    "weapon_override": "ec_ss_medic_weapon",
+    "proficiencies": [
+      "prof_wound_care",
+      "prof_wound_care_expert",
+      "prof_burn_care"
+    ],
+    "skills": [
+      {
+        "skill": "ALL",
+        "level": 0
+      },
+      {
+        "skill": "firstaid",
+        "level": 5
+      },
+      {
+        "skill": "survival",
+        "level": 2
+      },
+      {
+        "skill": "speech",
+        "level": 2
+      },
+      {
+        "skill": "dodge",
+        "level": 1
+      }
+    ]
+  },
+  {
+    "type": "npc_class",
+    "id": "NC_EC_SS_MECHANIC",
+    "name": {
+      "str": "vehicle mechanic"
+    },
+    "job_description": "I worked in an auto repair shop.",
+    "common": false,
+    "traits": [
+      {
+        "group": "NPC_starting_traits"
+      },
+      {
+        "group": "Appearance_demographics"
+      }
+    ],
+    "worn_override": "ec_ss_mechanic_worn",
+    "carry_override": "ec_ss_mechanic_carry",
+    "weapon_override": "ec_ss_mechanic_weapon",
+    "proficiencies": [
+      "prof_basic_engines",
+      "prof_metalworking"
+    ],
+    "skills": [
+      {
+        "skill": "ALL",
+        "level": 0
+      },
+      {
+        "skill": "mechanics",
+        "level": 5
+      },
+      {
+        "skill": "fabrication",
+        "level": 2
+      },
+      {
+        "skill": "driving",
+        "level": 3
+      },
+      {
+        "skill": "bashing",
+        "level": 2
+      },
+      {
+        "skill": "melee",
+        "level": 1
+      }
+    ]
+  },
+  {
+    "type": "npc_class",
+    "id": "NC_EC_SS_ELECTRICIAN",
+    "name": {
+      "str": "electronics technician"
+    },
+    "job_description": "I repaired electronics and test equipment.",
+    "common": false,
+    "traits": [
+      {
+        "group": "NPC_starting_traits"
+      },
+      {
+        "group": "Appearance_demographics"
+      }
+    ],
+    "worn_override": "ec_ss_electrician_worn",
+    "carry_override": "ec_ss_electrician_carry",
+    "weapon_override": "ec_ss_electrician_weapon",
+    "proficiencies": [
+      "prof_elec_soldering"
+    ],
+    "skills": [
+      {
+        "skill": "ALL",
+        "level": 0
+      },
+      {
+        "skill": "electronics",
+        "level": 5
+      },
+      {
+        "skill": "mechanics",
+        "level": 2
+      },
+      {
+        "skill": "computer",
+        "level": 2
+      },
+      {
+        "skill": "fabrication",
+        "level": 2
+      }
+    ]
+  },
+  {
+    "type": "npc_class",
+    "id": "NC_EC_SS_CARPENTER",
+    "name": {
+      "str": "carpenter"
+    },
+    "job_description": "I framed houses and built furniture.",
+    "common": false,
+    "traits": [
+      {
+        "group": "NPC_starting_traits"
+      },
+      {
+        "group": "Appearance_demographics"
+      }
+    ],
+    "worn_override": "ec_ss_carpenter_worn",
+    "carry_override": "ec_ss_carpenter_carry",
+    "weapon_override": "ec_ss_carpenter_weapon",
+    "proficiencies": [
+      "prof_carpentry_basic"
+    ],
+    "skills": [
+      {
+        "skill": "ALL",
+        "level": 0
+      },
+      {
+        "skill": "fabrication",
+        "level": 5
+      },
+      {
+        "skill": "survival",
+        "level": 2
+      },
+      {
+        "skill": "mechanics",
+        "level": 2
+      },
+      {
+        "skill": "bashing",
+        "level": 2
+      },
+      {
+        "skill": "melee",
+        "level": 1
+      }
+    ]
+  },
+  {
+    "type": "npc_class",
+    "id": "NC_EC_SS_SCOUT",
+    "name": {
+      "str": "trail scout"
+    },
+    "job_description": "I worked as an outdoor guide.",
+    "common": false,
+    "traits": [
+      {
+        "group": "NPC_starting_traits"
+      },
+      {
+        "group": "Appearance_demographics"
+      }
+    ],
+    "worn_override": "ec_ss_scout_worn",
+    "carry_override": "ec_ss_scout_carry",
+    "weapon_override": "ec_ss_scout_weapon",
+    "proficiencies": [
+      "prof_spotting",
+      "prof_fibers"
+    ],
+    "skills": [
+      {
+        "skill": "ALL",
+        "level": 0
+      },
+      {
+        "skill": "survival",
+        "level": 5
+      },
+      {
+        "skill": "dodge",
+        "level": 3
+      },
+      {
+        "skill": "melee",
+        "level": 2
+      },
+      {
+        "skill": "bashing",
+        "level": 1
+      },
+      {
+        "skill": "firstaid",
+        "level": 1
+      }
+    ]
+  },
+  {
+    "type": "npc_class",
+    "id": "NC_EC_SS_FARMER",
+    "name": {
+      "str": "grower"
+    },
+    "job_description": "I grew produce and worked in a greenhouse.",
+    "common": false,
+    "traits": [
+      {
+        "group": "NPC_starting_traits"
+      },
+      {
+        "group": "Appearance_demographics"
+      }
+    ],
+    "worn_override": "ec_ss_farmer_worn",
+    "carry_override": "ec_ss_farmer_carry",
+    "weapon_override": "ec_ss_farmer_weapon",
+    "proficiencies": [
+      "prof_forage_cooking"
+    ],
+    "skills": [
+      {
+        "skill": "ALL",
+        "level": 0
+      },
+      {
+        "skill": "survival",
+        "level": 4
+      },
+      {
+        "skill": "cooking",
+        "level": 2
+      },
+      {
+        "skill": "fabrication",
+        "level": 2
+      },
+      {
+        "skill": "mechanics",
+        "level": 1
+      }
+    ]
+  },
+  {
+    "type": "npc_class",
+    "id": "NC_EC_SS_COOK",
+    "name": {
+      "str": "camp cook"
+    },
+    "job_description": "I worked in a small restaurant kitchen.",
+    "common": false,
+    "traits": [
+      {
+        "group": "NPC_starting_traits"
+      },
+      {
+        "group": "Appearance_demographics"
+      }
+    ],
+    "worn_override": "ec_ss_cook_worn",
+    "carry_override": "ec_ss_cook_carry",
+    "weapon_override": "ec_ss_cook_weapon",
+    "proficiencies": [
+      "prof_food_prep",
+      "prof_preservation",
+      "prof_scav_cooking"
+    ],
+    "skills": [
+      {
+        "skill": "ALL",
+        "level": 0
+      },
+      {
+        "skill": "cooking",
+        "level": 5
+      },
+      {
+        "skill": "survival",
+        "level": 2
+      },
+      {
+        "skill": "firstaid",
+        "level": 1
+      },
+      {
+        "skill": "speech",
+        "level": 2
+      }
+    ]
+  },
+  {
+    "type": "npc_class",
+    "id": "NC_EC_SS_TAILOR",
+    "name": {
+      "str": "clothing repairer"
+    },
+    "job_description": "I altered and repaired clothing.",
+    "common": false,
+    "traits": [
+      {
+        "group": "NPC_starting_traits"
+      },
+      {
+        "group": "Appearance_demographics"
+      }
+    ],
+    "worn_override": "ec_ss_tailor_worn",
+    "carry_override": "ec_ss_tailor_carry",
+    "weapon_override": "ec_ss_tailor_weapon",
+    "proficiencies": [
+      "prof_closures",
+      "prof_elastics",
+      "prof_spinning"
+    ],
+    "skills": [
+      {
+        "skill": "ALL",
+        "level": 0
+      },
+      {
+        "skill": "tailor",
+        "level": 5
+      },
+      {
+        "skill": "fabrication",
+        "level": 2
+      },
+      {
+        "skill": "survival",
+        "level": 2
+      },
+      {
+        "skill": "speech",
+        "level": 1
+      }
+    ]
+  }
+]

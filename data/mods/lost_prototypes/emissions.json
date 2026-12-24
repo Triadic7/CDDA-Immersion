@@ -1,0 +1,10 @@
+[
+  {
+    "type": "emit",
+    "id": "ec_lp_host_mist",
+    "field": "fd_toxic_gas",
+    "qty": 2,
+    "intensity": 1,
+    "chance": 70
+  }
+]

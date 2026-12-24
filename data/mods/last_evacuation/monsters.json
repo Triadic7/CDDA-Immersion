@@ -1,0 +1,50 @@
+[
+  {
+    "type": "MONSTER",
+    "id": "mon_ec_le_quarantined",
+    "copy-from": "mon_zombie",
+    "name": {
+      "str": "quarantined zombie"
+    },
+    "description": "A thin corpse in a torn isolation gown.  Old bruises darken its arms where restraints once held it.",
+    "looks_like": "mon_zombie",
+    "hp": 65,
+    "speed": 85
+  },
+  {
+    "type": "MONSTER",
+    "id": "mon_ec_le_responder",
+    "copy-from": "mon_zombie",
+    "name": {
+      "str": "infected emergency responder"
+    },
+    "description": "A faded reflective jacket hangs from its shoulders.  It lurches toward every sound, one hand outstretched.",
+    "looks_like": "mon_zombie",
+    "hp": 85,
+    "speed": 85
+  },
+  {
+    "type": "MONSTER",
+    "id": "mon_ec_le_medic",
+    "copy-from": "mon_zombie_medical",
+    "name": {
+      "str": "contaminated medic"
+    },
+    "description": "Blood has dried in the seams of its scrubs.  The remains of a mask cling to its jaw.",
+    "looks_like": "mon_zombie_medical",
+    "hp": 80,
+    "speed": 80
+  },
+  {
+    "type": "MONSTER",
+    "id": "mon_ec_le_enforcer",
+    "copy-from": "mon_feral_human_pipe",
+    "name": {
+      "str": "feral camp enforcer"
+    },
+    "description": "A living human in filthy surplus clothing still wears a faded armband.  Its eyes are fixed on you with unnatural hostility.",
+    "looks_like": "mon_feral_human_pipe",
+    "hp": 85,
+    "speed": 95
+  }
+]

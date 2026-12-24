@@ -1,0 +1,418 @@
+[
+  {
+    "type": "overmap_terrain",
+    "id": "ec_hc_camp",
+    "name": "abandoned survivor campsite",
+    "vision_levels": "blends_till_details",
+    "sym": "+",
+    "color": "green",
+    "see_cost": "spaced_high",
+    "flags": [
+      "RISK_LOW"
+    ]
+  },
+  {
+    "type": "overmap_special",
+    "id": "ec_hc_camp",
+    "overmaps": [
+      {
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "overmap": "ec_hc_camp_north"
+      }
+    ],
+    "locations": [
+      "forest"
+    ],
+    "city_distance": [
+      8,
+      -1
+    ],
+    "occurrences": [
+      0,
+      2
+    ],
+    "flags": [
+      "CLASSIC",
+      "MAN_MADE"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_hc_hideout",
+    "name": "ruined scavenger hideout",
+    "vision_levels": "blends_till_details",
+    "sym": "C",
+    "color": "green",
+    "see_cost": "spaced_high",
+    "flags": [
+      "RISK_LOW"
+    ]
+  },
+  {
+    "type": "overmap_special",
+    "id": "ec_hc_hideout",
+    "overmaps": [
+      {
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "overmap": "ec_hc_hideout_north"
+      }
+    ],
+    "locations": [
+      "forest"
+    ],
+    "city_distance": [
+      8,
+      -1
+    ],
+    "occurrences": [
+      0,
+      1
+    ],
+    "flags": [
+      "CLASSIC",
+      "MAN_MADE"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_hc_stop",
+    "name": "evacuee supply stop",
+    "vision_levels": "blends_till_details",
+    "sym": "+",
+    "color": "light_gray",
+    "see_cost": "spaced_high",
+    "flags": [
+      "RISK_LOW"
+    ]
+  },
+  {
+    "type": "overmap_special",
+    "id": "ec_hc_stop",
+    "overmaps": [
+      {
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "overmap": "ec_hc_stop_north"
+      },
+      {
+        "point": [
+          0,
+          -1,
+          0
+        ],
+        "locations": [
+          "land",
+          "road"
+        ]
+      }
+    ],
+    "locations": [
+      "field"
+    ],
+    "city_distance": [
+      8,
+      -1
+    ],
+    "occurrences": [
+      0,
+      1
+    ],
+    "flags": [
+      "CLASSIC",
+      "MAN_MADE"
+    ],
+    "connections": [
+      {
+        "point": [
+          0,
+          -1,
+          0
+        ],
+        "terrain": "road",
+        "connection": "local_road",
+        "from": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": [
+      "ec_hc_camp"
+    ],
+    "weight": 1000,
+    "object": {
+      "fill_ter": "t_grass",
+      "rows": [
+        "........................",
+        "...t....................",
+        ".....................b..",
+        ".t......................",
+        "....................t...",
+        ".....dddddddddddddd.....",
+        ".....dddddddddddddd.....",
+        ".....dddddddddddddd...b.",
+        ".....dddddddddddddd.....",
+        ".....dddddddddddddd.....",
+        ".....dddddddddddddd.....",
+        ".....dddddddddddddd.....",
+        ".....ddddddFddddddd.....",
+        ".t...dddddBdddddddd.....",
+        ".....dddddddddddddd.....",
+        ".....ddddddddddCddd.....",
+        ".....dddSdddddddddd.....",
+        ".....dddddddddddddd...b.",
+        ".....dddddddddddddd.....",
+        "........................",
+        "..t.....................",
+        ".....................t..",
+        "....t...................",
+        "........................"
+      ],
+      "terrain": {
+        ".": "t_grass",
+        "d": "t_dirt",
+        "b": "t_underbrush",
+        "t": "t_tree_young",
+        "C": "t_dirt",
+        "S": "t_dirt",
+        "B": "t_dirt",
+        "F": "t_dirt"
+      },
+      "furniture": {
+        "C": "f_crate_o",
+        "S": "f_sign",
+        "B": "f_bench",
+        "F": "f_firering"
+      },
+      "place_loot": [
+        {
+          "group": "ec_hc_forest",
+          "x": 15,
+          "y": 15
+        }
+      ],
+      "place_signs": [
+        {
+          "signage": "If we have to move again, leave the spare bag for whoever comes next.",
+          "x": 8,
+          "y": 16
+        }
+      ],
+      "place_monsters": [
+        {
+          "monster": "GROUP_ZOMBIE",
+          "x": [
+            3,
+            20
+          ],
+          "y": [
+            3,
+            20
+          ],
+          "chance": 35,
+          "repeat": [
+            1,
+            2
+          ]
+        }
+      ],
+      "place_nested": [
+        {
+          "chunks": [
+            "tent_3x3_S"
+          ],
+          "x": 6,
+          "y": 6
+        },
+        {
+          "chunks": [
+            "tent_3x3_S"
+          ],
+          "x": 15,
+          "y": 6
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": [
+      "ec_hc_hideout"
+    ],
+    "weight": 1000,
+    "object": {
+      "fill_ter": "t_grass",
+      "rows": [
+        "........................",
+        "...t....................",
+        ".....................b..",
+        ".t......................",
+        "....................t...",
+        "........................",
+        "........................",
+        "......dddddddddddd....b.",
+        "......ddwwwwwwwwdd......",
+        "......ddwCWWWWWwdd......",
+        "......ddwWWWWWWwdd......",
+        "......ddwWWWWWWwdd......",
+        "......ddwWWWWBWwdd......",
+        ".t....ddwWWWWWWwdd......",
+        "......ddwwwwWwwwdd......",
+        "......dddddddddddS......",
+        "......dddddddddddd......",
+        "......dddddddddddd....b.",
+        "........................",
+        "........................",
+        "..t.....................",
+        ".....................t..",
+        "....t...................",
+        "........................"
+      ],
+      "terrain": {
+        ".": "t_grass",
+        "d": "t_dirt",
+        "b": "t_underbrush",
+        "t": "t_tree_young",
+        "C": "t_dirt",
+        "S": "t_dirt",
+        "B": "t_dirt",
+        "W": "t_floor_noroof",
+        "w": "t_wall_wood_broken"
+      },
+      "furniture": {
+        "C": "f_crate_o",
+        "S": "f_sign",
+        "B": "f_bench"
+      },
+      "place_loot": [
+        {
+          "group": "ec_hc_basement",
+          "x": 9,
+          "y": 9
+        }
+      ],
+      "place_signs": [
+        {
+          "signage": "Roof came down. We are moving on. Check the old crate.",
+          "x": 17,
+          "y": 15
+        }
+      ],
+      "place_monsters": [
+        {
+          "monster": "GROUP_ZOMBIE",
+          "x": [
+            3,
+            20
+          ],
+          "y": [
+            3,
+            20
+          ],
+          "chance": 35,
+          "repeat": [
+            1,
+            2
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": [
+      "ec_hc_stop"
+    ],
+    "weight": 1000,
+    "object": {
+      "fill_ter": "t_grass",
+      "rows": [
+        ".........PPPPPP.........",
+        "...t.....PPPPPP.........",
+        ".........PPPPPP......b..",
+        ".t.......PPPPPP.........",
+        ".........PPPPPP.....t...",
+        ".........PPPPPP.........",
+        ".........PPPPPP.........",
+        ".........PPPPPP.......b.",
+        ".....PPPPPPPPPPPPPP.....",
+        ".....PPPPPPPPPPPPPP.....",
+        ".....PCPPPPPPPPPPPP.....",
+        ".....PPPPPPPPPPPPPP.....",
+        ".....PPPPPPPPPPPPPP.....",
+        ".t...PPPPPPPPPPPPPP.....",
+        ".....PPPPPPPPPPPPPP.....",
+        ".....PPPPPPPPPPPPPP.....",
+        ".....PPBPPPPPPPSPPP.....",
+        ".....PPPPPPPPPPPPPP...b.",
+        ".........PPPPPP.........",
+        "........................",
+        "..t.....................",
+        ".....................t..",
+        "....t...................",
+        "........................"
+      ],
+      "terrain": {
+        ".": "t_grass",
+        "b": "t_underbrush",
+        "t": "t_tree_young",
+        "C": "t_dirt",
+        "S": "t_dirt",
+        "B": "t_dirt",
+        "P": "t_pavement"
+      },
+      "furniture": {
+        "C": "f_crate_o",
+        "S": "f_sign",
+        "B": "f_bench"
+      },
+      "place_loot": [
+        {
+          "group": "ec_hc_road",
+          "x": 6,
+          "y": 10
+        }
+      ],
+      "place_signs": [
+        {
+          "signage": "Water and supplies were left here. Please share.",
+          "x": 15,
+          "y": 16
+        }
+      ],
+      "place_monsters": [
+        {
+          "monster": "GROUP_ZOMBIE",
+          "x": [
+            3,
+            20
+          ],
+          "y": [
+            3,
+            20
+          ],
+          "chance": 60,
+          "repeat": [
+            1,
+            2
+          ]
+        }
+      ]
+    }
+  }
+]

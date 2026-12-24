@@ -1,0 +1,450 @@
+[
+  {
+    "type": "talk_topic",
+    "id": "TALK_EC_SS_MEDIC",
+    "dynamic_line": {
+      "has_no_assigned_mission": "Easy. Are you hurt, or just looking for somewhere to breathe?",
+      "no": "Good to see you again. Any luck with what I asked for?"
+    },
+    "responses": [
+      {
+        "text": "What did you do before all this?",
+        "topic": "TALK_EC_SS_MEDIC_BACKGROUND"
+      },
+      {
+        "text": "How could you help a group of survivors?",
+        "topic": "TALK_EC_SS_MEDIC_WORK"
+      },
+      {
+        "text": "Would you be willing to join me?",
+        "condition": {
+          "not": "has_no_available_mission"
+        },
+        "topic": "TALK_MISSION_LIST"
+      },
+      {
+        "text": "About that job…",
+        "condition": "has_assigned_mission",
+        "topic": "TALK_MISSION_INQUIRE"
+      },
+      {
+        "text": "Stay safe.",
+        "topic": "TALK_DONE"
+      }
+    ]
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_EC_SS_MEDIC_BACKGROUND",
+    "dynamic_line": "I worked ambulance shifts before everything went wrong. I can keep someone stable, but I can’t do miracles without proper supplies.",
+    "responses": [
+      {
+        "text": "I understand.",
+        "topic": "TALK_NONE"
+      }
+    ]
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_EC_SS_MEDIC_WORK",
+    "dynamic_line": "I can help with first aid and teach what I know. If we settle somewhere, a clean treatment space would be a good start.",
+    "responses": [
+      {
+        "text": "That would be useful.",
+        "topic": "TALK_NONE"
+      }
+    ]
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_EC_SS_MECHANIC",
+    "dynamic_line": {
+      "has_no_assigned_mission": "If you came to borrow a car, you’re out of luck. If you came to talk, fine.",
+      "no": "Good to see you again. Any luck with what I asked for?"
+    },
+    "responses": [
+      {
+        "text": "What did you do before all this?",
+        "topic": "TALK_EC_SS_MECHANIC_BACKGROUND"
+      },
+      {
+        "text": "How could you help a group of survivors?",
+        "topic": "TALK_EC_SS_MECHANIC_WORK"
+      },
+      {
+        "text": "Would you be willing to join me?",
+        "condition": {
+          "not": "has_no_available_mission"
+        },
+        "topic": "TALK_MISSION_LIST"
+      },
+      {
+        "text": "About that job…",
+        "condition": "has_assigned_mission",
+        "topic": "TALK_MISSION_INQUIRE"
+      },
+      {
+        "text": "Stay safe.",
+        "topic": "TALK_DONE"
+      }
+    ]
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_EC_SS_MECHANIC_BACKGROUND",
+    "dynamic_line": "I spent twenty years fixing other people’s cars. Never imagined I’d be walking everywhere because I couldn’t find the right wrench.",
+    "responses": [
+      {
+        "text": "I understand.",
+        "topic": "TALK_NONE"
+      }
+    ]
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_EC_SS_MECHANIC_WORK",
+    "dynamic_line": "I understand engines and repairs. You’ll still need tools, components and whatever time the job takes.",
+    "responses": [
+      {
+        "text": "That would be useful.",
+        "topic": "TALK_NONE"
+      }
+    ]
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_EC_SS_ELECTRICIAN",
+    "dynamic_line": {
+      "has_no_assigned_mission": "One moment. I was trying to work out whether this old wire was worth keeping.",
+      "no": "Good to see you again. Any luck with what I asked for?"
+    },
+    "responses": [
+      {
+        "text": "What did you do before all this?",
+        "topic": "TALK_EC_SS_ELECTRICIAN_BACKGROUND"
+      },
+      {
+        "text": "How could you help a group of survivors?",
+        "topic": "TALK_EC_SS_ELECTRICIAN_WORK"
+      },
+      {
+        "text": "Would you be willing to join me?",
+        "condition": {
+          "not": "has_no_available_mission"
+        },
+        "topic": "TALK_MISSION_LIST"
+      },
+      {
+        "text": "About that job…",
+        "condition": "has_assigned_mission",
+        "topic": "TALK_MISSION_INQUIRE"
+      },
+      {
+        "text": "Stay safe.",
+        "topic": "TALK_DONE"
+      }
+    ]
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_EC_SS_ELECTRICIAN_BACKGROUND",
+    "dynamic_line": "I fixed test equipment for a living. The outage was bad enough before we understood what was happening outside.",
+    "responses": [
+      {
+        "text": "I understand.",
+        "topic": "TALK_NONE"
+      }
+    ]
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_EC_SS_ELECTRICIAN_WORK",
+    "dynamic_line": "I know circuits and basic repairs. Working power grids and devices take actual materials and time, though.",
+    "responses": [
+      {
+        "text": "That would be useful.",
+        "topic": "TALK_NONE"
+      }
+    ]
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_EC_SS_CARPENTER",
+    "dynamic_line": {
+      "has_no_assigned_mission": "Mind the doorway. I’ve been checking which parts of this place are likely to hold up.",
+      "no": "Good to see you again. Any luck with what I asked for?"
+    },
+    "responses": [
+      {
+        "text": "What did you do before all this?",
+        "topic": "TALK_EC_SS_CARPENTER_BACKGROUND"
+      },
+      {
+        "text": "How could you help a group of survivors?",
+        "topic": "TALK_EC_SS_CARPENTER_WORK"
+      },
+      {
+        "text": "Would you be willing to join me?",
+        "condition": {
+          "not": "has_no_available_mission"
+        },
+        "topic": "TALK_MISSION_LIST"
+      },
+      {
+        "text": "About that job…",
+        "condition": "has_assigned_mission",
+        "topic": "TALK_MISSION_INQUIRE"
+      },
+      {
+        "text": "Stay safe.",
+        "topic": "TALK_DONE"
+      }
+    ]
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_EC_SS_CARPENTER_BACKGROUND",
+    "dynamic_line": "I framed houses, put up partitions and repaired old decks. There’s a lot of work left if we want to build a life again.",
+    "responses": [
+      {
+        "text": "I understand.",
+        "topic": "TALK_NONE"
+      }
+    ]
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_EC_SS_CARPENTER_WORK",
+    "dynamic_line": "I can help with ordinary construction and fabrication. We need lumber, materials and a safe place to work.",
+    "responses": [
+      {
+        "text": "That would be useful.",
+        "topic": "TALK_NONE"
+      }
+    ]
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_EC_SS_SCOUT",
+    "dynamic_line": {
+      "has_no_assigned_mission": "Quiet for a moment. I thought I heard something out on the trail. Okay, we can talk.",
+      "no": "Good to see you again. Any luck with what I asked for?"
+    },
+    "responses": [
+      {
+        "text": "What did you do before all this?",
+        "topic": "TALK_EC_SS_SCOUT_BACKGROUND"
+      },
+      {
+        "text": "How could you help a group of survivors?",
+        "topic": "TALK_EC_SS_SCOUT_WORK"
+      },
+      {
+        "text": "Would you be willing to join me?",
+        "condition": {
+          "not": "has_no_available_mission"
+        },
+        "topic": "TALK_MISSION_LIST"
+      },
+      {
+        "text": "About that job…",
+        "condition": "has_assigned_mission",
+        "topic": "TALK_MISSION_INQUIRE"
+      },
+      {
+        "text": "Stay safe.",
+        "topic": "TALK_DONE"
+      }
+    ]
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_EC_SS_SCOUT_BACKGROUND",
+    "dynamic_line": "I led hiking trips before the roads filled up. Keeping your eyes open and knowing when to turn back matters more than bravery.",
+    "responses": [
+      {
+        "text": "I understand.",
+        "topic": "TALK_NONE"
+      }
+    ]
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_EC_SS_SCOUT_WORK",
+    "dynamic_line": "I’m good at surviving outdoors and spotting trouble. I can be useful on ordinary expeditions or camp work.",
+    "responses": [
+      {
+        "text": "That would be useful.",
+        "topic": "TALK_NONE"
+      }
+    ]
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_EC_SS_FARMER",
+    "dynamic_line": {
+      "has_no_assigned_mission": "You made it all the way out here? Careful with the garden bed.",
+      "no": "Good to see you again. Any luck with what I asked for?"
+    },
+    "responses": [
+      {
+        "text": "What did you do before all this?",
+        "topic": "TALK_EC_SS_FARMER_BACKGROUND"
+      },
+      {
+        "text": "How could you help a group of survivors?",
+        "topic": "TALK_EC_SS_FARMER_WORK"
+      },
+      {
+        "text": "Would you be willing to join me?",
+        "condition": {
+          "not": "has_no_available_mission"
+        },
+        "topic": "TALK_MISSION_LIST"
+      },
+      {
+        "text": "About that job…",
+        "condition": "has_assigned_mission",
+        "topic": "TALK_MISSION_INQUIRE"
+      },
+      {
+        "text": "Stay safe.",
+        "topic": "TALK_DONE"
+      }
+    ]
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_EC_SS_FARMER_BACKGROUND",
+    "dynamic_line": "I grew vegetables for local markets. This year was supposed to be a good season. I’m trying to start over with what little I saved.",
+    "responses": [
+      {
+        "text": "I understand.",
+        "topic": "TALK_NONE"
+      }
+    ]
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_EC_SS_FARMER_WORK",
+    "dynamic_line": "I know how to work the land, gather food and manage supplies. A farm still needs labor, seeds and time.",
+    "responses": [
+      {
+        "text": "That would be useful.",
+        "topic": "TALK_NONE"
+      }
+    ]
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_EC_SS_COOK",
+    "dynamic_line": {
+      "has_no_assigned_mission": "If you’re wondering what smells like soup, it’s nothing exciting. At least it’s warm.",
+      "no": "Good to see you again. Any luck with what I asked for?"
+    },
+    "responses": [
+      {
+        "text": "What did you do before all this?",
+        "topic": "TALK_EC_SS_COOK_BACKGROUND"
+      },
+      {
+        "text": "How could you help a group of survivors?",
+        "topic": "TALK_EC_SS_COOK_WORK"
+      },
+      {
+        "text": "Would you be willing to join me?",
+        "condition": {
+          "not": "has_no_available_mission"
+        },
+        "topic": "TALK_MISSION_LIST"
+      },
+      {
+        "text": "About that job…",
+        "condition": "has_assigned_mission",
+        "topic": "TALK_MISSION_INQUIRE"
+      },
+      {
+        "text": "Stay safe.",
+        "topic": "TALK_DONE"
+      }
+    ]
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_EC_SS_COOK_BACKGROUND",
+    "dynamic_line": "I ran the prep station at a little restaurant. A hot meal mattered then, and I think it matters even more now.",
+    "responses": [
+      {
+        "text": "I understand.",
+        "topic": "TALK_NONE"
+      }
+    ]
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_EC_SS_COOK_WORK",
+    "dynamic_line": "I can help with cooking and preserving food. I won’t magically produce meals without ingredients or equipment.",
+    "responses": [
+      {
+        "text": "That would be useful.",
+        "topic": "TALK_NONE"
+      }
+    ]
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_EC_SS_TAILOR",
+    "dynamic_line": {
+      "has_no_assigned_mission": "Don’t mind the scraps. Everything looks like spare fabric to me these days.",
+      "no": "Good to see you again. Any luck with what I asked for?"
+    },
+    "responses": [
+      {
+        "text": "What did you do before all this?",
+        "topic": "TALK_EC_SS_TAILOR_BACKGROUND"
+      },
+      {
+        "text": "How could you help a group of survivors?",
+        "topic": "TALK_EC_SS_TAILOR_WORK"
+      },
+      {
+        "text": "Would you be willing to join me?",
+        "condition": {
+          "not": "has_no_available_mission"
+        },
+        "topic": "TALK_MISSION_LIST"
+      },
+      {
+        "text": "About that job…",
+        "condition": "has_assigned_mission",
+        "topic": "TALK_MISSION_INQUIRE"
+      },
+      {
+        "text": "Stay safe.",
+        "topic": "TALK_DONE"
+      }
+    ]
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_EC_SS_TAILOR_BACKGROUND",
+    "dynamic_line": "I used to mend work clothes and uniforms. Now the repairs are getting a little more serious every week.",
+    "responses": [
+      {
+        "text": "I understand.",
+        "topic": "TALK_NONE"
+      }
+    ]
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_EC_SS_TAILOR_WORK",
+    "dynamic_line": "I know tailoring and repairs. If we can get materials together, I can help with ordinary crafting and training.",
+    "responses": [
+      {
+        "text": "That would be useful.",
+        "topic": "TALK_NONE"
+      }
+    ]
+  }
+]

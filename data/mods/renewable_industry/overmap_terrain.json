@@ -1,0 +1,29 @@
+[
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ri_depot",
+    "name": "community recycling depot",
+    "vision_levels": "isolated_building",
+    "sym": "R",
+    "color": "light_gray",
+    "see_cost": "high",
+    "extras": "build",
+    "spawns": {
+      "group": "GROUP_VANILLA",
+      "population": [
+        1,
+        4
+      ],
+      "chance": 75
+    }
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ri_depot_roof",
+    "name": "recycling depot roof",
+    "vision_levels": "roof_or_air",
+    "sym": "R",
+    "color": "light_gray",
+    "see_cost": "none"
+  }
+]

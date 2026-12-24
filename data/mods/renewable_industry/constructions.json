@@ -1,0 +1,301 @@
+[
+  {
+    "type": "construction_group",
+    "id": "ec_ri_build_rainbarrel",
+    "name": "Build rainwater storage drum"
+  },
+  {
+    "type": "construction_group",
+    "id": "ec_ri_build_process_vat",
+    "name": "Build small processing vat"
+  },
+  {
+    "type": "construction_group",
+    "id": "ec_ri_build_fiber_bench",
+    "name": "Build fiber processing bench"
+  },
+  {
+    "type": "construction_group",
+    "id": "ec_ri_build_press_mount",
+    "name": "Build mounted lever press"
+  },
+  {
+    "type": "construction_group",
+    "id": "ec_ri_build_sorting_table",
+    "name": "Build recycling sorting table"
+  },
+  {
+    "type": "construction",
+    "id": "ec_ri_constr_rainbarrel",
+    "group": "ec_ri_build_rainbarrel",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        2
+      ]
+    ],
+    "time": "30 m",
+    "qualities": [
+      [
+        {
+          "id": "DRILL",
+          "level": 1
+        }
+      ],
+      [
+        {
+          "id": "WRENCH",
+          "level": 1
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "30gal_drum",
+          1
+        ]
+      ],
+      [
+        [
+          "water_faucet",
+          1
+        ]
+      ],
+      [
+        [
+          "pipe_fittings",
+          1
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_ec_ri_rainbarrel",
+    "activity_level": "MODERATE_EXERCISE"
+  },
+  {
+    "type": "construction",
+    "id": "ec_ri_constr_process_vat",
+    "group": "ec_ri_build_process_vat",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        2
+      ]
+    ],
+    "time": "40 m",
+    "qualities": [
+      [
+        {
+          "id": "DRILL",
+          "level": 1
+        }
+      ],
+      [
+        {
+          "id": "WRENCH",
+          "level": 1
+        }
+      ],
+      [
+        {
+          "id": "HAMMER",
+          "level": 1
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "metal_tank",
+          1
+        ]
+      ],
+      [
+        [
+          "water_faucet",
+          1
+        ]
+      ],
+      [
+        [
+          "pipe_fittings",
+          1
+        ]
+      ],
+      [
+        [
+          "2x4",
+          2
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_ec_ri_process_vat",
+    "activity_level": "MODERATE_EXERCISE"
+  },
+  {
+    "type": "construction",
+    "id": "ec_ri_constr_fiber_bench",
+    "group": "ec_ri_build_fiber_bench",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        4
+      ]
+    ],
+    "time": "150 m",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "CHISEL_WOOD",
+          "level": 1
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "2x4",
+          12
+        ]
+      ],
+      [
+        [
+          "nail",
+          60
+        ]
+      ],
+      [
+        [
+          "wood_block",
+          4
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_ec_ri_fiber_bench",
+    "activity_level": "MODERATE_EXERCISE"
+  },
+  {
+    "type": "construction",
+    "id": "ec_ri_constr_press_mount",
+    "group": "ec_ri_build_press_mount",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        3
+      ]
+    ],
+    "time": "45 m",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "ec_ri_handpress",
+          1
+        ]
+      ],
+      [
+        [
+          "2x4",
+          4
+        ]
+      ],
+      [
+        [
+          "nail",
+          20
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_ec_ri_press_mount",
+    "activity_level": "MODERATE_EXERCISE"
+  },
+  {
+    "type": "construction",
+    "id": "ec_ri_constr_sorting_table",
+    "group": "ec_ri_build_sorting_table",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        2
+      ]
+    ],
+    "time": "75 m",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "DRILL",
+          "level": 1
+        }
+      ],
+      [
+        {
+          "id": "WRENCH",
+          "level": 1
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "sheet_metal",
+          1
+        ]
+      ],
+      [
+        [
+          "pipe",
+          6
+        ]
+      ],
+      [
+        [
+          "nuts_bolts",
+          20
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_ec_ri_sorting_table",
+    "activity_level": "MODERATE_EXERCISE"
+  }
+]

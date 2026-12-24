@@ -1,0 +1,36 @@
+[
+  {
+    "type": "region_overlay",
+    "regions": [
+      "default"
+    ],
+    "city": {
+      "shops": {
+        "ec_vc_residential_v1": 5,
+        "ec_vc_residential_v2": 5,
+        "ec_vc_residential_v3": 5,
+        "ec_vc_mixed_v1": 4,
+        "ec_vc_mixed_v2": 4,
+        "ec_vc_mixed_v3": 4,
+        "ec_vc_hotel_v1": 3,
+        "ec_vc_hotel_v2": 3,
+        "ec_vc_hotel_v3": 3,
+        "ec_vc_medical_v1": 3,
+        "ec_vc_medical_v2": 3,
+        "ec_vc_medical_v3": 3,
+        "ec_vc_corporate_v1": 3,
+        "ec_vc_corporate_v2": 3,
+        "ec_vc_corporate_v3": 3,
+        "ec_vc_parking_v1": 5,
+        "ec_vc_parking_v2": 5,
+        "ec_vc_parking_v3": 5,
+        "ec_vc_garden_v1": 3,
+        "ec_vc_garden_v2": 3,
+        "ec_vc_garden_v3": 3,
+        "ec_vc_skyscraper_v1": 2,
+        "ec_vc_skyscraper_v2": 2,
+        "ec_vc_skyscraper_v3": 2
+      }
+    }
+  }
+]

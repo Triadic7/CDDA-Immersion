@@ -1,0 +1,207 @@
+[
+  {
+    "type": "item_group",
+    "id": "ec_aq_cargo",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "group": "clothing_male",
+        "prob": 17
+      },
+      {
+        "group": "clothing_female",
+        "prob": 12
+      },
+      {
+        "group": "hardware",
+        "prob": 17
+      },
+      {
+        "group": "cannedfood",
+        "prob": 9
+      },
+      {
+        "group": "office",
+        "prob": 10
+      },
+      {
+        "group": "tools_mechanic",
+        "prob": 8
+      },
+      {
+        "group": "tools_electronics",
+        "prob": 6
+      },
+      {
+        "group": "drugs_heal_simple",
+        "prob": 4
+      },
+      {
+        "group": "boat_equipment",
+        "prob": 5
+      },
+      {
+        "group": "clothing_fancy",
+        "prob": 3
+      },
+      {
+        "item": "ec_aq_diesel",
+        "prob": 1,
+        "count": 1
+      },
+      {
+        "item": "ec_aq_battery",
+        "prob": 1,
+        "count": 1
+      },
+      {
+        "item": "ec_aq_motor",
+        "prob": 1,
+        "count": 1
+      },
+      {
+        "item": "ec_aq_steel_hull",
+        "prob": 2,
+        "count": [
+          1,
+          2
+        ]
+      },
+      {
+        "item": "ec_aq_solar",
+        "prob": 2,
+        "count": 1
+      },
+      {
+        "item": "ec_aq_net",
+        "prob": 2,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_aq_marine_stock",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "group": "boat_equipment",
+        "prob": 35
+      },
+      {
+        "group": "tools_mechanic",
+        "prob": 22
+      },
+      {
+        "item": "ec_aq_aluminum_hull",
+        "prob": 12,
+        "count": [
+          1,
+          2
+        ]
+      },
+      {
+        "item": "ec_aq_steel_hull",
+        "prob": 8,
+        "count": 1
+      },
+      {
+        "item": "ec_aq_net",
+        "prob": 7,
+        "count": 1
+      },
+      {
+        "item": "ec_aq_rod_rack",
+        "prob": 3,
+        "count": 1
+      },
+      {
+        "item": "ec_aq_locker",
+        "prob": 3,
+        "count": 1
+      },
+      {
+        "item": "ec_aq_diving_suit",
+        "prob": 4,
+        "count": 1
+      },
+      {
+        "item": "ec_aq_life_raft",
+        "prob": 4,
+        "count": 1
+      },
+      {
+        "item": "ec_aq_console",
+        "prob": 2,
+        "count": 1
+      },
+      {
+        "item": "ec_aq_filter",
+        "prob": 2,
+        "count": 1
+      },
+      {
+        "item": "ec_aq_bench",
+        "prob": 2,
+        "count": 1
+      },
+      {
+        "item": "ec_aq_bunk",
+        "prob": 2,
+        "count": 1
+      },
+      {
+        "item": "ec_aq_fridge",
+        "prob": 2,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_aq_naval_cargo",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "group": "clothing_navy",
+        "prob": 30
+      },
+      {
+        "group": "hardware",
+        "prob": 20
+      },
+      {
+        "group": "boat_equipment",
+        "prob": 15
+      },
+      {
+        "group": "clothing_military",
+        "prob": 8
+      },
+      {
+        "group": "drugs_heal_simple",
+        "prob": 7
+      },
+      {
+        "item": "ec_aq_diesel",
+        "prob": 2,
+        "count": 1
+      },
+      {
+        "item": "ec_aq_motor",
+        "prob": 2,
+        "count": 1
+      },
+      {
+        "item": "ec_aq_battery",
+        "prob": 3,
+        "count": 1
+      },
+      {
+        "item": "ec_aq_filter",
+        "prob": 3,
+        "count": 1
+      }
+    ]
+  }
+]

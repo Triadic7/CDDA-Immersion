@@ -1,0 +1,13 @@
+[
+  {
+    "type": "MOD_INFO",
+    "id": "everyday_mobile_living",
+    "name": "Everyday Cataclysm: Mobile Living",
+    "description": "Craft and install camper sleeping berths, seating, storage, utility counters, a compact galley, lighting, and privacy curtains.",
+    "category": "content",
+    "dependencies": [
+      "dda"
+    ],
+    "version": "1.0.0"
+  }
+]

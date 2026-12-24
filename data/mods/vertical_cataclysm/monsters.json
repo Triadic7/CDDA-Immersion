@@ -1,0 +1,27 @@
+[
+  {
+    "type": "MONSTER",
+    "id": "mon_ec_vc_security",
+    "copy-from": "mon_zombie_cop",
+    "name": {
+      "str": "corporate security zombie"
+    },
+    "description": "A sunken face leers above a ragged corporate security uniform.  Its battered vest bears an unfamiliar logo.",
+    "looks_like": "mon_zombie_cop",
+    "hp": 88,
+    "speed": 80,
+    "death_drops": "default_zombie_death_drops"
+  },
+  {
+    "type": "MONSTER",
+    "id": "mon_ec_vc_caretaker",
+    "copy-from": "mon_feral_human_tool",
+    "name": {
+      "str": "feral building caretaker"
+    },
+    "description": "A gaunt figure in stained maintenance clothes.  Its tool belt clinks as it darts through the dark rooms.",
+    "looks_like": "mon_feral_human_tool",
+    "hp": 78,
+    "speed": 105
+  }
+]

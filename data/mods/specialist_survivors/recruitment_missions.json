@@ -1,0 +1,290 @@
+[
+  {
+    "type": "mission_definition",
+    "id": "MISSION_EC_SS_MEDIC",
+    "name": {
+      "str": "Recruit the field medic"
+    },
+    "description": "Bring three bandages to the field medic to earn their trust and recruit them as a follower. The requested item(s) will be used up on mission completion.",
+    "goal": "MGOAL_FIND_ITEM",
+    "difficulty": 1,
+    "value": 0,
+    "has_generic_rewards": false,
+    "item": "bandages",
+    "count": 3,
+    "origins": [
+      "ORIGIN_SECONDARY"
+    ],
+    "end": {
+      "effect": [
+        "follow",
+        {
+          "npc_first_topic": "TALK_FRIEND"
+        }
+      ]
+    },
+    "dialogue": {
+      "describe": "I need to replace a few things before I move on.",
+      "offer": "I ran out of dressings keeping people on their feet. Bring me three clean bandages, and I’ll know we can look after each other.",
+      "accepted": "I appreciate it. Come back when you have three bandages.",
+      "rejected": "No hard feelings. I’ll be here for now.",
+      "advice": "Try first-aid cabinets, pharmacies or crafting clean bandages.",
+      "inquire": "Did you manage to find three bandages?",
+      "success": "Thank you. Nobody should have to do this alone. I’ll come with you.",
+      "success_lie": "I’ll need to see the supplies first.",
+      "failure": "Things don’t always go to plan. Stay safe."
+    }
+  },
+  {
+    "type": "mission_definition",
+    "id": "MISSION_EC_SS_MECHANIC",
+    "name": {
+      "str": "Recruit the vehicle mechanic"
+    },
+    "description": "Bring an adjustable wrench to the vehicle mechanic to earn their trust and recruit them as a follower. The requested item(s) will be used up on mission completion.",
+    "goal": "MGOAL_FIND_ITEM",
+    "difficulty": 1,
+    "value": 0,
+    "has_generic_rewards": false,
+    "item": "wrench",
+    "count": 1,
+    "origins": [
+      "ORIGIN_SECONDARY"
+    ],
+    "end": {
+      "effect": [
+        "follow",
+        {
+          "npc_first_topic": "TALK_FRIEND"
+        }
+      ]
+    },
+    "dialogue": {
+      "describe": "I need to replace a few things before I move on.",
+      "offer": "My last adjustable wrench vanished with the shop. Find me another one and I’ll join your group.",
+      "accepted": "I appreciate it. Come back when you have an adjustable wrench.",
+      "rejected": "No hard feelings. I’ll be here for now.",
+      "advice": "Hardware stores, garages and mechanic workshops may have one.",
+      "inquire": "Did you manage to find an adjustable wrench?",
+      "success": "Now we’re talking. Let’s find a decent place to work.",
+      "success_lie": "I’ll need to see the supplies first.",
+      "failure": "Things don’t always go to plan. Stay safe."
+    }
+  },
+  {
+    "type": "mission_definition",
+    "id": "MISSION_EC_SS_ELECTRICIAN",
+    "name": {
+      "str": "Recruit the electronics technician"
+    },
+    "description": "Bring a soldering iron to the electronics technician to earn their trust and recruit them as a follower. The requested item(s) will be used up on mission completion.",
+    "goal": "MGOAL_FIND_ITEM",
+    "difficulty": 1,
+    "value": 0,
+    "has_generic_rewards": false,
+    "item": "soldering_iron",
+    "count": 1,
+    "origins": [
+      "ORIGIN_SECONDARY"
+    ],
+    "end": {
+      "effect": [
+        "follow",
+        {
+          "npc_first_topic": "TALK_FRIEND"
+        }
+      ]
+    },
+    "dialogue": {
+      "describe": "I need to replace a few things before I move on.",
+      "offer": "If you can spare a soldering iron, I’d feel a lot better about working with you. I need a way to start making useful repairs again.",
+      "accepted": "I appreciate it. Come back when you have a soldering iron.",
+      "rejected": "No hard feelings. I’ll be here for now.",
+      "advice": "Try electronics shops, household workshops or tool cabinets.",
+      "inquire": "Did you manage to find a soldering iron?",
+      "success": "Good. A steady hand and the right tools can still change a lot.",
+      "success_lie": "I’ll need to see the supplies first.",
+      "failure": "Things don’t always go to plan. Stay safe."
+    }
+  },
+  {
+    "type": "mission_definition",
+    "id": "MISSION_EC_SS_CARPENTER",
+    "name": {
+      "str": "Recruit the carpenter"
+    },
+    "description": "Bring a hammer to the carpenter to earn their trust and recruit them as a follower. The requested item(s) will be used up on mission completion.",
+    "goal": "MGOAL_FIND_ITEM",
+    "difficulty": 1,
+    "value": 0,
+    "has_generic_rewards": false,
+    "item": "hammer",
+    "count": 1,
+    "origins": [
+      "ORIGIN_SECONDARY"
+    ],
+    "end": {
+      "effect": [
+        "follow",
+        {
+          "npc_first_topic": "TALK_FRIEND"
+        }
+      ]
+    },
+    "dialogue": {
+      "describe": "I need to replace a few things before I move on.",
+      "offer": "Bring me a proper hammer. If we can put a toolkit together, I’d rather build somewhere than wait here forever.",
+      "accepted": "I appreciate it. Come back when you have a hammer.",
+      "rejected": "No hard feelings. I’ll be here for now.",
+      "advice": "Look in sheds, garages, construction sites or repair shops.",
+      "inquire": "Did you manage to find a hammer?",
+      "success": "Right. Let’s go build something that will last.",
+      "success_lie": "I’ll need to see the supplies first.",
+      "failure": "Things don’t always go to plan. Stay safe."
+    }
+  },
+  {
+    "type": "mission_definition",
+    "id": "MISSION_EC_SS_SCOUT",
+    "name": {
+      "str": "Recruit the trail scout"
+    },
+    "description": "Bring a pair of binoculars to the trail scout to earn their trust and recruit them as a follower. The requested item(s) will be used up on mission completion.",
+    "goal": "MGOAL_FIND_ITEM",
+    "difficulty": 1,
+    "value": 0,
+    "has_generic_rewards": false,
+    "item": "binoculars",
+    "count": 1,
+    "origins": [
+      "ORIGIN_SECONDARY"
+    ],
+    "end": {
+      "effect": [
+        "follow",
+        {
+          "npc_first_topic": "TALK_FRIEND"
+        }
+      ]
+    },
+    "dialogue": {
+      "describe": "I need to replace a few things before I move on.",
+      "offer": "I lost my binoculars crossing a creek. If you can find a replacement, I’m willing to travel with you.",
+      "accepted": "I appreciate it. Come back when you have a pair of binoculars.",
+      "rejected": "No hard feelings. I’ll be here for now.",
+      "advice": "Outdoor shops, cabins and sporting-goods stores sometimes have binoculars.",
+      "inquire": "Did you manage to find a pair of binoculars?",
+      "success": "Good. We’ll watch each other’s backs, and we’ll know when to retreat.",
+      "success_lie": "I’ll need to see the supplies first.",
+      "failure": "Things don’t always go to plan. Stay safe."
+    }
+  },
+  {
+    "type": "mission_definition",
+    "id": "MISSION_EC_SS_FARMER",
+    "name": {
+      "str": "Recruit the grower"
+    },
+    "description": "Bring a trowel to the grower to earn their trust and recruit them as a follower. The requested item(s) will be used up on mission completion.",
+    "goal": "MGOAL_FIND_ITEM",
+    "difficulty": 1,
+    "value": 0,
+    "has_generic_rewards": false,
+    "item": "g_shovel",
+    "count": 1,
+    "origins": [
+      "ORIGIN_SECONDARY"
+    ],
+    "end": {
+      "effect": [
+        "follow",
+        {
+          "npc_first_topic": "TALK_FRIEND"
+        }
+      ]
+    },
+    "dialogue": {
+      "describe": "I need to replace a few things before I move on.",
+      "offer": "I could use a trowel to start seedlings again. Show me you care about more than the next meal and I’ll come along.",
+      "accepted": "I appreciate it. Come back when you have a trowel.",
+      "rejected": "No hard feelings. I’ll be here for now.",
+      "advice": "Garden sheds, hardware stores and garden centers are good places to look.",
+      "inquire": "Did you manage to find a trowel?",
+      "success": "We can make something grow again. I’m in.",
+      "success_lie": "I’ll need to see the supplies first.",
+      "failure": "Things don’t always go to plan. Stay safe."
+    }
+  },
+  {
+    "type": "mission_definition",
+    "id": "MISSION_EC_SS_COOK",
+    "name": {
+      "str": "Recruit the camp cook"
+    },
+    "description": "Bring a cooking pot to the camp cook to earn their trust and recruit them as a follower. The requested item(s) will be used up on mission completion.",
+    "goal": "MGOAL_FIND_ITEM",
+    "difficulty": 1,
+    "value": 0,
+    "has_generic_rewards": false,
+    "item": "pot",
+    "count": 1,
+    "origins": [
+      "ORIGIN_SECONDARY"
+    ],
+    "end": {
+      "effect": [
+        "follow",
+        {
+          "npc_first_topic": "TALK_FRIEND"
+        }
+      ]
+    },
+    "dialogue": {
+      "describe": "I need to replace a few things before I move on.",
+      "offer": "I need a proper cooking pot, not another dented tin can. Find one and we can start feeding a group.",
+      "accepted": "I appreciate it. Come back when you have a cooking pot.",
+      "rejected": "No hard feelings. I’ll be here for now.",
+      "advice": "Try house kitchens, restaurants and camping supplies.",
+      "inquire": "Did you manage to find a cooking pot?",
+      "success": "Deal. We’ll see what kind of kitchen we can put together.",
+      "success_lie": "I’ll need to see the supplies first.",
+      "failure": "Things don’t always go to plan. Stay safe."
+    }
+  },
+  {
+    "type": "mission_definition",
+    "id": "MISSION_EC_SS_TAILOR",
+    "name": {
+      "str": "Recruit the clothing repairer"
+    },
+    "description": "Bring a sewing kit to the clothing repairer to earn their trust and recruit them as a follower. The requested item(s) will be used up on mission completion.",
+    "goal": "MGOAL_FIND_ITEM",
+    "difficulty": 1,
+    "value": 0,
+    "has_generic_rewards": false,
+    "item": "sewing_kit",
+    "count": 1,
+    "origins": [
+      "ORIGIN_SECONDARY"
+    ],
+    "end": {
+      "effect": [
+        "follow",
+        {
+          "npc_first_topic": "TALK_FRIEND"
+        }
+      ]
+    },
+    "dialogue": {
+      "describe": "I need to replace a few things before I move on.",
+      "offer": "Bring me a sewing kit. I’m running out of ways to keep clothes together, and I’d be glad to join a group that values that.",
+      "accepted": "I appreciate it. Come back when you have a sewing kit.",
+      "rejected": "No hard feelings. I’ll be here for now.",
+      "advice": "Try bedrooms, laundry rooms, fabric stores or household supply cabinets.",
+      "inquire": "Did you manage to find a sewing kit?",
+      "success": "That will do nicely. Let’s get moving before the next storm.",
+      "success_lie": "I’ll need to see the supplies first.",
+      "failure": "Things don’t always go to plan. Stay safe."
+    }
+  }
+]

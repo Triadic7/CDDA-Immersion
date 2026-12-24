@@ -1,0 +1,26 @@
+[
+  {
+    "type": "ammunition_type",
+    "id": "ec_lp_behemoth_feed",
+    "name": "XR-19 Behemoth test charge",
+    "default": "ec_lp_behemoth_charge"
+  },
+  {
+    "type": "ammunition_type",
+    "id": "ec_lp_lancer_feed",
+    "name": "VX-7 Lancer test charge",
+    "default": "ec_lp_lancer_charge"
+  },
+  {
+    "type": "ammunition_type",
+    "id": "ec_lp_thunderhead_feed",
+    "name": "Thunderhead C12 test charge",
+    "default": "ec_lp_thunderhead_charge"
+  },
+  {
+    "type": "ammunition_type",
+    "id": "ec_lp_warden_feed",
+    "name": "Warden S9 test charge",
+    "default": "ec_lp_warden_charge"
+  }
+]

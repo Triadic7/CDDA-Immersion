@@ -1,0 +1,13 @@
+[
+  {
+    "type": "MOD_INFO",
+    "id": "everyday_sensible_crafting",
+    "name": "Everyday Cataclysm: Sensible Crafting",
+    "description": "Practical ingredient alternatives and modest bulk-crafting efficiency. No changes to skills, yields or item statistics.",
+    "category": "rebalance",
+    "dependencies": [
+      "dda"
+    ],
+    "version": "1.0.0"
+  }
+]

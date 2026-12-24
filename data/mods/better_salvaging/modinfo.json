@@ -1,0 +1,13 @@
+[
+  {
+    "type": "MOD_INFO",
+    "id": "everyday_better_salvaging",
+    "name": "Everyday Cataclysm: Better Salvaging",
+    "description": "New disassembly and recycling options for everyday objects with conservative material recovery.",
+    "category": "content",
+    "dependencies": [
+      "dda"
+    ],
+    "version": "1.0.0"
+  }
+]

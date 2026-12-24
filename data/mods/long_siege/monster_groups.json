@@ -1,0 +1,102 @@
+[
+  {
+    "type": "monstergroup",
+    "id": "GROUP_EC_LS_EARLY",
+    "default": "mon_zombie",
+    "monsters": [
+      {
+        "monster": "mon_zombie",
+        "weight": 65
+      },
+      {
+        "monster": "mon_zombie_brainless",
+        "weight": 12
+      },
+      {
+        "monster": "mon_zombie_runner",
+        "weight": 12
+      },
+      {
+        "monster": "mon_zombie_tough",
+        "weight": 11
+      }
+    ]
+  },
+  {
+    "type": "monstergroup",
+    "id": "GROUP_EC_LS_MID",
+    "default": "mon_zombie",
+    "monsters": [
+      {
+        "monster": "mon_zombie",
+        "weight": 43
+      },
+      {
+        "monster": "mon_zombie_runner",
+        "weight": 20
+      },
+      {
+        "monster": "mon_zombie_tough",
+        "weight": 25
+      },
+      {
+        "monster": "mon_zombie_grabber",
+        "weight": 8
+      },
+      {
+        "monster": "mon_zombie_brute",
+        "weight": 4
+      }
+    ]
+  },
+  {
+    "type": "monstergroup",
+    "id": "GROUP_EC_LS_LATE",
+    "default": "mon_zombie",
+    "monsters": [
+      {
+        "monster": "mon_zombie",
+        "weight": 30
+      },
+      {
+        "monster": "mon_zombie_runner",
+        "weight": 20
+      },
+      {
+        "monster": "mon_zombie_tough",
+        "weight": 30
+      },
+      {
+        "monster": "mon_zombie_grabber",
+        "weight": 10
+      },
+      {
+        "monster": "mon_zombie_brute",
+        "weight": 8
+      },
+      {
+        "monster": "mon_zombie_smoker",
+        "weight": 2
+      }
+    ]
+  },
+  {
+    "type": "monstergroup",
+    "id": "GROUP_EC_LS_REFUGEE",
+    "default": "mon_zombie",
+    "monsters": [
+      {
+        "monster": "mon_zombie",
+        "weight": 85
+      },
+      {
+        "monster": "mon_zombie_brainless",
+        "weight": 10
+      },
+      {
+        "monster": "mon_zombie_tough",
+        "weight": 5
+      }
+    ]
+  }
+]

@@ -1,0 +1,118 @@
+[
+  {
+    "type": "mod_tileset",
+    "compatibility": [
+      "UltiCa",
+      "UltimateCataclysm",
+      "Chibi_Ultica",
+      "Chibi Ultica"
+    ],
+    "tiles-new": [
+      {
+        "file": "mod_tileset/zombies.png",
+        "sprite_width": 32,
+        "sprite_height": 64,
+        "sprite_offset_x": 0,
+        "sprite_offset_y": -32,
+        "tiles": [
+          {
+            "id": "mon_ec_zde_heelhook",
+            "fg": 0
+          },
+          {
+            "id": "mon_ec_zde_ravel",
+            "fg": 1
+          },
+          {
+            "id": "mon_ec_zde_ballast",
+            "fg": 2
+          },
+          {
+            "id": "mon_ec_zde_rampart",
+            "fg": 3
+          },
+          {
+            "id": "mon_ec_zde_frostlung",
+            "fg": 4
+          },
+          {
+            "id": "mon_ec_zde_rimehide",
+            "fg": 5
+          },
+          {
+            "id": "mon_ec_zde_pitchgut",
+            "fg": 6
+          },
+          {
+            "id": "mon_ec_zde_grout",
+            "fg": 7
+          },
+          {
+            "id": "mon_ec_zde_scree",
+            "fg": 8
+          },
+          {
+            "id": "mon_ec_zde_lantern",
+            "fg": 9
+          },
+          {
+            "id": "mon_ec_zde_glassbone",
+            "fg": 10
+          },
+          {
+            "id": "mon_ec_zde_rivet",
+            "fg": 11
+          },
+          {
+            "id": "mon_ec_zde_scaldskin",
+            "fg": 12
+          },
+          {
+            "id": "mon_ec_zde_kiln",
+            "fg": 13
+          },
+          {
+            "id": "mon_ec_zde_sanitation",
+            "fg": 14
+          },
+          {
+            "id": "mon_ec_zde_groundskeeper",
+            "fg": 15
+          },
+          {
+            "id": "mon_ec_zde_welder",
+            "fg": 16
+          },
+          {
+            "id": "mon_ec_zde_postal",
+            "fg": 17
+          },
+          {
+            "id": "mon_ec_zde_roadworker",
+            "fg": 18
+          },
+          {
+            "id": "mon_ec_zde_baggage",
+            "fg": 19
+          },
+          {
+            "id": "mon_ec_zde_warehouse",
+            "fg": 20
+          },
+          {
+            "id": "mon_ec_zde_cook",
+            "fg": 21
+          },
+          {
+            "id": "mon_ec_zde_logger",
+            "fg": 22
+          },
+          {
+            "id": "mon_ec_zde_janitor",
+            "fg": 23
+          }
+        ]
+      }
+    ]
+  }
+]

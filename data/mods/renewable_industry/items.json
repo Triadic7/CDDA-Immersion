@@ -1,0 +1,100 @@
+[
+  {
+    "type": "ITEM",
+    "subtypes": [
+      "COMESTIBLE"
+    ],
+    "id": "ec_ri_compost_slurry",
+    "name": {
+      "str_sp": "plant compost slurry"
+    },
+    "description": "A mixture of garden trimmings, bone meal, and water.  Leave it to mature for 60 days, then activate it to obtain fermented fertilizer liquid for processing.  Not edible and does not produce biogas.",
+    "looks_like": "fermentable_fish_mixture",
+    "weight": "500 g",
+    "volume": "500 ml",
+    "phase": "liquid",
+    "color": "brown",
+    "symbol": "~",
+    "container": "jug_plastic",
+    "sealed": false,
+    "comestible_type": "INVALID",
+    "category": "chems",
+    "price": "0 cent",
+    "price_postapoc": "0 cent",
+    "charges": 1,
+    "material": [
+      "veggy"
+    ],
+    "flags": [
+      "NUTRIENT_OVERRIDE",
+      "TRADER_AVOID",
+      "NO_AUTO_CONSUME"
+    ],
+    "fun": -30,
+    "use_action": {
+      "type": "delayed_transform",
+      "target": "fermented_fertilizer_liquid",
+      "transform_age": 5184000,
+      "not_ready_msg": "The plant mixture has not yet matured."
+    }
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [
+      "TOOL"
+    ],
+    "id": "ec_ri_handpress",
+    "name": {
+      "str": "small lever oil press"
+    },
+    "description": "A crude reusable lever press for slow extraction of small amounts of oil from seed or nut paste.  It takes significant effort and cannot match a real screw press.",
+    "looks_like": "oil_press_manual",
+    "material": [
+      "wood",
+      "steel"
+    ],
+    "weight": "12 kg",
+    "volume": "22 L",
+    "longest_side": "85 cm",
+    "symbol": ";",
+    "color": "brown",
+    "category": "tools",
+    "price": "0 cent",
+    "price_postapoc": "1 USD"
+  },
+  {
+    "type": "ITEM",
+    "subtypes": [
+      "TOOL"
+    ],
+    "id": "ec_ri_raincatcher",
+    "name": {
+      "str": "wide framed raincatcher"
+    },
+    "description": "A broad tarp collection frame for stationary bases.  Set it up outdoors and put a suitable container underneath.  It collects precipitation only; water may require treatment.",
+    "looks_like": "tarp_raincatcher",
+    "material": [
+      "wood",
+      "plastic"
+    ],
+    "weight": "10 kg",
+    "volume": "22 L",
+    "longest_side": "110 cm",
+    "symbol": ";",
+    "color": "yellow",
+    "category": "tools",
+    "price": "0 cent",
+    "price_postapoc": "1 USD",
+    "flags": [
+      "SINGLE_USE"
+    ],
+    "use_action": {
+      "type": "place_trap",
+      "allow_under_player": true,
+      "trap": "tr_ec_ri_raincatcher",
+      "moves": 600,
+      "practice": 0,
+      "done_message": "You set up the wide raincatcher."
+    }
+  }
+]

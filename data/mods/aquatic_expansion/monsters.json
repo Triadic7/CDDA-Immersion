@@ -1,0 +1,502 @@
+[
+  {
+    "type": "MONSTER",
+    "id": "ec_aq_waterlogged",
+    "copy-from": "mon_zombie_swimmer",
+    "looks_like": "mon_zombie_swimmer",
+    "name": {
+      "str": "waterlogged zombie"
+    },
+    "description": "Its sodden clothing hangs heavily over gray skin. Webbing has begun to stretch between its fingers.",
+    "upgrades": {
+      "half_life": 180,
+      "into_group": "ec_aq_early_evolution"
+    },
+    "hp": 75,
+    "speed": 85,
+    "melee_dice": 2,
+    "melee_dice_sides": 4,
+    "armor": {
+      "bash": 1
+    },
+    "move_skills": {
+      "swim": 10
+    }
+  },
+  {
+    "type": "MONSTER",
+    "id": "ec_aq_deckhand",
+    "copy-from": "mon_zombie_swimmer",
+    "looks_like": "mon_zombie_swimmer",
+    "name": {
+      "str": "drowned deckhand"
+    },
+    "description": "A moldy flotation vest clings to this corpse. Its fingers curl like hooks as it drags itself along.",
+    "upgrades": {
+      "half_life": 180,
+      "into_group": "ec_aq_early_evolution"
+    },
+    "hp": 90,
+    "speed": 95,
+    "melee_dice": 2,
+    "melee_dice_sides": 5,
+    "armor": {
+      "bash": 2,
+      "cut": 2
+    },
+    "move_skills": {
+      "swim": 10
+    },
+    "special_attacks": [
+      {
+        "id": "grab",
+        "cooldown": 8
+      },
+      {
+        "id": "scratch_humanoid"
+      }
+    ]
+  },
+  {
+    "type": "MONSTER",
+    "id": "ec_aq_barnacle",
+    "copy-from": "mon_zombie_swimmer",
+    "looks_like": "mon_zombie_swimmer",
+    "name": {
+      "str": "barnacle husk"
+    },
+    "description": "Hard papery growths cover its shoulders and chest, scraping against one another as it moves.",
+    "upgrades": {
+      "half_life": 240,
+      "into": "ec_aq_drowned_brute"
+    },
+    "hp": 155,
+    "speed": 75,
+    "melee_dice": 3,
+    "melee_dice_sides": 5,
+    "armor": {
+      "bash": 10,
+      "cut": 13,
+      "bullet": 7
+    },
+    "move_skills": {
+      "swim": 10
+    }
+  },
+  {
+    "type": "MONSTER",
+    "id": "ec_aq_undertow",
+    "copy-from": "mon_zombie_swimmer",
+    "looks_like": "mon_zombie_swimmer",
+    "name": {
+      "str": "undertow"
+    },
+    "description": "The narrow shoulders and impossibly long arms of this slick corpse twitch as if feeling for a current.",
+    "upgrades": {
+      "half_life": 270,
+      "into": "ec_aq_stalker"
+    },
+    "hp": 110,
+    "speed": 125,
+    "melee_dice": 2,
+    "melee_dice_sides": 6,
+    "armor": {
+      "bash": 2,
+      "cut": 3
+    },
+    "move_skills": {
+      "swim": 10
+    },
+    "special_attacks": [
+      {
+        "id": "grab_drag",
+        "cooldown": 12
+      },
+      {
+        "id": "scratch_humanoid"
+      },
+      {
+        "type": "leap",
+        "cooldown": 12,
+        "max_range": 2
+      }
+    ]
+  },
+  {
+    "type": "MONSTER",
+    "id": "ec_aq_crawler",
+    "copy-from": "mon_zombie_swimmer",
+    "looks_like": "mon_zombie_swimmer",
+    "name": {
+      "str": "keel crawler"
+    },
+    "description": "A low, sprawling humanoid with swollen knuckles and a series of finlike ridges along its back.",
+    "upgrades": {
+      "half_life": 240,
+      "into": "ec_aq_stalker"
+    },
+    "hp": 100,
+    "speed": 118,
+    "melee_dice": 2,
+    "melee_dice_sides": 6,
+    "armor": {
+      "bash": 3,
+      "cut": 5
+    },
+    "move_skills": {
+      "swim": 10
+    },
+    "special_attacks": [
+      {
+        "id": "bite_humanoid"
+      },
+      {
+        "type": "leap",
+        "cooldown": 10,
+        "max_range": 2
+      }
+    ]
+  },
+  {
+    "type": "MONSTER",
+    "id": "ec_aq_drowned_brute",
+    "copy-from": "mon_zombie_swimmer",
+    "looks_like": "mon_zombie_swimmer",
+    "name": {
+      "str": "drowned brute"
+    },
+    "description": "Muscles bulge from the seams of a torn sailor’s uniform. Its webbed hands are as wide as dinner plates.",
+    "upgrades": false,
+    "hp": 240,
+    "speed": 95,
+    "melee_dice": 4,
+    "melee_dice_sides": 6,
+    "armor": {
+      "bash": 12,
+      "cut": 10,
+      "bullet": 6
+    },
+    "move_skills": {
+      "swim": 10
+    },
+    "special_attacks": [
+      {
+        "id": "smash",
+        "cooldown": 12
+      },
+      {
+        "id": "grab",
+        "cooldown": 8
+      }
+    ]
+  },
+  {
+    "type": "MONSTER",
+    "id": "ec_aq_stalker",
+    "copy-from": "mon_zombie_swimmer",
+    "looks_like": "mon_zombie_swimmer",
+    "name": {
+      "str": "abyssal stalker"
+    },
+    "description": "A pale, taut shape with elongated limbs and a gaping mouth. Its body folds almost flat before it darts forward.",
+    "upgrades": false,
+    "hp": 155,
+    "speed": 142,
+    "melee_dice": 3,
+    "melee_dice_sides": 6,
+    "armor": {
+      "bash": 3,
+      "cut": 4
+    },
+    "move_skills": {
+      "swim": 10
+    },
+    "dodge": 4,
+    "special_attacks": [
+      {
+        "type": "leap",
+        "cooldown": 8,
+        "max_range": 3
+      },
+      {
+        "id": "stretch_attack",
+        "cooldown": 10,
+        "range": 2
+      }
+    ]
+  },
+  {
+    "type": "MONSTER",
+    "id": "ec_aq_floater",
+    "copy-from": "mon_zombie_swimmer",
+    "looks_like": "mon_zombie_swimmer",
+    "name": {
+      "str": "bloated floater"
+    },
+    "description": "Translucent sacs of discolored gas swell around its shoulders. Each twitch forces a wet hiss from its skin.",
+    "upgrades": false,
+    "hp": 130,
+    "speed": 88,
+    "melee_dice": 2,
+    "melee_dice_sides": 5,
+    "armor": {
+      "bash": 3,
+      "cut": 2
+    },
+    "move_skills": {
+      "swim": 10
+    },
+    "emit_fields": [
+      {
+        "emit_id": "ec_aq_mist",
+        "delay": "8 s"
+      }
+    ]
+  },
+  {
+    "type": "MONSTER",
+    "id": "ec_aq_lamprey",
+    "copy-from": "mon_fish_eel",
+    "looks_like": "mon_fish_eel",
+    "name": {
+      "str": "mutated lamprey"
+    },
+    "description": "A long, mottled creature with a circular mouth ringed by rasping teeth.",
+    "upgrades": false,
+    "hp": 28,
+    "speed": 120,
+    "volume": "5 L",
+    "weight": "4 kg",
+    "aggression": 100,
+    "morale": 100,
+    "melee_skill": 5,
+    "melee_dice": 2,
+    "melee_dice_sides": 5,
+    "fear_triggers": [],
+    "flags": [
+      "SEES",
+      "SMELLS",
+      "AQUATIC",
+      "WATER_CAMOUFLAGE"
+    ],
+    "default_faction": "zombie_aquatic"
+  },
+  {
+    "type": "MONSTER",
+    "name": {
+      "str": "armored snapping turtle"
+    },
+    "description": "Thick ridges of bone rise along the shell of this unusually large snapping turtle. Its neck stretches outward with alarming speed.",
+    "copy-from": "mon_turtle_abstract",
+    "default_faction": "turtle_small_predator",
+    "volume": "55 L",
+    "weight": "65 kg",
+    "hp": 90,
+    "aggression": 45,
+    "melee_skill": 3,
+    "melee_dice_sides": 8,
+    "melee_damage": [
+      {
+        "damage_type": "cut",
+        "amount": 3
+      }
+    ],
+    "anger_triggers": [
+      "PLAYER_CLOSE"
+    ],
+    "//": "Similar to the garter snake, we're reaching 80 at maximum estimates, but that is a deeply unserious amount of baby turtles for the game to handle.",
+    "id": "ec_aq_snapper",
+    "looks_like": "mon_turtle_snapping_common",
+    "upgrades": false,
+    "speed": 90,
+    "morale": 70,
+    "armor": {
+      "bash": 10,
+      "cut": 12,
+      "bullet": 5
+    },
+    "melee_dice": 2,
+    "aggro_character": true
+  },
+  {
+    "type": "MONSTER",
+    "id": "ec_aq_razorfin",
+    "copy-from": "mon_fish_eel",
+    "looks_like": "mon_fish_eel",
+    "name": {
+      "str": "razorfin"
+    },
+    "description": "A narrow, angular fish with ragged fin edges. It propels itself in abrupt bursts.",
+    "upgrades": false,
+    "hp": 50,
+    "speed": 160,
+    "volume": "20 L",
+    "weight": "18 kg",
+    "aggression": 100,
+    "morale": 100,
+    "melee_skill": 5,
+    "melee_dice": 2,
+    "melee_dice_sides": 5,
+    "fear_triggers": [],
+    "flags": [
+      "SEES",
+      "SMELLS",
+      "AQUATIC",
+      "WATER_CAMOUFLAGE"
+    ],
+    "default_faction": "zombie_aquatic",
+    "dodge": 4
+  },
+  {
+    "type": "MONSTER",
+    "id": "ec_aq_eel",
+    "copy-from": "mon_fish_eel",
+    "looks_like": "mon_fish_eel",
+    "name": {
+      "str": "mutated freshwater eel"
+    },
+    "description": "A thick sinuous eel with rows of small, needlelike teeth.",
+    "upgrades": false,
+    "hp": 66,
+    "speed": 135,
+    "volume": "30 L",
+    "weight": "28 kg",
+    "aggression": 100,
+    "morale": 100,
+    "melee_skill": 5,
+    "melee_dice": 3,
+    "melee_dice_sides": 5,
+    "fear_triggers": [],
+    "flags": [
+      "SEES",
+      "SMELLS",
+      "AQUATIC",
+      "WATER_CAMOUFLAGE"
+    ],
+    "default_faction": "zombie_aquatic"
+  },
+  {
+    "type": "MONSTER",
+    "name": {
+      "str": "dredger crayfish"
+    },
+    "description": "A dark, heavy-shelled crayfish covered in patches of silt. Its oversized pincers scrape the ground as it advances.",
+    "default_faction": "crayfish",
+    "bodytype": "crab",
+    "species": [
+      "MUTANT"
+    ],
+    "volume": "170 L",
+    "weight": "180 kg",
+    "hp": 150,
+    "speed": 102,
+    "move_skills": {
+      "swim": 10
+    },
+    "material": [
+      "flesh"
+    ],
+    "symbol": "y",
+    "color": "red",
+    "morale": 100,
+    "melee_skill": 5,
+    "melee_dice": 3,
+    "melee_dice_sides": 6,
+    "melee_damage": [
+      {
+        "damage_type": "cut",
+        "amount": 5
+      }
+    ],
+    "grab_strength": 30,
+    "special_attacks": [
+      {
+        "id": "grab"
+      }
+    ],
+    "dodge": 2,
+    "bleed_rate": 85,
+    "harvest": "mutant_shellfish",
+    "weakpoint_sets": [
+      "wps_arthropod"
+    ],
+    "families": [
+      "prof_gross_anatomy",
+      "prof_intro_biology",
+      "prof_physiology",
+      "prof_wp_basic_bug",
+      "prof_wp_nat_armored"
+    ],
+    "dissect": "dissect_crustacean_small",
+    "anger_triggers": [
+      "PLAYER_CLOSE",
+      "HURT"
+    ],
+    "fear_triggers": [
+      "FIRE"
+    ],
+    "upgrades": false,
+    "zombify_into": "mon_meat_cocoon_small",
+    "flags": [
+      "SMELLS",
+      "HEARS",
+      "SEES",
+      "GRABS",
+      "PULP_PRYING",
+      "ARTHROPOD_BLOOD"
+    ],
+    "armor": {
+      "bash": 8,
+      "cut": 15,
+      "bullet": 8
+    },
+    "id": "ec_aq_crayfish",
+    "looks_like": "mon_giant_crayfish",
+    "aggro_character": true
+  },
+  {
+    "type": "MONSTER",
+    "name": {
+      "str": "infested shorebird"
+    },
+    "description": "A coastal bird with ragged plumage, cloudy eyes and small growths along its wings. It rises and dives erratically.",
+    "copy-from": "mon_bird_water_base",
+    "default_faction": "bird_small_waterfowl_predator",
+    "volume": "2467 ml",
+    "weight": "1850 g",
+    "harvest": "bird_small",
+    "hp": 28,
+    "speed": 145,
+    "id": "ec_aq_gull",
+    "looks_like": "mon_cormorant",
+    "upgrades": false,
+    "aggression": 55,
+    "morale": 70,
+    "melee_dice": 1,
+    "melee_dice_sides": 5,
+    "aggro_character": true
+  },
+  {
+    "type": "MONSTER",
+    "id": "ec_aq_leviathan",
+    "copy-from": "mon_ocean_zhark",
+    "looks_like": "mon_ocean_zhark",
+    "name": {
+      "str": "harbor leviathan"
+    },
+    "description": "An immense, angular shape moving beneath the surface. Its ragged fins and jaws seem far too large for any familiar species.",
+    "upgrades": false,
+    "hp": 780,
+    "speed": 155,
+    "weight": "800 kg",
+    "volume": "650 L",
+    "armor": {
+      "bash": 12,
+      "cut": 12,
+      "bullet": 8
+    },
+    "melee_dice": 5,
+    "melee_dice_sides": 7,
+    "dodge": 1
+  }
+]

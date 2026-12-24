@@ -1,0 +1,282 @@
+[
+  {
+    "type": "ITEM",
+    "id": "ec_vee_field_bench_kit",
+    "category": "veh_parts",
+    "name": {
+      "str": "field service workbench kit"
+    },
+    "description": "A compact metal work surface provided with shallow drawers. It offers a usable, modest workbench, not powered tools. Install through the vehicle modification menu.",
+    "looks_like": "workbench",
+    "weight": "26000 g",
+    "volume": "40 L",
+    "material": [
+      "lc_steel",
+      "plastic"
+    ],
+    "symbol": ";",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "100 cent"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_vee_electronics_station_kit",
+    "category": "veh_parts",
+    "name": {
+      "str": "electronics service station kit"
+    },
+    "description": "A component tray and mount for small electronics tools. Install actual appliances separately; draws normal vehicle power. Install through the vehicle modification menu.",
+    "looks_like": "veh_tools_workshop",
+    "weight": "19000 g",
+    "volume": "35 L",
+    "material": [
+      "lc_steel",
+      "plastic"
+    ],
+    "symbol": ";",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "100 cent"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_vee_tailoring_station_kit",
+    "category": "veh_parts",
+    "name": {
+      "str": "mobile tailoring table kit"
+    },
+    "description": "A wide secured table with sewing accessory storage and mounts for compatible textile tools. Install through the vehicle modification menu.",
+    "looks_like": "veh_tools_workshop",
+    "weight": "22000 g",
+    "volume": "50 L",
+    "material": [
+      "lc_steel",
+      "plastic"
+    ],
+    "symbol": ";",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "100 cent"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_vee_medical_cabinet_kit",
+    "category": "veh_parts",
+    "name": {
+      "str": "medical supply cabinet kit"
+    },
+    "description": "A compartmented lockable cabinet for medical supplies. It provides storage, not automatic healing. Install through the vehicle modification menu.",
+    "looks_like": "box_medium_wood",
+    "weight": "20000 g",
+    "volume": "35 L",
+    "material": [
+      "lc_steel",
+      "plastic"
+    ],
+    "symbol": ";",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "100 cent"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_vee_treatment_cot_kit",
+    "category": "veh_parts",
+    "name": {
+      "str": "vehicle treatment cot kit"
+    },
+    "description": "A secured padded treatment cot for resting while parked, with a modest under-cot compartment. Install through the vehicle modification menu.",
+    "looks_like": "mattress",
+    "weight": "18000 g",
+    "volume": "100 L",
+    "material": [
+      "lc_steel",
+      "plastic"
+    ],
+    "symbol": ";",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "100 cent"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_vee_expedition_berth_kit",
+    "category": "veh_parts",
+    "name": {
+      "str": "expedition sleeping berth kit"
+    },
+    "description": "A full mattress fixed to a heavy platform with insulated bedding, intended for sleeping while stationary. Install through the vehicle modification menu.",
+    "looks_like": "mattress",
+    "weight": "30000 g",
+    "volume": "320 L",
+    "material": [
+      "lc_steel",
+      "plastic"
+    ],
+    "symbol": ";",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "100 cent"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_vee_dinette_kit",
+    "category": "veh_parts",
+    "name": {
+      "str": "expedition dinette kit"
+    },
+    "description": "A secured dining and crafting table with a shallow compartment below it. Install through the vehicle modification menu.",
+    "looks_like": "w_table",
+    "weight": "18000 g",
+    "volume": "45 L",
+    "material": [
+      "lc_steel",
+      "plastic"
+    ],
+    "symbol": ";",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "100 cent"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_vee_food_station_kit",
+    "category": "veh_parts",
+    "name": {
+      "str": "preservation preparation station kit"
+    },
+    "description": "A washable preparation counter fitted with a faucet and compatible food-preparation tool mounts. No automatic preservation or water purification. Install through the vehicle modification menu.",
+    "looks_like": "veh_tools_kitchen",
+    "weight": "29000 g",
+    "volume": "55 L",
+    "material": [
+      "lc_steel",
+      "plastic"
+    ],
+    "symbol": ";",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "100 cent"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_vee_wardrobe_kit",
+    "category": "veh_parts",
+    "name": {
+      "str": "expedition wardrobe kit"
+    },
+    "description": "A large covered and lockable wardrobe, sacrificing a full vehicle tile for protected storage. Install through the vehicle modification menu.",
+    "looks_like": "box_medium_wood",
+    "weight": "24000 g",
+    "volume": "55 L",
+    "material": [
+      "lc_steel",
+      "plastic"
+    ],
+    "symbol": ";",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "100 cent"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_vee_floor_case_kit",
+    "category": "veh_parts",
+    "name": {
+      "str": "flush utility compartment kit"
+    },
+    "description": "A shallow luggage compartment under a walkable section of floor. Install through the vehicle modification menu.",
+    "looks_like": "cargo_aisle",
+    "weight": "16000 g",
+    "volume": "35 L",
+    "material": [
+      "lc_steel",
+      "plastic"
+    ],
+    "symbol": ";",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "100 cent"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_vee_weather_case_kit",
+    "category": "veh_parts",
+    "name": {
+      "str": "weatherproof equipment locker kit"
+    },
+    "description": "An outdoor equipment locker with weather-resistant seals. Smaller than a standard trunk but rugged. Install through the vehicle modification menu.",
+    "looks_like": "box_medium_wood",
+    "weight": "24000 g",
+    "volume": "60 L",
+    "material": [
+      "lc_steel",
+      "plastic"
+    ],
+    "symbol": ";",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "100 cent"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_vee_site_light_kit",
+    "category": "veh_parts",
+    "name": {
+      "str": "campsite work light kit"
+    },
+    "description": "A modest exterior directional lamp using standard vehicle light controls and battery power. Install through the vehicle modification menu.",
+    "looks_like": "floodlight",
+    "weight": "1700 g",
+    "volume": "4 L",
+    "material": [
+      "lc_steel",
+      "plastic"
+    ],
+    "symbol": ";",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "100 cent"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_vee_cabin_light_kit",
+    "category": "veh_parts",
+    "name": {
+      "str": "warm cabin light kit"
+    },
+    "description": "A small warm-white interior lamp. It operates through the existing aisle light controls. Install through the vehicle modification menu.",
+    "looks_like": "flashlight",
+    "weight": "400 g",
+    "volume": "1 L",
+    "material": [
+      "lc_steel",
+      "plastic"
+    ],
+    "symbol": ";",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "100 cent"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_vee_roof_solar_kit",
+    "category": "veh_parts",
+    "name": {
+      "str": "low-profile touring solar panel kit"
+    },
+    "description": "A low-profile 40-watt roof solar panel, made from a conventional panel and protective mounts. Not foldable in the vehicle UI. Install through the vehicle modification menu.",
+    "looks_like": "solar_panel",
+    "weight": "12500 g",
+    "volume": "35 L",
+    "material": [
+      "lc_steel",
+      "plastic"
+    ],
+    "symbol": ";",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "100 cent"
+  }
+]

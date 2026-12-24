@@ -1,0 +1,311 @@
+[
+  {
+    "type": "vehicle_part",
+    "id": "ec_vee_field_bench",
+    "copy-from": "workbench",
+    "name": {
+      "str": "field service workbench"
+    },
+    "description": "A compact metal work surface provided with shallow drawers. It offers a usable, modest workbench, not powered tools.",
+    "item": "ec_vee_field_bench_kit",
+    "looks_like": "workbench",
+    "size": "40 L",
+    "workbench": {
+      "multiplier": 1.2,
+      "mass": 250000,
+      "volume": "40 L"
+    },
+    "breaks_into": [
+      {
+        "item": "sheet_metal",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "vehicle_part",
+    "id": "ec_vee_electronics_station",
+    "copy-from": "veh_tools_workshop",
+    "name": {
+      "str": "electronics service station"
+    },
+    "description": "A component tray and mount for small electronics tools. Install actual appliances separately; draws normal vehicle power.",
+    "item": "ec_vee_electronics_station_kit",
+    "looks_like": "veh_tools_workshop",
+    "size": "35 L",
+    "allowed_tools": [
+      "soldering_iron",
+      "small_repairkit",
+      "cordless_drill",
+      "corded_powerdrill"
+    ],
+    "breaks_into": [
+      {
+        "item": "plastic_chunk",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "vehicle_part",
+    "id": "ec_vee_tailoring_station",
+    "copy-from": "veh_tools_workshop",
+    "name": {
+      "str": "mobile tailoring table"
+    },
+    "description": "A wide secured table with sewing accessory storage and mounts for compatible textile tools.",
+    "item": "ec_vee_tailoring_station_kit",
+    "looks_like": "veh_tools_workshop",
+    "size": "50 L",
+    "allowed_tools": [
+      "elec_shears",
+      "electric_spinwheel"
+    ],
+    "breaks_into": [
+      {
+        "item": "wood_panel",
+        "count": 1
+      },
+      {
+        "item": "2x4",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "vehicle_part",
+    "id": "ec_vee_medical_cabinet",
+    "copy-from": "trunk",
+    "name": {
+      "str": "medical supply cabinet"
+    },
+    "description": "A compartmented lockable cabinet for medical supplies. It provides storage, not automatic healing.",
+    "item": "ec_vee_medical_cabinet_kit",
+    "looks_like": "trunk",
+    "size": "160 L",
+    "durability": 180,
+    "breaks_into": [
+      {
+        "item": "sheet_metal",
+        "count": 1
+      },
+      {
+        "item": "plastic_chunk",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "vehicle_part",
+    "id": "ec_vee_treatment_cot",
+    "copy-from": "bed",
+    "name": {
+      "str": "vehicle treatment cot"
+    },
+    "description": "A secured padded treatment cot for resting while parked, with a modest under-cot compartment.",
+    "item": "ec_vee_treatment_cot_kit",
+    "looks_like": "bed",
+    "size": "35 L",
+    "comfort": 4,
+    "durability": 100,
+    "floor_bedding_warmth": 500,
+    "breaks_into": [
+      {
+        "item": "scrap",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "vehicle_part",
+    "id": "ec_vee_expedition_berth",
+    "copy-from": "bed",
+    "name": {
+      "str": "expedition sleeping berth"
+    },
+    "description": "A full mattress fixed to a heavy platform with insulated bedding, intended for sleeping while stationary.",
+    "item": "ec_vee_expedition_berth_kit",
+    "looks_like": "bed",
+    "size": "55 L",
+    "comfort": 5,
+    "durability": 125,
+    "floor_bedding_warmth": 1000,
+    "breaks_into": [
+      {
+        "item": "scrap",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "vehicle_part",
+    "id": "ec_vee_dinette",
+    "copy-from": "veh_table_wood",
+    "name": {
+      "str": "expedition dinette"
+    },
+    "description": "A secured dining and crafting table with a shallow compartment below it.",
+    "item": "ec_vee_dinette_kit",
+    "looks_like": "veh_table_wood",
+    "size": "30 L",
+    "workbench": {
+      "multiplier": 1.1,
+      "mass": 150000,
+      "volume": "30 L"
+    },
+    "breaks_into": [
+      {
+        "item": "wood_panel",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "vehicle_part",
+    "id": "ec_vee_food_station",
+    "copy-from": "veh_tools_kitchen",
+    "name": {
+      "str": "preservation preparation station"
+    },
+    "description": "A washable preparation counter fitted with a faucet and compatible food-preparation tool mounts. No automatic preservation or water purification.",
+    "item": "ec_vee_food_station_kit",
+    "looks_like": "veh_tools_kitchen",
+    "size": "40 L",
+    "allowed_tools": [
+      "pot",
+      "pan",
+      "casserole",
+      "food_processor",
+      "vac_sealer",
+      "water_purifier"
+    ],
+    "breaks_into": [
+      {
+        "item": "sheet_metal",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "vehicle_part",
+    "id": "ec_vee_wardrobe",
+    "copy-from": "trunk",
+    "name": {
+      "str": "expedition wardrobe"
+    },
+    "description": "A large covered and lockable wardrobe, sacrificing a full vehicle tile for protected storage.",
+    "item": "ec_vee_wardrobe_kit",
+    "looks_like": "trunk",
+    "size": "200 L",
+    "durability": 170,
+    "flags": [
+      "CARGO",
+      "COVERED",
+      "LOCKABLE_CARGO",
+      "OBSTACLE"
+    ],
+    "breaks_into": [
+      {
+        "item": "wood_panel",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "vehicle_part",
+    "id": "ec_vee_floor_case",
+    "copy-from": "trunk_floor",
+    "name": {
+      "str": "flush utility compartment"
+    },
+    "description": "A shallow luggage compartment under a walkable section of floor.",
+    "item": "ec_vee_floor_case_kit",
+    "looks_like": "trunk_floor",
+    "size": "65 L",
+    "durability": 220,
+    "breaks_into": [
+      {
+        "item": "sheet_metal",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "vehicle_part",
+    "id": "ec_vee_weather_case",
+    "copy-from": "trunk",
+    "name": {
+      "str": "weatherproof equipment locker"
+    },
+    "description": "An outdoor equipment locker with weather-resistant seals. Smaller than a standard trunk but rugged.",
+    "item": "ec_vee_weather_case_kit",
+    "looks_like": "trunk",
+    "size": "220 L",
+    "durability": 350,
+    "breaks_into": [
+      {
+        "item": "sheet_metal",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "vehicle_part",
+    "id": "ec_vee_site_light",
+    "copy-from": "directed_floodlight",
+    "name": {
+      "str": "campsite work light"
+    },
+    "description": "A modest exterior directional lamp using standard vehicle light controls and battery power.",
+    "item": "ec_vee_site_light_kit",
+    "looks_like": "directed_floodlight",
+    "epower": "-35 W",
+    "bonus": 4000,
+    "durability": 25,
+    "breaks_into": [
+      {
+        "item": "plastic_chunk",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "vehicle_part",
+    "id": "ec_vee_cabin_light",
+    "copy-from": "aisle_lights",
+    "name": {
+      "str": "warm cabin light"
+    },
+    "description": "A small warm-white interior lamp. It operates through the existing aisle light controls.",
+    "item": "ec_vee_cabin_light_kit",
+    "looks_like": "aisle_lights",
+    "epower": "-8 W",
+    "bonus": 20,
+    "durability": 20,
+    "breaks_into": [
+      {
+        "item": "plastic_chunk",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "vehicle_part",
+    "id": "ec_vee_roof_solar",
+    "copy-from": "solar_panel",
+    "name": {
+      "str": "low-profile touring solar panel"
+    },
+    "description": "A low-profile 40-watt roof solar panel, made from a conventional panel and protective mounts. Not foldable in the vehicle UI.",
+    "item": "ec_vee_roof_solar_kit",
+    "looks_like": "solar_panel",
+    "epower": "40 W",
+    "durability": 25,
+    "breaks_into": [
+      {
+        "item": "scrap",
+        "count": 1
+      }
+    ]
+  }
+]

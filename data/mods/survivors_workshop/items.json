@@ -1,0 +1,322 @@
+[
+  {
+    "type": "ITEM",
+    "id": "ec_sw_tool_roll",
+    "category": "container",
+    "name": {
+      "str": "canvas tool roll"
+    },
+    "description": "A roll of heavy canvas with four stitched pockets for organizing hand tools.  It closes with a pair of ties.",
+    "looks_like": "bag_canvas",
+    "weight": "220 g",
+    "volume": "450 ml",
+    "longest_side": "40 cm",
+    "price": "0 cent",
+    "price_postapoc": "30 cent",
+    "material": [
+      "canvas"
+    ],
+    "symbol": ";",
+    "color": "brown",
+    "pocket_data": [
+      {
+        "pocket_type": "CONTAINER",
+        "max_contains_volume": "750 ml",
+        "max_contains_weight": "2 kg",
+        "max_item_length": "35 cm",
+        "moves": 100,
+        "rigid": false,
+        "description": "A stitched tool sleeve."
+      },
+      {
+        "pocket_type": "CONTAINER",
+        "max_contains_volume": "750 ml",
+        "max_contains_weight": "2 kg",
+        "max_item_length": "35 cm",
+        "moves": 100,
+        "rigid": false,
+        "description": "A stitched tool sleeve."
+      },
+      {
+        "pocket_type": "CONTAINER",
+        "max_contains_volume": "750 ml",
+        "max_contains_weight": "2 kg",
+        "max_item_length": "35 cm",
+        "moves": 100,
+        "rigid": false,
+        "description": "A stitched tool sleeve."
+      },
+      {
+        "pocket_type": "CONTAINER",
+        "max_contains_volume": "750 ml",
+        "max_contains_weight": "2 kg",
+        "max_item_length": "35 cm",
+        "moves": 100,
+        "rigid": false,
+        "description": "A stitched tool sleeve."
+      }
+    ]
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_sw_fastener_box",
+    "category": "container",
+    "name": {
+      "str": "divided fastener box"
+    },
+    "description": "A little wooden box with four compartments for nails, bolts, screws, and other small hardware.",
+    "looks_like": "box_small_wood",
+    "weight": "550 g",
+    "volume": "3 L",
+    "longest_side": "24 cm",
+    "price": "0 cent",
+    "price_postapoc": "30 cent",
+    "material": [
+      "wood"
+    ],
+    "symbol": ";",
+    "color": "brown",
+    "pocket_data": [
+      {
+        "pocket_type": "CONTAINER",
+        "max_contains_volume": "500 ml",
+        "max_contains_weight": "1 kg",
+        "max_item_length": "10 cm",
+        "moves": 80,
+        "rigid": true,
+        "description": "A hardware compartment."
+      },
+      {
+        "pocket_type": "CONTAINER",
+        "max_contains_volume": "500 ml",
+        "max_contains_weight": "1 kg",
+        "max_item_length": "10 cm",
+        "moves": 80,
+        "rigid": true,
+        "description": "A hardware compartment."
+      },
+      {
+        "pocket_type": "CONTAINER",
+        "max_contains_volume": "500 ml",
+        "max_contains_weight": "1 kg",
+        "max_item_length": "10 cm",
+        "moves": 80,
+        "rigid": true,
+        "description": "A hardware compartment."
+      },
+      {
+        "pocket_type": "CONTAINER",
+        "max_contains_volume": "500 ml",
+        "max_contains_weight": "1 kg",
+        "max_item_length": "10 cm",
+        "moves": 80,
+        "rigid": true,
+        "description": "A hardware compartment."
+      }
+    ]
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_sw_parts_tray",
+    "category": "container",
+    "name": {
+      "str": "metal parts tray"
+    },
+    "description": "A shallow metal tray for holding the small components of a repair job.  Its compartments keep loose parts separate.",
+    "looks_like": "toolbox_empty",
+    "weight": "650 g",
+    "volume": "3 L",
+    "longest_side": "30 cm",
+    "price": "0 cent",
+    "price_postapoc": "30 cent",
+    "material": [
+      "lc_steel"
+    ],
+    "symbol": ";",
+    "color": "light_gray",
+    "pocket_data": [
+      {
+        "pocket_type": "CONTAINER",
+        "max_contains_volume": "750 ml",
+        "max_contains_weight": "2 kg",
+        "max_item_length": "20 cm",
+        "moves": 60,
+        "rigid": true,
+        "description": "A shallow parts compartment."
+      },
+      {
+        "pocket_type": "CONTAINER",
+        "max_contains_volume": "750 ml",
+        "max_contains_weight": "2 kg",
+        "max_item_length": "20 cm",
+        "moves": 60,
+        "rigid": true,
+        "description": "A shallow parts compartment."
+      },
+      {
+        "pocket_type": "CONTAINER",
+        "max_contains_volume": "750 ml",
+        "max_contains_weight": "2 kg",
+        "max_item_length": "20 cm",
+        "moves": 60,
+        "rigid": true,
+        "description": "A shallow parts compartment."
+      }
+    ]
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_sw_wood_tote",
+    "category": "container",
+    "name": {
+      "str": "wooden tool tote"
+    },
+    "description": "An open wooden carrier with a carrying handle, for gathering tools and pieces of material around a workshop.",
+    "looks_like": "box_medium_wood",
+    "weight": "4100 g",
+    "volume": "24 L",
+    "longest_side": "60 cm",
+    "price": "0 cent",
+    "price_postapoc": "30 cent",
+    "material": [
+      "wood"
+    ],
+    "symbol": ";",
+    "color": "brown",
+    "pocket_data": [
+      {
+        "pocket_type": "CONTAINER",
+        "max_contains_volume": "20 L",
+        "max_contains_weight": "20 kg",
+        "max_item_length": "55 cm",
+        "moves": 80,
+        "rigid": true
+      }
+    ]
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_sw_long_toolcase",
+    "category": "container",
+    "name": {
+      "str": "long metal toolcase"
+    },
+    "description": "A long, reinforced metal case for saws, pry bars, long wrenches, and other awkward tools.",
+    "looks_like": "toolbox_workshop_empty",
+    "weight": "4600 g",
+    "volume": "18 L",
+    "longest_side": "90 cm",
+    "price": "0 cent",
+    "price_postapoc": "30 cent",
+    "material": [
+      "lc_steel"
+    ],
+    "symbol": ";",
+    "color": "light_gray",
+    "pocket_data": [
+      {
+        "pocket_type": "CONTAINER",
+        "max_contains_volume": "15 L",
+        "max_contains_weight": "20 kg",
+        "max_item_length": "85 cm",
+        "moves": 120,
+        "rigid": true
+      }
+    ]
+  },
+  {
+    "id": "ec_sw_pseudo_carpentry",
+    "type": "ITEM",
+    "subtypes": [
+      "TOOL"
+    ],
+    "copy-from": "fake_item",
+    "name": {
+      "str": "carpentry bench fixtures"
+    },
+    "qualities": [
+      [
+        "SURFACE",
+        3
+      ],
+      [
+        "VISE",
+        1
+      ]
+    ]
+  },
+  {
+    "id": "ec_sw_pseudo_vise",
+    "type": "ITEM",
+    "subtypes": [
+      "TOOL"
+    ],
+    "copy-from": "fake_item",
+    "name": {
+      "str": "mounted bench vise and work surface"
+    },
+    "qualities": [
+      [
+        "SURFACE",
+        3
+      ],
+      [
+        "VISE",
+        3
+      ],
+      [
+        "ANVIL",
+        1
+      ]
+    ]
+  },
+  {
+    "id": "ec_sw_pseudo_precision",
+    "type": "ITEM",
+    "subtypes": [
+      "TOOL"
+    ],
+    "copy-from": "fake_item",
+    "name": {
+      "str": "mounted precision hand tools"
+    },
+    "qualities": [
+      [
+        "SURFACE",
+        2
+      ],
+      [
+        "DRILL",
+        2
+      ],
+      [
+        "FILE",
+        2
+      ],
+      [
+        "GRIND",
+        2
+      ],
+      [
+        "SCREW",
+        1
+      ],
+      [
+        "SCREW_FINE",
+        1
+      ],
+      [
+        "WRENCH",
+        2
+      ],
+      [
+        "WRENCH_FINE",
+        1
+      ],
+      [
+        "VISE",
+        1
+      ]
+    ]
+  }
+]

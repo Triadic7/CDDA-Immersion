@@ -1,0 +1,29 @@
+[
+  {
+    "type": "region_overlay",
+    "regions": [
+      "default"
+    ],
+    "city": {
+      "houses": {
+        "ec_ud_apartments": 45
+      },
+      "shops": {
+        "ec_ud_laundry": 100,
+        "ec_ud_cafe": 100,
+        "ec_ud_thrift": 100,
+        "ec_ud_grocer": 80,
+        "ec_ud_bike": 70,
+        "ec_ud_tailor": 80,
+        "ec_ud_barber": 100,
+        "ec_ud_books": 80,
+        "ec_ud_office": 100,
+        "ec_ud_bakery": 100,
+        "ec_ud_pet": 85,
+        "ec_ud_electronics": 65,
+        "ec_ud_diner": 105,
+        "ec_ud_art": 75
+      }
+    }
+  }
+]

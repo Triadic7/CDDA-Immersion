@@ -1,0 +1,1154 @@
+[
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "ec_scp_survey_marker",
+    "object": {
+      "mapgensize": [
+        1,
+        1
+      ],
+      "rows": [
+        "."
+      ],
+      "terrain": {
+        ".": "t_dirt"
+      },
+      "flags": [
+        "ALLOW_TERRAIN_UNDER_OTHER_DATA"
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "faction_base_ec_scp_infirmary_0",
+    "object": {
+      "place_nested": [
+        {
+          "chunks": [
+            "ec_scp_survey_marker"
+          ],
+          "x": 11,
+          "y": 11
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "faction_base_ec_scp_infirmary_0",
+    "object": {
+      "fill_ter": "t_grass",
+      "faction_owner": [
+        {
+          "id": "your_followers",
+          "x": [
+            0,
+            23
+          ],
+          "y": [
+            0,
+            23
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "ec_scp_infirmary_shell_ground",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        "###D###",
+        "#.....#",
+        "#.....#",
+        "W.....W",
+        "#.....#",
+        "#.....#",
+        "###D###"
+      ],
+      "terrain": {
+        "#": "t_wall_wood",
+        "D": "t_door_c",
+        "W": "t_window_no_curtains",
+        ".": "t_floor"
+      },
+      "flags": [
+        "ALLOW_TERRAIN_UNDER_OTHER_DATA"
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "ec_scp_infirmary_shell_roof",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        "RRRRRRR",
+        "RRRRRRR",
+        "RRRRRRR",
+        "RRRRRRR",
+        "RRRRRRR",
+        "RRRRRRR",
+        "RRRRRRR"
+      ],
+      "terrain": {
+        "R": "t_flat_roof"
+      },
+      "flags": [
+        "ALLOW_TERRAIN_UNDER_OTHER_DATA"
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "ec_scp_infirmary_shell",
+    "object": {
+      "place_nested": [
+        {
+          "chunks": [
+            "ec_scp_infirmary_shell_ground"
+          ],
+          "x": 9,
+          "y": 9
+        },
+        {
+          "chunks": [
+            "ec_scp_infirmary_shell_roof"
+          ],
+          "x": 9,
+          "y": 9,
+          "z": 1
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "ec_scp_infirmary_fitout",
+    "object": {
+      "place_furniture": [
+        {
+          "furn": "f_makeshift_bed",
+          "x": 10,
+          "y": 10
+        },
+        {
+          "furn": "f_makeshift_bed",
+          "x": 14,
+          "y": 10
+        },
+        {
+          "furn": "f_counter",
+          "x": 10,
+          "y": 12
+        },
+        {
+          "furn": "f_cupboard",
+          "x": 14,
+          "y": 12
+        },
+        {
+          "furn": "f_table",
+          "x": 10,
+          "y": 14
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "ec_scp_infirmary_extra",
+    "object": {
+      "place_furniture": [
+        {
+          "furn": "f_makeshift_bed",
+          "x": 14,
+          "y": 14
+        },
+        {
+          "furn": "f_rack_wood",
+          "x": 11,
+          "y": 12
+        },
+        {
+          "furn": "f_cupboard",
+          "x": 13,
+          "y": 12
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "faction_base_ec_scp_textile_0",
+    "object": {
+      "place_nested": [
+        {
+          "chunks": [
+            "ec_scp_survey_marker"
+          ],
+          "x": 11,
+          "y": 11
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "faction_base_ec_scp_textile_0",
+    "object": {
+      "fill_ter": "t_grass",
+      "faction_owner": [
+        {
+          "id": "your_followers",
+          "x": [
+            0,
+            23
+          ],
+          "y": [
+            0,
+            23
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "ec_scp_textile_shell_ground",
+    "object": {
+      "mapgensize": [
+        5,
+        7
+      ],
+      "rows": [
+        "##D##",
+        "#...#",
+        "#...#",
+        "W...W",
+        "#...#",
+        "#...#",
+        "##D##"
+      ],
+      "terrain": {
+        "#": "t_wall_wood",
+        "D": "t_door_c",
+        "W": "t_window_no_curtains",
+        ".": "t_dirtfloor"
+      },
+      "flags": [
+        "ALLOW_TERRAIN_UNDER_OTHER_DATA"
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "ec_scp_textile_shell_roof",
+    "object": {
+      "mapgensize": [
+        5,
+        7
+      ],
+      "rows": [
+        "RRRRR",
+        "RRRRR",
+        "RRRRR",
+        "RRRRR",
+        "RRRRR",
+        "RRRRR",
+        "RRRRR"
+      ],
+      "terrain": {
+        "R": "t_flat_roof"
+      },
+      "flags": [
+        "ALLOW_TERRAIN_UNDER_OTHER_DATA"
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "ec_scp_textile_shell",
+    "object": {
+      "place_nested": [
+        {
+          "chunks": [
+            "ec_scp_textile_shell_ground"
+          ],
+          "x": 10,
+          "y": 9
+        },
+        {
+          "chunks": [
+            "ec_scp_textile_shell_roof"
+          ],
+          "x": 10,
+          "y": 9,
+          "z": 1
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "ec_scp_textile_fitout",
+    "object": {
+      "place_furniture": [
+        {
+          "furn": "f_table",
+          "x": 11,
+          "y": 10
+        },
+        {
+          "furn": "f_rack_wood",
+          "x": 13,
+          "y": 10
+        },
+        {
+          "furn": "f_chair",
+          "x": 11,
+          "y": 12
+        },
+        {
+          "furn": "f_cupboard",
+          "x": 13,
+          "y": 12
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "ec_scp_textile_extra",
+    "object": {
+      "place_furniture": [
+        {
+          "furn": "f_table",
+          "x": 11,
+          "y": 14
+        },
+        {
+          "furn": "f_rack_wood",
+          "x": 13,
+          "y": 14
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "faction_base_ec_scp_repair_0",
+    "object": {
+      "place_nested": [
+        {
+          "chunks": [
+            "ec_scp_survey_marker"
+          ],
+          "x": 11,
+          "y": 11
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "faction_base_ec_scp_repair_0",
+    "object": {
+      "fill_ter": "t_grass",
+      "faction_owner": [
+        {
+          "id": "your_followers",
+          "x": [
+            0,
+            23
+          ],
+          "y": [
+            0,
+            23
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "ec_scp_repair_shell_ground",
+    "object": {
+      "mapgensize": [
+        5,
+        7
+      ],
+      "rows": [
+        "##D##",
+        "#...#",
+        "#...#",
+        "W...W",
+        "#...#",
+        "#...#",
+        "##D##"
+      ],
+      "terrain": {
+        "#": "t_wall_wood",
+        "D": "t_door_c",
+        "W": "t_window_no_curtains",
+        ".": "t_dirtfloor"
+      },
+      "flags": [
+        "ALLOW_TERRAIN_UNDER_OTHER_DATA"
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "ec_scp_repair_shell_roof",
+    "object": {
+      "mapgensize": [
+        5,
+        7
+      ],
+      "rows": [
+        "RRRRR",
+        "RRRRR",
+        "RRRRR",
+        "RRRRR",
+        "RRRRR",
+        "RRRRR",
+        "RRRRR"
+      ],
+      "terrain": {
+        "R": "t_flat_roof"
+      },
+      "flags": [
+        "ALLOW_TERRAIN_UNDER_OTHER_DATA"
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "ec_scp_repair_shell",
+    "object": {
+      "place_nested": [
+        {
+          "chunks": [
+            "ec_scp_repair_shell_ground"
+          ],
+          "x": 10,
+          "y": 9
+        },
+        {
+          "chunks": [
+            "ec_scp_repair_shell_roof"
+          ],
+          "x": 10,
+          "y": 9,
+          "z": 1
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "ec_scp_repair_fitout",
+    "object": {
+      "place_furniture": [
+        {
+          "furn": "f_workbench",
+          "x": 11,
+          "y": 10
+        },
+        {
+          "furn": "f_rack_wood",
+          "x": 13,
+          "y": 10
+        },
+        {
+          "furn": "f_crate_o",
+          "x": 11,
+          "y": 12
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "ec_scp_repair_extra",
+    "object": {
+      "place_furniture": [
+        {
+          "furn": "f_workbench",
+          "x": 13,
+          "y": 12
+        },
+        {
+          "furn": "f_rack_wood",
+          "x": 11,
+          "y": 14
+        },
+        {
+          "furn": "f_crate_o",
+          "x": 13,
+          "y": 14
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "faction_base_ec_scp_preservation_0",
+    "object": {
+      "place_nested": [
+        {
+          "chunks": [
+            "ec_scp_survey_marker"
+          ],
+          "x": 11,
+          "y": 11
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "faction_base_ec_scp_preservation_0",
+    "object": {
+      "fill_ter": "t_grass",
+      "faction_owner": [
+        {
+          "id": "your_followers",
+          "x": [
+            0,
+            23
+          ],
+          "y": [
+            0,
+            23
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "ec_scp_preservation_shell_ground",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        "###D###",
+        "#.....#",
+        "#.....#",
+        "W.....W",
+        "#.....#",
+        "#.....#",
+        "###D###"
+      ],
+      "terrain": {
+        "#": "t_wall_wood",
+        "D": "t_door_c",
+        "W": "t_window_no_curtains",
+        ".": "t_dirtfloor"
+      },
+      "flags": [
+        "ALLOW_TERRAIN_UNDER_OTHER_DATA"
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "ec_scp_preservation_shell_roof",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        "RRRRRRR",
+        "RRRRRRR",
+        "RRRRRRR",
+        "RRRRRRR",
+        "RRRRRRR",
+        "RRRRRRR",
+        "RRRRRRR"
+      ],
+      "terrain": {
+        "R": "t_flat_roof"
+      },
+      "flags": [
+        "ALLOW_TERRAIN_UNDER_OTHER_DATA"
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "ec_scp_preservation_shell",
+    "object": {
+      "place_nested": [
+        {
+          "chunks": [
+            "ec_scp_preservation_shell_ground"
+          ],
+          "x": 9,
+          "y": 9
+        },
+        {
+          "chunks": [
+            "ec_scp_preservation_shell_roof"
+          ],
+          "x": 9,
+          "y": 9,
+          "z": 1
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "ec_scp_preservation_fitout",
+    "object": {
+      "place_furniture": [
+        {
+          "furn": "f_brazier",
+          "x": 10,
+          "y": 10
+        },
+        {
+          "furn": "f_counter",
+          "x": 14,
+          "y": 10
+        },
+        {
+          "furn": "f_cupboard",
+          "x": 10,
+          "y": 12
+        },
+        {
+          "furn": "f_table",
+          "x": 14,
+          "y": 12
+        }
+      ],
+      "place_loot": [
+        {
+          "item": "pot",
+          "x": 14,
+          "y": 10
+        },
+        {
+          "item": "pan",
+          "x": 14,
+          "y": 10
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "ec_scp_preservation_extra",
+    "object": {
+      "place_furniture": [
+        {
+          "furn": "f_smoking_rack",
+          "x": 10,
+          "y": 14
+        },
+        {
+          "furn": "f_smoking_rack",
+          "x": 14,
+          "y": 14
+        },
+        {
+          "furn": "f_rack_wood",
+          "x": 11,
+          "y": 12
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "faction_base_ec_scp_bunkhouse_0",
+    "object": {
+      "place_nested": [
+        {
+          "chunks": [
+            "ec_scp_survey_marker"
+          ],
+          "x": 11,
+          "y": 11
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "faction_base_ec_scp_bunkhouse_0",
+    "object": {
+      "fill_ter": "t_grass",
+      "faction_owner": [
+        {
+          "id": "your_followers",
+          "x": [
+            0,
+            23
+          ],
+          "y": [
+            0,
+            23
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "ec_scp_bunkhouse_shell_ground",
+    "object": {
+      "mapgensize": [
+        7,
+        9
+      ],
+      "rows": [
+        "###D###",
+        "#.....#",
+        "#.....#",
+        "#.....#",
+        "W.....W",
+        "#.....#",
+        "#.....#",
+        "#.....#",
+        "###D###"
+      ],
+      "terrain": {
+        "#": "t_wall_wood",
+        "D": "t_door_c",
+        "W": "t_window_no_curtains",
+        ".": "t_floor"
+      },
+      "flags": [
+        "ALLOW_TERRAIN_UNDER_OTHER_DATA"
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "ec_scp_bunkhouse_shell_roof",
+    "object": {
+      "mapgensize": [
+        7,
+        9
+      ],
+      "rows": [
+        "RRRRRRR",
+        "RRRRRRR",
+        "RRRRRRR",
+        "RRRRRRR",
+        "RRRRRRR",
+        "RRRRRRR",
+        "RRRRRRR",
+        "RRRRRRR",
+        "RRRRRRR"
+      ],
+      "terrain": {
+        "R": "t_flat_roof"
+      },
+      "flags": [
+        "ALLOW_TERRAIN_UNDER_OTHER_DATA"
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "ec_scp_bunkhouse_shell",
+    "object": {
+      "place_nested": [
+        {
+          "chunks": [
+            "ec_scp_bunkhouse_shell_ground"
+          ],
+          "x": 9,
+          "y": 8
+        },
+        {
+          "chunks": [
+            "ec_scp_bunkhouse_shell_roof"
+          ],
+          "x": 9,
+          "y": 8,
+          "z": 1
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "ec_scp_bunkhouse_fitout",
+    "object": {
+      "place_furniture": [
+        {
+          "furn": "f_makeshift_bed",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "furn": "f_makeshift_bed",
+          "x": 10,
+          "y": 11
+        },
+        {
+          "furn": "f_makeshift_bed",
+          "x": 10,
+          "y": 13
+        },
+        {
+          "furn": "f_makeshift_bed",
+          "x": 10,
+          "y": 15
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "ec_scp_bunkhouse_extra",
+    "object": {
+      "place_furniture": [
+        {
+          "furn": "f_makeshift_bed",
+          "x": 14,
+          "y": 9
+        },
+        {
+          "furn": "f_makeshift_bed",
+          "x": 14,
+          "y": 11
+        },
+        {
+          "furn": "f_makeshift_bed",
+          "x": 14,
+          "y": 13
+        },
+        {
+          "furn": "f_makeshift_bed",
+          "x": 14,
+          "y": 15
+        },
+        {
+          "furn": "f_dresser",
+          "x": 11,
+          "y": 10
+        },
+        {
+          "furn": "f_dresser",
+          "x": 13,
+          "y": 10
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "faction_base_ec_scp_storehouse_0",
+    "object": {
+      "place_nested": [
+        {
+          "chunks": [
+            "ec_scp_survey_marker"
+          ],
+          "x": 11,
+          "y": 11
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "faction_base_ec_scp_storehouse_0",
+    "object": {
+      "fill_ter": "t_grass",
+      "faction_owner": [
+        {
+          "id": "your_followers",
+          "x": [
+            0,
+            23
+          ],
+          "y": [
+            0,
+            23
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "ec_scp_storehouse_shell_ground",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        "###D###",
+        "#.....#",
+        "#.....#",
+        "W.....W",
+        "#.....#",
+        "#.....#",
+        "###D###"
+      ],
+      "terrain": {
+        "#": "t_wall_wood",
+        "D": "t_door_c",
+        "W": "t_window_no_curtains",
+        ".": "t_dirtfloor"
+      },
+      "flags": [
+        "ALLOW_TERRAIN_UNDER_OTHER_DATA"
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "ec_scp_storehouse_shell_roof",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        "RRRRRRR",
+        "RRRRRRR",
+        "RRRRRRR",
+        "RRRRRRR",
+        "RRRRRRR",
+        "RRRRRRR",
+        "RRRRRRR"
+      ],
+      "terrain": {
+        "R": "t_flat_roof"
+      },
+      "flags": [
+        "ALLOW_TERRAIN_UNDER_OTHER_DATA"
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "ec_scp_storehouse_shell",
+    "object": {
+      "place_nested": [
+        {
+          "chunks": [
+            "ec_scp_storehouse_shell_ground"
+          ],
+          "x": 9,
+          "y": 9
+        },
+        {
+          "chunks": [
+            "ec_scp_storehouse_shell_roof"
+          ],
+          "x": 9,
+          "y": 9,
+          "z": 1
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "ec_scp_storehouse_fitout",
+    "object": {
+      "place_furniture": [
+        {
+          "furn": "f_rack_wood",
+          "x": 10,
+          "y": 10
+        },
+        {
+          "furn": "f_rack_wood",
+          "x": 14,
+          "y": 10
+        },
+        {
+          "furn": "f_crate_o",
+          "x": 10,
+          "y": 12
+        },
+        {
+          "furn": "f_crate_o",
+          "x": 14,
+          "y": 12
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "ec_scp_storehouse_extra",
+    "object": {
+      "place_furniture": [
+        {
+          "furn": "f_bookcase",
+          "x": 10,
+          "y": 14
+        },
+        {
+          "furn": "f_table",
+          "x": 14,
+          "y": 14
+        },
+        {
+          "furn": "f_chair",
+          "x": 13,
+          "y": 14
+        },
+        {
+          "furn": "f_chair",
+          "x": 14,
+          "y": 13
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "ec_scp_abandoned_work_camp",
+    "object": {
+      "fill_ter": "t_grass",
+      "rows": [
+        "gggggggggggddggggggggggg",
+        "gggggggggggddggggggggggg",
+        "gggggggggggddggggggggggg",
+        "gggggggggggddggggggggggg",
+        "gggggggggggddggggggggggg",
+        "gggggggggggddggggggggggg",
+        "gggggggggggddggggggggggg",
+        "ggg##D##gggddggg##D##ggg",
+        "ggg#...#gggddggg#...#ggg",
+        "ggg#...#gggddggg#...#ggg",
+        "gggW...WgggddgggW...Wggg",
+        "ggg#...#gggddggg#...#ggg",
+        "ggg#...#gggddggg#...#ggg",
+        "ggg##D##gggddggg##D##ggg",
+        "gggggddddddddddddddggggg",
+        "gggggddddddddddddddggggg",
+        "gggggddddddddddddddggggg",
+        "gggggggggggddggggggggggg",
+        "gggggggggggddggggggggggg",
+        "gggggggggggddggggggggggg",
+        "gggggggggggddggggggggggg",
+        "gggggggggggggggggggggggg",
+        "gggggggggggggggggggggggg",
+        "gggggggggggggggggggggggg"
+      ],
+      "terrain": {
+        "g": "t_grass",
+        "d": "t_dirt",
+        "#": "t_wall_wood",
+        "D": "t_door_c",
+        "W": "t_window_no_curtains",
+        ".": "t_dirtfloor"
+      },
+      "place_furniture": [
+        {
+          "furn": "f_makeshift_bed",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "furn": "f_rack_wood",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "furn": "f_table",
+          "x": 4,
+          "y": 11
+        },
+        {
+          "furn": "f_makeshift_bed",
+          "x": 17,
+          "y": 8
+        },
+        {
+          "furn": "f_rack_wood",
+          "x": 19,
+          "y": 8
+        },
+        {
+          "furn": "f_table",
+          "x": 17,
+          "y": 11
+        }
+      ],
+      "place_loot": [
+        {
+          "item": "2x4",
+          "x": 6,
+          "y": 8,
+          "chance": 35
+        },
+        {
+          "item": "blanket",
+          "x": 4,
+          "y": 8,
+          "chance": 15
+        },
+        {
+          "item": "nail",
+          "x": 19,
+          "y": 8,
+          "chance": 30
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "ec_scp_abandoned_work_camp_roof",
+    "object": {
+      "fill_ter": "t_open_air",
+      "rows": [
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaRRRRRaaaaaaaaRRRRRaaa",
+        "aaaRRRRRaaaaaaaaRRRRRaaa",
+        "aaaRRRRRaaaaaaaaRRRRRaaa",
+        "aaaRRRRRaaaaaaaaRRRRRaaa",
+        "aaaRRRRRaaaaaaaaRRRRRaaa",
+        "aaaRRRRRaaaaaaaaRRRRRaaa",
+        "aaaRRRRRaaaaaaaaRRRRRaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "terrain": {
+        "a": "t_open_air",
+        "R": "t_flat_roof"
+      }
+    }
+  }
+]

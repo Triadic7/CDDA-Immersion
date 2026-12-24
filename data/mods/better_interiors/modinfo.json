@@ -1,0 +1,13 @@
+[
+  {
+    "type": "MOD_INFO",
+    "id": "everyday_better_interiors",
+    "name": "Everyday Cataclysm: Better Interiors",
+    "description": "Renovate floors and walls, install privacy doors, build household furniture and low-power lamps, and discover rare renovated cottages.",
+    "category": "content",
+    "dependencies": [
+      "dda"
+    ],
+    "version": "1.0.0"
+  }
+]

@@ -1,0 +1,16 @@
+[
+  {
+    "type": "region_overlay",
+    "regions": [
+      "default"
+    ],
+    "city": {
+      "houses": {
+        "ec_mh_ranch": 30,
+        "ec_mh_garage": 30,
+        "ec_mh_courtyard": 25,
+        "ec_mh_two_story": 25
+      }
+    }
+  }
+]

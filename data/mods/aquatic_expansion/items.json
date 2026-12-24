@@ -1,0 +1,235 @@
+[
+  {
+    "type": "ITEM",
+    "id": "ec_aq_diesel",
+    "copy-from": "i4_diesel",
+    "looks_like": "i4_diesel",
+    "name": {
+      "str": "marine diesel engine"
+    },
+    "description": "An enclosed marine diesel engine with corrosion-resistant housing. Uses ordinary diesel and vehicle propulsion.",
+    "weight": "155 kg",
+    "volume": "180 L",
+    "subtypes": [
+      "ENGINE"
+    ]
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_aq_motor",
+    "copy-from": "motor",
+    "looks_like": "motor",
+    "name": {
+      "str": "marine electric motor"
+    },
+    "description": "A sealed traction motor salvaged from a marine propulsion system. It still needs a sizable battery bank.",
+    "weight": "55 kg",
+    "volume": "38 L"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_aq_battery",
+    "copy-from": "storage_battery",
+    "looks_like": "storage_battery",
+    "name": {
+      "str": "marine storage battery"
+    },
+    "description": "A marine-rated heavy rechargeable battery with sealed terminals.",
+    "weight": "82 kg",
+    "volume": "30 L",
+    "subtypes": [
+      "MAGAZINE"
+    ]
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_aq_steel_hull",
+    "copy-from": "sheet_metal",
+    "looks_like": "sheet_metal",
+    "name": {
+      "str": "reinforced marine hull"
+    },
+    "description": "A fabricated steel flotation section for a vessel. Heavy, durable and repairable.",
+    "weight": "16 kg",
+    "volume": "25 L"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_aq_aluminum_hull",
+    "copy-from": "aluminum_boat_hull",
+    "looks_like": "aluminum_boat_hull",
+    "name": {
+      "str": "marine aluminum hull"
+    },
+    "description": "A lightweight riveted marine flotation section.",
+    "weight": "3 kg",
+    "volume": "16 L"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_aq_solar",
+    "copy-from": "solar_panel",
+    "looks_like": "solar_panel",
+    "name": {
+      "str": "marine solar module"
+    },
+    "description": "A weather-resistant solar module with rugged mounts. Normal sunlight-dependent power.",
+    "weight": "4 kg",
+    "volume": "16 L"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_aq_fridge",
+    "copy-from": "minifridge",
+    "looks_like": "minifridge",
+    "name": {
+      "str": "shipboard refrigerator"
+    },
+    "description": "A small rugged refrigerator for a vessel, powered by its electrical grid.",
+    "weight": "29 kg",
+    "volume": "195 L",
+    "use_action": []
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_aq_bench",
+    "copy-from": "workbench",
+    "looks_like": "workbench",
+    "name": {
+      "str": "marine service workbench"
+    },
+    "description": "A bolted worktable for onboard repairs.",
+    "weight": "32 kg",
+    "volume": "55 L"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_aq_net",
+    "copy-from": "fishing_rod_professional",
+    "looks_like": "fishing_rod_professional",
+    "name": {
+      "str": "commercial fishing net"
+    },
+    "description": "A bundled heavy fishing net with floats. The game uses the normal fishing action rather than passive net simulation.",
+    "weight": "3 kg",
+    "volume": "6 L",
+    "subtypes": [
+      "TOOL"
+    ]
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_aq_rod_rack",
+    "copy-from": "box_medium_metal",
+    "looks_like": "box_medium_metal",
+    "name": {
+      "str": "marine equipment rack"
+    },
+    "description": "A secured rack for fishing and deck equipment.",
+    "weight": "14 kg",
+    "volume": "35 L",
+    "pocket_data": [
+      {
+        "pocket_type": "CONTAINER",
+        "rigid": true,
+        "max_contains_volume": "30 L",
+        "max_contains_weight": "200 kg",
+        "max_item_length": "50 cm"
+      }
+    ]
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_aq_locker",
+    "copy-from": "box_medium_metal",
+    "looks_like": "box_medium_metal",
+    "name": {
+      "str": "marine cargo locker"
+    },
+    "description": "A sealed cargo locker that sacrifices a tile for storage.",
+    "weight": "25 kg",
+    "volume": "50 L",
+    "pocket_data": [
+      {
+        "pocket_type": "CONTAINER",
+        "rigid": true,
+        "max_contains_volume": "45 L",
+        "max_contains_weight": "200 kg",
+        "max_item_length": "50 cm"
+      }
+    ]
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_aq_bunk",
+    "copy-from": "mattress",
+    "looks_like": "mattress",
+    "name": {
+      "str": "shipboard bunk"
+    },
+    "description": "A secured bunk for sleeping on a stationary vessel.",
+    "weight": "24 kg",
+    "volume": "150 L"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_aq_console",
+    "copy-from": "weather_reader",
+    "looks_like": "weather_reader",
+    "name": {
+      "str": "marine navigation console"
+    },
+    "description": "A rugged weather and barometric instrument. Uses the existing weather readout; no radar, sonar or chart overlay.",
+    "weight": "3 kg",
+    "volume": "6 L",
+    "subtypes": [
+      "TOOL"
+    ]
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_aq_diving_suit",
+    "copy-from": "wetsuit_thick",
+    "looks_like": "wetsuit_thick",
+    "name": {
+      "str": "commercial diving suit"
+    },
+    "description": "A thick commercial diving suit. A separate mask and breathing apparatus are still needed.",
+    "weight": "3 kg",
+    "volume": "8 L",
+    "warmth": 45,
+    "subtypes": [
+      "ARMOR"
+    ]
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_aq_life_raft",
+    "copy-from": "folded_inflatable_boat",
+    "looks_like": "folded_inflatable_boat",
+    "name": {
+      "str": "packed emergency life raft"
+    },
+    "description": "A compact emergency inflatable boat package. Use the ordinary unfolding action.",
+    "weight": "32 kg",
+    "volume": "9 L",
+    "subtypes": [
+      "TOOL"
+    ]
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_aq_filter",
+    "copy-from": "water_purifier",
+    "looks_like": "water_purifier",
+    "name": {
+      "str": "marine water filtration unit"
+    },
+    "description": "A rugged vessel-mounted purification unit. Uses normal native water-purification mechanics, not automatic desalination.",
+    "weight": "4 kg",
+    "volume": "5 L",
+    "subtypes": [
+      "TOOL"
+    ]
+  }
+]

@@ -1,0 +1,65 @@
+[
+  {
+    "type": "overmap_terrain",
+    "id": "faction_base_ec_scp_infirmary_0",
+    "copy-from": "faction_base_camp_0",
+    "name": "camp infirmary",
+    "color": "light_green"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "faction_base_ec_scp_textile_0",
+    "copy-from": "faction_base_camp_0",
+    "name": "camp textile shop",
+    "color": "light_green"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "faction_base_ec_scp_repair_0",
+    "copy-from": "faction_base_camp_0",
+    "name": "camp repair workshop",
+    "color": "light_green"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "faction_base_ec_scp_preservation_0",
+    "copy-from": "faction_base_camp_0",
+    "name": "camp preservation kitchen",
+    "color": "light_green"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "faction_base_ec_scp_bunkhouse_0",
+    "copy-from": "faction_base_camp_0",
+    "name": "camp bunkhouse",
+    "color": "light_green"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "faction_base_ec_scp_storehouse_0",
+    "copy-from": "faction_base_camp_0",
+    "name": "camp communal storehouse",
+    "color": "light_green"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_scp_abandoned_work_camp",
+    "name": "abandoned survivor work camp",
+    "vision_levels": "isolated_building",
+    "sym": "C",
+    "color": "brown",
+    "see_cost": "high",
+    "flags": [
+      "RISK_LOW"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_scp_abandoned_work_camp_roof",
+    "name": "abandoned work camp roof",
+    "vision_levels": "roof_or_air",
+    "sym": "C",
+    "color": "brown",
+    "see_cost": "none"
+  }
+]

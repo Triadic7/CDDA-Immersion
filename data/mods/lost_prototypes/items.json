@@ -1,0 +1,2259 @@
+[
+  {
+    "type": "ITEM",
+    "id": "ec_lp_substrate",
+    "name": {
+      "str": "prototype salvage substrate"
+    },
+    "description": "A discarded proprietary module salvaged from a pre-Cataclysm prototype program. Its internal composition is undocumented.",
+    "weight": "180 g",
+    "volume": "150 ml",
+    "material": [
+      "lc_steel",
+      "plastic"
+    ],
+    "symbol": ";",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "2 USD"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_alloy_stock",
+    "name": {
+      "str": "prototype service alloy"
+    },
+    "description": "Compatible sealed service stock for experimental metal housings. Not a complete prototype component.",
+    "weight": "250 g",
+    "volume": "200 ml",
+    "material": [
+      "lc_steel",
+      "plastic"
+    ],
+    "symbol": ";",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "2 USD"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_composite_stock",
+    "name": {
+      "str": "prototype composite patch"
+    },
+    "description": "A proprietary patch insert for protective shells and flexible interfaces.",
+    "weight": "180 g",
+    "volume": "200 ml",
+    "material": [
+      "lc_steel",
+      "plastic"
+    ],
+    "symbol": ";",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "2 USD"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_circuit_stock",
+    "name": {
+      "str": "prototype circuit module"
+    },
+    "description": "A tested service module used by the research programs. It has no useful standalone function.",
+    "weight": "100 g",
+    "volume": "100 ml",
+    "material": [
+      "lc_steel",
+      "plastic"
+    ],
+    "symbol": ";",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "2 USD"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_filter_stock",
+    "name": {
+      "str": "TerraCore filter cartridge"
+    },
+    "description": "A replaceable cartridge used in the prototype filtration maintenance process.",
+    "weight": "130 g",
+    "volume": "200 ml",
+    "material": [
+      "lc_steel",
+      "plastic"
+    ],
+    "symbol": ";",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "2 USD"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_medical_stock",
+    "name": {
+      "str": "sterile prototype consumables"
+    },
+    "description": "Sealed sterile consumables for prototype medical equipment.",
+    "weight": "150 g",
+    "volume": "250 ml",
+    "material": [
+      "lc_steel",
+      "plastic"
+    ],
+    "symbol": ";",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "2 USD"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_service_tool",
+    "name": {
+      "str": "prototype servicing tool"
+    },
+    "description": "A proprietary powered repair station in a transport case. It can repair approved prototype alloy and composite equipment, using matching service stock.",
+    "copy-from": "soldering_iron",
+    "looks_like": "soldering_iron",
+    "subtypes": [
+      "TOOL"
+    ],
+    "weight": "2600 g",
+    "volume": "4 L",
+    "use_action": [
+      {
+        "type": "repair_item",
+        "item_action_type": "repair_metal",
+        "materials": [
+          "ec_lp_service_alloy",
+          "ec_lp_service_composite"
+        ],
+        "skill": "fabrication",
+        "tool_quality": 5,
+        "cost_scaling": 0.12,
+        "move_cost": 2500
+      },
+      {
+        "type": "link_up",
+        "cable_length": 3,
+        "charge_rate": "70 W"
+      }
+    ]
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_behemoth_charge",
+    "name": {
+      "str": "XR-19 Behemoth test charge"
+    },
+    "description": "A sealed fictional test charge from the XR-19 Behemoth program. It is only compatible with its intended prototype.",
+    "subtypes": [
+      "AMMO"
+    ],
+    "weight": "45 g",
+    "volume": "40 ml",
+    "material": [
+      "plastic"
+    ],
+    "symbol": "=",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "3 USD",
+    "ammo_type": "ec_lp_behemoth_feed",
+    "damage": {
+      "damage_type": "bullet",
+      "amount": 58,
+      "armor_penetration": 10
+    },
+    "range": 0,
+    "count": 1,
+    "flags": [
+      "UNRECOVERABLE"
+    ]
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_behemoth",
+    "name": {
+      "str": "XR-19 Behemoth"
+    },
+    "description": "The contract described a heavy experimental platform for use against unusually tough targets. Its substantial bulk and proprietary feed system make everyday use impractical.",
+    "subtypes": [
+      "GUN"
+    ],
+    "looks_like": "modular_ar15",
+    "weight": "8 kg",
+    "volume": "5 L",
+    "material": [
+      "ec_lp_service_alloy"
+    ],
+    "symbol": "(",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "100 USD",
+    "skill": "rifle",
+    "ammo": [
+      "ec_lp_behemoth_feed"
+    ],
+    "range": 12,
+    "ranged_damage": {
+      "damage_type": "bullet",
+      "amount": 0
+    },
+    "dispersion": 330,
+    "loudness": 140,
+    "durability": 7,
+    "clip_size": 5,
+    "reload": 600,
+    "pocket_data": [
+      {
+        "pocket_type": "MAGAZINE",
+        "ammo_restriction": {
+          "ec_lp_behemoth_feed": 5
+        }
+      }
+    ],
+    "modes": [
+      [
+        "DEFAULT",
+        "semi-auto",
+        1
+      ]
+    ],
+    "melee_damage": {
+      "bash": 9
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_lancer_charge",
+    "name": {
+      "str": "VX-7 Lancer test charge"
+    },
+    "description": "A sealed fictional test charge from the VX-7 Lancer program. It is only compatible with its intended prototype.",
+    "subtypes": [
+      "AMMO"
+    ],
+    "weight": "45 g",
+    "volume": "40 ml",
+    "material": [
+      "plastic"
+    ],
+    "symbol": "=",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "3 USD",
+    "ammo_type": "ec_lp_lancer_feed",
+    "damage": {
+      "damage_type": "bullet",
+      "amount": 44,
+      "armor_penetration": 13
+    },
+    "range": 0,
+    "count": 1,
+    "flags": [
+      "UNRECOVERABLE"
+    ]
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_lancer",
+    "name": {
+      "str": "VX-7 Lancer"
+    },
+    "description": "A carefully machined electromagnetic test weapon with a limited magazine and a slow cycling mechanism. It bears a warning against sustained use.",
+    "subtypes": [
+      "GUN"
+    ],
+    "looks_like": "laser_rifle",
+    "weight": "5 kg",
+    "volume": "4 L",
+    "material": [
+      "ec_lp_service_alloy"
+    ],
+    "symbol": "(",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "100 USD",
+    "skill": "rifle",
+    "ammo": [
+      "ec_lp_lancer_feed"
+    ],
+    "range": 20,
+    "ranged_damage": {
+      "damage_type": "bullet",
+      "amount": 0
+    },
+    "dispersion": 140,
+    "loudness": 48,
+    "durability": 7,
+    "clip_size": 6,
+    "reload": 600,
+    "pocket_data": [
+      {
+        "pocket_type": "MAGAZINE",
+        "ammo_restriction": {
+          "ec_lp_lancer_feed": 6
+        }
+      }
+    ],
+    "modes": [
+      [
+        "DEFAULT",
+        "semi-auto",
+        1
+      ]
+    ],
+    "melee_damage": {
+      "bash": 9
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_arcstrike",
+    "name": {
+      "str": "Arcstrike M4"
+    },
+    "description": "A short powered contact tool intended for emergency security staff. Activate the electrical contact function using ordinary compatible batteries.",
+    "copy-from": "shock_staff",
+    "looks_like": "shock_staff",
+    "subtypes": [
+      "TOOL"
+    ],
+    "weight": "2 kg",
+    "volume": "2 L",
+    "material": [
+      "ec_lp_service_alloy"
+    ],
+    "melee_damage": {
+      "bash": 24
+    },
+    "charges_per_use": 12
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_resonance",
+    "name": {
+      "str": "Resonance Blade"
+    },
+    "description": "A proprietary cutting edge mounted on a vibration-damped handle. Its unusually hard blade retains a useful edge, but repairing it requires compatible service stock. No powered cutting mode is implemented.",
+    "copy-from": "machete",
+    "looks_like": "machete",
+    "subtypes": [
+      "TOOL"
+    ],
+    "weight": "2 kg",
+    "volume": "2 L",
+    "material": [
+      "ec_lp_service_alloy"
+    ],
+    "melee_damage": {
+      "bash": 8,
+      "cut": 38
+    },
+    "to_hit": 0
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_thunderhead_charge",
+    "name": {
+      "str": "Thunderhead C12 test charge"
+    },
+    "description": "A sealed fictional test charge from the Thunderhead C12 program. It is only compatible with its intended prototype.",
+    "subtypes": [
+      "AMMO"
+    ],
+    "weight": "45 g",
+    "volume": "40 ml",
+    "material": [
+      "plastic"
+    ],
+    "symbol": "=",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "3 USD",
+    "ammo_type": "ec_lp_thunderhead_feed",
+    "damage": {
+      "damage_type": "bullet",
+      "amount": 42,
+      "armor_penetration": 2
+    },
+    "range": 0,
+    "count": 1,
+    "flags": [
+      "UNRECOVERABLE"
+    ]
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_thunderhead",
+    "name": {
+      "str": "Thunderhead C12"
+    },
+    "description": "An experimental short-range platform with an oversized housing and a distinctive orange test marking. Its test loads were never distributed commercially.",
+    "subtypes": [
+      "GUN"
+    ],
+    "looks_like": "shotgun_s",
+    "weight": "4 kg",
+    "volume": "3 L",
+    "material": [
+      "ec_lp_service_alloy"
+    ],
+    "symbol": "(",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "100 USD",
+    "skill": "shotgun",
+    "ammo": [
+      "ec_lp_thunderhead_feed"
+    ],
+    "range": 7,
+    "ranged_damage": {
+      "damage_type": "bullet",
+      "amount": 0
+    },
+    "dispersion": 460,
+    "loudness": 110,
+    "durability": 7,
+    "clip_size": 5,
+    "reload": 600,
+    "pocket_data": [
+      {
+        "pocket_type": "MAGAZINE",
+        "ammo_restriction": {
+          "ec_lp_thunderhead_feed": 5
+        }
+      }
+    ],
+    "modes": [
+      [
+        "DEFAULT",
+        "semi-auto",
+        1
+      ]
+    ],
+    "melee_damage": {
+      "bash": 9
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_warden_charge",
+    "name": {
+      "str": "Warden S9 test charge"
+    },
+    "description": "A sealed fictional test charge from the Warden S9 program. It is only compatible with its intended prototype.",
+    "subtypes": [
+      "AMMO"
+    ],
+    "weight": "45 g",
+    "volume": "40 ml",
+    "material": [
+      "plastic"
+    ],
+    "symbol": "=",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "3 USD",
+    "ammo_type": "ec_lp_warden_feed",
+    "damage": {
+      "damage_type": "bullet",
+      "amount": 22,
+      "armor_penetration": 2
+    },
+    "range": 0,
+    "count": 1,
+    "flags": [
+      "UNRECOVERABLE"
+    ]
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_warden",
+    "name": {
+      "str": "Warden S9"
+    },
+    "description": "An unwieldy-for-its-size experimental personal defense weapon. The compact package still requires proprietary test charges.",
+    "subtypes": [
+      "GUN"
+    ],
+    "looks_like": "glock_19",
+    "weight": "1300 g",
+    "volume": "900 ml",
+    "material": [
+      "ec_lp_service_alloy"
+    ],
+    "symbol": "(",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "100 USD",
+    "skill": "pistol",
+    "ammo": [
+      "ec_lp_warden_feed"
+    ],
+    "range": 10,
+    "ranged_damage": {
+      "damage_type": "bullet",
+      "amount": 0
+    },
+    "dispersion": 330,
+    "loudness": 70,
+    "durability": 7,
+    "clip_size": 8,
+    "reload": 600,
+    "pocket_data": [
+      {
+        "pocket_type": "MAGAZINE",
+        "ammo_restriction": {
+          "ec_lp_warden_feed": 8
+        }
+      }
+    ],
+    "modes": [
+      [
+        "DEFAULT",
+        "semi-auto",
+        1
+      ]
+    ],
+    "melee_damage": {
+      "bash": 9
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_aegis",
+    "name": {
+      "str": "Aegis-4 Combat Suit"
+    },
+    "description": "A layered protective test suit with rigid inserts. Its high coverage comes at substantial encumbrance.",
+    "copy-from": "armor_riot",
+    "looks_like": "armor_riot",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "material": [
+      "ec_lp_service_composite"
+    ],
+    "weight": "17 kg",
+    "volume": "24 L",
+    "material_thickness": 11,
+    "armor": [
+      {
+        "encumbrance": 32,
+        "coverage": 95,
+        "covers": [
+          "torso",
+          "arm_l",
+          "arm_r",
+          "leg_l",
+          "leg_r"
+        ]
+      }
+    ],
+    "use_action": []
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_ghostweave",
+    "name": {
+      "str": "Ghostweave Recon Suit"
+    },
+    "description": "A lightweight, abrasion-resistant reconnaissance garment. It trades heavy protection for mobility and modest storage.",
+    "copy-from": "survivor_suit",
+    "looks_like": "survivor_suit",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "material": [
+      "ec_lp_service_composite"
+    ],
+    "weight": "4 kg",
+    "volume": "8 L",
+    "material_thickness": 3,
+    "armor": [
+      {
+        "encumbrance": 9,
+        "coverage": 90,
+        "covers": [
+          "torso",
+          "arm_l",
+          "arm_r",
+          "leg_l",
+          "leg_r"
+        ]
+      }
+    ],
+    "delete": {
+      "flags": [
+        "OBSOLETE"
+      ]
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_atlas_frame",
+    "name": {
+      "str": "Atlas Load Assistance Frame"
+    },
+    "description": "A powered load-assistance frame. Its cumbersome chassis and battery drain limit its usefulness away from a base.",
+    "copy-from": "utility_exoskeleton_off",
+    "looks_like": "utility_exoskeleton_off",
+    "subtypes": [
+      "TOOL",
+      "ARMOR",
+      "ARTIFACT"
+    ],
+    "use_action": {
+      "type": "transform",
+      "msg": "The %s engages.",
+      "target": "ec_lp_atlas_frame_on",
+      "active": true
+    },
+    "material": [
+      "ec_lp_service_alloy"
+    ],
+    "weight": "85 kg"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_atlas_frame_on",
+    "name": {
+      "str": "Atlas Load Assistance Frame (on)"
+    },
+    "description": "A powered load-assistance frame. Its cumbersome chassis and battery drain limit its usefulness away from a base. The unit is active.",
+    "copy-from": "utility_exoskeleton_on",
+    "looks_like": "utility_exoskeleton_on",
+    "subtypes": [
+      "TOOL",
+      "ARMOR"
+    ],
+    "revert_to": "ec_lp_atlas_frame",
+    "use_action": {
+      "type": "transform",
+      "ammo_scale": 0,
+      "menu_text": "Turn off",
+      "msg": "The %s disengages.",
+      "target": "ec_lp_atlas_frame"
+    },
+    "material": [
+      "ec_lp_service_alloy"
+    ],
+    "weight": "85 kg",
+    "power_draw": "1050 W"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_borealis",
+    "name": {
+      "str": "Borealis Environmental Suit"
+    },
+    "description": "A robust insulated sealed test garment. A separate breathing mask is still necessary.",
+    "copy-from": "hazmat_suit",
+    "looks_like": "hazmat_suit",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "weight": "6 kg",
+    "warmth": 65,
+    "material": [
+      "ec_lp_service_composite"
+    ],
+    "material_thickness": 3,
+    "armor": [
+      {
+        "encumbrance": 33,
+        "coverage": 100,
+        "covers": [
+          "head",
+          "torso",
+          "arm_l",
+          "arm_r",
+          "hand_l",
+          "hand_r",
+          "leg_l",
+          "leg_r",
+          "foot_l",
+          "foot_r"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_sentinel_shield",
+    "name": {
+      "str": "Sentinel Composite Shield"
+    },
+    "description": "A rigid composite forearm shield. It favors a deliberate defensive fighting style.",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "category": "armor",
+    "weight": "4 kg",
+    "volume": "9 L",
+    "material": [
+      "ec_lp_service_composite"
+    ],
+    "symbol": "[",
+    "color": "dark_gray",
+    "price": "0 cent",
+    "price_postapoc": "60 USD",
+    "material_thickness": 9,
+    "flags": [
+      "BLOCK_WHILE_WORN",
+      "OUTER",
+      "STURDY"
+    ],
+    "armor": [
+      {
+        "encumbrance": 18,
+        "coverage": 95,
+        "covers": [
+          "arm_l"
+        ]
+      }
+    ],
+    "techniques": [
+      "WBLOCK_2"
+    ],
+    "melee_damage": {
+      "bash": 13
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_argus",
+    "name": {
+      "str": "Argus Tactical Helmet"
+    },
+    "description": "A well-padded protective research helmet with a broad test visor. Its passive optical components confer no new scanning powers.",
+    "copy-from": "helmet_army",
+    "looks_like": "helmet_army",
+    "subtypes": [
+      "ARMOR"
+    ],
+    "weight": "2 kg",
+    "material": [
+      "ec_lp_service_composite"
+    ],
+    "material_thickness": 11,
+    "armor": [
+      {
+        "encumbrance": 18,
+        "coverage": 95,
+        "covers": [
+          "head"
+        ]
+      },
+      {
+        "encumbrance": 8,
+        "coverage": 75,
+        "covers": [
+          "eyes"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_glacium",
+    "name": {
+      "str": "Glacium Preservation Unit"
+    },
+    "description": "A compact grid-powered refrigerator that sacrifices capacity for lower draw.",
+    "copy-from": "minifridge",
+    "looks_like": "minifridge",
+    "weight": "29 kg",
+    "volume": "195 L",
+    "use_action": {
+      "type": "deploy_appliance",
+      "base": "ec_lp_glacium"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_terracore",
+    "name": {
+      "str": "TerraCore Filtration Unit"
+    },
+    "description": "An efficient battery-powered filtration prototype. Like conventional purification tools, it treats water in containers and requires energy.",
+    "copy-from": "water_purifier",
+    "looks_like": "water_purifier",
+    "subtypes": [
+      "TOOL"
+    ],
+    "weight": "2 kg",
+    "charges_per_use": 10
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_nomad",
+    "name": {
+      "str": "Nomad Fabricator"
+    },
+    "description": "A rugged deployed precision work surface. Its jigs improve crafting but it is not an automatic manufacturer.",
+    "copy-from": "workbench",
+    "looks_like": "workbench",
+    "weight": "35 kg",
+    "volume": "70 L",
+    "use_action": {
+      "type": "deploy_furn",
+      "furn_type": "f_ec_lp_nomad"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_haven",
+    "name": {
+      "str": "Haven Survival Module"
+    },
+    "description": "A compact shelter kit that deploys as a conventional tent. Its unique design is packed into a lightweight carry bag.",
+    "copy-from": "tent_kit",
+    "looks_like": "tent_kit",
+    "subtypes": [
+      "TOOL"
+    ],
+    "weight": "950 g",
+    "volume": "2300 ml",
+    "use_action": {
+      "type": "deploy_tent",
+      "radius": 1,
+      "broken_type": "broketent",
+      "wall": "f_ec_lp_haven_wall",
+      "floor": "f_ec_lp_haven_floor",
+      "door_opened": "f_ec_lp_haven_open",
+      "door_closed": "f_ec_lp_haven_closed"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_verdant",
+    "name": {
+      "str": "Verdant Growth Station"
+    },
+    "description": "A compact plant-starting workstation; it provides a surface for preparation. Plant growth still uses normal soil and farming mechanics.",
+    "copy-from": "workbench",
+    "looks_like": "workbench",
+    "weight": "22 kg",
+    "volume": "55 L",
+    "use_action": {
+      "type": "deploy_furn",
+      "furn_type": "f_ec_lp_verdant"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_pathfinder",
+    "name": {
+      "str": "Pathfinder Environmental Scanner"
+    },
+    "description": "A rugged weather instrument that reports temperature, pressure and humidity using native weather functions. It does not reveal monsters or terrain.",
+    "copy-from": "weather_reader",
+    "looks_like": "weather_reader",
+    "subtypes": [
+      "TOOL"
+    ],
+    "weight": "320 g",
+    "volume": "500 ml"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_lifeline",
+    "name": {
+      "str": "Lifeline Medical Station"
+    },
+    "description": "A medical instrument bench with secured compartments. It helps normal crafting and does not automatically treat injuries.",
+    "copy-from": "workbench",
+    "looks_like": "workbench",
+    "weight": "45 kg",
+    "volume": "80 L",
+    "use_action": {
+      "type": "deploy_furn",
+      "furn_type": "f_ec_lp_lifeline"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_phoenix",
+    "name": {
+      "str": "Phoenix Trauma Kit"
+    },
+    "description": "A sealed high-quality dressing kit. A single use provides strong conventional bandaging, without instantly restoring health.",
+    "copy-from": "bandages",
+    "looks_like": "bandages",
+    "weight": "180 g",
+    "volume": "200 ml",
+    "use_action": {
+      "type": "heal",
+      "bandages_power": 5,
+      "bleed": 20,
+      "move_cost": 5000
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_asclepius",
+    "name": {
+      "str": "Asclepius Diagnostic Unit"
+    },
+    "description": "A compact monitor with an acoustic diagnostic attachment. It uses conventional diagnostic functions rather than exposing hidden health values.",
+    "copy-from": "stethoscope",
+    "looks_like": "stethoscope",
+    "subtypes": [
+      "TOOL",
+      "ARMOR"
+    ],
+    "weight": "450 g",
+    "volume": "500 ml"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_vitalis",
+    "name": {
+      "str": "Vitalis Recovery Bed"
+    },
+    "description": "A portable patient bed for rest and recovery, with no automatic healing.",
+    "copy-from": "workbench",
+    "looks_like": "workbench",
+    "weight": "32 kg",
+    "volume": "85 L",
+    "use_action": {
+      "type": "deploy_furn",
+      "furn_type": "f_ec_lp_vitalis"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_helios_portable",
+    "name": {
+      "str": "Helios Portable Power Module"
+    },
+    "description": "A portable grid-connected experimental solar module. Output is modest and only available in sunlight.",
+    "copy-from": "solar_panel",
+    "looks_like": "solar_panel",
+    "weight": "7 kg",
+    "volume": "19 L",
+    "use_action": {
+      "type": "deploy_appliance",
+      "base": "ec_lp_helios_portable"
+    }
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_endurance",
+    "name": {
+      "str": "Endurance Power Cell"
+    },
+    "description": "A high-capacity rechargeable industrial cell; compatible with conventional heavy battery tools.",
+    "copy-from": "heavy_plus_battery_cell",
+    "looks_like": "heavy_plus_battery_cell",
+    "subtypes": [
+      "MAGAZINE"
+    ],
+    "weight": "1 kg",
+    "volume": "750 ml",
+    "capacity": 770,
+    "pocket_data": [
+      {
+        "pocket_type": "MAGAZINE",
+        "rigid": true,
+        "ammo_restriction": {
+          "battery": 770
+        }
+      }
+    ]
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_nightwatch",
+    "name": {
+      "str": "Nightwatch Optical System"
+    },
+    "description": "A rugged low-light optic. It uses ordinary batteries and still limits vision when unpowered.",
+    "copy-from": "goggles_nv",
+    "looks_like": "goggles_nv",
+    "subtypes": [
+      "TOOL",
+      "ARMOR",
+      "ARTIFACT"
+    ],
+    "use_action": {
+      "type": "transform",
+      "msg": "You activate your %s.",
+      "target": "ec_lp_nightwatch_on",
+      "active": true,
+      "need_charges": 1,
+      "need_charges_msg": "The %s's batteries are dead."
+    },
+    "weight": "700 g"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_nightwatch_on",
+    "name": {
+      "str": "Nightwatch Optical System (on)"
+    },
+    "description": "A rugged low-light optic. It uses ordinary batteries and still limits vision when unpowered. The unit is active.",
+    "copy-from": "goggles_nv_on",
+    "looks_like": "goggles_nv_on",
+    "subtypes": [
+      "TOOL",
+      "ARMOR"
+    ],
+    "revert_to": "ec_lp_nightwatch",
+    "use_action": {
+      "ammo_scale": 0,
+      "type": "transform",
+      "menu_text": "Turn off",
+      "msg": "Your %s deactivates.",
+      "target": "ec_lp_nightwatch"
+    },
+    "power_draw": "300 mW",
+    "armor": [
+      {
+        "encumbrance": 14,
+        "coverage": 100,
+        "covers": [
+          "eyes"
+        ],
+        "rigid_layer_only": true
+      }
+    ]
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_marathon",
+    "name": {
+      "str": "Marathon Handheld Terminal"
+    },
+    "description": "A rugged pre-release e-book and field-document terminal. It uses normal digital file and battery mechanics.",
+    "copy-from": "eink_tablet_pc",
+    "looks_like": "eink_tablet_pc",
+    "subtypes": [
+      "TOOL"
+    ],
+    "use_action": [
+      "E_FILE_DEVICE",
+      "EBOOKSAVE",
+      {
+        "type": "transform",
+        "menu_text": "Turn on the screen",
+        "msg": "You power up the screen.",
+        "target": "ec_lp_marathon_on",
+        "active": true,
+        "need_charges": 1,
+        "need_charges_msg": "The tablet batteries are dead."
+      },
+      {
+        "type": "link_up",
+        "cable_length": 4,
+        "charge_rate": "10 W"
+      }
+    ],
+    "weight": "650 g"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_marathon_on",
+    "name": {
+      "str": "Marathon Handheld Terminal (on)"
+    },
+    "description": "A rugged pre-release e-book and field-document terminal. It uses normal digital file and battery mechanics. The unit is active.",
+    "copy-from": "eink_tablet_pc_on",
+    "looks_like": "eink_tablet_pc_on",
+    "subtypes": [
+      "TOOL"
+    ],
+    "revert_to": "ec_lp_marathon",
+    "use_action": [
+      "E_FILE_DEVICE",
+      "EBOOKSAVE",
+      {
+        "ammo_scale": 0,
+        "type": "transform",
+        "menu_text": "Turn off the screen",
+        "msg": "You power down the screen.",
+        "target": "ec_lp_marathon"
+      },
+      {
+        "type": "link_up",
+        "cable_length": 4,
+        "charge_rate": "10 W"
+      }
+    ],
+    "power_draw": "1300 mW"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_titan",
+    "name": {
+      "str": "Titan Electric Motor"
+    },
+    "description": "A high-output experimental traction motor with substantial power requirements. Installation uses standard vehicle mechanics.",
+    "copy-from": "motor_enhanced",
+    "looks_like": "motor_enhanced",
+    "weight": "145 kg",
+    "volume": "150 L"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_plating",
+    "name": {
+      "str": "Aegis Composite Plating"
+    },
+    "description": "A compact layered armor panel for mounting onto vehicles.",
+    "copy-from": "sheet_metal",
+    "looks_like": "sheet_metal",
+    "weight": "9 kg",
+    "volume": "12 L",
+    "material": [
+      "ec_lp_service_composite"
+    ]
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_atlas_battery",
+    "name": {
+      "str": "Atlas Vehicle Storage Cell"
+    },
+    "description": "A large rechargeable prototype storage battery. Still requires an external source of power.",
+    "copy-from": "storage_battery",
+    "looks_like": "storage_battery",
+    "subtypes": [
+      "MAGAZINE"
+    ],
+    "weight": "80 kg",
+    "volume": "29 L",
+    "capacity": 65000,
+    "pocket_data": [
+      {
+        "pocket_type": "MAGAZINE",
+        "rigid": true,
+        "ammo_restriction": {
+          "battery": 65000
+        }
+      }
+    ]
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_helios_array",
+    "name": {
+      "str": "Helios Vehicle Solar Array"
+    },
+    "description": "A compact high-efficiency roof-mounted panel with limited power output. Intended for installation on vehicles.",
+    "copy-from": "solar_panel",
+    "looks_like": "solar_panel",
+    "weight": "4 kg",
+    "volume": "15 L"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_doc_behemoth",
+    "name": {
+      "str": "Behemoth Technical Dossier"
+    },
+    "description": "Proprietary charge acceptance procedures for the XR-19 program. The complete weapon cannot be manufactured from this file.",
+    "copy-from": "textbook_fabrication",
+    "looks_like": "textbook_fabrication",
+    "subtypes": [
+      "BOOK"
+    ],
+    "weight": "380 g",
+    "volume": "350 ml",
+    "read_skill": "fabrication",
+    "required_level": 3,
+    "max_level": 5,
+    "intelligence": 8,
+    "time": "25 m",
+    "price": "0 cent",
+    "price_postapoc": "12 USD"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_doc_lancer",
+    "name": {
+      "str": "Lancer Development Manual"
+    },
+    "description": "A service publication for the VX-7 sealed test charge and compatibility requirements.",
+    "copy-from": "textbook_fabrication",
+    "looks_like": "textbook_fabrication",
+    "subtypes": [
+      "BOOK"
+    ],
+    "weight": "380 g",
+    "volume": "350 ml",
+    "read_skill": "electronics",
+    "required_level": 3,
+    "max_level": 5,
+    "intelligence": 8,
+    "time": "25 m",
+    "price": "0 cent",
+    "price_postapoc": "12 USD"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_doc_thunderhead",
+    "name": {
+      "str": "Thunderhead Test Manual"
+    },
+    "description": "A restricted test charge service publication.",
+    "copy-from": "textbook_fabrication",
+    "looks_like": "textbook_fabrication",
+    "subtypes": [
+      "BOOK"
+    ],
+    "weight": "380 g",
+    "volume": "350 ml",
+    "read_skill": "fabrication",
+    "required_level": 3,
+    "max_level": 5,
+    "intelligence": 8,
+    "time": "25 m",
+    "price": "0 cent",
+    "price_postapoc": "12 USD"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_doc_warden",
+    "name": {
+      "str": "Warden Service Notes"
+    },
+    "description": "A field service publication for compatible sealed test charges.",
+    "copy-from": "textbook_fabrication",
+    "looks_like": "textbook_fabrication",
+    "subtypes": [
+      "BOOK"
+    ],
+    "weight": "380 g",
+    "volume": "350 ml",
+    "read_skill": "fabrication",
+    "required_level": 3,
+    "max_level": 5,
+    "intelligence": 8,
+    "time": "25 m",
+    "price": "0 cent",
+    "price_postapoc": "12 USD"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_doc_arcstrike",
+    "name": {
+      "str": "Arcstrike Service Handbook"
+    },
+    "description": "Circuit module replacement and bench testing guidance.",
+    "copy-from": "textbook_fabrication",
+    "looks_like": "textbook_fabrication",
+    "subtypes": [
+      "BOOK"
+    ],
+    "weight": "380 g",
+    "volume": "350 ml",
+    "read_skill": "electronics",
+    "required_level": 3,
+    "max_level": 5,
+    "intelligence": 8,
+    "time": "25 m",
+    "price": "0 cent",
+    "price_postapoc": "12 USD"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_doc_aegis",
+    "name": {
+      "str": "Aegis Materials Research"
+    },
+    "description": "Service specifications for the approved alloy and composite patch stock.",
+    "copy-from": "textbook_fabrication",
+    "looks_like": "textbook_fabrication",
+    "subtypes": [
+      "BOOK"
+    ],
+    "weight": "380 g",
+    "volume": "350 ml",
+    "read_skill": "fabrication",
+    "required_level": 3,
+    "max_level": 5,
+    "intelligence": 8,
+    "time": "25 m",
+    "price": "0 cent",
+    "price_postapoc": "12 USD"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_doc_atlas",
+    "name": {
+      "str": "Atlas Service Documentation"
+    },
+    "description": "A damaged field service copy for load-assistance and storage equipment.",
+    "copy-from": "textbook_fabrication",
+    "looks_like": "textbook_fabrication",
+    "subtypes": [
+      "BOOK"
+    ],
+    "weight": "380 g",
+    "volume": "350 ml",
+    "read_skill": "mechanics",
+    "required_level": 3,
+    "max_level": 5,
+    "intelligence": 8,
+    "time": "25 m",
+    "price": "0 cent",
+    "price_postapoc": "12 USD"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_doc_helios",
+    "name": {
+      "str": "Helios Engineering Manual"
+    },
+    "description": "Maintenance notes on the program’s solar and energy storage hardware.",
+    "copy-from": "textbook_fabrication",
+    "looks_like": "textbook_fabrication",
+    "subtypes": [
+      "BOOK"
+    ],
+    "weight": "380 g",
+    "volume": "350 ml",
+    "read_skill": "electronics",
+    "required_level": 3,
+    "max_level": 5,
+    "intelligence": 8,
+    "time": "25 m",
+    "price": "0 cent",
+    "price_postapoc": "12 USD"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_doc_endurance",
+    "name": {
+      "str": "Endurance Cell Research"
+    },
+    "description": "A record of compatible power module acceptance tests.",
+    "copy-from": "textbook_fabrication",
+    "looks_like": "textbook_fabrication",
+    "subtypes": [
+      "BOOK"
+    ],
+    "weight": "380 g",
+    "volume": "350 ml",
+    "read_skill": "electronics",
+    "required_level": 3,
+    "max_level": 5,
+    "intelligence": 8,
+    "time": "25 m",
+    "price": "0 cent",
+    "price_postapoc": "12 USD"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_doc_glacium",
+    "name": {
+      "str": "Glacium Maintenance Handbook"
+    },
+    "description": "Service module exchange procedures for cooling and fabrication equipment.",
+    "copy-from": "textbook_fabrication",
+    "looks_like": "textbook_fabrication",
+    "subtypes": [
+      "BOOK"
+    ],
+    "weight": "380 g",
+    "volume": "350 ml",
+    "read_skill": "electronics",
+    "required_level": 3,
+    "max_level": 5,
+    "intelligence": 8,
+    "time": "25 m",
+    "price": "0 cent",
+    "price_postapoc": "12 USD"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_doc_terracore",
+    "name": {
+      "str": "TerraCore Filtration Research"
+    },
+    "description": "Replacement cartridge specifications for the sealed filtration program.",
+    "copy-from": "textbook_fabrication",
+    "looks_like": "textbook_fabrication",
+    "subtypes": [
+      "BOOK"
+    ],
+    "weight": "380 g",
+    "volume": "350 ml",
+    "read_skill": "fabrication",
+    "required_level": 3,
+    "max_level": 5,
+    "intelligence": 8,
+    "time": "25 m",
+    "price": "0 cent",
+    "price_postapoc": "12 USD"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_doc_lifeline",
+    "name": {
+      "str": "Lifeline Clinical Documentation"
+    },
+    "description": "A clinical support manual describing compatible sterile consumables.",
+    "copy-from": "textbook_fabrication",
+    "looks_like": "textbook_fabrication",
+    "subtypes": [
+      "BOOK"
+    ],
+    "weight": "380 g",
+    "volume": "350 ml",
+    "read_skill": "firstaid",
+    "required_level": 3,
+    "max_level": 5,
+    "intelligence": 8,
+    "time": "25 m",
+    "price": "0 cent",
+    "price_postapoc": "12 USD"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_doc_titan",
+    "name": {
+      "str": "Titan Engineering Dossier"
+    },
+    "description": "Service module compatibility notes for the traction motor.",
+    "copy-from": "textbook_fabrication",
+    "looks_like": "textbook_fabrication",
+    "subtypes": [
+      "BOOK"
+    ],
+    "weight": "380 g",
+    "volume": "350 ml",
+    "read_skill": "mechanics",
+    "required_level": 3,
+    "max_level": 5,
+    "intelligence": 8,
+    "time": "25 m",
+    "price": "0 cent",
+    "price_postapoc": "12 USD"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_doc_nomad",
+    "name": {
+      "str": "Nomad Fabrication Manual"
+    },
+    "description": "Bench service stock and compatible servicing tools.",
+    "copy-from": "textbook_fabrication",
+    "looks_like": "textbook_fabrication",
+    "subtypes": [
+      "BOOK"
+    ],
+    "weight": "380 g",
+    "volume": "350 ml",
+    "read_skill": "fabrication",
+    "required_level": 3,
+    "max_level": 5,
+    "intelligence": 8,
+    "time": "25 m",
+    "price": "0 cent",
+    "price_postapoc": "12 USD"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_record_blacksite_1",
+    "name": {
+      "str": "blacksite archive record 1"
+    },
+    "description": "Shift handover: the annex entrance was sealed after the second alarm. Keep the test equipment in its transport packaging.",
+    "weight": "8 g",
+    "volume": "5 ml",
+    "material": [
+      "paper"
+    ],
+    "category": "books",
+    "symbol": "?",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "10 cent",
+    "looks_like": "survnote"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_record_blacksite_2",
+    "name": {
+      "str": "blacksite archive record 2"
+    },
+    "description": "An engineer circled the serial numbers and crossed out the delivery dates. The final page records an aborted demonstration.",
+    "weight": "8 g",
+    "volume": "5 ml",
+    "material": [
+      "paper"
+    ],
+    "category": "books",
+    "symbol": "?",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "10 cent",
+    "looks_like": "survnote"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_record_blacksite_3",
+    "name": {
+      "str": "blacksite archive record 3"
+    },
+    "description": "A maintenance schedule ends with a hurried handwritten reminder that spare service stock was sent to Engineering.",
+    "weight": "8 g",
+    "volume": "5 ml",
+    "material": [
+      "paper"
+    ],
+    "category": "books",
+    "symbol": "?",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "10 cent",
+    "looks_like": "survnote"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_record_blacksite_4",
+    "name": {
+      "str": "blacksite archive record 4"
+    },
+    "description": "An employee requested a transfer after hearing the containment alarm during an overnight shift.",
+    "weight": "8 g",
+    "volume": "5 ml",
+    "material": [
+      "paper"
+    ],
+    "category": "books",
+    "symbol": "?",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "10 cent",
+    "looks_like": "survnote"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_record_blacksite_5",
+    "name": {
+      "str": "blacksite archive record 5"
+    },
+    "description": "A printed inventory lists empty storage cages and a missing transport manifest.",
+    "weight": "8 g",
+    "volume": "5 ml",
+    "material": [
+      "paper"
+    ],
+    "category": "books",
+    "symbol": "?",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "10 cent",
+    "looks_like": "survnote"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_record_blacksite_6",
+    "name": {
+      "str": "blacksite archive record 6"
+    },
+    "description": "A security supervisor reported that several doors were operating intermittently.",
+    "weight": "8 g",
+    "volume": "5 ml",
+    "material": [
+      "paper"
+    ],
+    "category": "books",
+    "symbol": "?",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "10 cent",
+    "looks_like": "survnote"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_record_convoy_1",
+    "name": {
+      "str": "convoy archive record 1"
+    },
+    "description": "Dispatch was suspended after the transport failed its scheduled check-in. No return authorization was issued.",
+    "weight": "8 g",
+    "volume": "5 ml",
+    "material": [
+      "paper"
+    ],
+    "category": "books",
+    "symbol": "?",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "10 cent",
+    "looks_like": "survnote"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_record_convoy_2",
+    "name": {
+      "str": "convoy archive record 2"
+    },
+    "description": "A torn delivery manifest lists restricted crates and a separate document shipment.",
+    "weight": "8 g",
+    "volume": "5 ml",
+    "material": [
+      "paper"
+    ],
+    "category": "books",
+    "symbol": "?",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "10 cent",
+    "looks_like": "survnote"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_record_convoy_3",
+    "name": {
+      "str": "convoy archive record 3"
+    },
+    "description": "The driver wrote that the radio had not worked since the last fuel stop.",
+    "weight": "8 g",
+    "volume": "5 ml",
+    "material": [
+      "paper"
+    ],
+    "category": "books",
+    "symbol": "?",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "10 cent",
+    "looks_like": "survnote"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_record_convoy_4",
+    "name": {
+      "str": "convoy archive record 4"
+    },
+    "description": "A folded inspection sheet records the battery fault on the second trailer.",
+    "weight": "8 g",
+    "volume": "5 ml",
+    "material": [
+      "paper"
+    ],
+    "category": "books",
+    "symbol": "?",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "10 cent",
+    "looks_like": "survnote"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_record_convoy_5",
+    "name": {
+      "str": "convoy archive record 5"
+    },
+    "description": "A roadside checklist has only two boxes marked before the handwriting stops.",
+    "weight": "8 g",
+    "volume": "5 ml",
+    "material": [
+      "paper"
+    ],
+    "category": "books",
+    "symbol": "?",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "10 cent",
+    "looks_like": "survnote"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_record_convoy_6",
+    "name": {
+      "str": "convoy archive record 6"
+    },
+    "description": "A shipping label identifies the engineering complex as the origin of the recovered equipment.",
+    "weight": "8 g",
+    "volume": "5 ml",
+    "material": [
+      "paper"
+    ],
+    "category": "books",
+    "symbol": "?",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "10 cent",
+    "looks_like": "survnote"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_record_biomed_1",
+    "name": {
+      "str": "biomed archive record 1"
+    },
+    "description": "The research wing has been closed to all nonclinical staff pending review.",
+    "weight": "8 g",
+    "volume": "5 ml",
+    "material": [
+      "paper"
+    ],
+    "category": "books",
+    "symbol": "?",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "10 cent",
+    "looks_like": "survnote"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_record_biomed_2",
+    "name": {
+      "str": "biomed archive record 2"
+    },
+    "description": "A patient record has been redacted so heavily that only the bed designation remains.",
+    "weight": "8 g",
+    "volume": "5 ml",
+    "material": [
+      "paper"
+    ],
+    "category": "books",
+    "symbol": "?",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "10 cent",
+    "looks_like": "survnote"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_record_biomed_3",
+    "name": {
+      "str": "biomed archive record 3"
+    },
+    "description": "The ward nurse has left a note asking the next shift to check the emergency supplies.",
+    "weight": "8 g",
+    "volume": "5 ml",
+    "material": [
+      "paper"
+    ],
+    "category": "books",
+    "symbol": "?",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "10 cent",
+    "looks_like": "survnote"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_record_biomed_4",
+    "name": {
+      "str": "biomed archive record 4"
+    },
+    "description": "The sterilization schedule stopped abruptly. Several entries were never signed.",
+    "weight": "8 g",
+    "volume": "5 ml",
+    "material": [
+      "paper"
+    ],
+    "category": "books",
+    "symbol": "?",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "10 cent",
+    "looks_like": "survnote"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_record_biomed_5",
+    "name": {
+      "str": "biomed archive record 5"
+    },
+    "description": "A clinician recorded that the prototype monitors were not approved for general use.",
+    "weight": "8 g",
+    "volume": "5 ml",
+    "material": [
+      "paper"
+    ],
+    "category": "books",
+    "symbol": "?",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "10 cent",
+    "looks_like": "survnote"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_record_biomed_6",
+    "name": {
+      "str": "biomed archive record 6"
+    },
+    "description": "The latest study amendment recommends transferring spare medical supplies to the executive shelter.",
+    "weight": "8 g",
+    "volume": "5 ml",
+    "material": [
+      "paper"
+    ],
+    "category": "books",
+    "symbol": "?",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "10 cent",
+    "looks_like": "survnote"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_record_engineering_1",
+    "name": {
+      "str": "engineering archive record 1"
+    },
+    "description": "An equipment acceptance record shows that several demonstration units failed their inspection.",
+    "weight": "8 g",
+    "volume": "5 ml",
+    "material": [
+      "paper"
+    ],
+    "category": "books",
+    "symbol": "?",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "10 cent",
+    "looks_like": "survnote"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_record_engineering_2",
+    "name": {
+      "str": "engineering archive record 2"
+    },
+    "description": "A whiteboard photograph depicts a production schedule with every deadline crossed out.",
+    "weight": "8 g",
+    "volume": "5 ml",
+    "material": [
+      "paper"
+    ],
+    "category": "books",
+    "symbol": "?",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "10 cent",
+    "looks_like": "survnote"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_record_engineering_3",
+    "name": {
+      "str": "engineering archive record 3"
+    },
+    "description": "A memo asks employees not to substitute untested components in service cases.",
+    "weight": "8 g",
+    "volume": "5 ml",
+    "material": [
+      "paper"
+    ],
+    "category": "books",
+    "symbol": "?",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "10 cent",
+    "looks_like": "survnote"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_record_engineering_4",
+    "name": {
+      "str": "engineering archive record 4"
+    },
+    "description": "The prototype shop inventories are incomplete; most parts were shipped before the emergency.",
+    "weight": "8 g",
+    "volume": "5 ml",
+    "material": [
+      "paper"
+    ],
+    "category": "books",
+    "symbol": "?",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "10 cent",
+    "looks_like": "survnote"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_record_engineering_5",
+    "name": {
+      "str": "engineering archive record 5"
+    },
+    "description": "A technician wrote that the upper office still held printed copies of the service manuals.",
+    "weight": "8 g",
+    "volume": "5 ml",
+    "material": [
+      "paper"
+    ],
+    "category": "books",
+    "symbol": "?",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "10 cent",
+    "looks_like": "survnote"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_record_engineering_6",
+    "name": {
+      "str": "engineering archive record 6"
+    },
+    "description": "An engineering badge was attached to a final unfinished test report.",
+    "weight": "8 g",
+    "volume": "5 ml",
+    "material": [
+      "paper"
+    ],
+    "category": "books",
+    "symbol": "?",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "10 cent",
+    "looks_like": "survnote"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_record_shelter_1",
+    "name": {
+      "str": "shelter archive record 1"
+    },
+    "description": "The owner has provisioned the shelter for a long crisis, but made no plans for guests.",
+    "weight": "8 g",
+    "volume": "5 ml",
+    "material": [
+      "paper"
+    ],
+    "category": "books",
+    "symbol": "?",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "10 cent",
+    "looks_like": "survnote"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_record_shelter_2",
+    "name": {
+      "str": "shelter archive record 2"
+    },
+    "description": "A service contract specifies that consumables must be replenished by licensed staff.",
+    "weight": "8 g",
+    "volume": "5 ml",
+    "material": [
+      "paper"
+    ],
+    "category": "books",
+    "symbol": "?",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "10 cent",
+    "looks_like": "survnote"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_record_shelter_3",
+    "name": {
+      "str": "shelter archive record 3"
+    },
+    "description": "The last journal entry records a disagreement over whether to remain underground.",
+    "weight": "8 g",
+    "volume": "5 ml",
+    "material": [
+      "paper"
+    ],
+    "category": "books",
+    "symbol": "?",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "10 cent",
+    "looks_like": "survnote"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_record_shelter_4",
+    "name": {
+      "str": "shelter archive record 4"
+    },
+    "description": "A laminated maintenance schedule identifies the equipment by serial number.",
+    "weight": "8 g",
+    "volume": "5 ml",
+    "material": [
+      "paper"
+    ],
+    "category": "books",
+    "symbol": "?",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "10 cent",
+    "looks_like": "survnote"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_record_shelter_5",
+    "name": {
+      "str": "shelter archive record 5"
+    },
+    "description": "A grocery inventory is badly out of date. Someone has crossed out nearly every entry.",
+    "weight": "8 g",
+    "volume": "5 ml",
+    "material": [
+      "paper"
+    ],
+    "category": "books",
+    "symbol": "?",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "10 cent",
+    "looks_like": "survnote"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_record_shelter_6",
+    "name": {
+      "str": "shelter archive record 6"
+    },
+    "description": "A family photograph was tucked into a manual beside a handwritten note: Please come home.",
+    "weight": "8 g",
+    "volume": "5 ml",
+    "material": [
+      "paper"
+    ],
+    "category": "books",
+    "symbol": "?",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "10 cent",
+    "looks_like": "survnote"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_record_expo_1",
+    "name": {
+      "str": "expo archive record 1"
+    },
+    "description": "The show organizer announces a temporary cancellation. Demonstration equipment is to remain on display.",
+    "weight": "8 g",
+    "volume": "5 ml",
+    "material": [
+      "paper"
+    ],
+    "category": "books",
+    "symbol": "?",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "10 cent",
+    "looks_like": "survnote"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_record_expo_2",
+    "name": {
+      "str": "expo archive record 2"
+    },
+    "description": "A product leaflet describes a pre-release unit which was never offered for sale.",
+    "weight": "8 g",
+    "volume": "5 ml",
+    "material": [
+      "paper"
+    ],
+    "category": "books",
+    "symbol": "?",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "10 cent",
+    "looks_like": "survnote"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_record_expo_3",
+    "name": {
+      "str": "expo archive record 3"
+    },
+    "description": "A security log notes that the weekend crowd had not dispersed when the doors were closed.",
+    "weight": "8 g",
+    "volume": "5 ml",
+    "material": [
+      "paper"
+    ],
+    "category": "books",
+    "symbol": "?",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "10 cent",
+    "looks_like": "survnote"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_record_expo_4",
+    "name": {
+      "str": "expo archive record 4"
+    },
+    "description": "A booth manager left a list of missing samples and replacement displays.",
+    "weight": "8 g",
+    "volume": "5 ml",
+    "material": [
+      "paper"
+    ],
+    "category": "books",
+    "symbol": "?",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "10 cent",
+    "looks_like": "survnote"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_record_expo_5",
+    "name": {
+      "str": "expo archive record 5"
+    },
+    "description": "A brochure advertises a demonstration that was cancelled before it could begin.",
+    "weight": "8 g",
+    "volume": "5 ml",
+    "material": [
+      "paper"
+    ],
+    "category": "books",
+    "symbol": "?",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "10 cent",
+    "looks_like": "survnote"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_record_expo_6",
+    "name": {
+      "str": "expo archive record 6"
+    },
+    "description": "A staff note directs deliveries back to the engineering complex.",
+    "weight": "8 g",
+    "volume": "5 ml",
+    "material": [
+      "paper"
+    ],
+    "category": "books",
+    "symbol": "?",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "10 cent",
+    "looks_like": "survnote"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_record_testing_1",
+    "name": {
+      "str": "testing archive record 1"
+    },
+    "description": "The test program is suspended pending a review of the restricted equipment.",
+    "weight": "8 g",
+    "volume": "5 ml",
+    "material": [
+      "paper"
+    ],
+    "category": "books",
+    "symbol": "?",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "10 cent",
+    "looks_like": "survnote"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_record_testing_2",
+    "name": {
+      "str": "testing archive record 2"
+    },
+    "description": "An observation report describes an equipment failure without naming a cause.",
+    "weight": "8 g",
+    "volume": "5 ml",
+    "material": [
+      "paper"
+    ],
+    "category": "books",
+    "symbol": "?",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "10 cent",
+    "looks_like": "survnote"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_record_testing_3",
+    "name": {
+      "str": "testing archive record 3"
+    },
+    "description": "A checklist marks the test as incomplete. The attached pages are missing.",
+    "weight": "8 g",
+    "volume": "5 ml",
+    "material": [
+      "paper"
+    ],
+    "category": "books",
+    "symbol": "?",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "10 cent",
+    "looks_like": "survnote"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_record_testing_4",
+    "name": {
+      "str": "testing archive record 4"
+    },
+    "description": "A warning note explains that the spare service components were moved out of the test hangar.",
+    "weight": "8 g",
+    "volume": "5 ml",
+    "material": [
+      "paper"
+    ],
+    "category": "books",
+    "symbol": "?",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "10 cent",
+    "looks_like": "survnote"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_record_testing_5",
+    "name": {
+      "str": "testing archive record 5"
+    },
+    "description": "A signed approval form remains in the folder, but no completion report is attached.",
+    "weight": "8 g",
+    "volume": "5 ml",
+    "material": [
+      "paper"
+    ],
+    "category": "books",
+    "symbol": "?",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "10 cent",
+    "looks_like": "survnote"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_lp_record_testing_6",
+    "name": {
+      "str": "testing archive record 6"
+    },
+    "description": "The final administrative memo simply states that the site will remain closed until further notice.",
+    "weight": "8 g",
+    "volume": "5 ml",
+    "material": [
+      "paper"
+    ],
+    "category": "books",
+    "symbol": "?",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "10 cent",
+    "looks_like": "survnote"
+  }
+]

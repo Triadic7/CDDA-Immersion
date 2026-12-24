@@ -1,0 +1,18 @@
+[
+  {
+    "type": "material",
+    "id": "ec_lp_service_alloy",
+    "copy-from": "ch_steel",
+    "name": "prototype service alloy",
+    "repaired_with": "ec_lp_alloy_stock",
+    "repair_difficulty": 7
+  },
+  {
+    "type": "material",
+    "id": "ec_lp_service_composite",
+    "copy-from": "kevlar_rigid",
+    "name": "prototype composite",
+    "repaired_with": "ec_lp_composite_stock",
+    "repair_difficulty": 7
+  }
+]

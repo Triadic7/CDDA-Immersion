@@ -1,0 +1,1023 @@
+[
+  {
+    "type": "overmap_special",
+    "id": "ec_lp_blacksite",
+    "locations": [
+      "land"
+    ],
+    "overmaps": [
+      {
+        "point": [
+          0,
+          0,
+          -2
+        ],
+        "overmap": "ec_lp_blacksite_0_0_b2",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          1,
+          0,
+          -2
+        ],
+        "overmap": "ec_lp_blacksite_1_0_b2",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          0,
+          0,
+          -1
+        ],
+        "overmap": "ec_lp_blacksite_0_0_b1",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          1,
+          0,
+          -1
+        ],
+        "overmap": "ec_lp_blacksite_1_0_b1",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          2,
+          0,
+          -1
+        ],
+        "overmap": "ec_lp_blacksite_2_0_b1",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          0,
+          1,
+          -1
+        ],
+        "overmap": "ec_lp_blacksite_0_1_b1",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          1,
+          1,
+          -1
+        ],
+        "overmap": "ec_lp_blacksite_1_1_b1",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "overmap": "ec_lp_blacksite_0_0_g",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          1,
+          0,
+          0
+        ],
+        "overmap": "ec_lp_blacksite_1_0_g",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          2,
+          0,
+          0
+        ],
+        "overmap": "ec_lp_blacksite_2_0_g",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          0,
+          1,
+          0
+        ],
+        "overmap": "ec_lp_blacksite_0_1_g",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          1,
+          1,
+          0
+        ],
+        "overmap": "ec_lp_blacksite_1_1_g",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          2,
+          1,
+          0
+        ],
+        "overmap": "ec_lp_blacksite_2_1_g",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          0,
+          2,
+          0
+        ],
+        "overmap": "ec_lp_blacksite_0_2_g",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          1,
+          2,
+          0
+        ],
+        "overmap": "ec_lp_blacksite_1_2_g",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          2,
+          2,
+          0
+        ],
+        "overmap": "ec_lp_blacksite_2_2_g",
+        "locations": [
+          "land"
+        ]
+      }
+    ],
+    "city_distance": [
+      8,
+      75
+    ],
+    "city_sizes": [
+      1,
+      -1
+    ],
+    "occurrences": [
+      3,
+      100
+    ],
+    "rotate": false,
+    "priority": 1,
+    "flags": [
+      "CLASSIC",
+      "MAN_MADE",
+      "GLOBALLY_UNIQUE"
+    ]
+  },
+  {
+    "type": "overmap_special",
+    "id": "ec_lp_convoy",
+    "locations": [
+      "land"
+    ],
+    "overmaps": [
+      {
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "overmap": "ec_lp_convoy_0_0_g",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          1,
+          0,
+          0
+        ],
+        "overmap": "ec_lp_convoy_1_0_g",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          0,
+          1,
+          0
+        ],
+        "overmap": "ec_lp_convoy_0_1_g",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          1,
+          1,
+          0
+        ],
+        "overmap": "ec_lp_convoy_1_1_g",
+        "locations": [
+          "land"
+        ]
+      }
+    ],
+    "city_distance": [
+      8,
+      75
+    ],
+    "city_sizes": [
+      1,
+      -1
+    ],
+    "occurrences": [
+      5,
+      100
+    ],
+    "rotate": false,
+    "priority": 1,
+    "flags": [
+      "CLASSIC",
+      "MAN_MADE",
+      "GLOBALLY_UNIQUE"
+    ]
+  },
+  {
+    "type": "overmap_special",
+    "id": "ec_lp_biomed",
+    "locations": [
+      "land"
+    ],
+    "overmaps": [
+      {
+        "point": [
+          0,
+          0,
+          -1
+        ],
+        "overmap": "ec_lp_biomed_0_0_b1",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          1,
+          0,
+          -1
+        ],
+        "overmap": "ec_lp_biomed_1_0_b1",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          0,
+          1,
+          -1
+        ],
+        "overmap": "ec_lp_biomed_0_1_b1",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          1,
+          1,
+          -1
+        ],
+        "overmap": "ec_lp_biomed_1_1_b1",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "overmap": "ec_lp_biomed_0_0_g",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          1,
+          0,
+          0
+        ],
+        "overmap": "ec_lp_biomed_1_0_g",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          0,
+          1,
+          0
+        ],
+        "overmap": "ec_lp_biomed_0_1_g",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          1,
+          1,
+          0
+        ],
+        "overmap": "ec_lp_biomed_1_1_g",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          0,
+          2,
+          0
+        ],
+        "overmap": "ec_lp_biomed_0_2_g",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          1,
+          2,
+          0
+        ],
+        "overmap": "ec_lp_biomed_1_2_g",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          0,
+          0,
+          1
+        ],
+        "overmap": "ec_lp_biomed_0_0_u1",
+        "locations": [
+          "open_air"
+        ]
+      },
+      {
+        "point": [
+          1,
+          0,
+          1
+        ],
+        "overmap": "ec_lp_biomed_1_0_u1",
+        "locations": [
+          "open_air"
+        ]
+      }
+    ],
+    "city_distance": [
+      8,
+      75
+    ],
+    "city_sizes": [
+      1,
+      -1
+    ],
+    "occurrences": [
+      4,
+      100
+    ],
+    "rotate": false,
+    "priority": 1,
+    "flags": [
+      "CLASSIC",
+      "MAN_MADE",
+      "GLOBALLY_UNIQUE"
+    ]
+  },
+  {
+    "type": "overmap_special",
+    "id": "ec_lp_engineering",
+    "locations": [
+      "land"
+    ],
+    "overmaps": [
+      {
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "overmap": "ec_lp_engineering_0_0_g",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          1,
+          0,
+          0
+        ],
+        "overmap": "ec_lp_engineering_1_0_g",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          2,
+          0,
+          0
+        ],
+        "overmap": "ec_lp_engineering_2_0_g",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          0,
+          1,
+          0
+        ],
+        "overmap": "ec_lp_engineering_0_1_g",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          1,
+          1,
+          0
+        ],
+        "overmap": "ec_lp_engineering_1_1_g",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          2,
+          1,
+          0
+        ],
+        "overmap": "ec_lp_engineering_2_1_g",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          0,
+          0,
+          1
+        ],
+        "overmap": "ec_lp_engineering_0_0_u1",
+        "locations": [
+          "open_air"
+        ]
+      },
+      {
+        "point": [
+          1,
+          0,
+          1
+        ],
+        "overmap": "ec_lp_engineering_1_0_u1",
+        "locations": [
+          "open_air"
+        ]
+      },
+      {
+        "point": [
+          2,
+          0,
+          1
+        ],
+        "overmap": "ec_lp_engineering_2_0_u1",
+        "locations": [
+          "open_air"
+        ]
+      }
+    ],
+    "city_distance": [
+      8,
+      75
+    ],
+    "city_sizes": [
+      1,
+      -1
+    ],
+    "occurrences": [
+      5,
+      100
+    ],
+    "rotate": false,
+    "priority": 1,
+    "flags": [
+      "CLASSIC",
+      "MAN_MADE",
+      "GLOBALLY_UNIQUE"
+    ]
+  },
+  {
+    "type": "overmap_special",
+    "id": "ec_lp_shelter",
+    "locations": [
+      "land"
+    ],
+    "overmaps": [
+      {
+        "point": [
+          0,
+          0,
+          -2
+        ],
+        "overmap": "ec_lp_shelter_0_0_b2",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          1,
+          0,
+          -2
+        ],
+        "overmap": "ec_lp_shelter_1_0_b2",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          0,
+          0,
+          -1
+        ],
+        "overmap": "ec_lp_shelter_0_0_b1",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          1,
+          0,
+          -1
+        ],
+        "overmap": "ec_lp_shelter_1_0_b1",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "overmap": "ec_lp_shelter_0_0_g",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          1,
+          0,
+          0
+        ],
+        "overmap": "ec_lp_shelter_1_0_g",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          0,
+          1,
+          0
+        ],
+        "overmap": "ec_lp_shelter_0_1_g",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          1,
+          1,
+          0
+        ],
+        "overmap": "ec_lp_shelter_1_1_g",
+        "locations": [
+          "land"
+        ]
+      }
+    ],
+    "city_distance": [
+      8,
+      75
+    ],
+    "city_sizes": [
+      1,
+      -1
+    ],
+    "occurrences": [
+      3,
+      100
+    ],
+    "rotate": false,
+    "priority": 1,
+    "flags": [
+      "CLASSIC",
+      "MAN_MADE",
+      "GLOBALLY_UNIQUE"
+    ]
+  },
+  {
+    "type": "overmap_special",
+    "id": "ec_lp_expo",
+    "locations": [
+      "land"
+    ],
+    "overmaps": [
+      {
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "overmap": "ec_lp_expo_0_0_g",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          1,
+          0,
+          0
+        ],
+        "overmap": "ec_lp_expo_1_0_g",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          2,
+          0,
+          0
+        ],
+        "overmap": "ec_lp_expo_2_0_g",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          0,
+          1,
+          0
+        ],
+        "overmap": "ec_lp_expo_0_1_g",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          1,
+          1,
+          0
+        ],
+        "overmap": "ec_lp_expo_1_1_g",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          2,
+          1,
+          0
+        ],
+        "overmap": "ec_lp_expo_2_1_g",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          0,
+          2,
+          0
+        ],
+        "overmap": "ec_lp_expo_0_2_g",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          1,
+          2,
+          0
+        ],
+        "overmap": "ec_lp_expo_1_2_g",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          2,
+          2,
+          0
+        ],
+        "overmap": "ec_lp_expo_2_2_g",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          0,
+          0,
+          1
+        ],
+        "overmap": "ec_lp_expo_0_0_u1",
+        "locations": [
+          "open_air"
+        ]
+      },
+      {
+        "point": [
+          1,
+          0,
+          1
+        ],
+        "overmap": "ec_lp_expo_1_0_u1",
+        "locations": [
+          "open_air"
+        ]
+      },
+      {
+        "point": [
+          2,
+          0,
+          1
+        ],
+        "overmap": "ec_lp_expo_2_0_u1",
+        "locations": [
+          "open_air"
+        ]
+      }
+    ],
+    "city_distance": [
+      8,
+      75
+    ],
+    "city_sizes": [
+      1,
+      -1
+    ],
+    "occurrences": [
+      5,
+      100
+    ],
+    "rotate": false,
+    "priority": 1,
+    "flags": [
+      "CLASSIC",
+      "MAN_MADE",
+      "GLOBALLY_UNIQUE"
+    ]
+  },
+  {
+    "type": "overmap_special",
+    "id": "ec_lp_testing",
+    "locations": [
+      "land"
+    ],
+    "overmaps": [
+      {
+        "point": [
+          0,
+          0,
+          -1
+        ],
+        "overmap": "ec_lp_testing_0_0_b1",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          1,
+          0,
+          -1
+        ],
+        "overmap": "ec_lp_testing_1_0_b1",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          2,
+          0,
+          -1
+        ],
+        "overmap": "ec_lp_testing_2_0_b1",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          0,
+          1,
+          -1
+        ],
+        "overmap": "ec_lp_testing_0_1_b1",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          1,
+          1,
+          -1
+        ],
+        "overmap": "ec_lp_testing_1_1_b1",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "overmap": "ec_lp_testing_0_0_g",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          1,
+          0,
+          0
+        ],
+        "overmap": "ec_lp_testing_1_0_g",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          2,
+          0,
+          0
+        ],
+        "overmap": "ec_lp_testing_2_0_g",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          0,
+          1,
+          0
+        ],
+        "overmap": "ec_lp_testing_0_1_g",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          1,
+          1,
+          0
+        ],
+        "overmap": "ec_lp_testing_1_1_g",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          2,
+          1,
+          0
+        ],
+        "overmap": "ec_lp_testing_2_1_g",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          0,
+          2,
+          0
+        ],
+        "overmap": "ec_lp_testing_0_2_g",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          1,
+          2,
+          0
+        ],
+        "overmap": "ec_lp_testing_1_2_g",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          2,
+          2,
+          0
+        ],
+        "overmap": "ec_lp_testing_2_2_g",
+        "locations": [
+          "land"
+        ]
+      }
+    ],
+    "city_distance": [
+      8,
+      75
+    ],
+    "city_sizes": [
+      1,
+      -1
+    ],
+    "occurrences": [
+      3,
+      100
+    ],
+    "rotate": false,
+    "priority": 1,
+    "flags": [
+      "CLASSIC",
+      "MAN_MADE",
+      "GLOBALLY_UNIQUE"
+    ]
+  }
+]

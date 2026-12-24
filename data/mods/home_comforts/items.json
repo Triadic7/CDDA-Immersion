@@ -1,0 +1,89 @@
+[
+  {
+    "type": "ITEM",
+    "id": "ec_hc_cushion",
+    "category": "other",
+    "name": {
+      "str": "patchwork floor cushion"
+    },
+    "description": "A compact cushion sewn from salvaged cloth.  Useful as a pillow when sleeping or as padding for homemade furniture.",
+    "looks_like": "pillow",
+    "weight": "300 g",
+    "volume": "4 L",
+    "symbol": ",",
+    "color": "light_gray",
+    "material": [
+      "cotton"
+    ],
+    "price": "0 cent",
+    "price_postapoc": "5 cent",
+    "flags": [
+      "SLEEP_AID"
+    ]
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_hc_bolster",
+    "category": "other",
+    "name": {
+      "str": "patchwork bolster"
+    },
+    "description": "A long, soft cushion for supporting your head and neck while sleeping.",
+    "looks_like": "pillow",
+    "weight": "700 g",
+    "volume": "12 L",
+    "symbol": ",",
+    "color": "light_gray",
+    "material": [
+      "cotton"
+    ],
+    "price": "0 cent",
+    "price_postapoc": "5 cent",
+    "flags": [
+      "SLEEP_AID"
+    ]
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_hc_shark",
+    "category": "other",
+    "name": {
+      "str": "hand-sewn shark plushie"
+    },
+    "description": "A slightly lopsided but lovable shark made by hand from salvaged fabric.  A comforting companion at bedtime.",
+    "looks_like": "shark_plushie",
+    "weight": "625 g",
+    "volume": "30 L",
+    "symbol": ",",
+    "color": "cyan",
+    "material": [
+      "cotton"
+    ],
+    "price": "0 cent",
+    "price_postapoc": "5 cent",
+    "flags": [
+      "SLEEP_AID"
+    ]
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_hc_sketch",
+    "category": "other",
+    "name": {
+      "str": "framed handmade sketch"
+    },
+    "description": "A drawing in a small wooden frame.  It serves no practical purpose, but makes a shelter feel a little more like home.",
+    "looks_like": "home_picture",
+    "weight": "200 g",
+    "volume": "650 ml",
+    "symbol": "*",
+    "color": "brown",
+    "material": [
+      "wood",
+      "paper"
+    ],
+    "price": "0 cent",
+    "price_postapoc": "5 cent",
+    "flags": []
+  }
+]

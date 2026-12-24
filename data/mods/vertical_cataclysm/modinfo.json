@@ -1,0 +1,13 @@
+[
+  {
+    "type": "MOD_INFO",
+    "id": "everyday_vertical_cataclysm",
+    "name": "Everyday Cataclysm: Vertical Cataclysm",
+    "description": "Multi-floor urban structures with matched stairways and different floor uses.",
+    "category": "content",
+    "dependencies": [
+      "dda"
+    ],
+    "version": "1.0.0"
+  }
+]

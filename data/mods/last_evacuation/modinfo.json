@@ -1,0 +1,13 @@
+[
+  {
+    "type": "MOD_INFO",
+    "id": "everyday_last_evacuation",
+    "name": "Everyday Cataclysm: The Last Evacuation",
+    "description": "Emergency infrastructure and localized infected, three site plans per location.",
+    "category": "content",
+    "dependencies": [
+      "dda"
+    ],
+    "version": "1.0.0"
+  }
+]

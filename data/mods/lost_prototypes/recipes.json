@@ -1,0 +1,621 @@
+[
+  {
+    "type": "recipe",
+    "result": "ec_lp_behemoth_charge",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_OTHER",
+    "skill_used": "fabrication",
+    "difficulty": 6,
+    "time": "30 m",
+    "activity_level": "LIGHT_EXERCISE",
+    "autolearn": false,
+    "book_learn": [
+      [
+        "ec_lp_doc_behemoth",
+        6
+      ]
+    ],
+    "qualities": [
+      {
+        "id": "SCREW",
+        "level": 1
+      }
+    ],
+    "components": [
+      [
+        [
+          "ec_lp_substrate",
+          1
+        ]
+      ],
+      [
+        [
+          "ec_lp_circuit_stock",
+          1
+        ]
+      ]
+    ],
+    "charges": 4
+  },
+  {
+    "type": "recipe",
+    "result": "ec_lp_lancer_charge",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_OTHER",
+    "skill_used": "electronics",
+    "difficulty": 6,
+    "time": "30 m",
+    "activity_level": "LIGHT_EXERCISE",
+    "autolearn": false,
+    "book_learn": [
+      [
+        "ec_lp_doc_lancer",
+        6
+      ]
+    ],
+    "qualities": [
+      {
+        "id": "SCREW",
+        "level": 1
+      }
+    ],
+    "components": [
+      [
+        [
+          "ec_lp_substrate",
+          1
+        ]
+      ],
+      [
+        [
+          "ec_lp_circuit_stock",
+          1
+        ]
+      ]
+    ],
+    "charges": 4
+  },
+  {
+    "type": "recipe",
+    "result": "ec_lp_thunderhead_charge",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_OTHER",
+    "skill_used": "fabrication",
+    "difficulty": 6,
+    "time": "30 m",
+    "activity_level": "LIGHT_EXERCISE",
+    "autolearn": false,
+    "book_learn": [
+      [
+        "ec_lp_doc_thunderhead",
+        6
+      ]
+    ],
+    "qualities": [
+      {
+        "id": "SCREW",
+        "level": 1
+      }
+    ],
+    "components": [
+      [
+        [
+          "ec_lp_substrate",
+          1
+        ]
+      ],
+      [
+        [
+          "ec_lp_circuit_stock",
+          1
+        ]
+      ]
+    ],
+    "charges": 4
+  },
+  {
+    "type": "recipe",
+    "result": "ec_lp_warden_charge",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_OTHER",
+    "skill_used": "fabrication",
+    "difficulty": 6,
+    "time": "30 m",
+    "activity_level": "LIGHT_EXERCISE",
+    "autolearn": false,
+    "book_learn": [
+      [
+        "ec_lp_doc_warden",
+        6
+      ]
+    ],
+    "qualities": [
+      {
+        "id": "SCREW",
+        "level": 1
+      }
+    ],
+    "components": [
+      [
+        [
+          "ec_lp_substrate",
+          1
+        ]
+      ],
+      [
+        [
+          "ec_lp_circuit_stock",
+          1
+        ]
+      ]
+    ],
+    "charges": 4
+  },
+  {
+    "type": "recipe",
+    "result": "ec_lp_alloy_stock",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_OTHER",
+    "skill_used": "fabrication",
+    "difficulty": 6,
+    "time": "40 m",
+    "activity_level": "LIGHT_EXERCISE",
+    "autolearn": false,
+    "book_learn": [
+      [
+        "ec_lp_doc_aegis",
+        6
+      ]
+    ],
+    "qualities": [
+      {
+        "id": "SCREW",
+        "level": 1
+      }
+    ],
+    "components": [
+      [
+        [
+          "ec_lp_substrate",
+          1
+        ]
+      ],
+      [
+        [
+          "scrap",
+          2
+        ]
+      ]
+    ]
+  },
+  {
+    "type": "recipe",
+    "result": "ec_lp_composite_stock",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_OTHER",
+    "skill_used": "fabrication",
+    "difficulty": 6,
+    "time": "40 m",
+    "activity_level": "LIGHT_EXERCISE",
+    "autolearn": false,
+    "book_learn": [
+      [
+        "ec_lp_doc_aegis",
+        6
+      ]
+    ],
+    "qualities": [
+      {
+        "id": "SCREW",
+        "level": 1
+      }
+    ],
+    "components": [
+      [
+        [
+          "ec_lp_substrate",
+          1
+        ]
+      ],
+      [
+        [
+          "plastic_chunk",
+          2
+        ]
+      ]
+    ]
+  },
+  {
+    "type": "recipe",
+    "result": "ec_lp_circuit_stock",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_OTHER",
+    "skill_used": "electronics",
+    "difficulty": 6,
+    "time": "35 m",
+    "activity_level": "LIGHT_EXERCISE",
+    "autolearn": false,
+    "book_learn": [
+      [
+        "ec_lp_doc_arcstrike",
+        6
+      ]
+    ],
+    "qualities": [
+      {
+        "id": "SCREW",
+        "level": 1
+      }
+    ],
+    "components": [
+      [
+        [
+          "ec_lp_substrate",
+          1
+        ]
+      ],
+      [
+        [
+          "e_scrap",
+          2
+        ]
+      ]
+    ]
+  },
+  {
+    "type": "recipe",
+    "result": "ec_lp_filter_stock",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_OTHER",
+    "skill_used": "fabrication",
+    "difficulty": 5,
+    "time": "25 m",
+    "activity_level": "LIGHT_EXERCISE",
+    "autolearn": false,
+    "book_learn": [
+      [
+        "ec_lp_doc_terracore",
+        5
+      ]
+    ],
+    "qualities": [
+      {
+        "id": "SCREW",
+        "level": 1
+      }
+    ],
+    "components": [
+      [
+        [
+          "ec_lp_substrate",
+          1
+        ]
+      ],
+      [
+        [
+          "plastic_chunk",
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "type": "recipe",
+    "result": "ec_lp_medical_stock",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_OTHER",
+    "skill_used": "firstaid",
+    "difficulty": 5,
+    "time": "25 m",
+    "activity_level": "LIGHT_EXERCISE",
+    "autolearn": false,
+    "book_learn": [
+      [
+        "ec_lp_doc_lifeline",
+        5
+      ]
+    ],
+    "qualities": [
+      {
+        "id": "SCREW",
+        "level": 1
+      }
+    ],
+    "components": [
+      [
+        [
+          "ec_lp_substrate",
+          1
+        ]
+      ],
+      [
+        [
+          "bandages",
+          2
+        ]
+      ]
+    ]
+  },
+  {
+    "type": "recipe",
+    "result": "bandages",
+    "id_suffix": "lp_research",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_OTHER",
+    "skill_used": "firstaid",
+    "difficulty": 4,
+    "time": "10 m",
+    "activity_level": "LIGHT_EXERCISE",
+    "autolearn": false,
+    "book_learn": [
+      [
+        "ec_lp_doc_lifeline",
+        4
+      ]
+    ],
+    "components": [
+      [
+        [
+          "ec_lp_medical_stock",
+          1
+        ]
+      ]
+    ],
+    "result_mult": 4
+  },
+  {
+    "type": "recipe",
+    "result": "pur_tablets",
+    "id_suffix": "lp_research",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_OTHER",
+    "skill_used": "fabrication",
+    "difficulty": 4,
+    "time": "10 m",
+    "activity_level": "LIGHT_EXERCISE",
+    "autolearn": false,
+    "book_learn": [
+      [
+        "ec_lp_doc_terracore",
+        4
+      ]
+    ],
+    "components": [
+      [
+        [
+          "ec_lp_filter_stock",
+          1
+        ]
+      ]
+    ],
+    "charges": 8
+  },
+  {
+    "type": "recipe",
+    "result": "ec_lp_alloy_stock",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_OTHER",
+    "skill_used": "mechanics",
+    "difficulty": 5,
+    "time": "35 m",
+    "activity_level": "LIGHT_EXERCISE",
+    "autolearn": false,
+    "book_learn": [
+      [
+        "ec_lp_doc_atlas",
+        5
+      ]
+    ],
+    "qualities": [
+      {
+        "id": "SCREW",
+        "level": 1
+      }
+    ],
+    "components": [
+      [
+        [
+          "ec_lp_substrate",
+          1
+        ]
+      ],
+      [
+        [
+          "scrap",
+          2
+        ]
+      ]
+    ],
+    "id_suffix": "lp_atlas"
+  },
+  {
+    "type": "recipe",
+    "result": "ec_lp_circuit_stock",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_OTHER",
+    "skill_used": "electronics",
+    "difficulty": 5,
+    "time": "35 m",
+    "activity_level": "LIGHT_EXERCISE",
+    "autolearn": false,
+    "book_learn": [
+      [
+        "ec_lp_doc_helios",
+        5
+      ]
+    ],
+    "qualities": [
+      {
+        "id": "SCREW",
+        "level": 1
+      }
+    ],
+    "components": [
+      [
+        [
+          "ec_lp_substrate",
+          1
+        ]
+      ],
+      [
+        [
+          "e_scrap",
+          2
+        ]
+      ]
+    ],
+    "id_suffix": "lp_helios"
+  },
+  {
+    "type": "recipe",
+    "result": "ec_lp_circuit_stock",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_OTHER",
+    "skill_used": "electronics",
+    "difficulty": 5,
+    "time": "35 m",
+    "activity_level": "LIGHT_EXERCISE",
+    "autolearn": false,
+    "book_learn": [
+      [
+        "ec_lp_doc_endurance",
+        5
+      ]
+    ],
+    "qualities": [
+      {
+        "id": "SCREW",
+        "level": 1
+      }
+    ],
+    "components": [
+      [
+        [
+          "ec_lp_substrate",
+          1
+        ]
+      ],
+      [
+        [
+          "e_scrap",
+          2
+        ]
+      ]
+    ],
+    "id_suffix": "lp_endurance"
+  },
+  {
+    "type": "recipe",
+    "result": "ec_lp_circuit_stock",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_OTHER",
+    "skill_used": "electronics",
+    "difficulty": 5,
+    "time": "35 m",
+    "activity_level": "LIGHT_EXERCISE",
+    "autolearn": false,
+    "book_learn": [
+      [
+        "ec_lp_doc_glacium",
+        5
+      ]
+    ],
+    "qualities": [
+      {
+        "id": "SCREW",
+        "level": 1
+      }
+    ],
+    "components": [
+      [
+        [
+          "ec_lp_substrate",
+          1
+        ]
+      ],
+      [
+        [
+          "e_scrap",
+          2
+        ]
+      ]
+    ],
+    "id_suffix": "lp_glacium"
+  },
+  {
+    "type": "recipe",
+    "result": "ec_lp_alloy_stock",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_OTHER",
+    "skill_used": "mechanics",
+    "difficulty": 5,
+    "time": "35 m",
+    "activity_level": "LIGHT_EXERCISE",
+    "autolearn": false,
+    "book_learn": [
+      [
+        "ec_lp_doc_titan",
+        5
+      ]
+    ],
+    "qualities": [
+      {
+        "id": "SCREW",
+        "level": 1
+      }
+    ],
+    "components": [
+      [
+        [
+          "ec_lp_substrate",
+          1
+        ]
+      ],
+      [
+        [
+          "scrap",
+          2
+        ]
+      ]
+    ],
+    "id_suffix": "lp_titan"
+  },
+  {
+    "type": "recipe",
+    "result": "ec_lp_composite_stock",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_OTHER",
+    "skill_used": "fabrication",
+    "difficulty": 5,
+    "time": "35 m",
+    "activity_level": "LIGHT_EXERCISE",
+    "autolearn": false,
+    "book_learn": [
+      [
+        "ec_lp_doc_nomad",
+        5
+      ]
+    ],
+    "qualities": [
+      {
+        "id": "SCREW",
+        "level": 1
+      }
+    ],
+    "components": [
+      [
+        [
+          "ec_lp_substrate",
+          1
+        ]
+      ],
+      [
+        [
+          "plastic_chunk",
+          2
+        ]
+      ]
+    ],
+    "id_suffix": "lp_nomad"
+  }
+]

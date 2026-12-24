@@ -1,0 +1,42 @@
+[
+  {
+    "type": "furniture",
+    "id": "f_ec_ms_prize_booth",
+    "copy-from": "f_displaycase",
+    "name": "carnival prize booth",
+    "description": "Faded stuffed animals line the ruined prize stall.  It still holds items.",
+    "looks_like": "f_displaycase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_ec_ms_baggage_conveyor",
+    "copy-from": "f_machinery_heavy",
+    "name": "baggage conveyor segment",
+    "description": "A dead baggage belt.  Its drive and frame may be salvaged.",
+    "looks_like": "f_machinery_heavy"
+  },
+  {
+    "type": "furniture",
+    "id": "f_ec_ms_turbine",
+    "copy-from": "f_machinery_heavy",
+    "name": "turbine machinery housing",
+    "description": "Pitted steel encases a stalled turbine housing, useful for salvage rather than producing power.",
+    "looks_like": "f_machinery_heavy"
+  },
+  {
+    "type": "furniture",
+    "id": "f_ec_ms_transformer",
+    "copy-from": "f_machinery_electronic",
+    "name": "industrial transformer",
+    "description": "An isolated dead transformer.  Some copper and electrical parts may be salvageable.",
+    "looks_like": "f_machinery_electronic"
+  },
+  {
+    "type": "furniture",
+    "id": "f_ec_ms_assembly_conveyor",
+    "copy-from": "f_machinery_heavy",
+    "name": "assembly conveyor segment",
+    "description": "A decommissioned assembly conveyor, salvageable for ordinary industrial parts.",
+    "looks_like": "f_machinery_heavy"
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "type": "MONSTER",
+    "id": "mon_ec_ms_maintenance",
+    "copy-from": "mon_zombie_technician",
+    "name": {
+      "str": "industrial maintenance zombie"
+    },
+    "description": "The torn uniform and greasy hands suggest a lifetime of factory work.  Its fingers twitch as if searching for a missing tool.",
+    "looks_like": "mon_zombie_technician",
+    "hp": 85,
+    "speed": 82,
+    "death_drops": "default_zombie_death_drops"
+  },
+  {
+    "type": "MONSTER",
+    "id": "mon_ec_ms_mascot",
+    "copy-from": "mon_zombie_tough",
+    "name": {
+      "str": "mascot zombie"
+    },
+    "description": "A ragged mauve rabbit costume clings to the creature.  One oversized ear droops and the torn seams show what is moving inside.",
+    "looks_like": "mon_zombie_tough",
+    "hp": 105,
+    "speed": 75,
+    "death_drops": "default_zombie_death_drops"
+  },
+  {
+    "type": "MONSTER",
+    "id": "mon_ec_ms_assembly_robot",
+    "copy-from": "mon_skitterbot",
+    "name": {
+      "str": "malfunctioning assembly robot"
+    },
+    "description": "A ruined yellow industrial robot drags its articulated limbs through the factory.  Its red optical sensor locks onto movement.",
+    "looks_like": "mon_skitterbot",
+    "hp": 150,
+    "speed": 85,
+    "volume": "135000 ml",
+    "weight": "110000 g",
+    "melee_skill": 5,
+    "melee_dice": 3,
+    "melee_dice_sides": 5,
+    "special_attacks": [],
+    "revert_to_itype": "null",
+    "death_function": {
+      "corpse_type": "NO_CORPSE"
+    },
+    "armor": {
+      "bash": 7,
+      "cut": 10,
+      "bullet": 5,
+      "electric": 0
+    },
+    "death_drops": "robots"
+  }
+]

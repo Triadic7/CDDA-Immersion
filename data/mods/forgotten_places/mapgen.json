@@ -1,0 +1,2211 @@
+[
+  {
+    "type": "mapgen",
+    "om_terrain": "ec_fp_diner",
+    "weight": 70,
+    "object": {
+      "fill_ter": "t_grass",
+      "rows": [
+        "ccccccccqqcppppppppppccc",
+        "ccccccccqqcppppppppppccc",
+        "ccccccccqqcppppppppppccc",
+        "cccccdccqqcppppppppppccc",
+        "ccccccccqqcppppppppppccc",
+        "ccccccccqqcppppppppppccc",
+        "cccrrssrbrrsrrrrrrrrrccc",
+        "cccreeeeeeeeergleejirccc",
+        "cccrfmfeeeegereeeeeerccc",
+        "cccseeeeeeegereeeeeesccc",
+        "cccreeeeeeeeeaeeeeehrccc",
+        "cccreeeeeeegereeeeeerccc",
+        "cccrfmfeeeeeereeeeeerccc",
+        "cccreeeeeeegerrrarrrrccc",
+        "cccseeeeeeeeerkeernerccc",
+        "cccreeeeeeeeeaeeereerccc",
+        "cccrfmfeeeeeereeeaeesccc",
+        "cccreeeeeeeeerekerelrccc",
+        "cccreeeeeeoeereeereerccc",
+        "cccrrrrrrrrrrrrarrrrrccc",
+        "cccccccccccccccccccccccc",
+        "cccccccccccccccccccccccc",
+        "cccccccccccccccccccccccc",
+        "cccccccccccccccccccccccc"
+      ],
+      "terrain": {
+        "a": "t_door_c",
+        "b": "t_door_locked",
+        "c": "t_grass",
+        "d": "t_grass",
+        "e": "t_linoleum_gray",
+        "f": "t_linoleum_gray",
+        "g": "t_linoleum_gray",
+        "h": "t_linoleum_gray",
+        "i": "t_linoleum_gray",
+        "j": "t_linoleum_gray",
+        "k": "t_linoleum_gray",
+        "l": "t_linoleum_gray",
+        "m": "t_linoleum_gray",
+        "n": "t_linoleum_gray",
+        "o": "t_linoleum_gray",
+        "p": "t_pavement",
+        "q": "t_sidewalk",
+        "r": "t_wall",
+        "s": "t_window_domestic"
+      },
+      "furniture": {
+        "d": "f_sign",
+        "f": "f_bench",
+        "g": "f_counter",
+        "h": "f_cupboard",
+        "i": "f_fridge",
+        "j": "f_oven",
+        "k": "f_rack",
+        "l": "f_sink",
+        "m": "f_table",
+        "o": "f_trashcan"
+      },
+      "place_items": [
+        {
+          "item": "kitchen",
+          "x": 5,
+          "y": 8,
+          "chance": 25
+        },
+        {
+          "item": "softdrinks_canned",
+          "x": 5,
+          "y": 12,
+          "chance": 30
+        },
+        {
+          "item": "snacks",
+          "x": 5,
+          "y": 16,
+          "chance": 30
+        },
+        {
+          "item": "snacks",
+          "x": 11,
+          "y": 8,
+          "chance": 35
+        },
+        {
+          "item": "kitchen",
+          "x": 11,
+          "y": 11,
+          "chance": 45
+        },
+        {
+          "item": "kitchen_nonfood",
+          "x": 14,
+          "y": 7,
+          "chance": 35
+        },
+        {
+          "item": "SUS_fridge",
+          "x": 19,
+          "y": 7,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 19,
+          "y": 10,
+          "chance": 32
+        },
+        {
+          "item": "cleaning",
+          "x": 14,
+          "y": 14,
+          "chance": 25
+        },
+        {
+          "item": "cannedfood",
+          "x": 15,
+          "y": 17,
+          "chance": 28
+        },
+        {
+          "item": "ec_fp_diner_note_group",
+          "x": 11,
+          "y": 8,
+          "chance": 70
+        }
+      ],
+      "place_toilets": [
+        {
+          "x": 18,
+          "y": 14
+        }
+      ],
+      "place_signs": [
+        {
+          "x": 5,
+          "y": 3,
+          "signage": "CLOSED — THANK YOU FOR STOPPING."
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "ec_fp_diner",
+    "weight": 30,
+    "object": {
+      "fill_ter": "t_grass",
+      "rows": [
+        "ccccccccqqcppppppppppccc",
+        "ccccccccqqcppppppppppccc",
+        "ccccccccqqcppppppppppccc",
+        "cccccdccqqcppppppppppccc",
+        "ccccccccqqcppppppppppccc",
+        "ccccccccqqcppppppppppccc",
+        "cccrrtsrbrrsrrrrrrrrrccc",
+        "cccreeeeeeeeergleejirccc",
+        "cccrfmfeeeegereeeeeerccc",
+        "cccseeeeeeegereeeeeesccc",
+        "cccreeeeeeeeeaeeeeehrccc",
+        "cccreeeeeeegereeeeeerccc",
+        "cccrfmfeeeeeereeeeeerccc",
+        "cccreeeeeeegerrrarrrrccc",
+        "cccseeeeeeeeerkeernerccc",
+        "cccreeeeeeeeeaeeereerccc",
+        "cccrfmfeeeeeereeeaeesccc",
+        "cccreeeeeeeeerekerelrccc",
+        "cccreeeeeeoeereeereerccc",
+        "cccrrrrrrrrrrrrarrrrrccc",
+        "cccccccccccccccccccccccc",
+        "cccccccccccccccccccccccc",
+        "cccccccccccccccccccccccc",
+        "cccccccccccccccccccccccc"
+      ],
+      "terrain": {
+        "a": "t_door_c",
+        "b": "t_door_locked",
+        "c": "t_grass",
+        "d": "t_grass",
+        "e": "t_linoleum_gray",
+        "f": "t_linoleum_gray",
+        "g": "t_linoleum_gray",
+        "h": "t_linoleum_gray",
+        "i": "t_linoleum_gray",
+        "j": "t_linoleum_gray",
+        "k": "t_linoleum_gray",
+        "l": "t_linoleum_gray",
+        "m": "t_linoleum_gray",
+        "n": "t_linoleum_gray",
+        "o": "t_linoleum_gray",
+        "p": "t_pavement",
+        "q": "t_sidewalk",
+        "r": "t_wall",
+        "s": "t_window_domestic",
+        "t": "t_window_frame"
+      },
+      "furniture": {
+        "d": "f_sign",
+        "f": "f_bench",
+        "g": "f_counter",
+        "h": "f_cupboard",
+        "i": "f_fridge",
+        "j": "f_oven",
+        "k": "f_rack",
+        "l": "f_sink",
+        "m": "f_table",
+        "o": "f_trashcan"
+      },
+      "place_items": [
+        {
+          "item": "kitchen",
+          "x": 5,
+          "y": 8,
+          "chance": 11
+        },
+        {
+          "item": "softdrinks_canned",
+          "x": 5,
+          "y": 12,
+          "chance": 14
+        },
+        {
+          "item": "snacks",
+          "x": 5,
+          "y": 16,
+          "chance": 14
+        },
+        {
+          "item": "snacks",
+          "x": 11,
+          "y": 8,
+          "chance": 16
+        },
+        {
+          "item": "kitchen",
+          "x": 11,
+          "y": 11,
+          "chance": 20
+        },
+        {
+          "item": "kitchen_nonfood",
+          "x": 14,
+          "y": 7,
+          "chance": 16
+        },
+        {
+          "item": "SUS_fridge",
+          "x": 19,
+          "y": 7,
+          "chance": 10
+        },
+        {
+          "item": "cannedfood",
+          "x": 19,
+          "y": 10,
+          "chance": 14
+        },
+        {
+          "item": "cleaning",
+          "x": 14,
+          "y": 14,
+          "chance": 11
+        },
+        {
+          "item": "cannedfood",
+          "x": 15,
+          "y": 17,
+          "chance": 13
+        },
+        {
+          "item": "ec_fp_diner_note_group",
+          "x": 11,
+          "y": 8,
+          "chance": 32
+        }
+      ],
+      "place_toilets": [
+        {
+          "x": 18,
+          "y": 14
+        }
+      ],
+      "place_signs": [
+        {
+          "x": 5,
+          "y": 3,
+          "signage": "CLOSED — THANK YOU FOR STOPPING."
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "ec_fp_diner_roof",
+    "object": {
+      "fill_ter": "t_open_air",
+      "rows": [
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "terrain": {
+        "R": "t_flat_roof",
+        "a": "t_open_air"
+      }
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "ec_fp_clinic",
+    "weight": 70,
+    "object": {
+      "fill_ter": "t_grass",
+      "rows": [
+        "ccccccccccppoooooooocccc",
+        "ccccccccccppoooooooocccc",
+        "ccccccccccppoooooooocccc",
+        "ccccccdcccppoooooooocccc",
+        "ccccccccccppoooooooocccc",
+        "cccqqrqrqqbqqqrqqqrqqccc",
+        "cccqgggeeeeeeeeehheiqccc",
+        "cccqeeeeeeeeeeeeeeeeqccc",
+        "cccqmeeeeeeeeeeeeeeeqccc",
+        "cccqeeeeeeeeeeeeeeeeqccc",
+        "cccqqqqqqqaqqqqaqqqqqccc",
+        "cccqeeeeeeeqeeeeqeenqccc",
+        "cccqfheeeeeqfheeqeeeqccc",
+        "cccreeeeeeeqeeeeqeeerccc",
+        "cccqeeeeeeeaeeeeaeelqccc",
+        "cccqeeeeeeeqeeeeqeeeqccc",
+        "cccqleeeeejqeeeeqeeeqccc",
+        "cccqeeeeeeeqleejqekeqccc",
+        "cccqeeeeeeeqeeeeqeeeqccc",
+        "cccqqqrqqqqqqaqqqqrqqccc",
+        "cccccccccccccccccccccccc",
+        "cccccccccccccccccccccccc",
+        "cccccccccccccccccccccccc",
+        "cccccccccccccccccccccccc"
+      ],
+      "terrain": {
+        "a": "t_door_c",
+        "b": "t_door_locked",
+        "c": "t_grass",
+        "d": "t_grass",
+        "e": "t_linoleum_gray",
+        "f": "t_linoleum_gray",
+        "g": "t_linoleum_gray",
+        "h": "t_linoleum_gray",
+        "i": "t_linoleum_gray",
+        "j": "t_linoleum_gray",
+        "k": "t_linoleum_gray",
+        "l": "t_linoleum_gray",
+        "m": "t_linoleum_gray",
+        "n": "t_linoleum_gray",
+        "o": "t_pavement",
+        "p": "t_sidewalk",
+        "q": "t_wall",
+        "r": "t_window_domestic"
+      },
+      "furniture": {
+        "d": "f_sign",
+        "f": "f_bed",
+        "g": "f_chair",
+        "h": "f_counter",
+        "i": "f_filing_cabinet",
+        "j": "f_glass_cabinet",
+        "k": "f_rack",
+        "l": "f_sink",
+        "m": "f_table"
+      },
+      "place_items": [
+        {
+          "item": "homebooks",
+          "x": 4,
+          "y": 8,
+          "chance": 35
+        },
+        {
+          "item": "office",
+          "x": 16,
+          "y": 6,
+          "chance": 30
+        },
+        {
+          "item": "office",
+          "x": 19,
+          "y": 6,
+          "chance": 25
+        },
+        {
+          "item": "ec_fp_clinic_supplies",
+          "x": 5,
+          "y": 12,
+          "chance": 55
+        },
+        {
+          "item": "ec_fp_clinic_supplies",
+          "x": 10,
+          "y": 16,
+          "chance": 40
+        },
+        {
+          "item": "ec_fp_clinic_supplies",
+          "x": 13,
+          "y": 12,
+          "chance": 45
+        },
+        {
+          "item": "tools_medical",
+          "x": 15,
+          "y": 17,
+          "chance": 25
+        },
+        {
+          "item": "cleaning",
+          "x": 19,
+          "y": 14,
+          "chance": 20
+        },
+        {
+          "item": "cleaning",
+          "x": 18,
+          "y": 17,
+          "chance": 25
+        },
+        {
+          "item": "ec_fp_clinic_note_group",
+          "x": 16,
+          "y": 6,
+          "chance": 70
+        }
+      ],
+      "place_toilets": [
+        {
+          "x": 19,
+          "y": 11
+        }
+      ],
+      "place_signs": [
+        {
+          "x": 6,
+          "y": 3,
+          "signage": "CLINIC CLOSED — ALL APPOINTMENTS CANCELLED"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "ec_fp_clinic",
+    "weight": 30,
+    "object": {
+      "fill_ter": "t_grass",
+      "rows": [
+        "ccccccccccppoooooooocccc",
+        "ccccccccccppoooooooocccc",
+        "ccccccccccppoooooooocccc",
+        "ccccccdcccppoooooooocccc",
+        "ccccccccccppoooooooocccc",
+        "cccqqsqrqqbqqqrqqqrqqccc",
+        "cccqgggeeeeeeeeehheiqccc",
+        "cccqeeeeeeeeeeeeeeeeqccc",
+        "cccqmeeeeeeeeeeeeeeeqccc",
+        "cccqeeeeeeeeeeeeeeeeqccc",
+        "cccqqqqqqqaqqqqaqqqqqccc",
+        "cccqeeeeeeeqeeeeqeenqccc",
+        "cccqfheeeeeqfheeqeeeqccc",
+        "cccreeeeeeeqeeeeqeeerccc",
+        "cccqeeeeeeeaeeeeaeelqccc",
+        "cccqeeeeeeeqeeeeqeeeqccc",
+        "cccqleeeeejqeeeeqeeeqccc",
+        "cccqeeeeeeeqleejqekeqccc",
+        "cccqeeeeeeeqeeeeqeeeqccc",
+        "cccqqqrqqqqqqaqqqqrqqccc",
+        "cccccccccccccccccccccccc",
+        "cccccccccccccccccccccccc",
+        "cccccccccccccccccccccccc",
+        "cccccccccccccccccccccccc"
+      ],
+      "terrain": {
+        "a": "t_door_c",
+        "b": "t_door_locked",
+        "c": "t_grass",
+        "d": "t_grass",
+        "e": "t_linoleum_gray",
+        "f": "t_linoleum_gray",
+        "g": "t_linoleum_gray",
+        "h": "t_linoleum_gray",
+        "i": "t_linoleum_gray",
+        "j": "t_linoleum_gray",
+        "k": "t_linoleum_gray",
+        "l": "t_linoleum_gray",
+        "m": "t_linoleum_gray",
+        "n": "t_linoleum_gray",
+        "o": "t_pavement",
+        "p": "t_sidewalk",
+        "q": "t_wall",
+        "r": "t_window_domestic",
+        "s": "t_window_frame"
+      },
+      "furniture": {
+        "d": "f_sign",
+        "f": "f_bed",
+        "g": "f_chair",
+        "h": "f_counter",
+        "i": "f_filing_cabinet",
+        "j": "f_glass_cabinet",
+        "k": "f_rack",
+        "l": "f_sink",
+        "m": "f_table"
+      },
+      "place_items": [
+        {
+          "item": "homebooks",
+          "x": 4,
+          "y": 8,
+          "chance": 16
+        },
+        {
+          "item": "office",
+          "x": 16,
+          "y": 6,
+          "chance": 14
+        },
+        {
+          "item": "office",
+          "x": 19,
+          "y": 6,
+          "chance": 11
+        },
+        {
+          "item": "ec_fp_clinic_supplies",
+          "x": 5,
+          "y": 12,
+          "chance": 25
+        },
+        {
+          "item": "ec_fp_clinic_supplies",
+          "x": 10,
+          "y": 16,
+          "chance": 18
+        },
+        {
+          "item": "ec_fp_clinic_supplies",
+          "x": 13,
+          "y": 12,
+          "chance": 20
+        },
+        {
+          "item": "tools_medical",
+          "x": 15,
+          "y": 17,
+          "chance": 11
+        },
+        {
+          "item": "cleaning",
+          "x": 19,
+          "y": 14,
+          "chance": 9
+        },
+        {
+          "item": "cleaning",
+          "x": 18,
+          "y": 17,
+          "chance": 11
+        },
+        {
+          "item": "ec_fp_clinic_note_group",
+          "x": 16,
+          "y": 6,
+          "chance": 32
+        }
+      ],
+      "place_toilets": [
+        {
+          "x": 19,
+          "y": 11
+        }
+      ],
+      "place_signs": [
+        {
+          "x": 6,
+          "y": 3,
+          "signage": "CLINIC CLOSED — ALL APPOINTMENTS CANCELLED"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "ec_fp_clinic_roof",
+    "object": {
+      "fill_ter": "t_open_air",
+      "rows": [
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "terrain": {
+        "R": "t_flat_roof",
+        "a": "t_open_air"
+      }
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "ec_fp_depot",
+    "weight": 70,
+    "object": {
+      "fill_ter": "t_grass",
+      "rows": [
+        "dddddddggggggggggddddddd",
+        "dddddddggggggggggddddddd",
+        "dddddddggggggggggddddddd",
+        "dddddfdggggggggggddddddd",
+        "dddddddggggggggggddddddd",
+        "ddddrsrcccbrrrrrsrrrdddd",
+        "ddddrmmhhhhhhhhhhhprdddd",
+        "ddddrhhhhhhhhhhhhhhrdddd",
+        "ddddrhhhhhhhhhhhhhmrdddd",
+        "ddddshhhhhhhhhhhhhhsdddd",
+        "ddddrmhhhhhhhhhhhhhrdddd",
+        "ddddrhhhhhhhhhhhhhhrdddd",
+        "ddddrqqqqaqqqqqaqqqrdddd",
+        "ddddrhhhhhhhqhhhhhordddd",
+        "ddddrhkhhhhhqhhhhhhrdddd",
+        "ddddrhjhhhhhahhhhhnrdddd",
+        "ddddrhhhhhhhqhihhhhrdddd",
+        "ddedrmhlhhhhqhhhhhmrdddd",
+        "ddddrrsrrrrrrrrarrsrdddd",
+        "dddddddddddddddddddddddd",
+        "dddddddddddddddddddddddd",
+        "dddddddddddddddddddddddd",
+        "dddddddddddddddddddddddd",
+        "dddddddddddddddddddddddd"
+      ],
+      "terrain": {
+        "a": "t_door_c",
+        "b": "t_door_locked",
+        "c": "t_door_metal_corrugated_c",
+        "d": "t_grass",
+        "e": "t_grass",
+        "f": "t_grass",
+        "g": "t_pavement",
+        "h": "t_thconc_floor",
+        "i": "t_thconc_floor",
+        "j": "t_thconc_floor",
+        "k": "t_thconc_floor",
+        "l": "t_thconc_floor",
+        "m": "t_thconc_floor",
+        "n": "t_thconc_floor",
+        "o": "t_thconc_floor",
+        "p": "t_thconc_floor",
+        "q": "t_wall",
+        "r": "t_wall_wood",
+        "s": "t_window_domestic"
+      },
+      "furniture": {
+        "e": "f_bench",
+        "f": "f_sign",
+        "i": "f_cardboard_box",
+        "j": "f_chair",
+        "k": "f_desk",
+        "l": "f_locker",
+        "m": "f_rack",
+        "n": "f_sink",
+        "o": "f_washer",
+        "p": "f_workbench"
+      },
+      "place_items": [
+        {
+          "item": "ec_fp_depot_supplies",
+          "x": 5,
+          "y": 6,
+          "chance": 55
+        },
+        {
+          "item": "tools_carpentry",
+          "x": 6,
+          "y": 6,
+          "chance": 28
+        },
+        {
+          "item": "ec_fp_depot_supplies",
+          "x": 18,
+          "y": 6,
+          "chance": 45
+        },
+        {
+          "item": "tools_common",
+          "x": 18,
+          "y": 8,
+          "chance": 30
+        },
+        {
+          "item": "garden_shed",
+          "x": 5,
+          "y": 10,
+          "chance": 22
+        },
+        {
+          "item": "office",
+          "x": 6,
+          "y": 14,
+          "chance": 30
+        },
+        {
+          "item": "tools_lighting",
+          "x": 7,
+          "y": 17,
+          "chance": 22
+        },
+        {
+          "item": "camping",
+          "x": 5,
+          "y": 17,
+          "chance": 25
+        },
+        {
+          "item": "cleaning",
+          "x": 18,
+          "y": 15,
+          "chance": 25
+        },
+        {
+          "item": "ec_fp_depot_supplies",
+          "x": 18,
+          "y": 17,
+          "chance": 35
+        },
+        {
+          "item": "clutter_basement",
+          "x": 14,
+          "y": 16,
+          "chance": 28
+        },
+        {
+          "item": "ec_fp_depot_note_group",
+          "x": 6,
+          "y": 14,
+          "chance": 70
+        }
+      ],
+      "place_signs": [
+        {
+          "x": 5,
+          "y": 3,
+          "signage": "TRAIL MAINTENANCE — AUTHORIZED PERSONNEL ONLY"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "ec_fp_depot",
+    "weight": 30,
+    "object": {
+      "fill_ter": "t_grass",
+      "rows": [
+        "dddddddggggggggggddddddd",
+        "dddddddggggggggggddddddd",
+        "dddddddggggggggggddddddd",
+        "dddddfdggggggggggddddddd",
+        "dddddddggggggggggddddddd",
+        "ddddrtrcccbrrrrrsrrrdddd",
+        "ddddrmmhhhhhhhhhhhprdddd",
+        "ddddrhhhhhhhhhhhhhhrdddd",
+        "ddddrhhhhhhhhhhhhhmrdddd",
+        "ddddshhhhhhhhhhhhhhsdddd",
+        "ddddrmhhhhhhhhhhhhhrdddd",
+        "ddddrhhhhhhhhhhhhhhrdddd",
+        "ddddrqqqqaqqqqqaqqqrdddd",
+        "ddddrhhhhhhhqhhhhhordddd",
+        "ddddrhkhhhhhqhhhhhhrdddd",
+        "ddddrhjhhhhhahhhhhnrdddd",
+        "ddddrhhhhhhhqhihhhhrdddd",
+        "ddedrmhlhhhhqhhhhhmrdddd",
+        "ddddrrsrrrrrrrrarrsrdddd",
+        "dddddddddddddddddddddddd",
+        "dddddddddddddddddddddddd",
+        "dddddddddddddddddddddddd",
+        "dddddddddddddddddddddddd",
+        "dddddddddddddddddddddddd"
+      ],
+      "terrain": {
+        "a": "t_door_c",
+        "b": "t_door_locked",
+        "c": "t_door_metal_corrugated_c",
+        "d": "t_grass",
+        "e": "t_grass",
+        "f": "t_grass",
+        "g": "t_pavement",
+        "h": "t_thconc_floor",
+        "i": "t_thconc_floor",
+        "j": "t_thconc_floor",
+        "k": "t_thconc_floor",
+        "l": "t_thconc_floor",
+        "m": "t_thconc_floor",
+        "n": "t_thconc_floor",
+        "o": "t_thconc_floor",
+        "p": "t_thconc_floor",
+        "q": "t_wall",
+        "r": "t_wall_wood",
+        "s": "t_window_domestic",
+        "t": "t_window_frame"
+      },
+      "furniture": {
+        "e": "f_bench",
+        "f": "f_sign",
+        "i": "f_cardboard_box",
+        "j": "f_chair",
+        "k": "f_desk",
+        "l": "f_locker",
+        "m": "f_rack",
+        "n": "f_sink",
+        "o": "f_washer",
+        "p": "f_workbench"
+      },
+      "place_items": [
+        {
+          "item": "ec_fp_depot_supplies",
+          "x": 5,
+          "y": 6,
+          "chance": 25
+        },
+        {
+          "item": "tools_carpentry",
+          "x": 6,
+          "y": 6,
+          "chance": 13
+        },
+        {
+          "item": "ec_fp_depot_supplies",
+          "x": 18,
+          "y": 6,
+          "chance": 20
+        },
+        {
+          "item": "tools_common",
+          "x": 18,
+          "y": 8,
+          "chance": 14
+        },
+        {
+          "item": "garden_shed",
+          "x": 5,
+          "y": 10,
+          "chance": 10
+        },
+        {
+          "item": "office",
+          "x": 6,
+          "y": 14,
+          "chance": 14
+        },
+        {
+          "item": "tools_lighting",
+          "x": 7,
+          "y": 17,
+          "chance": 10
+        },
+        {
+          "item": "camping",
+          "x": 5,
+          "y": 17,
+          "chance": 11
+        },
+        {
+          "item": "cleaning",
+          "x": 18,
+          "y": 15,
+          "chance": 11
+        },
+        {
+          "item": "ec_fp_depot_supplies",
+          "x": 18,
+          "y": 17,
+          "chance": 16
+        },
+        {
+          "item": "clutter_basement",
+          "x": 14,
+          "y": 16,
+          "chance": 13
+        },
+        {
+          "item": "ec_fp_depot_note_group",
+          "x": 6,
+          "y": 14,
+          "chance": 32
+        }
+      ],
+      "place_signs": [
+        {
+          "x": 5,
+          "y": 3,
+          "signage": "TRAIL MAINTENANCE — AUTHORIZED PERSONNEL ONLY"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "ec_fp_depot_roof",
+    "object": {
+      "fill_ter": "t_open_air",
+      "rows": [
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaRRRRRRRRRRRRRRRRaaaa",
+        "aaaaRRRRRRRRRRRRRRRRaaaa",
+        "aaaaRRRRRRRRRRRRRRRRaaaa",
+        "aaaaRRRRRRRRRRRRRRRRaaaa",
+        "aaaaRRRRRRRRRRRRRRRRaaaa",
+        "aaaaRRRRRRRRRRRRRRRRaaaa",
+        "aaaaRRRRRRRRRRRRRRRRaaaa",
+        "aaaaRRRRRRRRRRRRRRRRaaaa",
+        "aaaaRRRRRRRRRRRRRRRRaaaa",
+        "aaaaRRRRRRRRRRRRRRRRaaaa",
+        "aaaaRRRRRRRRRRRRRRRRaaaa",
+        "aaaaRRRRRRRRRRRRRRRRaaaa",
+        "aaaaRRRRRRRRRRRRRRRRaaaa",
+        "aaaaRRRRRRRRRRRRRRRRaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "terrain": {
+        "R": "t_metal_flat_roof",
+        "a": "t_open_air"
+      }
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "ec_fp_weather",
+    "weight": 70,
+    "object": {
+      "fill_ter": "t_grass",
+      "rows": [
+        "rrrrrrrrrrruurrrrrrrrrrr",
+        "rrrrrrrrrrruurrrrrrrrrrr",
+        "rrrrrrrrrrruurrrrrrrrrrr",
+        "rrrrrrrrtrruurrrrrrrrrrr",
+        "rrrrrrrrrrruurrrrrrrrrrr",
+        "rrrrrrrrrrruurrrrrrrrrrr",
+        "rrrrrvvwvvvevvvwvvvrrrrr",
+        "rrrrrvkifffffffffjvrrrrr",
+        "rrrrrvffffffffffffvrrrrr",
+        "rrrrrvffkffffffffmvrrrrr",
+        "rrrrrwffifffffffffwraaar",
+        "rrrrrvfffffffffffnvracar",
+        "rrrrrvffffffffffffvracar",
+        "rrrrrvvvvdvvvvvdvvvrbcar",
+        "rrrrrvnfffffvgffflvracar",
+        "rrrsrvffffffvfffffvracar",
+        "rrrrrvqfffffdfffffvracar",
+        "rrrrrvffffhfvfpffovraaar",
+        "rrrrrvffffffvfffffvrrrrr",
+        "rrrrrvvvwvvvvvvdwvvrrrrr",
+        "rrrrrrrrrrrrrrrrrrrrrrrr",
+        "rrrrrrrrrrrrrrrrrrrrrrrr",
+        "rrrrrrrrrrrrrrrrrrrrrrrr",
+        "rrrrrrrrrrrrrrrrrrrrrrrr"
+      ],
+      "terrain": {
+        "a": "t_chainfence",
+        "b": "t_chaingate_c",
+        "c": "t_dirt",
+        "d": "t_door_c",
+        "e": "t_door_locked",
+        "f": "t_floor",
+        "g": "t_floor",
+        "h": "t_floor",
+        "i": "t_floor",
+        "j": "t_floor",
+        "k": "t_floor",
+        "l": "t_floor",
+        "m": "t_floor",
+        "n": "t_floor",
+        "o": "t_floor",
+        "p": "t_floor",
+        "q": "t_floor",
+        "r": "t_grass",
+        "s": "t_grass",
+        "t": "t_grass",
+        "u": "t_sidewalk",
+        "v": "t_wall",
+        "w": "t_window_domestic"
+      },
+      "furniture": {
+        "g": "f_bed",
+        "h": "f_cardboard_box",
+        "i": "f_chair",
+        "j": "f_counter",
+        "k": "f_desk",
+        "l": "f_dresser",
+        "m": "f_filing_cabinet",
+        "n": "f_rack",
+        "o": "f_sink",
+        "q": "f_workbench",
+        "s": "f_bench",
+        "t": "f_sign"
+      },
+      "place_items": [
+        {
+          "item": "office",
+          "x": 6,
+          "y": 7,
+          "chance": 45
+        },
+        {
+          "item": "ec_fp_station_supplies",
+          "x": 8,
+          "y": 9,
+          "chance": 45
+        },
+        {
+          "item": "consumer_electronics",
+          "x": 17,
+          "y": 7,
+          "chance": 25
+        },
+        {
+          "item": "office",
+          "x": 17,
+          "y": 9,
+          "chance": 30
+        },
+        {
+          "item": "ec_fp_station_supplies",
+          "x": 17,
+          "y": 11,
+          "chance": 35
+        },
+        {
+          "item": "tools_electronics",
+          "x": 6,
+          "y": 14,
+          "chance": 23
+        },
+        {
+          "item": "ec_fp_station_supplies",
+          "x": 6,
+          "y": 16,
+          "chance": 40
+        },
+        {
+          "item": "clutter_basement",
+          "x": 10,
+          "y": 17,
+          "chance": 30
+        },
+        {
+          "item": "bedroom",
+          "x": 17,
+          "y": 14,
+          "chance": 25
+        },
+        {
+          "item": "cleaning",
+          "x": 17,
+          "y": 17,
+          "chance": 20
+        },
+        {
+          "item": "ec_fp_weather_note_group",
+          "x": 6,
+          "y": 7,
+          "chance": 70
+        }
+      ],
+      "place_toilets": [
+        {
+          "x": 14,
+          "y": 17
+        }
+      ],
+      "place_signs": [
+        {
+          "x": 8,
+          "y": 3,
+          "signage": "REGIONAL OBSERVATION STATION — CLOSED"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "ec_fp_weather",
+    "weight": 30,
+    "object": {
+      "fill_ter": "t_grass",
+      "rows": [
+        "rrrrrrrrrrruurrrrrrrrrrr",
+        "rrrrrrrrrrruurrrrrrrrrrr",
+        "rrrrrrrrrrruurrrrrrrrrrr",
+        "rrrrrrrrtrruurrrrrrrrrrr",
+        "rrrrrrrrrrruurrrrrrrrrrr",
+        "rrrrrrrrrrruurrrrrrrrrrr",
+        "rrrrrvvxvvvevvvwvvvrrrrr",
+        "rrrrrvkifffffffffjvrrrrr",
+        "rrrrrvffffffffffffvrrrrr",
+        "rrrrrvffkffffffffmvrrrrr",
+        "rrrrrwffifffffffffwraaar",
+        "rrrrrvfffffffffffnvracar",
+        "rrrrrvffffffffffffvracar",
+        "rrrrrvvvvdvvvvvdvvvrbcar",
+        "rrrrrvnfffffvgffflvracar",
+        "rrrsrvffffffvfffffvracar",
+        "rrrrrvqfffffdfffffvracar",
+        "rrrrrvffffhfvfpffovraaar",
+        "rrrrrvffffffvfffffvrrrrr",
+        "rrrrrvvvwvvvvvvdwvvrrrrr",
+        "rrrrrrrrrrrrrrrrrrrrrrrr",
+        "rrrrrrrrrrrrrrrrrrrrrrrr",
+        "rrrrrrrrrrrrrrrrrrrrrrrr",
+        "rrrrrrrrrrrrrrrrrrrrrrrr"
+      ],
+      "terrain": {
+        "a": "t_chainfence",
+        "b": "t_chaingate_c",
+        "c": "t_dirt",
+        "d": "t_door_c",
+        "e": "t_door_locked",
+        "f": "t_floor",
+        "g": "t_floor",
+        "h": "t_floor",
+        "i": "t_floor",
+        "j": "t_floor",
+        "k": "t_floor",
+        "l": "t_floor",
+        "m": "t_floor",
+        "n": "t_floor",
+        "o": "t_floor",
+        "p": "t_floor",
+        "q": "t_floor",
+        "r": "t_grass",
+        "s": "t_grass",
+        "t": "t_grass",
+        "u": "t_sidewalk",
+        "v": "t_wall",
+        "w": "t_window_domestic",
+        "x": "t_window_frame"
+      },
+      "furniture": {
+        "g": "f_bed",
+        "h": "f_cardboard_box",
+        "i": "f_chair",
+        "j": "f_counter",
+        "k": "f_desk",
+        "l": "f_dresser",
+        "m": "f_filing_cabinet",
+        "n": "f_rack",
+        "o": "f_sink",
+        "q": "f_workbench",
+        "s": "f_bench",
+        "t": "f_sign"
+      },
+      "place_items": [
+        {
+          "item": "office",
+          "x": 6,
+          "y": 7,
+          "chance": 20
+        },
+        {
+          "item": "ec_fp_station_supplies",
+          "x": 8,
+          "y": 9,
+          "chance": 20
+        },
+        {
+          "item": "consumer_electronics",
+          "x": 17,
+          "y": 7,
+          "chance": 11
+        },
+        {
+          "item": "office",
+          "x": 17,
+          "y": 9,
+          "chance": 14
+        },
+        {
+          "item": "ec_fp_station_supplies",
+          "x": 17,
+          "y": 11,
+          "chance": 16
+        },
+        {
+          "item": "tools_electronics",
+          "x": 6,
+          "y": 14,
+          "chance": 10
+        },
+        {
+          "item": "ec_fp_station_supplies",
+          "x": 6,
+          "y": 16,
+          "chance": 18
+        },
+        {
+          "item": "clutter_basement",
+          "x": 10,
+          "y": 17,
+          "chance": 14
+        },
+        {
+          "item": "bedroom",
+          "x": 17,
+          "y": 14,
+          "chance": 11
+        },
+        {
+          "item": "cleaning",
+          "x": 17,
+          "y": 17,
+          "chance": 9
+        },
+        {
+          "item": "ec_fp_weather_note_group",
+          "x": 6,
+          "y": 7,
+          "chance": 32
+        }
+      ],
+      "place_toilets": [
+        {
+          "x": 14,
+          "y": 17
+        }
+      ],
+      "place_signs": [
+        {
+          "x": 8,
+          "y": 3,
+          "signage": "REGIONAL OBSERVATION STATION — CLOSED"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "ec_fp_weather_roof",
+    "object": {
+      "fill_ter": "t_open_air",
+      "rows": [
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaRRRRRRRRRRRRRRaaaaa",
+        "aaaaaRRRRRRRRRRRRRRaaaaa",
+        "aaaaaRRRRRRRRRRRRRRaaaaa",
+        "aaaaaRRRRRRRRRRRRRRaaaaa",
+        "aaaaaRRRRRRRRRRRRRRaaaaa",
+        "aaaaaRRRRRRRRRRRRRRaaaaa",
+        "aaaaaRRRRRRRRRRRRRRaaaaa",
+        "aaaaaRRRRRRRRRRRRRRaaaaa",
+        "aaaaaRRRRRRRRRRRRRRaaaaa",
+        "aaaaaRRRRRRRRRRRRRRaaaaa",
+        "aaaaaRRRRRRRRRRRRRRaaaaa",
+        "aaaaaRRRRRRRRRRRRRRaaaaa",
+        "aaaaaRRRRRRRRRRRRRRaaaaa",
+        "aaaaaRRRRRRRRRRRRRRaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "terrain": {
+        "R": "t_flat_roof",
+        "a": "t_open_air"
+      }
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "ec_fp_motel",
+    "weight": 70,
+    "object": {
+      "fill_ter": "t_pavement",
+      "rows": [
+        "ssssssssssssssssssssssss",
+        "ssssssssssssssssssssssss",
+        "ssssssssssssssssssssssss",
+        "ssssssssssssssssssssssss",
+        "sstsssssssssssssssssssss",
+        "ssssssssssssssssssssssss",
+        "ssssssssssssssssssssssss",
+        "rrruuvvuubuvuuuubuvuusss",
+        "rrruggcccccccuddccciusss",
+        "rrrucccccccncuccccccusss",
+        "rrrvhecccccccuccccccusss",
+        "rrrucccccccfcucccccousss",
+        "rrrucccccccccucccccevsss",
+        "rrrucccccccccaccccccusss",
+        "rrruuuuuauuuuuuuauuuusss",
+        "rrrukccccccccucccccpusss",
+        "rrrucccccccccuccccccusss",
+        "rrruqcjccccckuclccmcusss",
+        "rrrucccccccccuccccccusss",
+        "rrruuvuuuuuuuuuuuuvuusss",
+        "rrrrrrrrrrrrrrrrrrrrrrrr",
+        "rrrrrrrrrrrrrrrrrrrrrrrr",
+        "rrrrrrrrrrrrrrrrrrrrrrrr",
+        "rrrrrrrrrrrrrrrrrrrrrrrr"
+      ],
+      "terrain": {
+        "a": "t_door_c",
+        "b": "t_door_locked",
+        "c": "t_floor",
+        "d": "t_floor",
+        "e": "t_floor",
+        "f": "t_floor",
+        "g": "t_floor",
+        "h": "t_floor",
+        "i": "t_floor",
+        "j": "t_floor",
+        "k": "t_floor",
+        "l": "t_floor",
+        "m": "t_floor",
+        "n": "t_floor",
+        "o": "t_floor",
+        "p": "t_floor",
+        "q": "t_floor",
+        "r": "t_grass",
+        "s": "t_pavement",
+        "t": "t_pavement",
+        "u": "t_wall",
+        "v": "t_window_domestic"
+      },
+      "furniture": {
+        "d": "f_bed",
+        "e": "f_chair",
+        "f": "f_coffee_table",
+        "g": "f_counter",
+        "h": "f_desk",
+        "i": "f_dresser",
+        "j": "f_dryer",
+        "k": "f_rack",
+        "l": "f_shower",
+        "m": "f_sink",
+        "n": "f_sofa",
+        "o": "f_table",
+        "q": "f_washer",
+        "t": "f_sign"
+      },
+      "place_items": [
+        {
+          "item": "office",
+          "x": 4,
+          "y": 8,
+          "chance": 35
+        },
+        {
+          "item": "office",
+          "x": 4,
+          "y": 10,
+          "chance": 35
+        },
+        {
+          "item": "livingroom",
+          "x": 11,
+          "y": 11,
+          "chance": 30
+        },
+        {
+          "item": "cleaning",
+          "x": 4,
+          "y": 15,
+          "chance": 30
+        },
+        {
+          "item": "clutter_basement",
+          "x": 12,
+          "y": 17,
+          "chance": 25
+        },
+        {
+          "item": "dresser",
+          "x": 19,
+          "y": 8,
+          "chance": 38
+        },
+        {
+          "item": "ec_fp_travel_supplies",
+          "x": 19,
+          "y": 11,
+          "chance": 28
+        },
+        {
+          "item": "ec_fp_motel_note_group",
+          "x": 4,
+          "y": 8,
+          "chance": 70
+        }
+      ],
+      "place_toilets": [
+        {
+          "x": 19,
+          "y": 15
+        }
+      ],
+      "place_signs": [
+        {
+          "x": 2,
+          "y": 4,
+          "signage": "VACANCY — OFFICE CLOSED"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "ec_fp_motel",
+    "weight": 30,
+    "object": {
+      "fill_ter": "t_pavement",
+      "rows": [
+        "ssssssssssssssssssssssss",
+        "ssssssssssssssssssssssss",
+        "ssssssssssssssssssssssss",
+        "ssssssssssssssssssssssss",
+        "sstsssssssssssssssssssss",
+        "ssssssssssssssssssssssss",
+        "ssssssssssssssssssssssss",
+        "rrruuwvuubuvuuuubuvuusss",
+        "rrruggcccccccuddccciusss",
+        "rrrucccccccncuccccccusss",
+        "rrrvhecccccccuccccccusss",
+        "rrrucccccccfcucccccousss",
+        "rrrucccccccccucccccevsss",
+        "rrrucccccccccaccccccusss",
+        "rrruuuuuauuuuuuuauuuusss",
+        "rrrukccccccccucccccpusss",
+        "rrrucccccccccuccccccusss",
+        "rrruqcjccccckuclccmcusss",
+        "rrrucccccccccuccccccusss",
+        "rrruuvuuuuuuuuuuuuvuusss",
+        "rrrrrrrrrrrrrrrrrrrrrrrr",
+        "rrrrrrrrrrrrrrrrrrrrrrrr",
+        "rrrrrrrrrrrrrrrrrrrrrrrr",
+        "rrrrrrrrrrrrrrrrrrrrrrrr"
+      ],
+      "terrain": {
+        "a": "t_door_c",
+        "b": "t_door_locked",
+        "c": "t_floor",
+        "d": "t_floor",
+        "e": "t_floor",
+        "f": "t_floor",
+        "g": "t_floor",
+        "h": "t_floor",
+        "i": "t_floor",
+        "j": "t_floor",
+        "k": "t_floor",
+        "l": "t_floor",
+        "m": "t_floor",
+        "n": "t_floor",
+        "o": "t_floor",
+        "p": "t_floor",
+        "q": "t_floor",
+        "r": "t_grass",
+        "s": "t_pavement",
+        "t": "t_pavement",
+        "u": "t_wall",
+        "v": "t_window_domestic",
+        "w": "t_window_frame"
+      },
+      "furniture": {
+        "d": "f_bed",
+        "e": "f_chair",
+        "f": "f_coffee_table",
+        "g": "f_counter",
+        "h": "f_desk",
+        "i": "f_dresser",
+        "j": "f_dryer",
+        "k": "f_rack",
+        "l": "f_shower",
+        "m": "f_sink",
+        "n": "f_sofa",
+        "o": "f_table",
+        "q": "f_washer",
+        "t": "f_sign"
+      },
+      "place_items": [
+        {
+          "item": "office",
+          "x": 4,
+          "y": 8,
+          "chance": 16
+        },
+        {
+          "item": "office",
+          "x": 4,
+          "y": 10,
+          "chance": 16
+        },
+        {
+          "item": "livingroom",
+          "x": 11,
+          "y": 11,
+          "chance": 14
+        },
+        {
+          "item": "cleaning",
+          "x": 4,
+          "y": 15,
+          "chance": 14
+        },
+        {
+          "item": "clutter_basement",
+          "x": 12,
+          "y": 17,
+          "chance": 11
+        },
+        {
+          "item": "dresser",
+          "x": 19,
+          "y": 8,
+          "chance": 17
+        },
+        {
+          "item": "ec_fp_travel_supplies",
+          "x": 19,
+          "y": 11,
+          "chance": 13
+        },
+        {
+          "item": "ec_fp_motel_note_group",
+          "x": 4,
+          "y": 8,
+          "chance": 32
+        }
+      ],
+      "place_toilets": [
+        {
+          "x": 19,
+          "y": 15
+        }
+      ],
+      "place_signs": [
+        {
+          "x": 2,
+          "y": 4,
+          "signage": "VACANCY — OFFICE CLOSED"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "ec_fp_motel_roof",
+    "object": {
+      "fill_ter": "t_open_air",
+      "rows": [
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaRRRRRRRRRRRRRRRRRRaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "terrain": {
+        "R": "t_flat_roof",
+        "a": "t_open_air"
+      }
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "ec_fp_motel_wing",
+    "weight": 70,
+    "object": {
+      "fill_ter": "t_pavement",
+      "rows": [
+        "kkkkkkkkkkkkkkkkkkkkkkkk",
+        "kkkkkkkkkkkkkkkkkkkkkkkk",
+        "kkkkkkkkkkkkkkkkkkkkkkkk",
+        "kkkkkkkkkkkkkkkkkkkkkkkk",
+        "kkkkkkkkkkkkkkkkkkkkkkkk",
+        "kkkkkkkkkkkkkkkkkkkkkkkk",
+        "kkkkkkkkkkkkkkkkkkkkkkkk",
+        "kkklmlalllmlalllmlallllj",
+        "kkklccbbblccbbblccbbbblj",
+        "kkklbbbbelbbbbelbbbbbelj",
+        "kkklbbbbblbbbbblbbbbbblj",
+        "kkklbbbbblbbbbblbbbbbblj",
+        "kkklbbbbhlbbbbhlbbbbbhlj",
+        "kkklbbbbdlbbbbdlbbbbbdlj",
+        "kkkllalllllalllllalllllj",
+        "kkklbbbbilbbbbilbbbbbilj",
+        "kkklbbbbblbbbbblbbbbbblj",
+        "kkklfbbbglfbbbglfbbbbglj",
+        "kkklllllmlllllmllllllmlj",
+        "kkkjjjjjjjjjjjjjjjjjjjjj",
+        "jjjjjjjjjjjjjjjjjjjjjjjj",
+        "jjjjjjjjjjjjjjjjjjjjjjjj",
+        "jjjjjjjjjjjjjjjjjjjjjjjj",
+        "jjjjjjjjjjjjjjjjjjjjjjjj"
+      ],
+      "terrain": {
+        "a": "t_door_c",
+        "b": "t_floor",
+        "c": "t_floor",
+        "d": "t_floor",
+        "e": "t_floor",
+        "f": "t_floor",
+        "g": "t_floor",
+        "h": "t_floor",
+        "i": "t_floor",
+        "j": "t_grass",
+        "k": "t_pavement",
+        "l": "t_wall",
+        "m": "t_window_domestic"
+      },
+      "furniture": {
+        "c": "f_bed",
+        "d": "f_chair",
+        "e": "f_dresser",
+        "f": "f_shower",
+        "g": "f_sink",
+        "h": "f_table"
+      },
+      "place_items": [
+        {
+          "item": "dresser",
+          "x": 8,
+          "y": 9,
+          "chance": 28
+        },
+        {
+          "item": "ec_fp_travel_supplies",
+          "x": 8,
+          "y": 12,
+          "chance": 22
+        },
+        {
+          "item": "dresser",
+          "x": 14,
+          "y": 9,
+          "chance": 28
+        },
+        {
+          "item": "ec_fp_travel_supplies",
+          "x": 14,
+          "y": 12,
+          "chance": 22
+        },
+        {
+          "item": "dresser",
+          "x": 21,
+          "y": 9,
+          "chance": 28
+        },
+        {
+          "item": "ec_fp_travel_supplies",
+          "x": 21,
+          "y": 12,
+          "chance": 22
+        }
+      ],
+      "place_toilets": [
+        {
+          "x": 8,
+          "y": 15
+        },
+        {
+          "x": 14,
+          "y": 15
+        },
+        {
+          "x": 21,
+          "y": 15
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "ec_fp_motel_wing",
+    "weight": 30,
+    "object": {
+      "fill_ter": "t_pavement",
+      "rows": [
+        "kkkkkkkkkkkkkkkkkkkkkkkk",
+        "kkkkkkkkkkkkkkkkkkkkkkkk",
+        "kkkkkkkkkkkkkkkkkkkkkkkk",
+        "kkkkkkkkkkkkkkkkkkkkkkkk",
+        "kkkkkkkkkkkkkkkkkkkkkkkk",
+        "kkkkkkkkkkkkkkkkkkkkkkkk",
+        "kkkkkkkkkkkkkkkkkkkkkkkk",
+        "kkklnlalllmlalllmlallllj",
+        "kkklccbbblccbbblccbbbblj",
+        "kkklbbbbelbbbbelbbbbbelj",
+        "kkklbbbbblbbbbblbbbbbblj",
+        "kkklbbbbblbbbbblbbbbbblj",
+        "kkklbbbbhlbbbbhlbbbbbhlj",
+        "kkklbbbbdlbbbbdlbbbbbdlj",
+        "kkkllalllllalllllalllllj",
+        "kkklbbbbilbbbbilbbbbbilj",
+        "kkklbbbbblbbbbblbbbbbblj",
+        "kkklfbbbglfbbbglfbbbbglj",
+        "kkklllllmlllllmllllllmlj",
+        "kkkjjjjjjjjjjjjjjjjjjjjj",
+        "jjjjjjjjjjjjjjjjjjjjjjjj",
+        "jjjjjjjjjjjjjjjjjjjjjjjj",
+        "jjjjjjjjjjjjjjjjjjjjjjjj",
+        "jjjjjjjjjjjjjjjjjjjjjjjj"
+      ],
+      "terrain": {
+        "a": "t_door_c",
+        "b": "t_floor",
+        "c": "t_floor",
+        "d": "t_floor",
+        "e": "t_floor",
+        "f": "t_floor",
+        "g": "t_floor",
+        "h": "t_floor",
+        "i": "t_floor",
+        "j": "t_grass",
+        "k": "t_pavement",
+        "l": "t_wall",
+        "m": "t_window_domestic",
+        "n": "t_window_frame"
+      },
+      "furniture": {
+        "c": "f_bed",
+        "d": "f_chair",
+        "e": "f_dresser",
+        "f": "f_shower",
+        "g": "f_sink",
+        "h": "f_table"
+      },
+      "place_items": [
+        {
+          "item": "dresser",
+          "x": 8,
+          "y": 9,
+          "chance": 13
+        },
+        {
+          "item": "ec_fp_travel_supplies",
+          "x": 8,
+          "y": 12,
+          "chance": 10
+        },
+        {
+          "item": "dresser",
+          "x": 14,
+          "y": 9,
+          "chance": 13
+        },
+        {
+          "item": "ec_fp_travel_supplies",
+          "x": 14,
+          "y": 12,
+          "chance": 10
+        },
+        {
+          "item": "dresser",
+          "x": 21,
+          "y": 9,
+          "chance": 13
+        },
+        {
+          "item": "ec_fp_travel_supplies",
+          "x": 21,
+          "y": 12,
+          "chance": 10
+        }
+      ],
+      "place_toilets": [
+        {
+          "x": 8,
+          "y": 15
+        },
+        {
+          "x": 14,
+          "y": 15
+        },
+        {
+          "x": 21,
+          "y": 15
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "ec_fp_motel_wing_roof",
+    "object": {
+      "fill_ter": "t_open_air",
+      "rows": [
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaRRRRRRRRRRRRRRRRRRRRa",
+        "aaaRRRRRRRRRRRRRRRRRRRRa",
+        "aaaRRRRRRRRRRRRRRRRRRRRa",
+        "aaaRRRRRRRRRRRRRRRRRRRRa",
+        "aaaRRRRRRRRRRRRRRRRRRRRa",
+        "aaaRRRRRRRRRRRRRRRRRRRRa",
+        "aaaRRRRRRRRRRRRRRRRRRRRa",
+        "aaaRRRRRRRRRRRRRRRRRRRRa",
+        "aaaRRRRRRRRRRRRRRRRRRRRa",
+        "aaaRRRRRRRRRRRRRRRRRRRRa",
+        "aaaRRRRRRRRRRRRRRRRRRRRa",
+        "aaaRRRRRRRRRRRRRRRRRRRRa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "terrain": {
+        "R": "t_flat_roof",
+        "a": "t_open_air"
+      }
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "ec_fp_storage",
+    "weight": 70,
+    "object": {
+      "fill_ter": "t_grass",
+      "rows": [
+        "bbccccccccccccccccccccbb",
+        "bbccccccccccccccccccccbb",
+        "bbccccccccccccccccccccbb",
+        "bbcccccdccccccccccccccbb",
+        "bbccccccccccccccccccccbb",
+        "bbccccccccccccccccccccbb",
+        "bbchhhhhhhhcchhhhhhhhcbb",
+        "bbchfeeeeehccheeeeefhcbb",
+        "bbchfeeeeehccheeeeefhcbb",
+        "bbcheeeeeeaccaeeeeeehcbb",
+        "bbcheeeeeeaccaeeeeeehcbb",
+        "bbchegeeeehccheeeegehcbb",
+        "bbcheeeeeehccheeeeeehcbb",
+        "bbchhhhhhhhcchhhhhhhhcbb",
+        "bbchfeeeeehccheeeeefhcbb",
+        "bbchfeeeeehccheeeeefhcbb",
+        "bbcheeeeeeaccaeeeeeehcbb",
+        "bbcheeeeeeaccaeeeeeehcbb",
+        "bbchegeeeehccheeeegehcbb",
+        "bbcheeeeeehccheeeeeehcbb",
+        "bbchhhhhhhhcchhhhhhhhcbb",
+        "bbccccccccccccccccccccbb",
+        "bbbbbbbbbbbbbbbbbbbbbbbb",
+        "bbbbbbbbbbbbbbbbbbbbbbbb"
+      ],
+      "terrain": {
+        "a": "t_door_metal_corrugated_c",
+        "b": "t_grass",
+        "c": "t_pavement",
+        "d": "t_pavement",
+        "e": "t_thconc_floor",
+        "f": "t_thconc_floor",
+        "g": "t_thconc_floor",
+        "h": "t_wall_wood"
+      },
+      "furniture": {
+        "d": "f_sign",
+        "f": "f_cardboard_box",
+        "g": "f_rack"
+      },
+      "place_items": [
+        {
+          "item": "clutter_basement",
+          "x": 4,
+          "y": 7,
+          "chance": 40
+        },
+        {
+          "item": "clutter_basement",
+          "x": 4,
+          "y": 8,
+          "chance": 30
+        },
+        {
+          "item": "clutter_basement",
+          "x": 4,
+          "y": 14,
+          "chance": 40
+        },
+        {
+          "item": "clutter_basement",
+          "x": 4,
+          "y": 15,
+          "chance": 30
+        },
+        {
+          "item": "clutter_basement",
+          "x": 19,
+          "y": 7,
+          "chance": 40
+        },
+        {
+          "item": "clutter_basement",
+          "x": 19,
+          "y": 8,
+          "chance": 30
+        },
+        {
+          "item": "clutter_basement",
+          "x": 19,
+          "y": 14,
+          "chance": 40
+        },
+        {
+          "item": "clutter_basement",
+          "x": 19,
+          "y": 15,
+          "chance": 30
+        },
+        {
+          "item": "tools_home",
+          "x": 5,
+          "y": 11,
+          "chance": 25
+        },
+        {
+          "item": "livingroom",
+          "x": 5,
+          "y": 18,
+          "chance": 30
+        },
+        {
+          "item": "dresser",
+          "x": 18,
+          "y": 11,
+          "chance": 30
+        },
+        {
+          "item": "tools_common",
+          "x": 18,
+          "y": 18,
+          "chance": 25
+        },
+        {
+          "item": "ec_fp_storage_note_group",
+          "x": 5,
+          "y": 11,
+          "chance": 70
+        }
+      ],
+      "place_signs": [
+        {
+          "x": 7,
+          "y": 3,
+          "signage": "LOCK-UP STORAGE — OFFICE CLOSED"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "ec_fp_storage",
+    "weight": 30,
+    "object": {
+      "fill_ter": "t_grass",
+      "rows": [
+        "bbccccccccccccccccccccbb",
+        "bbccccccccccccccccccccbb",
+        "bbccccccccccccccccccccbb",
+        "bbcccccdccccccccccccccbb",
+        "bbccccccccccccccccccccbb",
+        "bbccccccccccccccccccccbb",
+        "bbchhhhhhhhcchhhhhhhhcbb",
+        "bbchfeeeeehccheeeeefhcbb",
+        "bbchfeeeeehccheeeeefhcbb",
+        "bbcheeeeeeaccaeeeeeehcbb",
+        "bbcheeeeeeaccaeeeeeehcbb",
+        "bbchegeeeehccheeeegehcbb",
+        "bbcheeeeeehccheeeeeehcbb",
+        "bbchhhhhhhhcchhhhhhhhcbb",
+        "bbchfeeeeehccheeeeefhcbb",
+        "bbchfeeeeehccheeeeefhcbb",
+        "bbcheeeeeeaccaeeeeeehcbb",
+        "bbcheeeeeeaccaeeeeeehcbb",
+        "bbchegeeeehccheeeegehcbb",
+        "bbcheeeeeehccheeeeeehcbb",
+        "bbchhhhhhhhcchhhhhhhhcbb",
+        "bbccccccccccccccccccccbb",
+        "bbbbbbbbbbbbbbbbbbbbbbbb",
+        "bbbbbbbbbbbbbbbbbbbbbbbb"
+      ],
+      "terrain": {
+        "a": "t_door_metal_corrugated_c",
+        "b": "t_grass",
+        "c": "t_pavement",
+        "d": "t_pavement",
+        "e": "t_thconc_floor",
+        "f": "t_thconc_floor",
+        "g": "t_thconc_floor",
+        "h": "t_wall_wood"
+      },
+      "furniture": {
+        "d": "f_sign",
+        "f": "f_cardboard_box",
+        "g": "f_rack"
+      },
+      "place_items": [
+        {
+          "item": "clutter_basement",
+          "x": 4,
+          "y": 7,
+          "chance": 18
+        },
+        {
+          "item": "clutter_basement",
+          "x": 4,
+          "y": 8,
+          "chance": 14
+        },
+        {
+          "item": "clutter_basement",
+          "x": 4,
+          "y": 14,
+          "chance": 18
+        },
+        {
+          "item": "clutter_basement",
+          "x": 4,
+          "y": 15,
+          "chance": 14
+        },
+        {
+          "item": "clutter_basement",
+          "x": 19,
+          "y": 7,
+          "chance": 18
+        },
+        {
+          "item": "clutter_basement",
+          "x": 19,
+          "y": 8,
+          "chance": 14
+        },
+        {
+          "item": "clutter_basement",
+          "x": 19,
+          "y": 14,
+          "chance": 18
+        },
+        {
+          "item": "clutter_basement",
+          "x": 19,
+          "y": 15,
+          "chance": 14
+        },
+        {
+          "item": "tools_home",
+          "x": 5,
+          "y": 11,
+          "chance": 11
+        },
+        {
+          "item": "livingroom",
+          "x": 5,
+          "y": 18,
+          "chance": 14
+        },
+        {
+          "item": "dresser",
+          "x": 18,
+          "y": 11,
+          "chance": 14
+        },
+        {
+          "item": "tools_common",
+          "x": 18,
+          "y": 18,
+          "chance": 11
+        },
+        {
+          "item": "ec_fp_storage_note_group",
+          "x": 5,
+          "y": 11,
+          "chance": 32
+        }
+      ],
+      "place_signs": [
+        {
+          "x": 7,
+          "y": 3,
+          "signage": "LOCK-UP STORAGE — OFFICE CLOSED"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "om_terrain": "ec_fp_storage_roof",
+    "object": {
+      "fill_ter": "t_open_air",
+      "rows": [
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaRRRRRRRRaaRRRRRRRRaaa",
+        "aaaRRRRRRRRaaRRRRRRRRaaa",
+        "aaaRRRRRRRRaaRRRRRRRRaaa",
+        "aaaRRRRRRRRaaRRRRRRRRaaa",
+        "aaaRRRRRRRRaaRRRRRRRRaaa",
+        "aaaRRRRRRRRaaRRRRRRRRaaa",
+        "aaaRRRRRRRRaaRRRRRRRRaaa",
+        "aaaRRRRRRRRaaRRRRRRRRaaa",
+        "aaaRRRRRRRRaaRRRRRRRRaaa",
+        "aaaRRRRRRRRaaRRRRRRRRaaa",
+        "aaaRRRRRRRRaaRRRRRRRRaaa",
+        "aaaRRRRRRRRaaRRRRRRRRaaa",
+        "aaaRRRRRRRRaaRRRRRRRRaaa",
+        "aaaRRRRRRRRaaRRRRRRRRaaa",
+        "aaaRRRRRRRRaaRRRRRRRRaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "terrain": {
+        "R": "t_metal_flat_roof",
+        "a": "t_open_air"
+      }
+    }
+  }
+]

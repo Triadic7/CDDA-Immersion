@@ -1,0 +1,142 @@
+[
+  {
+    "type": "mod_tileset",
+    "compatibility": [
+      "UltiCa",
+      "UltimateCataclysm",
+      "Chibi_Ultica",
+      "Chibi Ultica"
+    ],
+    "tiles-new": [
+      {
+        "file": "mod_tileset/components.png",
+        "sprite_width": 32,
+        "sprite_height": 32,
+        "sprite_offset_x": 0,
+        "sprite_offset_y": 0,
+        "tiles": [
+          {
+            "id": "vp_ec_vee_field_bench",
+            "fg": 0,
+            "rotates": true
+          },
+          {
+            "id": "ec_vee_field_bench_kit",
+            "fg": 0,
+            "rotates": false
+          },
+          {
+            "id": "vp_ec_vee_electronics_station",
+            "fg": 1,
+            "rotates": true
+          },
+          {
+            "id": "ec_vee_electronics_station_kit",
+            "fg": 1,
+            "rotates": false
+          },
+          {
+            "id": "vp_ec_vee_tailoring_station",
+            "fg": 2,
+            "rotates": true
+          },
+          {
+            "id": "ec_vee_tailoring_station_kit",
+            "fg": 2,
+            "rotates": false
+          },
+          {
+            "id": "vp_ec_vee_treatment_cot",
+            "fg": 3,
+            "rotates": true
+          },
+          {
+            "id": "ec_vee_treatment_cot_kit",
+            "fg": 3,
+            "rotates": false
+          },
+          {
+            "id": "vp_ec_vee_expedition_berth",
+            "fg": 4,
+            "rotates": true
+          },
+          {
+            "id": "ec_vee_expedition_berth_kit",
+            "fg": 4,
+            "rotates": false
+          },
+          {
+            "id": "vp_ec_vee_dinette",
+            "fg": 5,
+            "rotates": true
+          },
+          {
+            "id": "ec_vee_dinette_kit",
+            "fg": 5,
+            "rotates": false
+          },
+          {
+            "id": "vp_ec_vee_medical_cabinet",
+            "fg": 6,
+            "rotates": true
+          },
+          {
+            "id": "ec_vee_medical_cabinet_kit",
+            "fg": 6,
+            "rotates": false
+          },
+          {
+            "id": "vp_ec_vee_food_station",
+            "fg": 7,
+            "rotates": true
+          },
+          {
+            "id": "ec_vee_food_station_kit",
+            "fg": 7,
+            "rotates": false
+          },
+          {
+            "id": "vp_ec_vee_wardrobe",
+            "fg": 8,
+            "rotates": true
+          },
+          {
+            "id": "ec_vee_wardrobe_kit",
+            "fg": 8,
+            "rotates": false
+          },
+          {
+            "id": "vp_ec_vee_floor_case",
+            "fg": 9,
+            "rotates": true
+          },
+          {
+            "id": "ec_vee_floor_case_kit",
+            "fg": 9,
+            "rotates": false
+          },
+          {
+            "id": "vp_ec_vee_weather_case",
+            "fg": 10,
+            "rotates": true
+          },
+          {
+            "id": "ec_vee_weather_case_kit",
+            "fg": 10,
+            "rotates": false
+          },
+          {
+            "id": "vp_ec_vee_site_light",
+            "fg": 11,
+            "rotates": true
+          },
+          {
+            "id": "ec_vee_site_light_kit",
+            "fg": 11,
+            "rotates": false
+          }
+        ]
+      }
+    ]
+  }
+]

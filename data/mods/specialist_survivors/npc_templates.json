@@ -1,0 +1,98 @@
+[
+  {
+    "type": "npc",
+    "id": "NPC_EC_SS_MEDIC",
+    "name_suffix": "field medic",
+    "gender": "female",
+    "class": "NC_EC_SS_MEDIC",
+    "attitude": 0,
+    "mission": 7,
+    "chat": "TALK_EC_SS_MEDIC",
+    "faction": "no_faction",
+    "mission_offered": "MISSION_EC_SS_MEDIC"
+  },
+  {
+    "type": "npc",
+    "id": "NPC_EC_SS_MECHANIC",
+    "name_suffix": "vehicle mechanic",
+    "gender": "male",
+    "class": "NC_EC_SS_MECHANIC",
+    "attitude": 0,
+    "mission": 7,
+    "chat": "TALK_EC_SS_MECHANIC",
+    "faction": "no_faction",
+    "mission_offered": "MISSION_EC_SS_MECHANIC"
+  },
+  {
+    "type": "npc",
+    "id": "NPC_EC_SS_ELECTRICIAN",
+    "name_suffix": "electronics technician",
+    "gender": "female",
+    "class": "NC_EC_SS_ELECTRICIAN",
+    "attitude": 0,
+    "mission": 7,
+    "chat": "TALK_EC_SS_ELECTRICIAN",
+    "faction": "no_faction",
+    "mission_offered": "MISSION_EC_SS_ELECTRICIAN"
+  },
+  {
+    "type": "npc",
+    "id": "NPC_EC_SS_CARPENTER",
+    "name_suffix": "carpenter",
+    "gender": "male",
+    "class": "NC_EC_SS_CARPENTER",
+    "attitude": 0,
+    "mission": 7,
+    "chat": "TALK_EC_SS_CARPENTER",
+    "faction": "no_faction",
+    "mission_offered": "MISSION_EC_SS_CARPENTER"
+  },
+  {
+    "type": "npc",
+    "id": "NPC_EC_SS_SCOUT",
+    "name_suffix": "trail scout",
+    "gender": "female",
+    "class": "NC_EC_SS_SCOUT",
+    "attitude": 0,
+    "mission": 7,
+    "chat": "TALK_EC_SS_SCOUT",
+    "faction": "no_faction",
+    "mission_offered": "MISSION_EC_SS_SCOUT"
+  },
+  {
+    "type": "npc",
+    "id": "NPC_EC_SS_FARMER",
+    "name_suffix": "grower",
+    "gender": "male",
+    "class": "NC_EC_SS_FARMER",
+    "attitude": 0,
+    "mission": 7,
+    "chat": "TALK_EC_SS_FARMER",
+    "faction": "no_faction",
+    "mission_offered": "MISSION_EC_SS_FARMER"
+  },
+  {
+    "type": "npc",
+    "id": "NPC_EC_SS_COOK",
+    "name_suffix": "camp cook",
+    "gender": "female",
+    "class": "NC_EC_SS_COOK",
+    "attitude": 0,
+    "mission": 7,
+    "chat": "TALK_EC_SS_COOK",
+    "faction": "no_faction",
+    "mission_offered": "MISSION_EC_SS_COOK"
+  },
+  {
+    "type": "npc",
+    "id": "NPC_EC_SS_TAILOR",
+    "name_suffix": "clothing repairer",
+    "gender": "male",
+    "class": "NC_EC_SS_TAILOR",
+    "attitude": 0,
+    "mission": 7,
+    "chat": "TALK_EC_SS_TAILOR",
+    "faction": "no_faction",
+    "mission_offered": "MISSION_EC_SS_TAILOR"
+  }
+]

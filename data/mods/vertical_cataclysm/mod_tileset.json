@@ -1,0 +1,51 @@
+[
+  {
+    "type": "mod_tileset",
+    "compatibility": [
+      "UltiCa",
+      "UltimateCataclysm",
+      "Chibi_Ultica",
+      "Chibi Ultica"
+    ],
+    "tiles-new": [
+      {
+        "file": "mod_tileset/furniture.png",
+        "sprite_width": 32,
+        "sprite_height": 32,
+        "sprite_offset_x": 0,
+        "sprite_offset_y": 0,
+        "tiles": [
+          {
+            "id": "f_ec_vc_hvac",
+            "fg": 0,
+            "rotates": false
+          },
+          {
+            "id": "f_ec_vc_emergency_cabinet",
+            "fg": 1,
+            "rotates": false
+          }
+        ]
+      },
+      {
+        "file": "mod_tileset/enemies.png",
+        "sprite_width": 32,
+        "sprite_height": 64,
+        "sprite_offset_x": 0,
+        "sprite_offset_y": -32,
+        "tiles": [
+          {
+            "id": "mon_ec_vc_security",
+            "fg": 0,
+            "rotates": false
+          },
+          {
+            "id": "mon_ec_vc_caretaker",
+            "fg": 1,
+            "rotates": false
+          }
+        ]
+      }
+    ]
+  }
+]

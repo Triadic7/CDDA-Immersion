@@ -1,0 +1,156 @@
+[
+  {
+    "type": "vehicle_part",
+    "id": "ec_aq_diesel",
+    "copy-from": "diesel_engine_inline4",
+    "looks_like": "diesel_engine_inline4",
+    "name": {
+      "str": "marine diesel engine"
+    },
+    "description": "An enclosed marine diesel engine with corrosion-resistant housing. Uses ordinary diesel and vehicle propulsion.",
+    "item": "ec_aq_diesel",
+    "power": "90000 W",
+    "durability": 280
+  },
+  {
+    "type": "vehicle_part",
+    "id": "ec_aq_motor",
+    "copy-from": "engine_electric",
+    "looks_like": "engine_electric",
+    "name": {
+      "str": "marine electric motor"
+    },
+    "description": "A sealed traction motor salvaged from a marine propulsion system. It still needs a sizable battery bank.",
+    "item": "ec_aq_motor",
+    "power": "42000 W",
+    "energy_consumption": "47 kW",
+    "durability": 175
+  },
+  {
+    "type": "vehicle_part",
+    "id": "ec_aq_battery",
+    "copy-from": "storage_battery",
+    "looks_like": "storage_battery",
+    "name": {
+      "str": "marine storage battery"
+    },
+    "description": "A marine-rated heavy rechargeable battery with sealed terminals.",
+    "item": "ec_aq_battery",
+    "durability": 180
+  },
+  {
+    "type": "vehicle_part",
+    "id": "ec_aq_steel_hull",
+    "copy-from": "metal_boat_hull",
+    "looks_like": "metal_boat_hull",
+    "name": {
+      "str": "reinforced marine hull"
+    },
+    "description": "A fabricated steel flotation section for a vessel. Heavy, durable and repairable.",
+    "item": "ec_aq_steel_hull",
+    "durability": 300
+  },
+  {
+    "type": "vehicle_part",
+    "id": "ec_aq_aluminum_hull",
+    "copy-from": "aluminum_boat_hull",
+    "looks_like": "aluminum_boat_hull",
+    "name": {
+      "str": "marine aluminum hull"
+    },
+    "description": "A lightweight riveted marine flotation section.",
+    "item": "ec_aq_aluminum_hull",
+    "durability": 130
+  },
+  {
+    "type": "vehicle_part",
+    "id": "ec_aq_solar",
+    "copy-from": "solar_panel",
+    "looks_like": "solar_panel",
+    "name": {
+      "str": "marine solar module"
+    },
+    "description": "A weather-resistant solar module with rugged mounts. Normal sunlight-dependent power.",
+    "item": "ec_aq_solar",
+    "epower": "55 W",
+    "durability": 35
+  },
+  {
+    "type": "vehicle_part",
+    "id": "ec_aq_fridge",
+    "copy-from": "minifridge",
+    "looks_like": "minifridge",
+    "name": {
+      "str": "shipboard refrigerator"
+    },
+    "description": "A small rugged refrigerator for a vessel, powered by its electrical grid.",
+    "item": "ec_aq_fridge",
+    "epower": "-38 W",
+    "size": "70 L"
+  },
+  {
+    "type": "vehicle_part",
+    "id": "ec_aq_bench",
+    "copy-from": "workbench",
+    "looks_like": "workbench",
+    "name": {
+      "str": "marine service workbench"
+    },
+    "description": "A bolted worktable for onboard repairs.",
+    "item": "ec_aq_bench",
+    "workbench": {
+      "multiplier": 1.2,
+      "mass": 250000,
+      "volume": "50 L"
+    }
+  },
+  {
+    "type": "vehicle_part",
+    "id": "ec_aq_rod_rack",
+    "copy-from": "trunk",
+    "looks_like": "trunk",
+    "name": {
+      "str": "marine equipment rack"
+    },
+    "description": "A secured rack for fishing and deck equipment.",
+    "item": "ec_aq_rod_rack",
+    "size": "140 L"
+  },
+  {
+    "type": "vehicle_part",
+    "id": "ec_aq_locker",
+    "copy-from": "trunk",
+    "looks_like": "trunk",
+    "name": {
+      "str": "marine cargo locker"
+    },
+    "description": "A sealed cargo locker that sacrifices a tile for storage.",
+    "item": "ec_aq_locker",
+    "size": "240 L",
+    "durability": 220
+  },
+  {
+    "type": "vehicle_part",
+    "id": "ec_aq_bunk",
+    "copy-from": "bed",
+    "looks_like": "bed",
+    "name": {
+      "str": "shipboard bunk"
+    },
+    "description": "A secured bunk for sleeping on a stationary vessel.",
+    "item": "ec_aq_bunk",
+    "comfort": 5,
+    "floor_bedding_warmth": 800
+  },
+  {
+    "type": "vehicle_part",
+    "id": "ec_aq_filter",
+    "copy-from": "water_purifier",
+    "looks_like": "water_purifier",
+    "name": {
+      "str": "marine water filtration unit"
+    },
+    "description": "A rugged vessel-mounted purification unit. Uses normal native water-purification mechanics, not automatic desalination.",
+    "item": "ec_aq_filter"
+  }
+]

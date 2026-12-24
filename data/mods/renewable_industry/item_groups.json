@@ -1,0 +1,119 @@
+[
+  {
+    "type": "item_group",
+    "id": "ec_ri_fabric_scraps",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "scrap_canvas",
+        "prob": 35,
+        "count": [
+          4,
+          16
+        ]
+      },
+      {
+        "item": "scrap_cotton",
+        "prob": 55,
+        "count": [
+          8,
+          30
+        ]
+      },
+      {
+        "item": "scrap_carpet",
+        "prob": 25,
+        "count": [
+          1,
+          4
+        ]
+      },
+      {
+        "item": "cotton_patchwork",
+        "prob": 25,
+        "count": [
+          1,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_ri_recyclables",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "cardboard",
+        "prob": 55,
+        "count": [
+          4,
+          16
+        ]
+      },
+      {
+        "item": "plastic_chunk",
+        "prob": 45,
+        "count": [
+          2,
+          10
+        ]
+      },
+      {
+        "item": "scrap",
+        "prob": 35,
+        "charges": [
+          2,
+          12
+        ]
+      },
+      {
+        "item": "chunk_rubber",
+        "prob": 30,
+        "charges": [
+          2,
+          8
+        ]
+      },
+      {
+        "item": "paper",
+        "prob": 35,
+        "charges": [
+          2,
+          10
+        ]
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_ri_old_tools",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "pliers",
+        "prob": 12
+      },
+      {
+        "item": "hammer",
+        "prob": 10
+      },
+      {
+        "item": "screwdriver",
+        "prob": 15
+      },
+      {
+        "item": "wrench",
+        "prob": 10
+      },
+      {
+        "item": "ec_ri_handpress",
+        "prob": 8
+      },
+      {
+        "item": "tarp",
+        "prob": 15
+      }
+    ]
+  }
+]

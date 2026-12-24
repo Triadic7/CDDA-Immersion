@@ -1,0 +1,162 @@
+[
+  {
+    "type": "furniture",
+    "id": "f_ec_lp_nomad",
+    "copy-from": "f_workbench",
+    "name": "Nomad Fabricator",
+    "description": "A rugged deployed precision work surface. Its jigs improve crafting but it is not an automatic manufacturer.",
+    "looks_like": "f_workbench",
+    "deployed_item": "ec_lp_nomad",
+    "deconstruct": {
+      "items": [
+        {
+          "item": "ec_lp_nomad",
+          "count": 1
+        }
+      ]
+    },
+    "workbench": {
+      "multiplier": 1.25,
+      "mass": 300000,
+      "volume": "60 L"
+    }
+  },
+  {
+    "type": "furniture",
+    "id": "f_ec_lp_haven_wall",
+    "copy-from": "f_canvas_wall",
+    "name": "Haven shelter wall",
+    "looks_like": "f_canvas_wall",
+    "bash": {
+      "str_min": 1,
+      "str_max": 8,
+      "sound": "rrrrip!",
+      "sound_fail": "slap!",
+      "sound_vol": 8,
+      "tent_centers": [
+        "f_ec_lp_haven_floor"
+      ]
+    }
+  },
+  {
+    "type": "furniture",
+    "id": "f_ec_lp_haven_closed",
+    "copy-from": "f_canvas_door",
+    "name": "Haven shelter door",
+    "looks_like": "f_canvas_door",
+    "bash": {
+      "str_min": 1,
+      "str_max": 8,
+      "sound": "rrrrip!",
+      "sound_fail": "slap!",
+      "sound_vol": 8,
+      "tent_centers": [
+        "f_ec_lp_haven_floor"
+      ]
+    },
+    "open": "f_ec_lp_haven_open"
+  },
+  {
+    "type": "furniture",
+    "id": "f_ec_lp_haven_open",
+    "copy-from": "f_canvas_door_o",
+    "name": "Haven shelter o",
+    "looks_like": "f_canvas_door_o",
+    "bash": {
+      "str_min": 1,
+      "str_max": 8,
+      "sound": "rrrrip!",
+      "sound_fail": "slap!",
+      "sound_vol": 8,
+      "tent_centers": [
+        "f_ec_lp_haven_floor"
+      ]
+    },
+    "close": "f_ec_lp_haven_closed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_ec_lp_haven_floor",
+    "copy-from": "f_groundsheet",
+    "name": "Haven shelter groundsheet",
+    "looks_like": "f_groundsheet",
+    "bash": {
+      "str_min": 1,
+      "str_max": 8,
+      "sound": "rrrrip!",
+      "sound_fail": "slap!",
+      "sound_vol": 8,
+      "items": [
+        {
+          "item": "broketent"
+        }
+      ],
+      "tent_centers": [
+        "f_ec_lp_haven_floor"
+      ]
+    },
+    "deployed_item": "ec_lp_haven"
+  },
+  {
+    "type": "furniture",
+    "id": "f_ec_lp_verdant",
+    "copy-from": "f_workbench",
+    "name": "Verdant Growth Station",
+    "description": "A compact plant-starting workstation; it provides a surface for preparation. Plant growth still uses normal soil and farming mechanics.",
+    "looks_like": "f_workbench",
+    "deployed_item": "ec_lp_verdant",
+    "deconstruct": {
+      "items": [
+        {
+          "item": "ec_lp_verdant",
+          "count": 1
+        }
+      ]
+    },
+    "workbench": {
+      "multiplier": 1.12,
+      "mass": 100000,
+      "volume": "25 L"
+    }
+  },
+  {
+    "type": "furniture",
+    "id": "f_ec_lp_lifeline",
+    "copy-from": "f_workbench",
+    "name": "Lifeline Medical Station",
+    "description": "A medical instrument bench with secured compartments. It helps normal crafting and does not automatically treat injuries.",
+    "looks_like": "f_workbench",
+    "deployed_item": "ec_lp_lifeline",
+    "deconstruct": {
+      "items": [
+        {
+          "item": "ec_lp_lifeline",
+          "count": 1
+        }
+      ]
+    },
+    "workbench": {
+      "multiplier": 1.2,
+      "mass": 200000,
+      "volume": "45 L"
+    }
+  },
+  {
+    "type": "furniture",
+    "id": "f_ec_lp_vitalis",
+    "copy-from": "f_bed",
+    "name": "Vitalis Recovery Bed",
+    "description": "A portable patient bed for rest and recovery, with no automatic healing.",
+    "looks_like": "f_bed",
+    "deployed_item": "ec_lp_vitalis",
+    "deconstruct": {
+      "items": [
+        {
+          "item": "ec_lp_vitalis",
+          "count": 1
+        }
+      ]
+    },
+    "examine_action": "deployed_furniture"
+  }
+]

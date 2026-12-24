@@ -1,0 +1,833 @@
+[
+  {
+    "type": "overmap_special",
+    "id": "ec_ue_storm",
+    "overmaps": [
+      {
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "overmap": "ec_ue_storm_north",
+        "locations": [
+          "field"
+        ]
+      },
+      {
+        "point": [
+          0,
+          0,
+          -1
+        ],
+        "overmap": "ec_ue_storm_b1_north",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          0,
+          0,
+          1
+        ],
+        "overmap": "ec_ue_storm_roof_north",
+        "locations": [
+          "open_air"
+        ]
+      }
+    ],
+    "locations": [
+      "field"
+    ],
+    "city_distance": [
+      7,
+      45
+    ],
+    "city_sizes": [
+      1,
+      -1
+    ],
+    "occurrences": [
+      0,
+      1
+    ],
+    "priority": -1,
+    "flags": [
+      "CLASSIC",
+      "MAN_MADE",
+      "WILDERNESS"
+    ]
+  },
+  {
+    "type": "overmap_special",
+    "id": "ec_ue_root",
+    "overmaps": [
+      {
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "overmap": "ec_ue_root_north",
+        "locations": [
+          "field",
+          "forest_without_trail"
+        ]
+      },
+      {
+        "point": [
+          0,
+          0,
+          -1
+        ],
+        "overmap": "ec_ue_root_b1_north",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          0,
+          0,
+          1
+        ],
+        "overmap": "ec_ue_root_roof_north",
+        "locations": [
+          "open_air"
+        ]
+      }
+    ],
+    "locations": [
+      "field",
+      "forest_without_trail"
+    ],
+    "city_distance": [
+      8,
+      60
+    ],
+    "city_sizes": [
+      1,
+      -1
+    ],
+    "occurrences": [
+      0,
+      1
+    ],
+    "priority": -1,
+    "flags": [
+      "CLASSIC",
+      "MAN_MADE",
+      "WILDERNESS"
+    ]
+  },
+  {
+    "type": "overmap_special",
+    "id": "ec_ue_civil",
+    "overmaps": [
+      {
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "overmap": "ec_ue_civil_north",
+        "locations": [
+          "field"
+        ]
+      },
+      {
+        "point": [
+          0,
+          0,
+          -1
+        ],
+        "overmap": "ec_ue_civil_b1_north",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          0,
+          0,
+          1
+        ],
+        "overmap": "ec_ue_civil_roof_north",
+        "locations": [
+          "open_air"
+        ]
+      },
+      {
+        "point": [
+          0,
+          -1,
+          0
+        ],
+        "locations": [
+          "land",
+          "road"
+        ]
+      }
+    ],
+    "locations": [
+      "field"
+    ],
+    "city_distance": [
+      3,
+      30
+    ],
+    "city_sizes": [
+      1,
+      -1
+    ],
+    "occurrences": [
+      0,
+      1
+    ],
+    "priority": -1,
+    "flags": [
+      "CLASSIC",
+      "MAN_MADE"
+    ],
+    "connections": [
+      {
+        "point": [
+          0,
+          -1,
+          0
+        ],
+        "terrain": "road",
+        "connection": "local_road",
+        "from": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "overmap_special",
+    "id": "ec_ue_pump",
+    "overmaps": [
+      {
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "overmap": "ec_ue_pump_north",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          0,
+          0,
+          -1
+        ],
+        "overmap": "ec_ue_pump_b1_north",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          0,
+          0,
+          1
+        ],
+        "overmap": "ec_ue_pump_roof_north",
+        "locations": [
+          "open_air"
+        ]
+      },
+      {
+        "point": [
+          0,
+          -1,
+          0
+        ],
+        "locations": [
+          "land",
+          "road"
+        ]
+      }
+    ],
+    "locations": [
+      "land"
+    ],
+    "city_distance": [
+      5,
+      40
+    ],
+    "city_sizes": [
+      1,
+      -1
+    ],
+    "occurrences": [
+      0,
+      1
+    ],
+    "priority": -1,
+    "flags": [
+      "CLASSIC",
+      "MAN_MADE"
+    ],
+    "connections": [
+      {
+        "point": [
+          0,
+          -1,
+          0
+        ],
+        "terrain": "road",
+        "connection": "local_road",
+        "from": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "overmap_special",
+    "id": "ec_ue_service",
+    "overmaps": [
+      {
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "overmap": "ec_ue_service_north",
+        "locations": [
+          "field"
+        ]
+      },
+      {
+        "point": [
+          0,
+          0,
+          -1
+        ],
+        "overmap": "ec_ue_service_b1_north",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          1,
+          0,
+          -1
+        ],
+        "overmap": "ec_ue_service_b1_east_north",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          1,
+          0,
+          0
+        ],
+        "locations": [
+          "field"
+        ]
+      },
+      {
+        "point": [
+          0,
+          0,
+          1
+        ],
+        "overmap": "ec_ue_service_roof_north",
+        "locations": [
+          "open_air"
+        ]
+      },
+      {
+        "point": [
+          0,
+          -1,
+          0
+        ],
+        "locations": [
+          "land",
+          "road"
+        ]
+      }
+    ],
+    "locations": [
+      "field"
+    ],
+    "city_distance": [
+      4,
+      30
+    ],
+    "city_sizes": [
+      1,
+      -1
+    ],
+    "occurrences": [
+      0,
+      1
+    ],
+    "priority": -1,
+    "flags": [
+      "CLASSIC",
+      "MAN_MADE"
+    ],
+    "connections": [
+      {
+        "point": [
+          0,
+          -1,
+          0
+        ],
+        "terrain": "road",
+        "connection": "local_road",
+        "from": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "overmap_special",
+    "id": "ec_ue_mine",
+    "overmaps": [
+      {
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "overmap": "ec_ue_mine_north",
+        "locations": [
+          "forest_without_trail",
+          "field"
+        ]
+      },
+      {
+        "point": [
+          0,
+          0,
+          -1
+        ],
+        "overmap": "ec_ue_mine_b1_north",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          0,
+          0,
+          -2
+        ],
+        "overmap": "ec_ue_mine_b2_north",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          0,
+          0,
+          1
+        ],
+        "overmap": "ec_ue_mine_roof_north",
+        "locations": [
+          "open_air"
+        ]
+      },
+      {
+        "point": [
+          0,
+          -1,
+          0
+        ],
+        "locations": [
+          "land",
+          "road"
+        ]
+      }
+    ],
+    "locations": [
+      "forest_without_trail",
+      "field"
+    ],
+    "city_distance": [
+      15,
+      70
+    ],
+    "city_sizes": [
+      1,
+      -1
+    ],
+    "occurrences": [
+      0,
+      1
+    ],
+    "priority": -1,
+    "flags": [
+      "CLASSIC",
+      "MAN_MADE"
+    ],
+    "connections": [
+      {
+        "point": [
+          0,
+          -1,
+          0
+        ],
+        "terrain": "road",
+        "connection": "local_road",
+        "from": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "overmap_special",
+    "id": "ec_ue_archive",
+    "overmaps": [
+      {
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "overmap": "ec_ue_archive_north",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          0,
+          0,
+          -1
+        ],
+        "overmap": "ec_ue_archive_b1_north",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          0,
+          0,
+          1
+        ],
+        "overmap": "ec_ue_archive_roof_north",
+        "locations": [
+          "open_air"
+        ]
+      },
+      {
+        "point": [
+          0,
+          -1,
+          0
+        ],
+        "locations": [
+          "land",
+          "road"
+        ]
+      }
+    ],
+    "locations": [
+      "land"
+    ],
+    "city_distance": [
+      3,
+      20
+    ],
+    "city_sizes": [
+      1,
+      -1
+    ],
+    "occurrences": [
+      0,
+      1
+    ],
+    "priority": -1,
+    "flags": [
+      "CLASSIC",
+      "MAN_MADE"
+    ],
+    "connections": [
+      {
+        "point": [
+          0,
+          -1,
+          0
+        ],
+        "terrain": "road",
+        "connection": "local_road",
+        "from": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "overmap_special",
+    "id": "ec_ue_cold",
+    "overmaps": [
+      {
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "overmap": "ec_ue_cold_north",
+        "locations": [
+          "land"
+        ]
+      },
+      {
+        "point": [
+          0,
+          0,
+          -1
+        ],
+        "overmap": "ec_ue_cold_b1_north",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          0,
+          0,
+          1
+        ],
+        "overmap": "ec_ue_cold_roof_north",
+        "locations": [
+          "open_air"
+        ]
+      },
+      {
+        "point": [
+          0,
+          -1,
+          0
+        ],
+        "locations": [
+          "land",
+          "road"
+        ]
+      }
+    ],
+    "locations": [
+      "land"
+    ],
+    "city_distance": [
+      5,
+      35
+    ],
+    "city_sizes": [
+      1,
+      -1
+    ],
+    "occurrences": [
+      0,
+      1
+    ],
+    "priority": -1,
+    "flags": [
+      "CLASSIC",
+      "MAN_MADE"
+    ],
+    "connections": [
+      {
+        "point": [
+          0,
+          -1,
+          0
+        ],
+        "terrain": "road",
+        "connection": "local_road",
+        "from": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "overmap_special",
+    "id": "ec_ue_workshop",
+    "overmaps": [
+      {
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "overmap": "ec_ue_workshop_north",
+        "locations": [
+          "field",
+          "forest_without_trail"
+        ]
+      },
+      {
+        "point": [
+          0,
+          0,
+          -1
+        ],
+        "overmap": "ec_ue_workshop_b1_north",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          0,
+          0,
+          -2
+        ],
+        "overmap": "ec_ue_workshop_b2_north",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          0,
+          0,
+          1
+        ],
+        "overmap": "ec_ue_workshop_roof_north",
+        "locations": [
+          "open_air"
+        ]
+      }
+    ],
+    "locations": [
+      "field",
+      "forest_without_trail"
+    ],
+    "city_distance": [
+      10,
+      60
+    ],
+    "city_sizes": [
+      1,
+      -1
+    ],
+    "occurrences": [
+      0,
+      1
+    ],
+    "priority": -1,
+    "flags": [
+      "CLASSIC",
+      "MAN_MADE",
+      "WILDERNESS"
+    ]
+  },
+  {
+    "type": "overmap_special",
+    "id": "ec_ue_treatment",
+    "overmaps": [
+      {
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "overmap": "ec_ue_treatment_north",
+        "locations": [
+          "field"
+        ]
+      },
+      {
+        "point": [
+          0,
+          0,
+          -1
+        ],
+        "overmap": "ec_ue_treatment_b1_north",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          0,
+          0,
+          1
+        ],
+        "overmap": "ec_ue_treatment_roof_north",
+        "locations": [
+          "open_air"
+        ]
+      },
+      {
+        "point": [
+          0,
+          -1,
+          0
+        ],
+        "locations": [
+          "land",
+          "road"
+        ]
+      }
+    ],
+    "locations": [
+      "field"
+    ],
+    "city_distance": [
+      5,
+      40
+    ],
+    "city_sizes": [
+      1,
+      -1
+    ],
+    "occurrences": [
+      0,
+      1
+    ],
+    "priority": -1,
+    "flags": [
+      "CLASSIC",
+      "MAN_MADE"
+    ],
+    "connections": [
+      {
+        "point": [
+          0,
+          -1,
+          0
+        ],
+        "terrain": "road",
+        "connection": "local_road",
+        "from": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+]

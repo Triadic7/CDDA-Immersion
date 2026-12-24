@@ -1,0 +1,379 @@
+[
+  {
+    "type": "recipe_group",
+    "id": "ec_scp_infirmary_fitout_recipes",
+    "building_type": "BASE",
+    "recipes": [
+      {
+        "id": "bandages",
+        "description": " Craft: Bandages"
+      },
+      {
+        "id": "bandages_makeshift_boiled",
+        "description": " Craft: Bandages makeshift boiled"
+      },
+      {
+        "id": "arm_splint",
+        "description": " Craft: Arm splint"
+      },
+      {
+        "id": "leg_splint",
+        "description": " Craft: Leg splint"
+      },
+      {
+        "id": "cattail_jelly",
+        "description": " Craft: Cattail jelly"
+      }
+    ]
+  },
+  {
+    "type": "recipe_group",
+    "id": "ec_scp_infirmary_extra_recipes",
+    "building_type": "BASE",
+    "recipes": [
+      {
+        "id": "adhesive_bandages",
+        "description": " Craft: Adhesive bandages"
+      },
+      {
+        "id": "cotton_patchwork",
+        "description": " Craft: Cotton patchwork"
+      },
+      {
+        "id": "soap",
+        "description": " Craft: Soap"
+      }
+    ]
+  },
+  {
+    "type": "recipe_group",
+    "id": "ec_scp_textile_fitout_recipes",
+    "building_type": "BASE",
+    "recipes": [
+      {
+        "id": "string_6",
+        "description": " Craft: String 6"
+      },
+      {
+        "id": "string_36",
+        "description": " Craft: String 36"
+      },
+      {
+        "id": "thread",
+        "description": " Craft: Thread"
+      },
+      {
+        "id": "cotton_patchwork",
+        "description": " Craft: Cotton patchwork"
+      },
+      {
+        "id": "sheet_cotton",
+        "description": " Craft: Sheet cotton"
+      }
+    ]
+  },
+  {
+    "type": "recipe_group",
+    "id": "ec_scp_textile_extra_recipes",
+    "building_type": "BASE",
+    "recipes": [
+      {
+        "id": "blanket",
+        "description": " Craft: Blanket"
+      },
+      {
+        "id": "pillow",
+        "description": " Craft: Pillow"
+      },
+      {
+        "id": "bandana",
+        "description": " Craft: Bandana"
+      },
+      {
+        "id": "socks",
+        "description": " Craft: Socks"
+      },
+      {
+        "id": "backpack",
+        "description": " Craft: Backpack"
+      },
+      {
+        "id": "duffelbag",
+        "description": " Craft: Duffelbag"
+      },
+      {
+        "id": "sheet_canvas",
+        "description": " Craft: Sheet canvas"
+      },
+      {
+        "id": "rope_6_from_string",
+        "description": " Craft: Rope 6 from string"
+      }
+    ]
+  },
+  {
+    "type": "recipe_group",
+    "id": "ec_scp_repair_fitout_recipes",
+    "building_type": "BASE",
+    "recipes": [
+      {
+        "id": "2x4_from logs",
+        "description": " Craft: 2x4 from logs"
+      },
+      {
+        "id": "wood_panel_from nailed planks",
+        "description": " Craft: Wood panel from nailed planks"
+      },
+      {
+        "id": "wood_beam_from logs",
+        "description": " Craft: Wood beam from logs"
+      },
+      {
+        "id": "makeshift_funnel",
+        "description": " Craft: Makeshift funnel"
+      },
+      {
+        "id": "screwdriver",
+        "description": " Craft: Screwdriver"
+      },
+      {
+        "id": "cable",
+        "description": " Craft: Cable"
+      }
+    ]
+  },
+  {
+    "type": "recipe_group",
+    "id": "ec_scp_repair_extra_recipes",
+    "building_type": "BASE",
+    "recipes": [
+      {
+        "id": "soldering_iron",
+        "description": " Craft: Soldering iron"
+      },
+      {
+        "id": "duct_tape",
+        "description": " Craft: Duct tape"
+      },
+      {
+        "id": "crowbar",
+        "description": " Craft: Crowbar"
+      }
+    ]
+  },
+  {
+    "type": "recipe_group",
+    "id": "ec_scp_preservation_fitout_recipes",
+    "building_type": "COOK",
+    "recipes": [
+      {
+        "id": "water_clean",
+        "description": " Craft: Water clean"
+      },
+      {
+        "id": "flatbread",
+        "description": " Craft: Flatbread"
+      },
+      {
+        "id": "bread",
+        "description": " Craft: Bread"
+      },
+      {
+        "id": "hardtack",
+        "description": " Craft: Hardtack"
+      },
+      {
+        "id": "fruit_leather",
+        "description": " Craft: Fruit leather"
+      }
+    ]
+  },
+  {
+    "type": "recipe_group",
+    "id": "ec_scp_preservation_extra_recipes",
+    "building_type": "COOK",
+    "recipes": [
+      {
+        "id": "jerky",
+        "description": " Craft: Jerky"
+      },
+      {
+        "id": "meat_smoked",
+        "description": " Craft: Meat smoked"
+      },
+      {
+        "id": "fish_smoked",
+        "description": " Craft: Fish smoked"
+      },
+      {
+        "id": "dry_fruit",
+        "description": " Craft: Dry fruit"
+      },
+      {
+        "id": "dry_mushroom",
+        "description": " Craft: Dry mushroom"
+      },
+      {
+        "id": "pemmican",
+        "description": " Craft: Pemmican"
+      }
+    ]
+  },
+  {
+    "type": "recipe_group",
+    "id": "ec_scp_bunkhouse_fitout_recipes",
+    "building_type": "BASE",
+    "recipes": [
+      {
+        "id": "makeshift_pillow",
+        "description": " Craft: Makeshift pillow"
+      },
+      {
+        "id": "blanket",
+        "description": " Craft: Blanket"
+      }
+    ]
+  },
+  {
+    "type": "recipe_group",
+    "id": "all_faction_base_expansions",
+    "copy-from": "all_faction_base_expansions",
+    "building_type": "NONE",
+    "recipes": [
+      {
+        "id": "faction_base_ec_scp_infirmary_0",
+        "description": "Infirmary — three construction stages, roof and furnishings; NPC crafting",
+        "om_terrains": [
+          "field"
+        ]
+      },
+      {
+        "id": "faction_base_ec_scp_textile_0",
+        "description": "Textile shop — three construction stages, roof and furnishings; NPC crafting",
+        "om_terrains": [
+          "field"
+        ]
+      },
+      {
+        "id": "faction_base_ec_scp_repair_0",
+        "description": "Repair workshop — three construction stages, roof and furnishings; NPC crafting",
+        "om_terrains": [
+          "field"
+        ]
+      },
+      {
+        "id": "faction_base_ec_scp_preservation_0",
+        "description": "Preservation kitchen — three construction stages, roof and furnishings; NPC crafting",
+        "om_terrains": [
+          "field"
+        ]
+      },
+      {
+        "id": "faction_base_ec_scp_bunkhouse_0",
+        "description": "Bunkhouse — three construction stages, roof and furnishings; NPC crafting",
+        "om_terrains": [
+          "field"
+        ]
+      },
+      {
+        "id": "faction_base_ec_scp_storehouse_0",
+        "description": "Communal storehouse — three construction stages, roof and furnishings",
+        "om_terrains": [
+          "field"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "recipe_group",
+    "id": "fbbb_crafting_recipes_custom",
+    "copy-from": "fbbb_crafting_recipes_custom",
+    "building_type": "BASE",
+    "recipes": [
+      {
+        "id": "bandages_makeshift_boiled",
+        "description": " Craft: Bandages makeshift boiled"
+      },
+      {
+        "id": "string_6",
+        "description": " Craft: String 6"
+      },
+      {
+        "id": "string_36",
+        "description": " Craft: String 36"
+      },
+      {
+        "id": "makeshift_pillow",
+        "description": " Craft: Makeshift pillow"
+      },
+      {
+        "id": "cotton_patchwork",
+        "description": " Craft: Cotton patchwork"
+      },
+      {
+        "id": "2x4_from logs",
+        "description": " Craft: 2x4 from logs"
+      }
+    ]
+  },
+  {
+    "type": "recipe_group",
+    "id": "fbmh_2_crafting_recipes_1",
+    "copy-from": "fbmh_2_crafting_recipes_1",
+    "building_type": "BASE",
+    "recipes": [
+      {
+        "id": "bandages_makeshift_boiled",
+        "description": " Craft: Bandages makeshift boiled"
+      },
+      {
+        "id": "string_6",
+        "description": " Craft: String 6"
+      },
+      {
+        "id": "string_36",
+        "description": " Craft: String 36"
+      },
+      {
+        "id": "makeshift_pillow",
+        "description": " Craft: Makeshift pillow"
+      },
+      {
+        "id": "cotton_patchwork",
+        "description": " Craft: Cotton patchwork"
+      },
+      {
+        "id": "2x4_from logs",
+        "description": " Craft: 2x4 from logs"
+      }
+    ]
+  },
+  {
+    "type": "recipe_group",
+    "id": "primitive_camp_recipes_1",
+    "copy-from": "primitive_camp_recipes_1",
+    "building_type": "BASE",
+    "recipes": [
+      {
+        "id": "bandages_makeshift_boiled",
+        "description": " Craft: Bandages makeshift boiled"
+      },
+      {
+        "id": "string_6",
+        "description": " Craft: String 6"
+      },
+      {
+        "id": "string_36",
+        "description": " Craft: String 36"
+      },
+      {
+        "id": "makeshift_pillow",
+        "description": " Craft: Makeshift pillow"
+      },
+      {
+        "id": "cotton_patchwork",
+        "description": " Craft: Cotton patchwork"
+      }
+    ]
+  }
+]

@@ -1,0 +1,13 @@
+[
+  {
+    "type": "MOD_INFO",
+    "id": "everyday_long_siege",
+    "name": "Everyday Cataclysm: The Long Siege",
+    "description": "Infrequent local zombie pressure when visiting a player faction camp or Refugee Center.",
+    "category": "content",
+    "dependencies": [
+      "dda"
+    ],
+    "version": "1.0.0"
+  }
+]

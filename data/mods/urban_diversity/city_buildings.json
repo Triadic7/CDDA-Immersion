@@ -1,0 +1,385 @@
+[
+  {
+    "type": "city_building",
+    "id": "ec_ud_laundry",
+    "locations": [
+      "land"
+    ],
+    "overmaps": [
+      {
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "overmap": "ec_ud_laundry_north"
+      },
+      {
+        "point": [
+          0,
+          0,
+          1
+        ],
+        "overmap": "ec_ud_laundry_roof_north"
+      }
+    ]
+  },
+  {
+    "type": "city_building",
+    "id": "ec_ud_cafe",
+    "locations": [
+      "land"
+    ],
+    "overmaps": [
+      {
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "overmap": "ec_ud_cafe_north"
+      },
+      {
+        "point": [
+          0,
+          0,
+          1
+        ],
+        "overmap": "ec_ud_cafe_roof_north"
+      }
+    ]
+  },
+  {
+    "type": "city_building",
+    "id": "ec_ud_thrift",
+    "locations": [
+      "land"
+    ],
+    "overmaps": [
+      {
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "overmap": "ec_ud_thrift_north"
+      },
+      {
+        "point": [
+          0,
+          0,
+          1
+        ],
+        "overmap": "ec_ud_thrift_roof_north"
+      }
+    ]
+  },
+  {
+    "type": "city_building",
+    "id": "ec_ud_grocer",
+    "locations": [
+      "land"
+    ],
+    "overmaps": [
+      {
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "overmap": "ec_ud_grocer_north"
+      },
+      {
+        "point": [
+          0,
+          0,
+          1
+        ],
+        "overmap": "ec_ud_grocer_roof_north"
+      }
+    ]
+  },
+  {
+    "type": "city_building",
+    "id": "ec_ud_bike",
+    "locations": [
+      "land"
+    ],
+    "overmaps": [
+      {
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "overmap": "ec_ud_bike_north"
+      },
+      {
+        "point": [
+          0,
+          0,
+          1
+        ],
+        "overmap": "ec_ud_bike_roof_north"
+      }
+    ]
+  },
+  {
+    "type": "city_building",
+    "id": "ec_ud_tailor",
+    "locations": [
+      "land"
+    ],
+    "overmaps": [
+      {
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "overmap": "ec_ud_tailor_north"
+      },
+      {
+        "point": [
+          0,
+          0,
+          1
+        ],
+        "overmap": "ec_ud_tailor_roof_north"
+      }
+    ]
+  },
+  {
+    "type": "city_building",
+    "id": "ec_ud_barber",
+    "locations": [
+      "land"
+    ],
+    "overmaps": [
+      {
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "overmap": "ec_ud_barber_north"
+      },
+      {
+        "point": [
+          0,
+          0,
+          1
+        ],
+        "overmap": "ec_ud_barber_roof_north"
+      }
+    ]
+  },
+  {
+    "type": "city_building",
+    "id": "ec_ud_books",
+    "locations": [
+      "land"
+    ],
+    "overmaps": [
+      {
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "overmap": "ec_ud_books_north"
+      },
+      {
+        "point": [
+          0,
+          0,
+          1
+        ],
+        "overmap": "ec_ud_books_roof_north"
+      }
+    ]
+  },
+  {
+    "type": "city_building",
+    "id": "ec_ud_office",
+    "locations": [
+      "land"
+    ],
+    "overmaps": [
+      {
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "overmap": "ec_ud_office_north"
+      },
+      {
+        "point": [
+          0,
+          0,
+          1
+        ],
+        "overmap": "ec_ud_office_roof_north"
+      }
+    ]
+  },
+  {
+    "type": "city_building",
+    "id": "ec_ud_bakery",
+    "locations": [
+      "land"
+    ],
+    "overmaps": [
+      {
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "overmap": "ec_ud_bakery_north"
+      },
+      {
+        "point": [
+          0,
+          0,
+          1
+        ],
+        "overmap": "ec_ud_bakery_roof_north"
+      }
+    ]
+  },
+  {
+    "type": "city_building",
+    "id": "ec_ud_pet",
+    "locations": [
+      "land"
+    ],
+    "overmaps": [
+      {
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "overmap": "ec_ud_pet_north"
+      },
+      {
+        "point": [
+          0,
+          0,
+          1
+        ],
+        "overmap": "ec_ud_pet_roof_north"
+      }
+    ]
+  },
+  {
+    "type": "city_building",
+    "id": "ec_ud_electronics",
+    "locations": [
+      "land"
+    ],
+    "overmaps": [
+      {
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "overmap": "ec_ud_electronics_north"
+      },
+      {
+        "point": [
+          0,
+          0,
+          1
+        ],
+        "overmap": "ec_ud_electronics_roof_north"
+      }
+    ]
+  },
+  {
+    "type": "city_building",
+    "id": "ec_ud_diner",
+    "locations": [
+      "land"
+    ],
+    "overmaps": [
+      {
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "overmap": "ec_ud_diner_north"
+      },
+      {
+        "point": [
+          0,
+          0,
+          1
+        ],
+        "overmap": "ec_ud_diner_roof_north"
+      }
+    ]
+  },
+  {
+    "type": "city_building",
+    "id": "ec_ud_art",
+    "locations": [
+      "land"
+    ],
+    "overmaps": [
+      {
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "overmap": "ec_ud_art_north"
+      },
+      {
+        "point": [
+          0,
+          0,
+          1
+        ],
+        "overmap": "ec_ud_art_roof_north"
+      }
+    ]
+  },
+  {
+    "type": "city_building",
+    "id": "ec_ud_apartments",
+    "locations": [
+      "land"
+    ],
+    "overmaps": [
+      {
+        "point": [
+          0,
+          0,
+          0
+        ],
+        "overmap": "ec_ud_apartments_north"
+      },
+      {
+        "point": [
+          0,
+          0,
+          1
+        ],
+        "overmap": "ec_ud_apartments_upper_north"
+      },
+      {
+        "point": [
+          0,
+          0,
+          2
+        ],
+        "overmap": "ec_ud_apartments_roof_north"
+      }
+    ]
+  }
+]

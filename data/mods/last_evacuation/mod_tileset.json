@@ -1,0 +1,71 @@
+[
+  {
+    "type": "mod_tileset",
+    "compatibility": [
+      "UltiCa",
+      "UltimateCataclysm",
+      "Chibi_Ultica",
+      "Chibi Ultica"
+    ],
+    "tiles-new": [
+      {
+        "file": "mod_tileset/furniture.png",
+        "sprite_width": 32,
+        "sprite_height": 32,
+        "sprite_offset_x": 0,
+        "sprite_offset_y": 0,
+        "tiles": [
+          {
+            "id": "f_ec_le_medical_chest",
+            "fg": 0,
+            "rotates": false
+          },
+          {
+            "id": "f_ec_le_triage_cot",
+            "fg": 1,
+            "rotates": false
+          },
+          {
+            "id": "f_ec_le_field_kitchen",
+            "fg": 2,
+            "rotates": false
+          },
+          {
+            "id": "f_ec_le_supply_pallet",
+            "fg": 3,
+            "rotates": false
+          }
+        ]
+      },
+      {
+        "file": "mod_tileset/enemies.png",
+        "sprite_width": 32,
+        "sprite_height": 64,
+        "sprite_offset_x": 0,
+        "sprite_offset_y": -32,
+        "tiles": [
+          {
+            "id": "mon_ec_le_quarantined",
+            "fg": 0,
+            "rotates": false
+          },
+          {
+            "id": "mon_ec_le_responder",
+            "fg": 1,
+            "rotates": false
+          },
+          {
+            "id": "mon_ec_le_medic",
+            "fg": 2,
+            "rotates": false
+          },
+          {
+            "id": "mon_ec_le_enforcer",
+            "fg": 3,
+            "rotates": false
+          }
+        ]
+      }
+    ]
+  }
+]

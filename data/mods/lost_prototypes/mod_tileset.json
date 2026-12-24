@@ -1,0 +1,268 @@
+[
+  {
+    "type": "mod_tileset",
+    "compatibility": [
+      "UltiCa",
+      "UltimateCataclysm",
+      "Chibi_Ultica",
+      "Chibi Ultica"
+    ],
+    "tiles-new": [
+      {
+        "file": "mod_tileset/prototypes.png",
+        "sprite_width": 32,
+        "sprite_height": 32,
+        "tiles": [
+          {
+            "id": "ec_lp_behemoth",
+            "fg": 0,
+            "rotates": false
+          },
+          {
+            "id": "ec_lp_lancer",
+            "fg": 1,
+            "rotates": false
+          },
+          {
+            "id": "ec_lp_arcstrike",
+            "fg": 2,
+            "rotates": false
+          },
+          {
+            "id": "ec_lp_resonance",
+            "fg": 3,
+            "rotates": false
+          },
+          {
+            "id": "ec_lp_thunderhead",
+            "fg": 4,
+            "rotates": false
+          },
+          {
+            "id": "ec_lp_warden",
+            "fg": 5,
+            "rotates": false
+          },
+          {
+            "id": "ec_lp_aegis",
+            "fg": 6,
+            "rotates": false
+          },
+          {
+            "id": "ec_lp_ghostweave",
+            "fg": 7,
+            "rotates": false
+          },
+          {
+            "id": "ec_lp_atlas_frame",
+            "fg": 8,
+            "rotates": false
+          },
+          {
+            "id": "ec_lp_atlas_frame_on",
+            "fg": 8,
+            "rotates": false
+          },
+          {
+            "id": "ec_lp_borealis",
+            "fg": 9,
+            "rotates": false
+          },
+          {
+            "id": "ec_lp_sentinel_shield",
+            "fg": 10,
+            "rotates": false
+          },
+          {
+            "id": "ec_lp_argus",
+            "fg": 11,
+            "rotates": false
+          },
+          {
+            "id": "ec_lp_glacium",
+            "fg": 12,
+            "rotates": false
+          },
+          {
+            "id": "vp_ap_ec_lp_glacium",
+            "fg": 12,
+            "rotates": true
+          },
+          {
+            "id": "ec_lp_terracore",
+            "fg": 13,
+            "rotates": false
+          },
+          {
+            "id": "ec_lp_nomad",
+            "fg": 14,
+            "rotates": false
+          },
+          {
+            "id": "f_ec_lp_nomad",
+            "fg": 14,
+            "rotates": false
+          },
+          {
+            "id": "ec_lp_haven",
+            "fg": 15,
+            "rotates": false
+          },
+          {
+            "id": "ec_lp_verdant",
+            "fg": 16,
+            "rotates": false
+          },
+          {
+            "id": "f_ec_lp_verdant",
+            "fg": 16,
+            "rotates": false
+          },
+          {
+            "id": "ec_lp_pathfinder",
+            "fg": 17,
+            "rotates": false
+          },
+          {
+            "id": "ec_lp_lifeline",
+            "fg": 18,
+            "rotates": false
+          },
+          {
+            "id": "f_ec_lp_lifeline",
+            "fg": 18,
+            "rotates": false
+          },
+          {
+            "id": "ec_lp_phoenix",
+            "fg": 19,
+            "rotates": false
+          },
+          {
+            "id": "ec_lp_asclepius",
+            "fg": 20,
+            "rotates": false
+          },
+          {
+            "id": "ec_lp_vitalis",
+            "fg": 21,
+            "rotates": false
+          },
+          {
+            "id": "f_ec_lp_vitalis",
+            "fg": 21,
+            "rotates": false
+          },
+          {
+            "id": "ec_lp_helios_portable",
+            "fg": 22,
+            "rotates": false
+          },
+          {
+            "id": "vp_ap_ec_lp_helios_portable",
+            "fg": 22,
+            "rotates": true
+          },
+          {
+            "id": "ec_lp_endurance",
+            "fg": 23,
+            "rotates": false
+          },
+          {
+            "id": "ec_lp_nightwatch",
+            "fg": 24,
+            "rotates": false
+          },
+          {
+            "id": "ec_lp_nightwatch_on",
+            "fg": 24,
+            "rotates": false
+          },
+          {
+            "id": "ec_lp_marathon",
+            "fg": 25,
+            "rotates": false
+          },
+          {
+            "id": "ec_lp_marathon_on",
+            "fg": 25,
+            "rotates": false
+          },
+          {
+            "id": "ec_lp_titan",
+            "fg": 26,
+            "rotates": false
+          },
+          {
+            "id": "vp_ec_lp_titan",
+            "fg": 26,
+            "rotates": true
+          },
+          {
+            "id": "ec_lp_plating",
+            "fg": 27,
+            "rotates": false
+          },
+          {
+            "id": "vp_ec_lp_plating",
+            "fg": 27,
+            "rotates": true
+          },
+          {
+            "id": "ec_lp_atlas_battery",
+            "fg": 28,
+            "rotates": false
+          },
+          {
+            "id": "vp_ec_lp_atlas_battery",
+            "fg": 28,
+            "rotates": true
+          },
+          {
+            "id": "ec_lp_helios_array",
+            "fg": 29,
+            "rotates": false
+          },
+          {
+            "id": "vp_ec_lp_helios_array",
+            "fg": 29,
+            "rotates": true
+          }
+        ]
+      },
+      {
+        "file": "mod_tileset/enemies.png",
+        "sprite_width": 64,
+        "sprite_height": 64,
+        "sprite_offset_x": -16,
+        "sprite_offset_y": -32,
+        "tiles": [
+          {
+            "id": "ec_lp_breaker",
+            "fg": 0
+          },
+          {
+            "id": "ec_lp_nullstalker",
+            "fg": 1
+          },
+          {
+            "id": "ec_lp_revenant",
+            "fg": 2
+          },
+          {
+            "id": "ec_lp_host",
+            "fg": 3
+          },
+          {
+            "id": "ec_lp_sentinel",
+            "fg": 4
+          },
+          {
+            "id": "ec_lp_feral",
+            "fg": 5
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,492 @@
+[
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ue_storm",
+    "name": "rural storm shelter",
+    "vision_levels": "isolated_building",
+    "sym": "^",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "RISK_LOW",
+      "KNOWN_DOWN"
+    ],
+    "extras": "build",
+    "mondensity": 1,
+    "spawns": {
+      "group": "GROUP_VANILLA",
+      "population": [
+        1,
+        3
+      ],
+      "chance": 45
+    }
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ue_storm_b1",
+    "name": "rural storm shelter level B1",
+    "vision_levels": "underground_dirt",
+    "sym": "O",
+    "color": "dark_gray",
+    "see_cost": "full_high",
+    "flags": [
+      "RISK_LOW",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ue_storm_roof",
+    "name": "rural storm shelter roof",
+    "vision_levels": "roof_or_air",
+    "sym": "^",
+    "color": "light_gray",
+    "see_cost": "none"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ue_root",
+    "name": "old root cellar",
+    "vision_levels": "isolated_building",
+    "sym": "^",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "RISK_LOW",
+      "KNOWN_DOWN"
+    ],
+    "extras": "build",
+    "mondensity": 1,
+    "spawns": {
+      "group": "GROUP_VANILLA",
+      "population": [
+        1,
+        3
+      ],
+      "chance": 45
+    }
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ue_root_b1",
+    "name": "old root cellar level B1",
+    "vision_levels": "underground_dirt",
+    "sym": "O",
+    "color": "dark_gray",
+    "see_cost": "full_high",
+    "flags": [
+      "RISK_LOW",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ue_root_roof",
+    "name": "old root cellar roof",
+    "vision_levels": "roof_or_air",
+    "sym": "^",
+    "color": "light_gray",
+    "see_cost": "none"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ue_civil",
+    "name": "abandoned civil defense shelter",
+    "vision_levels": "isolated_building",
+    "sym": "^",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "RISK_LOW",
+      "KNOWN_DOWN"
+    ],
+    "extras": "build",
+    "mondensity": 1,
+    "spawns": {
+      "group": "GROUP_VANILLA",
+      "population": [
+        1,
+        3
+      ],
+      "chance": 45
+    }
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ue_civil_b1",
+    "name": "abandoned civil defense shelter level B1",
+    "vision_levels": "underground_dirt",
+    "sym": "O",
+    "color": "dark_gray",
+    "see_cost": "full_high",
+    "flags": [
+      "RISK_LOW",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ue_civil_roof",
+    "name": "abandoned civil defense shelter roof",
+    "vision_levels": "roof_or_air",
+    "sym": "^",
+    "color": "light_gray",
+    "see_cost": "none"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ue_pump",
+    "name": "disused drainage pumping station",
+    "vision_levels": "isolated_building",
+    "sym": "^",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "RISK_LOW",
+      "KNOWN_DOWN"
+    ],
+    "extras": "build",
+    "mondensity": 1,
+    "spawns": {
+      "group": "GROUP_VANILLA",
+      "population": [
+        1,
+        3
+      ],
+      "chance": 45
+    }
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ue_pump_b1",
+    "name": "disused drainage pumping station level B1",
+    "vision_levels": "underground_dirt",
+    "sym": "O",
+    "color": "dark_gray",
+    "see_cost": "full_high",
+    "flags": [
+      "RISK_LOW",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ue_pump_roof",
+    "name": "disused drainage pumping station roof",
+    "vision_levels": "roof_or_air",
+    "sym": "^",
+    "color": "light_gray",
+    "see_cost": "none"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ue_service",
+    "name": "underground utility service corridor",
+    "vision_levels": "isolated_building",
+    "sym": "^",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "RISK_LOW",
+      "KNOWN_DOWN"
+    ],
+    "extras": "build",
+    "mondensity": 1,
+    "spawns": {
+      "group": "GROUP_VANILLA",
+      "population": [
+        1,
+        3
+      ],
+      "chance": 45
+    }
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ue_service_b1",
+    "name": "underground utility service corridor level B1",
+    "vision_levels": "underground_dirt",
+    "sym": "O",
+    "color": "dark_gray",
+    "see_cost": "full_high",
+    "flags": [
+      "RISK_LOW",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ue_service_b1_east",
+    "name": "underground utility service corridor service extension",
+    "vision_levels": "underground_dirt",
+    "sym": "O",
+    "color": "dark_gray",
+    "see_cost": "full_high",
+    "flags": [
+      "RISK_LOW"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ue_service_roof",
+    "name": "underground utility service corridor roof",
+    "vision_levels": "roof_or_air",
+    "sym": "^",
+    "color": "light_gray",
+    "see_cost": "none"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ue_mine",
+    "name": "disused exploratory mine",
+    "vision_levels": "isolated_building",
+    "sym": "^",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "RISK_LOW",
+      "KNOWN_DOWN"
+    ],
+    "extras": "build",
+    "mondensity": 1,
+    "spawns": {
+      "group": "GROUP_VANILLA",
+      "population": [
+        1,
+        3
+      ],
+      "chance": 45
+    }
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ue_mine_b1",
+    "name": "disused exploratory mine level B1",
+    "vision_levels": "underground_dirt",
+    "sym": "O",
+    "color": "dark_gray",
+    "see_cost": "full_high",
+    "flags": [
+      "RISK_LOW",
+      "KNOWN_UP",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ue_mine_b2",
+    "name": "disused exploratory mine level B2",
+    "vision_levels": "underground_dirt",
+    "sym": "O",
+    "color": "dark_gray",
+    "see_cost": "full_high",
+    "flags": [
+      "RISK_LOW",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ue_mine_roof",
+    "name": "disused exploratory mine roof",
+    "vision_levels": "roof_or_air",
+    "sym": "^",
+    "color": "light_gray",
+    "see_cost": "none"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ue_archive",
+    "name": "municipal records basement",
+    "vision_levels": "isolated_building",
+    "sym": "^",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "RISK_LOW",
+      "KNOWN_DOWN"
+    ],
+    "extras": "build",
+    "mondensity": 1,
+    "spawns": {
+      "group": "GROUP_VANILLA",
+      "population": [
+        1,
+        3
+      ],
+      "chance": 45
+    }
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ue_archive_b1",
+    "name": "municipal records basement level B1",
+    "vision_levels": "underground_dirt",
+    "sym": "O",
+    "color": "dark_gray",
+    "see_cost": "full_high",
+    "flags": [
+      "RISK_LOW",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ue_archive_roof",
+    "name": "municipal records basement roof",
+    "vision_levels": "roof_or_air",
+    "sym": "^",
+    "color": "light_gray",
+    "see_cost": "none"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ue_cold",
+    "name": "abandoned cold storage cellar",
+    "vision_levels": "isolated_building",
+    "sym": "^",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "RISK_LOW",
+      "KNOWN_DOWN"
+    ],
+    "extras": "build",
+    "mondensity": 1,
+    "spawns": {
+      "group": "GROUP_VANILLA",
+      "population": [
+        1,
+        3
+      ],
+      "chance": 45
+    }
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ue_cold_b1",
+    "name": "abandoned cold storage cellar level B1",
+    "vision_levels": "underground_dirt",
+    "sym": "O",
+    "color": "dark_gray",
+    "see_cost": "full_high",
+    "flags": [
+      "RISK_LOW",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ue_cold_roof",
+    "name": "abandoned cold storage cellar roof",
+    "vision_levels": "roof_or_air",
+    "sym": "^",
+    "color": "light_gray",
+    "see_cost": "none"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ue_workshop",
+    "name": "underground hobby workshop",
+    "vision_levels": "isolated_building",
+    "sym": "^",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "RISK_LOW",
+      "KNOWN_DOWN"
+    ],
+    "extras": "build",
+    "mondensity": 1,
+    "spawns": {
+      "group": "GROUP_VANILLA",
+      "population": [
+        1,
+        3
+      ],
+      "chance": 45
+    }
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ue_workshop_b1",
+    "name": "underground hobby workshop level B1",
+    "vision_levels": "underground_dirt",
+    "sym": "O",
+    "color": "dark_gray",
+    "see_cost": "full_high",
+    "flags": [
+      "RISK_LOW",
+      "KNOWN_UP",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ue_workshop_b2",
+    "name": "underground hobby workshop level B2",
+    "vision_levels": "underground_dirt",
+    "sym": "O",
+    "color": "dark_gray",
+    "see_cost": "full_high",
+    "flags": [
+      "RISK_LOW",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ue_workshop_roof",
+    "name": "underground hobby workshop roof",
+    "vision_levels": "roof_or_air",
+    "sym": "^",
+    "color": "light_gray",
+    "see_cost": "none"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ue_treatment",
+    "name": "abandoned underground first aid station",
+    "vision_levels": "isolated_building",
+    "sym": "^",
+    "color": "light_gray",
+    "see_cost": "high",
+    "flags": [
+      "RISK_LOW",
+      "KNOWN_DOWN"
+    ],
+    "extras": "build",
+    "mondensity": 1,
+    "spawns": {
+      "group": "GROUP_VANILLA",
+      "population": [
+        1,
+        3
+      ],
+      "chance": 45
+    }
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ue_treatment_b1",
+    "name": "abandoned underground first aid station level B1",
+    "vision_levels": "underground_dirt",
+    "sym": "O",
+    "color": "dark_gray",
+    "see_cost": "full_high",
+    "flags": [
+      "RISK_LOW",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ue_treatment_roof",
+    "name": "abandoned underground first aid station roof",
+    "vision_levels": "roof_or_air",
+    "sym": "^",
+    "color": "light_gray",
+    "see_cost": "none"
+  }
+]

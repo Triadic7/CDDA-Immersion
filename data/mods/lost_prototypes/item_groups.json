@@ -1,0 +1,872 @@
+[
+  {
+    "type": "item_group",
+    "id": "ec_lp_cache_behemoth",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "ec_lp_behemoth",
+        "prob": 50,
+        "damage": [
+          1,
+          3
+        ],
+        "count": 1
+      },
+      {
+        "item": "ec_lp_substrate",
+        "prob": 32,
+        "count": [
+          1,
+          2
+        ]
+      },
+      {
+        "item": "ec_lp_circuit_stock",
+        "prob": 18,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_lp_cache_lancer",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "ec_lp_lancer",
+        "prob": 50,
+        "damage": [
+          1,
+          3
+        ],
+        "count": 1
+      },
+      {
+        "item": "ec_lp_substrate",
+        "prob": 32,
+        "count": [
+          1,
+          2
+        ]
+      },
+      {
+        "item": "ec_lp_circuit_stock",
+        "prob": 18,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_lp_cache_aegis",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "ec_lp_aegis",
+        "prob": 50,
+        "damage": [
+          1,
+          3
+        ],
+        "count": 1
+      },
+      {
+        "item": "ec_lp_substrate",
+        "prob": 32,
+        "count": [
+          1,
+          2
+        ]
+      },
+      {
+        "item": "ec_lp_circuit_stock",
+        "prob": 18,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_lp_cache_argus",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "ec_lp_argus",
+        "prob": 50,
+        "damage": [
+          1,
+          3
+        ],
+        "count": 1
+      },
+      {
+        "item": "ec_lp_substrate",
+        "prob": 32,
+        "count": [
+          1,
+          2
+        ]
+      },
+      {
+        "item": "ec_lp_circuit_stock",
+        "prob": 18,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_lp_cache_warden",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "ec_lp_warden",
+        "prob": 50,
+        "damage": [
+          1,
+          3
+        ],
+        "count": 1
+      },
+      {
+        "item": "ec_lp_substrate",
+        "prob": 32,
+        "count": [
+          1,
+          2
+        ]
+      },
+      {
+        "item": "ec_lp_circuit_stock",
+        "prob": 18,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_lp_cache_titan",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "ec_lp_titan",
+        "prob": 50,
+        "damage": [
+          1,
+          3
+        ],
+        "count": 1
+      },
+      {
+        "item": "ec_lp_substrate",
+        "prob": 32,
+        "count": [
+          1,
+          2
+        ]
+      },
+      {
+        "item": "ec_lp_circuit_stock",
+        "prob": 18,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_lp_cache_atlas_battery",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "ec_lp_atlas_battery",
+        "prob": 50,
+        "damage": [
+          1,
+          3
+        ],
+        "count": 1
+      },
+      {
+        "item": "ec_lp_substrate",
+        "prob": 32,
+        "count": [
+          1,
+          2
+        ]
+      },
+      {
+        "item": "ec_lp_circuit_stock",
+        "prob": 18,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_lp_cache_thunderhead",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "ec_lp_thunderhead",
+        "prob": 50,
+        "damage": [
+          1,
+          3
+        ],
+        "count": 1
+      },
+      {
+        "item": "ec_lp_substrate",
+        "prob": 32,
+        "count": [
+          1,
+          2
+        ]
+      },
+      {
+        "item": "ec_lp_circuit_stock",
+        "prob": 18,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_lp_cache_lifeline",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "ec_lp_lifeline",
+        "prob": 50,
+        "damage": [
+          1,
+          3
+        ],
+        "count": 1
+      },
+      {
+        "item": "ec_lp_substrate",
+        "prob": 32,
+        "count": [
+          1,
+          2
+        ]
+      },
+      {
+        "item": "ec_lp_circuit_stock",
+        "prob": 18,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_lp_cache_phoenix",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "ec_lp_phoenix",
+        "prob": 50,
+        "damage": [
+          1,
+          3
+        ],
+        "count": 1
+      },
+      {
+        "item": "ec_lp_substrate",
+        "prob": 32,
+        "count": [
+          1,
+          2
+        ]
+      },
+      {
+        "item": "ec_lp_circuit_stock",
+        "prob": 18,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_lp_cache_asclepius",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "ec_lp_asclepius",
+        "prob": 50,
+        "damage": [
+          1,
+          3
+        ],
+        "count": 1
+      },
+      {
+        "item": "ec_lp_substrate",
+        "prob": 32,
+        "count": [
+          1,
+          2
+        ]
+      },
+      {
+        "item": "ec_lp_circuit_stock",
+        "prob": 18,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_lp_cache_vitalis",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "ec_lp_vitalis",
+        "prob": 50,
+        "damage": [
+          1,
+          3
+        ],
+        "count": 1
+      },
+      {
+        "item": "ec_lp_substrate",
+        "prob": 32,
+        "count": [
+          1,
+          2
+        ]
+      },
+      {
+        "item": "ec_lp_circuit_stock",
+        "prob": 18,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_lp_cache_borealis",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "ec_lp_borealis",
+        "prob": 50,
+        "damage": [
+          1,
+          3
+        ],
+        "count": 1
+      },
+      {
+        "item": "ec_lp_substrate",
+        "prob": 32,
+        "count": [
+          1,
+          2
+        ]
+      },
+      {
+        "item": "ec_lp_circuit_stock",
+        "prob": 18,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_lp_cache_nomad",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "ec_lp_nomad",
+        "prob": 50,
+        "damage": [
+          1,
+          3
+        ],
+        "count": 1
+      },
+      {
+        "item": "ec_lp_substrate",
+        "prob": 32,
+        "count": [
+          1,
+          2
+        ]
+      },
+      {
+        "item": "ec_lp_circuit_stock",
+        "prob": 18,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_lp_cache_plating",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "ec_lp_plating",
+        "prob": 50,
+        "damage": [
+          1,
+          3
+        ],
+        "count": 1
+      },
+      {
+        "item": "ec_lp_substrate",
+        "prob": 32,
+        "count": [
+          1,
+          2
+        ]
+      },
+      {
+        "item": "ec_lp_circuit_stock",
+        "prob": 18,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_lp_cache_helios_array",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "ec_lp_helios_array",
+        "prob": 50,
+        "damage": [
+          1,
+          3
+        ],
+        "count": 1
+      },
+      {
+        "item": "ec_lp_substrate",
+        "prob": 32,
+        "count": [
+          1,
+          2
+        ]
+      },
+      {
+        "item": "ec_lp_circuit_stock",
+        "prob": 18,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_lp_cache_verdant",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "ec_lp_verdant",
+        "prob": 50,
+        "damage": [
+          1,
+          3
+        ],
+        "count": 1
+      },
+      {
+        "item": "ec_lp_substrate",
+        "prob": 32,
+        "count": [
+          1,
+          2
+        ]
+      },
+      {
+        "item": "ec_lp_circuit_stock",
+        "prob": 18,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_lp_cache_haven",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "ec_lp_haven",
+        "prob": 50,
+        "damage": [
+          1,
+          3
+        ],
+        "count": 1
+      },
+      {
+        "item": "ec_lp_substrate",
+        "prob": 32,
+        "count": [
+          1,
+          2
+        ]
+      },
+      {
+        "item": "ec_lp_circuit_stock",
+        "prob": 18,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_lp_cache_terracore",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "ec_lp_terracore",
+        "prob": 50,
+        "damage": [
+          1,
+          3
+        ],
+        "count": 1
+      },
+      {
+        "item": "ec_lp_substrate",
+        "prob": 32,
+        "count": [
+          1,
+          2
+        ]
+      },
+      {
+        "item": "ec_lp_circuit_stock",
+        "prob": 18,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_lp_cache_glacium",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "ec_lp_glacium",
+        "prob": 50,
+        "damage": [
+          1,
+          3
+        ],
+        "count": 1
+      },
+      {
+        "item": "ec_lp_substrate",
+        "prob": 32,
+        "count": [
+          1,
+          2
+        ]
+      },
+      {
+        "item": "ec_lp_circuit_stock",
+        "prob": 18,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_lp_cache_helios_portable",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "ec_lp_helios_portable",
+        "prob": 50,
+        "damage": [
+          1,
+          3
+        ],
+        "count": 1
+      },
+      {
+        "item": "ec_lp_substrate",
+        "prob": 32,
+        "count": [
+          1,
+          2
+        ]
+      },
+      {
+        "item": "ec_lp_circuit_stock",
+        "prob": 18,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_lp_cache_pathfinder",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "ec_lp_pathfinder",
+        "prob": 50,
+        "damage": [
+          1,
+          3
+        ],
+        "count": 1
+      },
+      {
+        "item": "ec_lp_substrate",
+        "prob": 32,
+        "count": [
+          1,
+          2
+        ]
+      },
+      {
+        "item": "ec_lp_circuit_stock",
+        "prob": 18,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_lp_cache_endurance",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "ec_lp_endurance",
+        "prob": 50,
+        "damage": [
+          1,
+          3
+        ],
+        "count": 1
+      },
+      {
+        "item": "ec_lp_substrate",
+        "prob": 32,
+        "count": [
+          1,
+          2
+        ]
+      },
+      {
+        "item": "ec_lp_circuit_stock",
+        "prob": 18,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_lp_cache_nightwatch",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "ec_lp_nightwatch",
+        "prob": 50,
+        "damage": [
+          1,
+          3
+        ],
+        "count": 1
+      },
+      {
+        "item": "ec_lp_substrate",
+        "prob": 32,
+        "count": [
+          1,
+          2
+        ]
+      },
+      {
+        "item": "ec_lp_circuit_stock",
+        "prob": 18,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_lp_cache_marathon",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "ec_lp_marathon",
+        "prob": 50,
+        "damage": [
+          1,
+          3
+        ],
+        "count": 1
+      },
+      {
+        "item": "ec_lp_substrate",
+        "prob": 32,
+        "count": [
+          1,
+          2
+        ]
+      },
+      {
+        "item": "ec_lp_circuit_stock",
+        "prob": 18,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_lp_cache_resonance",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "ec_lp_resonance",
+        "prob": 50,
+        "damage": [
+          1,
+          3
+        ],
+        "count": 1
+      },
+      {
+        "item": "ec_lp_substrate",
+        "prob": 32,
+        "count": [
+          1,
+          2
+        ]
+      },
+      {
+        "item": "ec_lp_circuit_stock",
+        "prob": 18,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_lp_cache_arcstrike",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "ec_lp_arcstrike",
+        "prob": 50,
+        "damage": [
+          1,
+          3
+        ],
+        "count": 1
+      },
+      {
+        "item": "ec_lp_substrate",
+        "prob": 32,
+        "count": [
+          1,
+          2
+        ]
+      },
+      {
+        "item": "ec_lp_circuit_stock",
+        "prob": 18,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_lp_cache_ghostweave",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "ec_lp_ghostweave",
+        "prob": 50,
+        "damage": [
+          1,
+          3
+        ],
+        "count": 1
+      },
+      {
+        "item": "ec_lp_substrate",
+        "prob": 32,
+        "count": [
+          1,
+          2
+        ]
+      },
+      {
+        "item": "ec_lp_circuit_stock",
+        "prob": 18,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_lp_cache_atlas_frame",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "ec_lp_atlas_frame",
+        "prob": 50,
+        "damage": [
+          1,
+          3
+        ],
+        "count": 1
+      },
+      {
+        "item": "ec_lp_substrate",
+        "prob": 32,
+        "count": [
+          1,
+          2
+        ]
+      },
+      {
+        "item": "ec_lp_circuit_stock",
+        "prob": 18,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_lp_cache_sentinel_shield",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "ec_lp_sentinel_shield",
+        "prob": 50,
+        "damage": [
+          1,
+          3
+        ],
+        "count": 1
+      },
+      {
+        "item": "ec_lp_substrate",
+        "prob": 32,
+        "count": [
+          1,
+          2
+        ]
+      },
+      {
+        "item": "ec_lp_circuit_stock",
+        "prob": 18,
+        "count": 1
+      }
+    ]
+  }
+]

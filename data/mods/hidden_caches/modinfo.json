@@ -1,0 +1,16 @@
+[
+  {
+    "type": "MOD_INFO",
+    "id": "hidden_caches",
+    "name": "Hidden Caches",
+    "authors": [
+      "Triad",
+      "ChatGPT"
+    ],
+    "description": "Rare abandoned supply stashes, hidden building supplies and small survivor sites. Balanced for vanilla stable 0.I.",
+    "category": "content",
+    "dependencies": [
+      "dda"
+    ]
+  }
+]

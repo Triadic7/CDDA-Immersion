@@ -1,0 +1,232 @@
+[
+  {
+    "type": "construction_group",
+    "id": "ec_hc_build_stool",
+    "name": "Build a padded stool"
+  },
+  {
+    "type": "construction_group",
+    "id": "ec_hc_build_reading_chair",
+    "name": "Build a reading chair"
+  },
+  {
+    "type": "construction_group",
+    "id": "ec_hc_build_bench",
+    "name": "Build a cushioned bench"
+  },
+  {
+    "type": "construction_group",
+    "id": "ec_hc_build_floor_lounge",
+    "name": "Build a floor lounge"
+  },
+  {
+    "type": "construction_group",
+    "id": "ec_hc_build_dry_plant",
+    "name": "Build a decorative foliage pot"
+  },
+  {
+    "type": "construction_group",
+    "id": "ec_hc_build_pine_arrangement",
+    "name": "Build a decorative pine arrangement"
+  },
+  {
+    "type": "construction",
+    "id": "ec_hc_constr_stool",
+    "group": "ec_hc_build_stool",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        0
+      ]
+    ],
+    "time": "5 m",
+    "components": [
+      [
+        [
+          "stool_wood",
+          1
+        ]
+      ],
+      [
+        [
+          "ec_hc_cushion",
+          1
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_ec_hc_stool",
+    "activity_level": "LIGHT_EXERCISE"
+  },
+  {
+    "type": "construction",
+    "id": "ec_hc_constr_reading_chair",
+    "group": "ec_hc_build_reading_chair",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        0
+      ]
+    ],
+    "time": "5 m",
+    "components": [
+      [
+        [
+          "chair_wood",
+          1
+        ]
+      ],
+      [
+        [
+          "ec_hc_cushion",
+          1
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_ec_hc_reading_chair",
+    "activity_level": "LIGHT_EXERCISE"
+  },
+  {
+    "type": "construction",
+    "id": "ec_hc_constr_bench",
+    "group": "ec_hc_build_bench",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        2
+      ]
+    ],
+    "time": "45 m",
+    "components": [
+      [
+        [
+          "2x4",
+          4
+        ]
+      ],
+      [
+        [
+          "nail",
+          12
+        ]
+      ],
+      [
+        [
+          "ec_hc_cushion",
+          2
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_ec_hc_bench",
+    "activity_level": "LIGHT_EXERCISE",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 1
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ]
+    ]
+  },
+  {
+    "type": "construction",
+    "id": "ec_hc_constr_floor_lounge",
+    "group": "ec_hc_build_floor_lounge",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        0
+      ]
+    ],
+    "time": "5 m",
+    "components": [
+      [
+        [
+          "ec_hc_cushion",
+          2
+        ]
+      ],
+      [
+        [
+          "blanket",
+          1
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_ec_hc_floor_lounge",
+    "activity_level": "LIGHT_EXERCISE"
+  },
+  {
+    "type": "construction",
+    "id": "ec_hc_constr_dry_plant",
+    "group": "ec_hc_build_dry_plant",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        0
+      ]
+    ],
+    "time": "5 m",
+    "components": [
+      [
+        [
+          "plastic_pot_flower",
+          1
+        ]
+      ],
+      [
+        [
+          "withered",
+          4
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_ec_hc_dry_plant",
+    "activity_level": "LIGHT_EXERCISE"
+  },
+  {
+    "type": "construction",
+    "id": "ec_hc_constr_pine_arrangement",
+    "group": "ec_hc_build_pine_arrangement",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        0
+      ]
+    ],
+    "time": "5 m",
+    "components": [
+      [
+        [
+          "plastic_pot_flower",
+          1
+        ]
+      ],
+      [
+        [
+          "pine_bough",
+          3
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_ec_hc_pine_arrangement",
+    "activity_level": "LIGHT_EXERCISE"
+  }
+]
