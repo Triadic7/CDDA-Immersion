@@ -4101,6 +4101,9 @@ void itype::load( const JsonObject &jo, std::string_view src )
     optional( jo, was_loaded, "ememory_size", ememory_size );
 
     optional( jo, was_loaded, "color", color, color_reader{} );
+    if( jo.has_member( "light_color" ) ) {
+        light_color = read_light_color( jo );
+    }
 
     optional( jo, was_loaded, "repairs_like", repairs_like );
 

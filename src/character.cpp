@@ -6040,6 +6040,29 @@ float Character::active_light() const
     return lumination;
 }
 
+// Match the existing brightest-active-item rule without changing scalar light.
+light_color_rgb Character::active_light_color( float luminance ) const
+{
+    int maxlum = 0;
+    int count = 0;
+    light_color_rgb color;
+    cache_visit_items_with( "is_emissive", &item::is_emissive, [&]( const item & it ) {
+        const int lumit = it.getlight_emit();
+        if( lumit > maxlum ) {
+            maxlum = lumit;
+            count = 1;
+            color = it.type->light_color;
+        } else if( lumit == maxlum && lumit > 0 ) {
+            ++count;
+            color += it.type->light_color;
+        }
+    } );
+    if( maxlum <= 0 || count == 0 || luminance <= 0.0f ) {
+        return {};
+    }
+    return color * ( std::min( 1.0f, maxlum / luminance ) / count );
+}
+
 bool Character::sees_with_specials( const Creature &critter ) const
 {
     const const_dialogue d( get_const_talker_for( *this ), get_const_talker_for( critter ) );

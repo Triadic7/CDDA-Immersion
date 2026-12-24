@@ -104,6 +104,7 @@ struct display_proficiency;
 struct islot_comestible;
 struct item_comp;
 struct itype;
+struct light_color_rgb;
 struct mutation_branch;
 struct mutation_category_trait;
 struct mutation_variant;
@@ -1010,6 +1011,7 @@ class Character : public Creature, public visitable
 
         /** Returns character luminosity based on the brightest active item they are carrying */
         float active_light() const;
+        light_color_rgb active_light_color( float luminance ) const;
 
         /**
         * return true if character is able to see creature in some nonstandard ways

@@ -1,6 +1,7 @@
 [
   {
     "id": "atomic_lamp",
+    "light_color": [ 130, 200, 255 ],
     "type": "ITEM",
     "category": "tools",
     "name": { "str": "atomic lamp" },
@@ -41,6 +42,7 @@
   },
   {
     "id": "atomic_light",
+    "light_color": [ 130, 200, 255 ],
     "type": "ITEM",
     "category": "tools",
     "name": { "str": "atomic reading light" },
@@ -113,6 +115,7 @@
   },
   {
     "id": "candle_lit",
+    "light_color": [ 255, 174, 85 ],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "copy-from": "candle",
@@ -163,6 +166,7 @@
   },
   {
     "id": "electric_lantern_on",
+    "light_color": [ 255, 245, 220 ],
     "copy-from": "electric_lantern",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
@@ -218,6 +222,7 @@
   },
   {
     "id": "flashlight_on",
+    "light_color": [ 235, 245, 255 ],
     "copy-from": "flashlight",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
@@ -271,6 +276,7 @@
   },
   {
     "id": "diving_flashlight_small_on",
+    "light_color": [ 210, 235, 255 ],
     "copy-from": "diving_flashlight_small",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
@@ -325,6 +331,7 @@
   },
   {
     "id": "diving_flashlight_small_hipower_on",
+    "light_color": [ 210, 235, 255 ],
     "copy-from": "diving_flashlight_small_hipower",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
@@ -381,6 +388,7 @@
   },
   {
     "id": "diving_flashlight_variable_on_hi",
+    "light_color": [ 210, 235, 255 ],
     "copy-from": "diving_flashlight_variable",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
@@ -418,6 +426,7 @@
   },
   {
     "id": "diving_flashlight_variable_on_med",
+    "light_color": [ 210, 235, 255 ],
     "copy-from": "diving_flashlight_variable",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
@@ -458,6 +467,7 @@
   },
   {
     "id": "diving_flashlight_variable_on_low",
+    "light_color": [ 210, 235, 255 ],
     "copy-from": "diving_flashlight_variable",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
@@ -523,6 +533,7 @@
   },
   {
     "id": "gasoline_lantern_on",
+    "light_color": [ 255, 203, 125 ],
     "copy-from": "gasoline_lantern",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
@@ -585,6 +596,7 @@
   },
   {
     "id": "glowstick_lit",
+    "light_color": [ 100, 255, 120 ],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "name": { "str": "active glowstick" },
@@ -626,6 +638,7 @@
   },
   {
     "id": "handflare_lit",
+    "light_color": [ 255, 65, 40 ],
     "copy-from": "handflare",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
@@ -640,6 +653,7 @@
   },
   {
     "id": "sigflare_lit",
+    "light_color": [ 255, 120, 60 ],
     "copy-from": "handflare",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
@@ -695,6 +709,7 @@
   },
   {
     "id": "heavy_flashlight_on",
+    "light_color": [ 235, 245, 255 ],
     "copy-from": "heavy_flashlight",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
@@ -715,6 +730,7 @@
   },
   {
     "id": "lightstrip",
+    "light_color": [ 220, 235, 255 ],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "name": { "str": "LED strip" },
@@ -786,6 +802,7 @@
   },
   {
     "id": "oil_lamp_on",
+    "light_color": [ 255, 175, 85 ],
     "copy-from": "oil_lamp",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
@@ -835,6 +852,7 @@
   },
   {
     "id": "oil_lamp_clay_on",
+    "light_color": [ 255, 175, 85 ],
     "copy-from": "oil_lamp_clay",
     "looks_like": "oil_lamp_on",
     "sub": "oil_lamp_on",
@@ -883,6 +901,7 @@
   },
   {
     "id": "oxylamp_on",
+    "light_color": [ 180, 220, 255 ],
     "copy-from": "oxylamp",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
@@ -924,6 +943,7 @@
   },
   {
     "id": "reading_light_on",
+    "light_color": [ 255, 232, 190 ],
     "copy-from": "reading_light",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
@@ -984,6 +1004,7 @@
   },
   {
     "id": "smart_lamp_on",
+    "light_color": [ 240, 245, 255 ],
     "copy-from": "smart_lamp",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
@@ -1045,6 +1066,7 @@
   },
   {
     "id": "torch_lit",
+    "light_color": [ 255, 155, 65 ],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "name": { "str": "torch", "str_pl": "torches" },
@@ -1106,6 +1128,7 @@
   },
   {
     "id": "propane_lantern_on",
+    "light_color": [ 255, 205, 140 ],
     "copy-from": "propane_lantern",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
@@ -1153,6 +1176,7 @@
   },
   {
     "id": "candle_small_lit",
+    "light_color": [ 255, 174, 85 ],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "copy-from": "candle_small",

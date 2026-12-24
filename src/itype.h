@@ -29,6 +29,7 @@
 #include "item.h"
 #include "item_pocket.h"
 #include "iuse.h" // use_function
+#include "lightmap.h"
 #include "mapdata.h"
 #include "proficiency.h"
 #include "relic.h"
@@ -1522,6 +1523,7 @@ struct itype {
         // itype specifies a legacy raw int to_hit, for use with for item_new_to_hit_enforcement TEST_CASE
         bool using_legacy_to_hit = false;
 
+        light_color_rgb light_color;
         unsigned light_emission = 0;   // Exactly the same as item_tags LIGHT_*, this is for lightmap.
 
         nc_color color = c_white; // Color on the map (color.h)
