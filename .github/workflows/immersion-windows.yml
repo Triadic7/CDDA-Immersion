@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/immersion-windows.yml'
       - 'src/**'
+      - 'tests/**'
       - 'data/**'
       - 'gfx/**'
       - 'lang/**'
@@ -19,7 +20,7 @@ permissions:
   contents: read
 concurrency:
   group: immersion-windows-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   windows:
     runs-on: windows-2022
@@ -61,6 +62,40 @@ jobs:
         run: |
           msbuild -m -p:Configuration=Release -p:Platform=x64 "-target:Cataclysm-vcpkg-static;JsonFormatter-vcpkg-static;zzip" msvc-full-features\Cataclysm-vcpkg-static.sln
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Check Immersion JSON and structure
+        shell: pwsh
+        run: |
+          python build-scripts/validate_immersion_data.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Build engine regression tests
+        shell: pwsh
+        run: |
+          msbuild -m -p:Configuration=Release -p:Platform=x64 "-target:Cataclysm-test-vcpkg-static" msvc-full-features\Cataclysm-vcpkg-static.sln
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Run core and all-mod Immersion smoke tests
+        shell: pwsh
+        run: |
+          $test = Get-ChildItem -Path . -File -Filter 'Cataclysm-test-vcpkg-static*.exe' | Select-Object -First 1
+          if (-not $test) { throw 'Cataclysm test executable missing from repository root' }
+          $mods = (python build-scripts/validate_immersion_data.py --mods-only).Trim()
+          if ($LASTEXITCODE -ne 0 -or -not $mods) { throw 'Could not discover Immersion mods' }
+          New-Item -ItemType Directory -Force -Path immersion-test-logs | Out-Null
+          & $test.FullName '[immersion]' --rng-seed 12345 --order lex --drop-world --user-dir immersion-test-core 2>&1 |
+            Tee-Object -FilePath immersion-test-logs/core.txt
+          $core = $LASTEXITCODE
+          $options = 'IMM_LIVING_WORLD:true,IMM_HORDE_MIGRATION:true,IMM_DYNAMIC_SETTLEMENTS:true,IMM_LONG_SIEGE:true,WANDER_SPAWNS:true'
+          & $test.FullName '[immersion],[immersion_enabled]' --mods $mods --option_overrides $options --rng-seed 12345 --order lex --drop-world --user-dir immersion-test-all-mods 2>&1 |
+            Tee-Object -FilePath immersion-test-logs/all-mods.txt
+          $full = $LASTEXITCODE
+          if ($core -ne 0 -or $full -ne 0) { throw "Regression tests failed: core=$core all-mods=$full" }
+      - name: Upload regression logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: CDDA-Immersion-smoke-logs
+          path: immersion-test-logs/
+          if-no-files-found: ignore
+          retention-days: 30
       - name: Package portable game folder
         shell: pwsh
         run: |

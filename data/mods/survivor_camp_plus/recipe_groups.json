@@ -78,7 +78,7 @@
     "building_type": "BASE",
     "recipes": [
       {
-        "id": "blanket",
+        "id": "blanket_blanket_makeshift",
         "description": " Craft: Blanket"
       },
       {
@@ -229,7 +229,7 @@
         "description": " Craft: Makeshift pillow"
       },
       {
-        "id": "blanket",
+        "id": "blanket_blanket_makeshift",
         "description": " Craft: Blanket"
       }
     ]

@@ -1,0 +1,27 @@
+name: Immersion fast data validation
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, development]
+    paths:
+      - 'data/mods/**'
+      - 'data/json/**'
+      - 'build-scripts/validate_immersion_data.py'
+      - '.github/workflows/immersion-preflight.yml'
+  pull_request:
+    branches: [main, development]
+    paths:
+      - 'data/mods/**'
+      - 'data/json/**'
+      - 'build-scripts/validate_immersion_data.py'
+      - '.github/workflows/immersion-preflight.yml'
+permissions:
+  contents: read
+jobs:
+  json-and-structure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Immersion pack structure
+        run: python3 build-scripts/validate_immersion_data.py

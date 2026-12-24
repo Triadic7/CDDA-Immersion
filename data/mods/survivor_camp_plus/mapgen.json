@@ -225,23 +225,24 @@
     "nested_mapgen_id": "ec_scp_textile_shell_ground",
     "object": {
       "mapgensize": [
-        5,
+        7,
         7
       ],
       "rows": [
-        "##D##",
-        "#...#",
-        "#...#",
-        "W...W",
-        "#...#",
-        "#...#",
-        "##D##"
+        "##D##  ",
+        "#...#  ",
+        "#...#  ",
+        "W...W  ",
+        "#...#  ",
+        "#...#  ",
+        "##D##  "
       ],
       "terrain": {
         "#": "t_wall_wood",
         "D": "t_door_c",
         "W": "t_window_no_curtains",
-        ".": "t_dirtfloor"
+        ".": "t_dirtfloor",
+        " ": "t_null"
       },
       "flags": [
         "ALLOW_TERRAIN_UNDER_OTHER_DATA"
@@ -253,20 +254,21 @@
     "nested_mapgen_id": "ec_scp_textile_shell_roof",
     "object": {
       "mapgensize": [
-        5,
+        7,
         7
       ],
       "rows": [
-        "RRRRR",
-        "RRRRR",
-        "RRRRR",
-        "RRRRR",
-        "RRRRR",
-        "RRRRR",
-        "RRRRR"
+        "RRRRR  ",
+        "RRRRR  ",
+        "RRRRR  ",
+        "RRRRR  ",
+        "RRRRR  ",
+        "RRRRR  ",
+        "RRRRR  "
       ],
       "terrain": {
-        "R": "t_flat_roof"
+        "R": "t_flat_roof",
+        " ": "t_null"
       },
       "flags": [
         "ALLOW_TERRAIN_UNDER_OTHER_DATA"
@@ -382,23 +384,24 @@
     "nested_mapgen_id": "ec_scp_repair_shell_ground",
     "object": {
       "mapgensize": [
-        5,
+        7,
         7
       ],
       "rows": [
-        "##D##",
-        "#...#",
-        "#...#",
-        "W...W",
-        "#...#",
-        "#...#",
-        "##D##"
+        "##D##  ",
+        "#...#  ",
+        "#...#  ",
+        "W...W  ",
+        "#...#  ",
+        "#...#  ",
+        "##D##  "
       ],
       "terrain": {
         "#": "t_wall_wood",
         "D": "t_door_c",
         "W": "t_window_no_curtains",
-        ".": "t_dirtfloor"
+        ".": "t_dirtfloor",
+        " ": "t_null"
       },
       "flags": [
         "ALLOW_TERRAIN_UNDER_OTHER_DATA"
@@ -410,20 +413,21 @@
     "nested_mapgen_id": "ec_scp_repair_shell_roof",
     "object": {
       "mapgensize": [
-        5,
+        7,
         7
       ],
       "rows": [
-        "RRRRR",
-        "RRRRR",
-        "RRRRR",
-        "RRRRR",
-        "RRRRR",
-        "RRRRR",
-        "RRRRR"
+        "RRRRR  ",
+        "RRRRR  ",
+        "RRRRR  ",
+        "RRRRR  ",
+        "RRRRR  ",
+        "RRRRR  ",
+        "RRRRR  "
       ],
       "terrain": {
-        "R": "t_flat_roof"
+        "R": "t_flat_roof",
+        " ": "t_null"
       },
       "flags": [
         "ALLOW_TERRAIN_UNDER_OTHER_DATA"
@@ -713,25 +717,26 @@
     "nested_mapgen_id": "ec_scp_bunkhouse_shell_ground",
     "object": {
       "mapgensize": [
-        7,
+        9,
         9
       ],
       "rows": [
-        "###D###",
-        "#.....#",
-        "#.....#",
-        "#.....#",
-        "W.....W",
-        "#.....#",
-        "#.....#",
-        "#.....#",
-        "###D###"
+        "###D###  ",
+        "#.....#  ",
+        "#.....#  ",
+        "#.....#  ",
+        "W.....W  ",
+        "#.....#  ",
+        "#.....#  ",
+        "#.....#  ",
+        "###D###  "
       ],
       "terrain": {
         "#": "t_wall_wood",
         "D": "t_door_c",
         "W": "t_window_no_curtains",
-        ".": "t_floor"
+        ".": "t_floor",
+        " ": "t_null"
       },
       "flags": [
         "ALLOW_TERRAIN_UNDER_OTHER_DATA"
@@ -743,22 +748,23 @@
     "nested_mapgen_id": "ec_scp_bunkhouse_shell_roof",
     "object": {
       "mapgensize": [
-        7,
+        9,
         9
       ],
       "rows": [
-        "RRRRRRR",
-        "RRRRRRR",
-        "RRRRRRR",
-        "RRRRRRR",
-        "RRRRRRR",
-        "RRRRRRR",
-        "RRRRRRR",
-        "RRRRRRR",
-        "RRRRRRR"
+        "RRRRRRR  ",
+        "RRRRRRR  ",
+        "RRRRRRR  ",
+        "RRRRRRR  ",
+        "RRRRRRR  ",
+        "RRRRRRR  ",
+        "RRRRRRR  ",
+        "RRRRRRR  ",
+        "RRRRRRR  "
       ],
       "terrain": {
-        "R": "t_flat_roof"
+        "R": "t_flat_roof",
+        " ": "t_null"
       },
       "flags": [
         "ALLOW_TERRAIN_UNDER_OTHER_DATA"
