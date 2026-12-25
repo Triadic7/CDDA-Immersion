@@ -65,3 +65,15 @@ the engine change as tested. Use a fresh world to inspect updated layouts.
 
 
 See [whole-building furnishing generation standards](FURNISHING_GENERATION.md) for approved scoped rarity budgets, five-pass arrangements, architectural variant policy and verification gates.
+
+### Whole-floor quality pass regression
+
+Run `python build-scripts/validate_immersion_quality.py --base 86080c6 --report build-scripts/immersion_quality_validation.json`.
+The baseline-relative checker validates 699 selectable floor options, preserves
+existing loot/monster/vehicle records, stairs, doors, light terrain, fixed
+furniture and rare-fixture counts, and checks changed sprite IDs. It also
+reports bedless recognized bedrooms, furnished-area coverage and candidate
+wall/door faults; these are objective metrics, not a subjective 8.5/10 rating.
+Unresolved jamb flags require manual architectural review. Existing variants
+remain intact; this pass does not replace every variant's footprint or
+simulate runtime NPC/monster or lighting behavior.
