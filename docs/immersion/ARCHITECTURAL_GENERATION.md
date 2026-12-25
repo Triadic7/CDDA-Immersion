@@ -246,3 +246,14 @@ a fallback, not a claim of complete private apartment coverage. The mapgen
 chance records are candidate placements across alternative floors, not
 simultaneous guaranteed monster counts. Runtime behavior and loot balance
 still require manual testing with the existing executable.
+
+## Whole-floor quality gate
+
+Audit door jambs and isolated structural cells on the assembled floor, not on
+individual 24×24 chunks. A flagged jamb or column is a review candidate, not
+proof of a broken wall. Join isolated wall segments only where a one-cell
+intervention preserves existing reachable components and scripted positions.
+Never seal a vehicle, stair, unique loot or encounter tile. Report unresolved
+candidates instead of deleting unusual doors or intentionally freestanding
+columns. The offline quality compiler works on explicit row maps; nested
+specials are resolved by the existing whole-building selector.
