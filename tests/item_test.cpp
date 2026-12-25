@@ -1148,7 +1148,15 @@ TEST_CASE( "immersion_melee_profile_and_limit", "[immersion][melee_attachment]" 
     REQUIRE( host.install_melee_attachment( imm_loop ) );
     CHECK_FALSE( host.install_melee_attachment( imm_fitting ) );
     item knife( imm_knife );
-    CHECK( knife.install_melee_attachment( imm_blade ) );
+    REQUIRE( knife.is_gunmod() ); // Bayonets double as standalone knives.
+    REQUIRE( knife.supports_melee_attachments() );
+    REQUIRE( knife.install_melee_attachment( imm_blade ) );
+    CHECK_FALSE( knife.install_melee_attachment( imm_blade ) );
+    CHECK( knife.remove_melee_attachment( "blade" ) == imm_blade );
+    item hunting_knife( itype_id( "knife_hunting" ) );
+    CHECK_FALSE( hunting_knife.is_gunmod() );
+    REQUIRE( hunting_knife.install_melee_attachment( imm_blade ) );
+    CHECK( hunting_knife.remove_melee_attachment( "blade" ) == imm_blade );
     item crowbar( imm_crowbar );
     CHECK( crowbar.can_install_melee_attachment( imm_grip ) );
     CHECK_FALSE( crowbar.can_install_melee_attachment( imm_cap ) );

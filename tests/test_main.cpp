@@ -187,7 +187,7 @@ static option_overrides_t extract_option_overrides( const std::string_view optio
     size_t i = 0;
     size_t pos = option_overrides_string.find( delim );
     while( pos != std::string::npos ) {
-        std::string part = static_cast<std::string>( option_overrides_string.substr( i, pos ) );
+        std::string part = static_cast<std::string>( option_overrides_string.substr( i, pos - i ) );
         ret.emplace_back( split_pair( part, sep ) );
         i = ++pos;
         pos = option_overrides_string.find( delim, pos );

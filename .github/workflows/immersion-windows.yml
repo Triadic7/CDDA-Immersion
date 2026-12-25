@@ -15,6 +15,11 @@ on:
       - 'build-data/**'
       - '.github/vcpkg_triplets/**'
       - 'Makefile'
+      - 'CMakeLists.txt'
+      - 'cmake/**'
+      - 'third-party/**'
+      - 'vcpkg.json'
+      - 'vcpkg-configuration.json'
       - 'LICENSE*'
 permissions:
   contents: read
@@ -31,6 +36,11 @@ jobs:
       VCPKG_OVERLAY_TRIPLETS: ${{ github.workspace }}\.github\vcpkg_triplets
     steps:
       - uses: actions/checkout@v4
+      - name: Check Immersion JSON and structure
+        shell: pwsh
+        run: |
+          python build-scripts/validate_immersion_data.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Restore compiled engine and test binaries
         id: engine-cache
         uses: actions/cache/restore@v4
@@ -55,6 +65,25 @@ jobs:
         with:
           vcpkgDirectory: '${{ runner.workspace }}/b/vcpkg'
           vcpkgGitCommitId: 'f6672d8e480ccdecddfad3fd1b838ba369ffe6cd'
+      - name: Restore vcpkg packages and downloads
+        if: steps.engine-cache.outputs.cache-hit != 'true'
+        id: vcpkg-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ${{ runner.temp }}\immersion-vcpkg-archives
+            ${{ runner.workspace }}\b\vcpkg\downloads
+          key: immersion-vcpkg-v1-${{ runner.os }}-x64-windows-static-f6672d8-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json', 'msvc-full-features/**/vcpkg.json', 'msvc-full-features/**/vcpkg-configuration.json', '.github/vcpkg_triplets/**') }}
+          restore-keys: |
+            immersion-vcpkg-v1-${{ runner.os }}-x64-windows-static-f6672d8-
+      - name: Configure vcpkg binary archive cache
+        if: steps.engine-cache.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          $archives = Join-Path $env:RUNNER_TEMP 'immersion-vcpkg-archives'
+          New-Item -ItemType Directory -Force -Path $archives | Out-Null
+          "VCPKG_DEFAULT_BINARY_CACHE=$archives" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "VCPKG_BINARY_SOURCES=clear;default,readwrite" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
       - name: Integrate vcpkg
         if: steps.engine-cache.outputs.cache-hit != 'true'
         run: vcpkg integrate install --vcpkg-root '${{ runner.workspace }}\b\vcpkg'
@@ -107,6 +136,15 @@ jobs:
         run: |
           msbuild -m -p:Configuration=Release -p:Platform=x64 "-target:Cataclysm-test-vcpkg-static" msvc-full-features\Cataclysm-vcpkg-static.sln
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Save vcpkg packages and downloads before regression tests
+        if: steps.engine-cache.outputs.cache-hit != 'true' && steps.vcpkg-cache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ${{ runner.temp }}\immersion-vcpkg-archives
+            ${{ runner.workspace }}\b\vcpkg\downloads
+          key: ${{ steps.vcpkg-cache.outputs.cache-primary-key }}
       - name: Verify compiled binaries
         shell: pwsh
         run: |
@@ -142,11 +180,6 @@ jobs:
             tools/format/*.dll
           if-no-files-found: error
           retention-days: 30
-      - name: Check Immersion JSON and structure
-        shell: pwsh
-        run: |
-          python build-scripts/validate_immersion_data.py
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Run core and all-mod Immersion smoke tests
         shell: pwsh
         run: |

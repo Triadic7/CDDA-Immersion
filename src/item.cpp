@@ -7680,8 +7680,11 @@ std::vector<std::string> itype::melee_slots() const
 
 bool item::supports_melee_attachments() const
 {
+    // Explicitly profiled bayonets are also standalone melee weapons. Other
+    // firearm modifications and firearms themselves remain ineligible.
     return !is_null() && !type->melee_attachment_profile.empty() && !is_gun() &&
-           !is_gunmod() && !is_craft() && !count_by_charges() && !type->melee_attachment;
+           ( !is_gunmod() || type->gunmod->is_bayonet ) && !is_craft() &&
+           !count_by_charges() && !type->melee_attachment;
 }
 
 static std::string melee_attachment_key( const std::string &slot )

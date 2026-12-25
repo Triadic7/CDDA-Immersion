@@ -31,6 +31,9 @@ TEST_CASE( "immersion_enabled_world_boot_and_scheduler", "[.][immersion_enabled]
     // Only selected by the enabled-world CI run, never required by vanilla tests.
     REQUIRE( get_option<bool>( "IMM_LIVING_WORLD" ) );
     REQUIRE( get_option<bool>( "WANDER_SPAWNS" ) );
+    REQUIRE( get_option<bool>( "IMM_HORDE_MIGRATION" ) );
+    REQUIRE( get_option<bool>( "IMM_DYNAMIC_SETTLEMENTS" ) );
+    REQUIRE( get_option<bool>( "IMM_LONG_SIEGE" ) );
     REQUIRE( overmap_buffer.immersion_siege_enabled() );
     mongroup group( mongroup_id( "GROUP_ZOMBIE" ), tripoint_abs_sm( 12, 15, 0 ), 12 );
     group.horde = true;
