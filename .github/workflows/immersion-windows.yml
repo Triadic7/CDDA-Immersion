@@ -31,15 +31,32 @@ jobs:
       VCPKG_OVERLAY_TRIPLETS: ${{ github.workspace }}\.github\vcpkg_triplets
     steps:
       - uses: actions/checkout@v4
+      - name: Restore compiled engine and test binaries
+        id: engine-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            cataclysm-tiles.exe
+            cataclysm-tiles.stripped.pdb
+            Cataclysm-test-vcpkg-static*.exe
+            *.dll
+            zzip.exe
+            tools/format/json_formatter.exe
+            tools/format/*.dll
+          key: immersion-engine-v1-${{ runner.os }}-${{ hashFiles('src/**', 'tests/**', 'msvc-full-features/**', 'build-data/**', 'build-scripts/**', '.github/vcpkg_triplets/**', 'vcpkg.json', 'vcpkg-configuration.json', 'Makefile', 'CMakeLists.txt', 'cmake/**', 'third-party/**', '.github/workflows/immersion-windows.yml') }}
       - uses: lukka/get-cmake@latest
+        if: steps.engine-cache.outputs.cache-hit != 'true'
         with:
           cmakeVersion: 3.31.6
       - uses: microsoft/setup-msbuild@v2
+        if: steps.engine-cache.outputs.cache-hit != 'true'
       - uses: lukka/run-vcpkg@v11
+        if: steps.engine-cache.outputs.cache-hit != 'true'
         with:
           vcpkgDirectory: '${{ runner.workspace }}/b/vcpkg'
           vcpkgGitCommitId: 'f6672d8e480ccdecddfad3fd1b838ba369ffe6cd'
       - name: Integrate vcpkg
+        if: steps.engine-cache.outputs.cache-hit != 'true'
         run: vcpkg integrate install --vcpkg-root '${{ runner.workspace }}\b\vcpkg'
       - uses: msys2/setup-msys2@v2
         with:
@@ -58,6 +75,7 @@ jobs:
             "Commit URL: $env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/commit/$env:GITHUB_SHA"
           ) | Set-Content -Encoding utf8 VERSION.txt
       - name: Prefetch pinned PDCurses archive with verified SHA512
+        if: steps.engine-cache.outputs.cache-hit != 'true'
         shell: pwsh
         run: |
           $downloads = Join-Path '${{ runner.workspace }}\b\vcpkg' 'downloads'
@@ -78,19 +96,56 @@ jobs:
           }
           "VCPKG_DOWNLOADS=$downloads" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
       - name: Build game and companion tools
+        if: steps.engine-cache.outputs.cache-hit != 'true'
         shell: pwsh
         run: |
           msbuild -m -p:Configuration=Release -p:Platform=x64 "-target:Cataclysm-vcpkg-static;JsonFormatter-vcpkg-static;zzip" msvc-full-features\Cataclysm-vcpkg-static.sln
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Build engine regression tests
+        if: steps.engine-cache.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          msbuild -m -p:Configuration=Release -p:Platform=x64 "-target:Cataclysm-test-vcpkg-static" msvc-full-features\Cataclysm-vcpkg-static.sln
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify compiled binaries
+        shell: pwsh
+        run: |
+          foreach ($file in @('cataclysm-tiles.exe','cataclysm-tiles.stripped.pdb','zzip.exe','tools/format/json_formatter.exe')) {
+            if (!(Test-Path $file)) { throw "Missing compiled output: $file" }
+          }
+          if (!(Get-ChildItem -File -Filter 'Cataclysm-test-vcpkg-static*.exe')) { throw 'Missing regression executable' }
+      - name: Save compiled binaries before regression tests
+        if: steps.engine-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            cataclysm-tiles.exe
+            cataclysm-tiles.stripped.pdb
+            Cataclysm-test-vcpkg-static*.exe
+            *.dll
+            zzip.exe
+            tools/format/json_formatter.exe
+            tools/format/*.dll
+          key: ${{ steps.engine-cache.outputs.cache-primary-key }}
+      - name: Preserve reusable binaries as downloadable artifact
+        if: steps.engine-cache.outputs.cache-hit != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: CDDA-Immersion-compiled-binaries
+          path: |
+            cataclysm-tiles.exe
+            cataclysm-tiles.stripped.pdb
+            Cataclysm-test-vcpkg-static*.exe
+            *.dll
+            zzip.exe
+            tools/format/json_formatter.exe
+            tools/format/*.dll
+          if-no-files-found: error
+          retention-days: 30
       - name: Check Immersion JSON and structure
         shell: pwsh
         run: |
           python build-scripts/validate_immersion_data.py
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Build engine regression tests
-        shell: pwsh
-        run: |
-          msbuild -m -p:Configuration=Release -p:Platform=x64 "-target:Cataclysm-test-vcpkg-static" msvc-full-features\Cataclysm-vcpkg-static.sln
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Run core and all-mod Immersion smoke tests
         shell: pwsh
