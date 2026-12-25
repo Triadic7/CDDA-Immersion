@@ -1,0 +1,25 @@
+name: Immersion audio pack
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, development]
+    paths:
+      - 'data/sound/CC-Sounds/**'
+      - '.github/scripts/validate_immersion_audio.py'
+      - '.github/workflows/immersion-audio.yml'
+permissions:
+  contents: read
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate bundled audio references and attribution
+        run: python3 .github/scripts/validate_immersion_audio.py
+      - name: Package audio-only install
+        run: zip -q -r CDDA-Immersion-Audio.zip data/sound/CC-Sounds
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CDDA-Immersion-Audio
+          path: CDDA-Immersion-Audio.zip
+          if-no-files-found: error

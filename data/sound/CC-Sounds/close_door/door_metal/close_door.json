@@ -1,0 +1,9 @@
+[
+  {
+    "type": "sound_effect",
+    "id": "close_door",
+    "variant": "t_door_metal_o",
+    "volume": 100,
+    "files": [ "close_door/gun_safe/close_safe.ogg" ]
+  }
+]
