@@ -13,17 +13,17 @@
         "bbbbbbbbbbmbbbbbbbbbbbbb",
         "bbbbbbbbbbmbbbbbbbbbbbbb",
         "bbbbbnnonnannnnonnnbbbbb",
-        "bbbbbndfcccccccccgnbbbbb",
+        "bbbbbndfcccccepdcgnbbbbb",
         "bbbbbnccccccccccccnbbbbb",
         "bbbbbncccccccccccenbbbbb",
-        "bbbbboccccccccccccobbbbb",
+        "bbbbboccccccccccciobbbbb",
         "bbbbbnicccccccccccnbbbbb",
-        "bbbbbnccccccccccccnbbbbb",
+        "bbbbbnccdccccfckccnbbbbb",
         "bbbbbnnnnnnannnnnnnbbbbb",
-        "bbbbbncccccccnccclnbbbbb",
-        "bbbbbnchcccccaccccnbbbbb",
-        "bbbbbniccccccncccknbbbbb",
-        "bbbbbncccccccncjccnbbbbb",
+        "bbbbbncccckccnccclnbbbbb",
+        "bbbbbnchcccccacccdnbbbbb",
+        "bbbbbnicccccdncccknbbbbb",
+        "bbbbbnccccfccncjccnbbbbb",
         "bbbbbnnonnnnnnnnonnbbbbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
@@ -46,7 +46,8 @@
         "l": "t_linoleum_gray",
         "m": "t_sidewalk",
         "n": "t_wall",
-        "o": "t_window_domestic"
+        "o": "t_window_domestic",
+        "p": "t_linoleum_gray"
       },
       "furniture": {
         "d": "f_bed",
@@ -56,7 +57,8 @@
         "h": "f_makeshift_bed",
         "i": "f_rack",
         "j": "f_shower",
-        "k": "f_sink"
+        "k": "f_sink",
+        "p": "f_locker"
       },
       "place_items": [
         {
@@ -107,17 +109,17 @@
         "bbbbbbbbbbmbbbbbbbbbbbbb",
         "bbbbbbbbbbmbbbbbbbbbbbbb",
         "bbbbbnnonnannnnonnnbbbbb",
-        "bbbbbndfcccccccccgnbbbbb",
-        "bbbbbnccccccccccccnbbbbb",
-        "bbbbbncccccccccccenbbbbb",
+        "bbbbbndfccccccckcgnbbbbb",
+        "bbbbbncccccccccccdnbbbbb",
+        "bbbbbneccccccccccenbbbbb",
         "bbbbboccccccccccccobbbbb",
-        "bbbbbnicccccccccccnbbbbb",
-        "bbbbbnccccccccccccnbbbbb",
+        "bbbbbniccccccccccinbbbbb",
+        "bbbbbndcfccccccccpnbbbbb",
         "bbbbbnnnnnnannnnnnnbbbbb",
-        "bbbbbncccccccnccclnbbbbb",
-        "bbbbbnchcccccaccccnbbbbb",
+        "bbbbbncccfcccnccclnbbbbb",
+        "bbbbbnkhcccccaccccnbbbbb",
         "bbbbbniccccccncccknbbbbb",
-        "bbbbbncccccccncjccnbbbbb",
+        "bbbbbndccccccncjcdnbbbbb",
         "bbbbbnnonnnnnnnnonnbbbbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
@@ -140,7 +142,8 @@
         "l": "t_linoleum_gray",
         "m": "t_sidewalk",
         "n": "t_wall",
-        "o": "t_window_domestic"
+        "o": "t_window_domestic",
+        "p": "t_linoleum_gray"
       },
       "furniture": {
         "d": "f_bed",
@@ -150,7 +153,8 @@
         "h": "f_makeshift_bed",
         "i": "f_rack",
         "j": "f_shower",
-        "k": "f_sink"
+        "k": "f_sink",
+        "p": "f_locker"
       },
       "place_items": [
         {
@@ -221,7 +225,8 @@
       "terrain": {
         "R": "t_shingle_flat_roof",
         "a": "t_open_air"
-      }
+      },
+      "furniture": {}
     }
   },
   {
@@ -237,18 +242,18 @@
         "cccccccddddddccccccccccc",
         "cccccccddddddccccccccccc",
         "ccccnonnbbbannnnonnncccc",
-        "ccccniieeeeeeeeeeelncccc",
-        "ccccneeeeeeeeeeeeeencccc",
+        "ccccniieeeeereeelelncccc",
+        "ccccnleeeeeeeeeeeeencccc",
         "ccccneeeeeeeeeeeeeencccc",
         "ccccneeeeeeeeeeeeeincccc",
         "ccccoeeeeeeeeeeeeeeocccc",
         "ccccneeeeeeeeeeeeeencccc",
-        "ccccneeeeeeeeeeeeeencccc",
+        "ccccnleeeeepeeeeqiencccc",
         "ccccnmmmmmammmmmmmmncccc",
-        "ccccnheeeeeeeemeeekncccc",
+        "ccccnheeeeeeeqmeeekncccc",
         "ccccneeeeeeeeemeeeencccc",
-        "ccccneeeeeeeeeaeeejncccc",
-        "ccccngfeeeeeeemeeeencccc",
+        "ccccnieeeeeeeeaeeejncccc",
+        "ccccngfeleepeemeielncccc",
         "ccccnnnonnnnnnnnnonncccc",
         "cccccccccccccccccccccccc",
         "cccccccccccccccccccccccc",
@@ -271,7 +276,10 @@
         "l": "t_thconc_floor",
         "m": "t_wall",
         "n": "t_wall_wood",
-        "o": "t_window_domestic"
+        "o": "t_window_domestic",
+        "p": "t_thconc_floor",
+        "q": "t_thconc_floor",
+        "r": "t_thconc_floor"
       },
       "furniture": {
         "f": "f_chair",
@@ -279,7 +287,10 @@
         "h": "f_makeshift_bed",
         "i": "f_rack",
         "j": "f_sink",
-        "l": "f_workbench"
+        "l": "f_workbench",
+        "p": "f_locker",
+        "q": "f_counter",
+        "r": "f_crate_o"
       },
       "place_items": [
         {
@@ -329,18 +340,18 @@
         "cccccccddddddccccccccccc",
         "cccccccddddddccccccccccc",
         "ccccnonnbbbannnnonnncccc",
-        "ccccniieeeeeeeeeeelncccc",
-        "ccccneeeeeeeeeeeeeencccc",
-        "ccccneeeeeeeeeeeeeencccc",
-        "ccccneeeeeeeeeeeeeincccc",
+        "ccccniieeeeelereeelncccc",
+        "ccccneeeeeeeeeeeeelncccc",
+        "ccccneeeeeeeeeeeeelncccc",
+        "ccccnqeeeeeeeeeeeeincccc",
         "ccccoeeeeeeeeeeeeeeocccc",
         "ccccneeeeeeeeeeeeeencccc",
-        "ccccneeeeeeeeeeeeeencccc",
+        "ccccneeeeeeeeeeiepencccc",
         "ccccnmmmmmammmmmmmmncccc",
-        "ccccnheeeeeeeemeeekncccc",
-        "ccccneeeeeeeeemeeeencccc",
+        "ccccnhqleeeeeimieekncccc",
+        "ccccneeeeeeeeemeeelncccc",
         "ccccneeeeeeeeeaeeejncccc",
-        "ccccngfeeeeeeemeeeencccc",
+        "ccccngfeeepeeemeeeencccc",
         "ccccnnnonnnnnnnnnonncccc",
         "cccccccccccccccccccccccc",
         "cccccccccccccccccccccccc",
@@ -363,7 +374,10 @@
         "l": "t_thconc_floor",
         "m": "t_wall",
         "n": "t_wall_wood",
-        "o": "t_window_domestic"
+        "o": "t_window_domestic",
+        "p": "t_thconc_floor",
+        "q": "t_thconc_floor",
+        "r": "t_thconc_floor"
       },
       "furniture": {
         "f": "f_chair",
@@ -371,7 +385,10 @@
         "h": "f_makeshift_bed",
         "i": "f_rack",
         "j": "f_sink",
-        "l": "f_workbench"
+        "l": "f_workbench",
+        "p": "f_locker",
+        "q": "f_counter",
+        "r": "f_crate_o"
       },
       "place_items": [
         {
@@ -442,7 +459,8 @@
       "terrain": {
         "R": "t_shingle_flat_roof",
         "a": "t_open_air"
-      }
+      },
+      "furniture": {}
     }
   },
   {
@@ -460,16 +478,16 @@
         "iiiiiiiiiiikiiiiiiiiiiii",
         "iiiiiiiiiiikiiiiiiiiiiii",
         "iiiiiinnonnannnonniiiiii",
-        "iiiiiinhbbbbbbbcfniiiiii",
-        "iiiliinbbbbbbbbbbniiiiii",
+        "iiiiiinhhbbbbbrcfniiiiii",
+        "iiiliinhbbbbbbbbbniiiiii",
         "iiiiiinebbbbbbbbbniiiiii",
-        "iiiiiiobbbbbbbbbboiiiiii",
+        "iiiiiiobbbbbbbbbeoiiiiii",
         "iiiiiinbbbbbbbbbgniiiiii",
-        "iiiiiinbbbbbbbbbbniiiiii",
+        "iiiiiinbbqbbbhbbpniiiiii",
         "iiiiiinmmmmammmmmniiiiii",
-        "iiiiiindbbbbbbbbbniiiiii",
+        "iiiiiindebbbbbbbbniiiiii",
         "iiiiiinbbbbbbbbbeniiiili",
-        "iiiiiinbbbbbbbbbbniiiiii",
+        "iiiiiinhbbbbbbqbpniiiiii",
         "iiiiiinnonnnnnnonniiiiii",
         "iiiiiiiiiiiiiiiiiiiiiiii",
         "iiliiiiiiijiiiiiiiiiiiii",
@@ -492,7 +510,10 @@
         "l": "t_tree_young",
         "m": "t_wall",
         "n": "t_wall_wood",
-        "o": "t_window_domestic"
+        "o": "t_window_domestic",
+        "p": "t_floor",
+        "q": "t_floor",
+        "r": "t_floor"
       },
       "furniture": {
         "c": "f_chair",
@@ -501,7 +522,10 @@
         "f": "f_table",
         "g": "f_woodstove",
         "h": "f_workbench",
-        "j": "f_bench"
+        "j": "f_bench",
+        "p": "f_locker",
+        "q": "f_counter",
+        "r": "f_crate_o"
       },
       "place_items": [
         {
@@ -541,16 +565,16 @@
         "iiiiiiiiiiikiiiiiiiiiiii",
         "iiiiiiiiiiikiiiiiiiiiiii",
         "iiiiiinnonnannnonniiiiii",
-        "iiiiiinhbbbbbbbcfniiiiii",
+        "iiiiiinhhbebpbbcfniiiiii",
         "iiiliinbbbbbbbbbbniiiiii",
         "iiiiiinebbbbbbbbbniiiiii",
-        "iiiiiiobbbbbbbbbboiiiiii",
+        "iiiiiiobbbbbbbbbhoiiiiii",
         "iiiiiinbbbbbbbbbgniiiiii",
-        "iiiiiinbbbbbbbbbbniiiiii",
+        "iiiiiinqhbbbrbbbbniiiiii",
         "iiiiiinmmmmammmmmniiiiii",
-        "iiiiiindbbbbbbbbbniiiiii",
+        "iiiiiindbbebbhbbqniiiiii",
         "iiiiiinbbbbbbbbbeniiiili",
-        "iiiiiinbbbbbbbbbbniiiiii",
+        "iiiiiinbpbbbbbbbbniiiiii",
         "iiiiiinnonnnnnnonniiiiii",
         "iiiiiiiiiiiiiiiiiiiiiiii",
         "iiliiiiiiijiiiiiiiiiiiii",
@@ -573,7 +597,10 @@
         "l": "t_tree_young",
         "m": "t_wall",
         "n": "t_wall_wood",
-        "o": "t_window_domestic"
+        "o": "t_window_domestic",
+        "p": "t_floor",
+        "q": "t_floor",
+        "r": "t_floor"
       },
       "furniture": {
         "c": "f_chair",
@@ -582,7 +609,10 @@
         "f": "f_table",
         "g": "f_woodstove",
         "h": "f_workbench",
-        "j": "f_bench"
+        "j": "f_bench",
+        "p": "f_locker",
+        "q": "f_counter",
+        "r": "f_crate_o"
       },
       "place_items": [
         {
@@ -641,7 +671,8 @@
       "terrain": {
         "R": "t_shingle_flat_roof",
         "a": "t_open_air"
-      }
+      },
+      "furniture": {}
     }
   },
   {
@@ -657,15 +688,15 @@
         "lllllllllllnllllllllllll",
         "lllllllllllnllllllllllll",
         "lllllppqpppbpppqppplllll",
-        "lllllpgccccoejccchplllll",
-        "lllllpcccccoccccccplllll",
+        "lllllpgccccoejicchplllll",
+        "lllllpcccceoccccccplllll",
         "lllllpfccccoccccciplllll",
-        "lllllqcccccoccccccqlllll",
-        "lllllpcccccbccccccplllll",
+        "lllllqrccccoccccccqlllll",
+        "lllllpiccccbccccccplllll",
         "lllllpcccccoccccccplllll",
-        "lllllpiccccocdkcccplllll",
+        "lllllpiccctordkccsplllll",
         "lllllpcccccoccdcccplllll",
-        "lllllpcccccoccccccplllll",
+        "lllllpcrsccoccccccplllll",
         "lllllpppqpppbpppqpplllll",
         "llllllllllllllllllllllll",
         "lllllllalalllllalalmllll",
@@ -693,7 +724,10 @@
         "n": "t_sidewalk",
         "o": "t_wall",
         "p": "t_wall_wood",
-        "q": "t_window_domestic"
+        "q": "t_window_domestic",
+        "r": "t_floor",
+        "s": "t_floor",
+        "t": "t_floor"
       },
       "furniture": {
         "d": "f_chair",
@@ -704,7 +738,10 @@
         "i": "f_rack",
         "j": "f_sink",
         "k": "f_table",
-        "m": "f_bench"
+        "m": "f_bench",
+        "r": "f_workbench",
+        "s": "f_locker",
+        "t": "f_crate_o"
       },
       "place_items": [
         {
@@ -754,15 +791,15 @@
         "lllllllllllnllllllllllll",
         "lllllllllllnllllllllllll",
         "lllllppqpppbpppqppplllll",
-        "lllllpgccccoejccchplllll",
-        "lllllpcccccoccccccplllll",
-        "lllllpfccccoccccciplllll",
-        "lllllqcccccoccccccqlllll",
+        "lllllpgccccoejcschplllll",
+        "lllllpcccceoicccccplllll",
+        "lllllpfccctoccccciplllll",
+        "lllllqiccccoccccccqlllll",
         "lllllpcccccbccccccplllll",
         "lllllpcccccoccccccplllll",
-        "lllllpiccccocdkcccplllll",
+        "lllllpiccccordkcccplllll",
         "lllllpcccccoccdcccplllll",
-        "lllllpcccccoccccccplllll",
+        "lllllpsrcrcoccccccplllll",
         "lllllpppqpppbpppqpplllll",
         "llllllllllllllllllllllll",
         "lllllllalalllllalalmllll",
@@ -790,7 +827,10 @@
         "n": "t_sidewalk",
         "o": "t_wall",
         "p": "t_wall_wood",
-        "q": "t_window_domestic"
+        "q": "t_window_domestic",
+        "r": "t_floor",
+        "s": "t_floor",
+        "t": "t_floor"
       },
       "furniture": {
         "d": "f_chair",
@@ -801,7 +841,10 @@
         "i": "f_rack",
         "j": "f_sink",
         "k": "f_table",
-        "m": "f_bench"
+        "m": "f_bench",
+        "r": "f_workbench",
+        "s": "f_locker",
+        "t": "f_crate_o"
       },
       "place_items": [
         {
@@ -872,7 +915,8 @@
       "terrain": {
         "R": "t_shingle_flat_roof",
         "a": "t_open_air"
-      }
+      },
+      "furniture": {}
     }
   }
 ]

@@ -10,14 +10,14 @@
         "...........pp...........",
         "...........pp...........",
         ".....##w###++###w##.....",
-        ".....#TT         S#.....",
+        ".....#TT      aC S#.....",
         ".....#           S#.....",
         ".....#            #.....",
         ".....w            w.....",
-        ".....#            #.....",
-        ".....#SS          #.....",
+        ".....#a           #.....",
+        ".....#SS         C#.....",
         ".....#          CC#.....",
-        ".....#            #.....",
+        ".....#bT         c#.....",
         ".....#####++#######.....",
         "..........pp............",
         "....ggggg.pp..gggggg....",
@@ -43,7 +43,10 @@
         "C": "t_thconc_floor",
         "B": "t_pavement",
         "D": "t_pavement",
-        "V": "t_pavement"
+        "V": "t_pavement",
+        "a": "t_thconc_floor",
+        "b": "t_thconc_floor",
+        "c": "t_thconc_floor"
       },
       "furniture": {
         "T": "f_ec_ri_sorting_table",
@@ -51,7 +54,10 @@
         "C": "f_crate_o",
         "B": "f_crate_o",
         "D": "f_dumpster",
-        "V": "f_ec_ri_rainbarrel"
+        "V": "f_ec_ri_rainbarrel",
+        "a": "f_rack",
+        "b": "f_workbench",
+        "c": "f_dumpster"
       },
       "place_items": [
         {
@@ -108,6 +114,13 @@
           "y": 6,
           "chance": 35
         }
+      ],
+      "place_graffiti": [
+        {
+          "x": 9,
+          "y": 13,
+          "text": "SORT BEFORE STORAGE"
+        }
       ]
     }
   },
@@ -145,7 +158,8 @@
       "terrain": {
         "R": "t_flat_roof",
         " ": "t_open_air"
-      }
+      },
+      "furniture": {}
     }
   }
 ]

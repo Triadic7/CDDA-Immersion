@@ -25,3 +25,14 @@ Use [DESIGN.md](DESIGN.md) for status and release gates. Until implementation la
 ## Audit source index
 
 Source links in individual specs pin to the inspected SHA, not mutable branch lines. Verified hooks include item factory/contents/tname/attack and spawn group; level cache, map sources and tile draw; nearby NPC travel, overmap movement/monster persistence, faction/camp and master save; existing Long Siege EOC data. Actual implementations and proposed schema keys are intentionally distinct. 
+
+## Location quality gates
+
+For JSON-only mapgen updates preserve terrain IDs, connected map seams and
+vertical transition coordinates; new scene architecture should use existing
+game-supported terrain and furniture. Favor function-specific rooms, irregular
+floor plans, circulation loops, believable furnishing, distinct scenario
+variants and logically placed loot/enemies over repetitive empty rectangles.
+Use [LOCATION_OVERHAUL.md](LOCATION_OVERHAUL.md) for the current implementation
+and coverage targets. Measure spawn accessibility across fresh seeded worlds;
+do not infer actual coverage from occurrence weights.

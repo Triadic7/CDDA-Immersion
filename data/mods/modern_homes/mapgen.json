@@ -12,17 +12,17 @@
         "bbbbbbbbbbbbbbbbbbbbbbbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
-        "bbbbbiidddddleddddjbbbbb",
+        "bbbbbiiddnddledgddjbbbbb",
         "bbbbbdddddddldddddjbbbbb",
         "bbbbbfddddddldddgddbbbbb",
         "bbbbbfddddcdlddddddbbbbb",
-        "bbbbbdddddddaddddddbbbbb",
-        "bbbbbdddddddlddddddbbbbb",
-        "bbbbbdddddddlddddddbbbbb",
-        "bbbbbdddddddlddddddbbbbb",
-        "bbbbbdddddddlddddddbbbbb",
-        "bbbbbdkhddddldddddibbbbb",
-        "bbbbbdddddddlddddddbbbbb",
+        "bbbbbdddddddadddddebbbbb",
+        "bbbbbmddddddlqdddddbbbbb",
+        "bbbbbddddddnldddddjbbbbb",
+        "bbbbbpddddddlddddddbbbbb",
+        "bbbbbdddddddldddddpbbbbb",
+        "bbbbbdkhdddmldddddibbbbb",
+        "bbbbbddmdddoldgjdddbbbbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
@@ -43,7 +43,12 @@
         "i": "t_thconc_floor",
         "j": "t_thconc_floor",
         "k": "t_thconc_floor",
-        "l": "t_wall"
+        "l": "t_wall",
+        "m": "t_thconc_floor",
+        "n": "t_thconc_floor",
+        "o": "t_thconc_floor",
+        "p": "t_thconc_floor",
+        "q": "t_thconc_floor"
       },
       "furniture": {
         "e": "f_bookcase",
@@ -52,7 +57,12 @@
         "h": "f_dryer",
         "i": "f_rack",
         "j": "f_sofa",
-        "k": "f_washer"
+        "k": "f_washer",
+        "m": "f_bed",
+        "n": "f_dresser",
+        "o": "f_wardrobe",
+        "p": "f_indoor_plant",
+        "q": "f_armchair"
       },
       "place_items": [
         {
@@ -113,17 +123,17 @@
         "bbbbbbbbbbbbbbbbbbbbbbbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
-        "bbbbbiidddddleddddjbbbbb",
-        "bbbbbdddddddldddddjbbbbb",
-        "bbbbbfddddddldddgddbbbbb",
-        "bbbbbfddddcdlddddddbbbbb",
+        "bbbbbiiddddpleddqjjbbbbb",
+        "bbbbbodddddmldddddjbbbbb",
+        "bbbbbfdddddnljddgddbbbbb",
+        "bbbbbfddddcdlgddddgbbbbb",
         "bbbbbdddddddaddddddbbbbb",
+        "bbbbbmddddddlddddddbbbbb",
         "bbbbbdddddddlddddddbbbbb",
+        "bbbbbdddddddledddddbbbbb",
         "bbbbbdddddddlddddddbbbbb",
-        "bbbbbdddddddlddddddbbbbb",
-        "bbbbbdddddddlddddddbbbbb",
-        "bbbbbdkhddddldddddibbbbb",
-        "bbbbbdddddddlddddddbbbbb",
+        "bbbbbdkhdddnldddddibbbbb",
+        "bbbbbdmdddddldddpddbbbbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
@@ -144,7 +154,12 @@
         "i": "t_thconc_floor",
         "j": "t_thconc_floor",
         "k": "t_thconc_floor",
-        "l": "t_wall"
+        "l": "t_wall",
+        "m": "t_thconc_floor",
+        "n": "t_thconc_floor",
+        "o": "t_thconc_floor",
+        "p": "t_thconc_floor",
+        "q": "t_thconc_floor"
       },
       "furniture": {
         "e": "f_bookcase",
@@ -153,7 +168,12 @@
         "h": "f_dryer",
         "i": "f_rack",
         "j": "f_sofa",
-        "k": "f_washer"
+        "k": "f_washer",
+        "m": "f_bed",
+        "n": "f_dresser",
+        "o": "f_wardrobe",
+        "p": "f_indoor_plant",
+        "q": "f_armchair"
       },
       "place_items": [
         {
@@ -213,19 +233,19 @@
         "ooooooooyyoooooooooooooo",
         "ooooooooyyoooooooooooooo",
         "oooAABBAgAAAAAAABBAAAooo",
-        "oooAmmhhhlhhhqswqqvuAooo",
+        "oooAmmhEhlhhhFswqqvuAooo",
         "oooAhhhhhhhhhqqqqqqqAooo",
-        "oooAhhkhhhhhhqqqqqqtBooo",
-        "oooBhhhhhhhjnqqqqqqqAooo",
+        "oooADhkhhhhhhqqqqqqtBooo",
+        "oooBChhhhhhjnqqqqqqqAooo",
         "oooAihhhhhzhjqqqqqqqAooo",
-        "oooAhhhhhhhhhqqqqqqqAooo",
+        "oooAChhhhhhhhqqqqqqwAooo",
         "oooAAAAeAAAAAeAAAAeAAooo",
-        "oooAaaaaaaaAaaaaAqqxAooo",
-        "oooAbbaaaaaAbaaaAqqqAooo",
+        "oooAcaaaaaaAaaaaAqqxAooo",
+        "oooAbbaaaabAbaaaAqqqAooo",
         "oooAaaaaaaaAaaaaAqqwBooo",
-        "oooBaaaaaaaAaaaaAqqqAooo",
+        "oooBaaaaaaaAbaacAqqqAooo",
         "oooAcaaaaadAaaacArrqAooo",
-        "oooAaaaaaaaAaaaaAqqqAooo",
+        "oooAaaaabadAaaaaAqqqAooo",
         "oooAAABAAAAABAfAAAAAAooo",
         "oooooooooooooooooooooooo",
         "oooooooooooooooooooooooo",
@@ -261,7 +281,11 @@
         "y": "t_sidewalk",
         "z": "t_stairs_down",
         "A": "t_wall",
-        "B": "t_window_domestic"
+        "B": "t_window_domestic",
+        "C": "t_floor",
+        "D": "t_floor",
+        "E": "t_floor",
+        "F": "t_linoleum_gray"
       },
       "furniture": {
         "b": "f_bed",
@@ -279,7 +303,11 @@
         "t": "f_cupboard",
         "u": "f_fridge",
         "v": "f_oven",
-        "w": "f_sink"
+        "w": "f_sink",
+        "C": "f_counter",
+        "D": "f_fridge",
+        "E": "f_oven",
+        "F": "f_table"
       },
       "place_items": [
         {
@@ -369,17 +397,17 @@
         "ooooooooyyoooooooooooooo",
         "ooooooooyyoooooooooooooo",
         "oooAACBAgAAAAAAABBAAAooo",
-        "oooAmmhhhlhhhqswqqvuAooo",
-        "oooAhhhhhhhhhqqqqqqqAooo",
+        "oooAmmhhhlhhhsswqqvuAooo",
+        "oooAhhhhhhhhhqqqqqqwAooo",
         "oooAhhkhhhhhhqqqqqqtBooo",
         "oooBhhhhhhhjnqqqqqqqAooo",
-        "oooAihhhhhzhjqqqqqqqAooo",
-        "oooAhhhhhhhhhqqqqqqqAooo",
+        "oooAihhhhhzhjqqqqqqvAooo",
+        "oooADhhhhEhhhqqqFqqqAooo",
         "oooAAAAeAAAAAeAAAAeAAooo",
-        "oooAaaaaaaaAaaaaAqqxAooo",
+        "oooAaaaaadbAaaaaAqqxAooo",
         "oooAbbaaaaaAbaaaAqqqAooo",
-        "oooAaaaaaaaAaaaaAqqwBooo",
-        "oooBaaaaaaaAaaaaAqqqAooo",
+        "oooAaaaaaaaAcaaaAqqwBooo",
+        "oooBbaaaaacAaaabAqqqAooo",
         "oooAcaaaaadAaaacArrqAooo",
         "oooAaaaaaaaAaaaaAqqqAooo",
         "oooAAABAAAAABAfAAAAAAooo",
@@ -418,7 +446,10 @@
         "z": "t_stairs_down",
         "A": "t_wall",
         "B": "t_window_domestic",
-        "C": "t_window_frame"
+        "C": "t_window_frame",
+        "D": "t_floor",
+        "E": "t_floor",
+        "F": "t_linoleum_gray"
       },
       "furniture": {
         "b": "f_bed",
@@ -436,7 +467,10 @@
         "t": "f_cupboard",
         "u": "f_fridge",
         "v": "f_oven",
-        "w": "f_sink"
+        "w": "f_sink",
+        "D": "f_counter",
+        "E": "f_fridge",
+        "F": "f_table"
       },
       "place_items": [
         {
@@ -548,7 +582,8 @@
       "terrain": {
         "R": "t_shingle_flat_roof",
         "a": "t_open_air"
-      }
+      },
+      "furniture": {}
     }
   },
   {
@@ -563,20 +598,20 @@
         "nnnwwwwwnnnnxxnnnnnnnnnn",
         "nnnwwwwwnnnnxxnnnnnnnnnn",
         "nnDDgggDDDEDfDDEDDDDEDnn",
-        "nnDyyyyyyDlhhhhhpuosrDnn",
-        "nnDyyyyyyDlhhhhhoooooDnn",
+        "nnDyyyyyyDlhhKhhpupsrDnn",
+        "nnDyyyyyJDlhhhhhoooooDnn",
         "nnDyyyyyyDhhkhhhooooqEnn",
         "nnDyyyyyyDhhhhjmoooooDnn",
-        "nnDyyyyyyDhhhhhjoooooDnn",
+        "nnDIyyyyyDhhhhhjoooooDnn",
         "nnDyyyyyydhhhhhhoooooDnn",
-        "nnDyyyyyyDihhhhhhhhhhDnn",
-        "nnDyyyyyyDDDdDDDdDDdDDnn",
-        "nnEyyyyyyDaaaaDaaaDovDnn",
-        "nnDyyyyyzDbbaaDbaaDooDnn",
-        "nnDByyyyyDaaaaDaaaDouEnn",
+        "nnDyyyyyHDihhhLhhhhhhDnn",
+        "nnDyyyyyzDDDdDDDdDDdDDnn",
+        "nnEGyyyyyDaaaaDaaaDovDnn",
+        "nnDyyyyyzDbbaaDbabDooDnn",
+        "nnDByyyyFDbaaaDaaaDouEnn",
         "nnEyyyyyyDaaaaDaaaDooDnn",
         "nnDyByyCADaaaaDcaaDotDnn",
-        "nnDyyyyyyDcaaaDaaaDooDnn",
+        "nnDzyyyyyDcaaaDaaaDooDnn",
         "nnDDDDDDDDDEDEDDeDDDDDnn",
         "nnnnnnnnnnnnnnnnnnnnnnnn",
         "nnnnnnnnnnnnnnnnnnnnnnnn",
@@ -614,7 +649,14 @@
         "B": "t_thconc_floor",
         "C": "t_thconc_floor",
         "D": "t_wall",
-        "E": "t_window_domestic"
+        "E": "t_window_domestic",
+        "F": "t_thconc_floor",
+        "G": "t_thconc_floor",
+        "H": "t_thconc_floor",
+        "I": "t_thconc_floor",
+        "J": "t_thconc_floor",
+        "K": "t_floor",
+        "L": "t_floor"
       },
       "furniture": {
         "b": "f_bed",
@@ -633,7 +675,14 @@
         "z": "f_counter",
         "A": "f_dryer",
         "B": "f_rack",
-        "C": "f_washer"
+        "C": "f_washer",
+        "F": "f_sink",
+        "G": "f_fridge",
+        "H": "f_oven",
+        "I": "f_table",
+        "J": "f_chair",
+        "K": "f_counter",
+        "L": "f_sink"
       },
       "place_items": [
         {
@@ -729,18 +778,18 @@
         "nnnwwwwwnnnnxxnnnnnnnnnn",
         "nnnwwwwwnnnnxxnnnnnnnnnn",
         "nnDDgggDDDFDfDDEDDDDEDnn",
-        "nnDyyyyyyDlhhhhhpuosrDnn",
-        "nnDyyyyyyDlhhhhhoooooDnn",
-        "nnDyyyyyyDhhkhhhooooqEnn",
-        "nnDyyyyyyDhhhhjmoooooDnn",
+        "nnDyyyyyKDlhhhhhpuosrDnn",
+        "nnDyyyyyGDlhhhhhoooooDnn",
+        "nnDyyyyyyDLhkhhhooooqEnn",
+        "nnDzyyyyJDhhhhjmoooooDnn",
         "nnDyyyyyyDhhhhhjoooooDnn",
         "nnDyyyyyydhhhhhhoooooDnn",
-        "nnDyyyyyyDihhhhhhhhhhDnn",
-        "nnDyyyyyyDDDdDDDdDDdDDnn",
-        "nnEyyyyyyDaaaaDaaaDovDnn",
+        "nnDyyyyyyDiMhLhhhhhhhDnn",
+        "nnDyyyyyHDDDdDDDdDDdDDnn",
+        "nnEIyyyyyDaaaaDbaaDovDnn",
         "nnDyyyyyzDbbaaDbaaDooDnn",
         "nnDByyyyyDaaaaDaaaDouEnn",
-        "nnEyyyyyyDaaaaDaaaDooDnn",
+        "nnEyyyyyzDaaabDaaaDooDnn",
         "nnDyByyCADaaaaDcaaDotDnn",
         "nnDyyyyyyDcaaaDaaaDooDnn",
         "nnDDDDDDDDDEDEDDeDDDDDnn",
@@ -781,7 +830,14 @@
         "C": "t_thconc_floor",
         "D": "t_wall",
         "E": "t_window_domestic",
-        "F": "t_window_frame"
+        "F": "t_window_frame",
+        "G": "t_thconc_floor",
+        "H": "t_thconc_floor",
+        "I": "t_thconc_floor",
+        "J": "t_thconc_floor",
+        "K": "t_thconc_floor",
+        "L": "t_floor",
+        "M": "t_floor"
       },
       "furniture": {
         "b": "f_bed",
@@ -800,7 +856,14 @@
         "z": "f_counter",
         "A": "f_dryer",
         "B": "f_rack",
-        "C": "f_washer"
+        "C": "f_washer",
+        "G": "f_sink",
+        "H": "f_fridge",
+        "I": "f_oven",
+        "J": "f_table",
+        "K": "f_chair",
+        "L": "f_counter",
+        "M": "f_sink"
       },
       "place_items": [
         {
@@ -918,7 +981,8 @@
       "terrain": {
         "R": "t_shingle_flat_roof",
         "a": "t_open_air"
-      }
+      },
+      "furniture": {}
     }
   },
   {
@@ -932,22 +996,22 @@
         "qqqqqqqqqqqBBqqqqqqqqqqq",
         "qqqqqqqqqqqBBqqqqqqqqqqq",
         "qqqCCEECCCCgCCCCEECCCqqq",
-        "qqqCoohhhhhhhhhhhhhjCqqq",
+        "qqqCoohhlhhhhhhhhhojCqqq",
         "qqqChhlhhhhhhhhhhihhCqqq",
-        "qqqChhhhhhhhhhhhhhhhCqqq",
+        "qqqChhhhhhjhhhhhihhhCqqq",
         "qqqCCCeCDDDfDDDDCeCCCqqq",
         "qqqCaaaaDqqqqqqDwttuCqqq",
-        "qqqEbbaaDqrqqqqDvttzEqqq",
+        "qqqEbbabDqrqqqqDvttzEqqq",
         "qqqCaaaaDqqqqqqDtttxCqqq",
         "qqqCaaaafqqqqqqfttttCqqq",
         "qqqEaaaaDqqqqqqDCeCCCqqq",
         "qqqCcaadDqqqqsqDtttACqqq",
         "qqqCaaaaDqqqqqqDzttyEqqq",
         "qqqCCCeCDDDfDDDDCeCCCqqq",
-        "qqqChhhhhhhhhhhhhhhhCqqq",
+        "qqqChhhIhhhhhhhFGhhhCqqq",
         "qqqChmhhhhhhhhhkphhhCqqq",
-        "qqqChkhhhhhhhhhhkhhhCqqq",
-        "qqqCjhhhhhhhhhhhhhhnCqqq",
+        "qqqChkhhhhhhhhhhkhhHCqqq",
+        "qqqCjhhhhhhhhhFhhhhnCqqq",
         "qqqCCCCECCCCfCCCECCCCqqq",
         "qqqqqqqqqqqqqqqqqqqqqqqq",
         "qqqqqqqqqqqqqqqqqqqqqqqq",
@@ -984,7 +1048,11 @@
         "B": "t_sidewalk",
         "C": "t_wall",
         "D": "t_wall_glass",
-        "E": "t_window_domestic"
+        "E": "t_window_domestic",
+        "F": "t_floor",
+        "G": "t_floor",
+        "H": "t_floor",
+        "I": "t_floor"
       },
       "furniture": {
         "b": "f_bed",
@@ -1005,7 +1073,11 @@
         "w": "f_fridge",
         "x": "f_oven",
         "y": "f_shower",
-        "z": "f_sink"
+        "z": "f_sink",
+        "F": "f_counter",
+        "G": "f_sink",
+        "H": "f_fridge",
+        "I": "f_oven"
       },
       "place_items": [
         {
@@ -1094,22 +1166,22 @@
         "qqqqqqqqqqqBBqqqqqqqqqqq",
         "qqqqqqqqqqqBBqqqqqqqqqqq",
         "qqqCCFECCCCgCCCCEECCCqqq",
-        "qqqCoohhhhhhhhhhhhhjCqqq",
-        "qqqChhlhhhhhhhhhhihhCqqq",
-        "qqqChhhhhhhhhhhhhhhhCqqq",
+        "qqqCoohhohlhhhhhhhhjCqqq",
+        "qqqChhlhhhhhhhhhhihjCqqq",
+        "qqqChhhhhhihhhhhhhhhCqqq",
         "qqqCCCeCDDDfDDDDCeCCCqqq",
         "qqqCaaaaDqqqqqqDwttuCqqq",
-        "qqqEbbaaDqrqqqqDvttzEqqq",
+        "qqqEbbabDqrqqqqDvttzEqqq",
         "qqqCaaaaDqqqqqqDtttxCqqq",
         "qqqCaaaafqqqqqqfttttCqqq",
         "qqqEaaaaDqqqqqqDCeCCCqqq",
         "qqqCcaadDqqqqsqDtttACqqq",
         "qqqCaaaaDqqqqqqDzttyEqqq",
         "qqqCCCeCDDDfDDDDCeCCCqqq",
-        "qqqChhhhhhhhhhhhhhhhCqqq",
-        "qqqChmhhhhhhhhhkphhhCqqq",
+        "qqqChhhhhhhhhIhhhhhhCqqq",
+        "qqqChmhhhhhhhhhkphhJCqqq",
         "qqqChkhhhhhhhhhhkhhhCqqq",
-        "qqqCjhhhhhhhhhhhhhhnCqqq",
+        "qqqCjhhhGhhHhhhhhhGnCqqq",
         "qqqCCCCECCCCfCCCECCCCqqq",
         "qqqqqqqqqqqqqqqqqqqqqqqq",
         "qqqqqqqqqqqqqqqqqqqqqqqq",
@@ -1147,7 +1219,11 @@
         "C": "t_wall",
         "D": "t_wall_glass",
         "E": "t_window_domestic",
-        "F": "t_window_frame"
+        "F": "t_window_frame",
+        "G": "t_floor",
+        "H": "t_floor",
+        "I": "t_floor",
+        "J": "t_floor"
       },
       "furniture": {
         "b": "f_bed",
@@ -1168,7 +1244,11 @@
         "w": "f_fridge",
         "x": "f_oven",
         "y": "f_shower",
-        "z": "f_sink"
+        "z": "f_sink",
+        "G": "f_counter",
+        "H": "f_sink",
+        "I": "f_fridge",
+        "J": "f_oven"
       },
       "place_items": [
         {
@@ -1280,7 +1360,8 @@
       "terrain": {
         "R": "t_flat_roof",
         "a": "t_open_air"
-      }
+      },
+      "furniture": {}
     }
   },
   {
@@ -1295,20 +1376,20 @@
         "lllllllllllwwlllllllllll",
         "lllllllllllwwlllllllllll",
         "lllllyyzzyycyyyzyyylllll",
-        "lllllyjjddddddotrqylllll",
-        "lllllyddddddddmmmmylllll",
+        "lllllyjjddddAdotrqylllll",
+        "lllllyddddddddmmmoylllll",
         "lllllyddgdddddmmmpylllll",
-        "lllllzddddddddmmmmzlllll",
+        "lllllzddddddddmmmtzlllll",
         "lllllyddddddddnummylllll",
         "lllllyeddddxddmnmmylllll",
-        "lllllyddddddddmmmmylllll",
+        "lllllyddddBdddmmmmylllll",
         "lllllyyyyyyayyyyayylllll",
-        "lllllyddddddddymmvylllll",
-        "lllllyhdddddddymmmylllll",
+        "lllllyddDdAdddymmvylllll",
+        "lllllyhddddddBymmtylllll",
         "lllllyfdddddddymmtzlllll",
         "lllllzddddddddammmylllll",
         "lllllyddddddddymmmylllll",
-        "lllllykiddddddymsmylllll",
+        "lllllykiddCAddymsmylllll",
         "lllllyyzyyyybyyyzyylllll",
         "llllllllllllllllllllllll",
         "llllllllllllllllllllllll",
@@ -1341,7 +1422,11 @@
         "w": "t_sidewalk",
         "x": "t_stairs_up",
         "y": "t_wall",
-        "z": "t_window_domestic"
+        "z": "t_window_domestic",
+        "A": "t_floor",
+        "B": "t_floor",
+        "C": "t_floor",
+        "D": "t_floor"
       },
       "furniture": {
         "e": "f_bookcase",
@@ -1358,7 +1443,11 @@
         "r": "f_oven",
         "s": "f_shower",
         "t": "f_sink",
-        "u": "f_table"
+        "u": "f_table",
+        "A": "f_counter",
+        "B": "f_fridge",
+        "C": "f_sink",
+        "D": "f_oven"
       },
       "place_items": [
         {
@@ -1424,20 +1513,20 @@
         "lllllllllllwwlllllllllll",
         "lllllllllllwwlllllllllll",
         "lllllyyAzyycyyyzyyylllll",
-        "lllllyjjddddddotrqylllll",
+        "lllllyjjddddCdotrqylllll",
         "lllllyddddddddmmmmylllll",
         "lllllyddgdddddmmmpylllll",
         "lllllzddddddddmmmmzlllll",
-        "lllllyddddddddnummylllll",
-        "lllllyeddddxddmnmmylllll",
-        "lllllyddddddddmmmmylllll",
+        "lllllyBdddddddnummylllll",
+        "lllllyeddddxddmnmoylllll",
+        "lllllyddddddddmommylllll",
         "lllllyyyyyyayyyyayylllll",
-        "lllllyddddddddymmvylllll",
-        "lllllyhdddddddymmmylllll",
+        "lllllyDdBdddddymmvylllll",
+        "lllllyhdddddddytmmylllll",
         "lllllyfdddddddymmtzlllll",
         "lllllzddddddddammmylllll",
-        "lllllyddddddddymmmylllll",
-        "lllllykiddddddymsmylllll",
+        "lllllyCdddddddymmmylllll",
+        "lllllykidEDdddymsmylllll",
         "lllllyyzyyyybyyyzyylllll",
         "llllllllllllllllllllllll",
         "llllllllllllllllllllllll",
@@ -1471,7 +1560,11 @@
         "x": "t_stairs_up",
         "y": "t_wall",
         "z": "t_window_domestic",
-        "A": "t_window_frame"
+        "A": "t_window_frame",
+        "B": "t_floor",
+        "C": "t_floor",
+        "D": "t_floor",
+        "E": "t_floor"
       },
       "furniture": {
         "e": "f_bookcase",
@@ -1488,7 +1581,11 @@
         "r": "f_oven",
         "s": "f_shower",
         "t": "f_sink",
-        "u": "f_table"
+        "u": "f_table",
+        "B": "f_sink",
+        "C": "f_fridge",
+        "D": "f_counter",
+        "E": "f_oven"
       },
       "place_items": [
         {
@@ -1559,15 +1656,15 @@
         "vvvvvyaaaaaxjjjjmjyvvvvv",
         "vvvvvxcaaaaxjjjjljxvvvvv",
         "vvvvvxxxoxxxxxoxxxxvvvvv",
-        "vvvvvxpppppwppppppxvvvvv",
+        "vvvvvxAppppwppppppxvvvvv",
         "vvvvvxqpppppppppppxvvvvv",
-        "vvvvvxppppppppppppxvvvvv",
+        "vvvvvxzCppBzzpppppxvvvvv",
         "vvvvvxxxoxxxxxoxxxxvvvvv",
-        "vvvvvxheeeexrrrrruxvvvvv",
+        "vvvvvxheeeexrDrrruxvvvvv",
         "vvvvvxgeeeexrrrrrrxvvvvv",
         "vvvvvyeeeeexrrrrrtyvvvvv",
         "vvvvvxeeeeexrrrrrrxvvvvv",
-        "vvvvvxfeeeixrrrrssxvvvvv",
+        "vvvvvxfeieixrDtrssxvvvvv",
         "vvvvvxxyxxxxxxxxyxxvvvvv",
         "vvvvvvvvvvvvvvvvvvvvvvvv",
         "vvvvvvvvvvvvvvvvvvvvvvvv",
@@ -1599,7 +1696,12 @@
         "v": "t_open_air",
         "w": "t_stairs_down",
         "x": "t_wall",
-        "y": "t_window_domestic"
+        "y": "t_window_domestic",
+        "z": "t_floor",
+        "A": "t_floor",
+        "B": "t_floor",
+        "C": "t_floor",
+        "D": "t_linoleum_gray"
       },
       "furniture": {
         "b": "f_bed",
@@ -1615,7 +1717,12 @@
         "n": "f_dresser",
         "q": "f_floor_lamp",
         "s": "f_bathtub",
-        "t": "f_sink"
+        "t": "f_sink",
+        "z": "f_bed",
+        "A": "f_dresser",
+        "B": "f_wardrobe",
+        "C": "f_indoor_plant",
+        "D": "f_counter"
       },
       "place_items": [
         {
@@ -1692,15 +1799,15 @@
         "vvvvvyaaaaaxjjjjmjyvvvvv",
         "vvvvvxcaaaaxjjjjljxvvvvv",
         "vvvvvxxxoxxxxxoxxxxvvvvv",
-        "vvvvvxpppppwppppppxvvvvv",
-        "vvvvvxqpppppppppppxvvvvv",
-        "vvvvvxppppppppppppxvvvvv",
+        "vvvvvxpppppwpAppppxvvvvv",
+        "vvvvvxqppppppppppAxvvvvv",
+        "vvvvvxDpppppABpppCxvvvvv",
         "vvvvvxxxoxxxxxoxxxxvvvvv",
-        "vvvvvxheeeexrrrrruxvvvvv",
+        "vvvvvxheeeixrrrEruxvvvvv",
         "vvvvvxgeeeexrrrrrrxvvvvv",
         "vvvvvyeeeeexrrrrrtyvvvvv",
         "vvvvvxeeeeexrrrrrrxvvvvv",
-        "vvvvvxfeeeixrrrrssxvvvvv",
+        "vvvvvxfeeeixErtrssxvvvvv",
         "vvvvvxxyxxxxxxxxyxxvvvvv",
         "vvvvvvvvvvvvvvvvvvvvvvvv",
         "vvvvvvvvvvvvvvvvvvvvvvvv",
@@ -1733,7 +1840,12 @@
         "w": "t_stairs_down",
         "x": "t_wall",
         "y": "t_window_domestic",
-        "z": "t_window_frame"
+        "z": "t_window_frame",
+        "A": "t_floor",
+        "B": "t_floor",
+        "C": "t_floor",
+        "D": "t_floor",
+        "E": "t_linoleum_gray"
       },
       "furniture": {
         "b": "f_bed",
@@ -1749,7 +1861,12 @@
         "n": "f_dresser",
         "q": "f_floor_lamp",
         "s": "f_bathtub",
-        "t": "f_sink"
+        "t": "f_sink",
+        "A": "f_bed",
+        "B": "f_dresser",
+        "C": "f_wardrobe",
+        "D": "f_indoor_plant",
+        "E": "f_counter"
       },
       "place_items": [
         {
@@ -1843,7 +1960,8 @@
       "terrain": {
         "R": "t_flat_roof",
         "a": "t_open_air"
-      }
+      },
+      "furniture": {}
     }
   }
 ]

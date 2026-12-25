@@ -46,21 +46,22 @@
       "land"
     ],
     "city_distance": [
-      1,
-      10
+      0,
+      -1
     ],
     "city_sizes": [
-      3,
+      0,
       -1
     ],
     "occurrences": [
-      0,
-      1
+      55,
+      100
     ],
     "flags": [
       "CLASSIC",
       "URBAN",
-      "MAN_MADE"
+      "MAN_MADE",
+      "OVERMAP_UNIQUE"
     ]
   }
 ]

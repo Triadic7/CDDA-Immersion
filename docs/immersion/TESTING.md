@@ -32,3 +32,11 @@ Manual verification after a green Windows build:
 10. Record the build commit, active mod list, exact debug message and reproduction steps if an error occurs. Preserve the test save separately.
 
 Do not move a valued Steam save to the fork until compile, core/mod initialization and save/reload checks pass; keep independent backups.
+
+## JSON-only location overhaul
+
+See [LOCATION_OVERHAUL.md](LOCATION_OVERHAUL.md) for this pass's placement
+changes, scope, static checks, and repeatable 20-seed location-coverage test.
+Reuse an existing executable for mapgen-only playtests. The Windows workflow
+may run after pushes; its unchanged engine cache key allows reuse of binaries
+when an engine cache is available.

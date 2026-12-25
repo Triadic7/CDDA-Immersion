@@ -13,18 +13,18 @@
         "....##w#+#######w###....",
         "....#E    D#rQQrRrr#....",
         "....#      #rrrrrrT#....",
-        "....#SS    #rrrrrrr#....",
+        "....#SS    #rrrrrrg#....",
         "....w      drrrrrrrw....",
         "....#  F   #rrUArrr#....",
-        "....#     I#rrrrrrr#....",
+        "....# S   I#rrrfrrr#....",
         "....##hdhh#####e####....",
-        "....#cccccc#     VJ#....",
-        "....#BBcccc#      H#....",
-        "....#cccccc#       #....",
+        "....#cccccc#  ii VJ#....",
+        "....#BBcccB#      H#....",
+        "....#cccccc#      j#....",
         "....wNcccccd       w....",
         "....#cccccc#       #....",
-        "....#ccccWc# L   K #....",
-        "....#cccccc#       #....",
+        "....#ccccWb# L   K #....",
+        "....#cBccca#J      #....",
         "....###w#######+#w##....",
         "...............p........",
         "...............p........",
@@ -60,7 +60,13 @@
         "R": "t_floor",
         "T": "t_floor",
         "U": "t_floor",
-        "A": "t_floor"
+        "A": "t_floor",
+        "a": "t_ec_bi_carpet_wood",
+        "b": "t_ec_bi_carpet_wood",
+        "f": "t_ec_bi_rubber_wood",
+        "g": "t_ec_bi_rubber_wood",
+        "i": "t_floor",
+        "j": "t_floor"
       },
       "furniture": {
         "B": "f_bed",
@@ -80,7 +86,13 @@
         "R": "f_fridge",
         "T": "f_oven",
         "U": "f_table",
-        "A": "f_chair"
+        "A": "f_chair",
+        "a": "f_dresser",
+        "b": "f_wardrobe",
+        "f": "f_counter",
+        "g": "f_sink",
+        "i": "f_sink",
+        "j": "f_shower"
       },
       "place_items": [
         {
@@ -140,20 +152,20 @@
         "........p...............",
         "........p...............",
         "....##w#+#######w###....",
-        "....#E     #rSSrrrD#....",
+        "....#E     #rSSrgrD#....",
         "....#  R   #rrrrrrr#....",
         "....#Q     #rrrFrrr#....",
-        "....wQ     drrrrrrrw....",
+        "....wQ    Qdrrrrrrrw....",
         "....#   UA #rrrrrrI#....",
-        "....#      #rTrrrrr#....",
+        "....#      #fTrrrrr#....",
         "....##hdhh#####e####....",
-        "....#cccccc#     VJ#....",
+        "....#cccBcc#     VJ#....",
         "....#BBcccc#      H#....",
-        "....#cccccc#       #....",
-        "....wNcccccd       w....",
-        "....#cccccc#       #....",
-        "....#ccccWc# L   K #....",
-        "....#cccccc#       #....",
+        "....#cccccb#       #....",
+        "....wNcccccd      iw....",
+        "....#cccccc#      j#....",
+        "....#BcccWc# L   Ki#....",
+        "....#ccccac#  J    #....",
         "....###w#######+#w##....",
         "...............p........",
         "...............p........",
@@ -189,7 +201,13 @@
         "R": "t_floor",
         "T": "t_floor",
         "U": "t_floor",
-        "A": "t_floor"
+        "A": "t_floor",
+        "a": "t_ec_bi_carpet_wood",
+        "b": "t_ec_bi_carpet_wood",
+        "f": "t_ec_bi_rubber_wood",
+        "g": "t_ec_bi_rubber_wood",
+        "i": "t_floor",
+        "j": "t_floor"
       },
       "furniture": {
         "B": "f_bed",
@@ -209,7 +227,13 @@
         "R": "f_fridge",
         "T": "f_oven",
         "U": "f_table",
-        "A": "f_chair"
+        "A": "f_chair",
+        "a": "f_dresser",
+        "b": "f_wardrobe",
+        "f": "f_sofa",
+        "g": "f_coffee_table",
+        "i": "f_sink",
+        "j": "f_shower"
       },
       "place_items": [
         {
@@ -291,7 +315,8 @@
       "terrain": {
         "R": "t_flat_roof",
         " ": "t_open_air"
-      }
+      },
+      "furniture": {}
     }
   }
 ]

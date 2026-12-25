@@ -51,22 +51,23 @@
       "land"
     ],
     "city_sizes": [
-      1,
+      0,
       -1
     ],
     "city_distance": [
-      5,
-      30
+      0,
+      -1
     ],
     "occurrences": [
-      0,
-      1
+      55,
+      100
     ],
     "priority": -1,
     "flags": [
       "CLASSIC",
       "MAN_MADE",
-      "SAFE_AT_WORLDGEN"
+      "SAFE_AT_WORLDGEN",
+      "OVERMAP_UNIQUE"
     ]
   },
   {
@@ -121,22 +122,23 @@
       "land"
     ],
     "city_sizes": [
-      1,
+      0,
       -1
     ],
     "city_distance": [
-      5,
-      35
+      0,
+      -1
     ],
     "occurrences": [
-      0,
-      1
+      55,
+      100
     ],
     "priority": -1,
     "flags": [
       "CLASSIC",
       "MAN_MADE",
-      "SAFE_AT_WORLDGEN"
+      "SAFE_AT_WORLDGEN",
+      "OVERMAP_UNIQUE"
     ]
   },
   {
@@ -191,22 +193,23 @@
       "forest"
     ],
     "city_sizes": [
-      1,
+      0,
       -1
     ],
     "city_distance": [
-      10,
-      60
+      0,
+      -1
     ],
     "occurrences": [
-      0,
-      1
+      55,
+      100
     ],
     "priority": -1,
     "flags": [
       "CLASSIC",
       "MAN_MADE",
-      "SAFE_AT_WORLDGEN"
+      "SAFE_AT_WORLDGEN",
+      "OVERMAP_UNIQUE"
     ]
   },
   {
@@ -261,22 +264,23 @@
       "field"
     ],
     "city_sizes": [
-      1,
+      0,
       -1
     ],
     "city_distance": [
-      8,
-      45
+      0,
+      -1
     ],
     "occurrences": [
-      0,
-      1
+      55,
+      100
     ],
     "priority": -1,
     "flags": [
       "CLASSIC",
       "MAN_MADE",
-      "SAFE_AT_WORLDGEN"
+      "SAFE_AT_WORLDGEN",
+      "OVERMAP_UNIQUE"
     ]
   }
 ]

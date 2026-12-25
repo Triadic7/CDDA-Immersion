@@ -184,15 +184,15 @@
       }
     ],
     "city_distance": [
-      8,
-      75
+      0,
+      -1
     ],
     "city_sizes": [
-      1,
+      0,
       -1
     ],
     "occurrences": [
-      3,
+      45,
       100
     ],
     "rotate": false,
@@ -256,15 +256,15 @@
       }
     ],
     "city_distance": [
-      8,
-      75
+      0,
+      -1
     ],
     "city_sizes": [
-      1,
+      0,
       -1
     ],
     "occurrences": [
-      5,
+      45,
       100
     ],
     "rotate": false,
@@ -416,15 +416,15 @@
       }
     ],
     "city_distance": [
-      8,
-      75
+      0,
+      -1
     ],
     "city_sizes": [
-      1,
+      0,
       -1
     ],
     "occurrences": [
-      4,
+      45,
       100
     ],
     "rotate": false,
@@ -543,15 +543,15 @@
       }
     ],
     "city_distance": [
-      8,
-      75
+      0,
+      -1
     ],
     "city_sizes": [
-      1,
+      0,
       -1
     ],
     "occurrences": [
-      5,
+      45,
       100
     ],
     "rotate": false,
@@ -659,15 +659,15 @@
       }
     ],
     "city_distance": [
-      8,
-      75
+      0,
+      -1
     ],
     "city_sizes": [
-      1,
+      0,
       -1
     ],
     "occurrences": [
-      3,
+      45,
       100
     ],
     "rotate": false,
@@ -819,15 +819,15 @@
       }
     ],
     "city_distance": [
-      8,
-      75
+      0,
+      -1
     ],
     "city_sizes": [
-      1,
+      0,
       -1
     ],
     "occurrences": [
-      5,
+      45,
       100
     ],
     "rotate": false,
@@ -1001,15 +1001,15 @@
       }
     ],
     "city_distance": [
-      8,
-      75
+      0,
+      -1
     ],
     "city_sizes": [
-      1,
+      0,
       -1
     ],
     "occurrences": [
-      3,
+      45,
       100
     ],
     "rotate": false,

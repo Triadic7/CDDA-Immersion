@@ -158,6 +158,11 @@
           "furn": "f_table",
           "x": 10,
           "y": 14
+        },
+        {
+          "furn": "f_chair",
+          "x": 11,
+          "y": 14
         }
       ]
     }
@@ -322,6 +327,11 @@
           "furn": "f_cupboard",
           "x": 13,
           "y": 12
+        },
+        {
+          "furn": "f_chair",
+          "x": 12,
+          "y": 10
         }
       ]
     }
@@ -476,6 +486,11 @@
           "furn": "f_crate_o",
           "x": 11,
           "y": 12
+        },
+        {
+          "furn": "f_chair",
+          "x": 12,
+          "y": 10
         }
       ]
     }
@@ -637,6 +652,11 @@
         {
           "furn": "f_table",
           "x": 14,
+          "y": 12
+        },
+        {
+          "furn": "f_chair",
+          "x": 13,
           "y": 12
         }
       ],
@@ -1042,10 +1062,10 @@
         "gggggggggggddggggggggggg",
         "ggg##D##gggddggg##D##ggg",
         "ggg#...#gggddggg#...#ggg",
+        "ggg#b.a#gggddggg#..c#ggg",
+        "gggW...WgggddgggWc..Wggg",
         "ggg#...#gggddggg#...#ggg",
-        "gggW...WgggddgggW...Wggg",
-        "ggg#...#gggddggg#...#ggg",
-        "ggg#...#gggddggg#...#ggg",
+        "ggg#a..#gggddggg#..e#ggg",
         "ggg##D##gggddggg##D##ggg",
         "gggggddddddddddddddggggg",
         "gggggddddddddddddddggggg",
@@ -1064,7 +1084,11 @@
         "#": "t_wall_wood",
         "D": "t_door_c",
         "W": "t_window_no_curtains",
-        ".": "t_dirtfloor"
+        ".": "t_dirtfloor",
+        "a": "t_dirtfloor",
+        "b": "t_dirtfloor",
+        "c": "t_dirtfloor",
+        "e": "t_dirtfloor"
       },
       "place_furniture": [
         {
@@ -1117,7 +1141,13 @@
           "y": 8,
           "chance": 30
         }
-      ]
+      ],
+      "furniture": {
+        "a": "f_bunkbed",
+        "b": "f_locker",
+        "c": "f_rack",
+        "e": "f_crate_o"
+      }
     }
   },
   {
@@ -1154,7 +1184,8 @@
       "terrain": {
         "a": "t_open_air",
         "R": "t_flat_roof"
-      }
+      },
+      "furniture": {}
     }
   }
 ]

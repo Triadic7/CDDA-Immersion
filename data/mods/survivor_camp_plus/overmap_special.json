@@ -51,22 +51,23 @@
       "field"
     ],
     "city_sizes": [
-      1,
+      0,
       -1
     ],
     "city_distance": [
-      10,
-      45
+      0,
+      -1
     ],
     "occurrences": [
-      0,
-      1
+      55,
+      100
     ],
     "priority": -1,
     "flags": [
       "CLASSIC",
       "MAN_MADE",
-      "SAFE_AT_WORLDGEN"
+      "SAFE_AT_WORLDGEN",
+      "OVERMAP_UNIQUE"
     ]
   }
 ]

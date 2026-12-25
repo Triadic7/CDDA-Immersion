@@ -13,18 +13,18 @@
         "ccccccccqqcppppppppppccc",
         "ccccccccqqcppppppppppccc",
         "cccrrssrbrrsrrrrrrrrrccc",
-        "cccreeeeeeeeergleejirccc",
+        "cccreeeeeettergllgjirccc",
         "cccrfmfeeeegereeeeeerccc",
         "cccseeeeeeegereeeeeesccc",
         "cccreeeeeeeeeaeeeeehrccc",
-        "cccreeeeeeegereeeeeerccc",
+        "cccrmeeeeeegireeeeeerccc",
         "cccrfmfeeeeeereeeeeerccc",
         "cccreeeeeeegerrrarrrrccc",
         "cccseeeeeeeeerkeernerccc",
         "cccreeeeeeeeeaeeereerccc",
-        "cccrfmfeeeeeereeeaeesccc",
+        "cccrfmfeeeeetreeeaeesccc",
         "cccreeeeeeeeerekerelrccc",
-        "cccreeeeeeoeereeereerccc",
+        "cccregemeeoeereekreerccc",
         "cccrrrrrrrrrrrrarrrrrccc",
         "cccccccccccccccccccccccc",
         "cccccccccccccccccccccccc",
@@ -50,7 +50,8 @@
         "p": "t_pavement",
         "q": "t_sidewalk",
         "r": "t_wall",
-        "s": "t_window_domestic"
+        "s": "t_window_domestic",
+        "t": "t_linoleum_gray"
       },
       "furniture": {
         "d": "f_sign",
@@ -62,7 +63,8 @@
         "k": "f_rack",
         "l": "f_sink",
         "m": "f_table",
-        "o": "f_trashcan"
+        "o": "f_trashcan",
+        "t": "f_chair"
       },
       "place_items": [
         {
@@ -144,6 +146,13 @@
           "y": 3,
           "signage": "CLOSED — THANK YOU FOR STOPPING."
         }
+      ],
+      "place_graffiti": [
+        {
+          "x": 3,
+          "y": 8,
+          "text": "NOTHING LEFT HERE"
+        }
       ]
     }
   },
@@ -161,18 +170,18 @@
         "ccccccccqqcppppppppppccc",
         "ccccccccqqcppppppppppccc",
         "cccrrtsrbrrsrrrrrrrrrccc",
-        "cccreeeeeeeeergleejirccc",
+        "cccrueeeeeeeergllejirccc",
         "cccrfmfeeeegereeeeeerccc",
         "cccseeeeeeegereeeeeesccc",
         "cccreeeeeeeeeaeeeeehrccc",
-        "cccreeeeeeegereeeeeerccc",
-        "cccrfmfeeeeeereeeeeerccc",
-        "cccreeeeeeegerrrarrrrccc",
+        "cccrueeeeeegureeeeeerccc",
+        "cccrfmfeeeeeeregeeeerccc",
+        "cccreeeeeeegirrrarrrrccc",
         "cccseeeeeeeeerkeernerccc",
-        "cccreeeeeeeeeaeeereerccc",
+        "cccrmeeeeeeeeaeekreerccc",
         "cccrfmfeeeeeereeeaeesccc",
-        "cccreeeeeeeeerekerelrccc",
-        "cccreeeeeeoeereeereerccc",
+        "cccrgeeeeeeeerekerelrccc",
+        "cccreemeeeoeereeereerccc",
         "cccrrrrrrrrrrrrarrrrrccc",
         "cccccccccccccccccccccccc",
         "cccccccccccccccccccccccc",
@@ -199,7 +208,8 @@
         "q": "t_sidewalk",
         "r": "t_wall",
         "s": "t_window_domestic",
-        "t": "t_window_frame"
+        "t": "t_window_frame",
+        "u": "t_linoleum_gray"
       },
       "furniture": {
         "d": "f_sign",
@@ -211,7 +221,8 @@
         "k": "f_rack",
         "l": "f_sink",
         "m": "f_table",
-        "o": "f_trashcan"
+        "o": "f_trashcan",
+        "u": "f_chair"
       },
       "place_items": [
         {
@@ -293,6 +304,13 @@
           "y": 3,
           "signage": "CLOSED — THANK YOU FOR STOPPING."
         }
+      ],
+      "place_graffiti": [
+        {
+          "x": 20,
+          "y": 7,
+          "text": "NOTHING LEFT HERE"
+        }
       ]
     }
   },
@@ -330,7 +348,8 @@
       "terrain": {
         "R": "t_flat_roof",
         "a": "t_open_air"
-      }
+      },
+      "furniture": {}
     }
   },
   {
@@ -346,19 +365,19 @@
         "ccccccdcccppoooooooocccc",
         "ccccccccccppoooooooocccc",
         "cccqqrqrqqbqqqrqqqrqqccc",
-        "cccqgggeeeeeeeeehheiqccc",
-        "cccqeeeeeeeeeeeeeeeeqccc",
+        "cccqgggeeeeseeeehheiqccc",
+        "cccqeeeeeeeeeeeeeeehqccc",
         "cccqmeeeeeeeeeeeeeeeqccc",
-        "cccqeeeeeeeeeeeeeeeeqccc",
+        "cccqeeekfeeeeleeeeeeqccc",
         "cccqqqqqqqaqqqqaqqqqqccc",
-        "cccqeeeeeeeqeeeeqeenqccc",
-        "cccqfheeeeeqfheeqeeeqccc",
-        "cccreeeeeeeqeeeeqeeerccc",
+        "cccqfeeegeeqeeeeqeenqccc",
+        "cccqfheeeefqfheeqeeeqccc",
+        "cccrheeeeeeqeeeeqfeerccc",
         "cccqeeeeeeeaeeeeaeelqccc",
-        "cccqeeeeeeeqeeeeqeeeqccc",
+        "cccqeeeeeeeqfeeeqeeeqccc",
         "cccqleeeeejqeeeeqeeeqccc",
-        "cccqeeeeeeeqleejqekeqccc",
-        "cccqeeeeeeeqeeeeqeeeqccc",
+        "cccqeeeeeesqleejqekhqccc",
+        "cccqkeleeeeqheeeqeeeqccc",
         "cccqqqrqqqqqqaqqqqrqqccc",
         "cccccccccccccccccccccccc",
         "cccccccccccccccccccccccc",
@@ -383,7 +402,8 @@
         "o": "t_pavement",
         "p": "t_sidewalk",
         "q": "t_wall",
-        "r": "t_window_domestic"
+        "r": "t_window_domestic",
+        "s": "t_linoleum_gray"
       },
       "furniture": {
         "d": "f_sign",
@@ -394,7 +414,8 @@
         "j": "f_glass_cabinet",
         "k": "f_rack",
         "l": "f_sink",
-        "m": "f_table"
+        "m": "f_table",
+        "s": "f_locker"
       },
       "place_items": [
         {
@@ -486,19 +507,19 @@
         "ccccccdcccppoooooooocccc",
         "ccccccccccppoooooooocccc",
         "cccqqsqrqqbqqqrqqqrqqccc",
-        "cccqgggeeeeeeeeehheiqccc",
+        "cccqgggeeeeeehelhheiqccc",
         "cccqeeeeeeeeeeeeeeeeqccc",
         "cccqmeeeeeeeeeeeeeeeqccc",
-        "cccqeeeeeeeeeeeeeeeeqccc",
+        "cccqteeeekeeefeeeeeeqccc",
         "cccqqqqqqqaqqqqaqqqqqccc",
-        "cccqeeeeeeeqeeeeqeenqccc",
-        "cccqfheeeeeqfheeqeeeqccc",
-        "cccreeeeeeeqeeeeqeeerccc",
-        "cccqeeeeeeeaeeeeaeelqccc",
-        "cccqeeeeeeeqeeeeqeeeqccc",
+        "cccqteeelkeqeeeeqeenqccc",
+        "cccqfheeeeeqfhefqeefqccc",
+        "cccreeeeeeeqeeeeqeehrccc",
+        "cccqgeeeeeeaeeeeaeelqccc",
+        "cccqfeeeeeeqeeeeqeeeqccc",
         "cccqleeeeejqeeeeqeeeqccc",
-        "cccqeeeeeeeqleejqekeqccc",
-        "cccqeeeeeeeqeeeeqeeeqccc",
+        "cccqheeeeeeqleejqekeqccc",
+        "cccqeeefeeeqeeehqeeeqccc",
         "cccqqqrqqqqqqaqqqqrqqccc",
         "cccccccccccccccccccccccc",
         "cccccccccccccccccccccccc",
@@ -524,7 +545,8 @@
         "p": "t_sidewalk",
         "q": "t_wall",
         "r": "t_window_domestic",
-        "s": "t_window_frame"
+        "s": "t_window_frame",
+        "t": "t_linoleum_gray"
       },
       "furniture": {
         "d": "f_sign",
@@ -535,7 +557,8 @@
         "j": "f_glass_cabinet",
         "k": "f_rack",
         "l": "f_sink",
-        "m": "f_table"
+        "m": "f_table",
+        "t": "f_locker"
       },
       "place_items": [
         {
@@ -648,7 +671,8 @@
       "terrain": {
         "R": "t_flat_roof",
         "a": "t_open_air"
-      }
+      },
+      "furniture": {}
     }
   },
   {
@@ -664,18 +688,18 @@
         "dddddfdggggggggggddddddd",
         "dddddddggggggggggddddddd",
         "ddddrsrcccbrrrrrsrrrdddd",
-        "ddddrmmhhhhhhhhhhhprdddd",
-        "ddddrhhhhhhhhhhhhhhrdddd",
+        "ddddrmmhhhhhhhphhmprdddd",
+        "ddddruhhhhhhhhhhhhhrdddd",
         "ddddrhhhhhhhhhhhhhmrdddd",
         "ddddshhhhhhhhhhhhhhsdddd",
         "ddddrmhhhhhhhhhhhhhrdddd",
-        "ddddrhhhhhhhhhhhhhhrdddd",
+        "ddddrphhhhhhphhhlthrdddd",
         "ddddrqqqqaqqqqqaqqqrdddd",
-        "ddddrhhhhhhhqhhhhhordddd",
-        "ddddrhkhhhhhqhhhhhhrdddd",
+        "ddddrhhmhhhpqmhhhhordddd",
+        "ddddrhkhhhhhqphhhhhrdddd",
         "ddddrhjhhhhhahhhhhnrdddd",
         "ddddrhhhhhhhqhihhhhrdddd",
-        "ddedrmhlhhhhqhhhhhmrdddd",
+        "ddedrmhllhhhqhhhhhmrdddd",
         "ddddrrsrrrrrrrrarrsrdddd",
         "dddddddddddddddddddddddd",
         "dddddddddddddddddddddddd",
@@ -702,7 +726,9 @@
         "p": "t_thconc_floor",
         "q": "t_wall",
         "r": "t_wall_wood",
-        "s": "t_window_domestic"
+        "s": "t_window_domestic",
+        "t": "t_thconc_floor",
+        "u": "t_thconc_floor"
       },
       "furniture": {
         "e": "f_bench",
@@ -714,7 +740,9 @@
         "m": "f_rack",
         "n": "f_sink",
         "o": "f_washer",
-        "p": "f_workbench"
+        "p": "f_workbench",
+        "t": "f_counter",
+        "u": "f_crate_o"
       },
       "place_items": [
         {
@@ -812,18 +840,18 @@
         "dddddfdggggggggggddddddd",
         "dddddddggggggggggddddddd",
         "ddddrtrcccbrrrrrsrrrdddd",
-        "ddddrmmhhhhhhhhhhhprdddd",
-        "ddddrhhhhhhhhhhhhhhrdddd",
+        "ddddrmmhhhhhlhhhphprdddd",
+        "ddddrmhhhhhhhhhhhhhrdddd",
         "ddddrhhhhhhhhhhhhhmrdddd",
         "ddddshhhhhhhhhhhhhhsdddd",
         "ddddrmhhhhhhhhhhhhhrdddd",
-        "ddddrhhhhhhhhhhhhhhrdddd",
+        "ddddruhhhhhhhpphhhvrdddd",
         "ddddrqqqqaqqqqqaqqqrdddd",
-        "ddddrhhhhhhhqhhhhhordddd",
+        "ddddrhmhphlhqhhhhhordddd",
         "ddddrhkhhhhhqhhhhhhrdddd",
         "ddddrhjhhhhhahhhhhnrdddd",
-        "ddddrhhhhhhhqhihhhhrdddd",
-        "ddedrmhlhhhhqhhhhhmrdddd",
+        "ddddrhhhhhhhqpihhhhrdddd",
+        "ddedrmhlhhhhqhhhmhmrdddd",
         "ddddrrsrrrrrrrrarrsrdddd",
         "dddddddddddddddddddddddd",
         "dddddddddddddddddddddddd",
@@ -851,7 +879,9 @@
         "q": "t_wall",
         "r": "t_wall_wood",
         "s": "t_window_domestic",
-        "t": "t_window_frame"
+        "t": "t_window_frame",
+        "u": "t_thconc_floor",
+        "v": "t_thconc_floor"
       },
       "furniture": {
         "e": "f_bench",
@@ -863,7 +893,9 @@
         "m": "f_rack",
         "n": "f_sink",
         "o": "f_washer",
-        "p": "f_workbench"
+        "p": "f_workbench",
+        "u": "f_counter",
+        "v": "f_crate_o"
       },
       "place_items": [
         {
@@ -982,7 +1014,8 @@
       "terrain": {
         "R": "t_metal_flat_roof",
         "a": "t_open_air"
-      }
+      },
+      "furniture": {}
     }
   },
   {
@@ -999,18 +1032,18 @@
         "rrrrrrrrrrruurrrrrrrrrrr",
         "rrrrrrrrrrruurrrrrrrrrrr",
         "rrrrrvvwvvvevvvwvvvrrrrr",
-        "rrrrrvkifffffffffjvrrrrr",
+        "rrrrrvkiffffffxffjvrrrrr",
         "rrrrrvffffffffffffvrrrrr",
-        "rrrrrvffkffffffffmvrrrrr",
+        "rrrrrvkfkffffffffmvrrrrr",
         "rrrrrwffifffffffffwraaar",
         "rrrrrvfffffffffffnvracar",
-        "rrrrrvffffffffffffvracar",
+        "rrrrrvffffiimkkfffvracar",
         "rrrrrvvvvdvvvvvdvvvrbcar",
-        "rrrrrvnfffffvgffflvracar",
-        "rrrsrvffffffvfffffvracar",
+        "rrrrrvnnqfffvgffflvracar",
+        "rrrsrvffffffvffffqvracar",
         "rrrrrvqfffffdfffffvracar",
-        "rrrrrvffffhfvfpffovraaar",
-        "rrrrrvffffffvfffffvrrrrr",
+        "rrrrrvffffhyvfpffovraaar",
+        "rrrrrvffffffvffffnvrrrrr",
         "rrrrrvvvwvvvvvvdwvvrrrrr",
         "rrrrrrrrrrrrrrrrrrrrrrrr",
         "rrrrrrrrrrrrrrrrrrrrrrrr",
@@ -1040,7 +1073,9 @@
         "t": "t_grass",
         "u": "t_sidewalk",
         "v": "t_wall",
-        "w": "t_window_domestic"
+        "w": "t_window_domestic",
+        "x": "t_floor",
+        "y": "t_floor"
       },
       "furniture": {
         "g": "f_bed",
@@ -1054,7 +1089,9 @@
         "o": "f_sink",
         "q": "f_workbench",
         "s": "f_bench",
-        "t": "f_sign"
+        "t": "f_sign",
+        "x": "f_bookcase",
+        "y": "f_locker"
       },
       "place_items": [
         {
@@ -1153,18 +1190,18 @@
         "rrrrrrrrrrruurrrrrrrrrrr",
         "rrrrrrrrrrruurrrrrrrrrrr",
         "rrrrrvvxvvvevvvwvvvrrrrr",
-        "rrrrrvkifffffffffjvrrrrr",
+        "rrrrrvkifikfkikffjvrrrrr",
         "rrrrrvffffffffffffvrrrrr",
         "rrrrrvffkffffffffmvrrrrr",
         "rrrrrwffifffffffffwraaar",
         "rrrrrvfffffffffffnvracar",
-        "rrrrrvffffffffffffvracar",
+        "rrrrrvfmffyfffffffvracar",
         "rrrrrvvvvdvvvvvdvvvrbcar",
         "rrrrrvnfffffvgffflvracar",
         "rrrsrvffffffvfffffvracar",
-        "rrrrrvqfffffdfffffvracar",
-        "rrrrrvffffhfvfpffovraaar",
-        "rrrrrvffffffvfffffvrrrrr",
+        "rrrrrvqfffffdffffnvracar",
+        "rrrrrvqfffhnvfpffovraaar",
+        "rrrrrvzfffffvfqfffvrrrrr",
         "rrrrrvvvwvvvvvvdwvvrrrrr",
         "rrrrrrrrrrrrrrrrrrrrrrrr",
         "rrrrrrrrrrrrrrrrrrrrrrrr",
@@ -1195,7 +1232,9 @@
         "u": "t_sidewalk",
         "v": "t_wall",
         "w": "t_window_domestic",
-        "x": "t_window_frame"
+        "x": "t_window_frame",
+        "y": "t_floor",
+        "z": "t_floor"
       },
       "furniture": {
         "g": "f_bed",
@@ -1209,7 +1248,9 @@
         "o": "f_sink",
         "q": "f_workbench",
         "s": "f_bench",
-        "t": "f_sign"
+        "t": "f_sign",
+        "y": "f_bookcase",
+        "z": "f_locker"
       },
       "place_items": [
         {
@@ -1328,7 +1369,8 @@
       "terrain": {
         "R": "t_flat_roof",
         "a": "t_open_air"
-      }
+      },
+      "furniture": {}
     }
   },
   {
@@ -1347,16 +1389,16 @@
         "ssssssssssssssssssssssss",
         "rrruuvvuubuvuuuubuvuusss",
         "rrruggcccccccuddccciusss",
-        "rrrucccccccncuccccccusss",
+        "rrrucccccccnfucccccdusss",
         "rrrvhecccccccuccccccusss",
         "rrrucccccccfcucccccousss",
-        "rrrucccccccccucccccevsss",
-        "rrrucccccccccaccccccusss",
+        "rrruccccccccwucccccevsss",
+        "rrrucnccccxccaccciccusss",
         "rrruuuuuauuuuuuuauuuusss",
-        "rrrukccccccccucccccpusss",
+        "rrrukcccccdyiucccmcpusss",
         "rrrucccccccccuccccccusss",
         "rrruqcjccccckuclccmcusss",
-        "rrrucccccccccuccccccusss",
+        "rrrucccccccccuczccccusss",
         "rrruuvuuuuuuuuuuuuvuusss",
         "rrrrrrrrrrrrrrrrrrrrrrrr",
         "rrrrrrrrrrrrrrrrrrrrrrrr",
@@ -1385,7 +1427,11 @@
         "s": "t_pavement",
         "t": "t_pavement",
         "u": "t_wall",
-        "v": "t_window_domestic"
+        "v": "t_window_domestic",
+        "w": "t_floor",
+        "x": "t_floor",
+        "y": "t_floor",
+        "z": "t_floor"
       },
       "furniture": {
         "d": "f_bed",
@@ -1401,7 +1447,11 @@
         "n": "f_sofa",
         "o": "f_table",
         "q": "f_washer",
-        "t": "f_sign"
+        "t": "f_sign",
+        "w": "f_armchair",
+        "x": "f_bookcase",
+        "y": "f_wardrobe",
+        "z": "f_toilet"
       },
       "place_items": [
         {
@@ -1483,17 +1533,17 @@
         "ssssssssssssssssssssssss",
         "ssssssssssssssssssssssss",
         "rrruuwvuubuvuuuubuvuusss",
-        "rrruggcccccccuddccciusss",
+        "rrruggxccccncuddccdiusss",
         "rrrucccccccncuccccccusss",
-        "rrrvhecccccccuccccccusss",
+        "rrrvhecccccccuccccciusss",
         "rrrucccccccfcucccccousss",
-        "rrrucccccccccucccccevsss",
-        "rrrucccccccccaccccccusss",
+        "rrruccccccccyucccccevsss",
+        "rrrucfcccccccaccccccusss",
         "rrruuuuuauuuuuuuauuuusss",
-        "rrrukccccccccucccccpusss",
-        "rrrucccccccccuccccccusss",
-        "rrruqcjccccckuclccmcusss",
-        "rrrucccccccccuccccccusss",
+        "rrrukdcccccccucccccpusss",
+        "rrrucccccccciuccccccusss",
+        "rrruqcjccccckuAlccmcusss",
+        "rrrucccccczccumcccccusss",
         "rrruuvuuuuuuuuuuuuvuusss",
         "rrrrrrrrrrrrrrrrrrrrrrrr",
         "rrrrrrrrrrrrrrrrrrrrrrrr",
@@ -1523,7 +1573,11 @@
         "t": "t_pavement",
         "u": "t_wall",
         "v": "t_window_domestic",
-        "w": "t_window_frame"
+        "w": "t_window_frame",
+        "x": "t_floor",
+        "y": "t_floor",
+        "z": "t_floor",
+        "A": "t_floor"
       },
       "furniture": {
         "d": "f_bed",
@@ -1539,7 +1593,11 @@
         "n": "f_sofa",
         "o": "f_table",
         "q": "f_washer",
-        "t": "f_sign"
+        "t": "f_sign",
+        "x": "f_armchair",
+        "y": "f_bookcase",
+        "z": "f_wardrobe",
+        "A": "f_toilet"
       },
       "place_items": [
         {
@@ -1603,6 +1661,13 @@
           "y": 4,
           "signage": "VACANCY — OFFICE CLOSED"
         }
+      ],
+      "place_graffiti": [
+        {
+          "x": 3,
+          "y": 18,
+          "text": "CLOSED FOR GOOD"
+        }
       ]
     }
   },
@@ -1640,7 +1705,8 @@
       "terrain": {
         "R": "t_flat_roof",
         "a": "t_open_air"
-      }
+      },
+      "furniture": {}
     }
   },
   {
@@ -1660,14 +1726,14 @@
         "kkklmlalllmlalllmlallllj",
         "kkklccbbblccbbblccbbbblj",
         "kkklbbbbelbbbbelbbbbbelj",
-        "kkklbbbbblbbbbblbbbbbblj",
+        "kkklbbbbclbbbbblbbbbbblj",
         "kkklbbbbblbbbbblbbbbbblj",
         "kkklbbbbhlbbbbhlbbbbbhlj",
-        "kkklbbbbdlbbbbdlbbbbbdlj",
+        "kkklbbbbdlbbcbdlcbbebdlj",
         "kkkllalllllalllllalllllj",
         "kkklbbbbilbbbbilbbbbbilj",
-        "kkklbbbbblbbbbblbbbbbblj",
-        "kkklfbbbglfbbbglfbbbbglj",
+        "kkklbbbbblbbbbblgbbbbblj",
+        "kkklfgbbglfgbbglfbbbbglj",
         "kkklllllmlllllmllllllmlj",
         "kkkjjjjjjjjjjjjjjjjjjjjj",
         "jjjjjjjjjjjjjjjjjjjjjjjj",
@@ -1749,6 +1815,13 @@
           "x": 21,
           "y": 15
         }
+      ],
+      "place_graffiti": [
+        {
+          "x": 18,
+          "y": 18,
+          "text": "CLOSED FOR GOOD"
+        }
       ]
     }
   },
@@ -1767,16 +1840,16 @@
         "kkkkkkkkkkkkkkkkkkkkkkkk",
         "kkkkkkkkkkkkkkkkkkkkkkkk",
         "kkklnlalllmlalllmlallllj",
-        "kkklccbbblccbbblccbbbblj",
+        "kkklccbbblccbbblccbbbelj",
         "kkklbbbbelbbbbelbbbbbelj",
+        "kkklbbbbblbbbbclbbbbbblj",
         "kkklbbbbblbbbbblbbbbbblj",
-        "kkklbbbbblbbbbblbbbbbblj",
-        "kkklbbbbhlbbbbhlbbbbbhlj",
-        "kkklbbbbdlbbbbdlbbbbbdlj",
+        "kkklbbbbhlbbbbhlcbbbbhlj",
+        "kkklbbcbdlbbbbdlbbbbbdlj",
         "kkkllalllllalllllalllllj",
         "kkklbbbbilbbbbilbbbbbilj",
-        "kkklbbbbblbbbbblbbbbbblj",
-        "kkklfbbbglfbbbglfbbbbglj",
+        "kkklbbbbblbbbbblgbbbbblj",
+        "kkklfbbgglfbbgglfbbbbglj",
         "kkklllllmlllllmllllllmlj",
         "kkkjjjjjjjjjjjjjjjjjjjjj",
         "jjjjjjjjjjjjjjjjjjjjjjjj",
@@ -1896,7 +1969,8 @@
       "terrain": {
         "R": "t_flat_roof",
         "a": "t_open_air"
-      }
+      },
+      "furniture": {}
     }
   },
   {
@@ -1913,19 +1987,19 @@
         "bbccccccccccccccccccccbb",
         "bbccccccccccccccccccccbb",
         "bbchhhhhhhhcchhhhhhhhcbb",
-        "bbchfeeeeehccheeeeefhcbb",
-        "bbchfeeeeehccheeeeefhcbb",
+        "bbchfegeekhccheeeekfhcbb",
+        "bbchfeeeeehcchgeeeefhcbb",
         "bbcheeeeeeaccaeeeeeehcbb",
-        "bbcheeeeeeaccaeeeeeehcbb",
+        "bbchjeeeeeaccaeeeeeehcbb",
         "bbchegeeeehccheeeegehcbb",
-        "bbcheeeeeehccheeeeeehcbb",
+        "bbcheeeeiehcchejeieehcbb",
         "bbchhhhhhhhcchhhhhhhhcbb",
-        "bbchfeeeeehccheeeeefhcbb",
-        "bbchfeeeeehccheeeeefhcbb",
-        "bbcheeeeeeaccaeeeeeehcbb",
-        "bbcheeeeeeaccaeeeeeehcbb",
-        "bbchegeeeehccheeeegehcbb",
-        "bbcheeeeeehccheeeeeehcbb",
+        "bbchfeeeeehccheekeefhcbb",
+        "bbchfeeeeghccheeeeefhcbb",
+        "bbcheeeeeeaccaeeeeejhcbb",
+        "bbchieeeeeaccaeeeeeihcbb",
+        "bbchjgeeekhccheeeegehcbb",
+        "bbcheeeeeehcchegeeeehcbb",
         "bbchhhhhhhhcchhhhhhhhcbb",
         "bbccccccccccccccccccccbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
@@ -1939,12 +2013,18 @@
         "e": "t_thconc_floor",
         "f": "t_thconc_floor",
         "g": "t_thconc_floor",
-        "h": "t_wall_wood"
+        "h": "t_wall_wood",
+        "i": "t_thconc_floor",
+        "j": "t_thconc_floor",
+        "k": "t_thconc_floor"
       },
       "furniture": {
         "d": "f_sign",
         "f": "f_cardboard_box",
-        "g": "f_rack"
+        "g": "f_rack",
+        "i": "f_workbench",
+        "j": "f_locker",
+        "k": "f_counter"
       },
       "place_items": [
         {
@@ -2032,6 +2112,13 @@
           "y": 3,
           "signage": "LOCK-UP STORAGE — OFFICE CLOSED"
         }
+      ],
+      "place_graffiti": [
+        {
+          "x": 10,
+          "y": 8,
+          "text": "CLOSED FOR GOOD"
+        }
       ]
     }
   },
@@ -2049,19 +2136,19 @@
         "bbccccccccccccccccccccbb",
         "bbccccccccccccccccccccbb",
         "bbchhhhhhhhcchhhhhhhhcbb",
-        "bbchfeeeeehccheeeeefhcbb",
-        "bbchfeeeeehccheeeeefhcbb",
+        "bbchfjeeeehccheieeefhcbb",
+        "bbchfeeeeghccheeeeefhcbb",
         "bbcheeeeeeaccaeeeeeehcbb",
         "bbcheeeeeeaccaeeeeeehcbb",
         "bbchegeeeehccheeeegehcbb",
-        "bbcheeeeeehccheeeeeehcbb",
+        "bbcheeeeikhcchegeejkhcbb",
         "bbchhhhhhhhcchhhhhhhhcbb",
+        "bbchfeeeeehccheiekefhcbb",
         "bbchfeeeeehccheeeeefhcbb",
-        "bbchfeeeeehccheeeeefhcbb",
+        "bbchieeeeeaccaeeeeejhcbb",
         "bbcheeeeeeaccaeeeeeehcbb",
-        "bbcheeeeeeaccaeeeeeehcbb",
-        "bbchegeeeehccheeeegehcbb",
-        "bbcheeeeeehccheeeeeehcbb",
+        "bbchjgeeeghccheeeegehcbb",
+        "bbcheeeeekhccheeeegehcbb",
         "bbchhhhhhhhcchhhhhhhhcbb",
         "bbccccccccccccccccccccbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
@@ -2075,12 +2162,18 @@
         "e": "t_thconc_floor",
         "f": "t_thconc_floor",
         "g": "t_thconc_floor",
-        "h": "t_wall_wood"
+        "h": "t_wall_wood",
+        "i": "t_thconc_floor",
+        "j": "t_thconc_floor",
+        "k": "t_thconc_floor"
       },
       "furniture": {
         "d": "f_sign",
         "f": "f_cardboard_box",
-        "g": "f_rack"
+        "g": "f_rack",
+        "i": "f_workbench",
+        "j": "f_locker",
+        "k": "f_counter"
       },
       "place_items": [
         {
@@ -2205,7 +2298,8 @@
       "terrain": {
         "R": "t_metal_flat_roof",
         "a": "t_open_air"
-      }
+      },
+      "furniture": {}
     }
   }
 ]

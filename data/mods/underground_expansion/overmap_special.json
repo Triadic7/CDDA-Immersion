@@ -41,22 +41,23 @@
       "field"
     ],
     "city_distance": [
-      7,
-      45
+      0,
+      -1
     ],
     "city_sizes": [
-      1,
+      0,
       -1
     ],
     "occurrences": [
-      0,
-      1
+      55,
+      100
     ],
     "priority": -1,
     "flags": [
       "CLASSIC",
       "MAN_MADE",
-      "WILDERNESS"
+      "WILDERNESS",
+      "OVERMAP_UNIQUE"
     ]
   },
   {
@@ -103,22 +104,23 @@
       "forest_without_trail"
     ],
     "city_distance": [
-      8,
-      60
+      0,
+      -1
     ],
     "city_sizes": [
-      1,
+      0,
       -1
     ],
     "occurrences": [
-      0,
-      1
+      55,
+      100
     ],
     "priority": -1,
     "flags": [
       "CLASSIC",
       "MAN_MADE",
-      "WILDERNESS"
+      "WILDERNESS",
+      "OVERMAP_UNIQUE"
     ]
   },
   {
@@ -174,21 +176,22 @@
       "field"
     ],
     "city_distance": [
-      3,
-      30
+      0,
+      -1
     ],
     "city_sizes": [
-      1,
+      0,
       -1
     ],
     "occurrences": [
-      0,
-      1
+      55,
+      100
     ],
     "priority": -1,
     "flags": [
       "CLASSIC",
-      "MAN_MADE"
+      "MAN_MADE",
+      "OVERMAP_UNIQUE"
     ],
     "connections": [
       {
@@ -260,21 +263,22 @@
       "land"
     ],
     "city_distance": [
-      5,
-      40
+      0,
+      -1
     ],
     "city_sizes": [
-      1,
+      0,
       -1
     ],
     "occurrences": [
-      0,
-      1
+      55,
+      100
     ],
     "priority": -1,
     "flags": [
       "CLASSIC",
-      "MAN_MADE"
+      "MAN_MADE",
+      "OVERMAP_UNIQUE"
     ],
     "connections": [
       {
@@ -367,21 +371,22 @@
       "field"
     ],
     "city_distance": [
-      4,
-      30
+      0,
+      -1
     ],
     "city_sizes": [
-      1,
+      0,
       -1
     ],
     "occurrences": [
-      0,
-      1
+      55,
+      100
     ],
     "priority": -1,
     "flags": [
       "CLASSIC",
-      "MAN_MADE"
+      "MAN_MADE",
+      "OVERMAP_UNIQUE"
     ],
     "connections": [
       {
@@ -466,21 +471,22 @@
       "field"
     ],
     "city_distance": [
-      15,
-      70
+      0,
+      -1
     ],
     "city_sizes": [
-      1,
+      0,
       -1
     ],
     "occurrences": [
-      0,
-      1
+      55,
+      100
     ],
     "priority": -1,
     "flags": [
       "CLASSIC",
-      "MAN_MADE"
+      "MAN_MADE",
+      "OVERMAP_UNIQUE"
     ],
     "connections": [
       {
@@ -552,21 +558,22 @@
       "land"
     ],
     "city_distance": [
-      3,
-      20
+      0,
+      -1
     ],
     "city_sizes": [
-      1,
+      0,
       -1
     ],
     "occurrences": [
-      0,
-      1
+      55,
+      100
     ],
     "priority": -1,
     "flags": [
       "CLASSIC",
-      "MAN_MADE"
+      "MAN_MADE",
+      "OVERMAP_UNIQUE"
     ],
     "connections": [
       {
@@ -638,21 +645,22 @@
       "land"
     ],
     "city_distance": [
-      5,
-      35
+      0,
+      -1
     ],
     "city_sizes": [
-      1,
+      0,
       -1
     ],
     "occurrences": [
-      0,
-      1
+      55,
+      100
     ],
     "priority": -1,
     "flags": [
       "CLASSIC",
-      "MAN_MADE"
+      "MAN_MADE",
+      "OVERMAP_UNIQUE"
     ],
     "connections": [
       {
@@ -726,22 +734,23 @@
       "forest_without_trail"
     ],
     "city_distance": [
-      10,
-      60
+      0,
+      -1
     ],
     "city_sizes": [
-      1,
+      0,
       -1
     ],
     "occurrences": [
-      0,
-      1
+      55,
+      100
     ],
     "priority": -1,
     "flags": [
       "CLASSIC",
       "MAN_MADE",
-      "WILDERNESS"
+      "WILDERNESS",
+      "OVERMAP_UNIQUE"
     ]
   },
   {
@@ -797,21 +806,22 @@
       "field"
     ],
     "city_distance": [
-      5,
-      40
+      0,
+      -1
     ],
     "city_sizes": [
-      1,
+      0,
       -1
     ],
     "occurrences": [
-      0,
-      1
+      55,
+      100
     ],
     "priority": -1,
     "flags": [
       "CLASSIC",
-      "MAN_MADE"
+      "MAN_MADE",
+      "OVERMAP_UNIQUE"
     ],
     "connections": [
       {
