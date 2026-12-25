@@ -58,6 +58,18 @@
           "x": 9,
           "y": 8,
           "chance": 20
+        },
+        {
+          "item": "hardware",
+          "x": 12,
+          "y": 14,
+          "chance": 22
+        },
+        {
+          "item": "hardware",
+          "x": 11,
+          "y": 14,
+          "chance": 22
         }
       ],
       "place_signs": [
@@ -129,6 +141,18 @@
           "x": 9,
           "y": 8,
           "chance": 9
+        },
+        {
+          "item": "hardware",
+          "x": 13,
+          "y": 14,
+          "chance": 22
+        },
+        {
+          "item": "hardware",
+          "x": 14,
+          "y": 14,
+          "chance": 22
         }
       ],
       "place_signs": [
@@ -143,6 +167,37 @@
           "x": 15,
           "y": 10,
           "text": "NO ONE ANSWERED"
+        },
+        {
+          "x": 14,
+          "y": 15,
+          "text": "DO NOT FOLLOW THE NOISE"
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 11,
+          "y": 8,
+          "intensity": 2
+        },
+        {
+          "field": "fd_blood",
+          "x": 11,
+          "y": 9,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 11,
+          "y": 10,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 11,
+          "y": 11,
+          "intensity": 1
         }
       ]
     }
@@ -168,7 +223,7 @@
         "bbbbbbndddddddddddbbbbbb",
         "bbbbbbiedddcdddddnbbbbbb",
         "bbbbbbdddddddddddmbbbbbb",
-        "bbbbbbddddddiddmddbbbbbb",
+        "bbbbbbddddddiedmddbbbbbb",
         "bbbbbbkkkkkakkkkkkbbbbbb",
         "bbbbbbgddddddkdodjbbbbbb",
         "bbbbbbgddddddaddddbbbbbb",
@@ -225,6 +280,18 @@
           "x": 6,
           "y": 17,
           "chance": 20
+        },
+        {
+          "item": "hardware",
+          "x": 8,
+          "y": 9,
+          "chance": 22
+        },
+        {
+          "item": "hardware",
+          "x": 15,
+          "y": 9,
+          "chance": 22
         }
       ],
       "place_toilets": [
@@ -256,7 +323,7 @@
         "bbbbbbnddddddnddddbbbbbb",
         "bbbbbbiedddcdddddmbbbbbb",
         "bbbbbbmddddddddddibbbbbb",
-        "bbbbbbddddddddddddbbbbbb",
+        "bbbbbbdddddddddddebbbbbb",
         "bbbbbbkkkkkakkkkkkbbbbbb",
         "bbbbbbdddgdddkdddjbbbbbb",
         "bbbbbbgddddddaddddbbbbbb",
@@ -313,6 +380,18 @@
           "x": 6,
           "y": 17,
           "chance": 9
+        },
+        {
+          "item": "hardware",
+          "x": 6,
+          "y": 18,
+          "chance": 22
+        },
+        {
+          "item": "hardware",
+          "x": 13,
+          "y": 9,
+          "chance": 22
         }
       ],
       "place_toilets": [
@@ -377,7 +456,7 @@
         "eeeeeeeeeeeefeeeeeeeeeee",
         "eeeeeeeeeeeefeeeeeeeeeee",
         "eeeeeeeehhhhdhhhheeeeeee",
-        "eeeeeeeehbaaaaacheeeeeee",
+        "eeeeeeeehbaaaakcheeeeeee",
         "eeeeeeeehaaaaaaaheeeeeee",
         "eeeeeeeehaaaaaaaheeeeeee",
         "eeeeeeeehaagaaaaheeeeeee",
@@ -403,13 +482,15 @@
         "g": "t_stairs_down",
         "h": "t_wall_wood",
         "i": "t_dirtfloor",
-        "j": "t_dirtfloor"
+        "j": "t_dirtfloor",
+        "k": "t_dirtfloor"
       },
       "furniture": {
         "b": "f_rack",
         "c": "f_table",
         "i": "f_bunkbed",
-        "j": "f_locker"
+        "j": "f_locker",
+        "k": "f_chair"
       },
       "place_items": [
         {
@@ -417,6 +498,18 @@
           "x": 9,
           "y": 9,
           "chance": 15
+        },
+        {
+          "item": "bed",
+          "x": 15,
+          "y": 14,
+          "chance": 22
+        },
+        {
+          "item": "hardware",
+          "x": 11,
+          "y": 14,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -445,7 +538,7 @@
         "eeeeeeeeeeeefeeeeeeeeeee",
         "eeeeeeeehhhhdhhhheeeeeee",
         "eeeeeeeehbjaaaacheeeeeee",
-        "eeeeeeeehaaaaaaaheeeeeee",
+        "eeeeeeeehaaaaaakheeeeeee",
         "eeeeeeeehaaaaaaaheeeeeee",
         "eeeeeeeehaagaaaaheeeeeee",
         "eeeeeeeehaaaaaaaheeeeeee",
@@ -470,13 +563,15 @@
         "g": "t_stairs_down",
         "h": "t_wall_wood",
         "i": "t_dirtfloor",
-        "j": "t_dirtfloor"
+        "j": "t_dirtfloor",
+        "k": "t_dirtfloor"
       },
       "furniture": {
         "b": "f_rack",
         "c": "f_table",
         "i": "f_bunkbed",
-        "j": "f_locker"
+        "j": "f_locker",
+        "k": "f_chair"
       },
       "place_items": [
         {
@@ -484,6 +579,51 @@
           "x": 9,
           "y": 9,
           "chance": 7
+        },
+        {
+          "item": "bed",
+          "x": 13,
+          "y": 14,
+          "chance": 22
+        },
+        {
+          "item": "hardware",
+          "x": 10,
+          "y": 14,
+          "chance": 22
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 12,
+          "y": 9,
+          "intensity": 2
+        },
+        {
+          "field": "fd_blood",
+          "x": 12,
+          "y": 10,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 12,
+          "y": 11,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 12,
+          "y": 12,
+          "intensity": 1
+        }
+      ],
+      "place_graffiti": [
+        {
+          "x": 15,
+          "y": 15,
+          "text": "THE AIR IS BAD"
         }
       ]
     }
@@ -502,7 +642,7 @@
         "bbbbbbbbbbbbbbbbbbbbbbbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
-        "bbbbbbbhcfchbccdccbbbbbb",
+        "bbbbbbbhcfkhbccdccbbbbbb",
         "bbbbbbbeccccbjcccdbbbbbb",
         "bbbbbbbcccccbiccccbbbbbb",
         "bbbbbbbeccccaccccdbbbbbb",
@@ -530,7 +670,8 @@
         "g": "t_stairs_up",
         "h": "t_rock_floor",
         "i": "t_rock_floor",
-        "j": "t_rock_floor"
+        "j": "t_rock_floor",
+        "k": "t_rock_floor"
       },
       "furniture": {
         "d": "f_crate_o",
@@ -538,7 +679,8 @@
         "f": "f_table",
         "h": "f_bunkbed",
         "i": "f_locker",
-        "j": "f_rack"
+        "j": "f_rack",
+        "k": "f_chair"
       },
       "place_items": [
         {
@@ -594,6 +736,18 @@
           "x": 15,
           "y": 17,
           "chance": 18
+        },
+        {
+          "item": "bed",
+          "x": 7,
+          "y": 7,
+          "chance": 22
+        },
+        {
+          "item": "hardware",
+          "x": 17,
+          "y": 17,
+          "chance": 22
         }
       ]
     }
@@ -612,7 +766,7 @@
         "bbbbbbbbbbbbbbbbbbbbbbbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
-        "bbbbbbbccfccbccjcibbbbbb",
+        "bbbbbbbccfkcbccjcibbbbbb",
         "bbbbbbbeccccbjcccdbbbbbb",
         "bbbbbbbccccibcccccbbbbbb",
         "bbbbbbbeccccaccccdbbbbbb",
@@ -640,7 +794,8 @@
         "g": "t_stairs_up",
         "h": "t_rock_floor",
         "i": "t_rock_floor",
-        "j": "t_rock_floor"
+        "j": "t_rock_floor",
+        "k": "t_rock_floor"
       },
       "furniture": {
         "d": "f_crate_o",
@@ -648,7 +803,8 @@
         "f": "f_table",
         "h": "f_bunkbed",
         "i": "f_locker",
-        "j": "f_rack"
+        "j": "f_rack",
+        "k": "f_chair"
       },
       "place_items": [
         {
@@ -704,6 +860,18 @@
           "x": 15,
           "y": 17,
           "chance": 8
+        },
+        {
+          "item": "hardware",
+          "x": 11,
+          "y": 9,
+          "chance": 22
+        },
+        {
+          "item": "hardware",
+          "x": 7,
+          "y": 13,
+          "chance": 22
         }
       ]
     }
@@ -760,7 +928,7 @@
         "bbbbbbbbbbbibbbbbbbbbbbb",
         "bbbbbklkkkkakkkkklkbbbbb",
         "bbbbbkgdddmdmddodekbbbbb",
-        "bbbbbkfddddddddddnkbbbbb",
+        "bbbbbkfddddddddfdnkbbbbb",
         "bbbbbkmddddddddddfkbbbbb",
         "bbbbbkmdddddddddddkbbbbb",
         "bbbbbkdddddddddddnkbbbbb",
@@ -768,7 +936,7 @@
         "bbbbbknddddjddddddkbbbbb",
         "bbbbbkddddddddddddkbbbbb",
         "bbbbbkmddddddddddfkbbbbb",
-        "bbbbbkdddodnndddddkbbbbb",
+        "bbbbbkddfodnndddddkbbbbb",
         "bbbbbkkkkkkkkkkkkkkbbbbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
@@ -817,6 +985,18 @@
           "x": 17,
           "y": 11,
           "chance": 15
+        },
+        {
+          "item": "bed",
+          "x": 6,
+          "y": 8,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 6,
+          "y": 9,
+          "chance": 22
         }
       ],
       "place_signs": [
@@ -849,9 +1029,9 @@
         "bbbbbbbbbbbibbbbbbbbbbbb",
         "bbbbbkmkkkkakkkkklkbbbbb",
         "bbbbbkgddondpdddoekbbbbb",
-        "bbbbbkfdddddddddddkbbbbb",
+        "bbbbbkfdddddfdddddkbbbbb",
         "bbbbbkddddddddddddkbbbbb",
-        "bbbbbkdddddddddddpkbbbbb",
+        "bbbbbkddddddddddfpkbbbbb",
         "bbbbbkdddddddddddnkbbbbb",
         "bbbbbkdddddddddddhkbbbbb",
         "bbbbbkdddddjdddddokbbbbb",
@@ -907,6 +1087,18 @@
           "x": 17,
           "y": 11,
           "chance": 7
+        },
+        {
+          "item": "bed",
+          "x": 10,
+          "y": 6,
+          "chance": 22
+        },
+        {
+          "item": "hardware",
+          "x": 9,
+          "y": 6,
+          "chance": 22
         }
       ],
       "place_signs": [
@@ -935,10 +1127,10 @@
         "ccceeoeeeeeeeeeeneeeeccc",
         "cccmmmmmmmmbmmmmmmmmmccc",
         "cccjkeeeeegeeeepeegeeccc",
-        "cccieeeeeeeeeeeeekfeeccc",
+        "cccifeeeeeeeeeeeekfeeccc",
         "ccceeeeeeeeeeeeeeeeeeccc",
         "cccieeeeeeedeeeeeeeeeccc",
-        "cccpeeeeeeeeeeeeegeeeccc",
+        "cccpeeeeeeeeefeeegeeeccc",
         "ccceeeeeeeeejkqeefqggccc",
         "cccmmmmmmmmbmmmmmmmmmccc",
         "ccceeeeeeemeeeeieeieeccc",
@@ -1013,6 +1205,18 @@
           "x": 20,
           "y": 19,
           "chance": 25
+        },
+        {
+          "item": "kitchen",
+          "x": 14,
+          "y": 14,
+          "chance": 22
+        },
+        {
+          "item": "hardware",
+          "x": 3,
+          "y": 4,
+          "chance": 22
         }
       ],
       "place_toilets": [
@@ -1048,7 +1252,7 @@
         "ccceheeheeeeeeheeheeeccc",
         "ccceeeeeeeeeenoeeeneeccc",
         "cccmmmmmmmmbmmmmmmmmmccc",
-        "ccceeekeeqeeepeeekpgeccc",
+        "ccceeekfeqeeepeefkpgeccc",
         "cccieeeeeeeeeeeeekfeeccc",
         "ccceeeeeeeeeeeeeeeeeeccc",
         "cccieeeeeeedeeeeeeeeeccc",
@@ -1127,6 +1331,18 @@
           "x": 20,
           "y": 19,
           "chance": 11
+        },
+        {
+          "item": "cannedfood",
+          "x": 13,
+          "y": 9,
+          "chance": 22
+        },
+        {
+          "item": "hardware",
+          "x": 15,
+          "y": 19,
+          "chance": 22
         }
       ],
       "place_toilets": [
@@ -1142,6 +1358,39 @@
           "y": 9,
           "chance": 15,
           "density": 0.1
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 11,
+          "y": 7,
+          "intensity": 2
+        },
+        {
+          "field": "fd_blood",
+          "x": 11,
+          "y": 6,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 11,
+          "y": 5,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 11,
+          "y": 4,
+          "intensity": 1
+        }
+      ],
+      "place_graffiti": [
+        {
+          "x": 20,
+          "y": 8,
+          "text": "THE AIR IS BAD"
         }
       ]
     }
@@ -1197,12 +1446,12 @@
         "bbbbbbcbbbbdbbbbbbbbbbbb",
         "bbbbbbbbbbbdbbbbbbbbbbbb",
         "bbbbbbijiiiaiiiijibbbbbb",
-        "bbbbbbihfgkfffgfgibbbbbb",
+        "bbbbbbihngkfffgfgibbbbbb",
         "bbbbbbifffffffffmibbbbbb",
         "bbbbbbifffffffffmibbbbbb",
         "bbbbbbifffffffffgibbbbbb",
         "bbbbbbifffffffffhibbbbbb",
-        "bbbbbbihfffffffffibbbbbb",
+        "bbbbbbihnffffffffibbbbbb",
         "bbbbbbifffefffffhibbbbbb",
         "bbbbbbifffffffffkibbbbbb",
         "bbbbbbiffffffffffibbbbbb",
@@ -1229,7 +1478,8 @@
         "j": "t_window_domestic",
         "k": "t_thconc_floor",
         "l": "t_thconc_floor",
-        "m": "t_thconc_floor"
+        "m": "t_thconc_floor",
+        "n": "t_thconc_floor"
       },
       "furniture": {
         "c": "f_sign",
@@ -1237,7 +1487,8 @@
         "h": "f_workbench",
         "k": "f_locker",
         "l": "f_counter",
-        "m": "f_crate_o"
+        "m": "f_crate_o",
+        "n": "f_chair"
       },
       "place_items": [
         {
@@ -1251,6 +1502,18 @@
           "x": 16,
           "y": 9,
           "chance": 15
+        },
+        {
+          "item": "hardware",
+          "x": 16,
+          "y": 13,
+          "chance": 22
+        },
+        {
+          "item": "tools_toolbox",
+          "x": 7,
+          "y": 6,
+          "chance": 22
         }
       ],
       "place_signs": [
@@ -1283,7 +1546,7 @@
         "bbbbbbiffffffffffibbbbbb",
         "bbbbbbihffeffffflibbbbbb",
         "bbbbbbilfffffffffibbbbbb",
-        "bbbbbbiffffffffffibbbbbb",
+        "bbbbbbiofffffffofibbbbbb",
         "bbbbbbihffhfffnhgibbbbbb",
         "bbbbbbiiiiiiiiiiiibbbbbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
@@ -1308,7 +1571,8 @@
         "k": "t_window_frame",
         "l": "t_thconc_floor",
         "m": "t_thconc_floor",
-        "n": "t_thconc_floor"
+        "n": "t_thconc_floor",
+        "o": "t_thconc_floor"
       },
       "furniture": {
         "c": "f_sign",
@@ -1316,7 +1580,8 @@
         "h": "f_workbench",
         "l": "f_locker",
         "m": "f_counter",
-        "n": "f_crate_o"
+        "n": "f_crate_o",
+        "o": "f_chair"
       },
       "place_items": [
         {
@@ -1330,6 +1595,18 @@
           "x": 16,
           "y": 9,
           "chance": 7
+        },
+        {
+          "item": "tools_toolbox",
+          "x": 10,
+          "y": 15,
+          "chance": 22
+        },
+        {
+          "item": "hardware",
+          "x": 7,
+          "y": 10,
+          "chance": 22
         }
       ],
       "place_signs": [
@@ -1361,8 +1638,8 @@
         "bbbbbbbbbbbbbbbbbbbbbbbb",
         "bbbbglegfgeeeeeeeeeebbbb",
         "bbbbeeeeeeehcccccccebbbb",
-        "bbbbeeeeeeeecccccccebbbb",
-        "bbbbheeeeeehccccccckbbbb",
+        "bbbbeeeeeeemcccccccebbbb",
+        "bbbbhmeeeeehccccccckbbbb",
         "bbbbeeeeeeeeccccccchbbbb",
         "bbbbeeeeeeeekeeeeeeebbbb",
         "bbbbiiiiiiaiiiiiaiiibbbb",
@@ -1392,14 +1669,16 @@
         "i": "t_wall",
         "j": "t_door_c",
         "k": "t_thconc_floor",
-        "l": "t_thconc_floor"
+        "l": "t_thconc_floor",
+        "m": "t_thconc_floor"
       },
       "furniture": {
         "f": "f_counter",
         "g": "f_rack",
         "h": "f_workbench",
         "k": "f_locker",
-        "l": "f_crate_o"
+        "l": "f_crate_o",
+        "m": "f_chair"
       },
       "place_items": [
         {
@@ -1431,6 +1710,18 @@
           "x": 19,
           "y": 12,
           "chance": 15
+        },
+        {
+          "item": "hardware",
+          "x": 5,
+          "y": 4,
+          "chance": 22
+        },
+        {
+          "item": "tools_toolbox",
+          "x": 17,
+          "y": 18,
+          "chance": 22
         }
       ],
       "place_monsters": [
@@ -1462,7 +1753,7 @@
         "bbbbbbbbbbbbbbbbbbbbbbbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
-        "bbbbggegheeeeeheeeeebbbb",
+        "bbbbggegheeeemheeeeebbbb",
         "bbbbkeeeeeeecccccccebbbb",
         "bbbbeeeeeeeecccccccebbbb",
         "bbbbheeeeeefcccccccebbbb",
@@ -1473,7 +1764,7 @@
         "bbbbeeeeeedeeeeeeeefbbbb",
         "bbbbeeeleeeleeeeheeebbbb",
         "bbbbgeiiijiicccccccebbbb",
-        "bbbbeeigeeliccccccchbbbb",
+        "bbbbmeigeeliccccccchbbbb",
         "bbbbheigeegicccccccfbbbb",
         "bbbbgeikeekiccccccckbbbb",
         "bbbbeeiijiiieeeeeeeebbbb",
@@ -1495,14 +1786,16 @@
         "i": "t_wall",
         "j": "t_door_c",
         "k": "t_thconc_floor",
-        "l": "t_thconc_floor"
+        "l": "t_thconc_floor",
+        "m": "t_thconc_floor"
       },
       "furniture": {
         "f": "f_counter",
         "g": "f_rack",
         "h": "f_workbench",
         "k": "f_crate_o",
-        "l": "f_locker"
+        "l": "f_locker",
+        "m": "f_chair"
       },
       "place_items": [
         {
@@ -1534,6 +1827,18 @@
           "x": 19,
           "y": 12,
           "chance": 7
+        },
+        {
+          "item": "hardware",
+          "x": 7,
+          "y": 15,
+          "chance": 22
+        },
+        {
+          "item": "hardware",
+          "x": 7,
+          "y": 4,
+          "chance": 22
         }
       ],
       "place_monsters": [
@@ -1550,6 +1855,31 @@
           "x": 7,
           "y": 18,
           "text": "AIR IS BAD BELOW"
+        },
+        {
+          "x": 11,
+          "y": 16,
+          "text": "DO NOT FOLLOW THE NOISE"
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 9,
+          "y": 15,
+          "intensity": 2
+        },
+        {
+          "field": "fd_blood",
+          "x": 9,
+          "y": 16,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 9,
+          "y": 17,
+          "intensity": 1
         }
       ]
     }
@@ -1607,7 +1937,7 @@
         "bbbbbbbbbbbdbbbbbbbbbbbb",
         "bbbbbbbjkjjajjjkjbbbbbbb",
         "bbbbbbbjhllfiffijbbbbbbb",
-        "bbbbbbbjgfffffffjbbbbbbb",
+        "bbbbbbbjgggfffffjbbbbbbb",
         "bbbbbbbjffffffffjbbbbbbb",
         "bbbbbbbjffffffffjbbbbbbb",
         "bbbbbbbjfffffffijbbbbbbb",
@@ -1663,6 +1993,18 @@
           "x": 15,
           "y": 7,
           "chance": 15
+        },
+        {
+          "item": "hardware",
+          "x": 12,
+          "y": 7,
+          "chance": 22
+        },
+        {
+          "item": "tools_toolbox",
+          "x": 15,
+          "y": 14,
+          "chance": 22
         }
       ],
       "place_signs": [
@@ -1691,8 +2033,8 @@
         "bbbbbbbjhffffffijbbbbbbb",
         "bbbbbbbjgffffffijbbbbbbb",
         "bbbbbbbjfffffffmjbbbbbbb",
-        "bbbbbbbjofffffffjbbbbbbb",
-        "bbbbbbbjmffffffpjbbbbbbb",
+        "bbbbbbbjoffffffgjbbbbbbb",
+        "bbbbbbbjmgfffffpjbbbbbbb",
         "bbbbbbbjfffeffffjbbbbbbb",
         "bbbbbbbjffffffffjbbbbbbb",
         "bbbbbbbjffffffffjbbbbbbb",
@@ -1746,6 +2088,18 @@
           "x": 15,
           "y": 7,
           "chance": 7
+        },
+        {
+          "item": "tools_toolbox",
+          "x": 8,
+          "y": 11,
+          "chance": 22
+        },
+        {
+          "item": "hardware",
+          "x": 14,
+          "y": 15,
+          "chance": 22
         }
       ],
       "place_signs": [
@@ -1760,6 +2114,37 @@
           "x": 13,
           "y": 6,
           "text": "AIR IS BAD BELOW"
+        },
+        {
+          "x": 7,
+          "y": 9,
+          "text": "THE AIR IS BAD"
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 11,
+          "y": 7,
+          "intensity": 2
+        },
+        {
+          "field": "fd_blood",
+          "x": 11,
+          "y": 8,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 11,
+          "y": 9,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 11,
+          "y": 10,
+          "intensity": 1
         }
       ]
     }
@@ -1782,10 +2167,10 @@
         "bbbbbeddddddddddfedddddb",
         "bbbbbddhdddddddddddddddb",
         "bbbbbgggggagggggagggfddd",
-        "bbbbbfddddddfddddddedddd",
+        "bbbbbfkdddddfddddddedddd",
         "bbbbbddddddcdddddddddddd",
         "bbbbbdddddddddddddddddjb",
-        "bbbbbfdddddddddddddddddb",
+        "bbbbbfdddddkdddddddddddb",
         "bbbbbddddjefdeiddiddhedb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
@@ -1806,14 +2191,16 @@
         "g": "t_wall",
         "h": "t_thconc_floor",
         "i": "t_thconc_floor",
-        "j": "t_thconc_floor"
+        "j": "t_thconc_floor",
+        "k": "t_thconc_floor"
       },
       "furniture": {
         "e": "f_rack",
         "f": "f_workbench",
         "h": "f_locker",
         "i": "f_counter",
-        "j": "f_crate_o"
+        "j": "f_crate_o",
+        "k": "f_chair"
       },
       "place_items": [
         {
@@ -1839,6 +2226,18 @@
           "x": 10,
           "y": 15,
           "chance": 15
+        },
+        {
+          "item": "hardware",
+          "x": 7,
+          "y": 9,
+          "chance": 22
+        },
+        {
+          "item": "tools_toolbox",
+          "x": 12,
+          "y": 11,
+          "chance": 22
         }
       ],
       "place_monsters": [
@@ -1875,12 +2274,12 @@
         "bbbbbbbbbbbbbbbbbbbbbbbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
         "bbbbbeefidddfddddedddddb",
-        "bbbbbddddddddddddhdfdddb",
+        "bbbbbddddddddddddhkfdddb",
         "bbbbbgggggagggggagggdddd",
         "bbbbbdddddddfddddddddddd",
         "bbbbbddddddcdddddddddddd",
         "bbbbbddddddddddddddddddb",
-        "bbbbbfddddddddddddddddeb",
+        "bbbbbfddkdddddddddddddeb",
         "bbbbbdddfjeiedddddjdhddb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
@@ -1901,14 +2300,16 @@
         "g": "t_wall",
         "h": "t_thconc_floor",
         "i": "t_thconc_floor",
-        "j": "t_thconc_floor"
+        "j": "t_thconc_floor",
+        "k": "t_thconc_floor"
       },
       "furniture": {
         "e": "f_rack",
         "f": "f_workbench",
         "h": "f_locker",
         "i": "f_counter",
-        "j": "f_crate_o"
+        "j": "f_crate_o",
+        "k": "f_chair"
       },
       "place_items": [
         {
@@ -1934,6 +2335,18 @@
           "x": 10,
           "y": 15,
           "chance": 7
+        },
+        {
+          "item": "tools_toolbox",
+          "x": 12,
+          "y": 11,
+          "chance": 22
+        },
+        {
+          "item": "hardware",
+          "x": 12,
+          "y": 15,
+          "chance": 22
         }
       ],
       "place_monsters": [
@@ -1967,10 +2380,10 @@
         "ddhfdjhddddddcddddddeccc",
         "dghfdfhddddddbdddddddccc",
         "ddhidihgdddddcddddjddccc",
-        "cdhdddhfddddgcccaccccccc",
+        "cdhdddhfdddkgcccaccccccc",
         "cdhahhhddddddcddddgddccc",
         "cddddedddddddcdeddddfccc",
-        "cddjdddgdddfjcdddddddccc",
+        "cddjdddgkddfjcdddddddccc",
         "cccccccccccccccccccccccc",
         "cccccccccccccccccccccccc",
         "cccccccccccccccccccccccc",
@@ -1989,14 +2402,16 @@
         "g": "t_thconc_floor",
         "h": "t_wall",
         "i": "t_thconc_floor",
-        "j": "t_thconc_floor"
+        "j": "t_thconc_floor",
+        "k": "t_thconc_floor"
       },
       "furniture": {
         "e": "f_counter",
         "f": "f_rack",
         "g": "f_workbench",
         "i": "f_crate_o",
-        "j": "f_locker"
+        "j": "f_locker",
+        "k": "f_chair"
       },
       "place_items": [
         {
@@ -2028,6 +2443,18 @@
           "x": 15,
           "y": 15,
           "chance": 15
+        },
+        {
+          "item": "tools_toolbox",
+          "x": 7,
+          "y": 16,
+          "chance": 22
+        },
+        {
+          "item": "hardware",
+          "x": 18,
+          "y": 12,
+          "chance": 22
         }
       ],
       "place_monsters": [
@@ -2063,13 +2490,13 @@
         "cccccccccccccccccccccccc",
         "cccccccccccccccccccccccc",
         "cccccccccccccccccccccccc",
-        "cdfddddigdddgcddiedgfccc",
+        "cdfddddigkddgcddiedgfccc",
         "cdhhhhahhhgddcdddddddccc",
         "ddhgddddjhdddcdddddddccc",
         "dfhfdddddhgddbdddddddccc",
         "ddhidddddhdddcfddddddccc",
         "cdhedddddhdddcccaccccccc",
-        "cdhgdddddhdddcdddddddccc",
+        "cdhgkddddhdddcdddddddccc",
         "cdhhhahhhhddecgeddddfccc",
         "cdddddddddddjcdddddddccc",
         "cccccccccccccccccccccccc",
@@ -2090,14 +2517,16 @@
         "g": "t_thconc_floor",
         "h": "t_wall",
         "i": "t_thconc_floor",
-        "j": "t_thconc_floor"
+        "j": "t_thconc_floor",
+        "k": "t_thconc_floor"
       },
       "furniture": {
         "e": "f_counter",
         "f": "f_rack",
         "g": "f_workbench",
         "i": "f_locker",
-        "j": "f_crate_o"
+        "j": "f_crate_o",
+        "k": "f_chair"
       },
       "place_items": [
         {
@@ -2129,6 +2558,18 @@
           "x": 15,
           "y": 15,
           "chance": 7
+        },
+        {
+          "item": "hardware",
+          "x": 14,
+          "y": 12,
+          "chance": 22
+        },
+        {
+          "item": "tools_toolbox",
+          "x": 14,
+          "y": 15,
+          "chance": 22
         }
       ],
       "place_monsters": [
@@ -2272,6 +2713,18 @@
           "x": 17,
           "y": 14,
           "chance": 20
+        },
+        {
+          "item": "hardware",
+          "x": 13,
+          "y": 14,
+          "chance": 22
+        },
+        {
+          "item": "tools_toolbox",
+          "x": 7,
+          "y": 7,
+          "chance": 22
         }
       ],
       "place_signs": [
@@ -2305,7 +2758,7 @@
         "fffffffffffhffffffffffff",
         "fffffjljjjjajjjjjkjfffff",
         "fffffjdbbebbbsbbeejfffff",
-        "fffffjbbbbbbbmmammjfffff",
+        "fffffjbbbtbbbmmammjfffff",
         "fffffjebbbbbsmonqmjfffff",
         "fffffjbbbbbbdmonomjfffff",
         "fffffjbbbbbbbmpnpmjfffff",
@@ -2341,7 +2794,8 @@
         "p": "t_thconc_floor",
         "q": "t_thconc_floor",
         "r": "t_floor",
-        "s": "t_floor"
+        "s": "t_floor",
+        "t": "t_floor"
       },
       "furniture": {
         "c": "f_locker",
@@ -2352,7 +2806,8 @@
         "p": "f_crate_o",
         "q": "f_locker",
         "r": "f_counter",
-        "s": "f_crate_o"
+        "s": "f_crate_o",
+        "t": "f_chair"
       },
       "place_items": [
         {
@@ -2372,6 +2827,18 @@
           "x": 17,
           "y": 14,
           "chance": 9
+        },
+        {
+          "item": "hardware",
+          "x": 14,
+          "y": 10,
+          "chance": 22
+        },
+        {
+          "item": "tools_toolbox",
+          "x": 9,
+          "y": 7,
+          "chance": 22
         }
       ],
       "place_signs": [
@@ -2414,7 +2881,7 @@
         "aaaaaacbbbbbbbbbbbaaaaaa",
         "aaaaaadbbbbbbbbebbaaaaaa",
         "aaaaaagbbbbbbbbbbcaaaaaa",
-        "aaaaaabbijbbgbbbbbaaaaaa",
+        "aaaaaakbijbbgkbbbbaaaaaa",
         "aaaaaaaaaaaaaaaaaaaaaaaa",
         "aaaaaaaaaaaaaaaaaaaaaaaa",
         "aaaaaaaaaaaaaaaaaaaaaaaa",
@@ -2432,7 +2899,8 @@
         "g": "t_rock_floor",
         "h": "t_rock_floor",
         "i": "t_rock_floor",
-        "j": "t_rock_floor"
+        "j": "t_rock_floor",
+        "k": "t_rock_floor"
       },
       "furniture": {
         "c": "f_crate_o",
@@ -2440,7 +2908,8 @@
         "g": "f_workbench",
         "h": "f_rack",
         "i": "f_locker",
-        "j": "f_counter"
+        "j": "f_counter",
+        "k": "f_chair"
       },
       "place_items": [
         {
@@ -2460,6 +2929,18 @@
           "x": 17,
           "y": 16,
           "chance": 15
+        },
+        {
+          "item": "tools_toolbox",
+          "x": 12,
+          "y": 17,
+          "chance": 22
+        },
+        {
+          "item": "hardware",
+          "x": 8,
+          "y": 17,
+          "chance": 22
         }
       ],
       "place_monsters": [
@@ -2491,9 +2972,9 @@
         "aaaaaaiaagbhaaaabjaaaaaa",
         "aaaaaabaagbbaaaabbaaaaaa",
         "aaaaaabbbbbbgbhbbbaaaaaa",
-        "aaaaaabbbbbbbbbbbbaaaaaa",
+        "aaaaaabbbbbbkbbbbbaaaaaa",
         "aaaaaabbbbbfbbbbbbaaaaaa",
-        "aaaaaabbbbbbbbbbbgaaaaaa",
+        "aaaaaabbbbbbbbbbkgaaaaaa",
         "aaaaaabbbbbbbbbbbbaaaaaa",
         "aaaaaadbbbbbbbbebiaaaaaa",
         "aaaaaabbbbbbbbbbbcaaaaaa",
@@ -2515,7 +2996,8 @@
         "g": "t_rock_floor",
         "h": "t_rock_floor",
         "i": "t_rock_floor",
-        "j": "t_rock_floor"
+        "j": "t_rock_floor",
+        "k": "t_rock_floor"
       },
       "furniture": {
         "c": "f_crate_o",
@@ -2523,7 +3005,8 @@
         "g": "f_workbench",
         "h": "f_rack",
         "i": "f_locker",
-        "j": "f_counter"
+        "j": "f_counter",
+        "k": "f_chair"
       },
       "place_items": [
         {
@@ -2543,6 +3026,18 @@
           "x": 17,
           "y": 16,
           "chance": 7
+        },
+        {
+          "item": "tools_toolbox",
+          "x": 9,
+          "y": 9,
+          "chance": 22
+        },
+        {
+          "item": "tools_toolbox",
+          "x": 9,
+          "y": 8,
+          "chance": 22
         }
       ],
       "place_monsters": [
@@ -2568,7 +3063,7 @@
         "aaaaaaaaaaaaaaaaaaaaaaaa",
         "aaaaaaaaaaaaaaaaaaaaaaaa",
         "aaaaaaaaaaaaaaaaaaaaaaaa",
-        "aaaacbbbbbbbbbbbcfbbaaaa",
+        "aaaacbbbbbbbbbbbcfjbaaaa",
         "aaaabbaaaaaaaaaaaaabaaaa",
         "aaaabfaaaaaaaaaaaaabaaaa",
         "aaaabbaaaaaaaaaaaaabaaaa",
@@ -2583,7 +3078,7 @@
         "aaaabbbbaaaaahbbbbbhaaaa",
         "aaaabbbbaaaaabbbbbbbaaaa",
         "aaaabbbbaaaaaibbbbbcaaaa",
-        "aaaabbbbbbbbgbbfbbbbaaaa",
+        "aaaabbbbbbbbgbbfjbbbaaaa",
         "aaaaaaaaaaaaaaaaaaaaaaaa",
         "aaaaaaaaaaaaaaaaaaaaaaaa",
         "aaaaaaaaaaaaaaaaaaaaaaaa"
@@ -2597,7 +3092,8 @@
         "f": "t_rock_floor",
         "g": "t_rock_floor",
         "h": "t_rock_floor",
-        "i": "t_rock_floor"
+        "i": "t_rock_floor",
+        "j": "t_rock_floor"
       },
       "furniture": {
         "c": "f_crate_o",
@@ -2605,7 +3101,8 @@
         "f": "f_workbench",
         "g": "f_rack",
         "h": "f_locker",
-        "i": "f_counter"
+        "i": "f_counter",
+        "j": "f_chair"
       },
       "place_items": [
         {
@@ -2625,6 +3122,18 @@
           "x": 19,
           "y": 19,
           "chance": 20
+        },
+        {
+          "item": "hardware",
+          "x": 8,
+          "y": 16,
+          "chance": 22
+        },
+        {
+          "item": "tools_toolbox",
+          "x": 15,
+          "y": 20,
+          "chance": 22
         }
       ],
       "place_monsters": [
@@ -2650,7 +3159,7 @@
         "aaaaaaaaaaaaaaaaaaaaaaaa",
         "aaaaaaaaaaaaaaaaaaaaaaaa",
         "aaaaaaaaaaaaaaaaaaaaaaaa",
-        "aaaacbbbbbbbffbbbbbbaaaa",
+        "aaaacbbbbbbbffjbbbbbaaaa",
         "aaaaibaaaaaaaaaaaaabaaaa",
         "aaaabbaaaaaaaaaaaaabaaaa",
         "aaaabbaaaaaaaaaaaaabaaaa",
@@ -2660,7 +3169,7 @@
         "aaaabbbbgbbbbbbbbbbbaaaa",
         "aaaabbbbbbbbbbbbbbbbaaaa",
         "aaaadbbbbbbbbbbbbbbbaaaa",
-        "aaaabbbbbbbbbbbebbbbaaaa",
+        "aaaabbbbbjbbbbbebbbbaaaa",
         "aaaabbbbbfbbbbbbbbbbaaaa",
         "aaaabbbbaaaaabbbbbbcaaaa",
         "aaaabbbbaaaaabbbbbbbaaaa",
@@ -2679,7 +3188,8 @@
         "f": "t_rock_floor",
         "g": "t_rock_floor",
         "h": "t_rock_floor",
-        "i": "t_rock_floor"
+        "i": "t_rock_floor",
+        "j": "t_rock_floor"
       },
       "furniture": {
         "c": "f_crate_o",
@@ -2687,7 +3197,8 @@
         "f": "f_workbench",
         "g": "f_rack",
         "h": "f_locker",
-        "i": "f_counter"
+        "i": "f_counter",
+        "j": "f_chair"
       },
       "place_items": [
         {
@@ -2707,6 +3218,18 @@
           "x": 19,
           "y": 19,
           "chance": 9
+        },
+        {
+          "item": "tools_toolbox",
+          "x": 4,
+          "y": 19,
+          "chance": 22
+        },
+        {
+          "item": "hardware",
+          "x": 5,
+          "y": 9,
+          "chance": 22
         }
       ],
       "place_monsters": [
@@ -2771,7 +3294,7 @@
         "gggggggggggigggggggggggg",
         "gggggklkkkkakkkkklkggggg",
         "gggggkeebebbbbdbbckggggg",
-        "gggggkdbbbbbbbbbbbkggggg",
+        "gggggkddbbbbbbbbbbkggggg",
         "gggggkebbbbbbbbbbbkggggg",
         "gggggkdbbbbbbbbbbbkggggg",
         "gggggkbbbbbbbbbfdbkggggg",
@@ -2829,6 +3352,18 @@
           "x": 17,
           "y": 14,
           "chance": 15
+        },
+        {
+          "item": "SUS_office_filing_cabinet",
+          "x": 15,
+          "y": 9,
+          "chance": 22
+        },
+        {
+          "item": "SUS_office_desk",
+          "x": 15,
+          "y": 12,
+          "chance": 22
         }
       ],
       "place_signs": [
@@ -2870,7 +3405,7 @@
         "gggggkbbbbbbkkakkkkggggg",
         "gggggkcbbbbbbbbcbfkggggg",
         "gggggkbbbbbbbbbbbbkggggg",
-        "gggggkdebebebbbbfdkggggg",
+        "gggggkdedebebbbbfdkggggg",
         "gggggkkkkkkkkkkkkkkggggg",
         "gggggggggggggggggggggggg",
         "gggggggggggggggggggggggg",
@@ -2926,6 +3461,18 @@
           "x": 17,
           "y": 14,
           "chance": 7
+        },
+        {
+          "item": "homebooks",
+          "x": 6,
+          "y": 14,
+          "chance": 22
+        },
+        {
+          "item": "SUS_office_desk",
+          "x": 9,
+          "y": 16,
+          "chance": 22
         }
       ],
       "place_signs": [
@@ -2968,7 +3515,7 @@
         "bbbbdeddedddiddeddedbbbb",
         "bbbbddddddddidddddddbbbb",
         "bbbbeeddedddiddeddegbbbb",
-        "bbbbdddddddjidddddddbbbb",
+        "bbbbdddddddjijddddddbbbb",
         "bbbbdeddedddihdeddedbbbb",
         "bbbbfjgddfdfiddddddgbbbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
@@ -3151,6 +3698,18 @@
           "x": 19,
           "y": 19,
           "chance": 20
+        },
+        {
+          "item": "homebooks",
+          "x": 4,
+          "y": 16,
+          "chance": 22
+        },
+        {
+          "item": "SUS_office_desk",
+          "x": 11,
+          "y": 9,
+          "chance": 22
         }
       ]
     }
@@ -3170,12 +3729,12 @@
         "bbbbddddddddidjdddddbbbb",
         "bbbbjeddedddiddeddedbbbb",
         "bbbbddddddddidddddddbbbb",
-        "bbbbdeddedddiddeddedbbbb",
+        "bbbbdeddeddjiddeddedbbbb",
         "bbbbdddddddfidddddddbbbb",
         "bbbbdeddedddiddeddedbbbb",
         "bbbbddddddddadddddddbbbb",
         "bbbbddddddcdiddddddgbbbb",
-        "bbbbdddddddgiddddddfbbbb",
+        "bbbbdddddddgidddddjfbbbb",
         "bbbbfeddedddiddeddedbbbb",
         "bbbbddddddddidddddddbbbb",
         "bbbbdeddedddiddeddedbbbb",
@@ -3362,6 +3921,18 @@
           "x": 19,
           "y": 19,
           "chance": 9
+        },
+        {
+          "item": "SUS_office_desk",
+          "x": 4,
+          "y": 14,
+          "chance": 22
+        },
+        {
+          "item": "SUS_office_desk",
+          "x": 11,
+          "y": 9,
+          "chance": 22
         }
       ]
     }
@@ -3488,6 +4059,18 @@
           "x": 18,
           "y": 9,
           "chance": 15
+        },
+        {
+          "item": "hardware",
+          "x": 18,
+          "y": 7,
+          "chance": 22
+        },
+        {
+          "item": "hardware",
+          "x": 8,
+          "y": 6,
+          "chance": 22
         }
       ],
       "place_signs": [
@@ -3587,6 +4170,18 @@
           "x": 18,
           "y": 9,
           "chance": 7
+        },
+        {
+          "item": "hardware",
+          "x": 17,
+          "y": 6,
+          "chance": 22
+        },
+        {
+          "item": "hardware",
+          "x": 6,
+          "y": 6,
+          "chance": 22
         }
       ],
       "place_signs": [
@@ -3624,7 +4219,7 @@
         "bbbbhhhhahhhhhhhahhhhbbb",
         "bbbbjidddfdddddjdfddibbb",
         "bbbbedddddddddddddddgbbb",
-        "bbbbdddddddcdddddddddbbb",
+        "bbbbdddddddcddddddddkbbb",
         "bbbbddddddddddddddddfbbb",
         "bbbbdddffdddfdfidddddbbb",
         "bbbbhhhhhhhahhhhhhhhhbbb",
@@ -3647,14 +4242,16 @@
         "g": "t_thconc_floor",
         "h": "t_wall",
         "i": "t_thconc_floor",
-        "j": "t_thconc_floor"
+        "j": "t_thconc_floor",
+        "k": "t_thconc_floor"
       },
       "furniture": {
         "e": "f_counter",
         "f": "f_rack",
         "g": "f_workbench",
         "i": "f_crate_o",
-        "j": "f_locker"
+        "j": "f_locker",
+        "k": "f_chair"
       },
       "place_items": [
         {
@@ -3734,6 +4331,18 @@
           "x": 20,
           "y": 13,
           "chance": 15
+        },
+        {
+          "item": "hardware",
+          "x": 13,
+          "y": 5,
+          "chance": 22
+        },
+        {
+          "item": "hardware",
+          "x": 15,
+          "y": 14,
+          "chance": 22
         }
       ]
     }
@@ -3757,7 +4366,7 @@
         "bbbbhhhhahhhhhhhahhhhbbb",
         "bbbbidddddfififddjfdjbbb",
         "bbbbedddddddddddddddgbbb",
-        "bbbbdddddddcdddddddddbbb",
+        "bbbbdddddddcddddddddkbbb",
         "bbbbddddddddddddddddfbbb",
         "bbbbddddddfddddddfdddbbb",
         "bbbbhhhhhhhahhhhhhhhhbbb",
@@ -3780,14 +4389,16 @@
         "g": "t_thconc_floor",
         "h": "t_wall",
         "i": "t_thconc_floor",
-        "j": "t_thconc_floor"
+        "j": "t_thconc_floor",
+        "k": "t_thconc_floor"
       },
       "furniture": {
         "e": "f_counter",
         "f": "f_rack",
         "g": "f_workbench",
         "i": "f_crate_o",
-        "j": "f_locker"
+        "j": "f_locker",
+        "k": "f_chair"
       },
       "place_items": [
         {
@@ -3867,6 +4478,51 @@
           "x": 20,
           "y": 13,
           "chance": 7
+        },
+        {
+          "item": "hardware",
+          "x": 11,
+          "y": 10,
+          "chance": 22
+        },
+        {
+          "item": "hardware",
+          "x": 17,
+          "y": 10,
+          "chance": 22
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 8,
+          "y": 10,
+          "intensity": 2
+        },
+        {
+          "field": "fd_blood",
+          "x": 8,
+          "y": 11,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 8,
+          "y": 12,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 8,
+          "y": 13,
+          "intensity": 1
+        }
+      ],
+      "place_graffiti": [
+        {
+          "x": 4,
+          "y": 9,
+          "text": "THE AIR IS BAD"
         }
       ]
     }
@@ -3923,7 +4579,7 @@
         "eeeeeeeeeeefeeeeeeeeeeee",
         "eeeeehihhhhahhhhhiheeeee",
         "eeeeehcbdbbbbbbdbdheeeee",
-        "eeeeehbbbbbbbbqbbbheeeee",
+        "eeeeehbbbbbbubqbbbheeeee",
         "eeeeehbbbbbbdjjajjheeeee",
         "eeeeehdbbbbbbjlkojheeeee",
         "eeeeehbbbbbbbjmkljheeeee",
@@ -3960,7 +4616,9 @@
         "p": "t_thconc_floor",
         "q": "t_floor",
         "r": "t_floor",
-        "s": "t_floor"
+        "s": "t_floor",
+        "t": "t_thconc_floor",
+        "u": "t_floor"
       },
       "furniture": {
         "c": "f_rack",
@@ -3972,7 +4630,9 @@
         "p": "f_crate_o",
         "q": "f_locker",
         "r": "f_counter",
-        "s": "f_crate_o"
+        "s": "f_crate_o",
+        "t": "f_chair",
+        "u": "f_chair"
       },
       "place_items": [
         {
@@ -3986,6 +4646,18 @@
           "x": 17,
           "y": 14,
           "chance": 15
+        },
+        {
+          "item": "hardware",
+          "x": 15,
+          "y": 16,
+          "chance": 22
+        },
+        {
+          "item": "hardware",
+          "x": 6,
+          "y": 11,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -4019,8 +4691,8 @@
         "eeeeehpbbbbgbqbbdbheeeee",
         "eeeeehbbbbbbbbbbbbheeeee",
         "eeeeehcbbbbbbbbbbcheeeee",
-        "eeeeehbbbbbbbbbbbdheeeee",
-        "eeeeehdrbbbbdbbrbbheeeee",
+        "eeeeehsbbbbbbbbbbdheeeee",
+        "eeeeehdrbbbsdbbrbbheeeee",
         "eeeeehhhhhhhhhhhhhheeeee",
         "eeeeeeeeeeeeeeeeeeeeeeee",
         "eeeeeeeeeeeeeeeeeeeeeeee",
@@ -4047,7 +4719,8 @@
         "o": "t_thconc_floor",
         "p": "t_floor",
         "q": "t_floor",
-        "r": "t_floor"
+        "r": "t_floor",
+        "s": "t_floor"
       },
       "furniture": {
         "c": "f_rack",
@@ -4057,7 +4730,8 @@
         "o": "f_locker",
         "p": "f_locker",
         "q": "f_counter",
-        "r": "f_crate_o"
+        "r": "f_crate_o",
+        "s": "f_chair"
       },
       "place_items": [
         {
@@ -4071,6 +4745,18 @@
           "x": 17,
           "y": 14,
           "chance": 7
+        },
+        {
+          "item": "tools_toolbox",
+          "x": 6,
+          "y": 11,
+          "chance": 22
+        },
+        {
+          "item": "hardware",
+          "x": 16,
+          "y": 8,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -4098,7 +4784,7 @@
         "bbbbbeeeeeeeeeeeeelbbbbb",
         "bbbbbeeeeeeeeeeeeeebbbbb",
         "bbbbbheeeeeeeeeeeeebbbbb",
-        "bbbbbmeeeeheieeeieebbbbb",
+        "bbbbbmeeeeheieeeifebbbbb",
         "bbbbbjjjjjjajjjjjjjbbbbb",
         "bbbbbeeeheeeekiieeebbbbb",
         "bbbbbieeeeedeeeeeegbbbbb",
@@ -4168,6 +4854,18 @@
           "x": 18,
           "y": 17,
           "chance": 15
+        },
+        {
+          "item": "hardware",
+          "x": 13,
+          "y": 11,
+          "chance": 22
+        },
+        {
+          "item": "hardware",
+          "x": 15,
+          "y": 16,
+          "chance": 22
         }
       ]
     }
@@ -4188,12 +4886,12 @@
         "bbbbbeeeeeeeeeeeeeebbbbb",
         "bbbbbeeeeeeeeeeeeehbbbbb",
         "bbbbbheeeeeeeeeeeekbbbbb",
-        "bbbbbeeeieeeheiieeebbbbb",
+        "bbbbbeeeieeeheiifeebbbbb",
         "bbbbbjjjjjjajjjjjjjbbbbb",
         "bbbbbemeeleeiekheeibbbbb",
         "bbbbbeeeeeedeeeeeegbbbbb",
         "bbbbbieeeeeeeeeeeefbbbbb",
-        "bbbbbeeeeeeeeeeeeeebbbbb",
+        "bbbbbfeeeeeeeeeeeeebbbbb",
         "bbbbbjjjjjjajjjjjjjbbbbb",
         "bbbbbeeeeeeeleeeeeebbbbb",
         "bbbbbheeceeeeeeeeehbbbbb",
@@ -4258,6 +4956,18 @@
           "x": 18,
           "y": 17,
           "chance": 7
+        },
+        {
+          "item": "hardware",
+          "x": 14,
+          "y": 11,
+          "chance": 22
+        },
+        {
+          "item": "hardware",
+          "x": 10,
+          "y": 18,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -4265,6 +4975,31 @@
           "x": 16,
           "y": 15,
           "text": "AIR IS BAD BELOW"
+        },
+        {
+          "x": 5,
+          "y": 15,
+          "text": "DO NOT FOLLOW THE NOISE"
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 11,
+          "y": 16,
+          "intensity": 2
+        },
+        {
+          "field": "fd_blood",
+          "x": 11,
+          "y": 17,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 11,
+          "y": 18,
+          "intensity": 1
         }
       ]
     }
@@ -4291,8 +5026,8 @@
         "bbbbbbbbbbbbbbbbbbbbbbbb",
         "bbbbbbffdjddhdddgbbbbbbb",
         "bbbbbbddddddhjdddbbbbbbb",
-        "bbbbbbidddddhddddbbbbbbb",
-        "bbbbbbdddddghdddibbbbbbb",
+        "bbbbbbilddddhddddbbbbbbb",
+        "bbbbbbdddddghddlibbbbbbb",
         "bbbbbbddcdddaddddbbbbbbb",
         "bbbbbbdddddkhddddbbbbbbb",
         "bbbbbbddddddhddddbbbbbbb",
@@ -4312,7 +5047,8 @@
         "h": "t_wall",
         "i": "t_thconc_floor",
         "j": "t_thconc_floor",
-        "k": "t_thconc_floor"
+        "k": "t_thconc_floor",
+        "l": "t_thconc_floor"
       },
       "furniture": {
         "e": "f_crate_o",
@@ -4320,7 +5056,8 @@
         "g": "f_rack",
         "i": "f_workbench",
         "j": "f_locker",
-        "k": "f_counter"
+        "k": "f_counter",
+        "l": "f_chair"
       },
       "place_items": [
         {
@@ -4340,6 +5077,18 @@
           "x": 16,
           "y": 20,
           "chance": 15
+        },
+        {
+          "item": "hardware",
+          "x": 13,
+          "y": 14,
+          "chance": 22
+        },
+        {
+          "item": "tools_toolbox",
+          "x": 6,
+          "y": 15,
+          "chance": 22
         }
       ]
     }
@@ -4368,8 +5117,8 @@
         "bbbbbbddddddhddddbbbbbbb",
         "bbbbbbjdddddhddddbbbbbbb",
         "bbbbbbddddddhddddbbbbbbb",
-        "bbbbbbgdcdddadddibbbbbbb",
-        "bbbbbbdddddihdddjbbbbbbb",
+        "bbbbbbgdcdddaddlibbbbbbb",
+        "bbbbbbddddlihdddjbbbbbbb",
         "bbbbbbdddddkhddddbbbbbbb",
         "bbbbbbgdddddhdddebbbbbbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
@@ -4387,7 +5136,8 @@
         "h": "t_wall",
         "i": "t_thconc_floor",
         "j": "t_thconc_floor",
-        "k": "t_thconc_floor"
+        "k": "t_thconc_floor",
+        "l": "t_thconc_floor"
       },
       "furniture": {
         "e": "f_crate_o",
@@ -4395,7 +5145,8 @@
         "g": "f_rack",
         "i": "f_workbench",
         "j": "f_locker",
-        "k": "f_counter"
+        "k": "f_counter",
+        "l": "f_chair"
       },
       "place_items": [
         {
@@ -4415,6 +5166,45 @@
           "x": 16,
           "y": 20,
           "chance": 7
+        },
+        {
+          "item": "hardware",
+          "x": 13,
+          "y": 13,
+          "chance": 22
+        },
+        {
+          "item": "hardware",
+          "x": 6,
+          "y": 15,
+          "chance": 22
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 11,
+          "y": 17,
+          "intensity": 2
+        },
+        {
+          "field": "fd_blood",
+          "x": 10,
+          "y": 17,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 9,
+          "y": 17,
+          "intensity": 1
+        }
+      ],
+      "place_graffiti": [
+        {
+          "x": 12,
+          "y": 19,
+          "text": "THE LOWER LEVEL IS LOST"
         }
       ]
     }
@@ -4537,6 +5327,18 @@
           "x": 18,
           "y": 11,
           "chance": 15
+        },
+        {
+          "item": "hardware",
+          "x": 14,
+          "y": 14,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 13,
+          "y": 6,
+          "chance": 22
         }
       ],
       "place_signs": [
@@ -4629,6 +5431,18 @@
           "x": 18,
           "y": 11,
           "chance": 7
+        },
+        {
+          "item": "bed",
+          "x": 18,
+          "y": 10,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 9,
+          "y": 6,
+          "chance": 22
         }
       ],
       "place_signs": [
@@ -4733,6 +5547,18 @@
           "x": 4,
           "y": 18,
           "chance": 15
+        },
+        {
+          "item": "hardware",
+          "x": 10,
+          "y": 10,
+          "chance": 22
+        },
+        {
+          "item": "hardware",
+          "x": 15,
+          "y": 10,
+          "chance": 22
         }
       ],
       "place_toilets": [
@@ -4838,6 +5664,18 @@
           "x": 4,
           "y": 18,
           "chance": 7
+        },
+        {
+          "item": "hardware",
+          "x": 13,
+          "y": 10,
+          "chance": 22
+        },
+        {
+          "item": "hardware",
+          "x": 7,
+          "y": 10,
+          "chance": 22
         }
       ],
       "place_toilets": [
@@ -4853,6 +5691,33 @@
           "y": 18,
           "chance": 15,
           "density": 0.1
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 8,
+          "y": 16,
+          "intensity": 2
+        },
+        {
+          "field": "fd_blood",
+          "x": 8,
+          "y": 17,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 8,
+          "y": 18,
+          "intensity": 1
+        }
+      ],
+      "place_graffiti": [
+        {
+          "x": 11,
+          "y": 15,
+          "text": "DO NOT FOLLOW THE NOISE"
         }
       ]
     }

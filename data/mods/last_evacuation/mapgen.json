@@ -20,7 +20,7 @@
         "bbbkidhdjkdddkiddddgkbbc",
         "bbbkkkkkkkdddkkkkkkkkbbc",
         "bbbkjdddekdddkhdddhfkbbc",
-        "bbbkdddddkddnkddddddkbbc",
+        "bbbkdddddkddnkfdddddkbbc",
         "bbbkdddddadddaddddddkbbc",
         "bbbkdddddkdddkddddddkbbc",
         "bbbkidddgkodnkiddddjkbbc",
@@ -141,6 +141,18 @@
           "x": 19,
           "y": 18,
           "chance": 8
+        },
+        {
+          "item": "SUS_office_desk",
+          "x": 6,
+          "y": 12,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 12,
+          "y": 18,
+          "chance": 22
         }
       ],
       "place_signs": [
@@ -212,6 +224,18 @@
           "x": 13,
           "y": 6,
           "chance": 10
+        },
+        {
+          "item": "mil_food",
+          "x": 7,
+          "y": 9,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 7,
+          "y": 11,
+          "chance": 22
         }
       ],
       "place_monster": [
@@ -280,7 +304,7 @@
         "ddddddebaaaedddddddddddd",
         "ddddddeacahedddddddddddd",
         "ddddddeaaaaedddddddddddd",
-        "ddddddeaagaedddddddddddd",
+        "ddddddeaagbedddddddddddd",
         "ddddddeffffedddddddddddd",
         "dddddddddddddddddddddddd",
         "dddddddddddddddddddddddd",
@@ -307,7 +331,21 @@
         "b": "f_chair",
         "g": "f_desk",
         "h": "f_locker"
-      }
+      },
+      "place_items": [
+        {
+          "item": "mil_food",
+          "x": 10,
+          "y": 10,
+          "chance": 22
+        },
+        {
+          "item": "SUS_office_desk",
+          "x": 9,
+          "y": 12,
+          "chance": 22
+        }
+      ]
     }
   },
   {
@@ -374,8 +412,8 @@
         "cccceeeeeeeeeeeeeeeeecce",
         "cccceeeeeeeeeeeeeeeeecce",
         "cccceeeeeeeeeeeeeeeeecce",
-        "ccccccccccccccccccccccce",
-        "cccjjjjjccccccccjjjjjcce",
+        "ccccccckcccccccccccckcce",
+        "cccjjjjjkcccccccjjjjjcce",
         "ccccccccccccccccccccccce",
         "ccccccccccccccccccccccce"
       ],
@@ -389,12 +427,14 @@
         "g": "t_wall_wood",
         "h": "t_floor",
         "i": "t_floor",
-        "j": "t_fence_barbed"
+        "j": "t_fence_barbed",
+        "k": "t_grass"
       },
       "furniture": {
         "f": "f_ec_le_supply_pallet",
         "h": "f_bunkbed",
-        "i": "f_locker"
+        "i": "f_locker",
+        "k": "f_sandbag_half"
       },
       "place_items": [
         {
@@ -408,6 +448,18 @@
           "x": 13,
           "y": 6,
           "chance": 7
+        },
+        {
+          "item": "mil_food",
+          "x": 7,
+          "y": 9,
+          "chance": 22
+        },
+        {
+          "item": "mil_food",
+          "x": 8,
+          "y": 12,
+          "chance": 22
         }
       ],
       "place_monster": [
@@ -452,7 +504,7 @@
         "ccbbkkklkkkkaklkkkkkkbbb",
         "ccbbkjdidekdddkhdddfkbbb",
         "ccbbkhddddkdddkfddddkbbb",
-        "ccbbkdddddkdddkhdddikbbb",
+        "ccbbkfddddkdddkhdddikbbb",
         "ccbbkdddddkddikdddddkbbb",
         "ccbbkdddddkfddkdddddkbbb",
         "ccbbkfddddkdddkdddddkbbb",
@@ -465,8 +517,8 @@
         "ccbbkmammmkvddkmammmkbbb",
         "ccbbkidddgkdddkidddjkbbb",
         "ccbbkkkkkkkkkkkkkkkkkbbb",
-        "ccbbbbbbbbbbbbbbbbbbbbbb",
-        "ccbwwwwwbbbbbbbbwwwwwbbb",
+        "ccbbxbbbbbbbbbbbbbbxbbbb",
+        "ccxwwwwwbbbbbbbbwwwwwbbb",
         "ccbbbbbbbbbbbbbbbbbbbbbb",
         "ccbbbbbbbbbbbbbbbbbbbbbb"
       ],
@@ -493,7 +545,8 @@
         "t": "t_thconc_floor",
         "u": "t_thconc_floor",
         "v": "t_thconc_floor",
-        "w": "t_fence_barbed"
+        "w": "t_fence_barbed",
+        "x": "t_grass"
       },
       "furniture": {
         "e": "f_cardboard_box",
@@ -509,7 +562,8 @@
         "s": "f_bench",
         "t": "f_bed",
         "u": "f_counter",
-        "v": "f_sink"
+        "v": "f_sink",
+        "x": "f_sandbag_half"
       },
       "place_items": [
         {
@@ -553,6 +607,18 @@
           "x": 19,
           "y": 18,
           "chance": 6
+        },
+        {
+          "item": "SUS_office_desk",
+          "x": 5,
+          "y": 6,
+          "chance": 22
+        },
+        {
+          "item": "mil_food",
+          "x": 7,
+          "y": 5,
+          "chance": 22
         }
       ],
       "place_monster": [
@@ -595,7 +661,7 @@
         "ddddddebaaaedddddddddddd",
         "ddddddeacahedddddddddddd",
         "ddddddeaaaaedddddddddddd",
-        "ddddddeagaaedddddddddddd",
+        "ddddddebgaaedddddddddddd",
         "ddddddeffffedddddddddddd",
         "dddddddddddddddddddddddd",
         "dddddddddddddddddddddddd",
@@ -622,7 +688,21 @@
         "b": "f_chair",
         "g": "f_desk",
         "h": "f_locker"
-      }
+      },
+      "place_items": [
+        {
+          "item": "SUS_office_desk",
+          "x": 8,
+          "y": 12,
+          "chance": 22
+        },
+        {
+          "item": "mil_food",
+          "x": 10,
+          "y": 10,
+          "chance": 22
+        }
+      ]
     }
   },
   {
@@ -760,6 +840,18 @@
           "x": 13,
           "y": 6,
           "chance": 4
+        },
+        {
+          "item": "mil_food",
+          "x": 9,
+          "y": 9,
+          "chance": 22
+        },
+        {
+          "item": "mil_food",
+          "x": 7,
+          "y": 9,
+          "chance": 22
         }
       ],
       "place_monster": [
@@ -798,7 +890,7 @@
         "ccbkiddddkdddkiddddgkbbb",
         "ccbkkkkkkkdddkkkkkkkkbbb",
         "ccbkjddjekdddkhddhdfkbbb",
-        "ccbkdddddkddjkfdddddkbbb",
+        "ccbkdddddkddjkfddfddkbbb",
         "ccbkdddddkdddkjdddddkbbb",
         "ccbkdddddadddaddddddkbbb",
         "ccbkdddddkddjkdddddikbbb",
@@ -898,6 +990,18 @@
           "x": 14,
           "y": 18,
           "chance": 5
+        },
+        {
+          "item": "mil_food",
+          "x": 10,
+          "y": 8,
+          "chance": 22
+        },
+        {
+          "item": "SUS_office_desk",
+          "x": 4,
+          "y": 7,
+          "chance": 22
         }
       ]
     }
@@ -917,7 +1021,7 @@
         "dddddddddddddddddddddddd",
         "dddddddddddddddddddddddd",
         "ddddddeffffedddddddddddd",
-        "ddddddebagaedddddddddddd",
+        "ddddddebagbedddddddddddd",
         "ddddddeacaaedddddddddddd",
         "ddddddeaaaaedddddddddddd",
         "ddddddeaaaaedddddddddddd",
@@ -958,6 +1062,14 @@
           "x": 11,
           "y": 10,
           "text": "NO MORE BUSES"
+        }
+      ],
+      "place_items": [
+        {
+          "item": "SUS_office_desk",
+          "x": 9,
+          "y": 9,
+          "chance": 22
         }
       ]
     }
@@ -1147,6 +1259,18 @@
           "x": 7,
           "y": 8,
           "chance": 12
+        },
+        {
+          "item": "cannedfood",
+          "x": 18,
+          "y": 16,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 6,
+          "y": 5,
+          "chance": 22
         }
       ],
       "place_signs": [
@@ -1235,6 +1359,18 @@
           "x": 7,
           "y": 16,
           "chance": 12
+        },
+        {
+          "item": "bed",
+          "x": 9,
+          "y": 12,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 9,
+          "y": 15,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -1329,9 +1465,9 @@
         "ccbjdddddjdddjddddddjbbb",
         "ccbjddddijuddjddddddjbbb",
         "ccbjdddgdadddaddddddjbbb",
-        "ccbjdddddjddtjddddddjbbb",
+        "ccbjdddddjdutjddddddjbbb",
         "ccbjdddddjddtjidddddjbbb",
-        "ccbjdddddjdddjidddddjbbb",
+        "ccbjdddddjddujidddddjbbb",
         "ccbjhdddfjdddjhfhddfjbbb",
         "ccbjjjjjjjdddjjjjjjjjbbb",
         "ccbjidddejudujiddddejbbb",
@@ -1475,6 +1611,18 @@
           "x": 7,
           "y": 8,
           "chance": 12
+        },
+        {
+          "item": "cannedfood",
+          "x": 19,
+          "y": 17,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 14,
+          "y": 10,
+          "chance": 22
         }
       ]
     }
@@ -1667,6 +1815,18 @@
           "x": 7,
           "y": 16,
           "chance": 6
+        },
+        {
+          "item": "bed",
+          "x": 8,
+          "y": 6,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 14,
+          "y": 16,
+          "chance": 22
         }
       ],
       "place_signs": [
@@ -1686,6 +1846,37 @@
           "x": 18,
           "y": 14,
           "text": "NO MORE BUSES"
+        },
+        {
+          "x": 7,
+          "y": 8,
+          "text": "KEEP THE GATE CLOSED"
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 10,
+          "y": 10,
+          "intensity": 2
+        },
+        {
+          "field": "fd_blood",
+          "x": 10,
+          "y": 9,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 10,
+          "y": 8,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 10,
+          "y": 7,
+          "intensity": 1
         }
       ]
     }
@@ -1767,7 +1958,7 @@
         "bbbbjidddejdddjidddejbbc",
         "bbbbjiddddjdddjidddfjbbc",
         "bbbbjdddddjddtjdddddjbbc",
-        "bbbbjddgddjuddjdddddjbbc",
+        "bbbbjddgddjudujdddddjbbc",
         "bbbbjdddddjdddjdddddjbbc",
         "bbbbjiddddjdddjddddijbbc",
         "bbbbjdddddadddadddddjbbc",
@@ -1880,6 +2071,18 @@
           "x": 7,
           "y": 8,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 6,
+          "y": 15,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 8,
+          "y": 14,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -1892,6 +2095,37 @@
           "x": 20,
           "y": 6,
           "text": "WATER GONE"
+        },
+        {
+          "x": 20,
+          "y": 7,
+          "text": "NO FOOD LEFT AT DISTRIBUTION"
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 15,
+          "y": 11,
+          "intensity": 2
+        },
+        {
+          "field": "fd_blood",
+          "x": 16,
+          "y": 11,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 17,
+          "y": 11,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 18,
+          "y": 11,
+          "intensity": 1
         }
       ]
     }
@@ -1985,6 +2219,18 @@
           "x": 7,
           "y": 8,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 9,
+          "y": 15,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 5,
+          "y": 6,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -1997,6 +2243,37 @@
           "x": 8,
           "y": 14,
           "text": "NO MORE BUSES"
+        },
+        {
+          "x": 8,
+          "y": 13,
+          "text": "KEEP THE GATE CLOSED"
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 11,
+          "y": 15,
+          "intensity": 2
+        },
+        {
+          "field": "fd_blood",
+          "x": 11,
+          "y": 14,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 11,
+          "y": 13,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 11,
+          "y": 12,
+          "intensity": 1
         }
       ]
     }
@@ -2130,7 +2407,7 @@
         "bbbjdddddjdddjddddddjbbc",
         "bbbjdddddadddaddddddjbbc",
         "bbbjdddgdjddmjdddddijbbc",
-        "bbbjdddddjoddjddddddjbbc",
+        "bbbjdddddjodojddddddjbbc",
         "bbbjddiddjddnjhfdddfjbbc",
         "bbbjjjjjjjddhjjjjjjjjbbc",
         "bbbjiddiejdddjiidddejbbc",
@@ -2257,6 +2534,18 @@
           "x": 7,
           "y": 8,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 12,
+          "y": 5,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 19,
+          "y": 13,
+          "chance": 22
         }
       ],
       "place_signs": [
@@ -2406,6 +2695,18 @@
           "x": 13,
           "y": 13,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 16,
+          "y": 14,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 8,
+          "y": 18,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -2515,6 +2816,18 @@
           "x": 7,
           "y": 8,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 9,
+          "y": 11,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 8,
+          "y": 6,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -2711,6 +3024,18 @@
           "x": 7,
           "y": 16,
           "chance": 12
+        },
+        {
+          "item": "cannedfood",
+          "x": 15,
+          "y": 14,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 10,
+          "y": 11,
+          "chance": 22
         }
       ],
       "place_monster": [
@@ -2852,6 +3177,18 @@
           "x": 7,
           "y": 8,
           "chance": 15
+        },
+        {
+          "item": "cannedfood",
+          "x": 10,
+          "y": 18,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 4,
+          "y": 14,
+          "chance": 22
         }
       ]
     }
@@ -2867,12 +3204,12 @@
         "cccccccccccccccccccccccc",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
         "bbbkkklkkkkaklkkkkkkkbbb",
-        "bbbkhddffkddfkjgddjekbbb",
+        "bbbkhfdffkddfkjgddjekbbb",
         "bbbkdddddkdddkddddddkbbb",
         "bbbkdddddkddfkdddddikbbb",
         "bbbkdddddadddadddddjkbbb",
         "bbbkhddddkdddkddddddkbbb",
-        "bbbkdddddkdddkddddddkbbb",
+        "bbbkfddddkdddkddddddkbbb",
         "bbbkdddddkjddkddddddkbbb",
         "bbbkidddjkdddkiddddgkbbb",
         "bbbkkkkkkkhddkkkkkkkkbbb",
@@ -2996,6 +3333,18 @@
           "x": 19,
           "y": 18,
           "chance": 8
+        },
+        {
+          "item": "cannedfood",
+          "x": 19,
+          "y": 7,
+          "chance": 22
+        },
+        {
+          "item": "SUS_office_desk",
+          "x": 17,
+          "y": 18,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -3071,6 +3420,18 @@
           "x": 7,
           "y": 16,
           "chance": 12
+        },
+        {
+          "item": "cannedfood",
+          "x": 13,
+          "y": 10,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 9,
+          "y": 11,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -3105,7 +3466,7 @@
         "bbbjdddddjmddjddddddjbbb",
         "bbbjiddddjmddjddddddjbbb",
         "bbbjdddddjdddjddddddjbbb",
-        "bbbjhdddfjnddjhddddfjbbb",
+        "bbbjhdddfjnodjhddddfjbbb",
         "bbbjjjjjjjdddjjjjjjjjbbb",
         "bbbjidddejdddjiddddejbbb",
         "bbbjdddddjoddjdddddijbbb",
@@ -3247,6 +3608,18 @@
           "x": 7,
           "y": 8,
           "chance": 12
+        },
+        {
+          "item": "bed",
+          "x": 10,
+          "y": 9,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 18,
+          "y": 5,
+          "chance": 22
         }
       ]
     }
@@ -3518,7 +3891,7 @@
         "hhhhjjjkjjjjajkjjjjjjhhh",
         "hhhhjcbbbdjbbbjcbbbdjhhh",
         "hhhhjdbbbcjbbbjbbbbbjhhh",
-        "hhhhjbbbbbjbbbjbbbbbjhhh",
+        "hhhhjbbbbbjybbjbbbbbjhhh",
         "hhhhjbbebbjxbbjdbbbbjhhh",
         "hhhhjbbbbbjbbbjbbbbgjhhh",
         "hhhhjbbbbbjbbAjbbbbbjhhh",
@@ -3528,11 +3901,11 @@
         "hhhhjlsqvljbbbjlnmnljhhh",
         "hhhhjltqwljbbbjlomoljhhh",
         "hhhhjlqqqljbbxjlmmmljhhh",
-        "hhhhjlallljybbjlallljhhh",
+        "hhhhjlallljybyjlallljhhh",
         "hhhhjgbbbfjbbzjgbbbfjhhh",
         "hhhhjjjjjjjjjjjjjjjjjhhh",
-        "hhhhhhhhhhhhhhhhhhhhhhhh",
-        "hhhBBBBBhhhhhhhhBBBBBhhh",
+        "hhhChhhhhhhhhhhhhhhhhhhh",
+        "hhhBBBBBhhhhhhhCBBBBBChh",
         "hhhhhhhhhhhhhhhhhhhhhhhh",
         "iiiiiiiiiiiiiiiiiiiiiiii"
       ],
@@ -3564,7 +3937,8 @@
         "y": "t_floor",
         "z": "t_floor",
         "A": "t_floor",
-        "B": "t_fence_barbed"
+        "B": "t_fence_barbed",
+        "C": "t_grass"
       },
       "furniture": {
         "c": "f_bed",
@@ -3584,7 +3958,8 @@
         "x": "f_desk",
         "y": "f_chair",
         "z": "f_locker",
-        "A": "f_bench"
+        "A": "f_bench",
+        "C": "f_sandbag_half"
       },
       "place_items": [
         {
@@ -3616,6 +3991,18 @@
           "x": 7,
           "y": 8,
           "chance": 7
+        },
+        {
+          "item": "cannedfood",
+          "x": 8,
+          "y": 13,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 16,
+          "y": 13,
+          "chance": 22
         }
       ],
       "place_monster": [
@@ -3659,7 +4046,7 @@
         "bbbbbbbbbbbcccbbbbbbbbbb",
         "bbbbkkklkkkkaklkkkkkkbbb",
         "bbbbkjdddekddjkhdddfkbbb",
-        "bbbbkddddtkdddkhddddkbbb",
+        "bbbbkddddtkdddkhfdddkbbb",
         "bbbbkdddddkdddkdddddkbbb",
         "bbbbkdddddkdddkdddddkbbb",
         "bbbbkdddddkddikfdddikbbb",
@@ -3673,8 +4060,8 @@
         "bbbbkmammmkdddkmammmkbbb",
         "bbbbkidddgkdtvkidddjkbbb",
         "bbbbkkkkkkkkkkkkkkkkkbbb",
-        "bbbbbbbbbbbcccbbbbbbbbbb",
-        "bbbwwwwwbbbcccbbwwwwwbbb",
+        "bbbbbbxxbbbcccbbbbbbbbbb",
+        "bbbwwwwwxbbcccbbwwwwwbbb",
         "bbbbbbbbbbbcccbbbbbbbbbb",
         "cccccccccccccccccccccccc"
       ],
@@ -3701,7 +4088,8 @@
         "t": "t_thconc_floor",
         "u": "t_thconc_floor",
         "v": "t_thconc_floor",
-        "w": "t_fence_barbed"
+        "w": "t_fence_barbed",
+        "x": "t_grass"
       },
       "furniture": {
         "e": "f_cardboard_box",
@@ -3717,7 +4105,8 @@
         "s": "f_bench",
         "t": "f_bed",
         "u": "f_counter",
-        "v": "f_sink"
+        "v": "f_sink",
+        "x": "f_sandbag_half"
       },
       "place_items": [
         {
@@ -3761,6 +4150,18 @@
           "x": 19,
           "y": 18,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 8,
+          "y": 13,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 12,
+          "y": 18,
+          "chance": 22
         }
       ],
       "place_monster": [
@@ -3811,7 +4212,7 @@
         "eeeebaaaaaaaaaggigggbeee",
         "eeeebaaaaaaaaaaaaaaabeee",
         "eeeebbbbbbbbbbbbbbbbbeee",
-        "eeeeeeeeeeeeeeeeeeeeeeee",
+        "eeeqqeeeeeeeeeeeeeeqeeee",
         "eeepppppeeeeeeeepppppeee",
         "eeeeeeeeeeeeeeeeeeeeeeee",
         "ffffffffffffffffffffffff"
@@ -3832,7 +4233,8 @@
         "m": "t_thconc_floor",
         "n": "t_thconc_floor",
         "o": "t_thconc_floor",
-        "p": "t_fence_barbed"
+        "p": "t_fence_barbed",
+        "q": "t_grass"
       },
       "furniture": {
         "b": "f_canvas_wall",
@@ -3843,7 +4245,8 @@
         "l": "f_locker",
         "m": "f_rack",
         "n": "f_bench",
-        "o": "f_crate_o"
+        "o": "f_crate_o",
+        "q": "f_sandbag_half"
       },
       "place_items": [
         {
@@ -3851,6 +4254,18 @@
           "x": 7,
           "y": 16,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 7,
+          "y": 13,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 7,
+          "y": 14,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -3876,7 +4291,7 @@
         "cccccccccccccccccccccccc",
         "cccccccccccccccccccccccc",
         "bbbuuuuubbbbbbbbuuuuubbb",
-        "bbbbbbbbbbbbbbbbbbbbbbbb",
+        "bbbbbbbvbbbbbbbbbbbbbbbb",
         "bbbbjjjkjjjjajkjjjjjjbbb",
         "bbbbjidddejdddjidpdejbbb",
         "bbbbjdddddjdddjdddddjbbb",
@@ -3893,7 +4308,7 @@
         "bbbbjlallljdddjlallljbbb",
         "bbbbjhdddfjdddjhdddfjbbb",
         "bbbbjjjjjjjjjjjjjjjjjbbb",
-        "bbbbbbbbbbbbbbbbbbbbbbbb",
+        "bbbbvbbbbbbbbbbbbbbbvbbb",
         "bbbuuuuubbbbbbbbuuuuubbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb"
@@ -3919,7 +4334,8 @@
         "r": "t_thconc_floor",
         "s": "t_thconc_floor",
         "t": "t_thconc_floor",
-        "u": "t_fence_barbed"
+        "u": "t_fence_barbed",
+        "v": "t_grass"
       },
       "furniture": {
         "e": "f_cardboard_box",
@@ -3934,7 +4350,8 @@
         "q": "f_counter",
         "r": "f_bunkbed",
         "s": "f_table",
-        "t": "f_sink"
+        "t": "f_sink",
+        "v": "f_sandbag_half"
       },
       "place_items": [
         {
@@ -3990,6 +4407,18 @@
           "x": 7,
           "y": 8,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 6,
+          "y": 13,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 13,
+          "y": 16,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -4002,6 +4431,37 @@
           "x": 4,
           "y": 11,
           "text": "NO MORE BUSES"
+        },
+        {
+          "x": 9,
+          "y": 13,
+          "text": "KEEP THE GATE CLOSED"
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 7,
+          "y": 13,
+          "intensity": 2
+        },
+        {
+          "field": "fd_blood",
+          "x": 7,
+          "y": 14,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 7,
+          "y": 15,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 7,
+          "y": 16,
+          "intensity": 1
         }
       ]
     }
@@ -4015,7 +4475,7 @@
         "bbbbbbbbbbbbbbbbbbbbbbbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
         "aaadddddaaabbbaadddddaaa",
-        "aaaaaaaaaaabbbaaaaaaaaaa",
+        "aaaaaaaaaaabbbaaaaaaeaaa",
         "aaaabbbbbbbbbbbbbbbbbaaa",
         "aaaabbbbbbbbbbbbbbbbbaaa",
         "aaaabcbbbbbbbcbbbbbbbaaa",
@@ -4032,8 +4492,8 @@
         "aaaabbbbbbbbbbbbbbbbbaaa",
         "aaaabbbbbbbbbbbbbbbbbaaa",
         "aaaabbbbbbbbbbbbbbbbbaaa",
-        "aaaaaaaaaaabbbaaaaaaaaaa",
-        "aaadddddaaabbbaadddddaaa",
+        "aaaaaaaaaaabbbaaaaeaaaaa",
+        "aaadddddaaabbbaedddddaaa",
         "aaaaaaaaaaabbbaaaaaaaaaa",
         "aaaaaaaaaaabbbaaaaaaaaaa"
       ],
@@ -4041,10 +4501,12 @@
         "a": "t_grass",
         "b": "t_pavement",
         "c": "t_pavement",
-        "d": "t_fence_barbed"
+        "d": "t_fence_barbed",
+        "e": "t_grass"
       },
       "furniture": {
-        "c": "f_ec_le_supply_pallet"
+        "c": "f_ec_le_supply_pallet",
+        "e": "f_sandbag_half"
       },
       "place_items": [
         {
@@ -4096,8 +4558,8 @@
         "eeeebaaaaaaaaggigggabeee",
         "eeeebaaaaaaaaaaaaaaabeee",
         "eeeebbbbbbbbbbbbbbbbbeee",
-        "eeeeeeeeeeeeeeeeeeeeeeee",
-        "eeeuuuuueeeeeeeeuuuuueee",
+        "eeeeeeeveeeeeeeeeeeveeee",
+        "eevuuuuueeeeeeeeuuuuueee",
         "eeeeeeeeeeeeeeeeeeeeeeee",
         "eeeeeeeeeeeeeeeeeeeeeeee"
       ],
@@ -4122,7 +4584,8 @@
         "r": "t_floor",
         "s": "t_floor",
         "t": "t_floor",
-        "u": "t_fence_barbed"
+        "u": "t_fence_barbed",
+        "v": "t_grass"
       },
       "furniture": {
         "b": "f_canvas_wall",
@@ -4137,7 +4600,8 @@
         "q": "f_bunkbed",
         "r": "f_locker",
         "s": "f_table",
-        "t": "f_chair"
+        "t": "f_chair",
+        "v": "f_sandbag_half"
       },
       "place_items": [
         {
@@ -4145,6 +4609,18 @@
           "x": 7,
           "y": 16,
           "chance": 6
+        },
+        {
+          "item": "bed",
+          "x": 14,
+          "y": 16,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 13,
+          "y": 6,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -4157,6 +4633,31 @@
           "x": 13,
           "y": 10,
           "text": "WATER GONE"
+        },
+        {
+          "x": 13,
+          "y": 15,
+          "text": "LAST BUS NEVER ARRIVED"
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 15,
+          "y": 16,
+          "intensity": 2
+        },
+        {
+          "field": "fd_blood",
+          "x": 15,
+          "y": 15,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 15,
+          "y": 14,
+          "intensity": 1
         }
       ]
     }
@@ -4377,7 +4878,7 @@
         "aaabbbbbbbbbbbbbbbbbbaaa",
         "aaabbbbbbbbbbbbbbbbbbaaa",
         "aaabbbbbbbbbbbbbbbbbbaaa",
-        "aaaaaaaaaaaaaaaaaaaaaaaa",
+        "aaaaaaeeaaaaaaaaaaeaaaaa",
         "aaadddddaaaaaaaadddddaaa",
         "aaaaaaaaaaaaaaaaaaaaaaaa",
         "aaaaaaaaaaaaaaaaaaaaaaaa"
@@ -4386,10 +4887,12 @@
         "a": "t_grass",
         "b": "t_pavement",
         "c": "t_pavement",
-        "d": "t_fence_barbed"
+        "d": "t_fence_barbed",
+        "e": "t_grass"
       },
       "furniture": {
-        "c": "f_ec_le_supply_pallet"
+        "c": "f_ec_le_supply_pallet",
+        "e": "f_sandbag_half"
       },
       "place_items": [
         {
@@ -4434,7 +4937,7 @@
         "bbbbbbbbbbbcccbbbbbbbbbb",
         "bbbjjjkjjjjajkjjjjjjjbbb",
         "bbbjidddejdddjiddddejbbb",
-        "bbbjdddddjlddjddddddjbbb",
+        "bbbjdddddjlmdjddddddjbbb",
         "bbbjdddddadddaddddddjbbb",
         "bbbjdddgdjdddjidddddjbbb",
         "bbbjdddddjddmjdddddijbbb",
@@ -4448,8 +4951,8 @@
         "bbbjdddddjdddjidddddjbbb",
         "bbbjhdddfjddijdddddfjbbb",
         "bbbjjjjjjjjjjjjjjjjjjbbb",
-        "bbbbbbbbbbbcccbbbbbbbbbb",
-        "bbbooooobbbcccbbooooobbb",
+        "bbbbppbbbbbcccbbbbbbbbbb",
+        "bbbooooopbbcccbbooooobbb",
         "bbbbbbbbbbbcccbbbbbbbbbb",
         "bbbbbbbbbbbcccbbbbbbbbbb"
       ],
@@ -4468,7 +4971,8 @@
         "l": "t_thconc_floor",
         "m": "t_thconc_floor",
         "n": "t_thconc_floor",
-        "o": "t_fence_barbed"
+        "o": "t_fence_barbed",
+        "p": "t_grass"
       },
       "furniture": {
         "e": "f_cardboard_box",
@@ -4478,7 +4982,8 @@
         "i": "f_rack",
         "l": "f_desk",
         "m": "f_chair",
-        "n": "f_bench"
+        "n": "f_bench",
+        "p": "f_sandbag_half"
       },
       "place_items": [
         {
@@ -4570,6 +5075,18 @@
           "x": 7,
           "y": 8,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 14,
+          "y": 8,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 12,
+          "y": 12,
+          "chance": 22
         }
       ]
     }
@@ -4600,8 +5117,8 @@
         "dddfbbbbbbbbbbbbbbbbfddd",
         "dddfbbbbbbbcbbbtbbtbfddd",
         "dddffffffffffffffffffddd",
-        "dddddddddddddddddddddddd",
-        "dddvvvvvddddddddvvvvvddd",
+        "dddwwddddddddddddddddddd",
+        "ddwvvvvvddddddddvvvvvddd",
         "dddddddddddddddddddddddd",
         "dddddddddddddddddddddddd"
       ],
@@ -4627,7 +5144,8 @@
         "s": "t_linoleum_gray",
         "t": "t_floor",
         "u": "t_floor",
-        "v": "t_fence_barbed"
+        "v": "t_fence_barbed",
+        "w": "t_grass"
       },
       "furniture": {
         "c": "f_crate_o",
@@ -4641,7 +5159,8 @@
         "r": "f_rack",
         "s": "f_chair",
         "t": "f_rack",
-        "u": "f_locker"
+        "u": "f_locker",
+        "w": "f_sandbag_half"
       },
       "place_items": [
         {
@@ -4655,6 +5174,18 @@
           "x": 13,
           "y": 13,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 18,
+          "y": 10,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 13,
+          "y": 9,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -4679,8 +5210,8 @@
       "rows": [
         "bbbbbbbbbbbbbbbbbbbbbbbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
-        "bbbnnnnnbbbbbbbbnnnnnbbb",
-        "bbbbbbbbbbbbbbbbbbbbbbbb",
+        "bbonnnnnbbbbbbbbnnnnnbbb",
+        "bbbbbbobbbbbbbbbbbobbbbb",
         "bbbkkmlkkkkaklkkkkkkkbbb",
         "bbbkhdddhkddjkjddddekbbb",
         "bbbkddddfkdddkjdddddkbbb",
@@ -4690,7 +5221,7 @@
         "bbbkidddjkdddkidjddgkbbb",
         "bbbkkkkkkkjdjkkkkkkkkbbb",
         "bbbkjddddkgddkhdhdifkbbb",
-        "bbbkdddddkdddkddddddkbbb",
+        "bbbkdddddkdddkfdddddkbbb",
         "bbbkjdddjkdddkddddddkbbb",
         "bbbkdddddadddaddddddkbbb",
         "bbbkdddddkdddkddddddkbbb",
@@ -4716,7 +5247,8 @@
         "k": "t_wall",
         "l": "t_window_domestic",
         "m": "t_window_frame",
-        "n": "t_fence_barbed"
+        "n": "t_fence_barbed",
+        "o": "t_grass"
       },
       "furniture": {
         "e": "f_cardboard_box",
@@ -4724,7 +5256,8 @@
         "g": "f_crate_o",
         "h": "f_desk",
         "i": "f_locker",
-        "j": "f_rack"
+        "j": "f_rack",
+        "o": "f_sandbag_half"
       },
       "place_items": [
         {
@@ -4798,6 +5331,18 @@
           "x": 19,
           "y": 18,
           "chance": 3
+        },
+        {
+          "item": "cannedfood",
+          "x": 18,
+          "y": 12,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 14,
+          "y": 6,
+          "chance": 22
         }
       ]
     }
@@ -4811,7 +5356,7 @@
         "hhhhhhhhhhhiiihhhhhhhhhh",
         "hhhhhhhhhhhiiihhhhhhhhhh",
         "hhhnnnnnhhhiiihhnnnnnhhh",
-        "hhhhhhhhhhhiiihhhhhhhhhh",
+        "hhhhhhhhhhhiiihhhhhoohhh",
         "hhhjjjkjjjjajkjjjjjjjhhh",
         "hhhjcbbcbjbbbjcbbbbdjhhh",
         "hhhjbbbbbjlbbjcbbbbbjhhh",
@@ -4847,7 +5392,8 @@
         "k": "t_window_domestic",
         "l": "t_floor",
         "m": "t_floor",
-        "n": "t_fence_barbed"
+        "n": "t_fence_barbed",
+        "o": "t_grass"
       },
       "furniture": {
         "c": "f_bed",
@@ -4856,7 +5402,8 @@
         "f": "f_rack",
         "g": "f_sink",
         "l": "f_crate_o",
-        "m": "f_locker"
+        "m": "f_locker",
+        "o": "f_sandbag_half"
       },
       "place_items": [
         {
@@ -4900,6 +5447,18 @@
           "x": 7,
           "y": 8,
           "chance": 7
+        },
+        {
+          "item": "cannedfood",
+          "x": 10,
+          "y": 6,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 12,
+          "y": 11,
+          "chance": 22
         }
       ],
       "place_monster": [
@@ -4920,8 +5479,8 @@
       "rows": [
         "hhhhhhhhhhhhhhhhhhhhhhhh",
         "hhhhhhhhhhhhhhhhhhhhhhhh",
-        "hhhooooohhhhhhhhooooohhh",
-        "hhhhhhhhhhhhhhhhhhhhhhhh",
+        "hhpooooohhhhhhhhooooohhh",
+        "hhhhhhhhhhhhhhhhhhphhhhh",
         "hhhjjjkjjjjajkjjjjjjjhhh",
         "hhhjcbbbcjbbbjcbcebcjhhh",
         "hhhjbbbbbjlbbjbbbbbbjhhh",
@@ -4958,7 +5517,8 @@
         "l": "t_floor",
         "m": "t_floor",
         "n": "t_floor",
-        "o": "t_fence_barbed"
+        "o": "t_fence_barbed",
+        "p": "t_grass"
       },
       "furniture": {
         "c": "f_bed",
@@ -4968,7 +5528,8 @@
         "g": "f_sink",
         "l": "f_rack",
         "m": "f_crate_o",
-        "n": "f_locker"
+        "n": "f_locker",
+        "p": "f_sandbag_half"
       },
       "place_items": [
         {
@@ -5012,6 +5573,18 @@
           "x": 7,
           "y": 8,
           "chance": 7
+        },
+        {
+          "item": "bed",
+          "x": 8,
+          "y": 12,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 12,
+          "y": 18,
+          "chance": 22
         }
       ]
     }
@@ -5274,6 +5847,18 @@
           "x": 7,
           "y": 16,
           "chance": 12
+        },
+        {
+          "item": "cannedfood",
+          "x": 15,
+          "y": 15,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 15,
+          "y": 16,
+          "chance": 22
         }
       ],
       "place_signs": [
@@ -5369,6 +5954,18 @@
           "x": 7,
           "y": 16,
           "chance": 12
+        },
+        {
+          "item": "cannedfood",
+          "x": 7,
+          "y": 8,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 18,
+          "y": 14,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -5407,7 +6004,7 @@
         "gggibbklbbbfkkbbckcbiggg",
         "gggibbkmbbbckkakkkbbiggg",
         "gggibbklbbbbkfbbbbbbiggg",
-        "gggibckmbbbbkbbbbcbbiggg",
+        "gggibckmbbbbkcbbbcbbiggg",
         "gggicbkkakkkkbbbbbbbiggg",
         "gggibbbbbbbbbbcbbbbbiggg",
         "gggiiiiiiiiiiiiiiiiiiggg",
@@ -5453,6 +6050,18 @@
           "x": 11,
           "y": 11,
           "chance": 10
+        },
+        {
+          "item": "cannedfood",
+          "x": 7,
+          "y": 14,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 7,
+          "y": 13,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -5540,6 +6149,18 @@
           "x": 7,
           "y": 16,
           "chance": 12
+        },
+        {
+          "item": "cannedfood",
+          "x": 8,
+          "y": 7,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 12,
+          "y": 8,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -5771,6 +6392,18 @@
           "x": 7,
           "y": 8,
           "chance": 12
+        },
+        {
+          "item": "cannedfood",
+          "x": 19,
+          "y": 6,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 11,
+          "y": 18,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -5851,6 +6484,18 @@
           "x": 7,
           "y": 16,
           "chance": 12
+        },
+        {
+          "item": "cannedfood",
+          "x": 8,
+          "y": 11,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 8,
+          "y": 9,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -6000,6 +6645,18 @@
           "x": 7,
           "y": 8,
           "chance": 15
+        },
+        {
+          "item": "cannedfood",
+          "x": 12,
+          "y": 5,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 19,
+          "y": 8,
+          "chance": 22
         }
       ]
     }
@@ -6015,8 +6672,8 @@
         "bbbbbbbbbbbbbbbbbbbbbbbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
         "bbbjjjkjjjjajkjjjjjjjbbb",
-        "bbbjgnccejcccjicchcdjbbb",
-        "bbbjcccccjocpjccccccjbbb",
+        "bbbjgnccejccejicchcdjbbb",
+        "bbbjeccccjocpjccccccjbbb",
         "bbbjcccccjcccjccccccjbbb",
         "bbbjcccccacccaccccccjbbb",
         "bbbjcccccjcccjcccccfjbbb",
@@ -6148,6 +6805,18 @@
           "x": 19,
           "y": 18,
           "chance": 8
+        },
+        {
+          "item": "bed",
+          "x": 8,
+          "y": 11,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 12,
+          "y": 17,
+          "chance": 22
         }
       ]
     }
@@ -6476,7 +7145,7 @@
         "eeeebaagkhhhhhgaaaaabeee",
         "eeeebdagjhhhhhgdaaaabeee",
         "eeeebaagkhhhhhgaaaaabeee",
-        "eeeebaaglhhhhhgaaaaabeee",
+        "eeeebaaglmhhhhgaaaaabeee",
         "eeeebaagggiggggaaaaabeee",
         "eeeebaacaaaaaaaaaaaabeee",
         "eeeebaaaaaaaaaaaaaaabeee",
@@ -6517,6 +7186,18 @@
           "x": 7,
           "y": 16,
           "chance": 6
+        },
+        {
+          "item": "bed",
+          "x": 8,
+          "y": 10,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 8,
+          "y": 11,
+          "chance": 22
         }
       ],
       "place_signs": [
@@ -6564,7 +7245,7 @@
         "ggggibbkakkkkfbbbbbkiggg",
         "ggggibbdbbcbkkkakkkkiggg",
         "ggggibbbbbbbcbbbbccfiggg",
-        "ggggibffbbbbbbfbbbbbiggg",
+        "ggggibffcbbbbbfbbbbbiggg",
         "ggggiiiiiiiiiiiiiiiiiggg",
         "ggggggggggghhhgggggggggg",
         "ggggggggggghhhgggggggggg",
@@ -6602,6 +7283,18 @@
           "x": 6,
           "y": 12,
           "chance": 7
+        },
+        {
+          "item": "cannedfood",
+          "x": 5,
+          "y": 13,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 13,
+          "y": 14,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -6614,6 +7307,37 @@
           "x": 4,
           "y": 17,
           "text": "NO MORE BUSES"
+        },
+        {
+          "x": 7,
+          "y": 14,
+          "text": "NO FOOD LEFT AT DISTRIBUTION"
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 9,
+          "y": 11,
+          "intensity": 2
+        },
+        {
+          "field": "fd_blood",
+          "x": 9,
+          "y": 12,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 9,
+          "y": 13,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 9,
+          "y": 14,
+          "intensity": 1
         }
       ]
     }
@@ -6690,6 +7414,18 @@
           "x": 7,
           "y": 16,
           "chance": 6
+        },
+        {
+          "item": "bed",
+          "x": 15,
+          "y": 14,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 12,
+          "y": 11,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -6702,6 +7438,31 @@
           "x": 7,
           "y": 11,
           "text": "NO MORE BUSES"
+        },
+        {
+          "x": 19,
+          "y": 15,
+          "text": "KEEP THE GATE CLOSED"
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 16,
+          "y": 16,
+          "intensity": 2
+        },
+        {
+          "field": "fd_blood",
+          "x": 16,
+          "y": 15,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 16,
+          "y": 14,
+          "intensity": 1
         }
       ]
     }
@@ -6896,6 +7657,18 @@
           "x": 7,
           "y": 8,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 15,
+          "y": 8,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 8,
+          "y": 14,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -6973,6 +7746,18 @@
           "x": 7,
           "y": 16,
           "chance": 6
+        },
+        {
+          "item": "bed",
+          "x": 9,
+          "y": 10,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 9,
+          "y": 11,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -7007,7 +7792,7 @@
         "hhhhibbbbcitbbibbbbbihhh",
         "hhhhibbbbbibbbibbbbbihhh",
         "hhhhidbbbbabbbabbbbbihhh",
-        "hhhhikkakkisbbikkakkihhh",
+        "hhhhikkakkisbmikkakkihhh",
         "hhhhiklbdkisblikporkihhh",
         "hhhhikmbnkibbbikpopkihhh",
         "hhhhikmblkibbbikqoqkihhh",
@@ -7099,6 +7884,18 @@
           "x": 7,
           "y": 8,
           "chance": 7
+        },
+        {
+          "item": "cannedfood",
+          "x": 11,
+          "y": 6,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 16,
+          "y": 13,
+          "chance": 22
         }
       ],
       "place_monster": [
@@ -7119,6 +7916,37 @@
           "x": 14,
           "y": 17,
           "text": "WE WAITED THREE DAYS"
+        },
+        {
+          "x": 8,
+          "y": 12,
+          "text": "LAST BUS NEVER ARRIVED"
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 9,
+          "y": 11,
+          "intensity": 2
+        },
+        {
+          "field": "fd_blood",
+          "x": 8,
+          "y": 11,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 7,
+          "y": 11,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 6,
+          "y": 11,
+          "intensity": 1
         }
       ]
     }
@@ -7240,6 +8068,18 @@
           "x": 19,
           "y": 18,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 18,
+          "y": 14,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 19,
+          "y": 6,
+          "chance": 22
         }
       ],
       "place_monster": [
@@ -7337,6 +8177,18 @@
           "x": 7,
           "y": 16,
           "chance": 6
+        },
+        {
+          "item": "bed",
+          "x": 15,
+          "y": 14,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 13,
+          "y": 7,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -7349,6 +8201,37 @@
           "x": 8,
           "y": 8,
           "text": "WE WAITED THREE DAYS"
+        },
+        {
+          "x": 13,
+          "y": 6,
+          "text": "KEEP THE GATE CLOSED"
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 10,
+          "y": 10,
+          "intensity": 2
+        },
+        {
+          "field": "fd_blood",
+          "x": 10,
+          "y": 9,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 10,
+          "y": 8,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 10,
+          "y": 7,
+          "intensity": 1
         }
       ]
     }
@@ -7668,7 +8551,7 @@
         "cccccccccccccccccccccccc",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
         "bbbkkmlkkkkaklkkkkkkkbbb",
-        "bbbkhdddfkdddkjddddekbbb",
+        "bbbkhfddfkdddkjddddekbbb",
         "bbbkdddddkddikdddddjkbbb",
         "bbbkdddddadddaddddddkbbb",
         "bbbkdddddkdddkjdddddkbbb",
@@ -7676,7 +8559,7 @@
         "bbbkodndjkddgkiddddgkbbb",
         "bbbkkkkkkkdddkkkkkkkkbbb",
         "bbbkjdddekgddkhidddfkbbb",
-        "bbbkdddddkdddkdddddokbbb",
+        "bbbkdddddkdddkfddddokbbb",
         "bbbkddddjkjdjkddddddkbbb",
         "bbbkdddddadddaddddddkbbb",
         "bbbkdddddkjddkddddddkbbb",
@@ -7783,6 +8666,18 @@
           "x": 19,
           "y": 18,
           "chance": 3
+        },
+        {
+          "item": "bed",
+          "x": 6,
+          "y": 10,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 12,
+          "y": 6,
+          "chance": 22
         }
       ],
       "place_signs": [
@@ -7919,6 +8814,18 @@
           "x": 7,
           "y": 8,
           "chance": 7
+        },
+        {
+          "item": "bed",
+          "x": 14,
+          "y": 12,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 10,
+          "y": 9,
+          "chance": 22
         }
       ]
     }
@@ -8002,6 +8909,18 @@
           "x": 13,
           "y": 13,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 6,
+          "y": 5,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 11,
+          "y": 7,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -8034,7 +8953,7 @@
         "bbbicccccacccaccccccibbb",
         "bbbicccfciccciccccccibbb",
         "bbbicccccimcciccccccibbb",
-        "bbbigccceicccigchhccibbb",
+        "bbbigccceinccigchhccibbb",
         "bbbiiiiiiiccciiiiiiiibbb",
         "bbbihcccdinccihgchcdibbb",
         "bbbiccccciccgiccccccibbb",
@@ -8159,6 +9078,18 @@
           "x": 7,
           "y": 8,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 17,
+          "y": 10,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 6,
+          "y": 5,
+          "chance": 22
         }
       ]
     }
@@ -8305,6 +9236,18 @@
           "x": 13,
           "y": 13,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 18,
+          "y": 18,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 6,
+          "y": 16,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -8332,7 +9275,7 @@
         "ffffffffffffffffffffffff",
         "ffffffffffffffffffffffff",
         "fffhhjihhhhahihhhhhhhfff",
-        "fffhbebbbbbbsbbbbcbrhfff",
+        "fffhcebbbbbbsbbbbcbrhfff",
         "fffhbebbbbbbbkkakkbbhfff",
         "fffhbbbbbbbbbkonqkbbhfff",
         "fffhbbbdbbbbrkonokbshfff",
@@ -8396,6 +9339,20 @@
           "y": 4,
           "text": "TURN BACK - QUARANTINE"
         }
+      ],
+      "place_items": [
+        {
+          "item": "cannedfood",
+          "x": 5,
+          "y": 14,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 19,
+          "y": 5,
+          "chance": 22
+        }
       ]
     }
   },
@@ -8419,7 +9376,7 @@
         "eeegilbkiidbbbbbibbbgeee",
         "eeegibbliijbbbbbibbbgeee",
         "eeegiaiiiidbbbbbibbbgeee",
-        "eeegbbbbpikbbbbbibbcgeee",
+        "eeegbbbbpiklbbbbibbcgeee",
         "eeegbbbbbiiiaiiiibbbgeee",
         "eeegbbbbbbbbbbbbbbbbgeee",
         "eeegbbbbbbbbbbbbbbbbgeee",
@@ -8465,6 +9422,18 @@
           "x": 19,
           "y": 18,
           "chance": 3
+        },
+        {
+          "item": "cannedfood",
+          "x": 7,
+          "y": 10,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 7,
+          "y": 18,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -8556,6 +9525,18 @@
           "x": 13,
           "y": 13,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 13,
+          "y": 18,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 5,
+          "y": 16,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -8941,6 +9922,18 @@
           "x": 7,
           "y": 16,
           "chance": 12
+        },
+        {
+          "item": "SUS_office_desk",
+          "x": 11,
+          "y": 6,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 11,
+          "y": 16,
+          "chance": 22
         }
       ],
       "place_monster": [
@@ -9081,6 +10074,18 @@
           "x": 7,
           "y": 8,
           "chance": 15
+        },
+        {
+          "item": "tools_medical",
+          "x": 17,
+          "y": 14,
+          "chance": 22
+        },
+        {
+          "item": "tools_medical",
+          "x": 14,
+          "y": 5,
+          "chance": 22
         }
       ]
     }
@@ -9218,6 +10223,18 @@
           "x": 7,
           "y": 8,
           "chance": 15
+        },
+        {
+          "item": "cannedfood",
+          "x": 17,
+          "y": 12,
+          "chance": 22
+        },
+        {
+          "item": "tools_medical",
+          "x": 14,
+          "y": 5,
+          "chance": 22
         }
       ],
       "place_monster": [
@@ -9390,6 +10407,18 @@
           "x": 7,
           "y": 8,
           "chance": 12
+        },
+        {
+          "item": "cannedfood",
+          "x": 12,
+          "y": 17,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 7,
+          "y": 5,
+          "chance": 22
         }
       ]
     }
@@ -9468,6 +10497,18 @@
           "x": 7,
           "y": 16,
           "chance": 12
+        },
+        {
+          "item": "tools_medical",
+          "x": 7,
+          "y": 8,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 7,
+          "y": 11,
+          "chance": 22
         }
       ],
       "place_monster": [
@@ -9505,7 +10546,7 @@
         "ggghhhihhhhahihhhhhhhggg",
         "ggghbbbbbbbbvbvbbbbfhggg",
         "ggghwfbbbbbcbbbbbfbvhggg",
-        "ggghbbbbbbbbbbbbbbbbhggg",
+        "ggghbcbbbbbbbbbbbcbbhggg",
         "ggghbbbebbbbjjjajjjbhggg",
         "ggghbfjjajjbjlkkkljbhggg",
         "ggghbbjposjbjlkkkmjchggg",
@@ -9577,6 +10618,18 @@
           "x": 11,
           "y": 11,
           "chance": 10
+        },
+        {
+          "item": "cannedfood",
+          "x": 13,
+          "y": 11,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 19,
+          "y": 6,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -9613,9 +10666,9 @@
         "bbbjcccccjpccjcccccijbbb",
         "bbbjhcgcijcccjhcfccfjbbb",
         "bbbjjjjjjjicnjjjjjjjjbbb",
-        "bbbjicccdjcccjgccccejbbb",
+        "bbbjicccdjcccjgecccejbbb",
         "bbbjcccccjnccjccccccjbbb",
-        "bbbjcccccacccaccccccjbbb",
+        "bbbjcccccacccacccccejbbb",
         "bbbjcccccjcccjcccccgjbbb",
         "bbbjhcccfjcccjhccccijbbb",
         "bbbjjjjjjjjjjjjjjjjjjbbb",
@@ -9735,6 +10788,18 @@
           "x": 19,
           "y": 18,
           "chance": 8
+        },
+        {
+          "item": "tools_medical",
+          "x": 12,
+          "y": 13,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 16,
+          "y": 12,
+          "chance": 22
         }
       ]
     }
@@ -9811,6 +10876,18 @@
           "x": 7,
           "y": 16,
           "chance": 12
+        },
+        {
+          "item": "cannedfood",
+          "x": 9,
+          "y": 13,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 12,
+          "y": 7,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -10295,6 +11372,18 @@
           "x": 7,
           "y": 8,
           "chance": 7
+        },
+        {
+          "item": "cannedfood",
+          "x": 16,
+          "y": 14,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 8,
+          "y": 13,
+          "chance": 22
         }
       ],
       "place_monster": [
@@ -10322,6 +11411,31 @@
           "x": 20,
           "y": 15,
           "text": "WE WAITED THREE DAYS"
+        },
+        {
+          "x": 20,
+          "y": 9,
+          "text": "LAST BUS NEVER ARRIVED"
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 15,
+          "y": 11,
+          "intensity": 2
+        },
+        {
+          "field": "fd_blood",
+          "x": 16,
+          "y": 11,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 17,
+          "y": 11,
+          "intensity": 1
         }
       ]
     }
@@ -10339,7 +11453,7 @@
         "hhhhjjjkjjjjajkjjjjjjhhh",
         "hhhhjcbbbfjbbbjcbbbfjhhh",
         "hhhhjbbbbbjvbbjbbbbbjhhh",
-        "hhhhjbbbbbjbbujbbbbbjhhh",
+        "hhhhjbbbbbjwbujbbbbbjhhh",
         "hhhhjbbebdjbbbjdbbbbjhhh",
         "hhhhjbbbbbjbbwjbbbbgjhhh",
         "hhhhjbbbbcjbbbjbbbbbjhhh",
@@ -10441,6 +11555,18 @@
           "x": 7,
           "y": 8,
           "chance": 7
+        },
+        {
+          "item": "tools_medical",
+          "x": 5,
+          "y": 5,
+          "chance": 22
+        },
+        {
+          "item": "tools_medical",
+          "x": 9,
+          "y": 10,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -10453,6 +11579,37 @@
           "x": 14,
           "y": 18,
           "text": "WE WAITED THREE DAYS"
+        },
+        {
+          "x": 10,
+          "y": 7,
+          "text": "LAST BUS NEVER ARRIVED"
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 9,
+          "y": 11,
+          "intensity": 2
+        },
+        {
+          "field": "fd_blood",
+          "x": 8,
+          "y": 11,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 7,
+          "y": 11,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 6,
+          "y": 11,
+          "intensity": 1
         }
       ]
     }
@@ -10584,6 +11741,18 @@
           "x": 7,
           "y": 8,
           "chance": 6
+        },
+        {
+          "item": "SUS_office_desk",
+          "x": 16,
+          "y": 13,
+          "chance": 22
+        },
+        {
+          "item": "tools_medical",
+          "x": 13,
+          "y": 15,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -10659,6 +11828,18 @@
           "x": 7,
           "y": 16,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 9,
+          "y": 11,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 9,
+          "y": 13,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -10687,7 +11868,7 @@
         "ggggggggggghhhgggggggggg",
         "ggggiiijiiiiaijiiiiiiggg",
         "ggggibbdbbbbbbbbbcbbiggg",
-        "ggggibcbbbbbbfbbbbbbiggg",
+        "ggggibcbbbbbbfcbbbbbiggg",
         "ggggibbbbbbbbbbbbbbniggg",
         "ggggibbebbdbbbbbbbbbiggg",
         "ggggibbbbkkkkakkkbbbiggg",
@@ -10695,7 +11876,7 @@
         "hhhhibbbbkmbbbbbkbbnihhh",
         "hhhhibdbbklbbbbbkbbbihhh",
         "hhhhibbbbkmbbbbbkbbpihhh",
-        "ggggibbbbkfbbbbbkdbbiggg",
+        "ggggibbbbkfcbbbbkdbbiggg",
         "ggggimbbbkkkakkkkbboiggg",
         "ggggibbbbbnbbbpbbbbbiggg",
         "ggggibbbbbbbbbbbbbbbiggg",
@@ -10741,6 +11922,18 @@
           "x": 6,
           "y": 12,
           "chance": 7
+        },
+        {
+          "item": "cannedfood",
+          "x": 10,
+          "y": 11,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 5,
+          "y": 15,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -10753,6 +11946,37 @@
           "x": 4,
           "y": 12,
           "text": "WE WAITED THREE DAYS"
+        },
+        {
+          "x": 14,
+          "y": 15,
+          "text": "NO FOOD LEFT AT DISTRIBUTION"
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 13,
+          "y": 10,
+          "intensity": 2
+        },
+        {
+          "field": "fd_blood",
+          "x": 13,
+          "y": 11,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 13,
+          "y": 12,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 13,
+          "y": 13,
+          "intensity": 1
         }
       ]
     }
@@ -10774,10 +11998,10 @@
         "bbbbkdddddkdddkdddddkbbb",
         "bbbbkwdddvkddjkdddddkbbb",
         "bbbbkdddddkfddkfddddkbbb",
-        "cccckdddudadddadddhdkccc",
+        "cccckdddudadddadddhfkccc",
         "cccckmmammkdddkmmammkccc",
         "cccckmjdimkddikmonrmkccc",
-        "bbbbkmjdjmkdddkmpnsmkbbb",
+        "bbbbkmjdjmkfddkmpnsmkbbb",
         "bbbbkmgdgmkhdhkmqntmkbbb",
         "bbbbkmdddmkddfkmnnnmkbbb",
         "bbbbkmammmkdddkmammmkbbb",
@@ -10874,6 +12098,18 @@
           "x": 19,
           "y": 18,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 8,
+          "y": 15,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 6,
+          "y": 15,
+          "chance": 22
         }
       ],
       "place_monster": [
@@ -10969,6 +12205,18 @@
           "x": 7,
           "y": 16,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 8,
+          "y": 9,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 8,
+          "y": 8,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -11112,6 +12360,18 @@
           "x": 7,
           "y": 16,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 7,
+          "y": 13,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 15,
+          "y": 15,
+          "chance": 22
         }
       ],
       "place_monster": [
@@ -11589,6 +12849,18 @@
           "x": 13,
           "y": 13,
           "chance": 6
+        },
+        {
+          "item": "bed",
+          "x": 5,
+          "y": 8,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 5,
+          "y": 11,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -11620,11 +12892,11 @@
         "bbbkdddddkmddkddddddkbbb",
         "bbbkdddddadddadddddjkbbb",
         "bbbkdddddkddnkddddddkbbb",
-        "bbbkdddddkfddkjdddddkbbb",
+        "bbbkfddddkfddkjdddddkbbb",
         "bbbkhdddjkoddkiddddgkbbb",
         "bbbkkkkkkkiddkkkkkkkkbbb",
         "bbbkjddddkddjkhidjdfkbbb",
-        "bbbkdddddkdddkddddddkbbb",
+        "bbbkdddddkdddkfdddddkbbb",
         "bbbkdddddkdddkddddddkbbb",
         "bbbkdddddadddaddddddkbbb",
         "bbbkdddddkmddkddddddkbbb",
@@ -11730,6 +13002,18 @@
           "x": 14,
           "y": 18,
           "chance": 5
+        },
+        {
+          "item": "cannedfood",
+          "x": 19,
+          "y": 7,
+          "chance": 22
+        },
+        {
+          "item": "tools_medical",
+          "x": 10,
+          "y": 16,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -11758,8 +13042,8 @@
         "ffffffffffffffffffffffff",
         "fffggihggggaghgggggggfff",
         "fffgbbcbbbbbbbbbbbeegfff",
-        "fffgbebbbbbjjjajjjbbgfff",
-        "fffgbbbbbbrjlkkkpjbbgfff",
+        "fffgbebbbbbjjjajjjcbgfff",
+        "fffgbcbbbbrjlkkkpjbbgfff",
         "fffgbbbdbbbjmkkkkjbbgfff",
         "fffgbbbbbbbjnkkkkjbbgfff",
         "fffgrbbbbbbjokkkkjrbgfff",
@@ -11821,6 +13105,20 @@
           "x": 10,
           "y": 12,
           "text": "TURN BACK - QUARANTINE"
+        }
+      ],
+      "place_items": [
+        {
+          "item": "cannedfood",
+          "x": 10,
+          "y": 14,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 10,
+          "y": 7,
+          "chance": 22
         }
       ]
     }
@@ -11918,6 +13216,18 @@
           "x": 7,
           "y": 8,
           "chance": 7
+        },
+        {
+          "item": "cannedfood",
+          "x": 12,
+          "y": 11,
+          "chance": 22
+        },
+        {
+          "item": "tools_medical",
+          "x": 19,
+          "y": 12,
+          "chance": 22
         }
       ],
       "place_monster": [
@@ -12072,6 +13382,18 @@
           "x": 7,
           "y": 8,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 16,
+          "y": 18,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 12,
+          "y": 13,
+          "chance": 22
         }
       ]
     }
@@ -12198,6 +13520,18 @@
           "x": 7,
           "y": 8,
           "chance": 7
+        },
+        {
+          "item": "tools_medical",
+          "x": 4,
+          "y": 15,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 10,
+          "y": 16,
+          "chance": 22
         }
       ],
       "place_monster": [
@@ -12325,6 +13659,18 @@
           "x": 7,
           "y": 8,
           "chance": 7
+        },
+        {
+          "item": "cannedfood",
+          "x": 14,
+          "y": 13,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 12,
+          "y": 8,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -12361,7 +13707,7 @@
         "hhhjjjjjjjbbbjjjjjjjjhhh",
         "hhhjcbbbcjdbbjcbcebcjhhh",
         "hhhjbbbbbjmbbjbbbbbmjhhh",
-        "hhhjbbbbbjlbbjbbbbbbjhhh",
+        "hhhjbbbbbjldbjbbbbbbjhhh",
         "hhhjgbbbbabbbabbbbbbjhhh",
         "hhhjbbbbbjbbbjgbbbbbjhhh",
         "hhhjbbbbbjbbbjbbbbbbjhhh",
@@ -12442,6 +13788,18 @@
           "x": 7,
           "y": 8,
           "chance": 7
+        },
+        {
+          "item": "tools_medical",
+          "x": 14,
+          "y": 5,
+          "chance": 22
+        },
+        {
+          "item": "tools_medical",
+          "x": 19,
+          "y": 12,
+          "chance": 22
         }
       ],
       "place_monster": [
@@ -12774,14 +14132,14 @@
         "bbbkdddddkddqkdddddgkbbb",
         "bbbkdddddadddaddddddkbbb",
         "bbbkfddddkddjkddddddkbbb",
-        "bbbkddddhkdddkddddddkbbb",
+        "bbbkdddfhkdddkddddddkbbb",
         "bbbkdddddkdddkddddddkbbb",
         "bbbkidddjkdddkididjgkbbb",
         "bbbkkkkkkkdddkkkkkkkkbbb",
         "bbbkjdddekdddkhddddfkbbb",
         "bbbkdddddkddokddddddkbbb",
         "bbbkdddddadddaddddddkbbb",
-        "bbbkdddddkodikddddddkbbb",
+        "bbbkdddddkodikdfddddkbbb",
         "bbbkidddgkdddkihdddjkbbb",
         "bbbkkkkkkkkkkkkkkkkkkbbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
@@ -12901,6 +14259,18 @@
           "x": 19,
           "y": 18,
           "chance": 8
+        },
+        {
+          "item": "cannedfood",
+          "x": 12,
+          "y": 9,
+          "chance": 22
+        },
+        {
+          "item": "SUS_office_desk",
+          "x": 15,
+          "y": 18,
+          "chance": 22
         }
       ],
       "place_signs": [
@@ -12998,6 +14368,18 @@
           "x": 7,
           "y": 16,
           "chance": 12
+        },
+        {
+          "item": "bed",
+          "x": 9,
+          "y": 7,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 17,
+          "y": 14,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -13127,6 +14509,18 @@
           "x": 7,
           "y": 8,
           "chance": 12
+        },
+        {
+          "item": "cannedfood",
+          "x": 12,
+          "y": 5,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 11,
+          "y": 12,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -13202,6 +14596,18 @@
           "x": 13,
           "y": 6,
           "chance": 10
+        },
+        {
+          "item": "cannedfood",
+          "x": 7,
+          "y": 11,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 10,
+          "y": 10,
+          "chance": 22
         }
       ],
       "place_monster": [
@@ -13245,7 +14651,7 @@
         "bbbicccccincciecccccibbb",
         "bbbiccccciccliccccccibbb",
         "bbbigccceiccmigcchceibbb",
-        "bbbiiiiiiiccciiiiiiiibbb",
+        "bbbiiiiiiiccniiiiiiiibbb",
         "bbbihcccdigccihchccdibbb",
         "bbbiccccciccciccccccibbb",
         "bbbicccccacccaccccccibbb",
@@ -13384,6 +14790,18 @@
           "x": 7,
           "y": 8,
           "chance": 12
+        },
+        {
+          "item": "bed",
+          "x": 12,
+          "y": 11,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 10,
+          "y": 18,
+          "chance": 22
         }
       ]
     }
@@ -13453,6 +14871,18 @@
           "x": 7,
           "y": 16,
           "chance": 12
+        },
+        {
+          "item": "bed",
+          "x": 8,
+          "y": 10,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 8,
+          "y": 13,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -13544,7 +14974,7 @@
         "gggggggggggggggggggggggg",
         "ggghhhihhhhahihhhhhhhggg",
         "ggghbbbbsbbbbbbrbfbbhggg",
-        "ggghbfbbbbbcbbbbbfbbhggg",
+        "ggghbfbbbbbcbbbbbfcbhggg",
         "ggghsbbbbbbbbcsbbbbbhggg",
         "ggghbbbebbbbjjjajjjshggg",
         "ggghbbbbbbbbjlkkkpjbhggg",
@@ -13610,6 +15040,18 @@
           "x": 11,
           "y": 11,
           "chance": 10
+        },
+        {
+          "item": "bed",
+          "x": 8,
+          "y": 15,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 12,
+          "y": 15,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -13643,13 +15085,13 @@
         "hhhibbbebabbbabbbbbbihhh",
         "hhhibbbbbibbbibbbbbbihhh",
         "hhhibbbbbisbvibbbbbgihhh",
-        "hhhibbbbbibbbidbbbbbihhh",
+        "hhhibbbbbitbbidbbbbbihhh",
         "hhhigbbbdibbbigcbbudihhh",
         "hhhiiiiiiibbtiiiiiiiihhh",
         "hhhicbbbfibbbicbbbbfihhh",
         "hhhibbbbbibbbibbbbbbihhh",
         "hhhibbbbbabbbabbbbbbihhh",
-        "hhhibbbbbibbsicbbbbbihhh",
+        "hhhibbbbbibtsicbbbbbihhh",
         "hhhigbbbdibbbigbbbbdihhh",
         "hhhiiiiiiiiiiiiiiiiiihhh",
         "hhhhhhhhhhhhhhhhhhhhhhhh",
@@ -13762,6 +15204,18 @@
           "x": 7,
           "y": 8,
           "chance": 15
+        },
+        {
+          "item": "bed",
+          "x": 8,
+          "y": 6,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 15,
+          "y": 12,
+          "chance": 22
         }
       ],
       "place_monster": [
@@ -13899,6 +15353,18 @@
           "x": 7,
           "y": 8,
           "chance": 12
+        },
+        {
+          "item": "cannedfood",
+          "x": 13,
+          "y": 8,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 4,
+          "y": 10,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -13990,7 +15456,7 @@
         "bbbbbbbbbbbbbbbbbbbbbbbb",
         "bbbjjjkjjjjajkjjjjjjjbbb",
         "bbbjgcccejcccjiccchdjbbb",
-        "bbbjcccccjcccjicccccjbbb",
+        "bbbjeccccjcccjicccccjbbb",
         "bbbjcccccjcccjccccccjbbb",
         "bbbjcccccacccacccccijbbb",
         "bbbjcccccjiccjccccccjbbb",
@@ -13998,7 +15464,7 @@
         "bbbjcccccjicfjccccccjbbb",
         "bbbjhccgijcccjhccfcfjbbb",
         "bbbjjjjjjjcccjjjjjjjjbbb",
-        "bbbjicccdjfccjgccccejbbb",
+        "bbbjicccdjfccjgecccejbbb",
         "bbbjcccccjccijccccccjbbb",
         "bbbjcccccacccaccccccjbbb",
         "bbbjcccccjcccjgcccccjbbb",
@@ -14114,6 +15580,18 @@
           "x": 19,
           "y": 18,
           "chance": 8
+        },
+        {
+          "item": "cannedfood",
+          "x": 12,
+          "y": 15,
+          "chance": 22
+        },
+        {
+          "item": "SUS_office_desk",
+          "x": 14,
+          "y": 17,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -14262,7 +15740,7 @@
         "ddddddebaaaedddddddddddd",
         "ddddddeacahedddddddddddd",
         "ddddddeaaaaedddddddddddd",
-        "ddddddeaaagedddddddddddd",
+        "ddddddeaabgedddddddddddd",
         "ddddddeffffedddddddddddd",
         "dddddddddddddddddddddddd",
         "dddddddddddddddddddddddd",
@@ -14289,7 +15767,21 @@
         "b": "f_chair",
         "g": "f_desk",
         "h": "f_locker"
-      }
+      },
+      "place_items": [
+        {
+          "item": "SUS_office_desk",
+          "x": 10,
+          "y": 12,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 10,
+          "y": 10,
+          "chance": 22
+        }
+      ]
     }
   },
   {
@@ -14623,6 +16115,18 @@
           "x": 7,
           "y": 16,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 12,
+          "y": 6,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 9,
+          "y": 8,
+          "chance": 22
         }
       ],
       "place_signs": [
@@ -14642,6 +16146,31 @@
           "x": 8,
           "y": 15,
           "text": "WE WAITED THREE DAYS"
+        },
+        {
+          "x": 9,
+          "y": 5,
+          "text": "NO FOOD LEFT AT DISTRIBUTION"
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 10,
+          "y": 8,
+          "intensity": 2
+        },
+        {
+          "field": "fd_blood",
+          "x": 10,
+          "y": 7,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 10,
+          "y": 6,
+          "intensity": 1
         }
       ]
     }
@@ -14735,6 +16264,18 @@
           "x": 7,
           "y": 8,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 11,
+          "y": 15,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 5,
+          "y": 18,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -14747,6 +16288,19 @@
           "x": 20,
           "y": 4,
           "text": "WE WAITED THREE DAYS"
+        },
+        {
+          "x": 7,
+          "y": 12,
+          "text": "WE WAITED FOR THE ALL CLEAR"
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 8,
+          "y": 13,
+          "intensity": 2
         }
       ]
     }
@@ -14812,6 +16366,18 @@
           "x": 13,
           "y": 6,
           "chance": 7
+        },
+        {
+          "item": "cannedfood",
+          "x": 10,
+          "y": 10,
+          "chance": 22
+        },
+        {
+          "item": "SUS_office_desk",
+          "x": 7,
+          "y": 9,
+          "chance": 22
         }
       ],
       "place_monster": [
@@ -14956,6 +16522,18 @@
           "x": 7,
           "y": 8,
           "chance": 6
+        },
+        {
+          "item": "bed",
+          "x": 16,
+          "y": 13,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 16,
+          "y": 14,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -14990,7 +16568,7 @@
         "eeeebaagkhhhhhgaaaaabeee",
         "eeeebaagjhhhhhgaaaaabeee",
         "ffffbaagkhhhhhgaaaaabfff",
-        "ffffbdaglhhhhhgdaaaabfff",
+        "ffffbdaglmhhhhgdaaaabfff",
         "ffffbaagggiggggaaaaabfff",
         "eeeebaaaaaaaaaaaaaaabeee",
         "eeeebaaaaaaaaaaaaaaabeee",
@@ -15033,6 +16611,18 @@
           "x": 7,
           "y": 16,
           "chance": 6
+        },
+        {
+          "item": "bed",
+          "x": 8,
+          "y": 8,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 8,
+          "y": 10,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -15124,7 +16714,7 @@
         "hhgggggggggggggggggggggg",
         "hhggiiijiiiiaijiiiiiiggg",
         "hhggibbbctbbbbbbbbbbiggg",
-        "hhggibcbbbbbbfbbbbbbiggg",
+        "hhggibcbbbbbcfbbbbbbiggg",
         "hhggitbbbbbbbbbbbbbbiggg",
         "hhggidbebbbbbbbbbbbbiggg",
         "hhggibbbbbbbbbbvbbbbiggg",
@@ -15189,6 +16779,18 @@
           "x": 6,
           "y": 12,
           "chance": 7
+        },
+        {
+          "item": "cannedfood",
+          "x": 8,
+          "y": 15,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 18,
+          "y": 11,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -15322,6 +16924,18 @@
           "x": 7,
           "y": 8,
           "chance": 7
+        },
+        {
+          "item": "cannedfood",
+          "x": 11,
+          "y": 5,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 19,
+          "y": 11,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -15426,6 +17040,18 @@
           "x": 7,
           "y": 8,
           "chance": 6
+        },
+        {
+          "item": "bed",
+          "x": 9,
+          "y": 9,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 6,
+          "y": 18,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -15438,6 +17064,37 @@
           "x": 15,
           "y": 8,
           "text": "TURN BACK - QUARANTINE"
+        },
+        {
+          "x": 15,
+          "y": 11,
+          "text": "KEEP THE GATE CLOSED"
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 12,
+          "y": 9,
+          "intensity": 2
+        },
+        {
+          "field": "fd_blood",
+          "x": 12,
+          "y": 10,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 12,
+          "y": 11,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 12,
+          "y": 12,
+          "intensity": 1
         }
       ]
     }
@@ -15516,8 +17173,8 @@
         "ccbbbbbbbbbbbbbbbbbbbbbb",
         "ccbbbbbbbbbbbbbbbbbbbbbb",
         "ccbbkkklkkkkaklkkkkkkbbb",
-        "ccbbkjfddekdddkhdddfkbbb",
-        "ccbbkddddhkudhkdddddkbbb",
+        "ccbbkjfddekddfkhdddfkbbb",
+        "ccbbkdddfhkudhkdddddkbbb",
         "ccbbkdddddkdddkfddddkbbb",
         "ccbbkdddddkdddkiddddkbbb",
         "ccbbkdddddkddfkdddddkbbb",
@@ -15616,6 +17273,18 @@
           "x": 19,
           "y": 18,
           "chance": 6
+        },
+        {
+          "item": "SUS_office_desk",
+          "x": 15,
+          "y": 10,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 16,
+          "y": 13,
+          "chance": 22
         }
       ],
       "place_monster": [
@@ -15752,6 +17421,18 @@
           "x": 19,
           "y": 18,
           "chance": 6
+        },
+        {
+          "item": "SUS_office_desk",
+          "x": 19,
+          "y": 7,
+          "chance": 22
+        },
+        {
+          "item": "SUS_office_desk",
+          "x": 6,
+          "y": 13,
+          "chance": 22
         }
       ],
       "place_monster": [
@@ -15772,6 +17453,37 @@
           "x": 9,
           "y": 19,
           "text": "WE WAITED THREE DAYS"
+        },
+        {
+          "x": 10,
+          "y": 7,
+          "text": "LAST BUS NEVER ARRIVED"
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 7,
+          "y": 11,
+          "intensity": 2
+        },
+        {
+          "field": "fd_blood",
+          "x": 7,
+          "y": 10,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 7,
+          "y": 9,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 7,
+          "y": 8,
+          "intensity": 1
         }
       ]
     }
@@ -15867,7 +17579,7 @@
         "dddddddddddddddddddddddd",
         "dddddddddddddddddddddddd",
         "ddddddeffffedddddddddddd",
-        "ddddddebaagedddddddddddd",
+        "ddddddebabgedddddddddddd",
         "ddddddeacahedddddddddddd",
         "ddddddeaaaaedddddddddddd",
         "ddddddeaaaaedddddddddddd",
@@ -15897,7 +17609,21 @@
         "b": "f_chair",
         "g": "f_desk",
         "h": "f_locker"
-      }
+      },
+      "place_items": [
+        {
+          "item": "cannedfood",
+          "x": 10,
+          "y": 10,
+          "chance": 22
+        },
+        {
+          "item": "SUS_office_desk",
+          "x": 10,
+          "y": 9,
+          "chance": 22
+        }
+      ]
     }
   },
   {
@@ -16222,7 +17948,7 @@
         "bbbkdddddkjddkddddddkbbb",
         "bbbkidddjkddjkidihddkbbb",
         "bbbkkkkkkkdddkkkkkkkkbbb",
-        "bbbkjdddekddjkhddddfkbbb",
+        "bbbkjdddekddjkhfdddfkbbb",
         "bbbkdddddkddikiddddhkbbb",
         "bbbkdddddkdddkfdddddkbbb",
         "bbbkjddddadddaddddddkbbb",
@@ -16336,6 +18062,18 @@
           "x": 19,
           "y": 18,
           "chance": 3
+        },
+        {
+          "item": "SUS_office_desk",
+          "x": 17,
+          "y": 10,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 10,
+          "y": 9,
+          "chance": 22
         }
       ],
       "place_signs": [
@@ -16420,6 +18158,18 @@
           "x": 13,
           "y": 6,
           "chance": 4
+        },
+        {
+          "item": "bed",
+          "x": 7,
+          "y": 12,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 10,
+          "y": 10,
+          "chance": 22
         }
       ],
       "place_monster": [
@@ -16455,7 +18205,7 @@
         "ccbhdjomrjddddddddddhbbb",
         "ccbhdjpmsjvdddddddddhbbb",
         "ccbhdjmmmjddddddddddhbbb",
-        "ccbhdjajjjddddddddddhbbb",
+        "ccbhdjajjjduddddddddhbbb",
         "ccbhdddddddtvddlddddhbbb",
         "ccbhhhhhhhhhhhhhhhhhhbbb",
         "ccbbbbbbbbbbbbbbbbbbbbbb",
@@ -16521,6 +18271,18 @@
           "x": 7,
           "y": 8,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 10,
+          "y": 10,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 4,
+          "y": 11,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -16553,7 +18315,7 @@
         "gggibbbbbabbbabbbbbbiggg",
         "gggibbbdlibbbibbbbbbiggg",
         "gggibbbbbibbmilbbbbbiggg",
-        "gggibbbbcibbbibbbbbbiggg",
+        "gggibbbbcibbnibbbbbbiggg",
         "gggiiiiiiibbeiiiiiiiiggg",
         "gggicbbbeibbniclbbbeiggg",
         "gggibbbbbibbbiobbbbciggg",
@@ -16561,7 +18323,7 @@
         "gggibbbbbabbbabbbbbbiggg",
         "gggicbbbbibbbibbbbbbiggg",
         "gggibbbbbipbmibbbbbbiggg",
-        "gggifbbbbiobbifbbbbbiggg",
+        "gggifbbbbiobnifbbbbbiggg",
         "gggiiiiiiiiiiiiiiiiiiggg",
         "gggggggggggggggggggggggg",
         "gggggggggggggggggggggggg",
@@ -16639,6 +18401,18 @@
           "x": 7,
           "y": 8,
           "chance": 7
+        },
+        {
+          "item": "cannedfood",
+          "x": 14,
+          "y": 13,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 4,
+          "y": 12,
+          "chance": 22
         }
       ]
     }
@@ -16717,6 +18491,20 @@
           "x": 17,
           "y": 4,
           "text": "WE WAITED THREE DAYS"
+        }
+      ],
+      "place_items": [
+        {
+          "item": "cannedfood",
+          "x": 5,
+          "y": 12,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 14,
+          "y": 5,
+          "chance": 22
         }
       ]
     }
@@ -16864,6 +18652,18 @@
           "x": 4,
           "y": 18,
           "chance": 4
+        },
+        {
+          "item": "cannedfood",
+          "x": 6,
+          "y": 14,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 6,
+          "y": 13,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -16895,9 +18695,9 @@
         "bbbiccccciccciccccccibbb",
         "bbbicccccacccaccccccibbb",
         "bbbicccfkicccihcccccibbb",
-        "bbbicccccicccihcccccibbb",
+        "bbbiccccnicccihcccccibbb",
         "bbbigccccimccigcccceibbb",
-        "bbbiiiiiiiccciiiiiiiibbb",
+        "bbbiiiiiiincciiiiiiiibbb",
         "bbbihhccdinccihcccccibbb",
         "bbbicccccilcliccccchibbb",
         "bbbicccccigcciecccccibbb",
@@ -17022,6 +18822,18 @@
           "x": 7,
           "y": 8,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 14,
+          "y": 14,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 19,
+          "y": 16,
+          "chance": 22
         }
       ]
     }
@@ -17108,11 +18920,11 @@
         "bbbhkkakkddkpllllkdyhbbc",
         "bbbhktsukddkkakkkkddhbbc",
         "bbbhkusvkddddddzdgdxhbbc",
-        "bbbhktswkddddgddddddhbbc",
+        "bbbhktswkddddgdddddyhbbc",
         "bbbhkssskdddddddddddhbbc",
         "bbbhkakkkdddddddddddhbbc",
         "bbbhdddddddddddddddAhbbc",
-        "bbbhAdddddddddddddddhbbc",
+        "bbbhAdddddddddddydddhbbc",
         "bbbhddddddddddddxgddhbbc",
         "bbbhhhhhhhhhhhhhhhhhhbbc",
         "bbbbbbbbbbbbbbbbbbbbbbbc",
@@ -17186,6 +18998,18 @@
           "x": 7,
           "y": 8,
           "chance": 6
+        },
+        {
+          "item": "bed",
+          "x": 5,
+          "y": 11,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 8,
+          "y": 5,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -17275,6 +19099,18 @@
           "x": 13,
           "y": 13,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 16,
+          "y": 9,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 15,
+          "y": 18,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -17303,13 +19139,13 @@
         "bbbbbbbbbbbbbbbbbbbbbbbb",
         "bbbkkklkkkkaklkkkkkkkbbb",
         "bbbkhdddfkdddkjdddddkbbb",
-        "bbbkddddhkdddkgdddddkbbb",
+        "bbbkfdddhkdddkgdddddkbbb",
         "bbbkdddddadddaddddddkbbb",
         "bbbkdddddkoddkjddddjkbbb",
         "bbbkdddddkdddkddddddkbbb",
         "bbbkidddjkddjkiddddgkbbb",
         "bbbkkkkkkkmdnkkkkkkkkbbb",
-        "bbbkjdddekddmkhdiddfkbbb",
+        "bbbkjdddekddmkhfiddfkbbb",
         "bbbkdddddkdddkddddddkbbb",
         "bbbkdddddkdddkjdddddkbbb",
         "bbbkdddddadddaddddddkbbb",
@@ -17418,6 +19254,18 @@
           "x": 14,
           "y": 12,
           "chance": 6
+        },
+        {
+          "item": "SUS_office_desk",
+          "x": 14,
+          "y": 17,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 12,
+          "y": 12,
+          "chance": 22
         }
       ]
     }
@@ -17477,7 +19325,7 @@
         "ddddddeffffedddddddddddd",
         "ddddddebaaaedddddddddddd",
         "ddddddeacahedddddddddddd",
-        "ddddddeaaagedddddddddddd",
+        "ddddddeaabgedddddddddddd",
         "ddddddeaaaaedddddddddddd",
         "ddddddeffffedddddddddddd",
         "dddddddddddddddddddddddd",
@@ -17516,6 +19364,20 @@
           "x": 11,
           "y": 10,
           "text": "TURN BACK - QUARANTINE"
+        }
+      ],
+      "place_items": [
+        {
+          "item": "SUS_office_desk",
+          "x": 10,
+          "y": 11,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 10,
+          "y": 10,
+          "chance": 22
         }
       ]
     }
@@ -17875,7 +19737,7 @@
         "gggiiijiiiiaijiiiiiiiggg",
         "gggifbbbbdbbbdbbbbbbiggg",
         "gggifcbbbbbebbbbbdbbiggg",
-        "gggibbbbbbbbbbbbbfbbiggg",
+        "gggibbbbbdbbbbbbbfbbiggg",
         "gggibbbbbebbkkkakkbciggg",
         "gggibbkkakkbkmlllkbbiggg",
         "gggibbkqptkbkmlllkbbiggg",
@@ -17883,7 +19745,7 @@
         "gggibbkspvkbkolllkbbiggg",
         "gggibbkpppkbkmlllkbbiggg",
         "gggiebkakkkbknlllkbbiggg",
-        "gggibbbbbcbbkkakkkbeiggg",
+        "gggibbbbbcbbkkakkkdeiggg",
         "gggibdbbbbbbwbbbbcbbiggg",
         "gggibbbbbbbbbbbbbbbbiggg",
         "gggibwbbdbbwbbbbbbbbiggg",
@@ -17946,6 +19808,18 @@
           "x": 5,
           "y": 11,
           "chance": 11
+        },
+        {
+          "item": "cannedfood",
+          "x": 13,
+          "y": 12,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 11,
+          "y": 18,
+          "chance": 22
         }
       ],
       "place_signs": [
@@ -17990,7 +19864,7 @@
         "bbbkidddjkdddkidddigkbbc",
         "bbbkkkkkkkjddkkkkkkkkbbc",
         "bbbkjdddekdddkhhdddfkbbc",
-        "bbbkdddddkiddkddddddkbbc",
+        "bbbkdddddkiddkffddddkbbc",
         "bbbkdddddadddaddddddkbbc",
         "bbbkdddddkgddkddddddkbbc",
         "bbbkidddgkdddkiddddjkbbc",
@@ -18106,6 +19980,18 @@
           "x": 19,
           "y": 18,
           "chance": 8
+        },
+        {
+          "item": "cannedfood",
+          "x": 14,
+          "y": 7,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 18,
+          "y": 12,
+          "chance": 22
         }
       ]
     }
@@ -18341,6 +20227,18 @@
           "x": 7,
           "y": 8,
           "chance": 12
+        },
+        {
+          "item": "cannedfood",
+          "x": 15,
+          "y": 6,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 16,
+          "y": 14,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -18429,6 +20327,18 @@
           "x": 7,
           "y": 16,
           "chance": 12
+        },
+        {
+          "item": "bed",
+          "x": 15,
+          "y": 14,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 12,
+          "y": 10,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -18703,6 +20613,18 @@
           "x": 7,
           "y": 8,
           "chance": 15
+        },
+        {
+          "item": "cannedfood",
+          "x": 10,
+          "y": 17,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 4,
+          "y": 5,
+          "chance": 22
         }
       ],
       "place_monster": [
@@ -19056,6 +20978,18 @@
           "x": 7,
           "y": 8,
           "chance": 12
+        },
+        {
+          "item": "cannedfood",
+          "x": 12,
+          "y": 17,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 4,
+          "y": 9,
+          "chance": 22
         }
       ]
     }
@@ -19071,11 +21005,11 @@
         "bbbbbbbbbbbbbbbbbbbbbbbc",
         "bbbbbbbbbbbbbbbbbbbbbbbc",
         "bbbkkklkkkkaklkkkkkkkbbc",
-        "bbbkhdddfkddjkjidddekbbc",
+        "bbbkhfddfkddjkjidddekbbc",
         "bbbkdddddkdddkjdddddkbbc",
         "bbbkfddddkdddkddddddkbbc",
         "bbbkdddddadddaddddddkbbc",
-        "bbbkdddddkddpkddddddkbbc",
+        "bbbkddddfkddpkddddddkbbc",
         "bbbkddddhkddikddddddkbbc",
         "bbbkdddddkdddkddddddkbbc",
         "bbbkidddjkoddkigdjdgkbbc",
@@ -19203,6 +21137,18 @@
           "x": 19,
           "y": 18,
           "chance": 8
+        },
+        {
+          "item": "SUS_office_desk",
+          "x": 19,
+          "y": 17,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 10,
+          "y": 12,
+          "chance": 22
         }
       ]
     }
@@ -19334,6 +21280,18 @@
           "x": 7,
           "y": 16,
           "chance": 12
+        },
+        {
+          "item": "cannedfood",
+          "x": 15,
+          "y": 14,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 8,
+          "y": 12,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -19667,8 +21625,8 @@
         "bbbbkkklkkkkaklkkkkkkbbb",
         "bbbbkjdfdekdddkhddffkbbb",
         "bbbbkddddhkdddkiddddkbbb",
-        "bbbbkiddddkddjkddddhkbbb",
-        "bbbbkdddddkjddkdddddkbbb",
+        "bbbbkidddfkddjkddddhkbbb",
+        "bbbbkdddddkjddkddddfkbbb",
         "bbbbkdddddkiddkdddddkbbb",
         "bbbbkdddddkdddkdddddkbbb",
         "bbbbkdddddadddadddddkbbb",
@@ -19772,6 +21730,18 @@
           "x": 19,
           "y": 18,
           "chance": 6
+        },
+        {
+          "item": "bed",
+          "x": 16,
+          "y": 15,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 18,
+          "y": 13,
+          "chance": 22
         }
       ],
       "place_monster": [
@@ -20011,6 +21981,18 @@
           "x": 7,
           "y": 8,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 13,
+          "y": 11,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 8,
+          "y": 13,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -20023,6 +22005,37 @@
           "x": 11,
           "y": 11,
           "text": "WATER GONE"
+        },
+        {
+          "x": 19,
+          "y": 11,
+          "text": "KEEP THE GATE CLOSED"
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 15,
+          "y": 12,
+          "intensity": 2
+        },
+        {
+          "field": "fd_blood",
+          "x": 15,
+          "y": 11,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 15,
+          "y": 10,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 15,
+          "y": 9,
+          "intensity": 1
         }
       ]
     }
@@ -20092,6 +22105,18 @@
           "x": 7,
           "y": 16,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 9,
+          "y": 14,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 9,
+          "y": 11,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -20247,14 +22272,14 @@
         "hhhhjjjkjjjjajkjjjjjjhhh",
         "hhhhjcbbbfjbbbjcgbbfjhhh",
         "hhhhjbbbbdjxbyjbbbbbjhhh",
-        "hhhhjbbbbbjbbyjbbbbbjhhh",
+        "hhhhjbbbbbjybyjbbbbbjhhh",
         "hhhhjbbebbjbbzjbbbbbjhhh",
         "hhhhjbbbbcjbbbjbbbbcjhhh",
         "hhhhjbbbbbjbbbjbbbbbjhhh",
         "hhhhjbbbbbabbbabbbdbjhhh",
         "hhhhjllalljbbbjllalljhhh",
         "hhhhjlrquljxbbjlnmpljhhh",
-        "hhhhjlsqvljbbbjlnmnljhhh",
+        "hhhhjlsqvljybbjlnmnljhhh",
         "hhhhjltqwljAbbjlomoljhhh",
         "hhhhjlqqqljbbbjlmmmljhhh",
         "hhhhjlallljbbbjlallljhhh",
@@ -20356,6 +22381,18 @@
           "x": 7,
           "y": 8,
           "chance": 7
+        },
+        {
+          "item": "bed",
+          "x": 6,
+          "y": 13,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 16,
+          "y": 15,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -20368,6 +22405,37 @@
           "x": 12,
           "y": 19,
           "text": "WE WAITED THREE DAYS"
+        },
+        {
+          "x": 17,
+          "y": 17,
+          "text": "KEEP THE GATE CLOSED"
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 17,
+          "y": 13,
+          "intensity": 2
+        },
+        {
+          "field": "fd_blood",
+          "x": 17,
+          "y": 14,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 17,
+          "y": 15,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 17,
+          "y": 16,
+          "intensity": 1
         }
       ]
     }
@@ -20573,14 +22641,14 @@
         "bbbbbbbbbbbbbbbbbbbbbbbb",
         "bbbbjjjkjjjjajkjjjjjjbbb",
         "bbbbjidmdejdddjidddejbbb",
-        "bbbbjdddddjdddjmddddjbbb",
+        "bbbbjddnddjdddjmddddjbbb",
         "bbbbjdddddjddnjnddddjbbb",
         "bbbbjddgddjdddjdddddjbbb",
         "bbbbjdddddjhddjdddddjbbb",
         "bbbbjdddddjdddjddddhjbbb",
         "bbbbjnddddadddadddddjbbb",
         "bbbbjllalljddqjllalljbbb",
-        "bbbbjlmdiljdddjlidhljbbb",
+        "bbbbjlmdiljddnjlidhljbbb",
         "bbbbjlndoljpddjlidiljbbb",
         "bbbbjlhddljhddjlfdfljbbb",
         "bbbbjldddljdddjldddljbbb",
@@ -20677,6 +22745,18 @@
           "x": 7,
           "y": 8,
           "chance": 6
+        },
+        {
+          "item": "SUS_office_desk",
+          "x": 7,
+          "y": 5,
+          "chance": 22
+        },
+        {
+          "item": "SUS_office_desk",
+          "x": 15,
+          "y": 6,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -20707,7 +22787,7 @@
         "bbbbjiccedjcccjgcccejbbb",
         "bbbbjcccccjnccjcccccjbbb",
         "bbbbjccccgjcccjccccgjbbb",
-        "bbbbjcccccjcccjcccccjbbb",
+        "bbbbjccccejcccjcccccjbbb",
         "bbbbjcccccjnccjcccchjbbb",
         "bbbbjcccccjcchjeccccjbbb",
         "bbbbjhccccacccacccccjbbb",
@@ -20794,6 +22874,18 @@
           "x": 19,
           "y": 18,
           "chance": 6
+        },
+        {
+          "item": "bed",
+          "x": 11,
+          "y": 6,
+          "chance": 22
+        },
+        {
+          "item": "SUS_office_desk",
+          "x": 9,
+          "y": 7,
+          "chance": 22
         }
       ],
       "place_monster": [
@@ -20897,7 +22989,7 @@
         "ffeebdagkhhhhhgdaaaabeee",
         "ffeebaagjhhhhhgaaaaabeee",
         "ffeebaagkhhhhhgaaaaabeee",
-        "ffeebaaglhhhhhgaaaaabeee",
+        "ffeebaaglmhhhhgaaaaabeee",
         "ffeebaagggiggggaaaaabeee",
         "ffeebdaaaaaaaaadaaaabeee",
         "ffeebaaaaaaaaagggiggbeee",
@@ -20953,6 +23045,18 @@
           "x": 7,
           "y": 16,
           "chance": 6
+        },
+        {
+          "item": "bed",
+          "x": 8,
+          "y": 6,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 15,
+          "y": 16,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -20981,7 +23085,7 @@
         "ffffffffffffffffffffffff",
         "ffffggghggggaghggggggfff",
         "ffffgbbbbtcbbbbctbbbgfff",
-        "ffffgbebbbbbbdbiiaiigfff",
+        "ffffgbedbbbbbdbiiaiigfff",
         "ffffgbbbbbbbbbbiqbrigfff",
         "ffffgrbbbbbbbbbirbsigfff",
         "ffffgbbiiiiaiiiiqbdigfff",
@@ -21043,6 +23147,18 @@
           "x": 6,
           "y": 6,
           "chance": 9
+        },
+        {
+          "item": "bed",
+          "x": 16,
+          "y": 9,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 19,
+          "y": 12,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -21380,7 +23496,7 @@
         "dddfcbikbbbbbitbbbbbfddd",
         "dddfbbijbbbbbiiiaiibfddd",
         "dddfbtikbbbbbiionribfddd",
-        "dddfbbilbbbbbiipnsibfddd",
+        "dddfbbilmbbbbiipnsibfddd",
         "dddfbbiiiaiiiiiqnnibfddd",
         "dddfbbbcbbbbbcinnnitfddd",
         "dddfbbbbbbbbbtiaiiitfddd",
@@ -21441,6 +23557,18 @@
           "x": 13,
           "y": 13,
           "chance": 6
+        },
+        {
+          "item": "SUS_office_desk",
+          "x": 15,
+          "y": 10,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 4,
+          "y": 7,
+          "chance": 22
         }
       ],
       "place_signs": [
@@ -21551,7 +23679,7 @@
         "ccbkdddddadddaddddddkbbb",
         "ccbkdddddkdddkddddddkbbb",
         "ccbkddddjkdddkddddddkbbb",
-        "ccbkidddgkdddkiddhdjkbbb",
+        "ccbkidddgkdddkiddhfjkbbb",
         "ccbkkkkkkkkkkkkkkkkkkbbb",
         "ccbbbbbbbbbbbbbbbbbbbbbb",
         "ccbbbbbbbbbbbbbbbbbbbbbb",
@@ -21646,6 +23774,18 @@
           "x": 19,
           "y": 18,
           "chance": 3
+        },
+        {
+          "item": "bed",
+          "x": 12,
+          "y": 14,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 10,
+          "y": 10,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -21810,6 +23950,18 @@
           "x": 7,
           "y": 8,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 19,
+          "y": 16,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 19,
+          "y": 15,
+          "chance": 22
         }
       ]
     }
@@ -22022,7 +24174,7 @@
         "hhhicbbbdinbbibbbbbbihhh",
         "hhhiiiiiiibbbiiiiiiiihhh",
         "hhhicbbbfibbmiccbbbfihhh",
-        "hhhibbbbbibbkibbbbbbihhh",
+        "hhhibbbbbiblkibbbbbbihhh",
         "hhhibbbbdibbbibbbbbbihhh",
         "hhhibbbbbabbbabbbbbbihhh",
         "hhhibbbbbibbbibbbbbmihhh",
@@ -22109,6 +24261,18 @@
           "x": 7,
           "y": 8,
           "chance": 7
+        },
+        {
+          "item": "bed",
+          "x": 4,
+          "y": 12,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 18,
+          "y": 5,
+          "chance": 22
         }
       ]
     }
@@ -22312,6 +24476,18 @@
           "x": 13,
           "y": 13,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 15,
+          "y": 9,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 5,
+          "y": 10,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -22348,11 +24524,11 @@
         "bbbgccfcccciojjjjjicgbbb",
         "bbbgcciiaiiiiiaiiiicgbbb",
         "bbbgxcirqsiccfccccccgbbb",
-        "bbbgwcisqtifccccccccgbbb",
+        "bbbgwwisqtifccccccccgbbb",
         "bbbgcvirquivccccccccgbbb",
         "bbbgcciqqqicccccccccgbbb",
         "bbbgvciaiiicccccccccgbbb",
-        "bbbgccccccccccccccccgbbb",
+        "bbbgwcccccccccccccccgbbb",
         "bbbggggggggggggggggggbbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
@@ -22423,6 +24599,18 @@
           "x": 7,
           "y": 8,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 6,
+          "y": 11,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 12,
+          "y": 10,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -22584,10 +24772,10 @@
         "ccbkiddddkjddkiddddgkbbb",
         "ccbkkkkkkkgdikkkkkkkkbbb",
         "ccbkjdjdekdddkhifddfkbbb",
-        "ccbkdddddkdddkddddddkbbb",
+        "ccbkdddddkdddkfdddddkbbb",
         "ccbkdddddkdddkddddddkbbb",
         "ccbkdddddadddaddddddkbbb",
-        "ccbkdddddkdddkddddddkbbb",
+        "ccbkdddddkdddkfdddddkbbb",
         "ccbkjddddkdddkhdddddkbbb",
         "ccbkddddgkjjdkiddddjkbbb",
         "ccbkkkkkkkkkkkkkkkkkkbbb",
@@ -22684,6 +24872,18 @@
           "x": 19,
           "y": 18,
           "chance": 3
+        },
+        {
+          "item": "cannedfood",
+          "x": 11,
+          "y": 18,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 6,
+          "y": 12,
+          "chance": 22
         }
       ]
     }
@@ -22706,11 +24906,11 @@
         "dddfbbbbbbbimjjjjjibfddd",
         "dddfbbbrbbbinjjjjjibfddd",
         "dddfqbiiaiiiojjjjjibfddd",
-        "dddfbsinjmiiiiaiiiicfddd",
+        "dddfcsinjmiiiiaiiiicfddd",
         "dddfbbinjnibbcbbbbbbfddd",
         "dddfrbipjpisbbbbbbbbfddd",
         "dddfqbijjjisbbbbbbbbfddd",
-        "dddfbbiaiiiqbbbbbbbbfddd",
+        "dddfcbiaiiiqbbbbbbbbfddd",
         "dddfbbbbbbbbbbbbbbbbfddd",
         "dddfbbtbbbbctbbbbrbbfddd",
         "dddffffffffffffffffffddd",
@@ -22764,6 +24964,20 @@
           "x": 11,
           "y": 10,
           "text": "WE WAITED THREE DAYS"
+        }
+      ],
+      "place_items": [
+        {
+          "item": "cannedfood",
+          "x": 9,
+          "y": 13,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 9,
+          "y": 14,
+          "chance": 22
         }
       ]
     }
@@ -23088,13 +25302,13 @@
         "gggibbbbbbbbbbbbbbbbiggg",
         "gggibbbbbbbbbbbbbdbeiggg",
         "gggibbkkakkbbkkkakkkiggg",
-        "gggibeksbtkbbkmlllqkiggg",
+        "gggideksbtkbbkmlllqkiggg",
         "gggibfktbukcbknlllrkiggg",
         "gggibtksbdkbbkollllkiggg",
         "gggibbkbbbkbbkpllllkiggg",
         "gggibtkakkkbbkkakkkkiggg",
         "gggibbbbbfcbbbbbbbbfiggg",
-        "gggibdbbbbbbbbbbbcbbiggg",
+        "gggibdbbbbbbbbbbbcbdiggg",
         "gggibbbbbbbbbbbbbbbeiggg",
         "gggibdbbbbbbbtbbbbbfiggg",
         "gggiiiiiiiiiiiiiiiiiiggg",
@@ -23153,6 +25367,18 @@
           "x": 5,
           "y": 11,
           "chance": 11
+        },
+        {
+          "item": "bed",
+          "x": 7,
+          "y": 10,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 5,
+          "y": 12,
+          "chance": 22
         }
       ],
       "place_signs": [
@@ -23197,7 +25423,7 @@
         "bbbkidddjkfdokiddddgkbbb",
         "bbbkkkkkkkddpkkkkkkkkbbb",
         "bbbkjdddekddqkhddddfkbbb",
-        "bbbkdddddkddjkddddddkbbb",
+        "bbbkdddddkddjkfdddddkbbb",
         "bbbkdddddadddaddddddkbbb",
         "bbbkdddddkdddkhdddddkbbb",
         "bbbkidddgkdddkiddddjkbbb",
@@ -23319,6 +25545,18 @@
           "x": 19,
           "y": 18,
           "chance": 8
+        },
+        {
+          "item": "cannedfood",
+          "x": 14,
+          "y": 7,
+          "chance": 22
+        },
+        {
+          "item": "SUS_office_desk",
+          "x": 14,
+          "y": 17,
+          "chance": 22
         }
       ]
     }
@@ -23388,6 +25626,18 @@
           "x": 7,
           "y": 16,
           "chance": 12
+        },
+        {
+          "item": "cannedfood",
+          "x": 9,
+          "y": 12,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 13,
+          "y": 9,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -23476,6 +25726,18 @@
           "x": 7,
           "y": 16,
           "chance": 12
+        },
+        {
+          "item": "cannedfood",
+          "x": 8,
+          "y": 9,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 18,
+          "y": 14,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -23605,6 +25867,18 @@
           "x": 7,
           "y": 8,
           "chance": 12
+        },
+        {
+          "item": "cannedfood",
+          "x": 6,
+          "y": 13,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 4,
+          "y": 12,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -23633,7 +25907,7 @@
         "hhhhhhhhhhhhhhhhhhhhhhhh",
         "hhhiiijiiiiaijiiiiiiihhh",
         "hhhicbcbfirbqicbqbdfihhh",
-        "hhhibbbbbibbbibbbbbbihhh",
+        "hhhibbbbbisbbibbbbbbihhh",
         "hhhibbbbbibbpibbbbbbihhh",
         "hhhibbbebabbbabbbbbbihhh",
         "hhhibbbbbipbbibbbbbbihhh",
@@ -23757,6 +26031,18 @@
           "x": 7,
           "y": 8,
           "chance": 15
+        },
+        {
+          "item": "cannedfood",
+          "x": 10,
+          "y": 12,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 19,
+          "y": 16,
+          "chance": 22
         }
       ]
     }
@@ -23825,6 +26111,18 @@
           "x": 7,
           "y": 16,
           "chance": 12
+        },
+        {
+          "item": "cannedfood",
+          "x": 14,
+          "y": 14,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 14,
+          "y": 15,
+          "chance": 22
         }
       ],
       "place_monster": [
@@ -23921,6 +26219,18 @@
           "x": 7,
           "y": 16,
           "chance": 12
+        },
+        {
+          "item": "cannedfood",
+          "x": 12,
+          "y": 10,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 8,
+          "y": 12,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -24089,6 +26399,18 @@
           "x": 7,
           "y": 8,
           "chance": 12
+        },
+        {
+          "item": "cannedfood",
+          "x": 12,
+          "y": 14,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 18,
+          "y": 12,
+          "chance": 22
         }
       ]
     }
@@ -24154,6 +26476,18 @@
           "x": 13,
           "y": 6,
           "chance": 10
+        },
+        {
+          "item": "SUS_office_desk",
+          "x": 10,
+          "y": 12,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 10,
+          "y": 10,
+          "chance": 22
         }
       ],
       "place_monster": [
@@ -24239,6 +26573,18 @@
           "x": 7,
           "y": 16,
           "chance": 12
+        },
+        {
+          "item": "bed",
+          "x": 7,
+          "y": 7,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 18,
+          "y": 14,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -24267,7 +26613,7 @@
         "gggggggggggggggggggggggg",
         "ggghhhihhhhahihhhhhhhggg",
         "ggghbbbbrrbbbcbbbbbbhggg",
-        "ggghbfbbbbbcbbbbbfbbhggg",
+        "ggghbfbbbbbcbbbbbfcbhggg",
         "ggghcbbbbbbbbjjjajjbhggg",
         "ggghbbbebbbbfjokknjbhggg",
         "ggghsbbbbbbbbjokkojbhggg",
@@ -24278,7 +26624,7 @@
         "ggghsbbbbjmkkkkjbbbbhggg",
         "ggghbbbbbjnkkkkjbbbbhggg",
         "ggghbcbbbjokkkkjbcbbhggg",
-        "ggghbbbbsjjajjjjbbbbhggg",
+        "ggghbcbbsjjajjjjbbbbhggg",
         "ggghbfbbbbbbbbbsbbbbhggg",
         "ggghhhhhhhhhhhhhhhhhhggg",
         "gggggggggggggggggggggggg",
@@ -24333,6 +26679,18 @@
           "x": 11,
           "y": 11,
           "chance": 10
+        },
+        {
+          "item": "cannedfood",
+          "x": 10,
+          "y": 16,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 17,
+          "y": 9,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -24425,13 +26783,13 @@
         "ggghhhihhhhahihhhhhhhggg",
         "ggghbbbrbrbbbrfbbbbshggg",
         "ggghbfbbbbbcbbbbbfbbhggg",
-        "ggghbbbbbbbbbbbbbbbbhggg",
+        "ggghbcbbbbbbbbbbbbbbhggg",
         "ggghsbbebbbbbbrbbbbbhggg",
         "ggghbbbbbbbbjjjjajjjhggg",
         "ggghbbbbbbbbjlkkkkkjhggg",
         "ggghccbbbbbdjmkkkkkjhggg",
         "ggghbbjjjajjjnkkkkkjhggg",
-        "ggghbbjokknjjokkkkkjhggg",
+        "ggghcbjokknjjokkkkkjhggg",
         "ggghfbjokkojjpkkkkkjhggg",
         "ggghbbjqkkqjjjjajjjjhggg",
         "ggghbcjjajjjbbcbbcbbhggg",
@@ -24490,6 +26848,18 @@
           "x": 11,
           "y": 11,
           "chance": 10
+        },
+        {
+          "item": "cannedfood",
+          "x": 19,
+          "y": 17,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 14,
+          "y": 8,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -24579,6 +26949,18 @@
           "x": 7,
           "y": 16,
           "chance": 12
+        },
+        {
+          "item": "bed",
+          "x": 15,
+          "y": 16,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 15,
+          "y": 14,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -24668,6 +27050,18 @@
           "x": 7,
           "y": 16,
           "chance": 12
+        },
+        {
+          "item": "cannedfood",
+          "x": 15,
+          "y": 15,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 15,
+          "y": 16,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -24748,6 +27142,18 @@
           "x": 7,
           "y": 16,
           "chance": 12
+        },
+        {
+          "item": "cannedfood",
+          "x": 18,
+          "y": 16,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 15,
+          "y": 16,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -24897,6 +27303,18 @@
           "x": 7,
           "y": 8,
           "chance": 15
+        },
+        {
+          "item": "cannedfood",
+          "x": 10,
+          "y": 6,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 4,
+          "y": 14,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -24931,12 +27349,12 @@
         "bbbjcccccjcccjhcccccjbbb",
         "bbbjcccccjccijcccccijbbb",
         "bbbjeccccjccgjfcccccjbbb",
-        "bbbjhcgcijeccjhccccfjbbb",
+        "bbbjhcgcijecejhccccfjbbb",
         "bbbjjjjjjjtccjjjjjjjjbbb",
         "bbbjicccdjcccjgccccejbbb",
         "bbbjcccccjccejccccccjbbb",
         "bbbjcccccacccaccccccjbbb",
-        "bbbjcccccjccgjccccccjbbb",
+        "bbbjcccccjcegjccccccjbbb",
         "bbbjhcccfjcchjhcccgijbbb",
         "bbbjjjjjjjjjjjjjjjjjjbbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
@@ -25051,6 +27469,18 @@
           "x": 19,
           "y": 18,
           "chance": 8
+        },
+        {
+          "item": "SUS_office_desk",
+          "x": 18,
+          "y": 18,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 14,
+          "y": 11,
+          "chance": 22
         }
       ]
     }
@@ -25270,6 +27700,18 @@
           "x": 7,
           "y": 8,
           "chance": 12
+        },
+        {
+          "item": "cannedfood",
+          "x": 10,
+          "y": 10,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 10,
+          "y": 5,
+          "chance": 22
         }
       ]
     }
@@ -25379,6 +27821,18 @@
           "x": 7,
           "y": 8,
           "chance": 12
+        },
+        {
+          "item": "cannedfood",
+          "x": 16,
+          "y": 18,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 14,
+          "y": 18,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -25454,6 +27908,18 @@
           "x": 7,
           "y": 16,
           "chance": 12
+        },
+        {
+          "item": "cannedfood",
+          "x": 8,
+          "y": 10,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 13,
+          "y": 9,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -25541,6 +28007,18 @@
           "x": 7,
           "y": 16,
           "chance": 12
+        },
+        {
+          "item": "bed",
+          "x": 15,
+          "y": 14,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 7,
+          "y": 10,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -25980,7 +28458,7 @@
         "ddddddebaaaedddddddddddd",
         "ddddddeacahedddddddddddd",
         "ddddddeaaaaedddddddddddd",
-        "ddddddeagaaedddddddddddd",
+        "ddddddebgaaedddddddddddd",
         "ddddddeffffedddddddddddd",
         "dddddddddddddddddddddddd",
         "dddddddddddddddddddddddd",
@@ -26007,7 +28485,21 @@
         "b": "f_chair",
         "g": "f_desk",
         "h": "f_locker"
-      }
+      },
+      "place_items": [
+        {
+          "item": "SUS_office_desk",
+          "x": 8,
+          "y": 12,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 10,
+          "y": 10,
+          "chance": 22
+        }
+      ]
     }
   },
   {
@@ -26515,7 +29007,7 @@
         "cccccccccccccccccccccccc",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
         "bbbbkkklkkkkaklkkkkkkbbb",
-        "bbbbkjhddekddvkhdddfkbbb",
+        "bbbbkjhfdekddvkhfddfkbbb",
         "bbbbkdddddktddkdddddkbbb",
         "bbbbkdddddkuddkdddddkbbb",
         "bbbbkdddddkdddkfddddkbbb",
@@ -26617,6 +29109,18 @@
           "x": 19,
           "y": 18,
           "chance": 6
+        },
+        {
+          "item": "SUS_office_desk",
+          "x": 6,
+          "y": 13,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 18,
+          "y": 13,
+          "chance": 22
         }
       ],
       "place_monster": [
@@ -26720,6 +29224,18 @@
           "x": 7,
           "y": 16,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 14,
+          "y": 14,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 9,
+          "y": 9,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -26732,6 +29248,37 @@
           "x": 10,
           "y": 15,
           "text": "TURN BACK - QUARANTINE"
+        },
+        {
+          "x": 13,
+          "y": 11,
+          "text": "KEEP THE GATE CLOSED"
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 11,
+          "y": 7,
+          "intensity": 2
+        },
+        {
+          "field": "fd_blood",
+          "x": 11,
+          "y": 8,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 11,
+          "y": 9,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 11,
+          "y": 10,
+          "intensity": 1
         }
       ]
     }
@@ -26810,6 +29357,18 @@
           "x": 7,
           "y": 16,
           "chance": 6
+        },
+        {
+          "item": "bed",
+          "x": 15,
+          "y": 14,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 18,
+          "y": 14,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -26822,6 +29381,31 @@
           "x": 9,
           "y": 6,
           "text": "WATER GONE"
+        },
+        {
+          "x": 15,
+          "y": 13,
+          "text": "NO FOOD LEFT AT DISTRIBUTION"
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 16,
+          "y": 16,
+          "intensity": 2
+        },
+        {
+          "field": "fd_blood",
+          "x": 16,
+          "y": 15,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 16,
+          "y": 14,
+          "intensity": 1
         }
       ]
     }
@@ -26845,7 +29429,7 @@
         "bbbbhdddjmkkkkkjdddphbbb",
         "bbbbhdddjlkkkkkjddddhbbb",
         "bbbbhdedjmkkkkkjdddphbbb",
-        "bbbbhdddjnkkkkkjqdddhbbb",
+        "bbbbhdddjnokkkkjqdddhbbb",
         "bbbbhdddjjjajjjjddddhbbb",
         "bbbbhdddddddpdddddddhbbb",
         "bbbbhddddddddddddddphbbb",
@@ -26911,6 +29495,18 @@
           "x": 7,
           "y": 8,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 7,
+          "y": 9,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 19,
+          "y": 12,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -26942,13 +29538,13 @@
         "hhhhjbbbbbjbbbjbbbbgjhhh",
         "hhhhjbbbbcjbbbjbbbbbjhhh",
         "hhhhjbbebbjbbbjbbbbbjhhh",
-        "hhhhjbbbbbjbbxjbbbbbjhhh",
+        "hhhhjbbbbbjbyxjbbbbbjhhh",
         "hhhhjbbbbbjbbbjbbbbbjhhh",
         "hhhhjbbbbbabbbabbbbbjhhh",
         "hhhhjllalljbbbjllalljhhh",
         "hhhhjlrquljybfjlnmpljhhh",
         "hhhhjlsqvljbbAjlnmnljhhh",
-        "hhhhjltqwljbbbjlomoljhhh",
+        "hhhhjltqwljbbyjlomoljhhh",
         "hhhhjlqqqljbbxjlmmmljhhh",
         "hhhhjlallljbbzjlallljhhh",
         "hhhhjgbbbdjybbjgbbbdjhhh",
@@ -27049,6 +29645,18 @@
           "x": 7,
           "y": 8,
           "chance": 7
+        },
+        {
+          "item": "cannedfood",
+          "x": 8,
+          "y": 13,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 16,
+          "y": 14,
+          "chance": 22
         }
       ],
       "place_monster": [
@@ -27133,6 +29741,18 @@
           "x": 7,
           "y": 16,
           "chance": 6
+        },
+        {
+          "item": "bed",
+          "x": 9,
+          "y": 11,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 9,
+          "y": 10,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -27222,6 +29842,18 @@
           "x": 7,
           "y": 16,
           "chance": 6
+        },
+        {
+          "item": "bed",
+          "x": 10,
+          "y": 16,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 13,
+          "y": 6,
+          "chance": 22
         }
       ],
       "place_monster": [
@@ -27242,6 +29874,31 @@
           "x": 14,
           "y": 6,
           "text": "WATER GONE"
+        },
+        {
+          "x": 14,
+          "y": 15,
+          "text": "LAST BUS NEVER ARRIVED"
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 11,
+          "y": 16,
+          "intensity": 2
+        },
+        {
+          "field": "fd_blood",
+          "x": 11,
+          "y": 15,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 11,
+          "y": 14,
+          "intensity": 1
         }
       ]
     }
@@ -27258,7 +29915,7 @@
         "bbbbbbbbbbbcccbbbbbbbbbb",
         "bbbbjjjkjjjjajkjjjjjjbbb",
         "bbbbjidddejdddjidddejbbb",
-        "bbbbjdddddjpddjnddddjbbb",
+        "bbbbjdddddjpdnjnddddjbbb",
         "bbbbjdddddjddqjhdddmjbbb",
         "bbbbjddgdnjdddjdddddjbbb",
         "bbbbjddddmjdddjdddddjbbb",
@@ -27362,6 +30019,18 @@
           "x": 7,
           "y": 8,
           "chance": 6
+        },
+        {
+          "item": "bed",
+          "x": 11,
+          "y": 6,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 16,
+          "y": 15,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -27437,6 +30106,18 @@
           "x": 13,
           "y": 6,
           "chance": 7
+        },
+        {
+          "item": "cannedfood",
+          "x": 9,
+          "y": 9,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 7,
+          "y": 11,
+          "chance": 22
         }
       ],
       "place_monster": [
@@ -27513,6 +30194,18 @@
           "x": 7,
           "y": 16,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 15,
+          "y": 16,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 15,
+          "y": 15,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -27540,7 +30233,7 @@
         "gggggggggggggggggggggggg",
         "gggggggggggggggggggggggg",
         "ggggiiijiiiiaijiiiiiiggg",
-        "ggggibbbbdbbbbbbbvcbiggg",
+        "ggggibbbbdbbbcbbbvcbiggg",
         "ggggibcbbbbbbfbbbbbbiggg",
         "ggggibbbbbbbbbbbbbbviggg",
         "ggggitbebbbbbbbbbbbdiggg",
@@ -27606,6 +30299,18 @@
           "x": 6,
           "y": 12,
           "chance": 7
+        },
+        {
+          "item": "bed",
+          "x": 5,
+          "y": 8,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 12,
+          "y": 13,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -27618,6 +30323,31 @@
           "x": 10,
           "y": 15,
           "text": "WATER GONE"
+        },
+        {
+          "x": 9,
+          "y": 13,
+          "text": "LAST BUS NEVER ARRIVED"
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 7,
+          "y": 16,
+          "intensity": 2
+        },
+        {
+          "field": "fd_blood",
+          "x": 7,
+          "y": 15,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 7,
+          "y": 14,
+          "intensity": 1
         }
       ]
     }
@@ -27697,7 +30427,7 @@
         "ggggggggggghhhgggggggggg",
         "ggggiiijiiiiaijiiiiiiggg",
         "ggggibbbbbbbbdbbbpbbiggg",
-        "ggggibcbbbbbbfbbbbbbiggg",
+        "ggggibcbbbbbcfbbbbbbiggg",
         "ggggibbbbbbbbbbbbbbbiggg",
         "ggggibbebbbbnbbbbbbbiggg",
         "ggggibbbbkkkkakkkpbbiggg",
@@ -27705,7 +30435,7 @@
         "hhhhibbbbkmbbbbbkbbbihhh",
         "hhhhibdbmklbbbbbkcbbihhh",
         "hhhhibbbbkmbbbbbkobbihhh",
-        "ggggibbbbkfbbbbbkbbbiggg",
+        "ggggibbbbkfcbbbbkbbbiggg",
         "ggggibbbdkkkakkkkbbbiggg",
         "ggggibbbbbbbbcnbbbbniggg",
         "ggggibbbbbbbbbbbbbbdiggg",
@@ -27751,6 +30481,18 @@
           "x": 6,
           "y": 12,
           "chance": 7
+        },
+        {
+          "item": "cannedfood",
+          "x": 7,
+          "y": 18,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 17,
+          "y": 5,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -27839,6 +30581,18 @@
           "x": 7,
           "y": 16,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 8,
+          "y": 11,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 18,
+          "y": 15,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -27851,6 +30605,37 @@
           "x": 14,
           "y": 17,
           "text": "WATER GONE"
+        },
+        {
+          "x": 11,
+          "y": 9,
+          "text": "NO FOOD LEFT AT DISTRIBUTION"
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 9,
+          "y": 13,
+          "intensity": 2
+        },
+        {
+          "field": "fd_blood",
+          "x": 9,
+          "y": 12,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 9,
+          "y": 11,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 9,
+          "y": 10,
+          "intensity": 1
         }
       ]
     }
@@ -27920,6 +30705,18 @@
           "x": 7,
           "y": 16,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 9,
+          "y": 12,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 9,
+          "y": 9,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -27932,6 +30729,37 @@
           "x": 13,
           "y": 8,
           "text": "NO MORE BUSES"
+        },
+        {
+          "x": 11,
+          "y": 13,
+          "text": "LAST BUS NEVER ARRIVED"
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 10,
+          "y": 12,
+          "intensity": 2
+        },
+        {
+          "field": "fd_blood",
+          "x": 10,
+          "y": 11,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 10,
+          "y": 10,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 10,
+          "y": 9,
+          "intensity": 1
         }
       ]
     }
@@ -28009,6 +30837,18 @@
           "x": 7,
           "y": 16,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 8,
+          "y": 10,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 14,
+          "y": 15,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -28021,6 +30861,31 @@
           "x": 7,
           "y": 5,
           "text": "WATER GONE"
+        },
+        {
+          "x": 17,
+          "y": 13,
+          "text": "WE WAITED FOR THE ALL CLEAR"
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 16,
+          "y": 14,
+          "intensity": 2
+        },
+        {
+          "field": "fd_blood",
+          "x": 16,
+          "y": 15,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 16,
+          "y": 16,
+          "intensity": 1
         }
       ]
     }
@@ -28137,6 +31002,18 @@
           "x": 7,
           "y": 8,
           "chance": 7
+        },
+        {
+          "item": "cannedfood",
+          "x": 6,
+          "y": 15,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 11,
+          "y": 12,
+          "chance": 22
         }
       ],
       "place_monster": [
@@ -28183,7 +31060,7 @@
         "bbbbkmjdimkdddkmonrmkbbb",
         "bbbbkmjdjmkuddkmpnsmkbbb",
         "bbbbkmgdgmkdddkmqntmkbbb",
-        "bbbbkmdddmkdddkmnnnmkbbb",
+        "bbbbkmdddmkfddkmnnnmkbbb",
         "bbbbkmammmkhddkmammmkbbb",
         "bbbbkidddgkddjkidddjkbbb",
         "bbbbkkkkkkkkkkkkkkkkkbbb",
@@ -28272,6 +31149,18 @@
           "x": 19,
           "y": 18,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 18,
+          "y": 5,
+          "chance": 22
+        },
+        {
+          "item": "SUS_office_desk",
+          "x": 11,
+          "y": 17,
+          "chance": 22
         }
       ],
       "place_monster": [
@@ -28382,7 +31271,7 @@
         "bbbbikhchkioccikmcnkibbb",
         "bbbbikecekigccikgcckibbb",
         "bbbbikccckicccikccckibbb",
-        "bbbbikakkkicccikakkkibbb",
+        "bbbbikakkkiccmikakkkibbb",
         "bbbbigccceiccpigccceibbb",
         "bbbbiiiiiiiiiiiiiiiiibbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
@@ -28474,6 +31363,18 @@
           "x": 7,
           "y": 8,
           "chance": 6
+        },
+        {
+          "item": "SUS_office_desk",
+          "x": 16,
+          "y": 13,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 18,
+          "y": 13,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -28587,6 +31488,18 @@
           "x": 7,
           "y": 8,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 19,
+          "y": 7,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 12,
+          "y": 13,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -28674,6 +31587,18 @@
           "x": 7,
           "y": 16,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 9,
+          "y": 10,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 9,
+          "y": 11,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -28755,6 +31680,18 @@
           "x": 7,
           "y": 16,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 17,
+          "y": 15,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 8,
+          "y": 10,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -28767,6 +31704,31 @@
           "x": 14,
           "y": 9,
           "text": "WE WAITED THREE DAYS"
+        },
+        {
+          "x": 14,
+          "y": 13,
+          "text": "NO FOOD LEFT AT DISTRIBUTION"
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 16,
+          "y": 14,
+          "intensity": 2
+        },
+        {
+          "field": "fd_blood",
+          "x": 16,
+          "y": 15,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 16,
+          "y": 16,
+          "intensity": 1
         }
       ]
     }
@@ -28904,6 +31866,18 @@
           "x": 6,
           "y": 6,
           "chance": 9
+        },
+        {
+          "item": "cannedfood",
+          "x": 10,
+          "y": 12,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 10,
+          "y": 11,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -29241,7 +32215,7 @@
         "ddddddeffffedddddddddddd",
         "ddddddebaaaedddddddddddd",
         "ddddddeacagedddddddddddd",
-        "ddddddeaaaaedddddddddddd",
+        "ddddddeaaabedddddddddddd",
         "ddddddeahaaedddddddddddd",
         "ddddddeffffedddddddddddd",
         "dddddddddddddddddddddddd",
@@ -29269,7 +32243,21 @@
         "b": "f_chair",
         "g": "f_desk",
         "h": "f_locker"
-      }
+      },
+      "place_items": [
+        {
+          "item": "SUS_office_desk",
+          "x": 10,
+          "y": 10,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 8,
+          "y": 12,
+          "chance": 22
+        }
+      ]
     }
   },
   {
@@ -29863,6 +32851,12 @@
           "x": 13,
           "y": 6,
           "chance": 4
+        },
+        {
+          "item": "bed",
+          "x": 7,
+          "y": 11,
+          "chance": 22
         }
       ],
       "place_monster": [
@@ -29962,6 +32956,18 @@
           "x": 13,
           "y": 13,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 17,
+          "y": 18,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 10,
+          "y": 8,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -30058,6 +33064,18 @@
           "x": 13,
           "y": 13,
           "chance": 6
+        },
+        {
+          "item": "bed",
+          "x": 13,
+          "y": 7,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 7,
+          "y": 7,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -30096,8 +33114,8 @@
         "bbbhdmkgddddkgkgdgkdhbbb",
         "bbbhddkkakkkkdkpdpkdhbbb",
         "bbbhddddddddddkdddkdhbbb",
-        "bbbhddddddddddkakkkdhbbb",
-        "bbbhldddddddddddndddhbbb",
+        "bbbhmdddddddddkakkkdhbbb",
+        "bbbhldmdddddddddndddhbbb",
         "bbbhddldddgdddddddddhbbb",
         "bbbhhhhhhhhhhhhhhhhhhbbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
@@ -30151,6 +33169,18 @@
           "x": 7,
           "y": 8,
           "chance": 6
+        },
+        {
+          "item": "SUS_office_desk",
+          "x": 5,
+          "y": 11,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 10,
+          "y": 18,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -30314,6 +33344,18 @@
           "x": 7,
           "y": 8,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 12,
+          "y": 8,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 14,
+          "y": 6,
+          "chance": 22
         }
       ]
     }
@@ -30397,13 +33439,13 @@
         "bbbjcccccacccaccccccjbbb",
         "bbbjeccccjhccjccccccjbbb",
         "bbbjcccccjhccjccccccjbbb",
-        "bbbjcgccijcccjhccfifjbbb",
+        "bbbjcgecijcccjhccfifjbbb",
         "bbbjjjjjjjcccjjjjjjjjbbb",
         "bbbjiiccdjmccjgcccgejbbb",
         "bbbjcccccjmccjccccccjbbb",
         "bbbjcccccjeccjccccccjbbb",
         "bbbjcccccacccaccccccjbbb",
-        "bbbjcccccjcccjhcccccjbbb",
+        "bbbjcccccjeccjhcccccjbbb",
         "bbbjcccccjnccjccccccjbbb",
         "bbbjhcccfjmccjhceccijbbb",
         "bbbjjjjjjjjjjjjjjjjjjbbb",
@@ -30510,6 +33552,18 @@
           "x": 19,
           "y": 18,
           "chance": 3
+        },
+        {
+          "item": "SUS_office_desk",
+          "x": 18,
+          "y": 12,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 10,
+          "y": 8,
+          "chance": 22
         }
       ]
     }
@@ -30629,6 +33683,18 @@
           "x": 7,
           "y": 8,
           "chance": 7
+        },
+        {
+          "item": "bed",
+          "x": 14,
+          "y": 5,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 19,
+          "y": 16,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -30729,6 +33795,18 @@
           "x": 19,
           "y": 18,
           "chance": 3
+        },
+        {
+          "item": "bed",
+          "x": 9,
+          "y": 18,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 12,
+          "y": 18,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -30826,6 +33904,18 @@
           "x": 19,
           "y": 18,
           "chance": 3
+        },
+        {
+          "item": "cannedfood",
+          "x": 7,
+          "y": 13,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 14,
+          "y": 14,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -30921,6 +34011,18 @@
           "x": 13,
           "y": 13,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 13,
+          "y": 9,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 13,
+          "y": 7,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -30950,11 +34052,11 @@
         "fffggghggggaghgggggggfff",
         "fffgbbbvbbvbbbbbbbbbgfff",
         "fffgbebbbbbbiiaiiebbgfff",
-        "fffgubbbbbbbionribbbgfff",
+        "fffgucbbbbbbionribbbgfff",
         "fffgbbbdbbbbipnsibbvgfff",
         "fffgbbbbbbbbiqntibbbgfff",
         "fffgbbubbbvbinnnibbbgfff",
-        "fffgbiiiaiiiiaiiibbbgfff",
+        "fffgbiiiaiiiiaiiibbcgfff",
         "fffgbikjjjkibbbbbbbegfff",
         "fffgbikjjjlibcbbbbbbgfff",
         "fffgbiljjjjibbbbbbbbgfff",
@@ -31018,6 +34120,20 @@
           "x": 9,
           "y": 4,
           "text": "WATER GONE"
+        }
+      ],
+      "place_items": [
+        {
+          "item": "cannedfood",
+          "x": 15,
+          "y": 7,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 19,
+          "y": 8,
+          "chance": 22
         }
       ]
     }
@@ -31097,12 +34213,12 @@
         "ffffffffffffffffffffffff",
         "fffggghggggaghgggggggfff",
         "fffgbbbkbcbbbbebbbbbgfff",
-        "fffgbebbbbbjiiiiaiiigfff",
+        "fffgcebbbbbjiiiiaiiigfff",
         "fffgbbbbbbbbijbbbbcigfff",
         "fffgjbbdbbbbikbbbbbigfff",
         "fffgbbbkbbbbijbbbbbigfff",
         "fffgiiiiaiiiikbbbbbigfff",
-        "fffgimllllliiebbbbbigfff",
+        "fffgimllllliiecbbbbigfff",
         "fffginllllliiiiaiiiigfff",
         "fffgiolllllibcrbbbcbgfff",
         "fffgiplllllibbbbbbbbgfff",
@@ -31163,6 +34279,20 @@
           "x": 18,
           "y": 4,
           "text": "WE WAITED THREE DAYS"
+        }
+      ],
+      "place_items": [
+        {
+          "item": "cannedfood",
+          "x": 11,
+          "y": 17,
+          "chance": 22
+        },
+        {
+          "item": "SUS_office_desk",
+          "x": 14,
+          "y": 13,
+          "chance": 22
         }
       ]
     }
@@ -31246,6 +34376,18 @@
           "x": 13,
           "y": 13,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 6,
+          "y": 18,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 17,
+          "y": 14,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -31340,7 +34482,7 @@
         "bbbicccccicccicccccgibbb",
         "bbbicccccacccaccccccibbb",
         "bbbicccfcilccikcccclibbb",
-        "bbbiccccciccciccccccibbb",
+        "bbbicccccicccilcccccibbb",
         "bbbigccceicchigcccccibbb",
         "bbbiiiiiiiccciiiiiiiibbb",
         "bbbihcccdimccihcchhdibbb",
@@ -31349,7 +34491,7 @@
         "bbbicccccacccaccccccibbb",
         "bbbicccccilcciccccccibbb",
         "bbbiccccciccciccccccibbb",
-        "bbbigchceicckigccceeibbb",
+        "bbbigchceiclkigccceeibbb",
         "bbbiiiiiiiiiiiiiiiiiibbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
@@ -31477,6 +34619,18 @@
           "x": 7,
           "y": 8,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 18,
+          "y": 12,
+          "chance": 22
+        },
+        {
+          "item": "SUS_office_desk",
+          "x": 12,
+          "y": 18,
+          "chance": 22
         }
       ]
     }
@@ -31503,7 +34657,7 @@
         "hhhjbbbbbjbbbjbbbbbbjhhh",
         "hhhjbbbbbjobbjbbbbbbjhhh",
         "hhhjbbbbbabbbabbbbbbjhhh",
-        "hhhjbbbbbjlbbjcbbbbbjhhh",
+        "hhhjbbbbbjlbdjcbbbbbjhhh",
         "hhhjcbbbbjnbljbbbbbbjhhh",
         "hhhjeebbdjbbbjebbbbdjhhh",
         "hhhjjjjjjjjjjjjjjjjjjhhh",
@@ -31576,6 +34730,18 @@
           "x": 7,
           "y": 8,
           "chance": 7
+        },
+        {
+          "item": "bed",
+          "x": 19,
+          "y": 5,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 18,
+          "y": 10,
+          "chance": 22
         }
       ]
     }
@@ -31665,6 +34831,18 @@
           "x": 7,
           "y": 8,
           "chance": 7
+        },
+        {
+          "item": "bed",
+          "x": 19,
+          "y": 8,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 14,
+          "y": 12,
+          "chance": 22
         }
       ],
       "place_monster": [
@@ -31689,7 +34867,7 @@
         "hhhhhhhhhhhhhhhhhhhhhhhh",
         "hhhiiijiiiiaijiiiiiiihhh",
         "hhhicbbbdibbmicbbdbfihhh",
-        "hhhibbbbbibbbibbbbbbihhh",
+        "hhhibbbbbibbnibbbbbbihhh",
         "hhhibbbbbabbbabbbbbbihhh",
         "hhhibbbebibbbibbbbbbihhh",
         "hhhibbbbbikbbicbbbbbihhh",
@@ -31783,6 +34961,18 @@
           "x": 7,
           "y": 8,
           "chance": 7
+        },
+        {
+          "item": "bed",
+          "x": 7,
+          "y": 10,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 14,
+          "y": 9,
+          "chance": 22
         }
       ]
     }
@@ -31806,7 +34996,7 @@
         "bbbhdddddddjokkkkkjxhbbb",
         "bbbhjjajjddjpkkkkkjdhbbb",
         "bbbhjsrtjddjjjajjjjdhbbb",
-        "bbbhjtrujxdddgddwwddhbbb",
+        "bbbhjtrujxdddgdxwwddhbbb",
         "bbbhjsrvjdddddddddddhbbb",
         "bbbhjrrrjddddddddddwhbbb",
         "bbbhjajjjdddddddddddhbbb",
@@ -31883,6 +35073,18 @@
           "x": 7,
           "y": 8,
           "chance": 6
+        },
+        {
+          "item": "bed",
+          "x": 5,
+          "y": 12,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 7,
+          "y": 12,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -31980,6 +35182,18 @@
           "x": 13,
           "y": 13,
           "chance": 6
+        },
+        {
+          "item": "bed",
+          "x": 15,
+          "y": 8,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 6,
+          "y": 12,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -32075,6 +35289,18 @@
           "x": 13,
           "y": 13,
           "chance": 6
+        },
+        {
+          "item": "cannedfood",
+          "x": 6,
+          "y": 8,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 4,
+          "y": 13,
+          "chance": 22
         }
       ],
       "place_graffiti": [
@@ -32103,9 +35329,9 @@
         "bbbbbbbbbbbbbbbbbbbbbbbb",
         "bbbkkklkkkkaklkkkkkkkbbb",
         "bbbkhdddfkmddkjddddekbbb",
-        "bbbkdddddkmddkddddddkbbb",
+        "bbbkfddddkmddkddddddkbbb",
         "bbbkdddddadddaddddddkbbb",
-        "bbbkddddhkdddkddddddkbbb",
+        "bbbkdddfhkdddkddddddkbbb",
         "bbbkdddddkddikddddddkbbb",
         "bbbkidddjkdddkidjdjgkbbb",
         "bbbkkkkkkkdddkkkkkkkkbbb",
@@ -32220,6 +35446,18 @@
           "x": 19,
           "y": 18,
           "chance": 3
+        },
+        {
+          "item": "cannedfood",
+          "x": 16,
+          "y": 12,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 6,
+          "y": 18,
+          "chance": 22
         }
       ]
     }
@@ -32238,7 +35476,7 @@
         "dddfbbbwbbvbbbbbbbbcfddd",
         "dddfccbbbbbbbiiiaiiifddd",
         "dddfwbbbbbbbbionnnsifddd",
-        "dddfbbbbbbbbbipnnntifddd",
+        "dddfbbbcbbbbbipnnntifddd",
         "dddfcbbubbbbbiqnnnnifddd",
         "dddfiiiiaiiibirnnnnifddd",
         "dddfikjjjjlibiiaiiiifddd",
@@ -32247,7 +35485,7 @@
         "dddfimjjjjjibbbbbbbbfddd",
         "dddfikjjjjjibbbbbbbbfddd",
         "dddfiiiaiiiibbbbbbbbfddd",
-        "dddfbubbbubxbbbbbbbwfddd",
+        "dddfbubbbucxbbbbbbbwfddd",
         "dddfbbbbbbbbbbbbbbbbfddd",
         "dddffffffffffffffffffddd",
         "dddddddddddddddddddddddd",
@@ -32308,6 +35546,20 @@
           "y": 19,
           "text": "WE WAITED THREE DAYS"
         }
+      ],
+      "place_items": [
+        {
+          "item": "cannedfood",
+          "x": 14,
+          "y": 10,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 10,
+          "y": 5,
+          "chance": 22
+        }
       ]
     }
   },
@@ -32329,7 +35581,7 @@
         "ddddddebaaaedddddddddddd",
         "ddddddeacahedddddddddddd",
         "ddddddeaaaaedddddddddddd",
-        "ddddddeaagaedddddddddddd",
+        "ddddddeaagbedddddddddddd",
         "ddddddeffffedddddddddddd",
         "dddddddddddddddddddddddd",
         "dddddddddddddddddddddddd",
@@ -32356,7 +35608,21 @@
         "b": "f_chair",
         "g": "f_desk",
         "h": "f_locker"
-      }
+      },
+      "place_items": [
+        {
+          "item": "cannedfood",
+          "x": 10,
+          "y": 10,
+          "chance": 22
+        },
+        {
+          "item": "SUS_office_desk",
+          "x": 9,
+          "y": 12,
+          "chance": 22
+        }
+      ]
     }
   },
   {

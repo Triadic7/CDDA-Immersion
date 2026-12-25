@@ -84,3 +84,39 @@ visual furniture/sprite coverage, and existing loot. Verify at least three
 variants when defined. Test the intentionally sealed rooms and ensure survivors
 and monsters do not spawn in walls. Keep a back-up and use fresh worlds or
 unexplored areas; generated map tiles do not automatically regenerate.
+
+## Pass 2 — room identity and environmental scenes
+
+The second JSON-only pass changes 13 of the 14 location-bearing packs; vehicle
+engineering sites are unchanged from pass 1 to avoid interfering with the
+existing large vehicle footprints. Its 1,955 changed row layouts use existing
+terrain, furniture, vehicle, field, NPC and loot IDs.
+
+- Furniture pairings: 2,927 new seats adjacent to desks/tables/workbenches,
+  210 planters near public paths or roof-garden rooms, and 40 pieces of guard
+  cover by existing checkpoint/quarantine features.
+- Laboratory identity: 392 real lab-bench substitutions, 48 exam-chair
+  substitutions and 149 reinforced observation-panel placements in interior
+  partitions. Original prototypes and rare drops are unchanged.
+- Scenarios: 1,363 blood-trail tile placements concentrated at room thresholds,
+  416 contextual messages, 43 boarded secondary apartment doors (another
+  door remains), and two additional residential survivor placements.
+- Ordinary room-appropriate loot: 5,772 possible placement records across all
+  layout definitions, at 22% placement chance (not guaranteed loot or unique
+  equipment). Verify loot density in play; these are counts across variants,
+  not the number appearing in a single location.
+- Parking: 28 potential abandoned-car placements in verified clear 7x7
+  pavement/floor areas, at 45% chance, heavily damaged with low fuel. Lift
+  markings receive 270 decorative rear-wall details where circulation remains
+  intact; no functional elevator is implemented.
+- No world-generation probabilities or engine code changed in pass 2.
+  Preserve pass 1's tuning until actual seeded generation coverage is measured.
+
+Static checks against pass 1: 4,008 full 24x24 mapgen entries checked, 1,955
+row layouts altered; unchanged seams and vertical transitions, no new
+disconnected walkable components (door terrain considered traversable),
+validated added furniture/terrain, monster, NPC, vehicle and item-group IDs.
+Full structural check: 23 mods / 155 JSON files / 4,065 mapgen definitions;
+zero errors. The added blood field ID is an existing vanilla field.
+Engine execution, rendering, actual spawn coverage, survivor behavior,
+vehicle placement and combat/loot balance remain manual playtest requirements.

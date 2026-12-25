@@ -13,7 +13,7 @@
         "bbbbbbbbbbbbbbbbbbbbbbbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
         "bbbbbiiddnddledgddjbbbbb",
-        "bbbbbdddddddldddddjbbbbb",
+        "bbbbbdddddddlddqddjbbbbb",
         "bbbbbfddddddldddgddbbbbb",
         "bbbbbfddddcdlddddddbbbbb",
         "bbbbbdddddddadddddebbbbb",
@@ -106,6 +106,18 @@
           "x": 18,
           "y": 15,
           "chance": 35
+        },
+        {
+          "item": "dresser",
+          "x": 11,
+          "y": 12,
+          "chance": 22
+        },
+        {
+          "item": "dresser",
+          "x": 11,
+          "y": 16,
+          "chance": 22
         }
       ]
     }
@@ -124,10 +136,10 @@
         "bbbbbbbbbbbbbbbbbbbbbbbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
         "bbbbbiiddddpleddqjjbbbbb",
-        "bbbbbodddddmldddddjbbbbb",
+        "bbbbbodddddmldddqdjbbbbb",
         "bbbbbfdddddnljddgddbbbbb",
         "bbbbbfddddcdlgddddgbbbbb",
-        "bbbbbdddddddaddddddbbbbb",
+        "bbbbbdddddddadddddqbbbbb",
         "bbbbbmddddddlddddddbbbbb",
         "bbbbbdddddddlddddddbbbbb",
         "bbbbbdddddddledddddbbbbb",
@@ -217,6 +229,18 @@
           "x": 18,
           "y": 15,
           "chance": 16
+        },
+        {
+          "item": "magazines",
+          "x": 18,
+          "y": 9,
+          "chance": 22
+        },
+        {
+          "item": "homebooks",
+          "x": 13,
+          "y": 13,
+          "chance": 22
         }
       ]
     }
@@ -230,13 +254,13 @@
       "rows": [
         "ooooooooyyoooooooooooooo",
         "ooooooooyyoooooooooooooo",
-        "ooooooooyyoooooooooooooo",
+        "oooooooHyyHooooooooooooo",
         "ooooooooyyoooooooooooooo",
         "oooAABBAgAAAAAAABBAAAooo",
         "oooAmmhEhlhhhFswqqvuAooo",
         "oooAhhhhhhhhhqqqqqqqAooo",
         "oooADhkhhhhhhqqqqqqtBooo",
-        "oooBChhhhhhjnqqqqqqqAooo",
+        "oooBChGhhhhjnqqqqqqqAooo",
         "oooAihhhhhzhjqqqqqqqAooo",
         "oooAChhhhhhhhqqqqqqwAooo",
         "oooAAAAeAAAAAeAAAAeAAooo",
@@ -285,7 +309,9 @@
         "C": "t_floor",
         "D": "t_floor",
         "E": "t_floor",
-        "F": "t_linoleum_gray"
+        "F": "t_linoleum_gray",
+        "G": "t_floor",
+        "H": "t_grass"
       },
       "furniture": {
         "b": "f_bed",
@@ -307,7 +333,9 @@
         "C": "f_counter",
         "D": "f_fridge",
         "E": "f_oven",
-        "F": "f_table"
+        "F": "f_table",
+        "G": "f_armchair",
+        "H": "f_planter"
       },
       "place_items": [
         {
@@ -375,6 +403,18 @@
           "x": 10,
           "y": 16,
           "chance": 7
+        },
+        {
+          "item": "cannedfood",
+          "x": 4,
+          "y": 7,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 4,
+          "y": 13,
+          "chance": 22
         }
       ],
       "place_toilets": [
@@ -394,15 +434,15 @@
       "rows": [
         "ooooooooyyoooooooooooooo",
         "ooooooooyyoooooooooooooo",
-        "ooooooooyyoooooooooooooo",
-        "ooooooooyyoooooooooooooo",
+        "oooooooIyyoooooooooooooo",
+        "oooooooIyyoooooooooooooo",
         "oooAACBAgAAAAAAABBAAAooo",
         "oooAmmhhhlhhhsswqqvuAooo",
-        "oooAhhhhhhhhhqqqqqqwAooo",
+        "oooAhhGhhhhhhqqqqqqwAooo",
         "oooAhhkhhhhhhqqqqqqtBooo",
         "oooBhhhhhhhjnqqqqqqqAooo",
         "oooAihhhhhzhjqqqqqqvAooo",
-        "oooADhhhhEhhhqqqFqqqAooo",
+        "oooADhhhhEhhhqqqFHqqAooo",
         "oooAAAAeAAAAAeAAAAeAAooo",
         "oooAaaaaadbAaaaaAqqxAooo",
         "oooAbbaaaaaAbaaaAqqqAooo",
@@ -449,7 +489,10 @@
         "C": "t_window_frame",
         "D": "t_floor",
         "E": "t_floor",
-        "F": "t_linoleum_gray"
+        "F": "t_linoleum_gray",
+        "G": "t_floor",
+        "H": "t_linoleum_gray",
+        "I": "t_grass"
       },
       "furniture": {
         "b": "f_bed",
@@ -470,7 +513,10 @@
         "w": "f_sink",
         "D": "f_counter",
         "E": "f_fridge",
-        "F": "f_table"
+        "F": "f_table",
+        "G": "f_armchair",
+        "H": "f_chair",
+        "I": "f_planter"
       },
       "place_items": [
         {
@@ -538,6 +584,18 @@
           "x": 10,
           "y": 16,
           "chance": 3
+        },
+        {
+          "item": "bed",
+          "x": 10,
+          "y": 12,
+          "chance": 22
+        },
+        {
+          "item": "kitchen",
+          "x": 19,
+          "y": 9,
+          "chance": 22
         }
       ],
       "place_toilets": [
@@ -595,12 +653,12 @@
       "rows": [
         "nnnwwwwwnnnnxxnnnnnnnnnn",
         "nnnwwwwwnnnnxxnnnnnnnnnn",
-        "nnnwwwwwnnnnxxnnnnnnnnnn",
-        "nnnwwwwwnnnnxxnnnnnnnnnn",
+        "nnnwwwwwnnnNxxnnnnnnnnnn",
+        "nnnwwwwwnnnnxxNnnnnnnnnn",
         "nnDDgggDDDEDfDDEDDDDEDnn",
         "nnDyyyyyyDlhhKhhpupsrDnn",
         "nnDyyyyyJDlhhhhhoooooDnn",
-        "nnDyyyyyyDhhkhhhooooqEnn",
+        "nnDyyyyyyDhhkMhhooooqEnn",
         "nnDyyyyyyDhhhhjmoooooDnn",
         "nnDIyyyyyDhhhhhjoooooDnn",
         "nnDyyyyyydhhhhhhoooooDnn",
@@ -656,7 +714,9 @@
         "I": "t_thconc_floor",
         "J": "t_thconc_floor",
         "K": "t_floor",
-        "L": "t_floor"
+        "L": "t_floor",
+        "M": "t_floor",
+        "N": "t_grass"
       },
       "furniture": {
         "b": "f_bed",
@@ -682,7 +742,9 @@
         "I": "f_table",
         "J": "f_chair",
         "K": "f_counter",
-        "L": "f_sink"
+        "L": "f_sink",
+        "M": "f_armchair",
+        "N": "f_planter"
       },
       "place_items": [
         {
@@ -756,6 +818,18 @@
           "x": 4,
           "y": 17,
           "chance": 8
+        },
+        {
+          "item": "bed",
+          "x": 10,
+          "y": 15,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 10,
+          "y": 14,
+          "chance": 22
         }
       ],
       "place_toilets": [
@@ -782,7 +856,7 @@
         "nnDyyyyyGDlhhhhhoooooDnn",
         "nnDyyyyyyDLhkhhhooooqEnn",
         "nnDzyyyyJDhhhhjmoooooDnn",
-        "nnDyyyyyyDhhhhhjoooooDnn",
+        "nnDyyyyyKDhhhhhjoooooDnn",
         "nnDyyyyyydhhhhhhoooooDnn",
         "nnDyyyyyyDiMhLhhhhhhhDnn",
         "nnDyyyyyHDDDdDDDdDDdDDnn",
@@ -937,6 +1011,18 @@
           "x": 4,
           "y": 17,
           "chance": 4
+        },
+        {
+          "item": "bed",
+          "x": 10,
+          "y": 14,
+          "chance": 22
+        },
+        {
+          "item": "livingroom",
+          "x": 10,
+          "y": 5,
+          "chance": 22
         }
       ],
       "place_toilets": [
@@ -994,10 +1080,10 @@
       "rows": [
         "qqqqqqqqqqqBBqqqqqqqqqqq",
         "qqqqqqqqqqqBBqqqqqqqqqqq",
-        "qqqqqqqqqqqBBqqqqqqqqqqq",
+        "qqqqqqqqqqJBBJqqqqqqqqqq",
         "qqqCCEECCCCgCCCCEECCCqqq",
         "qqqCoohhlhhhhhhhhhojCqqq",
-        "qqqChhlhhhhhhhhhhihhCqqq",
+        "qqqChilhhhhhhhhhhihhCqqq",
         "qqqChhhhhhjhhhhhihhhCqqq",
         "qqqCCCeCDDDfDDDDCeCCCqqq",
         "qqqCaaaaDqqqqqqDwttuCqqq",
@@ -1052,7 +1138,8 @@
         "F": "t_floor",
         "G": "t_floor",
         "H": "t_floor",
-        "I": "t_floor"
+        "I": "t_floor",
+        "J": "t_grass"
       },
       "furniture": {
         "b": "f_bed",
@@ -1077,7 +1164,8 @@
         "F": "f_counter",
         "G": "f_sink",
         "H": "f_fridge",
-        "I": "f_oven"
+        "I": "f_oven",
+        "J": "f_planter"
       },
       "place_items": [
         {
@@ -1145,6 +1233,18 @@
           "x": 4,
           "y": 13,
           "chance": 7
+        },
+        {
+          "item": "homebooks",
+          "x": 10,
+          "y": 6,
+          "chance": 22
+        },
+        {
+          "item": "magazines",
+          "x": 8,
+          "y": 4,
+          "chance": 22
         }
       ],
       "place_toilets": [
@@ -1164,10 +1264,10 @@
       "rows": [
         "qqqqqqqqqqqBBqqqqqqqqqqq",
         "qqqqqqqqqqqBBqqqqqqqqqqq",
-        "qqqqqqqqqqqBBqqqqqqqqqqq",
+        "qqqqqqqqqqKBBKqqqqqqqqqq",
         "qqqCCFECCCCgCCCCEECCCqqq",
         "qqqCoohhohlhhhhhhhhjCqqq",
-        "qqqChhlhhhhhhhhhhihjCqqq",
+        "qqqChilhhhihhhhhhihjCqqq",
         "qqqChhhhhhihhhhhhhhhCqqq",
         "qqqCCCeCDDDfDDDDCeCCCqqq",
         "qqqCaaaaDqqqqqqDwttuCqqq",
@@ -1223,7 +1323,8 @@
         "G": "t_floor",
         "H": "t_floor",
         "I": "t_floor",
-        "J": "t_floor"
+        "J": "t_floor",
+        "K": "t_grass"
       },
       "furniture": {
         "b": "f_bed",
@@ -1248,7 +1349,8 @@
         "G": "f_counter",
         "H": "f_sink",
         "I": "f_fridge",
-        "J": "f_oven"
+        "J": "f_oven",
+        "K": "f_planter"
       },
       "place_items": [
         {
@@ -1316,6 +1418,18 @@
           "x": 4,
           "y": 13,
           "chance": 3
+        },
+        {
+          "item": "bed",
+          "x": 4,
+          "y": 9,
+          "chance": 22
+        },
+        {
+          "item": "livingroom",
+          "x": 8,
+          "y": 4,
+          "chance": 22
         }
       ],
       "place_toilets": [
@@ -1491,6 +1605,18 @@
           "x": 17,
           "y": 15,
           "chance": 20
+        },
+        {
+          "item": "kitchen",
+          "x": 8,
+          "y": 13,
+          "chance": 22
+        },
+        {
+          "item": "livingroom",
+          "x": 7,
+          "y": 5,
+          "chance": 22
         }
       ],
       "place_toilets": [
@@ -1515,7 +1641,7 @@
         "lllllyyAzyycyyyzyyylllll",
         "lllllyjjddddCdotrqylllll",
         "lllllyddddddddmmmmylllll",
-        "lllllyddgdddddmmmpylllll",
+        "lllllyddgFddddmmmpylllll",
         "lllllzddddddddmmmmzlllll",
         "lllllyBdddddddnummylllll",
         "lllllyeddddxddmnmoylllll",
@@ -1564,7 +1690,8 @@
         "B": "t_floor",
         "C": "t_floor",
         "D": "t_floor",
-        "E": "t_floor"
+        "E": "t_floor",
+        "F": "t_floor"
       },
       "furniture": {
         "e": "f_bookcase",
@@ -1585,7 +1712,8 @@
         "B": "f_sink",
         "C": "f_fridge",
         "D": "f_counter",
-        "E": "f_oven"
+        "E": "f_oven",
+        "F": "f_armchair"
       },
       "place_items": [
         {
@@ -1629,6 +1757,18 @@
           "x": 17,
           "y": 15,
           "chance": 9
+        },
+        {
+          "item": "livingroom",
+          "x": 6,
+          "y": 5,
+          "chance": 22
+        },
+        {
+          "item": "cannedfood",
+          "x": 6,
+          "y": 17,
+          "chance": 22
         }
       ],
       "place_toilets": [
@@ -1772,6 +1912,18 @@
           "x": 10,
           "y": 5,
           "chance": 7
+        },
+        {
+          "item": "bed",
+          "x": 6,
+          "y": 5,
+          "chance": 22
+        },
+        {
+          "item": "dresser",
+          "x": 6,
+          "y": 10,
+          "chance": 22
         }
       ],
       "place_toilets": [
@@ -1916,6 +2068,18 @@
           "x": 10,
           "y": 5,
           "chance": 3
+        },
+        {
+          "item": "bed",
+          "x": 12,
+          "y": 5,
+          "chance": 22
+        },
+        {
+          "item": "dresser",
+          "x": 17,
+          "y": 12,
+          "chance": 22
         }
       ],
       "place_toilets": [

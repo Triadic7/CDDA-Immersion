@@ -1147,7 +1147,21 @@
         "b": "f_locker",
         "c": "f_rack",
         "e": "f_crate_o"
-      }
+      },
+      "place_items": [
+        {
+          "item": "bed",
+          "x": 6,
+          "y": 9,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 4,
+          "y": 12,
+          "chance": 22
+        }
+      ]
     }
   },
   {

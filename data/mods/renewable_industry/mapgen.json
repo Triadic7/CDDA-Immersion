@@ -16,7 +16,7 @@
         ".....w            w.....",
         ".....#a           #.....",
         ".....#SS         C#.....",
-        ".....#          CC#.....",
+        ".....#d         CC#.....",
         ".....#bT         c#.....",
         ".....#####++#######.....",
         "..........pp............",
@@ -46,7 +46,8 @@
         "V": "t_pavement",
         "a": "t_thconc_floor",
         "b": "t_thconc_floor",
-        "c": "t_thconc_floor"
+        "c": "t_thconc_floor",
+        "d": "t_thconc_floor"
       },
       "furniture": {
         "T": "f_ec_ri_sorting_table",
@@ -57,7 +58,8 @@
         "V": "f_ec_ri_rainbarrel",
         "a": "f_rack",
         "b": "f_workbench",
-        "c": "f_dumpster"
+        "c": "f_dumpster",
+        "d": "f_chair"
       },
       "place_items": [
         {
@@ -113,6 +115,18 @@
           "x": 17,
           "y": 6,
           "chance": 35
+        },
+        {
+          "item": "hardware",
+          "x": 17,
+          "y": 10,
+          "chance": 22
+        },
+        {
+          "item": "hardware",
+          "x": 15,
+          "y": 5,
+          "chance": 22
         }
       ],
       "place_graffiti": [

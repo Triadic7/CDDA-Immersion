@@ -9,14 +9,14 @@
         "........p...............",
         "........p...............",
         "........p...............",
-        "........p...............",
+        ".......lp...............",
         "....##w#+#######w###....",
         "....#E    D#rQQrRrr#....",
         "....#      #rrrrrrT#....",
         "....#SS    #rrrrrrg#....",
         "....w      drrrrrrrw....",
         "....#  F   #rrUArrr#....",
-        "....# S   I#rrrfrrr#....",
+        "....# Sk  I#rrrfrrr#....",
         "....##hdhh#####e####....",
         "....#cccccc#  ii VJ#....",
         "....#BBcccB#      H#....",
@@ -27,7 +27,7 @@
         "....#cBccca#J      #....",
         "....###w#######+#w##....",
         "...............p........",
-        "...............p........",
+        "...............pl.......",
         "...............p........",
         "...............p........"
       ],
@@ -66,7 +66,9 @@
         "f": "t_ec_bi_rubber_wood",
         "g": "t_ec_bi_rubber_wood",
         "i": "t_floor",
-        "j": "t_floor"
+        "j": "t_floor",
+        "k": "t_floor",
+        "l": "t_grass"
       },
       "furniture": {
         "B": "f_bed",
@@ -92,7 +94,9 @@
         "f": "f_counter",
         "g": "f_sink",
         "i": "f_sink",
-        "j": "f_shower"
+        "j": "f_shower",
+        "k": "f_armchair",
+        "l": "f_planter"
       },
       "place_items": [
         {
@@ -136,6 +140,18 @@
           "x": 5,
           "y": 15,
           "chance": 40
+        },
+        {
+          "item": "dresser",
+          "x": 10,
+          "y": 18,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 10,
+          "y": 13,
+          "chance": 22
         }
       ]
     }
@@ -155,7 +171,7 @@
         "....#E     #rSSrgrD#....",
         "....#  R   #rrrrrrr#....",
         "....#Q     #rrrFrrr#....",
-        "....wQ    Qdrrrrrrrw....",
+        "....wQ    Qdrrrkrrrw....",
         "....#   UA #rrrrrrI#....",
         "....#      #fTrrrrr#....",
         "....##hdhh#####e####....",
@@ -207,7 +223,8 @@
         "f": "t_ec_bi_rubber_wood",
         "g": "t_ec_bi_rubber_wood",
         "i": "t_floor",
-        "j": "t_floor"
+        "j": "t_floor",
+        "k": "t_ec_bi_rubber_wood"
       },
       "furniture": {
         "B": "f_bed",
@@ -233,7 +250,8 @@
         "f": "f_sofa",
         "g": "f_coffee_table",
         "i": "f_sink",
-        "j": "f_shower"
+        "j": "f_shower",
+        "k": "f_armchair"
       },
       "place_items": [
         {
@@ -277,6 +295,18 @@
           "x": 5,
           "y": 15,
           "chance": 40
+        },
+        {
+          "item": "kitchen",
+          "x": 13,
+          "y": 10,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 6,
+          "y": 13,
+          "chance": 22
         }
       ]
     }

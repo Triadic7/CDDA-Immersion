@@ -14,7 +14,7 @@
         "bbbbbbbbbbmbbbbbbbbbbbbb",
         "bbbbbnnonnannnnonnnbbbbb",
         "bbbbbndfcccccepdcgnbbbbb",
-        "bbbbbnccccccccccccnbbbbb",
+        "bbbbbncccccccccccenbbbbb",
         "bbbbbncccccccccccenbbbbb",
         "bbbbboccccccccccciobbbbb",
         "bbbbbnicccccccccccnbbbbb",
@@ -78,6 +78,18 @@
           "x": 6,
           "y": 16,
           "chance": 15
+        },
+        {
+          "item": "bed",
+          "x": 17,
+          "y": 15,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 6,
+          "y": 7,
+          "chance": 22
         }
       ],
       "place_toilets": [
@@ -109,7 +121,7 @@
         "bbbbbbbbbbmbbbbbbbbbbbbb",
         "bbbbbbbbbbmbbbbbbbbbbbbb",
         "bbbbbnnonnannnnonnnbbbbb",
-        "bbbbbndfccccccckcgnbbbbb",
+        "bbbbbndfccccccckegnbbbbb",
         "bbbbbncccccccccccdnbbbbb",
         "bbbbbneccccccccccenbbbbb",
         "bbbbboccccccccccccobbbbb",
@@ -174,6 +186,18 @@
           "x": 6,
           "y": 16,
           "chance": 15
+        },
+        {
+          "item": "bed",
+          "x": 6,
+          "y": 17,
+          "chance": 22
+        },
+        {
+          "item": "hardware",
+          "x": 17,
+          "y": 12,
+          "chance": 22
         }
       ],
       "place_toilets": [
@@ -247,13 +271,13 @@
         "ccccneeeeeeeeeeeeeencccc",
         "ccccneeeeeeeeeeeeeincccc",
         "ccccoeeeeeeeeeeeeeeocccc",
-        "ccccneeeeeeeeeeeeeencccc",
+        "ccccnfeeeeeeeeeeeeencccc",
         "ccccnleeeeepeeeeqiencccc",
         "ccccnmmmmmammmmmmmmncccc",
         "ccccnheeeeeeeqmeeekncccc",
         "ccccneeeeeeeeemeeeencccc",
         "ccccnieeeeeeeeaeeejncccc",
-        "ccccngfeleepeemeielncccc",
+        "ccccngfeleepeemeiflncccc",
         "ccccnnnonnnnnnnnnonncccc",
         "cccccccccccccccccccccccc",
         "cccccccccccccccccccccccc",
@@ -310,6 +334,18 @@
           "x": 5,
           "y": 17,
           "chance": 12
+        },
+        {
+          "item": "tools_toolbox",
+          "x": 5,
+          "y": 7,
+          "chance": 22
+        },
+        {
+          "item": "hardware",
+          "x": 11,
+          "y": 12,
+          "chance": 22
         }
       ],
       "place_toilets": [
@@ -341,7 +377,7 @@
         "cccccccddddddccccccccccc",
         "ccccnonnbbbannnnonnncccc",
         "ccccniieeeeelereeelncccc",
-        "ccccneeeeeeeeeeeeelncccc",
+        "ccccneeeeeeeeeeeeflncccc",
         "ccccneeeeeeeeeeeeelncccc",
         "ccccnqeeeeeeeeeeeeincccc",
         "ccccoeeeeeeeeeeeeeeocccc",
@@ -349,7 +385,7 @@
         "ccccneeeeeeeeeeiepencccc",
         "ccccnmmmmmammmmmmmmncccc",
         "ccccnhqleeeeeimieekncccc",
-        "ccccneeeeeeeeemeeelncccc",
+        "ccccneeeeeeeeemeeflncccc",
         "ccccneeeeeeeeeaeeejncccc",
         "ccccngfeeepeeemeeeencccc",
         "ccccnnnonnnnnnnnnonncccc",
@@ -408,6 +444,18 @@
           "x": 5,
           "y": 17,
           "chance": 12
+        },
+        {
+          "item": "tools_toolbox",
+          "x": 7,
+          "y": 14,
+          "chance": 22
+        },
+        {
+          "item": "hardware",
+          "x": 10,
+          "y": 17,
+          "chance": 22
         }
       ],
       "place_toilets": [
@@ -487,7 +535,7 @@
         "iiiiiinmmmmammmmmniiiiii",
         "iiiiiindebbbbbbbbniiiiii",
         "iiiiiinbbbbbbbbbeniiiili",
-        "iiiiiinhbbbbbbqbpniiiiii",
+        "iiiiiinhcbbbbbqbpniiiiii",
         "iiiiiinnonnnnnnonniiiiii",
         "iiiiiiiiiiiiiiiiiiiiiiii",
         "iiliiiiiiijiiiiiiiiiiiii",
@@ -539,6 +587,18 @@
           "x": 16,
           "y": 16,
           "chance": 10
+        },
+        {
+          "item": "tools_toolbox",
+          "x": 7,
+          "y": 8,
+          "chance": 22
+        },
+        {
+          "item": "hardware",
+          "x": 16,
+          "y": 17,
+          "chance": 22
         }
       ],
       "place_npcs": [
@@ -572,7 +632,7 @@
         "iiiiiinbbbbbbbbbgniiiiii",
         "iiiiiinqhbbbrbbbbniiiiii",
         "iiiiiinmmmmammmmmniiiiii",
-        "iiiiiindbbebbhbbqniiiiii",
+        "iiiiiindbbebchbbqniiiiii",
         "iiiiiinbbbbbbbbbeniiiili",
         "iiiiiinbpbbbbbbbbniiiiii",
         "iiiiiinnonnnnnnonniiiiii",
@@ -626,6 +686,18 @@
           "x": 16,
           "y": 16,
           "chance": 10
+        },
+        {
+          "item": "hardware",
+          "x": 10,
+          "y": 8,
+          "chance": 22
+        },
+        {
+          "item": "hardware",
+          "x": 12,
+          "y": 8,
+          "chance": 22
         }
       ],
       "place_npcs": [
@@ -691,7 +763,7 @@
         "lllllpgccccoejicchplllll",
         "lllllpcccceoccccccplllll",
         "lllllpfccccoccccciplllll",
-        "lllllqrccccoccccccqlllll",
+        "lllllqrdcccoccccccqlllll",
         "lllllpiccccbccccccplllll",
         "lllllpcccccoccccccplllll",
         "lllllpiccctordkccsplllll",
@@ -767,6 +839,18 @@
           "x": 17,
           "y": 8,
           "chance": 12
+        },
+        {
+          "item": "hardware",
+          "x": 14,
+          "y": 6,
+          "chance": 22
+        },
+        {
+          "item": "hardware",
+          "x": 10,
+          "y": 12,
+          "chance": 22
         }
       ],
       "place_npcs": [
@@ -799,7 +883,7 @@
         "lllllpcccccoccccccplllll",
         "lllllpiccccordkcccplllll",
         "lllllpcccccoccdcccplllll",
-        "lllllpsrcrcoccccccplllll",
+        "lllllpsrcrdoccccccplllll",
         "lllllpppqpppbpppqpplllll",
         "llllllllllllllllllllllll",
         "lllllllalalllllalalmllll",
@@ -870,6 +954,18 @@
           "x": 17,
           "y": 8,
           "chance": 12
+        },
+        {
+          "item": "hardware",
+          "x": 15,
+          "y": 6,
+          "chance": 22
+        },
+        {
+          "item": "tools_toolbox",
+          "x": 9,
+          "y": 14,
+          "chance": 22
         }
       ],
       "place_npcs": [

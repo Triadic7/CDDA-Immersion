@@ -8,23 +8,23 @@
       "rows": [
         "ccccccccqqcppppppppppccc",
         "ccccccccqqcppppppppppccc",
-        "ccccccccqqcppppppppppccc",
+        "ccccccccqquppppppppppccc",
         "cccccdccqqcppppppppppccc",
-        "ccccccccqqcppppppppppccc",
+        "ccccccccqquppppppppppccc",
         "ccccccccqqcppppppppppccc",
         "cccrrssrbrrsrrrrrrrrrccc",
         "cccreeeeeettergllgjirccc",
         "cccrfmfeeeegereeeeeerccc",
         "cccseeeeeeegereeeeeesccc",
         "cccreeeeeeeeeaeeeeehrccc",
-        "cccrmeeeeeegireeeeeerccc",
+        "cccrmteeeeegireeeeeerccc",
         "cccrfmfeeeeeereeeeeerccc",
         "cccreeeeeeegerrrarrrrccc",
         "cccseeeeeeeeerkeernerccc",
         "cccreeeeeeeeeaeeereerccc",
         "cccrfmfeeeeetreeeaeesccc",
         "cccreeeeeeeeerekerelrccc",
-        "cccregemeeoeereekreerccc",
+        "cccregtmeeoeereekreerccc",
         "cccrrrrrrrrrrrrarrrrrccc",
         "cccccccccccccccccccccccc",
         "cccccccccccccccccccccccc",
@@ -51,7 +51,8 @@
         "q": "t_sidewalk",
         "r": "t_wall",
         "s": "t_window_domestic",
-        "t": "t_linoleum_gray"
+        "t": "t_linoleum_gray",
+        "u": "t_grass"
       },
       "furniture": {
         "d": "f_sign",
@@ -64,7 +65,8 @@
         "l": "f_sink",
         "m": "f_table",
         "o": "f_trashcan",
-        "t": "f_chair"
+        "t": "f_chair",
+        "u": "f_planter"
       },
       "place_items": [
         {
@@ -132,6 +134,18 @@
           "x": 11,
           "y": 8,
           "chance": 70
+        },
+        {
+          "item": "cannedfood",
+          "x": 12,
+          "y": 11,
+          "chance": 22
+        },
+        {
+          "item": "kitchen",
+          "x": 18,
+          "y": 7,
+          "chance": 22
         }
       ],
       "place_toilets": [
@@ -170,14 +184,14 @@
         "ccccccccqqcppppppppppccc",
         "ccccccccqqcppppppppppccc",
         "cccrrtsrbrrsrrrrrrrrrccc",
-        "cccrueeeeeeeergllejirccc",
+        "cccruueeeeeeergllejirccc",
         "cccrfmfeeeegereeeeeerccc",
         "cccseeeeeeegereeeeeesccc",
         "cccreeeeeeeeeaeeeeehrccc",
         "cccrueeeeeegureeeeeerccc",
         "cccrfmfeeeeeeregeeeerccc",
         "cccreeeeeeegirrrarrrrccc",
-        "cccseeeeeeeeerkeernerccc",
+        "cccsueeeeeeeerkeernerccc",
         "cccrmeeeeeeeeaeekreerccc",
         "cccrfmfeeeeeereeeaeesccc",
         "cccrgeeeeeeeerekerelrccc",
@@ -290,6 +304,18 @@
           "x": 11,
           "y": 8,
           "chance": 32
+        },
+        {
+          "item": "cannedfood",
+          "x": 12,
+          "y": 13,
+          "chance": 22
+        },
+        {
+          "item": "kitchen",
+          "x": 18,
+          "y": 7,
+          "chance": 22
         }
       ],
       "place_toilets": [
@@ -362,12 +388,12 @@
         "ccccccccccppoooooooocccc",
         "ccccccccccppoooooooocccc",
         "ccccccccccppoooooooocccc",
-        "ccccccdcccppoooooooocccc",
-        "ccccccccccppoooooooocccc",
+        "ccccccdcctppoooooooocccc",
+        "ccccccccctppoooooooocccc",
         "cccqqrqrqqbqqqrqqqrqqccc",
         "cccqgggeeeeseeeehheiqccc",
         "cccqeeeeeeeeeeeeeeehqccc",
-        "cccqmeeeeeeeeeeeeeeeqccc",
+        "cccqmgeeeeeeeeeeeeeeqccc",
         "cccqeeekfeeeeleeeeeeqccc",
         "cccqqqqqqqaqqqqaqqqqqccc",
         "cccqfeeegeeqeeeeqeenqccc",
@@ -403,7 +429,8 @@
         "p": "t_sidewalk",
         "q": "t_wall",
         "r": "t_window_domestic",
-        "s": "t_linoleum_gray"
+        "s": "t_linoleum_gray",
+        "t": "t_grass"
       },
       "furniture": {
         "d": "f_sign",
@@ -415,7 +442,8 @@
         "k": "f_rack",
         "l": "f_sink",
         "m": "f_table",
-        "s": "f_locker"
+        "s": "f_locker",
+        "t": "f_planter"
       },
       "place_items": [
         {
@@ -477,6 +505,18 @@
           "x": 16,
           "y": 6,
           "chance": 70
+        },
+        {
+          "item": "bed",
+          "x": 12,
+          "y": 12,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 12,
+          "y": 15,
+          "chance": 22
         }
       ],
       "place_toilets": [
@@ -503,13 +543,13 @@
       "rows": [
         "ccccccccccppoooooooocccc",
         "ccccccccccppoooooooocccc",
-        "ccccccccccppoooooooocccc",
-        "ccccccdcccppoooooooocccc",
+        "cccccccccuppoooooooocccc",
+        "ccccccdccuppoooooooocccc",
         "ccccccccccppoooooooocccc",
         "cccqqsqrqqbqqqrqqqrqqccc",
         "cccqgggeeeeeehelhheiqccc",
         "cccqeeeeeeeeeeeeeeeeqccc",
-        "cccqmeeeeeeeeeeeeeeeqccc",
+        "cccqmgeeeeeeeeeeeeeeqccc",
         "cccqteeeekeeefeeeeeeqccc",
         "cccqqqqqqqaqqqqaqqqqqccc",
         "cccqteeelkeqeeeeqeenqccc",
@@ -546,7 +586,8 @@
         "q": "t_wall",
         "r": "t_window_domestic",
         "s": "t_window_frame",
-        "t": "t_linoleum_gray"
+        "t": "t_linoleum_gray",
+        "u": "t_grass"
       },
       "furniture": {
         "d": "f_sign",
@@ -558,7 +599,8 @@
         "k": "f_rack",
         "l": "f_sink",
         "m": "f_table",
-        "t": "f_locker"
+        "t": "f_locker",
+        "u": "f_planter"
       },
       "place_items": [
         {
@@ -620,6 +662,18 @@
           "x": 16,
           "y": 6,
           "chance": 32
+        },
+        {
+          "item": "bed",
+          "x": 15,
+          "y": 12,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 4,
+          "y": 12,
+          "chance": 22
         }
       ],
       "place_toilets": [
@@ -633,6 +687,39 @@
           "x": 6,
           "y": 3,
           "signage": "CLINIC CLOSED — ALL APPOINTMENTS CANCELLED"
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 15,
+          "y": 14,
+          "intensity": 2
+        },
+        {
+          "field": "fd_blood",
+          "x": 14,
+          "y": 14,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 13,
+          "y": 14,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 12,
+          "y": 14,
+          "intensity": 1
+        }
+      ],
+      "place_graffiti": [
+        {
+          "x": 11,
+          "y": 13,
+          "text": "GONE TO THE HIGHWAY"
         }
       ]
     }
@@ -696,7 +783,7 @@
         "ddddrphhhhhhphhhlthrdddd",
         "ddddrqqqqaqqqqqaqqqrdddd",
         "ddddrhhmhhhpqmhhhhordddd",
-        "ddddrhkhhhhhqphhhhhrdddd",
+        "ddddrhkhhhhjqpjhhhhrdddd",
         "ddddrhjhhhhhahhhhhnrdddd",
         "ddddrhhhhhhhqhihhhhrdddd",
         "ddedrmhllhhhqhhhhhmrdddd",
@@ -816,6 +903,18 @@
           "x": 6,
           "y": 14,
           "chance": 70
+        },
+        {
+          "item": "tools_toolbox",
+          "x": 5,
+          "y": 11,
+          "chance": 22
+        },
+        {
+          "item": "tools_toolbox",
+          "x": 14,
+          "y": 6,
+          "chance": 22
         }
       ],
       "place_signs": [
@@ -844,11 +943,11 @@
         "ddddrmhhhhhhhhhhhhhrdddd",
         "ddddrhhhhhhhhhhhhhmrdddd",
         "ddddshhhhhhhhhhhhhhsdddd",
-        "ddddrmhhhhhhhhhhhhhrdddd",
+        "ddddrmhhhhhhhhjhhhhrdddd",
         "ddddruhhhhhhhpphhhvrdddd",
         "ddddrqqqqaqqqqqaqqqrdddd",
         "ddddrhmhphlhqhhhhhordddd",
-        "ddddrhkhhhhhqhhhhhhrdddd",
+        "ddddrhkhjhhhqhhhhhhrdddd",
         "ddddrhjhhhhhahhhhhnrdddd",
         "ddddrhhhhhhhqpihhhhrdddd",
         "ddedrmhlhhhhqhhhmhmrdddd",
@@ -969,6 +1068,18 @@
           "x": 6,
           "y": 14,
           "chance": 32
+        },
+        {
+          "item": "tools_toolbox",
+          "x": 8,
+          "y": 13,
+          "chance": 22
+        },
+        {
+          "item": "tools_toolbox",
+          "x": 13,
+          "y": 16,
+          "chance": 22
         }
       ],
       "place_signs": [
@@ -976,6 +1087,39 @@
           "x": 5,
           "y": 3,
           "signage": "TRAIL MAINTENANCE — AUTHORIZED PERSONNEL ONLY"
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 15,
+          "y": 11,
+          "intensity": 2
+        },
+        {
+          "field": "fd_blood",
+          "x": 15,
+          "y": 10,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 15,
+          "y": 9,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 15,
+          "y": 8,
+          "intensity": 1
+        }
+      ],
+      "place_graffiti": [
+        {
+          "x": 16,
+          "y": 12,
+          "text": "SORRY WE COULD NOT WAIT"
         }
       ]
     }
@@ -1027,16 +1171,16 @@
       "rows": [
         "rrrrrrrrrrruurrrrrrrrrrr",
         "rrrrrrrrrrruurrrrrrrrrrr",
-        "rrrrrrrrrrruurrrrrrrrrrr",
+        "rrrrrrrrrrzuurrrrrrrrrrr",
         "rrrrrrrrtrruurrrrrrrrrrr",
         "rrrrrrrrrrruurrrrrrrrrrr",
-        "rrrrrrrrrrruurrrrrrrrrrr",
+        "rrrrrrrrrrzuurrrrrrrrrrr",
         "rrrrrvvwvvvevvvwvvvrrrrr",
         "rrrrrvkiffffffxffjvrrrrr",
         "rrrrrvffffffffffffvrrrrr",
         "rrrrrvkfkffffffffmvrrrrr",
         "rrrrrwffifffffffffwraaar",
-        "rrrrrvfffffffffffnvracar",
+        "rrrrrvffffffffiffnvracar",
         "rrrrrvffffiimkkfffvracar",
         "rrrrrvvvvdvvvvvdvvvrbcar",
         "rrrrrvnnqfffvgffflvracar",
@@ -1075,7 +1219,8 @@
         "v": "t_wall",
         "w": "t_window_domestic",
         "x": "t_floor",
-        "y": "t_floor"
+        "y": "t_floor",
+        "z": "t_grass"
       },
       "furniture": {
         "g": "f_bed",
@@ -1091,7 +1236,8 @@
         "s": "f_bench",
         "t": "f_sign",
         "x": "f_bookcase",
-        "y": "f_locker"
+        "y": "f_locker",
+        "z": "f_planter"
       },
       "place_items": [
         {
@@ -1159,6 +1305,18 @@
           "x": 6,
           "y": 7,
           "chance": 70
+        },
+        {
+          "item": "SUS_office_desk",
+          "x": 6,
+          "y": 9,
+          "chance": 22
+        },
+        {
+          "item": "homebooks",
+          "x": 14,
+          "y": 7,
+          "chance": 22
         }
       ],
       "place_toilets": [
@@ -1186,7 +1344,7 @@
         "rrrrrrrrrrruurrrrrrrrrrr",
         "rrrrrrrrrrruurrrrrrrrrrr",
         "rrrrrrrrrrruurrrrrrrrrrr",
-        "rrrrrrrrtrruurrrrrrrrrrr",
+        "rrrrrrrrtrAuuArrrrrrrrrr",
         "rrrrrrrrrrruurrrrrrrrrrr",
         "rrrrrrrrrrruurrrrrrrrrrr",
         "rrrrrvvxvvvevvvwvvvrrrrr",
@@ -1200,7 +1358,7 @@
         "rrrrrvnfffffvgffflvracar",
         "rrrsrvffffffvfffffvracar",
         "rrrrrvqfffffdffffnvracar",
-        "rrrrrvqfffhnvfpffovraaar",
+        "rrrrrvqiffhnvfpffovraaar",
         "rrrrrvzfffffvfqfffvrrrrr",
         "rrrrrvvvwvvvvvvdwvvrrrrr",
         "rrrrrrrrrrrrrrrrrrrrrrrr",
@@ -1234,7 +1392,8 @@
         "w": "t_window_domestic",
         "x": "t_window_frame",
         "y": "t_floor",
-        "z": "t_floor"
+        "z": "t_floor",
+        "A": "t_grass"
       },
       "furniture": {
         "g": "f_bed",
@@ -1250,7 +1409,8 @@
         "s": "f_bench",
         "t": "f_sign",
         "y": "f_bookcase",
-        "z": "f_locker"
+        "z": "f_locker",
+        "A": "f_planter"
       },
       "place_items": [
         {
@@ -1318,6 +1478,18 @@
           "x": 6,
           "y": 7,
           "chance": 32
+        },
+        {
+          "item": "bed",
+          "x": 13,
+          "y": 14,
+          "chance": 22
+        },
+        {
+          "item": "SUS_office_desk",
+          "x": 12,
+          "y": 7,
+          "chance": 22
         }
       ],
       "place_toilets": [
@@ -1391,7 +1563,7 @@
         "rrruggcccccccuddccciusss",
         "rrrucccccccnfucccccdusss",
         "rrrvhecccccccuccccccusss",
-        "rrrucccccccfcucccccousss",
+        "rrrucccccccfwucccccousss",
         "rrruccccccccwucccccevsss",
         "rrrucnccccxccaccciccusss",
         "rrruuuuuauuuuuuuauuuusss",
@@ -1501,6 +1673,18 @@
           "x": 4,
           "y": 8,
           "chance": 70
+        },
+        {
+          "item": "bed",
+          "x": 15,
+          "y": 8,
+          "chance": 22
+        },
+        {
+          "item": "magazines",
+          "x": 12,
+          "y": 9,
+          "chance": 22
         }
       ],
       "place_toilets": [
@@ -1538,7 +1722,7 @@
         "rrrvhecccccccuccccciusss",
         "rrrucccccccfcucccccousss",
         "rrruccccccccyucccccevsss",
-        "rrrucfcccccccaccccccusss",
+        "rrrucfxccccccaccccccusss",
         "rrruuuuuauuuuuuuauuuusss",
         "rrrukdcccccccucccccpusss",
         "rrrucccccccciuccccccusss",
@@ -1647,6 +1831,18 @@
           "x": 4,
           "y": 8,
           "chance": 32
+        },
+        {
+          "item": "bed",
+          "x": 15,
+          "y": 8,
+          "chance": 22
+        },
+        {
+          "item": "magazines",
+          "x": 5,
+          "y": 13,
+          "chance": 22
         }
       ],
       "place_toilets": [
@@ -1667,6 +1863,37 @@
           "x": 3,
           "y": 18,
           "text": "CLOSED FOR GOOD"
+        },
+        {
+          "x": 7,
+          "y": 19,
+          "text": "GONE TO THE HIGHWAY"
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 8,
+          "y": 15,
+          "intensity": 2
+        },
+        {
+          "field": "fd_blood",
+          "x": 8,
+          "y": 16,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 8,
+          "y": 17,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 8,
+          "y": 18,
+          "intensity": 1
         }
       ]
     }
@@ -1800,6 +2027,18 @@
           "x": 21,
           "y": 12,
           "chance": 22
+        },
+        {
+          "item": "dresser",
+          "x": 19,
+          "y": 13,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 4,
+          "y": 8,
+          "chance": 22
         }
       ],
       "place_toilets": [
@@ -1917,6 +2156,18 @@
           "x": 21,
           "y": 12,
           "chance": 10
+        },
+        {
+          "item": "bed",
+          "x": 16,
+          "y": 8,
+          "chance": 22
+        },
+        {
+          "item": "bed",
+          "x": 17,
+          "y": 8,
+          "chance": 22
         }
       ],
       "place_toilets": [
@@ -1931,6 +2182,39 @@
         {
           "x": 21,
           "y": 15
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 12,
+          "y": 8,
+          "intensity": 2
+        },
+        {
+          "field": "fd_blood",
+          "x": 12,
+          "y": 9,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 12,
+          "y": 10,
+          "intensity": 1
+        },
+        {
+          "field": "fd_blood",
+          "x": 12,
+          "y": 11,
+          "intensity": 1
+        }
+      ],
+      "place_graffiti": [
+        {
+          "x": 9,
+          "y": 11,
+          "text": "SORRY WE COULD NOT WAIT"
         }
       ]
     }
@@ -1992,12 +2276,12 @@
         "bbcheeeeeeaccaeeeeeehcbb",
         "bbchjeeeeeaccaeeeeeehcbb",
         "bbchegeeeehccheeeegehcbb",
-        "bbcheeeeiehcchejeieehcbb",
+        "bbcheeeliehcchejeieehcbb",
         "bbchhhhhhhhcchhhhhhhhcbb",
         "bbchfeeeeehccheekeefhcbb",
         "bbchfeeeeghccheeeeefhcbb",
         "bbcheeeeeeaccaeeeeejhcbb",
-        "bbchieeeeeaccaeeeeeihcbb",
+        "bbchileeeeaccaeeeeeihcbb",
         "bbchjgeeekhccheeeegehcbb",
         "bbcheeeeeehcchegeeeehcbb",
         "bbchhhhhhhhcchhhhhhhhcbb",
@@ -2016,7 +2300,8 @@
         "h": "t_wall_wood",
         "i": "t_thconc_floor",
         "j": "t_thconc_floor",
-        "k": "t_thconc_floor"
+        "k": "t_thconc_floor",
+        "l": "t_thconc_floor"
       },
       "furniture": {
         "d": "f_sign",
@@ -2024,7 +2309,8 @@
         "g": "f_rack",
         "i": "f_workbench",
         "j": "f_locker",
-        "k": "f_counter"
+        "k": "f_counter",
+        "l": "f_chair"
       },
       "place_items": [
         {
@@ -2104,6 +2390,18 @@
           "x": 5,
           "y": 11,
           "chance": 70
+        },
+        {
+          "item": "tools_toolbox",
+          "x": 17,
+          "y": 12,
+          "chance": 22
+        },
+        {
+          "item": "tools_toolbox",
+          "x": 4,
+          "y": 17,
+          "chance": 22
         }
       ],
       "place_signs": [
@@ -2143,10 +2441,10 @@
         "bbchegeeeehccheeeegehcbb",
         "bbcheeeeikhcchegeejkhcbb",
         "bbchhhhhhhhcchhhhhhhhcbb",
-        "bbchfeeeeehccheiekefhcbb",
+        "bbchfeeeeehccheilkefhcbb",
         "bbchfeeeeehccheeeeefhcbb",
         "bbchieeeeeaccaeeeeejhcbb",
-        "bbcheeeeeeaccaeeeeeehcbb",
+        "bbchleeeeeaccaeeeeeehcbb",
         "bbchjgeeeghccheeeegehcbb",
         "bbcheeeeekhccheeeegehcbb",
         "bbchhhhhhhhcchhhhhhhhcbb",
@@ -2165,7 +2463,8 @@
         "h": "t_wall_wood",
         "i": "t_thconc_floor",
         "j": "t_thconc_floor",
-        "k": "t_thconc_floor"
+        "k": "t_thconc_floor",
+        "l": "t_thconc_floor"
       },
       "furniture": {
         "d": "f_sign",
@@ -2173,7 +2472,8 @@
         "g": "f_rack",
         "i": "f_workbench",
         "j": "f_locker",
-        "k": "f_counter"
+        "k": "f_counter",
+        "l": "f_chair"
       },
       "place_items": [
         {
@@ -2253,6 +2553,18 @@
           "x": 5,
           "y": 11,
           "chance": 32
+        },
+        {
+          "item": "tools_toolbox",
+          "x": 15,
+          "y": 14,
+          "chance": 22
+        },
+        {
+          "item": "tools_toolbox",
+          "x": 15,
+          "y": 7,
+          "chance": 22
         }
       ],
       "place_signs": [
