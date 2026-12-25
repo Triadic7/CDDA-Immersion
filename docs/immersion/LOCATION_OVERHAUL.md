@@ -184,3 +184,16 @@ From the repo root:
   furniture interaction, construction, salvage, connections, and colored
   lighting. Test ordinary spawn density and record the full named mapgen
   variant. Validate engine schema and gameplay there; no rebuild/run here.
+
+## Room-aware architecture pass
+
+The new offline room compiler applies the architectural room manifest to the
+14 location-bearing packs. It preserves authored exterior shapes, stair and
+elevator cells, existing point placements, special furniture and vehicle
+footprints. Large eligible interiors receive new partitions, compact furniture
+clusters and supporting fixtures. Existing weighted special-level variants
+remain; stand-alone inhabited buildings with fewer than three mapgen choices
+receive additional alternatives where safe. Roofs, seas, camp construction
+updates and vehicle-only locations are deliberately not treated as rooms.
+This pass does not regenerate the entire overmap footprint or guarantee actual
+game-level spawn counts. See [ARCHITECTURAL_GENERATION.md](ARCHITECTURAL_GENERATION.md).
