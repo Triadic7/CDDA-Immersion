@@ -1,0 +1,13 @@
+[
+  {
+    "type": "MOD_INFO",
+    "id": "everyday_immersion_vanilla_furniture",
+    "name": "Immersion Furniture: Vanilla Interiors",
+    "description": "Optional weighted alternatives in the standard domestic house palette. Load after other house palette overrides only if preferred.",
+    "category": "content",
+    "dependencies": [
+      "dda",
+      "everyday_immersion_furniture_core"
+    ]
+  }
+]
