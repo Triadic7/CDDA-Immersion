@@ -68,6 +68,7 @@ def validate(mod,base):
             if not known:stats['new_direct_encounters']+=1
     # Verify stitched same-index floors, including nested selections, and stairs.
     grouped=collections.defaultdict(dict)
+    prior={(name,z):opts for name,z,opts,_ in selected_groups(mod,old)}
     for name,z,opts,_ in selected_groups(mod,new):
         for i,option in enumerate(opts):
             T={};F={}
@@ -75,7 +76,16 @@ def validate(mod,base):
                 t,f=decode(o);T.update({(cx*24+x,cy*24+y):v for (x,y),v in t.items()});F.update({(cx*24+x,cy*24+y):v for (x,y),v in f.items()})
             grouped[name,i][z]=T
             stats['floor_options']+=1
-            stats['multiple_walkable_components']+=len(connectivity(T,F))>1
+            now=connectivity(T,F);stats['multiple_walkable_components']+=len(now)>1
+            if (name,z) in prior:
+                bt={};bf={};old_opts=prior[name,z]
+                for (cx,cy),_,o in old_opts[i%len(old_opts)]:
+                    t,f=decode(o);bt.update({(cx*24+x,cy*24+y):v for (x,y),v in t.items()});bf.update({(cx*24+x,cy*24+y):v for (x,y),v in f.items()})
+                old_components=connectivity(bt,bf);stats['baseline_multiple_walkable_components']+=len(old_components)>1
+                lookup={p:j for j,c in enumerate(now) for p in c}
+                split=sum(len({lookup[p] for p in c if p in lookup})>1 for c in old_components)
+                if split:raise AssertionError((mod,name,z,i,'preexisting walkable component split',split))
+                stats['preserved_floor_connectivity']+=1
     for (name,i),levels in grouped.items():
         for z,T in levels.items():
             if z+1 not in levels:continue

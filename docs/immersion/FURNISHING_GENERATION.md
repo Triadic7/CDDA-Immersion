@@ -88,3 +88,80 @@ Benchmark first, then apply by pack. Record room density and connectivity
 before/after; test the actual generated JSON and render with actual sprite
 atlases. Do not imply an offline render verifies the engine, actual spawn
 distribution, or gameplay. No C++ changes, engine rebuilds or CI builds.
+
+## 7. Rollout implementation and verification
+
+The approved rollout integrates the 48-ID atlas refinement (153 changed native
+sprite cells), the deterministic role-based solver, existing 150 named room
+types / 600 layouts / 15 collections, the complete-floor compiler, encounter
+placement repair and limited themed additions, and special-scope variant
+selection. Compatible multi-chunk weighted maps use a shared special-scope
+parameter (same convention as the established Blacksite selector), retaining
+their original weights. Explicit named building variants remain separate.
+Construction recipe updates, fixed special furniture, existing vehicle
+placements, stair and elevator positions, and all original encounter / loot
+payload fields are retained. The three land vehicle spawn sites get service
+edge furniture outside conservative swept vehicle clearance; open-water
+vehicle sites retain their geometry. All 14 location-bearing packs have mapgen
+changes. These generation tools are one-way offline compilers from the
+pre-rollout snapshot, not idempotent runtime randomizers; do not rerun on the
+compiled output unless intentionally making another pass.
+
+The room-level caps and family budgets are implemented; the reference tower
+has explicit four-unit suite bounds. Other layouts without authored unit labels
+use conservative shared unit budgets. Fixed preexisting fixtures may exceed
+new targets, and low-density rooms are not padded artificially. Not every
+furniture sprite can rotate in the runtime tileset; arrangements respect
+known connected pieces but actual sprite-facing behavior requires in-game
+testing. Additional architectural work is recommended for the remaining
+repeat-shell sites.
+
+### Final offline audit
+
+- 4,173 original overmap mapgen options resolved against the compiled result;
+  2,462 terrain/furniture layouts changed, including targeted signature fixtures
+  and interior-opening refinements.
+- 699 floor options rendered from the actual JSON with real UltiCa and custom
+  sprites. Counts include repeated fixed floors in special-scope variants.
+- 699 stitched floor options preserve each preexisting walkable component;
+  134 have multiple walkable components both before and after (including
+  preexisting separate yard/roof/island areas).
+- 377 aligned stair-pair checks; no unmatched stairs in these stitched checks.
+  Existing tower/Blacksite regression: 55 floors, 48 stair pairs, 765 direct
+  encounter records and 33 preserved payload manifests.
+- 14,568 direct encounter records assessed; 1,792 additional records, no
+  blocked direct records in the resolved row-map audit. Spawn chance/density
+  and runtime evolution are not verified.
+- All 200 custom furniture IDs occur in the resolved generated floors.
+- 90 grouped location families have at least three options; 81 have at least
+  three different wall/door/stair signatures. The other nine retain repeat
+  shells or open vehicle-site layouts, so not all options are genuinely
+  distinct architectural variants. See the variant audit for the exceptions.
+- 34 compatible multi-OMT specials use shared variant selectors. Actual
+  special parameter evaluation is not engine-tested.
+- 168 mod JSON files checked by the structural validator; zero errors.
+- Offline previews model terrain, furniture autotiling and sampled direct
+  monster sprites. They omit real lighting, items, NPCs, vehicles, group
+  rolls, fog and gameplay. Two vanilla terrain IDs (t_fence_barbed and
+  t_canvas_roof) resolve as unknown in this renderer; no sampled direct
+  monster sprites did. Benchmark previews were visually reviewed, not every
+  image at native scale individually.
+
+The overmap occurrence distributions were preserved. 75% discovery within
+900 overmap tiles remains a runtime exploration/world-generation test target,
+not an asserted result. No C++ edits, no engine rebuild and no CI build.
+
+### Reproduce validation and review
+
+From the repository root:
+
+    python build-scripts/validate_immersion_fitout.py
+    python build-scripts/validate_benchmark_architecture.py
+    python build-scripts/validate_immersion_furniture.py
+    python build-scripts/validate_immersion_data.py
+    python build-scripts/render_immersion_fitout.py --output /path/to/previews
+
+The standalone static validation compares to the pre-rollout revision
+(local c11afa7 / published 0fb9e539). Results are stored in
+build-scripts/immersion_fitout_validation.json and
+build-scripts/immersion_variant_audit.json.

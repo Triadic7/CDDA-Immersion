@@ -1,0 +1,64 @@
+{
+  "summary": {
+    "scoped_specials": 34,
+    "location_families": 90,
+    "three_or_more_options": 90,
+    "three_or_more_structural_signatures": 81
+  },
+  "repeat_shell_exceptions": [
+    [
+      "forgotten_places",
+      "ec_fp_storage",
+      3,
+      2
+    ],
+    [
+      "lost_prototypes",
+      "ec_lp_convoy",
+      4,
+      1
+    ],
+    [
+      "renewable_industry",
+      "ec_ri_recycling_depot",
+      3,
+      2
+    ],
+    [
+      "survivor_camp_plus",
+      "ec_scp_abandoned_work_camp",
+      3,
+      2
+    ],
+    [
+      "underground_expansion",
+      "ec_ue_storm",
+      3,
+      1
+    ],
+    [
+      "underground_expansion",
+      "ec_ue_pump",
+      3,
+      2
+    ],
+    [
+      "vehicle_engineering_expanded",
+      "ec_vee_atlas_site",
+      3,
+      1
+    ],
+    [
+      "vehicle_engineering_expanded",
+      "ec_vee_nomad_site",
+      3,
+      1
+    ],
+    [
+      "vehicle_engineering_expanded",
+      "ec_vee_outpost_site",
+      3,
+      1
+    ]
+  ]
+}
