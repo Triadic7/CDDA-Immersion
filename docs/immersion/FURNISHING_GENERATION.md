@@ -219,3 +219,9 @@ Keep all protected loot, vehicles, monsters, access points and rare decorations.
 A room that cannot accept an essential item must be reported, not filled with
 unrelated pieces. Use a dedicated sleeping annex in large open house plans
 when the enclosing walls and existing access permit.
+
+Fit companion furniture around actual anchors: beds with nightstands, desks
+with chairs, dining tables with seats, appliances with counters and benches
+with tool boards. Try coordinated groups after these companions; use a bounded
+room-specific occupancy cap and preserve an unoccupied aisle. Do not multiply
+rare decorative pieces to reach a numerical quota.
