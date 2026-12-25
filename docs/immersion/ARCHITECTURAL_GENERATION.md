@@ -257,3 +257,9 @@ Never seal a vehicle, stair, unique loot or encounter tile. Report unresolved
 candidates instead of deleting unusual doors or intentionally freestanding
 columns. The offline quality compiler works on explicit row maps; nested
 specials are resolved by the existing whole-building selector.
+
+Assign compatible floor materials to whole rooms: bedrooms may use wood or
+carpet, kitchens and baths use linoleum, offices use carpet or hardwood,
+clinical spaces use clean linoleum and industrial rooms use concrete. Retain
+light-emitting terrain, special surfaces, vehicle chunks, NPC scripts and
+roof-support/collapse semantics. No random single-tile paint patches.
