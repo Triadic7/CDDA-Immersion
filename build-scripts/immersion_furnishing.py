@@ -4,7 +4,7 @@ from pathlib import Path
 sys.dont_write_bytecode=True
 HERE=Path(__file__).resolve().parents[1]
 from whole_building_architecture import floor_groups,transition,rect
-from apply_immersion_architecture import indoor,pass_t,pass_f,comps,neighbors,bounds,DEFS
+from apply_immersion_architecture import indoor,pass_t,pass_f,comps,neighbors,bounds,DEFS,ROOMS
 from refine_immersion_architecture import decode
 SEED=12345
 PROFILES={
@@ -18,7 +18,7 @@ PROFILES={
 }
 ROLE_CAPS={'assembly':.32,'workshop':.36,'electrical':.27,'engine':.33,'rigging':.30,'welding':.34,'stores':.28,'office':.42,'mess':.38,'washroom':.40,'bedroom':.45,'clinic':.40,'kitchen':.43,'pantry':.34,'meeting':.42,'security':.32,'living':.43,'lab':.46,'containment':.35,'retail':.36,'recreation':.34}
 # Default 1 per semantic room; exceptions only repeated functional elements.
-REPEAT={'roller_conveyor_segment':120,'assembly_workbench':16,'machine_shop_workbench':12,'industrial_tool_board':8,'industrial_tool_cabinet':7,'automated_assembly_arm':12,'conveyor_drive_unit':12,'machinery_control_panel':4,'inspection_workstation':5,'mesh_office_chair':12,'visitor_chair':12,'linen_armchair':2,'f_indoor_plant':1,'f_table':8,'stackable_meeting_chair':16,'ship_mess_bench':12,'guard_station_bench':6,'steel_kitchen_counter':12,'stone_kitchen_counter':12,'oak_kitchen_counter':12,'resin_lab_counter':8,'stainless_lab_counter':8,'modern_sectional':5,'velvet_sectional':5,'fabric_sofa':3,'leather_sofa':3,'compact_nightstand':4,'steel_bunk_bed':6,'bedroom_wardrobe':4,'wall_mounted_basin':3,'porcelain_toilet':3,'office_filing_unit':3,'electrical_control_cabinet':8,'electrical_conduit_bank':8,'f_table':8,'f_chair':12,'f_rack':8,'f_locker':6,'f_counter':8,'f_metal_crate_o':6}
+REPEAT={'roller_conveyor_segment':120,'assembly_workbench':16,'machine_shop_workbench':12,'industrial_tool_board':8,'industrial_tool_cabinet':7,'automated_assembly_arm':12,'conveyor_drive_unit':12,'machinery_control_panel':4,'inspection_workstation':5,'mesh_office_chair':12,'visitor_chair':12,'linen_armchair':2,'f_indoor_plant':1,'f_table':8,'stackable_meeting_chair':16,'ship_mess_bench':12,'guard_station_bench':6,'steel_kitchen_counter':12,'stone_kitchen_counter':12,'oak_kitchen_counter':12,'resin_lab_counter':8,'stainless_lab_counter':8,'modern_sectional':5,'velvet_sectional':5,'fabric_sofa':3,'leather_sofa':3,'compact_nightstand':4,'steel_bunk_bed':6,'bedroom_wardrobe':4,'wall_mounted_basin':3,'porcelain_toilet':3,'office_filing_unit':3,'laboratory_equipment_cabinet':3,'specimen_observation_cabinet':2,'stainless_lab_counter':16,'resin_lab_counter':16,'electrical_control_cabinet':8,'electrical_conduit_bank':8,'f_table':8,'f_chair':12,'f_rack':8,'f_locker':6,'f_counter':8,'f_metal_crate_o':6}
 FLOOR_CAPS={'marble_bust':1,'bronze_sculpture':1,'stone_sculpture':1,'decorative_flag_stand':1,'f_globe':1,'mass_spectrometer_housing':1,'floor_centrifuge':1,'radiography_equipment':1,'dialysis_station':1,'hydraulic_press':8,'precision_lathe':10,'deck_winch_housing':8,'anchor_windlass_housing':5,'marine_engine_housing':8,'bridge_navigation_console':2,'radar_display_station':2}
 def fid(s):
     x=s if s.startswith('f_') else 'f_imm_'+s
@@ -57,6 +57,25 @@ def groups(role,style,large):
         g('power and tools',['PMD'],{'P':machines[(style+3)%4],'M':'machinery_control_panel','D':D},(.12,.85),True),
         g('inspection bench',['IWS'],{'I':'inspection_workstation','W':W,'S':S},(.85,.18),True),
         g('secure equipment bank',['DD'],{'D':D},(.3,.82),True)]
+    if role in ('lab','containment'):
+        bench='stainless_lab_counter' if style%2==0 else 'resin_lab_counter'
+        instrument=['mass_spectrometer_housing','electron_microscope_station','gas_chromatography_unit','floor_centrifuge'][style%4]
+        primary='containment_pod_housing' if role=='containment' else instrument
+        return [
+            g('wet bench',['HCCSCA','..M.M.'],{'H':'laboratory_fume_hood','C':bench,'S':'wall_mounted_basin','A':'laboratory_equipment_cabinet','M':S},(.4,.1),True),
+            g('primary experiment',['.M...','PCCTQ','..M..'],{'P':primary,'C':bench,'T':'research_monitoring_console','Q':'specimen_observation_cabinet','M':S},(.5,.47)),
+            g('specimen preparation',['BCCF','.M..'],{'B':'biosafety_work_cabinet','C':bench,'F':'sample_freezer_cabinet','M':S},(.85,.85),True),
+            g('emergency control',['GE'],{'G':'security_monitoring_station','E':'chemical_emergency_eyewash'},(.12,.85),True),
+            g('documentation station',['DFA','M..'],{'D':'white_workstation_desk','F':'office_filing_unit','A':'laboratory_equipment_cabinet','M':S},(.85,.3),True),
+            g('sterilization island',['UCC','..M'],{'U':'clinical_sterilization_unit','C':bench,'M':S},(.52,.82))]
+    if role=='retail':
+        return [g('cash and service',['CS'],{'C':'convenience_checkout','S':S},(.8,.1),True),
+                g('merchandise display',['R.R','R.R'],{'R':'f_rack'},(.4,.5)),
+                g('featured display',['DG'],{'D':'low_product_display_stand','G':'glass_retail_display'},(.2,.2),True)]
+    if role=='recreation':
+        return [g('leisure focal point',['.S.','SBS','.S.'],{'S':'visitor_chair','B':'club_billiard_table'},(.5,.5)),
+                g('arcade wall',['AM'],{'A':'retro_arcade_cabinet','M':'modern_arcade_cabinet'},(.2,.1),True),
+                g('rest and refreshment',['SLT'],{'S':'fabric_sofa','L':'modern_standing_lamp','T':'side_table'},(.85,.85),True)]
     if role in ('stores','pantry'):
         storage='f_rack'
         return [g('organized storage row',['RRRR'],{'R':storage},(.25,.1),True),g('second stock bank',['RRRR'],{'R':storage},(.75,.85),True),
@@ -108,6 +127,29 @@ def classify(profile,room,F):
     else:
         scores={'engine':count(['marine_engine','engine_room','bilge','pump'])*3,'rigging':count(['winch','windlass','hose','mooring'])*2,'welding':count(['workbench','welding','tool_board']),'office':count(['desk','office','reception','checkpoint_counter'])*2,'washroom':count(['toilet','basin','shower'])*3,'mess':count(['mess','kitchen','diner','chair']),'stores':count(['crate','rack','locker'])}
     role=max(scores,key=scores.get);return role if scores[role] else ('workshop' if profile=='plant' else 'welding')
+ROLE_SHAPES={
+'bedroom':{'bed','bunks'},'washroom':{'bath'},'kitchen':{'kitchen','island'},'pantry':{'storage'},'living':{'lounge','cinema','music','gallery'},'office':{'office','study','reception'},'meeting':{'meeting'},'mess':{'dining'},'clinic':{'clinical','ward'},'lab':{'lab'},'containment':{'containment','control'},'security':{'checkpoint','control'},'workshop':{'workshop','machine'},'assembly':{'assembly'},'electrical':{'utility','control'},'rigging':{'deck'},'engine':{'machine','deck'},'welding':{'workshop','machine'},'stores':{'storage'},'retail':{'checkout','display'},'recreation':{'fitness','arcade','games'}}
+PROFILE_COLLECTIONS={
+'residential':{'luxury_residential','everyday_residential','kitchens_and_food','sanitation_and_service','recreation_and_public'},
+'blacksite':{'research','clinical','security_and_response','sanitation_and_service'},
+'plant':{'precision_industry','production_and_utilities','corporate','sanitation_and_service'},
+'shipyard':{'maritime','precision_industry','production_and_utilities','corporate','sanitation_and_service'},
+'shelter':{'luxury_residential','everyday_residential','clinical','security_and_response','kitchens_and_food','sanitation_and_service'},
+'corporate':{'corporate','retail_and_hospitality','sanitation_and_service','kitchens_and_food'},
+'industrial':{'precision_industry','production_and_utilities','corporate','sanitation_and_service'},
+'evacuation':{'security_and_response','clinical','retail_and_hospitality','survivor_and_rural'},
+'camp':{'survivor_and_rural','everyday_residential','sanitation_and_service','clinical'},
+'retail':{'retail_and_hospitality','recreation_and_public','kitchens_and_food','corporate'}
+}
+def catalog_group(role,profile,style,old):
+    """A named room layout is an optional secondary arrangement; never forced."""
+    choices=[r for r in ROOMS if r['shape'] in ROLE_SHAPES.get(role,set()) and r['collection'] in PROFILE_COLLECTIONS.get(profile,set())]
+    if not choices:return None
+    choices.sort(key=lambda r:(-len(set(old)&{f for x,y,f in r['layouts'][0]['furniture']}),r['id']))
+    r=choices[style%min(4,len(choices))];layout=r['layouts'][(style//2)%4]
+    shape={(x,y):f for x,y,f in layout['furniture']}
+    x0,y0,_,_=bounds(shape);shape={(x-x0,y-y0):v for (x,y),v in shape.items()}
+    return ('catalog: '+r['id']+'/'+layout['id'],[shape],(.7,.68),False)
 def ranges(v):return range(v[0],v[1]+1) if isinstance(v,list) else [v]
 def grid_load(selected):
     """Assemble chosen mapgen objects and reserve scripted/unique gameplay cells."""
@@ -199,7 +241,10 @@ def simulate(T,F,fixed,protected,profile,*,seed=SEED,roles=None,units=None,build
         if not zones:zones=[room]
         target=int(len(room)*ROLE_CAPS[role]);cnt=collections.Counter(occ.values())
         for zi,a in enumerate(zones):
-            for g in groups(role,style+zi,len(room)>220):
+            patterns=groups(role,style+zi,len(room)>220)
+            fallback=catalog_group(role,profile,style+zi,baseline.values())
+            if fallback:patterns.append(fallback)
+            for g in patterns:
                 delta=collections.Counter(g[1][0].values())
                 if len(occ)+sum(delta.values())>target:continue
                 if any(cnt[f]+n>REPEAT.get(short(f),1) for f,n in delta.items()):continue
