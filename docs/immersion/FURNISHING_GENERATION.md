@@ -188,3 +188,23 @@ build-scripts/immersion_variant_audit.json.
 - Compare every edited row map to the baseline, validate all original payloads,
   and render a sampled deterministic atlas comparison. Offline previews do not
   certify engine vehicle placement, lighting or item/spawn rolls.
+
+### Density/parking regression checkpoint
+
+The additive pass audits all 699 existing floor options across the 14 location
+packs against the pre-pass development snapshot. The report records exact
+changed mapgen chunks, furniture additions, clutter candidates and ordinary
+vehicle candidates. New direct item placements have 30% nominal chance
+(the actual loader scales this by item spawn rate); vehicle records use
+25–38% nominal chances (small craft 24–30%) and heavily damaged, low-fuel
+stock vehicles. Existing rare vehicle records are unchanged. The existing
+vehicle engineering showcase receives service-side additions only after its
+custom hull's conservative cardinal clearance check.
+
+Run `python build-scripts/validate_immersion_density.py --base 18c60a0ea70bc8169e6c7efd0aa28bd7e136b77a --report density-validation.json`
+from the published development checkout. The audit checks original terrain,
+furniture and gameplay payloads, new placement IDs, walkability and all
+cardinal vehicle hull clearances. `render_immersion_density.py` accepts the same
+baseline and `--output` for sampled real-atlas comparisons. The vehicle preview
+uses prototype part sprites, not engine visibility, damage or collision
+rendering. No executable rebuild or runtime playtest is performed.
