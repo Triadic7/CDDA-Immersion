@@ -1,6 +1,6 @@
 """Additive room activity clusters and modest, contextual common clutter."""
 from immersion_furnishing import *
-from immersion_vehicle_activity import plan
+from immersion_vehicle_activity import plan,existing_showcase_clearance
 from compile_immersion_fitout import stable,profile_for,explicit_roles,path_ok
 from apply_immersion_architecture import encode
 TARGET={k:min(.58,v+.12) for k,v in ROLE_CAPS.items()}
@@ -78,8 +78,32 @@ def add_room(room,role,F,protected,rng,style,profile):
                 if not no_new_disconnect(room,occ|d,before):continue
                 occ.update(d);cnt.update(d.values());labels.append(g[0]);break
     return {p:f for p,f in occ.items() if p not in before},labels
+def showcase(o):
+    """Service staging beside existing display vehicles, not on their footprint."""
+    T,F=decode(o);protected=existing_showcase_clearance(o)
+    _,_,_,scripted,_=grid_load({(0,0):{k:v for k,v in o.items() if k not in ('place_vehicles','furniture')}})
+    blocked=protected|scripted|set(F);FF=dict(F);clutter=[]
+    for p,f in sorted(F.items()):
+        if p in protected or p in scripted:continue
+        if not any(w in f for w in ('bench','workstation','cabinet')):continue
+        for q in neighbors(p):
+            if q not in blocked and q not in FF and T.get(q) in ('t_grass','t_pavement') and min(q[0],q[1],23-q[0],23-q[1])>=1:
+                FF[q]=fid('industrial_tool_board') if 'workstation' in f else fid('mesh_office_chair')
+                break
+        if len(clutter)<2:clutter.append({'item':'paper' if 'workstation' in f else 'bottle_plastic','x':p[0],'y':p[1],'chance':30,'amount':1})
+    if not path_ok(T,FF,connectivity(T,F)):FF=F
+    if FF!=F:encode(T,FF,24,24,o)
+    if clutter:o.setdefault('place_item',[]).extend(clutter)
+    return len(F),len(FF),len(clutter)
+
 def compile_option(mod,name,z,i,selected,seen):
     objs={p:o for p,k,o in selected}
+    if mod=='vehicle_engineering_expanded':
+        result=collections.Counter()
+        for o in objs.values():
+            if id(o) in seen:continue
+            b,a,c=showcase(o);result.update(before=b,after=a,clutter=c);seen.add(id(o))
+        return dict(result)
     if any(o.keys()&{'palettes','mapping','place_nested','rotation'} for o in objs.values()):return {'skip':'dynamic mapgen'}
     if any(len(o.get('rows',[]))!=24 or any(len(r)!=24 for r in o['rows']) for o in objs.values()):return {'skip':'non-24 rows'}
     T,F,fixed,protected,vehicles=grid_load(objs)
@@ -106,7 +130,7 @@ def compile_option(mod,name,z,i,selected,seen):
         for p in surfaces[:min(3,max(1,len(room)//40))]:
             if len(clutter)>=min(32,max(2,len(T)//110)):break
             if not CLUTTER.get(role):continue
-            clutter.append((p,{'item':rng.choice(CLUTTER[role]),'x':p[0]%24,'y':p[1]%24,'chance':3,'amount':1}));used.add(p)
+            clutter.append((p,{'item':rng.choice(CLUTTER[role]),'x':p[0]%24,'y':p[1]%24,'chance':30,'amount':1}));used.add(p)
     # Check whole-floor walkability, including unoccupied access aisles.
     strict_new=comps({p for p,t in T.items() if pass_t(t) and p not in FF})
     def split(before,after):
