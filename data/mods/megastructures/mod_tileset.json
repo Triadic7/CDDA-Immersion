@@ -51,17 +51,17 @@
         "tiles": [
           {
             "id": "mon_ec_ms_maintenance",
-            "fg": 0,
+            "fg": 5,
             "rotates": false
           },
           {
             "id": "mon_ec_ms_mascot",
-            "fg": 1,
+            "fg": 6,
             "rotates": false
           },
           {
             "id": "mon_ec_ms_assembly_robot",
-            "fg": 2,
+            "fg": 7,
             "rotates": false
           }
         ]

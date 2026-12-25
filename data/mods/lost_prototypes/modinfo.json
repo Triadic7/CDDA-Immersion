@@ -6,7 +6,8 @@
     "description": "Seven world-unique research sites, 30 scarce prototypes, supporting research recipes, and six specialized site enemies.",
     "category": "content",
     "dependencies": [
-      "dda"
+      "dda",
+      "everyday_immersion_furniture_core"
     ],
     "version": "1.0.0"
   }

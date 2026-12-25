@@ -6,7 +6,8 @@
     "description": "Renovate floors and walls, install privacy doors, build household furniture and low-power lamps, and discover rare renovated cottages.",
     "category": "content",
     "dependencies": [
-      "dda"
+      "dda",
+      "everyday_immersion_furniture_core"
     ],
     "version": "1.0.0"
   }

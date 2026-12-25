@@ -120,3 +120,67 @@ Full structural check: 23 mods / 155 JSON files / 4,065 mapgen definitions;
 zero errors. The added blood field ID is an existing vanilla field.
 Engine execution, rendering, actual spawn coverage, survivor behavior,
 vehicle placement and combat/loot balance remain manual playtest requirements.
+
+## Pass 3 — shared furniture, room fitouts and baseline encounters
+
+Requires the separate Immersion Furniture Core content mod; the optional
+Vanilla Interiors palette is not required. Enable the core in an existing world
+before loading the updated location packs. New map generation only: already
+generated submaps are not automatically renovated.
+
+- All 14 location-bearing packs now depend on the core. 3,122 mapgen
+  definitions changed; all 200 new model IDs are used across the location
+  definitions. Room composition uses the original fixtures, site/room role,
+  seeded variations and usable interior geometry to choose appropriate furniture.
+  Existing inventory/loot, vehicles, NPC placements, stairs and seams are
+  preserved. Player-owned camp build templates receive furnishings but not
+  involuntary enemy spawns.
+- The across-definition generic storage shares (explicit row glyphs only, not
+  a counted sample from generated worlds) fell from 60.9% to 25.9% in Aquatic
+  Expansion, 31.2% to 13.2% in Lost Prototypes, and 22.5% to 5.4% in Vertical
+  Cataclysm. Dedicated logistics rooms retain some practical storage. New
+  purpose-specific equipment includes actual work/tool benches, industrial
+  machines, centrifuges, containment housings, medical equipment and domestic
+  fixtures. Large floorplates get 1,330 new short partition tiles, with
+  varied positions; prior architecture is retained rather than hand-redrawing
+  every building from scratch.
+- 6,047 ceiling-light placements inherit existing lit-floor brightness and
+  use the established light_color RGB field. Rooms retain dark areas. No
+  engine, electrical-network or dynamic lighting functionality was added.
+- 3,547 new direct baseline encounter records use chance 100 and valid clear
+  coordinates; these are distributed over 3,105 inhabited row layouts plus
+  an offshore Haven swimmer and additional dangerous lab encounters. Staff,
+  civilians, guards and some prototype hosts populate appropriate areas.
+  Specialist survivor sites use approaches away from the NPCs. Existing
+  probabilistic encounters remain intact. The existing mapgen implementation
+  explicitly ensures at least one attempted spawn for raw chance 100 even
+  at low spawn density; global monster filtering, occupied tiles, already
+  generated maps and runtime movement may still affect what a player sees.
+  The root cause of all reported empty locations was not reproduced in-game.
+- Corrected 30 later-sheet tile entries in five mods: Aquatic Expansion (15),
+  Lost Prototypes (6), Last Evacuation (4), Megastructures (3), Vertical
+  Cataclysm (2). The loader offsets IDs once per mod tileset, so later PNG
+  entries must include the full preceding atlas cell capacity. Sprite files
+  are retained. This fixes the identified static mismatch, not all potential
+  rendering problems.
+- No occurrence, city weight, rare-loot or C++ changes. 75% distinct-location
+  coverage in a 900 OMT radius remains an unmeasured playtest goal.
+
+### Static verification
+
+From the repo root:
+- `python build-scripts/validate_immersion_data.py` — 25 Immersion mods,
+  165 JSON files, 4,145 mapgen definitions, zero structural errors.
+- `python build-scripts/validate_immersion_furniture.py` — 200 inherited
+  bashable furniture models, 80 nested layouts, 110 palettes and atlas bounds.
+- `python build-scripts/validate_immersion_locations.py --base b1908e6cd5536d2e42f7ecbb91505d4720a3a897`
+  — 4,024 row layouts, 3,547 guaranteed spawn additions, 96 explicit overmap
+  specials with at least one guaranteed encounter, all 200 models used,
+  zero connectivity regressions or other static errors. The checker preserves
+  prior walkable connectivity, not proof of route aesthetics or live behavior.
+- Test in the existing Immersion executable on a fresh world/ungenerated area:
+  first inspect a shipyard, biomedical center, tower and abandoned work camp,
+  and verify actual spawned monsters (including visible custom enemy sprites),
+  furniture interaction, construction, salvage, connections, and colored
+  lighting. Test ordinary spawn density and record the full named mapgen
+  variant. Validate engine schema and gameplay there; no rebuild/run here.

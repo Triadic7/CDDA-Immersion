@@ -6,7 +6,8 @@
     "description": "Extremely rare major landmarks with distinct site plans and salvage.",
     "category": "content",
     "dependencies": [
-      "dda"
+      "dda",
+      "everyday_immersion_furniture_core"
     ],
     "version": "1.0.0"
   }

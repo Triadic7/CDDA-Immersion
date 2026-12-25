@@ -6,7 +6,8 @@
     "description": "Massive waterfront landmarks, rare ships, maritime equipment, and localized aquatic enemies.",
     "category": "content",
     "dependencies": [
-      "dda"
+      "dda",
+      "everyday_immersion_furniture_core"
     ],
     "version": "1.0.0"
   }

@@ -6,7 +6,8 @@
     "description": "Six buildable faction camp expansions, NPC crafting decks and a rare abandoned work camp.",
     "category": "content",
     "dependencies": [
-      "dda"
+      "dda",
+      "everyday_immersion_furniture_core"
     ],
     "version": "1.0.0"
   }

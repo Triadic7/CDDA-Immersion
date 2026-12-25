@@ -6,7 +6,8 @@
     "description": "Multi-floor urban structures with matched stairways and different floor uses.",
     "category": "content",
     "dependencies": [
-      "dda"
+      "dda",
+      "everyday_immersion_furniture_core"
     ],
     "version": "1.0.0"
   }

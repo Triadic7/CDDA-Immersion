@@ -6,7 +6,8 @@
     "description": "Ten rare subterranean locations with accessible entrances, aligned staircases, and original underground plans.",
     "category": "content",
     "dependencies": [
-      "dda"
+      "dda",
+      "everyday_immersion_furniture_core"
     ],
     "version": "1.0.0"
   }

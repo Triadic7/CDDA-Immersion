@@ -6,7 +6,8 @@
     "description": "Emergency infrastructure and localized infected, three site plans per location.",
     "category": "content",
     "dependencies": [
-      "dda"
+      "dda",
+      "everyday_immersion_furniture_core"
     ],
     "version": "1.0.0"
   }

@@ -13,17 +13,17 @@
         "bbbbbbbbbbmbbbbbbbbbbbbb",
         "bbbbbbbbbbmbbbbbbbbbbbbb",
         "bbbbbnnonnannnnonnnbbbbb",
-        "bbbbbndfcccccepdcgnbbbbb",
-        "bbbbbncccccccccccenbbbbb",
-        "bbbbbncccccccccccenbbbbb",
+        "bbbbbnqtcwcccBDAcGnbbbbb",
+        "bbbbbnrccccccccccenbbbbb",
+        "bbbbbnccccyccccccHnbbbbb",
         "bbbbboccccccccccciobbbbb",
-        "bbbbbnicccccccccccnbbbbb",
-        "bbbbbnccdccccfckccnbbbbb",
+        "bbbbbnscccccccccccnbbbbb",
+        "bbbbbnccvccccCcEccnbbbbb",
         "bbbbbnnnnnnannnnnnnbbbbb",
-        "bbbbbncccckccnccclnbbbbb",
-        "bbbbbnchcccccacccdnbbbbb",
-        "bbbbbnicccccdncccknbbbbb",
-        "bbbbbnccccfccncjccnbbbbb",
+        "bbbbbncccxzccnccclnbbbbb",
+        "bbbbbncucccccacccAnbbbbb",
+        "bbbbbnicccccAncccznbbbbb",
+        "bbbbbnccccfccncFccnbbbbb",
         "bbbbbnnonnnnnnnnonnbbbbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
@@ -47,7 +47,25 @@
         "m": "t_sidewalk",
         "n": "t_wall",
         "o": "t_window_domestic",
-        "p": "t_linoleum_gray"
+        "p": "t_linoleum_gray",
+        "q": "t_linoleum_gray",
+        "r": "t_linoleum_gray",
+        "s": "t_linoleum_gray",
+        "t": "t_linoleum_gray",
+        "u": "t_linoleum_gray",
+        "v": "t_linoleum_gray",
+        "w": "t_linoleum_gray",
+        "x": "t_linoleum_gray",
+        "y": "t_imm_light_clinical_gray",
+        "z": "t_linoleum_gray",
+        "A": "t_linoleum_gray",
+        "B": "t_linoleum_gray",
+        "C": "t_linoleum_gray",
+        "D": "t_linoleum_gray",
+        "E": "t_linoleum_gray",
+        "F": "t_linoleum_gray",
+        "G": "t_linoleum_gray",
+        "H": "t_linoleum_gray"
       },
       "furniture": {
         "d": "f_bed",
@@ -58,7 +76,24 @@
         "i": "f_rack",
         "j": "f_shower",
         "k": "f_sink",
-        "p": "f_locker"
+        "p": "f_locker",
+        "q": "f_imm_upholstered_bed",
+        "r": "f_imm_low_platform_bed",
+        "s": "f_imm_woven_accent_chair",
+        "t": "f_imm_ticket_office_counter",
+        "u": "f_imm_makeshift_sleeping_cot",
+        "v": "f_imm_luxury_panel_bed",
+        "w": "f_imm_wingback_armchair",
+        "x": "f_imm_modern_lounge_chair",
+        "z": "f_imm_double_vanity_basin",
+        "A": "f_imm_oak_framed_bed",
+        "B": "f_imm_mesh_office_chair",
+        "C": "f_imm_department_store_checkout",
+        "D": "f_imm_industrial_tool_cabinet",
+        "E": "f_imm_vanity_basin",
+        "F": "f_imm_corner_shower",
+        "G": "f_imm_reception_workstation",
+        "H": "f_imm_visitor_chair"
       },
       "place_items": [
         {
@@ -104,6 +139,15 @@
           "x": 11,
           "y": 10
         }
+      ],
+      "place_monster": [
+        {
+          "monster": "mon_zombie",
+          "x": 14,
+          "y": 22,
+          "chance": 100,
+          "one_or_none": true
+        }
       ]
     }
   },
@@ -121,17 +165,17 @@
         "bbbbbbbbbbmbbbbbbbbbbbbb",
         "bbbbbbbbbbmbbbbbbbbbbbbb",
         "bbbbbnnonnannnnonnnbbbbb",
-        "bbbbbndfccccccckegnbbbbb",
-        "bbbbbncccccccccccdnbbbbb",
-        "bbbbbneccccccccccenbbbbb",
-        "bbbbboccccccccccccobbbbb",
-        "bbbbbniccccccccccinbbbbb",
-        "bbbbbndcfccccccccpnbbbbb",
+        "bbbbbnqucccccccteCnbbbbb",
+        "bbbbbncccccccccccDnbbbbb",
+        "bbbbbnrccccccccccEnbbbbb",
+        "bbbbbocccccccccccFobbbbb",
+        "bbbbbniccccczccccxnbbbbb",
+        "bbbbbnscwcccccAccGnbbbbb",
         "bbbbbnnnnnnannnnnnnbbbbb",
-        "bbbbbncccfcccnccclnbbbbb",
-        "bbbbbnkhcccccaccccnbbbbb",
-        "bbbbbniccccccncccknbbbbb",
-        "bbbbbndccccccncjcdnbbbbb",
+        "bbbbbncccyczcnccclnbbbbb",
+        "bbbbbntvcccccaccccnbbbbb",
+        "bbbbbniccccccnccctnbbbbb",
+        "bbbbbndcxccccncBcHnbbbbb",
         "bbbbbnnonnnnnnnnonnbbbbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
         "bbbbbbbbbbbbbbbbbbbbbbbb",
@@ -155,7 +199,25 @@
         "m": "t_sidewalk",
         "n": "t_wall",
         "o": "t_window_domestic",
-        "p": "t_linoleum_gray"
+        "p": "t_linoleum_gray",
+        "q": "t_linoleum_gray",
+        "r": "t_linoleum_gray",
+        "s": "t_linoleum_gray",
+        "t": "t_linoleum_gray",
+        "u": "t_linoleum_gray",
+        "v": "t_linoleum_gray",
+        "w": "t_linoleum_gray",
+        "x": "t_linoleum_gray",
+        "y": "t_linoleum_gray",
+        "z": "t_imm_light_clinical_gray",
+        "A": "t_linoleum_gray",
+        "B": "t_linoleum_gray",
+        "C": "t_linoleum_gray",
+        "D": "t_linoleum_gray",
+        "E": "t_linoleum_gray",
+        "F": "t_linoleum_gray",
+        "G": "t_linoleum_gray",
+        "H": "t_linoleum_gray"
       },
       "furniture": {
         "d": "f_bed",
@@ -166,7 +228,24 @@
         "i": "f_rack",
         "j": "f_shower",
         "k": "f_sink",
-        "p": "f_locker"
+        "p": "f_locker",
+        "q": "f_imm_upholstered_bed",
+        "r": "f_imm_mesh_office_chair",
+        "s": "f_imm_luxury_panel_bed",
+        "t": "f_imm_wall_mounted_basin",
+        "u": "f_imm_convenience_checkout",
+        "v": "f_imm_makeshift_sleeping_cot",
+        "w": "f_imm_oak_kitchen_counter",
+        "x": "f_imm_woven_accent_chair",
+        "y": "f_imm_supermarket_checkout",
+        "A": "f_imm_wingback_armchair",
+        "B": "f_imm_glass_shower_cubicle",
+        "C": "f_imm_inspection_workstation",
+        "D": "f_imm_low_platform_bed",
+        "E": "f_imm_stackable_meeting_chair",
+        "F": "f_imm_side_table",
+        "G": "f_imm_industrial_tool_cabinet",
+        "H": "f_imm_oak_framed_bed"
       },
       "place_items": [
         {
@@ -211,6 +290,15 @@
           "class": "NPC_EC_SS_TAILOR",
           "x": 11,
           "y": 10
+        }
+      ],
+      "place_monster": [
+        {
+          "monster": "mon_zombie",
+          "x": 19,
+          "y": 5,
+          "chance": 100,
+          "one_or_none": true
         }
       ]
     }
@@ -266,18 +354,18 @@
         "cccccccddddddccccccccccc",
         "cccccccddddddccccccccccc",
         "ccccnonnbbbannnnonnncccc",
-        "ccccniieeeeereeelelncccc",
-        "ccccnleeeeeeeeeeeeencccc",
+        "ccccnsyeeeeeFeyeIeIncccc",
+        "ccccnteeeeeeeeeeeezncccc",
         "ccccneeeeeeeeeeeeeencccc",
         "ccccneeeeeeeeeeeeeincccc",
-        "ccccoeeeeeeeeeeeeeeocccc",
-        "ccccnfeeeeeeeeeeeeencccc",
-        "ccccnleeeeepeeeeqiencccc",
+        "ccccoteeeeeeeeeeeeFocccc",
+        "ccccnueeeeeeeeeeHeencccc",
+        "ccccnvzeeveDeeeeGeencccc",
         "ccccnmmmmmammmmmmmmncccc",
-        "ccccnheeeeeeeqmeeekncccc",
+        "ccccnweBeeeeeGmeeekncccc",
         "ccccneeeeeeeeemeeeencccc",
-        "ccccnieeeeeeeeaeeejncccc",
-        "ccccngfeleepeemeiflncccc",
+        "ccccnieeeeeeeeaeeeKncccc",
+        "ccccnxAeCeeEeHmetJlncccc",
         "ccccnnnonnnnnnnnnonncccc",
         "cccccccccccccccccccccccc",
         "cccccccccccccccccccccccc",
@@ -303,7 +391,26 @@
         "o": "t_window_domestic",
         "p": "t_thconc_floor",
         "q": "t_thconc_floor",
-        "r": "t_thconc_floor"
+        "r": "t_thconc_floor",
+        "s": "t_thconc_floor",
+        "t": "t_thconc_floor",
+        "u": "t_thconc_floor",
+        "v": "t_thconc_floor",
+        "w": "t_thconc_floor",
+        "x": "t_thconc_floor",
+        "y": "t_thconc_floor",
+        "z": "t_thconc_floor",
+        "A": "t_thconc_floor",
+        "B": "t_thconc_floor",
+        "C": "t_thconc_floor",
+        "D": "t_thconc_floor",
+        "E": "t_thconc_floor",
+        "F": "t_thconc_floor",
+        "G": "t_thconc_floor",
+        "H": "t_imm_light_industrial",
+        "I": "t_thconc_floor",
+        "J": "t_thconc_floor",
+        "K": "t_thconc_floor"
       },
       "furniture": {
         "f": "f_chair",
@@ -314,7 +421,25 @@
         "l": "f_workbench",
         "p": "f_locker",
         "q": "f_counter",
-        "r": "f_crate_o"
+        "r": "f_crate_o",
+        "s": "f_imm_welding_workbench",
+        "t": "f_imm_assembly_workbench",
+        "u": "f_imm_stackable_meeting_chair",
+        "v": "f_imm_machine_shop_workbench",
+        "w": "f_imm_makeshift_sleeping_cot",
+        "x": "f_imm_compact_computer_desk",
+        "y": "f_imm_conveyor_drive_unit",
+        "z": "f_imm_roller_conveyor_segment",
+        "A": "f_imm_mesh_office_chair",
+        "B": "f_imm_bedroom_wardrobe",
+        "C": "f_imm_salvaged_workshop_bench",
+        "D": "f_imm_industrial_tool_cabinet",
+        "E": "f_imm_wingback_armchair",
+        "F": "f_imm_hose_reel_station",
+        "G": "f_imm_steel_kitchen_counter",
+        "I": "f_imm_industrial_tool_board",
+        "J": "f_imm_visitor_chair",
+        "K": "f_imm_vanity_basin"
       },
       "place_items": [
         {
@@ -360,6 +485,15 @@
           "x": 12,
           "y": 10
         }
+      ],
+      "place_monster": [
+        {
+          "monster": "mon_zombie",
+          "x": 21,
+          "y": 5,
+          "chance": 100,
+          "one_or_none": true
+        }
       ]
     }
   },
@@ -376,18 +510,18 @@
         "cccccccddddddccccccccccc",
         "cccccccddddddccccccccccc",
         "ccccnonnbbbannnnonnncccc",
-        "ccccniieeeeelereeelncccc",
-        "ccccneeeeeeeeeeeeflncccc",
-        "ccccneeeeeeeeeeeeelncccc",
-        "ccccnqeeeeeeeeeeeeincccc",
-        "ccccoeeeeeeeeeeeeeeocccc",
+        "ccccnsizeeeezerEeewncccc",
+        "ccccneeeeeeeeeeeeyAncccc",
+        "ccccneeeBeeeeeeeeeFncccc",
+        "ccccnteeeeeeeeeeeeEncccc",
+        "ccccoseeeeeeeeeeeeGocccc",
         "ccccneeeeeeeeeeeeeencccc",
-        "ccccneeeeeeeeeeiepencccc",
+        "ccccneweeeeeeeAFeGencccc",
         "ccccnmmmmmammmmmmmmncccc",
-        "ccccnhqleeeeeimieekncccc",
-        "ccccneeeeeeeeemeeflncccc",
-        "ccccneeeeeeeeeaeeejncccc",
-        "ccccngfeeepeeemeeeencccc",
+        "ccccnuxAeeeeeimFeekncccc",
+        "ccccneeeeeeeeemeeHzncccc",
+        "ccccneeeeeeeeBaeeeIncccc",
+        "ccccnvyeeeCeDemeeeencccc",
         "ccccnnnonnnnnnnnnonncccc",
         "cccccccccccccccccccccccc",
         "cccccccccccccccccccccccc",
@@ -413,7 +547,24 @@
         "o": "t_window_domestic",
         "p": "t_thconc_floor",
         "q": "t_thconc_floor",
-        "r": "t_thconc_floor"
+        "r": "t_thconc_floor",
+        "s": "t_thconc_floor",
+        "t": "t_thconc_floor",
+        "u": "t_thconc_floor",
+        "v": "t_thconc_floor",
+        "w": "t_thconc_floor",
+        "x": "t_thconc_floor",
+        "y": "t_thconc_floor",
+        "z": "t_thconc_floor",
+        "A": "t_thconc_floor",
+        "B": "t_imm_light_industrial",
+        "C": "t_thconc_floor",
+        "D": "t_thconc_floor",
+        "E": "t_thconc_floor",
+        "F": "t_thconc_floor",
+        "G": "t_thconc_floor",
+        "H": "t_thconc_floor",
+        "I": "t_thconc_floor"
       },
       "furniture": {
         "f": "f_chair",
@@ -424,7 +575,23 @@
         "l": "f_workbench",
         "p": "f_locker",
         "q": "f_counter",
-        "r": "f_crate_o"
+        "r": "f_crate_o",
+        "s": "f_imm_hose_reel_station",
+        "t": "f_imm_ticket_office_counter",
+        "u": "f_imm_makeshift_sleeping_cot",
+        "v": "f_imm_reception_workstation",
+        "w": "f_imm_machine_shop_workbench",
+        "x": "f_imm_checkpoint_counter",
+        "y": "f_imm_visitor_chair",
+        "z": "f_imm_assembly_workbench",
+        "A": "f_imm_industrial_tool_board",
+        "C": "f_imm_recliner",
+        "D": "f_imm_oak_framed_bed",
+        "E": "f_imm_roller_conveyor_segment",
+        "F": "f_imm_welding_workbench",
+        "G": "f_imm_conveyor_drive_unit",
+        "H": "f_imm_mesh_office_chair",
+        "I": "f_imm_double_vanity_basin"
       },
       "place_items": [
         {
@@ -469,6 +636,15 @@
           "class": "NPC_EC_SS_ELECTRICIAN",
           "x": 12,
           "y": 10
+        }
+      ],
+      "place_monster": [
+        {
+          "monster": "mon_zombie",
+          "x": 21,
+          "y": 15,
+          "chance": 100,
+          "one_or_none": true
         }
       ]
     }
@@ -526,19 +702,19 @@
         "iiiiiiiiiiikiiiiiiiiiiii",
         "iiiiiiiiiiikiiiiiiiiiiii",
         "iiiiiinnonnannnonniiiiii",
-        "iiiiiinhhbbbbbrcfniiiiii",
-        "iiiliinhbbbbbbbbbniiiiii",
+        "iiiiiinswbbbbbCEfniiiiii",
+        "iiiliintbbbbbbbbGniiiiii",
         "iiiiiinebbbbbbbbbniiiiii",
         "iiiiiiobbbbbbbbbeoiiiiii",
         "iiiiiinbbbbbbbbbgniiiiii",
-        "iiiiiinbbqbbbhbbpniiiiii",
+        "iiiiiinubybbbBbFbniiiiii",
         "iiiiiinmmmmammmmmniiiiii",
-        "iiiiiindebbbbbbbbniiiiii",
-        "iiiiiinbbbbbbbbbeniiiili",
-        "iiiiiinhcbbbbbqbpniiiiii",
+        "iiiiiinvebbbubbbbniiiiii",
+        "iiiiiinbbbbbbbbbHniiiili",
+        "iiiiiintxzbbbbDbIniiiiii",
         "iiiiiinnonnnnnnonniiiiii",
         "iiiiiiiiiiiiiiiiiiiiiiii",
-        "iiliiiiiiijiiiiiiiiiiiii",
+        "iiliiiiiiiAiiiiiiiiiiiii",
         "iiiiiiiiiiiiiiiiiiiiliii",
         "iiiiliiiiiiiiiiiiiiiiiii",
         "iiiiiiiiiiiiiiiiiiiiiiii"
@@ -561,7 +737,24 @@
         "o": "t_window_domestic",
         "p": "t_floor",
         "q": "t_floor",
-        "r": "t_floor"
+        "r": "t_floor",
+        "s": "t_floor",
+        "t": "t_floor",
+        "u": "t_imm_light_warm_room",
+        "v": "t_floor",
+        "w": "t_floor",
+        "x": "t_floor",
+        "y": "t_floor",
+        "z": "t_floor",
+        "A": "t_grass",
+        "B": "t_floor",
+        "C": "t_floor",
+        "D": "t_floor",
+        "E": "t_floor",
+        "F": "t_floor",
+        "G": "t_floor",
+        "H": "t_floor",
+        "I": "t_floor"
       },
       "furniture": {
         "c": "f_chair",
@@ -573,7 +766,23 @@
         "j": "f_bench",
         "p": "f_locker",
         "q": "f_counter",
-        "r": "f_crate_o"
+        "r": "f_crate_o",
+        "s": "f_imm_salvaged_workshop_bench",
+        "t": "f_imm_assembly_workbench",
+        "v": "f_imm_makeshift_sleeping_cot",
+        "w": "f_imm_machine_shop_workbench",
+        "x": "f_imm_visitor_chair",
+        "y": "f_imm_checkpoint_counter",
+        "z": "f_imm_brass_standing_lamp",
+        "A": "f_imm_decorative_folding_screen",
+        "B": "f_imm_industrial_tool_board",
+        "C": "f_imm_wingback_armchair",
+        "D": "f_imm_department_store_checkout",
+        "E": "f_imm_mesh_office_chair",
+        "F": "f_imm_round_coffee_table",
+        "G": "f_imm_woven_accent_chair",
+        "H": "f_imm_modern_lounge_chair",
+        "I": "f_imm_console_table"
       },
       "place_items": [
         {
@@ -607,6 +816,15 @@
           "x": 11,
           "y": 11
         }
+      ],
+      "place_monster": [
+        {
+          "monster": "mon_zombie",
+          "x": 3,
+          "y": 7,
+          "chance": 100,
+          "one_or_none": true
+        }
       ]
     }
   },
@@ -625,19 +843,19 @@
         "iiiiiiiiiiikiiiiiiiiiiii",
         "iiiiiiiiiiikiiiiiiiiiiii",
         "iiiiiinnonnannnonniiiiii",
-        "iiiiiinhhbebpbbcfniiiiii",
-        "iiiliinbbbbbbbbbbniiiiii",
-        "iiiiiinebbbbbbbbbniiiiii",
-        "iiiiiiobbbbbbbbbhoiiiiii",
+        "iiiiiinswbebCbbEHniiiiii",
+        "iiiliinbbbbybbbbbniiiiii",
+        "iiiiiintbbbbbbbbbniiiiii",
+        "iiiiiiobbbbbbbbbIoiiiiii",
         "iiiiiinbbbbbbbbbgniiiiii",
-        "iiiiiinqhbbbrbbbbniiiiii",
+        "iiiiiinuhbzbDbbbbniiiiii",
         "iiiiiinmmmmammmmmniiiiii",
-        "iiiiiindbbebchbbqniiiiii",
+        "iiiiiinvbyAbEFbbJniiiiii",
         "iiiiiinbbbbbbbbbeniiiili",
-        "iiiiiinbpbbbbbbbbniiiiii",
+        "iiiiiinbxbbbbGbbbniiiiii",
         "iiiiiinnonnnnnnonniiiiii",
         "iiiiiiiiiiiiiiiiiiiiiiii",
-        "iiliiiiiiijiiiiiiiiiiiii",
+        "iiliiiiiiiBiiiiiiiiiiiii",
         "iiiiiiiiiiiiiiiiiiiiliii",
         "iiiiliiiiiiiiiiiiiiiiiii",
         "iiiiiiiiiiiiiiiiiiiiiiii"
@@ -660,7 +878,25 @@
         "o": "t_window_domestic",
         "p": "t_floor",
         "q": "t_floor",
-        "r": "t_floor"
+        "r": "t_floor",
+        "s": "t_floor",
+        "t": "t_floor",
+        "u": "t_floor",
+        "v": "t_floor",
+        "w": "t_floor",
+        "x": "t_floor",
+        "y": "t_imm_light_warm_room",
+        "z": "t_floor",
+        "A": "t_floor",
+        "B": "t_grass",
+        "C": "t_floor",
+        "D": "t_floor",
+        "E": "t_floor",
+        "F": "t_floor",
+        "G": "t_floor",
+        "H": "t_floor",
+        "I": "t_floor",
+        "J": "t_floor"
       },
       "furniture": {
         "c": "f_chair",
@@ -672,7 +908,24 @@
         "j": "f_bench",
         "p": "f_locker",
         "q": "f_counter",
-        "r": "f_crate_o"
+        "r": "f_crate_o",
+        "s": "f_imm_industrial_tool_board",
+        "t": "f_imm_oak_coffee_table",
+        "u": "f_imm_convenience_checkout",
+        "v": "f_imm_makeshift_sleeping_cot",
+        "w": "f_imm_salvaged_workshop_bench",
+        "x": "f_imm_low_platform_bed",
+        "z": "f_imm_indoor_bamboo_planter",
+        "A": "f_imm_woven_accent_chair",
+        "B": "f_imm_decorative_folding_screen",
+        "C": "f_imm_industrial_tool_cabinet",
+        "D": "f_imm_side_table",
+        "E": "f_imm_visitor_chair",
+        "F": "f_imm_machine_shop_workbench",
+        "G": "f_imm_media_console",
+        "H": "f_imm_console_table",
+        "I": "f_imm_assembly_workbench",
+        "J": "f_imm_checkpoint_counter"
       },
       "place_items": [
         {
@@ -705,6 +958,15 @@
           "class": "NPC_EC_SS_SCOUT",
           "x": 11,
           "y": 11
+        }
+      ],
+      "place_monster": [
+        {
+          "monster": "mon_zombie",
+          "x": 22,
+          "y": 17,
+          "chance": 100,
+          "one_or_none": true
         }
       ]
     }
@@ -760,18 +1022,18 @@
         "lllllllllllnllllllllllll",
         "lllllllllllnllllllllllll",
         "lllllppqpppbpppqppplllll",
-        "lllllpgccccoejicchplllll",
+        "lllllpucBccoEGiccIplllll",
         "lllllpcccceoccccccplllll",
-        "lllllpfccccoccccciplllll",
-        "lllllqrdcccoccccccqlllll",
-        "lllllpiccccbccccccplllll",
+        "lllllpvccccoccccciplllll",
+        "lllllqwzcccoccccccqlllll",
+        "lllllpxccDcbccccccplllll",
         "lllllpcccccoccccccplllll",
-        "lllllpiccctordkccsplllll",
-        "lllllpcccccoccdcccplllll",
-        "lllllpcrsccoccccccplllll",
+        "lllllpyccctoFdHccJplllll",
+        "lllllpcccccocczcccplllll",
+        "lllllpcACccocccccKplllll",
         "lllllpppqpppbpppqpplllll",
         "llllllllllllllllllllllll",
-        "lllllllalalllllalalmllll",
+        "lllllllalalllllalalLllll",
         "lllllllalalllllalallllll",
         "lllllllalalllllalallllll",
         "lllllllalalllllalallllll",
@@ -799,7 +1061,25 @@
         "q": "t_window_domestic",
         "r": "t_floor",
         "s": "t_floor",
-        "t": "t_floor"
+        "t": "t_floor",
+        "u": "t_floor",
+        "v": "t_floor",
+        "w": "t_floor",
+        "x": "t_floor",
+        "y": "t_floor",
+        "z": "t_floor",
+        "A": "t_floor",
+        "B": "t_floor",
+        "C": "t_floor",
+        "D": "t_imm_light_warm_room",
+        "E": "t_floor",
+        "F": "t_floor",
+        "G": "t_floor",
+        "H": "t_floor",
+        "I": "t_floor",
+        "J": "t_floor",
+        "K": "t_floor",
+        "L": "t_grass"
       },
       "furniture": {
         "d": "f_chair",
@@ -813,7 +1093,24 @@
         "m": "f_bench",
         "r": "f_workbench",
         "s": "f_locker",
-        "t": "f_crate_o"
+        "t": "f_crate_o",
+        "u": "f_imm_makeshift_sleeping_cot",
+        "v": "f_imm_wooden_dresser",
+        "w": "f_imm_assembly_workbench",
+        "x": "f_imm_upholstered_bed",
+        "y": "f_imm_modern_standing_lamp",
+        "z": "f_imm_mesh_office_chair",
+        "A": "f_imm_industrial_tool_board",
+        "B": "f_imm_compact_nightstand",
+        "C": "f_imm_industrial_tool_cabinet",
+        "E": "f_imm_ticket_office_counter",
+        "F": "f_imm_welding_workbench",
+        "G": "f_imm_double_basin_kitchen_sink",
+        "H": "f_imm_low_product_display_stand",
+        "I": "f_imm_electric_range",
+        "J": "f_imm_restaurant_preparation_table",
+        "K": "f_imm_kitchen_island",
+        "L": "f_imm_decorative_folding_screen"
       },
       "place_items": [
         {
@@ -859,6 +1156,15 @@
           "x": 13,
           "y": 10
         }
+      ],
+      "place_monster": [
+        {
+          "monster": "mon_zombie",
+          "x": 20,
+          "y": 1,
+          "chance": 100,
+          "one_or_none": true
+        }
       ]
     }
   },
@@ -875,18 +1181,18 @@
         "lllllllllllnllllllllllll",
         "lllllllllllnllllllllllll",
         "lllllppqpppbpppqppplllll",
-        "lllllpgccccoejcschplllll",
-        "lllllpcccceoicccccplllll",
-        "lllllpfccctoccccciplllll",
-        "lllllqiccccoccccccqlllll",
+        "lllllpuccccoDFcJchplllll",
+        "lllllpccccBoicccccplllll",
+        "lllllpvcccCocccccMplllll",
+        "lllllqiccccocccKccqlllll",
         "lllllpcccccbccccccplllll",
         "lllllpcccccoccccccplllll",
-        "lllllpiccccordkcccplllll",
-        "lllllpcccccoccdcccplllll",
-        "lllllpsrcrdoccccccplllll",
+        "lllllpwcczcoEGIcccplllll",
+        "lllllpxccccoccdcccplllll",
+        "lllllpsycAdocHccLcplllll",
         "lllllpppqpppbpppqpplllll",
         "llllllllllllllllllllllll",
-        "lllllllalalllllalalmllll",
+        "lllllllalalllllalalNllll",
         "lllllllalalllllalallllll",
         "lllllllalalllllalallllll",
         "lllllllalalllllalallllll",
@@ -914,7 +1220,27 @@
         "q": "t_window_domestic",
         "r": "t_floor",
         "s": "t_floor",
-        "t": "t_floor"
+        "t": "t_floor",
+        "u": "t_floor",
+        "v": "t_floor",
+        "w": "t_floor",
+        "x": "t_floor",
+        "y": "t_floor",
+        "z": "t_imm_light_warm_room",
+        "A": "t_floor",
+        "B": "t_floor",
+        "C": "t_floor",
+        "D": "t_floor",
+        "E": "t_floor",
+        "F": "t_floor",
+        "G": "t_floor",
+        "H": "t_floor",
+        "I": "t_floor",
+        "J": "t_floor",
+        "K": "t_imm_light_office",
+        "L": "t_floor",
+        "M": "t_floor",
+        "N": "t_grass"
       },
       "furniture": {
         "d": "f_chair",
@@ -928,7 +1254,25 @@
         "m": "f_bench",
         "r": "f_workbench",
         "s": "f_locker",
-        "t": "f_crate_o"
+        "t": "f_crate_o",
+        "u": "f_imm_makeshift_sleeping_cot",
+        "v": "f_imm_compact_nightstand",
+        "w": "f_imm_linen_armchair",
+        "x": "f_imm_luxury_panel_bed",
+        "y": "f_imm_salvaged_workshop_bench",
+        "A": "f_imm_industrial_tool_board",
+        "B": "f_imm_supermarket_checkout",
+        "C": "f_imm_modern_standing_lamp",
+        "D": "f_imm_department_store_checkout",
+        "E": "f_imm_welding_workbench",
+        "F": "f_imm_double_basin_kitchen_sink",
+        "G": "f_imm_mesh_office_chair",
+        "H": "f_imm_ticket_office_counter",
+        "I": "f_imm_kitchen_island",
+        "J": "f_imm_industrial_tool_cabinet",
+        "L": "f_imm_curved_reception_counter",
+        "M": "f_imm_porcelain_kitchen_sink",
+        "N": "f_imm_decorative_folding_screen"
       },
       "place_items": [
         {
@@ -973,6 +1317,15 @@
           "class": "NPC_EC_SS_COOK",
           "x": 13,
           "y": 10
+        }
+      ],
+      "place_monster": [
+        {
+          "monster": "mon_zombie",
+          "x": 20,
+          "y": 8,
+          "chance": 100,
+          "one_or_none": true
         }
       ]
     }

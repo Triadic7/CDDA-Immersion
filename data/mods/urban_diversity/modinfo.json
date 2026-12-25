@@ -6,7 +6,8 @@
     "description": "Original small businesses and urban apartments, with sparse natural generation, matching roofs and variable loot.",
     "category": "content",
     "dependencies": [
-      "dda"
+      "dda",
+      "everyday_immersion_furniture_core"
     ],
     "version": "1.0.0"
   }

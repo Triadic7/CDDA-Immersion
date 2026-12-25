@@ -6,7 +6,8 @@
     "description": "Six rare original rural and roadside exploration locations, grounded loot, and environmental storytelling.",
     "category": "content",
     "dependencies": [
-      "dda"
+      "dda",
+      "everyday_immersion_furniture_core"
     ],
     "version": "1.0.0"
   }

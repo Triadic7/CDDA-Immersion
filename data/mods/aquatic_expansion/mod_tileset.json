@@ -164,63 +164,63 @@
         "tiles": [
           {
             "id": "ec_aq_waterlogged",
-            "fg": 0
+            "fg": 16
           },
           {
             "id": "ec_aq_deckhand",
-            "fg": 1
+            "fg": 17
           },
           {
             "id": "ec_aq_barnacle",
-            "fg": 2
+            "fg": 18
           },
           {
             "id": "ec_aq_undertow",
-            "fg": 3
+            "fg": 19
           },
           {
             "id": "ec_aq_crawler",
-            "fg": 4
+            "fg": 20
           },
           {
             "id": "ec_aq_drowned_brute",
-            "fg": 5
+            "fg": 21
           },
           {
             "id": "ec_aq_stalker",
-            "fg": 6
+            "fg": 22
           },
           {
             "id": "ec_aq_floater",
-            "fg": 7
+            "fg": 23
           },
           {
             "id": "ec_aq_lamprey",
-            "fg": 8
+            "fg": 24
           },
           {
             "id": "ec_aq_snapper",
-            "fg": 9
+            "fg": 25
           },
           {
             "id": "ec_aq_razorfin",
-            "fg": 10
+            "fg": 26
           },
           {
             "id": "ec_aq_eel",
-            "fg": 11
+            "fg": 27
           },
           {
             "id": "ec_aq_crayfish",
-            "fg": 12
+            "fg": 28
           },
           {
             "id": "ec_aq_gull",
-            "fg": 13
+            "fg": 29
           },
           {
             "id": "ec_aq_leviathan",
-            "fg": 14
+            "fg": 30
           }
         ]
       }

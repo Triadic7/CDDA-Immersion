@@ -36,12 +36,12 @@
         "tiles": [
           {
             "id": "mon_ec_vc_security",
-            "fg": 0,
+            "fg": 2,
             "rotates": false
           },
           {
             "id": "mon_ec_vc_caretaker",
-            "fg": 1,
+            "fg": 3,
             "rotates": false
           }
         ]

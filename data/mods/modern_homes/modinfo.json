@@ -6,7 +6,8 @@
     "description": "Four rare original modern residential buildings with matching roofs, ordinary loot, garage, courtyard, and multilevel layouts.",
     "category": "content",
     "dependencies": [
-      "dda"
+      "dda",
+      "everyday_immersion_furniture_core"
     ],
     "version": "1.0.0"
   }

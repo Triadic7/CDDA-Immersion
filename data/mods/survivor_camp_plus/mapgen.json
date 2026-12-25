@@ -15,7 +15,8 @@
       },
       "flags": [
         "ALLOW_TERRAIN_UNDER_OTHER_DATA"
-      ]
+      ],
+      "furniture": {}
     }
   },
   {
@@ -78,7 +79,8 @@
       },
       "flags": [
         "ALLOW_TERRAIN_UNDER_OTHER_DATA"
-      ]
+      ],
+      "furniture": {}
     }
   },
   {
@@ -103,7 +105,8 @@
       },
       "flags": [
         "ALLOW_TERRAIN_UNDER_OTHER_DATA"
-      ]
+      ],
+      "furniture": {}
     }
   },
   {
@@ -251,7 +254,8 @@
       },
       "flags": [
         "ALLOW_TERRAIN_UNDER_OTHER_DATA"
-      ]
+      ],
+      "furniture": {}
     }
   },
   {
@@ -277,7 +281,8 @@
       },
       "flags": [
         "ALLOW_TERRAIN_UNDER_OTHER_DATA"
-      ]
+      ],
+      "furniture": {}
     }
   },
   {
@@ -415,7 +420,8 @@
       },
       "flags": [
         "ALLOW_TERRAIN_UNDER_OTHER_DATA"
-      ]
+      ],
+      "furniture": {}
     }
   },
   {
@@ -441,7 +447,8 @@
       },
       "flags": [
         "ALLOW_TERRAIN_UNDER_OTHER_DATA"
-      ]
+      ],
+      "furniture": {}
     }
   },
   {
@@ -578,7 +585,8 @@
       },
       "flags": [
         "ALLOW_TERRAIN_UNDER_OTHER_DATA"
-      ]
+      ],
+      "furniture": {}
     }
   },
   {
@@ -603,7 +611,8 @@
       },
       "flags": [
         "ALLOW_TERRAIN_UNDER_OTHER_DATA"
-      ]
+      ],
+      "furniture": {}
     }
   },
   {
@@ -760,7 +769,8 @@
       },
       "flags": [
         "ALLOW_TERRAIN_UNDER_OTHER_DATA"
-      ]
+      ],
+      "furniture": {}
     }
   },
   {
@@ -788,7 +798,8 @@
       },
       "flags": [
         "ALLOW_TERRAIN_UNDER_OTHER_DATA"
-      ]
+      ],
+      "furniture": {}
     }
   },
   {
@@ -940,7 +951,8 @@
       },
       "flags": [
         "ALLOW_TERRAIN_UNDER_OTHER_DATA"
-      ]
+      ],
+      "furniture": {}
     }
   },
   {
@@ -965,7 +977,8 @@
       },
       "flags": [
         "ALLOW_TERRAIN_UNDER_OTHER_DATA"
-      ]
+      ],
+      "furniture": {}
     }
   },
   {
@@ -1062,10 +1075,10 @@
         "gggggggggggddggggggggggg",
         "ggg##D##gggddggg##D##ggg",
         "ggg#...#gggddggg#...#ggg",
-        "ggg#b.a#gggddggg#..c#ggg",
-        "gggW...WgggddgggWc..Wggg",
+        "ggg#f.h#gggddggg#..j#ggg",
+        "gggW...WgggddgggWi..Wggg",
         "ggg#...#gggddggg#...#ggg",
-        "ggg#a..#gggddggg#..e#ggg",
+        "ggg#h..#gggddggg#..k#ggg",
         "ggg##D##gggddggg##D##ggg",
         "gggggddddddddddddddggggg",
         "gggggddddddddddddddggggg",
@@ -1088,11 +1101,16 @@
         "a": "t_dirtfloor",
         "b": "t_dirtfloor",
         "c": "t_dirtfloor",
-        "e": "t_dirtfloor"
+        "e": "t_dirtfloor",
+        "f": "t_dirtfloor",
+        "h": "t_dirtfloor",
+        "i": "t_dirtfloor",
+        "j": "t_dirtfloor",
+        "k": "t_dirtfloor"
       },
       "place_furniture": [
         {
-          "furn": "f_makeshift_bed",
+          "furn": "f_imm_makeshift_sleeping_cot",
           "x": 4,
           "y": 8
         },
@@ -1102,12 +1120,12 @@
           "y": 8
         },
         {
-          "furn": "f_table",
+          "furn": "f_imm_kitchen_island",
           "x": 4,
           "y": 11
         },
         {
-          "furn": "f_makeshift_bed",
+          "furn": "f_imm_makeshift_sleeping_cot",
           "x": 17,
           "y": 8
         },
@@ -1117,7 +1135,7 @@
           "y": 8
         },
         {
-          "furn": "f_table",
+          "furn": "f_imm_low_product_display_stand",
           "x": 17,
           "y": 11
         }
@@ -1146,7 +1164,12 @@
         "a": "f_bunkbed",
         "b": "f_locker",
         "c": "f_rack",
-        "e": "f_crate_o"
+        "e": "f_crate_o",
+        "f": "f_imm_linen_armchair",
+        "h": "f_imm_steel_bunk_bed",
+        "i": "f_imm_improvised_seating_bench",
+        "j": "f_imm_salvaged_workshop_bench",
+        "k": "f_imm_machine_shop_workbench"
       },
       "place_items": [
         {
@@ -1160,6 +1183,15 @@
           "x": 4,
           "y": 12,
           "chance": 22
+        }
+      ],
+      "place_monster": [
+        {
+          "monster": "mon_zombie",
+          "x": 19,
+          "y": 10,
+          "chance": 100,
+          "one_or_none": true
         }
       ]
     }

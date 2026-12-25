@@ -10,14 +10,14 @@
         "...........pp...........",
         "...........pp...........",
         ".....##w###++###w##.....",
-        ".....#TT      aC S#.....",
-        ".....#           S#.....",
+        ".....#TT     kaC m#.....",
+        ".....# h         S#.....",
         ".....#            #.....",
-        ".....w            w.....",
+        ".....w           mw.....",
         ".....#a           #.....",
-        ".....#SS         C#.....",
-        ".....#d         CC#.....",
-        ".....#bT         c#.....",
+        ".....#Si         n#.....",
+        ".....#e         Co#.....",
+        ".....#fT i  jk  lc#.....",
         ".....#####++#######.....",
         "..........pp............",
         "....ggggg.pp..gggggg....",
@@ -47,7 +47,17 @@
         "a": "t_thconc_floor",
         "b": "t_thconc_floor",
         "c": "t_thconc_floor",
-        "d": "t_thconc_floor"
+        "d": "t_thconc_floor",
+        "e": "t_thconc_floor",
+        "f": "t_thconc_floor",
+        "h": "t_imm_light_industrial",
+        "i": "t_thconc_floor",
+        "j": "t_thconc_floor",
+        "k": "t_thconc_floor",
+        "l": "t_thconc_floor",
+        "m": "t_thconc_floor",
+        "n": "t_thconc_floor",
+        "o": "t_thconc_floor"
       },
       "furniture": {
         "T": "f_ec_ri_sorting_table",
@@ -59,7 +69,16 @@
         "a": "f_rack",
         "b": "f_workbench",
         "c": "f_dumpster",
-        "d": "f_chair"
+        "d": "f_chair",
+        "e": "f_imm_stackable_meeting_chair",
+        "f": "f_imm_welding_workbench",
+        "i": "f_imm_assembly_workbench",
+        "j": "f_imm_industrial_planer",
+        "k": "f_imm_industrial_tool_board",
+        "l": "f_imm_conveyor_drive_unit",
+        "m": "f_imm_roller_conveyor_segment",
+        "n": "f_imm_hose_reel_station",
+        "o": "f_imm_machine_shop_workbench"
       },
       "place_items": [
         {
@@ -134,6 +153,15 @@
           "x": 9,
           "y": 13,
           "text": "SORT BEFORE STORAGE"
+        }
+      ],
+      "place_monster": [
+        {
+          "monster": "mon_zombie",
+          "x": 12,
+          "y": 9,
+          "chance": 100,
+          "one_or_none": true
         }
       ]
     }

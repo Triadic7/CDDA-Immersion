@@ -239,27 +239,27 @@
         "tiles": [
           {
             "id": "ec_lp_breaker",
-            "fg": 0
+            "fg": 30
           },
           {
             "id": "ec_lp_nullstalker",
-            "fg": 1
+            "fg": 31
           },
           {
             "id": "ec_lp_revenant",
-            "fg": 2
+            "fg": 32
           },
           {
             "id": "ec_lp_host",
-            "fg": 3
+            "fg": 33
           },
           {
             "id": "ec_lp_sentinel",
-            "fg": 4
+            "fg": 34
           },
           {
             "id": "ec_lp_feral",
-            "fg": 5
+            "fg": 35
           }
         ]
       }

@@ -5,7 +5,8 @@
     "name": "Everyday Cataclysm: Vehicle Engineering Expanded",
     "description": "14 craftable vehicle components, 12 rare conversions and four world-unique vehicle discoveries, with original UltiCa equipment sprites.",
     "dependencies": [
-      "dda"
+      "dda",
+      "everyday_immersion_furniture_core"
     ],
     "category": "content",
     "version": "1.1.0"

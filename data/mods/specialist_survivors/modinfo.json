@@ -6,7 +6,8 @@
     "description": "Eight recruitable survivor specializations, native recruitment missions, and four sparse survivor shelter locations.",
     "category": "content",
     "dependencies": [
-      "dda"
+      "dda",
+      "everyday_immersion_furniture_core"
     ],
     "version": "1.0.0"
   }

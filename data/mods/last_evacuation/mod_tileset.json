@@ -46,22 +46,22 @@
         "tiles": [
           {
             "id": "mon_ec_le_quarantined",
-            "fg": 0,
+            "fg": 4,
             "rotates": false
           },
           {
             "id": "mon_ec_le_responder",
-            "fg": 1,
+            "fg": 5,
             "rotates": false
           },
           {
             "id": "mon_ec_le_medic",
-            "fg": 2,
+            "fg": 6,
             "rotates": false
           },
           {
             "id": "mon_ec_le_enforcer",
-            "fg": 3,
+            "fg": 7,
             "rotates": false
           }
         ]

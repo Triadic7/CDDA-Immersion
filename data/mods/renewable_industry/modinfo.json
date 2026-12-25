@@ -6,7 +6,8 @@
     "description": "Slow material recovery, renewable fertilizer, manual oil extraction, rainfall collection and stationary resource handling; rare community recycling depot.",
     "category": "content",
     "dependencies": [
-      "dda"
+      "dda",
+      "everyday_immersion_furniture_core"
     ],
     "version": "1.0.0"
   }
