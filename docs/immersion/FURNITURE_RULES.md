@@ -183,3 +183,9 @@ that the current JSON engine does not provide.
   The catalog is in build-scripts/immersion_furniture_catalog.txt. Review art in
   game, especially orientation, scale, connection edges, sprite fallback,
   conversion/dismantling and actual RGB effects. No engine test was run.
+
+## Architectural room library
+
+The current architectural standard is [ARCHITECTURAL_GENERATION.md](ARCHITECTURAL_GENERATION.md).
+Use the authored room profiles and coordinated anchor layouts rather than
+independent furniture rolls. Maintain the legacy templates for compatibility.

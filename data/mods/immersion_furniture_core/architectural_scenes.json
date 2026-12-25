@@ -1,0 +1,1686 @@
+[
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_luxury_residential_1",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 1,
+          "y": 2,
+          "text": "THE LIFT IS DEAD"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_luxury_residential_2",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 3,
+          "y": 1,
+          "text": "WE LEFT THROUGH THE STAIRS"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_luxury_residential_3",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 3,
+          "y": 4,
+          "text": "DO NOT OPEN THE PENTHOUSE"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_luxury_residential_4",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 5,
+          "y": 3,
+          "text": "ROOM SERVICE NEVER CAME"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_everyday_residential_1",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 1,
+          "y": 2,
+          "text": "BACK IN FIVE MINUTES"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_everyday_residential_2",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 3,
+          "y": 1,
+          "text": "KEEP THE CHILDREN QUIET"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_everyday_residential_3",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 3,
+          "y": 4,
+          "text": "WE TOOK THE WATER"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_everyday_residential_4",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 5,
+          "y": 3,
+          "text": "THE NEIGHBORS ARE GONE"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_kitchens_and_food_1",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 1,
+          "y": 2,
+          "text": "KITCHEN CLOSED"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_kitchens_and_food_2",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 3,
+          "y": 1,
+          "text": "FOOD FOR THE NIGHT SHIFT"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_kitchens_and_food_3",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 3,
+          "y": 4,
+          "text": "LAST DELIVERY CANCELLED"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_kitchens_and_food_4",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 5,
+          "y": 3,
+          "text": "KEEP THE FREEZER SHUT"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_sanitation_and_service_1",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 1,
+          "y": 2,
+          "text": "NO RUNNING WATER"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_sanitation_and_service_2",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 3,
+          "y": 1,
+          "text": "CLEAN SIDE ONLY"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_sanitation_and_service_3",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 3,
+          "y": 4,
+          "text": "SHOWERS OUT OF ORDER"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_sanitation_and_service_4",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 5,
+          "y": 3,
+          "text": "SUPPLIES IN THE CLOSET"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_corporate_1",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 1,
+          "y": 2,
+          "text": "ALL STAFF EVACUATE"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_corporate_2",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 3,
+          "y": 1,
+          "text": "MEETING CANCELLED"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_corporate_3",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 3,
+          "y": 4,
+          "text": "LAST PERSON LOCK UP"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_corporate_4",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 5,
+          "y": 3,
+          "text": "USE THE SERVICE EXIT"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_research_1",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 1,
+          "y": 2,
+          "text": "SAMPLES UNACCOUNTED FOR"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_research_2",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 3,
+          "y": 1,
+          "text": "OBSERVATION ONLY"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_research_3",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 3,
+          "y": 4,
+          "text": "CONTAINMENT COMPROMISED"
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 3,
+          "y": 4,
+          "intensity": 1
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_research_4",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 5,
+          "y": 3,
+          "text": "DO NOT RESTART THE TEST"
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 5,
+          "y": 3,
+          "intensity": 1
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_clinical_1",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 1,
+          "y": 2,
+          "text": "TRIAGE OVERFLOW"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_clinical_2",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 3,
+          "y": 1,
+          "text": "PATIENTS MOVED DOWNSTAIRS"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_clinical_3",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 3,
+          "y": 4,
+          "text": "KEEP THIS AREA STERILE"
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 3,
+          "y": 4,
+          "intensity": 1
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_clinical_4",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 5,
+          "y": 3,
+          "text": "NO MORE BEDS"
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 5,
+          "y": 3,
+          "intensity": 1
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_precision_industry_1",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 1,
+          "y": 2,
+          "text": "ISOLATE THE MACHINE"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_precision_industry_2",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 3,
+          "y": 1,
+          "text": "SHIFT CHANGE CANCELLED"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_precision_industry_3",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 3,
+          "y": 4,
+          "text": "TOOL CHECK INCOMPLETE"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_precision_industry_4",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 5,
+          "y": 3,
+          "text": "DO NOT ENERGIZE"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_production_and_utilities_1",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 1,
+          "y": 2,
+          "text": "LINE STOPPED"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_production_and_utilities_2",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 3,
+          "y": 1,
+          "text": "POWER FAILURE"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_production_and_utilities_3",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 3,
+          "y": 4,
+          "text": "PRESSURE NOT NORMAL"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_production_and_utilities_4",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 5,
+          "y": 3,
+          "text": "FINAL INSPECTION PENDING"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_maritime_1",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 1,
+          "y": 2,
+          "text": "LAST CREW ASHORE"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_maritime_2",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 3,
+          "y": 1,
+          "text": "MOORING LINE FAILED"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_maritime_3",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 3,
+          "y": 4,
+          "text": "PUMPS OFFLINE"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_maritime_4",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 5,
+          "y": 3,
+          "text": "DO NOT START ENGINE"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_retail_and_hospitality_1",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 1,
+          "y": 2,
+          "text": "STORE CLOSED"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_retail_and_hospitality_2",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 3,
+          "y": 1,
+          "text": "REFUNDS CANCELLED"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_retail_and_hospitality_3",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 3,
+          "y": 4,
+          "text": "STAFF EXIT ONLY"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_retail_and_hospitality_4",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 5,
+          "y": 3,
+          "text": "LAST CUSTOMER LEFT"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_security_and_response_1",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 1,
+          "y": 2,
+          "text": "CHECKPOINT CLOSED"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_security_and_response_2",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 3,
+          "y": 1,
+          "text": "NO CLEARANCE"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_security_and_response_3",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 3,
+          "y": 4,
+          "text": "RELIEF TEAM MISSING"
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 3,
+          "y": 4,
+          "intensity": 1
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_security_and_response_4",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 5,
+          "y": 3,
+          "text": "HOLD THIS DOOR"
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 5,
+          "y": 3,
+          "intensity": 1
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_recreation_and_public_1",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 1,
+          "y": 2,
+          "text": "SHOW CANCELLED"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_recreation_and_public_2",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 3,
+          "y": 1,
+          "text": "LAST GAME PLAYED"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_recreation_and_public_3",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 3,
+          "y": 4,
+          "text": "EVACUATION ANNOUNCED"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_recreation_and_public_4",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 5,
+          "y": 3,
+          "text": "WAITING FOR TRANSPORT"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_outdoor_and_transitional_1",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 1,
+          "y": 2,
+          "text": "ROOF ACCESS CLOSED"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_outdoor_and_transitional_2",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 3,
+          "y": 1,
+          "text": "WAIT AT THE SHELTER"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_outdoor_and_transitional_3",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 3,
+          "y": 4,
+          "text": "WATER COLLECTION HERE"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_outdoor_and_transitional_4",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 5,
+          "y": 3,
+          "text": "LAST BUS CANCELLED"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_survivor_and_rural_1",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 1,
+          "y": 2,
+          "text": "SUPPLIES FOR EVERYONE"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_survivor_and_rural_2",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 3,
+          "y": 1,
+          "text": "SLEEP IN SHIFTS"
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_survivor_and_rural_3",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 3,
+          "y": 4,
+          "text": "KEEP THE GATE SHUT"
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 3,
+          "y": 4,
+          "intensity": 1
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "method": "json",
+    "nested_mapgen_id": "imm_scene_survivor_and_rural_4",
+    "object": {
+      "mapgensize": [
+        7,
+        7
+      ],
+      "rows": [
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        ".......",
+        "......."
+      ],
+      "place_graffiti": [
+        {
+          "x": 5,
+          "y": 3,
+          "text": "DO NOT ABANDON THE SICK"
+        }
+      ],
+      "place_fields": [
+        {
+          "field": "fd_blood",
+          "x": 5,
+          "y": 3,
+          "intensity": 1
+        }
+      ]
+    }
+  }
+]
