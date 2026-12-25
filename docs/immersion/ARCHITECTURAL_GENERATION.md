@@ -202,3 +202,28 @@ simulation, item rolls, and regional/overmap spawn behavior.
 
 
 See [whole-building furnishing generation standards](FURNISHING_GENERATION.md) for approved scoped rarity budgets, five-pass arrangements, architectural variant policy and verification gates.
+
+## Occupancy, security and room-completeness pass
+
+- Treat each sufficiently large residential suite as a household: private
+  bathroom with toilet, basin and shower; kitchen with sink, cooking and cold
+  storage; bedroom storage/closet. Preserve stairs, existing scripted loot,
+  furniture rarity and exterior access. Smaller studios may combine living and
+  sleeping rooms. Avoid cutting mandatory circulation.
+- Build support rooms beside existing activity areas (janitorial, maintenance,
+  staff and security). Keep existing vehicle chunks reserved. New walls must
+  not sever existing walkable components; no new transitions or building seams.
+- Restrict only optional side rooms. Use actual vanilla pickable or electronic
+  locks, and galvanized metal locked doors paired with a compatible card reader
+  on the approach side. Never impose a new lock on a required stair route.
+- Use localized encounter budgets proportional to interior usable area. Towers
+  favor ordinary varied residents; megastructures favor larger civilian/worker
+  populations and localized insects/mutants; Lost Prototypes favor ferals,
+  lab security, soldiers and rare containment horrors. Keep controlled survivor
+  camps peaceful and existing encounters intact.
+- Security rooms may have modest chance-based ordinary military supplies;
+  maintenance and laboratory utility rooms have contextual tools and supplies.
+  Never duplicate world-unique prototype rewards or alter vehicle rarity.
+- Compare priority benchmarks (tower, Blacksite, airport, shipyard), then audit
+  all location-bearing packs against the published baseline. Static atlas
+  previews are not engine runtime tests.
