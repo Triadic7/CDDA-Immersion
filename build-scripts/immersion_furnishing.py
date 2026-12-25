@@ -163,7 +163,8 @@ def grid_load(selected):
             for a in records:
                 if not isinstance(a,dict) or 'x' not in a or 'y' not in a:continue
                 ps={(cx*24+x,cy*24+y) for x in ranges(a['x']) for y in ranges(a['y'])}
-                if kind in ('place_loot','place_items'):fixed.update(ps & set(F))
+                if kind in ('place_loot','place_items'):
+                    fixed.update(ps & set(F));protected.update(ps)
                 else:protected.update(ps)
     for p,t in T.items():
         if 'door' in t or transition(t):
