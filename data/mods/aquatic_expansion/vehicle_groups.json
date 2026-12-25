@@ -1,12 +1,1 @@
-[
-  {
-    "type": "vehicle_group",
-    "id": "lake",
-    "vehicles": [
-      [
-        "ec_aq_tug",
-        4
-      ]
-    ]
-  }
-]
+[]
