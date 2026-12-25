@@ -10,7 +10,7 @@ from compile_immersion_fitout import ROOT, MODS, selected_groups, stable, explic
 from immersion_furnishing import *
 from immersion_complete_rooms import room_cells, carve, FIXTURES, DIM
 from immersion_density import role_for, CLUTTER, SURFACE
-from apply_immersion_architecture import encode
+from apply_immersion_architecture import encode, prop
 from benchmark_architecture import save
 
 BEDS={'f_bed','f_bunkbed','f_makeshift_bed',*(fid(f) for f in ('oak_framed_bed','upholstered_bed','low_platform_bed','luxury_panel_bed','steel_bunk_bed','makeshift_sleeping_cot'))}
@@ -29,7 +29,16 @@ def fixture_role(room,F,roles,profile):
     if any('range' in f or 'stove' in f for f in items) and any('refrigerator' in f or 'kitchen_sink' in f for f in items):return 'kitchen'
     if any(f in BEDS for f in items):return 'bedroom'
     if len(room)<16 and any('wardrobe' in f or 'dresser' in f for f in items):return 'closet'
-    return role_for(profile,room,F,roles)
+    tagged=Counter(roles.get(p) for p in room)
+    semantic=tagged.most_common(1)[0][0] if tagged else None
+    if any('hospital_bed' in f or 'intensive_care_bed' in f or 'examination_' in f for f in items):return 'clinic'
+    inferred=role_for(profile,room,F,roles)
+    if inferred=='bedroom' and semantic!='bedroom':
+        if profile in ('residential','shelter','camp') and any('wardrobe' in f or 'nightstand' in f for f in items):return 'bedroom'
+        return 'clinic' if profile=='blacksite' else 'living' if profile in ('residential','shelter','camp') else 'office'
+    if inferred=='washroom' and semantic!='washroom' and not any('shower' in f or 'bathtub' in f for f in items):return 'lab' if profile=='blacksite' else 'office'
+    if inferred=='kitchen' and semantic!='kitchen' and not any('range' in f or 'stove' in f or 'kitchen_sink' in f for f in items):return 'lab' if profile=='blacksite' else 'mess'
+    return inferred
 def wallside(p,room,T):
     return any(n not in room and wall(T.get(n)) for n in neighbors(p))
 def reachable(room,occ,new):

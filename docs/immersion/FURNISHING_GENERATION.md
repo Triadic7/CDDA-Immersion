@@ -208,3 +208,14 @@ cardinal vehicle hull clearances. `render_immersion_density.py` accepts the same
 baseline and `--output` for sampled real-atlas comparisons. The vehicle preview
 uses prototype part sprites, not engine visibility, damage or collision
 rendering. No executable rebuild or runtime playtest is performed.
+
+## Essential fixtures before decoration
+
+For every real sleeping room (not a small closet), require a bed and storage.
+Place a bed with nightstands when space allows, then relax the arrangement
+rather than omitting the bed. Identify existing bath and kitchen fixtures
+before consulting inherited blueprint labels: a new annex is not a living room.
+Keep all protected loot, vehicles, monsters, access points and rare decorations.
+A room that cannot accept an essential item must be reported, not filled with
+unrelated pieces. Use a dedicated sleeping annex in large open house plans
+when the enclosing walls and existing access permit.
