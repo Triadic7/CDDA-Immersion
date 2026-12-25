@@ -45,7 +45,13 @@ def validate(mod,base):
         assert {(p,v) for p,v in t.items() if transition(v)}=={(p,v) for p,v in T.items() if transition(v)},(mod,k,'transition changed')
         assert all(F.get(p)==v for p,v in f.items() if v.startswith('f_ec_')),(mod,k,'special fixture changed')
         # Vehicle footprints are fully reserved by the compiler.
-        if o.get('place_vehicles'):assert t==T and f==F,(mod,k,'vehicle-bearing chunk changed')
+        if o.get('place_vehicles'):
+            assert t==T,(mod,k,'vehicle-bearing terrain changed')
+            if mod=='vehicle_engineering_expanded':
+                from fitout_special_sites import swept
+                protos={v['id']:v for v in json.loads((ROOT/'data/mods'/mod/'vehicles.json').read_text(encoding='utf-8')) if v.get('id') and v.get('parts')}
+                assert all(F.get(p)==v for p,v in f.items()) and not (set(F)-set(f))&swept(o,protos),(mod,k,'vehicle clearance changed')
+            else:assert f==F,(mod,k,'vehicle-bearing furniture changed')
         stats['changed_maps']+=t!=T or f!=F
         used.update(v for v in F.values() if v.startswith('f_imm_'))
         before=payload(o.get('place_monster',[]))
