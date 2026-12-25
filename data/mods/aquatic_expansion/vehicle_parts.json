@@ -32,8 +32,7 @@
     "copy-from": "storage_battery",
     "looks_like": "storage_battery",
     "name": {
-      "str": "marine storage battery",
-      "str_pl": "marine storage batteries"
+      "str": "marine storage battery"
     },
     "description": "A marine-rated heavy rechargeable battery with sealed terminals.",
     "item": "ec_aq_battery",

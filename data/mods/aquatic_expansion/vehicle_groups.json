@@ -4,10 +4,6 @@
     "id": "lake",
     "vehicles": [
       [
-        "ec_aq_trawler",
-        7
-      ],
-      [
         "ec_aq_tug",
         4
       ]

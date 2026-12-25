@@ -34,10 +34,6 @@
         100
       ],
       [
-        "ec_vv_camper_bus",
-        100
-      ],
-      [
         "ec_vv_trail_quad",
         40
       ]
@@ -240,10 +236,6 @@
       [
         "ec_vv_mobile_library",
         8
-      ],
-      [
-        "ec_vv_work_rv",
-        8
       ]
     ]
   },
@@ -349,10 +341,6 @@
       ],
       [
         "ec_vv_plumber",
-        176
-      ],
-      [
-        "ec_vv_landscaper",
         176
       ],
       [
