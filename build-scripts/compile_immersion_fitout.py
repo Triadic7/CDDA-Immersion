@@ -11,6 +11,7 @@ from immersion_furnishing import *
 from apply_immersion_architecture import MODS,encode
 from benchmark_architecture import save,tower_floor,black_floor,VARIANTS,T_PREFIX,B_PREFIX
 from whole_building_architecture import floor_groups,program
+from immersion_encounters import repair_and_enrich
 ROOT=HERE
 def stable(*parts):return int.from_bytes(hashlib.sha256(repr(parts).encode()).digest()[:8],'big')
 def profile_for(mod,name,z):
@@ -115,7 +116,8 @@ def compile_one(mod,name,z,i,selected,building):
         if any(p in vehicles for p in rect(cx*24,cy*24,cx*24+23,cy*24+23)):continue
         t,f=decode(o);nt={p:T[cx*24+p[0],cy*24+p[1]] for p in t};nf={p:FF[cx*24+p[0],cy*24+p[1]] for p in t if (cx*24+p[0],cy*24+p[1]) in FF}
         if nt!=t or nf!=f:encode(nt,nf,24,24,o)
-    return {'rooms':len(stats),'before':len(BF),'after':len(FF),'partitions':partitions,'profile':prof,'walk':metrics,'changed':T!=BT or FF!=BF,'custom_furniture':sorted({f for f in FF.values() if f.startswith('f_imm_')})}
+    encounters={} if roles else repair_and_enrich(T,FF,objs,prof,seed,vehicles)
+    return {**encounters,'rooms':len(stats),'before':len(BF),'after':len(FF),'partitions':partitions,'profile':prof,'walk':metrics,'changed':T!=BT or FF!=BF,'custom_furniture':sorted({f for f in FF.values() if f.startswith('f_imm_')})}
 def compile_mod(mod,write=True,filter_names=None):
     path=ROOT/'data/mods'/mod/'mapgen.json';entries=json.loads(path.read_text(encoding='utf-8'));report=[];building=collections.defaultdict(collections.Counter)
     groups=list(selected_groups(mod,entries))

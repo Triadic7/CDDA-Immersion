@@ -214,14 +214,14 @@ class ScopeBudget:
         counts=lambda fs:collections.Counter(c for f in fs for c in categories(f))
         d=counts(delta);rc=counts(room)
         return all(all(n+ledger[c]<=cap for ledger,cap in zip((rc,self.units[unit],self.floor,self.building),CATEGORY_CAPS[c])) for c,n in d.items())
-    def add(self,unit,fs):
+    def add(self,unit,fs,sign=1):
         for f in fs:
             for c in categories(f):
-                self.units[unit][c]+=1;self.floor[c]+=1;self.building[c]+=1
+                self.units[unit][c]+=sign;self.floor[c]+=sign;self.building[c]+=sign
 def simulate(T,F,fixed,protected,profile,*,seed=SEED,roles=None,units=None,building=None):
     rooms=sorted(comps({q for q,t in T.items() if indoor(t) and pass_t(t) and 'door' not in t and not transition(t)}),key=lambda c:min(c))
     budget=ScopeBudget(building);units=units or {};roles=roles or {}
-    budget.add('unassigned',[F[p] for p in fixed if p in F])
+    for p,f in F.items():budget.add(units.get(p,'unassigned'),[f])
     FF=dict(F);stats=[];floorcount=collections.Counter(F[q] for q in fixed if q in F);rolecount=collections.Counter()
     for idx,room in enumerate(rooms):
         role=collections.Counter(roles[p] for p in room if p in roles).most_common(1)[0][0] if any(p in roles for p in room) else classify(profile,room,F)
@@ -231,6 +231,8 @@ def simulate(T,F,fixed,protected,profile,*,seed=SEED,roles=None,units=None,build
         zone=room-protected
         if len(zone)<12:continue
         style=rolecount[role];rolecount[role]+=1;occ=dict(base);placed=[];rng=random.Random(seed+idx*101);unit=units.get(min(room),"unassigned")
+        for p,f in baseline.items():
+            if p not in base:budget.add(units.get(p,"unassigned"),[f],-1)
         # Logical zones inside large halls share clear three-tile cross aisles.
         x0,y0,x1,y1=bounds(room);zones=[]
         if len(room)>220 and role in ('assembly','workshop','engine','rigging','welding','electrical','stores'):
@@ -249,15 +251,17 @@ def simulate(T,F,fixed,protected,profile,*,seed=SEED,roles=None,units=None,build
                 if len(occ)+sum(delta.values())>target:continue
                 if any(cnt[f]+n>REPEAT.get(short(f),1) for f,n in delta.items()):continue
                 if any(floorcount[f]+cnt[f]-sum(v==f for v in base.values())+n>FLOOR_CAPS.get(short(f),99999) for f,n in delta.items()):continue
-                if not budget.allows(unit,occ.values(),[f for f,n in delta.items() for _ in range(n)]):continue
+                newfs=[f for p,f in occ.items() if p not in base]
+                if not budget.allows(unit,base.values(),newfs+[f for f,n in delta.items() for _ in range(n)]):continue
                 for trial,d in enumerate(candidates(g,a,occ,protected,rng,room)):
                     if trial>=30:break
                     proposal=occ|d
                     if not no_new_disconnect(room,proposal,base):continue
                     occ=proposal;cnt.update(delta);placed.append(g[0]);break
-        if not placed:continue
-        # A new empty floor path must not divide a previously accessible room.
-        if not no_new_disconnect(room,occ,baseline):continue
+        if not placed or not no_new_disconnect(room,occ,baseline):
+            for p,f in baseline.items():
+                if p not in base:budget.add(units.get(p,"unassigned"),[f])
+            continue
         for p in room:FF.pop(p,None)
         FF.update(occ);floorcount.update(f for p,f in occ.items() if p not in base);budget.add(unit,[f for p,f in occ.items() if p not in base])
         stats.append({'room':idx,'role':role,'tiles':len(room),'before':len(baseline),'after':len(occ),'groups':placed})
