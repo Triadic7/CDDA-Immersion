@@ -150,11 +150,11 @@ class Planner:
         # corridor or on an explicitly connected supporting room, not a seam.
         x0,y0,x1,y1=bounds(c);w=x1-x0+1;h=y1-y0+1
         if len(c)<65 or min(w,h)<5 or depth>=5:
-            self.room(c,roles[0]);return
+            self.room(c,roles[len(self.rooms)%len(roles)]);return
         axis=0 if w>h else 1
         if depth==0 and self.variant%3==1 and min(w,h)>=14:axis=1-axis
         lo,hi=(x0,x1) if axis==0 else (y0,y1)
-        if hi-lo<9:self.room(c,roles[0]);return
+        if hi-lo<9:self.room(c,roles[len(self.rooms)%len(roles)]);return
         mid=lo+int((hi-lo)*([.40,.52,.61][self.variant%3] if depth==0 else .5))
         # The principal corridor is three tiles wide with unequal room wings.
         if depth==0 and hi-lo>=16:
@@ -180,7 +180,7 @@ class Planner:
                 return
         # Large manufacturing and retail halls maintain an open primary space.
         if (roles[0] in {'automobile_assembly','machine_shop','department_store','marine_engine_bay','restaurant_dining','public_waiting_hall'} and len(c)<1000):
-            self.room(c,roles[0]);return
+            self.room(c,roles[len(self.rooms)%len(roles)]);return
         for k in sorted(range(lo+4,hi-3),key=lambda k:abs(k-mid)):
             result=self.cut(c,axis,k,self.doors|self.corridors)
             if not result:continue
@@ -190,8 +190,45 @@ class Planner:
                 self.zones(part,r,depth+1)
             return
         self.room(c,roles[0])
+    def residential_ring(self,c):
+        x0,y0,x1,y1=bounds(c);w=x1-x0+1;h=y1-y0+1
+        if min(w,h)<28 or len(c)<w*h*.82:return False
+        # Central service core: ring passage encircles the stairs, with four
+        # perimeter suites. Each suite enters a lounge rather than a bedroom.
+        xmid=(x0+x1)//2 + [-2,1,3][self.variant%3]
+        ymid=(y0+y1)//2 + [1,-2,2][self.variant%3]
+        a,b=xmid-5,xmid+5;d,e=ymid-5,ymid+5
+        core=rect(a,d,b,e);outer=rect(a-4,d-4,b+4,e+4)
+        ring=(outer-core)&c
+        corewall={p for p in core if p[0] in {a,b} or p[1] in {d,e}}&c
+        wall={p for p in outer if p[0] in {a-4,b+4} or p[1] in {d-4,e+4}}&c
+        if (wall|corewall)&self.fixed:return False
+        for p in corewall|wall:self.paint(p,self.wall)
+        for p in [(xmid,d),(xmid,e),(a,ymid),(b,ymid),(xmid,d-4),(xmid,e+4),(a-4,ymid),(b+4,ymid)]:
+            if p in c:self.paint(p,'t_door_c');self.doors.add(p)
+        self.corridors.update(ring-wall)
+        # Keep the core interior a service lobby; don't furnish stair approaches.
+        inside=core-corewall
+        self.room(inside&c,'building_vestibule')
+        # Four outer sectors, staggered transverse walls, lounge against ring.
+        wings=[(rect(x0,y0,x1,d-5),1),(rect(x0,e+5,x1,y1),1),(rect(x0,d-4,a-5,e+4),0),(rect(b+5,d-4,x1,e+4),0)]
+        for n,(box,axis) in enumerate(wings):
+            wing=box&c
+            if len(wing)<24:continue
+            # Separate corner suites with doors toward ring-side lounge.
+            wx0,wy0,wx1,wy1=bounds(wing)
+            div=(wx0+wx1)//2 if axis==1 else (wy0+wy1)//2
+            cut=self.cut(wing,1-axis,div,self.doors|self.corridors)
+            parts=comps(cut[0]) if cut else [wing]
+            for j,part in enumerate(parts):
+                self.zones(part,(['penthouse_lounge','luxury_bedroom','ensuite','luxury_island_kitchen','family_dining_room','home_office'] if n%2==0 else ['compact_apartment_lounge','guest_bedroom','compact_washroom','family_kitchen','family_dining_room','laundry_room']),2)
+        return True
     def furnish(self,c,role,choice):
         r=ROOM[role]; layout=r['layouts'][choice%4]
+        surface={'bath':'t_linoleum_gray','bed':'t_carpet_wood_green','lounge':'t_carpet_red','dining':'t_floor','island':'t_linoleum_gray','lab':'t_thconc_floor'}.get(r['shape'])
+        if surface in DEFS:
+            for p in c:
+                if p not in self.fixed and p not in self.doors and p not in self.corridors:self.T[p]=surface
         x0,y0,x1,y1=bounds(c);w=x1-x0+1;h=y1-y0+1
         accessible={p for p in c if p not in self.fixed and all(n not in self.doors for n in neighbors(p))}
         if not accessible:return
@@ -227,6 +264,18 @@ class Planner:
                 for x,y,f in entries[:3]:
                     opts=[p for p in accessible if p not in self.F and any(n not in c for n in neighbors(p))]
                     if opts:self.F[min(opts,key=lambda p:(p[1],p[0]))]=f;self.stock[f]+=1
+        # Extend wall runs using the exact furniture model already present.
+        # This gives counters/conveyors a continuous front instead of islands
+        # of single appliances.
+        if r['shape'] in {'island','lab','workshop','production','storage','office'}:
+            for p,f in list(self.F.items()):
+                if p not in c or not any(k in f for k in ('counter','workbench','lab_bench','conveyor')):continue
+                for q in [(p[0]+1,p[1]),(p[0]-1,p[1])]:
+                    if q in accessible and q not in self.F and any(n not in c for n in neighbors(q)):self.F[q]=f
+        if r['shape'] in {'lounge','bed'} and len(c)>=45:
+            for f in ('f_imm_low_bookcase','f_imm_side_table','f_imm_ceramic_interior_planter'):
+                opts=[p for p in accessible if p not in self.F and any(n not in c for n in neighbors(p)) and all(n not in self.F for n in neighbors(p))]
+                if opts:self.F[min(opts,key=lambda p:(p[1],p[0]))]=f
         center=min(accessible,key=lambda p:abs(p[0]-(x0+x1)/2)+abs(p[1]-(y0+y1)/2)+(8 if p in self.F else 0))
         if center not in self.F:self.T[center]=r['light']
     def run(self):
@@ -235,7 +284,7 @@ class Planner:
         for c in groups:
             if len(c)<12:continue
             for p in c:self.paint(p,self.floor)
-            self.zones(c,roles)
+            if self.style!='residential' or not self.residential_ring(c):self.zones(c,roles)
         for n,(c,r) in enumerate(self.rooms):self.furnish(c,r,n+self.variant)
         # Doors, fixed fixtures and transition approaches cannot be blocked.
         for p in self.doors|self.fixed:
