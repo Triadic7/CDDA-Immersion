@@ -229,6 +229,94 @@
           6
         ],
         "overmap": "ec_vc_residential_v1_1_1_z6_north"
+      },
+      {
+        "point": [
+          0,
+          0,
+          -2
+        ],
+        "overmap": "ec_vc_residential_v1_0_0_b2_north",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          0,
+          1,
+          -2
+        ],
+        "overmap": "ec_vc_residential_v1_0_1_b2_north",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          1,
+          0,
+          -2
+        ],
+        "overmap": "ec_vc_residential_v1_1_0_b2_north",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          1,
+          1,
+          -2
+        ],
+        "overmap": "ec_vc_residential_v1_1_1_b2_north",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          0,
+          0,
+          -1
+        ],
+        "overmap": "ec_vc_residential_v1_0_0_b1_north",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          0,
+          1,
+          -1
+        ],
+        "overmap": "ec_vc_residential_v1_0_1_b1_north",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          1,
+          0,
+          -1
+        ],
+        "overmap": "ec_vc_residential_v1_1_0_b1_north",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          1,
+          1,
+          -1
+        ],
+        "overmap": "ec_vc_residential_v1_1_1_b1_north",
+        "locations": [
+          "subterranean_empty"
+        ]
       }
     ]
   },
@@ -494,6 +582,94 @@
           7
         ],
         "overmap": "ec_vc_residential_v2_1_1_z7_north"
+      },
+      {
+        "point": [
+          0,
+          0,
+          -2
+        ],
+        "overmap": "ec_vc_residential_v2_0_0_b2_north",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          0,
+          1,
+          -2
+        ],
+        "overmap": "ec_vc_residential_v2_0_1_b2_north",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          1,
+          0,
+          -2
+        ],
+        "overmap": "ec_vc_residential_v2_1_0_b2_north",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          1,
+          1,
+          -2
+        ],
+        "overmap": "ec_vc_residential_v2_1_1_b2_north",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          0,
+          0,
+          -1
+        ],
+        "overmap": "ec_vc_residential_v2_0_0_b1_north",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          0,
+          1,
+          -1
+        ],
+        "overmap": "ec_vc_residential_v2_0_1_b1_north",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          1,
+          0,
+          -1
+        ],
+        "overmap": "ec_vc_residential_v2_1_0_b1_north",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          1,
+          1,
+          -1
+        ],
+        "overmap": "ec_vc_residential_v2_1_1_b1_north",
+        "locations": [
+          "subterranean_empty"
+        ]
       }
     ]
   },
@@ -695,6 +871,94 @@
           5
         ],
         "overmap": "ec_vc_residential_v3_1_1_z5_north"
+      },
+      {
+        "point": [
+          0,
+          0,
+          -2
+        ],
+        "overmap": "ec_vc_residential_v3_0_0_b2_north",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          0,
+          1,
+          -2
+        ],
+        "overmap": "ec_vc_residential_v3_0_1_b2_north",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          1,
+          0,
+          -2
+        ],
+        "overmap": "ec_vc_residential_v3_1_0_b2_north",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          1,
+          1,
+          -2
+        ],
+        "overmap": "ec_vc_residential_v3_1_1_b2_north",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          0,
+          0,
+          -1
+        ],
+        "overmap": "ec_vc_residential_v3_0_0_b1_north",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          0,
+          1,
+          -1
+        ],
+        "overmap": "ec_vc_residential_v3_0_1_b1_north",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          1,
+          0,
+          -1
+        ],
+        "overmap": "ec_vc_residential_v3_1_0_b1_north",
+        "locations": [
+          "subterranean_empty"
+        ]
+      },
+      {
+        "point": [
+          1,
+          1,
+          -1
+        ],
+        "overmap": "ec_vc_residential_v3_1_1_b1_north",
+        "locations": [
+          "subterranean_empty"
+        ]
       }
     ]
   },

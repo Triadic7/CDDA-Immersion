@@ -110,7 +110,8 @@
     "flags": [
       "NO_ROTATE",
       "RISK_EXTREME",
-      "KNOWN_DOWN"
+      "KNOWN_DOWN",
+      "KNOWN_UP"
     ]
   },
   {
@@ -124,7 +125,8 @@
     "flags": [
       "NO_ROTATE",
       "RISK_EXTREME",
-      "KNOWN_DOWN"
+      "KNOWN_DOWN",
+      "KNOWN_UP"
     ]
   },
   {
@@ -152,7 +154,8 @@
     "flags": [
       "NO_ROTATE",
       "RISK_EXTREME",
-      "KNOWN_DOWN"
+      "KNOWN_DOWN",
+      "KNOWN_UP"
     ]
   },
   {
@@ -166,7 +169,8 @@
     "flags": [
       "NO_ROTATE",
       "RISK_EXTREME",
-      "KNOWN_DOWN"
+      "KNOWN_DOWN",
+      "KNOWN_UP"
     ]
   },
   {
@@ -1028,6 +1032,242 @@
     "flags": [
       "NO_ROTATE",
       "RISK_EXTREME"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_blacksite_0_0_z1",
+    "name": "Blacksite Research Annex / research level 2",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "dark_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_DOWN",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_blacksite_0_1_z1",
+    "name": "Blacksite Research Annex / research level 2",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "dark_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_DOWN",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_blacksite_1_0_z1",
+    "name": "Blacksite Research Annex / research level 2",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "dark_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_DOWN",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_blacksite_1_1_z1",
+    "name": "Blacksite Research Annex / research level 2",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "dark_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_DOWN",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_blacksite_0_0_z2",
+    "name": "Blacksite Research Annex / research level 3",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "dark_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_DOWN",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_blacksite_0_1_z2",
+    "name": "Blacksite Research Annex / research level 3",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "dark_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_DOWN",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_blacksite_1_0_z2",
+    "name": "Blacksite Research Annex / research level 3",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "dark_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_DOWN",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_blacksite_1_1_z2",
+    "name": "Blacksite Research Annex / research level 3",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "dark_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_DOWN",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_blacksite_0_0_z3",
+    "name": "Blacksite Research Annex / research level 4",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "dark_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_DOWN",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_blacksite_0_1_z3",
+    "name": "Blacksite Research Annex / research level 4",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "dark_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_DOWN",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_blacksite_1_0_z3",
+    "name": "Blacksite Research Annex / research level 4",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "dark_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_DOWN",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_blacksite_1_1_z3",
+    "name": "Blacksite Research Annex / research level 4",
+    "vision_levels": "isolated_building",
+    "sym": "F",
+    "color": "dark_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_DOWN",
+      "KNOWN_UP"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_blacksite_0_0_z4",
+    "name": "Blacksite Research Annex / roof",
+    "vision_levels": "roof_or_air",
+    "sym": "F",
+    "color": "dark_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_blacksite_0_1_z4",
+    "name": "Blacksite Research Annex / roof",
+    "vision_levels": "roof_or_air",
+    "sym": "F",
+    "color": "dark_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_blacksite_1_0_z4",
+    "name": "Blacksite Research Annex / roof",
+    "vision_levels": "roof_or_air",
+    "sym": "F",
+    "color": "dark_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_DOWN"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_lp_blacksite_1_1_z4",
+    "name": "Blacksite Research Annex / roof",
+    "vision_levels": "roof_or_air",
+    "sym": "F",
+    "color": "dark_gray",
+    "see_cost": "high",
+    "flags": [
+      "NO_ROTATE",
+      "RISK_EXTREME",
+      "KNOWN_DOWN"
     ]
   }
 ]

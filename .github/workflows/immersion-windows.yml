@@ -41,6 +41,8 @@ jobs:
         run: |
           python build-scripts/validate_immersion_data.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python build-scripts/validate_benchmark_architecture.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Restore compiled engine and test binaries
         id: engine-cache
         uses: actions/cache/restore@v4

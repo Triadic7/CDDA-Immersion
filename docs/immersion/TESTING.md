@@ -52,3 +52,13 @@ whole residential floors), and custom atlas indices. It does not establish
 real-time lighting, engine spawn behavior, newly generated overmap coverage,
 or room aesthetic quality. Use the existing executable on ungenerated
 submaps; no build is required for this JSON-only pass.
+
+### Architectural benchmark regression
+
+Run `python build-scripts/validate_benchmark_architecture.py` alongside the
+normal structure preflight. Both the fast preflight and Windows regression
+workflow run it. The all-mod engine stage includes the hidden
+`[immersion_enabled][architecture]` test that selects four Blacksite
+architectures plus missing/retired selector values and checks two neighboring
+generated chunks. Verify the actual Windows regression result before treating
+the engine change as tested. Use a fresh world to inspect updated layouts.

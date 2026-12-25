@@ -162,3 +162,40 @@ It does not establish new world-generation frequency measurements or a
 condition-based substitution system. Architectural programs are deliberately
 constrained by the existing roofs, vertical shafts, unique fixtures and
 water/vehicle maps; this is not a hand-authored redesign of every exterior.
+
+## Reference-driven benchmark buildings
+
+The Luxury Residential Tower and Blacksite Research Annex are deliberately
+isolated benchmarks before any further bulk rewrite. Author entire floors in
+building coordinates in `build-scripts/benchmark_architecture.py`, with a
+floor-specific program, then compile into 24×24 JSON slices. Never partition
+or decorate each overmap tile independently. Give every occupied room an
+intelligible entrance, service access, appropriately grouped furniture, and a
+clear route to the vertical circulation core. Preserve functional and unique
+loot payloads; rearrange them only within their original floor and variant.
+
+* Three existing tower specials: basement utility and parking, public lobby
+  and amenities, complete apartments (living/kitchen/bed/bath), rooftop
+  utilities/terrace; asymmetric widths, stairs, and coherent elevator shafts.
+* Four Blacksite alternatives: secure fenced compound, controlled reception
+  and logistics annex, research and testing floors, executive research,
+  subterranean containment/observation, utilities and roof. A persisted
+  `overmap_special` parameter selects one variant across every OMT and level.
+  The opt-in mapgen switch default supports old saves with an unknown value;
+  this engine change does not alter switches without a default or vanilla
+  building generation. Existing explored terrain is not regenerated.
+* Reuse actual UltiCa-compatible fixture IDs; elevators are non-operational
+  architectural shafts. Lighting uses existing RGB terrain definitions.
+  Direct encounters and old loot chances are retained; new floors have
+  ordinary zombies and ordinary loot, not extra prototypes.
+
+Regression gate: `python build-scripts/validate_benchmark_architecture.py`
+checks all committed slices, walkability (doors/gates considered openable),
+stairs at matching coordinates, variant geometry, direct spawn positions,
+fixture IDs, and the pre-overhaul gameplay payload hashes. The enabled-mod
+engine test also checks variant selection across adjacent chunks and the
+unknown/missing parameter fallbacks. Offline preview:
+`python build-scripts/render_benchmark_architecture.py --output previews`.
+It draws committed rows with actual sprites and a fixed seed; it is not an
+engine screenshot, and excludes runtime visibility, RGB light shading, NPC
+simulation, item rolls, and regional/overmap spawn behavior.

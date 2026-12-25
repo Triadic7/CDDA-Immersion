@@ -2107,16 +2107,25 @@ class mapgen_value
             // mapgen_value, but that would make the code much more verbose.
             std::unique_ptr<mapgen_value<std::string>> on;
             std::unordered_map<std::string, StringId> cases;
+            // An explicit default keeps an opt-in architectural slice loadable
+            // if an older save contains a retired building variant.
+            std::optional<StringId> default_case;
 
             explicit switch_source( const JsonObject &jo )
                 : on( std::make_unique<mapgen_value<std::string>>( jo.get_object( "switch" ) ) ) {
                 jo.read( "cases", cases, true );
+                if( jo.has_member( "default" ) ) {
+                    default_case = StringId( jo.get_string( "default" ) );
+                }
             }
 
             Id get( const mapgendata &dat ) const override {
                 std::string based_on = on->get( dat );
                 auto it = cases.find( based_on );
                 if( it == cases.end() ) {
+                    if( default_case ) {
+                        return Id( *default_case );
+                    }
                     debugmsg( "switch does not handle case %s", based_on );
                     return make_null_helper<Id> {}();
                 }
@@ -2132,9 +2141,12 @@ class mapgen_value
                                   context, cata_variant( p.second ).get_string() );
                     }
                 }
+                if( default_case && !is_valid_helper( *default_case ) ) {
+                    debugmsg( "mapgen '%s' uses an invalid default switch entry", context );
+                }
                 std::vector<std::string> possible_values = on->all_possible_results( params );
                 for( const std::string &value : possible_values ) {
-                    if( !cases.count( value ) ) {
+                    if( !cases.count( value ) && !default_case ) {
                         debugmsg( "mapgen '%s' has switch which does not account for potential "
                                   "case '%s' of the switched-on value", context, value );
                     }
@@ -2145,6 +2157,9 @@ class mapgen_value
                 const value_source &o, const std::string &context ) const override {
                 if( const switch_source *other = dynamic_cast<const switch_source *>( &o ) ) {
                     on->check_consistent_with( *other->on, context );
+                    if( default_case != other->default_case ) {
+                        debugmsg( "inconsistent switch default for %s", context );
+                    }
                     if( cases != other->cases ) {
                         auto dump_set = []( const std::unordered_map<std::string, StringId> &s ) {
                             bool first = true;
@@ -2174,9 +2189,13 @@ class mapgen_value
 
             std::vector<StringId> all_possible_results( const mapgen_parameters & ) const override {
                 std::vector<StringId> result;
-                result.reserve( cases.size() );
+                result.reserve( cases.size() + ( default_case ? 1 : 0 ) );
                 for( const std::pair<const std::string, StringId> &p : cases ) {
                     result.push_back( p.second );
+                }
+                if( default_case &&
+                    std::find( result.begin(), result.end(), *default_case ) == result.end() ) {
+                    result.push_back( *default_case );
                 }
                 return result;
             }
