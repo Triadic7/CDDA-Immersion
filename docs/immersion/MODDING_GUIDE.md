@@ -36,3 +36,11 @@ variants and logically placed loot/enemies over repetitive empty rectangles.
 Use [LOCATION_OVERHAUL.md](LOCATION_OVERHAUL.md) for the current implementation
 and coverage targets. Measure spawn accessibility across fresh seeded worlds;
 do not infer actual coverage from occurrence weights.
+
+## Building and interior generation
+
+Use [ARCHITECTURAL_GENERATION.md](ARCHITECTURAL_GENERATION.md) as the current
+room-first standard. Generate room profiles and fitouts offline, preserve
+authored mapgen IDs and vertical connections, and run the architecture and
+furniture validators before publishing. Do not populate rooms by independent
+furniture rolls or introduce condition-based furniture replacements.

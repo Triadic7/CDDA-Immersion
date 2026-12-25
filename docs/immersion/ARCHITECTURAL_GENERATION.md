@@ -55,3 +55,60 @@ Use the placement pass and static validation scripts for location integration.
 Render representative tower, manufacturing and blacksite maps using the real
 UltiCa atlas and fixed seed; inspect circulation and room identity visually.
 Static checks are not engine/runtime tests.
+
+## Reproducing the location pass and previews
+
+From the repository root, run the room compiler, location compiler and final
+refinement in this order. The location compiler reads the pinned pre-architecture
+mapgen revision to avoid stacking successive fitout passes on the same layout.
+
+```
+python build-scripts/generate_immersion_rooms.py
+python build-scripts/apply_immersion_architecture.py
+python build-scripts/refine_immersion_architecture.py
+python build-scripts/validate_immersion_architecture.py
+python build-scripts/render_immersion_architecture.py --output /path/to/previews
+```
+
+The last refinement plans deterministic residential upper floors together
+rather than introducing disconnected partial walls at artificial chunk seams.
+It adds production conveyor lines to the automobile plant, an arcade pinball
+zone, and a mechanically inherited reinforced lab-glass alias resolving to
+the existing UltiCa reinforced-glass tile. It repairs any split prior floor
+component with the minimum necessary reopened tile. Existing stairs/elevator
+cells remain in place.
+
+The validated implementation is an automated architectural fitout and
+partition pass, not hand-authored replacement of every exterior or special.
+Some original large open halls, straight corridors, roofs, water and vehicle
+sites are intentionally retained. Four nested layouts per role are
+rotation-distinct, with 129 distinct arrangement geometries across families.
+The fixture library and actual location rows use all 200 custom furniture IDs.
+Small inhabited locations gain 61 additional weighted choices; existing
+special-level variant weights are maintained. The exact target of three to
+four separately designed footprints at every location is **not** independently
+proved, and the existing large building special outlines are not replaced.
+The generated room fitouts use the metadata offline, not an in-engine
+procedural architect. Location generation and loot/spawns only affect
+newly generated submaps.
+
+Static PNGs render the committed mapgen rows with real vanilla/custom atlases,
+weighted alternatives, cardinal adjacency autotiling, graffiti, fields and
+simulated explicit creature placements at seed 12345. They omit dynamic RGB,
+FOV, random loot, exact engine RNG, lower-floor visibility and vehicle damage.
+The shipyard vessel preview draws visible known parts of an undamaged
+cutaway; some part sprites have no supported ID in this external renderer.
+The previews are not proof of engine rendering, room function or live spawns.
+
+### Verified static results
+
+The final pass checked 4,085 row layouts across 14 mods, 4,013 individual
+chunk connectivity comparisons, 18 whole-floor connectivity comparisons,
+1,736 existing vertical transition cells, 3,608 prior guaranteed encounter
+records (including duplicated variant records), 1,251 new encounter records
+and 2,406 new loot placement records. All 200 custom furniture models appear
+in location rows. Twelve custom atlas sheets and 30 custom monster sprite
+IDs passed the reference checks. The core structural checker reports 4,866
+mapgen definitions across 25 Immersion mods and zero structural errors.
+Three whole-floor routes required reopening one tile each. No executable
+or CI build was run.

@@ -1,7 +1,7 @@
 # Immersion location furniture and encounter standards
 
-Status: proposed design standard following manual playtesting. These targets
-describe the next JSON/art pass, not features already implemented.
+Status: active design standard following manual playtesting. These targets
+describe architectural quality goals; implementation details and limitations are recorded in ARCHITECTURAL_GENERATION.md.
 
 ## 1. Room function before decoration
 

@@ -109,7 +109,7 @@
     "scenes": 5
   },
   "vehicle_engineering_expanded": {
-    "vehicle staging": 4
+    "vehicle staging": 3
   },
   "vertical_cataclysm": {
     "support fixtures": 8010,
@@ -131,7 +131,7 @@
     "additional variants": 61,
     "partitions": 1535,
     "yard stations": 36,
-    "vehicle staging": 4
+    "vehicle staging": 3
   },
   "used_roles": [
     "accessible_restroom",
@@ -269,5 +269,13 @@
     "welding_cell",
     "wet_chemistry_lab",
     "wood_shop"
-  ]
+  ],
+  "targeted_refinement": {
+    "whole residential upper floors": 15,
+    "whole floor partition runs": 145,
+    "whole floor refit zones": 379,
+    "automobile assembly lines": 55,
+    "pinball zones": 1,
+    "reinforced glass aliases": 157
+  }
 }

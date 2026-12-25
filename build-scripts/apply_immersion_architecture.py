@@ -315,11 +315,7 @@ def encode(T,F,W,H,o):
 def transform(entry,mod,variant,stats):
     o=entry.get('object',{});rows=o.get('rows',[])
     label=str(entry.get('om_terrain',entry.get('nested_mapgen_id','')))
-    if not rows:
-        if mod=='vehicle_engineering_expanded' and o.get('place_vehicles'):
-            # The vehicle-only map has no rooms; preserve its footprint and add only a corner staging prop.
-            o.setdefault('place_furniture',[]).append({'furn':'f_imm_hose_reel_station','x':2,'y':2});stats['vehicle staging']+=1
-        return
+    if not rows:return  # open-ocean/vehicle-only or construction updates have no fitout footprint
     H=len(rows);W=len(rows[0])
     if H!=W or any(len(r)!=W for r in rows):return
     if not entry.get('om_terrain'):return  # camp construction/update maps retain exact recipe footprints

@@ -40,3 +40,15 @@ changes, scope, static checks, and repeatable 20-seed location-coverage test.
 Reuse an existing executable for mapgen-only playtests. The Windows workflow
 may run after pushes; its unchanged engine cache key allows reuse of binaries
 when an engine cache is available.
+
+### Architectural room overhaul (JSON-only)
+
+Run `build-scripts/validate_immersion_architecture.py` in addition to
+`validate_immersion_data.py` and `validate_immersion_furniture.py`.
+The architecture checker tests all 600 nested layouts, 200 furniture IDs in
+actual location rows, old authored placements, new spawn/loot references,
+preserved vertical transition cells, prior walkability connectivity (including
+whole residential floors), and custom atlas indices. It does not establish
+real-time lighting, engine spawn behavior, newly generated overmap coverage,
+or room aesthetic quality. Use the existing executable on ungenerated
+submaps; no build is required for this JSON-only pass.

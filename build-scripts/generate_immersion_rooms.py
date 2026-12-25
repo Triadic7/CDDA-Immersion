@@ -124,6 +124,13 @@ SCENES = [
  ["ROOF ACCESS CLOSED","WAIT AT THE SHELTER","WATER COLLECTION HERE","LAST BUS CANCELLED"],
  ["SUPPLIES FOR EVERYONE","SLEEP IN SHIFTS","KEEP THE GATE SHUT","DO NOT ABANDON THE SICK"],
 ]
+def canonical(coords):
+    rotations=[]
+    for _ in range(4):
+        rotations.append(tuple(sorted(tuple(v) for v in coords)))
+        coords=[(6-y,x,f) for x,y,f in coords]
+    return min(rotations)
+
 def main():
     furniture=[o["id"] for o in json.loads((CORE/"furniture.json").read_text())]
     collection=None; rooms=[]; templates=[]; scenes=[]; counts=collections.Counter()
@@ -150,6 +157,15 @@ def main():
             # Repeated matching fixtures support the function, not random density.
             if shape in {"meeting","dining","ward","bunks","assembly","fitness","arcade"} and len(ids)<len(pos):
                 x,y=pos[len(ids)];coords.append((x,y,ids[0 if shape in {"ward","bunks","assembly","fitness","arcade"} else 2]))
+            # A variant must remain different even after rotating its footprint.
+            previous={canonical(l["furniture"]) for l in layouts}
+            if canonical(coords) in previous:
+                x,y,f=coords[-1]
+                reserved={(a,b) for a,b,_ in coords[:-1]}
+                for a,b in sorted(((a,b) for a in range(1,6) for b in range(1,6) if (a,b) not in reserved),key=lambda p:(abs(p[0]-x)+abs(p[1]-y),p)):
+                    changed=coords[:-1]+[(a,b,f)]
+                    if canonical(changed) not in previous:coords=changed;break
+            assert canonical(coords) not in previous
             occupied={(x,y) for x,y,f in coords}
             free=[(x,y) for y in range(1,6) for x in range(1,6) if (x,y) not in occupied]
             lamp=min(free,key=lambda p:abs(p[0]-3)+abs(p[1]-3))
@@ -172,7 +188,7 @@ def main():
     for (collection,profile),texts in zip(PROFILES.items(),SCENES):
         for v,message in enumerate(texts):
             x,y=[(1,2),(3,1),(3,4),(5,3)][v]
-            obj={"mapgensize":[7,7],"rows":["......."]*7,"place_graffiti":[{"x":x,"y":y,"text":message}]}
+            obj={"mapgensize":[7,7],"place_graffiti":[{"x":x,"y":y,"text":message}]}
             if collection in {"research","clinical","security_and_response","survivor_and_rural"} and v in {2,3}:
                 obj["place_fields"]=[{"field":"fd_blood","x":x,"y":y,"intensity":1}]
             scenes.append({"type":"mapgen","method":"json","nested_mapgen_id":f"imm_scene_{collection}_{v+1}","object":obj})
