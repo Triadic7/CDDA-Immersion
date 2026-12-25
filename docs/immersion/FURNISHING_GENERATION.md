@@ -165,3 +165,26 @@ The standalone static validation compares to the pre-rollout revision
 (local c11afa7 / published 0fb9e539). Results are stored in
 build-scripts/immersion_fitout_validation.json and
 build-scripts/immersion_variant_audit.json.
+
+## Additive density, activity and vehicle pass
+
+- Preserve the authored footprint, walls, doors, stairs, lighting, encounters,
+  existing furniture and every existing loot/vehicle record. Never overwrite a
+  scripted coordinate. A room's purpose controls its occupancy target; a
+  workshop, bedroom and transit hall must not share a density quota.
+- Add small functional clusters (work surface plus seat or tool fixture,
+  reading/dining nook, clinical staging), not a uniform scatter. Keep
+  circulation around work banks; leave three-tile cross aisles in large halls.
+- Existing decorative/rare family budgets remain authoritative; the additive
+  pass does not introduce globes, sculptures, TVs, pianos, plants or rare
+  laboratory machines. Repeated seating and work surfaces remain role-limited.
+- Use low-value, context-specific item clutter on usable surfaces, with
+  probabilistic appearance and a room/floor cap. Do not increase special loot.
+- Park ordinary vehicles only on ground-level, purpose-appropriate paved
+  parking/service aprons; small craft only on suitable water. Use the actual
+  vehicle prototype footprint with a conservative all-rotation clearance
+  margin, including clearance from entries, existing furniture and spawns.
+  Do not change existing vehicle rarity or add powerful custom vehicles.
+- Compare every edited row map to the baseline, validate all original payloads,
+  and render a sampled deterministic atlas comparison. Offline previews do not
+  certify engine vehicle placement, lighting or item/spawn rolls.
