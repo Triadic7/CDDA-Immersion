@@ -12,6 +12,7 @@ from apply_immersion_architecture import MODS,encode
 from benchmark_architecture import save,tower_floor,black_floor,VARIANTS,T_PREFIX,B_PREFIX
 from whole_building_architecture import floor_groups,program
 from immersion_encounters import repair_and_enrich
+from immersion_variant_scope import scoped_groups
 ROOT=HERE
 def stable(*parts):return int.from_bytes(hashlib.sha256(repr(parts).encode()).digest()[:8],'big')
 def profile_for(mod,name,z):
@@ -79,10 +80,43 @@ def replan(T,F,fixed,protected,profile,seed):
                 T[p]=t
                 if f:F[p]=f
     return count
+def shipyard_service_annexes(T,F,fixed,protected,seed):
+    """Enclose selected previously empty paved service lots as asymmetric
+    maritime maintenance bays. Stay inside each 24x24 OMT and preserve all
+    shoreline, vehicles and scripted records; keep two open approach sides."""
+    rng=random.Random(seed);old=connectivity(T,F);roles={};created=0
+    x0,y0,x1,y1=bounds(T)
+    candidates=[(x,y) for y in range(y0+2,y1-8,2) for x in range(x0+2,x1-10,2) if x%24<=14 and y%24<=15]
+    rng.shuffle(candidates)
+    for x,y in candidates:
+        if created>=3:break
+        # L-shaped annex, varying left/right cut-out by full-floor seed.
+        footprint=rect(x,y,x+8,y+6)
+        notch=rect(x if seed%2 else x+6,y+4,x+2 if seed%2 else x+8,y+6)
+        footprint-=notch
+        buffer=rect(x-1,y-1,x+9,y+7)
+        if not all(T.get(p) in ('t_pavement','t_pavement_y') for p in buffer):continue
+        if footprint & (fixed|protected|set(F)):continue
+        wall={p for p in footprint if any(n not in footprint for n in neighbors(p))}
+        doors={(x+4,y),(x+4,y+6)}
+        if not doors<=wall:continue
+        snapshot={p:T[p] for p in footprint}
+        for p in footprint:T[p]='t_door_metal_c' if p in doors else 't_concrete_wall' if p in wall else 't_thconc_floor'
+        if not path_ok(T,F,old):
+            T.update(snapshot);continue
+        # Seed functional anchors; they are semantic hints for the room solver.
+        inner=sorted(footprint-wall)
+        for p in inner:roles[p]=['engine','rigging','welding'][created]
+        for p in doors:protected.update({p,*neighbors(p)})
+        created+=1
+    return roles,created
 def selected_groups(mod,entries):
     """Resolve current ordinary row maps and the existing blacksite nested plan."""
+    scoped=list(scoped_groups(mod,entries));scoped_names={n for n,z,opts,l in scoped}
+    yield from scoped
     groups=floor_groups(mod,entries)
     for name,z,level in groups:
+        if name in scoped_names:continue
         yield name,z,[[ (coord,k,es[i%len(es)]['object']) for coord,(k,es) in sorted(level.items())] for i in range(max(len(es) for k,es in level.values()))],level
     if mod!='lost_prototypes':return
     by_id={e.get('om_terrain'):e for e in entries if isinstance(e.get('om_terrain'),str)}
@@ -108,6 +142,8 @@ def compile_one(mod,name,z,i,selected,building):
     prof=profile_for(mod,name,z);roles,units=explicit_roles(mod,name,z,i)
     # Never replan reference-driven tower/blacksite, only refurnish their rooms.
     partitions=0 if roles else replan(T,F,fixed,protected,prof,seed)
+    if mod=='aquatic_expansion' and 'shipyard' in name and z==0:
+        annex_roles,annex_count=shipyard_service_annexes(T,F,fixed,protected,seed);roles.update(annex_roles);partitions+=annex_count
     FF,stats,metrics=simulate(T,F,fixed,protected,prof,seed=seed,roles=roles,units=units,building=building)
     if metrics.get('rejected') or not path_ok(T,FF,old):return {'skip':'connectivity rejection','partitions_rejected':partitions}
     assert all(T[p]==BT[p] for p in BT if transition(BT[p]))
@@ -116,7 +152,7 @@ def compile_one(mod,name,z,i,selected,building):
         if any(p in vehicles for p in rect(cx*24,cy*24,cx*24+23,cy*24+23)):continue
         t,f=decode(o);nt={p:T[cx*24+p[0],cy*24+p[1]] for p in t};nf={p:FF[cx*24+p[0],cy*24+p[1]] for p in t if (cx*24+p[0],cy*24+p[1]) in FF}
         if nt!=t or nf!=f:encode(nt,nf,24,24,o)
-    encounters={} if roles else repair_and_enrich(T,FF,objs,prof,seed,vehicles)
+    encounters={} if name.startswith(T_PREFIX) or name==B_PREFIX else repair_and_enrich(T,FF,objs,prof,seed,vehicles)
     return {**encounters,'rooms':len(stats),'before':len(BF),'after':len(FF),'partitions':partitions,'profile':prof,'walk':metrics,'changed':T!=BT or FF!=BF,'custom_furniture':sorted({f for f in FF.values() if f.startswith('f_imm_')})}
 def compile_mod(mod,write=True,filter_names=None):
     path=ROOT/'data/mods'/mod/'mapgen.json';entries=json.loads(path.read_text(encoding='utf-8'));report=[];building=collections.defaultdict(collections.Counter)
