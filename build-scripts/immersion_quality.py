@@ -26,7 +26,9 @@ def flags(T):
 def fixture_role(room,F,roles,profile):
     items=[F[p] for p in room if p in F]
     if any('toilet' in f for f in items):return 'washroom'
-    if any('range' in f or 'stove' in f for f in items) and any('refrigerator' in f or 'kitchen_sink' in f for f in items):return 'kitchen'
+    if any('range' in f or 'stove' in f for f in items) and any('refrigerator' in f or 'kitchen_sink' in f for f in items):
+        if len(room)>=40 and (any('sofa' in f or 'sectional' in f or 'loveseat' in f for f in items) or sum(roles.get(p)=='living' for p in room)>len(room)/2):return 'living'
+        return 'kitchen'
     if any(f in BEDS for f in items):return 'bedroom'
     if len(room)<16 and any('wardrobe' in f or 'dresser' in f for f in items):return 'closet'
     tagged=Counter(roles.get(p) for p in room)
@@ -71,14 +73,14 @@ def add_essential(room,T,F,protected,role,style):
                 added+=put_group(room,T,F,protected,[G('essential '+key,['X'],{'X':f},(.15,.15),True)])
     return added
 def material(role,profile,style):
-    if role=='bedroom':return ['t_carpet_wood_yellow','t_carpet_wood_red','t_floor','t_carpet_wood_green'][style%4]
+    if role=='bedroom':return ['t_carpet_wood_green','t_floor_waxed','t_floor','t_carpet_wood_green'][style%4]
     if role=='washroom':return 't_linoleum_white'
     if role=='kitchen':return ['t_linoleum_gray','t_linoleum_white'][style%2]
     if role in ('lab','clinic'):return ['t_linoleum_white','t_linoleum_gray'][style%2]
     if role in ('containment','electrical','utility'):return 't_thconc_floor'
     if role in ('assembly','workshop','engine','rigging','welding'):return ['t_thconc_floor','t_strconc_floor'][style%2]
-    if role in ('office','meeting'):return ['t_carpet_concrete_green','t_carpet_concrete_red','t_floor'][style%3]
-    if role=='living':return ['t_floor','t_floor_waxed','t_carpet_wood_yellow'][style%3]
+    if role in ('office','meeting'):return ['t_carpet_concrete_green','t_floor_waxed','t_floor'][style%3]
+    if role=='living':return ['t_floor','t_floor_waxed','t_floor'][style%3]
     if role in ('stores','pantry','closet'):return 't_floor' if profile=='residential' else 't_thconc_floor'
     if role=='mess':return 't_floor_waxed' if profile=='residential' else 't_linoleum_gray'
     return None
