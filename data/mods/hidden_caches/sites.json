@@ -308,7 +308,7 @@
       ],
       "place_signs": [
         {
-          "signage": "Roof came down. We are moving on. Check the old crate.",
+          "signage": "Roof came down.  We are moving on.  Check the old crate.",
           "x": 17,
           "y": 15
         }
@@ -390,7 +390,7 @@
       ],
       "place_signs": [
         {
-          "signage": "Water and supplies were left here. Please share.",
+          "signage": "Water and supplies were left here.  Please share.",
           "x": 15,
           "y": 16
         }

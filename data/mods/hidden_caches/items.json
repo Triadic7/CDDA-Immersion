@@ -4,9 +4,10 @@
     "id": "ec_hc_forest_bag",
     "copy-from": "bag_plastic",
     "name": {
-      "str": "weathered woodland stash"
+      "str": "weathered woodland stash",
+      "str_pl": "weathered woodland stashes"
     },
-    "description": "A faded plastic supply bag tucked out of sight. Its contents may have been picked over.",
+    "description": "A faded plastic supply bag tucked out of sight.  Its contents may have been picked over.",
     "looks_like": "bag_plastic",
     "price": "0 cent",
     "price_postapoc": "0 cent"
@@ -17,7 +18,7 @@
     "name": {
       "str": "cache note"
     },
-    "description": "A worn scrap of paper. “If you find this, take what you need. Leave something useful if you can.”",
+    "description": "A worn scrap of paper.  \"If you find this, take what you need.  Leave something useful if you can.\"",
     "category": "books",
     "symbol": ",",
     "color": "white",
@@ -39,9 +40,9 @@
     "id": "ec_hc_hunter_bag",
     "copy-from": "bag_plastic",
     "name": {
-      "str": "hunter’s spare supplies"
+      "str_sp": "hunter's spare supplies"
     },
-    "description": "A scuffed supply bag with a faded orange marking. Its contents may have been picked over.",
+    "description": "A scuffed supply bag with a faded orange marking.  Its contents may have been picked over.",
     "looks_like": "bag_plastic",
     "price": "0 cent",
     "price_postapoc": "0 cent"
@@ -52,7 +53,7 @@
     "name": {
       "str": "cache note"
     },
-    "description": "A worn scrap of paper. “Spare gear. If I’m not back by Sunday, don’t wait.”",
+    "description": "A worn scrap of paper.  \"Spare gear.  If I'm not back by Sunday, don't wait.\"",
     "category": "books",
     "symbol": ",",
     "color": "white",
@@ -74,9 +75,10 @@
     "id": "ec_hc_road_bag",
     "copy-from": "bag_plastic",
     "name": {
-      "str": "abandoned travel stash"
+      "str": "abandoned travel stash",
+      "str_pl": "abandoned travel stashes"
     },
-    "description": "A bag of emergency supplies abandoned during an evacuation. Its contents may have been picked over.",
+    "description": "A bag of emergency supplies abandoned during an evacuation.  Its contents may have been picked over.",
     "looks_like": "bag_plastic",
     "price": "0 cent",
     "price_postapoc": "0 cent"
@@ -87,7 +89,7 @@
     "name": {
       "str": "cache note"
     },
-    "description": "A worn scrap of paper. “Road was blocked. We walked the rest of the way. Hope this helps.”",
+    "description": "A worn scrap of paper.  \"Road was blocked.  We walked the rest of the way.  Hope this helps.\"",
     "category": "books",
     "symbol": ",",
     "color": "white",
@@ -111,7 +113,7 @@
     "name": {
       "str": "household reserve bag"
     },
-    "description": "A bag marked Emergency only, tucked among household clutter. Its contents may have been picked over.",
+    "description": "A bag marked Emergency only, tucked among household clutter.  Its contents may have been picked over.",
     "looks_like": "bag_plastic",
     "price": "0 cent",
     "price_postapoc": "0 cent"
@@ -122,7 +124,7 @@
     "name": {
       "str": "cache note"
     },
-    "description": "A worn scrap of paper. “Keep this separate from the everyday food. Only open if we have to leave.”",
+    "description": "A worn scrap of paper.  \"Keep this separate from the everyday food.  Only open if we have to leave.\"",
     "category": "books",
     "symbol": ",",
     "color": "white",
@@ -146,7 +148,7 @@
     "name": {
       "str": "maintenance reserve bag"
     },
-    "description": "A bag of small supplies put aside for the next shift. Its contents may have been picked over.",
+    "description": "A bag of small supplies put aside for the next shift.  Its contents may have been picked over.",
     "looks_like": "bag_plastic",
     "price": "0 cent",
     "price_postapoc": "0 cent"
@@ -157,7 +159,7 @@
     "name": {
       "str": "cache note"
     },
-    "description": "A worn scrap of paper. “Emergency spares. Please restock after using.”",
+    "description": "A worn scrap of paper.  \"Emergency spares.  Please restock after using.\"",
     "category": "books",
     "symbol": ",",
     "color": "white",
@@ -179,9 +181,9 @@
     "id": "ec_hc_garden_bag",
     "copy-from": "bag_plastic",
     "name": {
-      "str": "gardener’s reserve bag"
+      "str": "gardener's reserve bag"
     },
-    "description": "A small bag of planting supplies someone set aside. Its contents may have been picked over.",
+    "description": "A small bag of planting supplies someone set aside.  Its contents may have been picked over.",
     "looks_like": "bag_plastic",
     "price": "0 cent",
     "price_postapoc": "0 cent"
@@ -192,7 +194,7 @@
     "name": {
       "str": "cache note"
     },
-    "description": "A worn scrap of paper. “Save a few seeds for next season. Don’t plant everything at once.”",
+    "description": "A worn scrap of paper.  \"Save a few seeds for next season.  Don't plant everything at once.\"",
     "category": "books",
     "symbol": ",",
     "color": "white",
@@ -216,7 +218,7 @@
     "name": {
       "str": "emergency dressing bag"
     },
-    "description": "A plain bag marked with a handwritten first-aid cross. Its contents may have been picked over.",
+    "description": "A plain bag marked with a handwritten first-aid cross.  Its contents may have been picked over.",
     "looks_like": "bag_plastic",
     "price": "0 cent",
     "price_postapoc": "0 cent"
@@ -227,7 +229,7 @@
     "name": {
       "str": "cache note"
     },
-    "description": "A worn scrap of paper. “Used some dressings. There should still be a few clean ones.”",
+    "description": "A worn scrap of paper.  \"Used some dressings.  There should still be a few clean ones.\"",
     "category": "books",
     "symbol": ",",
     "color": "white",
