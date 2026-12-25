@@ -112,3 +112,22 @@ IDs passed the reference checks. The core structural checker reports 4,866
 mapgen definitions across 25 Immersion mods and zero structural errors.
 Three whole-floor routes required reopening one tile each. No executable
 or CI build was run.
+
+## Whole-building compiler
+
+The whole-building pass reads overmap-special coordinates and assembles each
+complete z-level before carving interior partitions or placing coordinated
+room clusters. It retains exterior terrain, vertical transitions, authored
+special fixtures, NPCs, toilets and vehicle footprints. Occupancy programs
+provide room roles and support spaces; main circulation is not constrained to
+24×24 boundaries. Existing deterministic special variants receive different
+corridor axes and widths of wings. Independently weighted chunk variants
+share the intersection of their structural envelopes, rather than assuming
+the game synchronizes random weights across chunks.
+
+Run `python build-scripts/whole_building_architecture.py --phase major`
+and then `--phase other` against the preceding architecture revision (this is
+a migration, not an idempotent incremental generator). No engine changes.
+The compiler uses the existing room manifest and preserves loot and encounter
+payloads while moving blocked placements to reachable local floor when possible.
+A static preview is not proof of runtime lighting, spawning, or pathfinding.
