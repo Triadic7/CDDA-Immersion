@@ -152,9 +152,7 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <Library Include="..\steam_api64.lib">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</ExcludedFromBuild>
-    </Library>
+    
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
