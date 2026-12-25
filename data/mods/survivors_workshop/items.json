@@ -62,7 +62,8 @@
     "id": "ec_sw_fastener_box",
     "category": "container",
     "name": {
-      "str": "divided fastener box"
+      "str": "divided fastener box",
+      "str_pl": "divided fastener boxes"
     },
     "description": "A little wooden box with four compartments for nails, bolts, screws, and other small hardware.",
     "looks_like": "box_small_wood",
@@ -232,7 +233,7 @@
     ],
     "copy-from": "fake_item",
     "name": {
-      "str": "carpentry bench fixtures"
+      "str_sp": "carpentry bench fixtures"
     },
     "qualities": [
       [
@@ -278,7 +279,7 @@
     ],
     "copy-from": "fake_item",
     "name": {
-      "str": "mounted precision hand tools"
+      "str_sp": "mounted precision hand tools"
     },
     "qualities": [
       [

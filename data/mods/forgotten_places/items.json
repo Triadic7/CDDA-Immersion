@@ -5,7 +5,7 @@
     "name": {
       "str": "abandoned diner note"
     },
-    "description": "A scrap from the order pad: “Free coffee for anyone helping with the evacuation. We’re closing early. Don’t wait here.”",
+    "description": "A scrap from the order pad: \"Free coffee for anyone helping with the evacuation.  We're closing early.  Don't wait here.\"",
     "category": "books",
     "symbol": ",",
     "color": "white",
@@ -28,7 +28,7 @@
     "name": {
       "str": "abandoned clinic note"
     },
-    "description": "A notice from the front desk: “The bulk medical stock was transferred out. Only dressing supplies and routine equipment remain.”",
+    "description": "A notice from the front desk: \"The bulk medical stock was transferred out.  Only dressing supplies and routine equipment remain.\"",
     "category": "books",
     "symbol": ",",
     "color": "white",
@@ -51,7 +51,7 @@
     "name": {
       "str": "abandoned depot note"
     },
-    "description": "A maintenance work order: “The north trail is washed out. Leave the spare hand tools in the store room.”",
+    "description": "A maintenance work order: \"The north trail is washed out.  Leave the spare hand tools in the store room.\"",
     "category": "books",
     "symbol": ",",
     "color": "white",
@@ -74,7 +74,7 @@
     "name": {
       "str": "abandoned weather note"
     },
-    "description": "A final shift log: “No answer from the regional office. Readings stopped being useful a few days ago. Leaving at first light.”",
+    "description": "A final shift log: \"No answer from the regional office.  Readings stopped being useful a few days ago.  Leaving at first light.\"",
     "category": "books",
     "symbol": ",",
     "color": "white",
@@ -97,7 +97,7 @@
     "name": {
       "str": "abandoned motel note"
     },
-    "description": "A note beside the register: “Rooms on the east wing are unlocked. Water is running low. Don’t leave anything valuable.”",
+    "description": "A note beside the register: \"Rooms on the east wing are unlocked.  Water is running low.  Don't leave anything valuable.\"",
     "category": "books",
     "symbol": ",",
     "color": "white",
@@ -120,7 +120,7 @@
     "name": {
       "str": "abandoned storage note"
     },
-    "description": "A handwritten inventory: “Most of the useful boxes have been collected. Unclaimed items are in the last unit.”",
+    "description": "A handwritten inventory: \"Most of the useful boxes have been collected.  Unclaimed items are in the last unit.\"",
     "category": "books",
     "symbol": ",",
     "color": "white",

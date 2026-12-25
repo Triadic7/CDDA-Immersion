@@ -5,7 +5,7 @@
     "name": {
       "str": "prototype salvage substrate"
     },
-    "description": "A discarded proprietary module salvaged from a pre-Cataclysm prototype program. Its internal composition is undocumented.",
+    "description": "A discarded proprietary module salvaged from a pre-Cataclysm prototype program.  Its internal composition is undocumented.",
     "weight": "180 g",
     "volume": "150 ml",
     "material": [
@@ -23,7 +23,7 @@
     "name": {
       "str": "prototype service alloy"
     },
-    "description": "Compatible sealed service stock for experimental metal housings. Not a complete prototype component.",
+    "description": "Compatible sealed service stock for experimental metal housings.  Not a complete prototype component.",
     "weight": "250 g",
     "volume": "200 ml",
     "material": [
@@ -39,7 +39,8 @@
     "type": "ITEM",
     "id": "ec_lp_composite_stock",
     "name": {
-      "str": "prototype composite patch"
+      "str": "prototype composite patch",
+      "str_pl": "prototype composite patches"
     },
     "description": "A proprietary patch insert for protective shells and flexible interfaces.",
     "weight": "180 g",
@@ -59,7 +60,7 @@
     "name": {
       "str": "prototype circuit module"
     },
-    "description": "A tested service module used by the research programs. It has no useful standalone function.",
+    "description": "A tested service module used by the research programs.  It has no useful standalone function.",
     "weight": "100 g",
     "volume": "100 ml",
     "material": [
@@ -93,7 +94,7 @@
     "type": "ITEM",
     "id": "ec_lp_medical_stock",
     "name": {
-      "str": "sterile prototype consumables"
+      "str_sp": "sterile prototype consumables"
     },
     "description": "Sealed sterile consumables for prototype medical equipment.",
     "weight": "150 g",
@@ -113,7 +114,7 @@
     "name": {
       "str": "prototype servicing tool"
     },
-    "description": "A proprietary powered repair station in a transport case. It can repair approved prototype alloy and composite equipment, using matching service stock.",
+    "description": "A proprietary powered repair station in a transport case.  It can repair approved prototype alloy and composite equipment, using matching service stock.",
     "copy-from": "soldering_iron",
     "looks_like": "soldering_iron",
     "subtypes": [
@@ -147,7 +148,7 @@
     "name": {
       "str": "XR-19 Behemoth test charge"
     },
-    "description": "A sealed fictional test charge from the XR-19 Behemoth program. It is only compatible with its intended prototype.",
+    "description": "A sealed fictional test charge from the XR-19 Behemoth program.  It is only compatible with its intended prototype.",
     "subtypes": [
       "AMMO"
     ],
@@ -178,7 +179,7 @@
     "name": {
       "str": "XR-19 Behemoth"
     },
-    "description": "The contract described a heavy experimental platform for use against unusually tough targets. Its substantial bulk and proprietary feed system make everyday use impractical.",
+    "description": "The contract described a heavy experimental platform for use against unusually tough targets.  Its substantial bulk and proprietary feed system make everyday use impractical.",
     "subtypes": [
       "GUN"
     ],
@@ -231,7 +232,7 @@
     "name": {
       "str": "VX-7 Lancer test charge"
     },
-    "description": "A sealed fictional test charge from the VX-7 Lancer program. It is only compatible with its intended prototype.",
+    "description": "A sealed fictional test charge from the VX-7 Lancer program.  It is only compatible with its intended prototype.",
     "subtypes": [
       "AMMO"
     ],
@@ -262,7 +263,7 @@
     "name": {
       "str": "VX-7 Lancer"
     },
-    "description": "A carefully machined electromagnetic test weapon with a limited magazine and a slow cycling mechanism. It bears a warning against sustained use.",
+    "description": "A carefully machined electromagnetic test weapon with a limited magazine and a slow cycling mechanism.  It bears a warning against sustained use.",
     "subtypes": [
       "GUN"
     ],
@@ -315,7 +316,7 @@
     "name": {
       "str": "Arcstrike M4"
     },
-    "description": "A short powered contact tool intended for emergency security staff. Activate the electrical contact function using ordinary compatible batteries.",
+    "description": "A short powered contact tool intended for emergency security staff.  Activate the electrical contact function using ordinary compatible batteries.",
     "copy-from": "shock_staff",
     "looks_like": "shock_staff",
     "subtypes": [
@@ -337,7 +338,7 @@
     "name": {
       "str": "Resonance Blade"
     },
-    "description": "A proprietary cutting edge mounted on a vibration-damped handle. Its unusually hard blade retains a useful edge, but repairing it requires compatible service stock. No powered cutting mode is implemented.",
+    "description": "A proprietary cutting edge mounted on a vibration-damped handle.  Its unusually hard blade retains a useful edge, but repairing it requires compatible service stock.  No powered cutting mode is implemented.",
     "copy-from": "machete",
     "looks_like": "machete",
     "subtypes": [
@@ -360,7 +361,7 @@
     "name": {
       "str": "Thunderhead C12 test charge"
     },
-    "description": "A sealed fictional test charge from the Thunderhead C12 program. It is only compatible with its intended prototype.",
+    "description": "A sealed fictional test charge from the Thunderhead C12 program.  It is only compatible with its intended prototype.",
     "subtypes": [
       "AMMO"
     ],
@@ -391,7 +392,7 @@
     "name": {
       "str": "Thunderhead C12"
     },
-    "description": "An experimental short-range platform with an oversized housing and a distinctive orange test marking. Its test loads were never distributed commercially.",
+    "description": "An experimental short-range platform with an oversized housing and a distinctive orange test marking.  Its test loads were never distributed commercially.",
     "subtypes": [
       "GUN"
     ],
@@ -444,7 +445,7 @@
     "name": {
       "str": "Warden S9 test charge"
     },
-    "description": "A sealed fictional test charge from the Warden S9 program. It is only compatible with its intended prototype.",
+    "description": "A sealed fictional test charge from the Warden S9 program.  It is only compatible with its intended prototype.",
     "subtypes": [
       "AMMO"
     ],
@@ -475,7 +476,7 @@
     "name": {
       "str": "Warden S9"
     },
-    "description": "An unwieldy-for-its-size experimental personal defense weapon. The compact package still requires proprietary test charges.",
+    "description": "An unwieldy-for-its-size experimental personal defense weapon.  The compact package still requires proprietary test charges.",
     "subtypes": [
       "GUN"
     ],
@@ -528,7 +529,7 @@
     "name": {
       "str": "Aegis-4 Combat Suit"
     },
-    "description": "A layered protective test suit with rigid inserts. Its high coverage comes at substantial encumbrance.",
+    "description": "A layered protective test suit with rigid inserts.  Its high coverage comes at substantial encumbrance.",
     "copy-from": "armor_riot",
     "looks_like": "armor_riot",
     "subtypes": [
@@ -561,7 +562,7 @@
     "name": {
       "str": "Ghostweave Recon Suit"
     },
-    "description": "A lightweight, abrasion-resistant reconnaissance garment. It trades heavy protection for mobility and modest storage.",
+    "description": "A lightweight, abrasion-resistant reconnaissance garment.  It trades heavy protection for mobility and modest storage.",
     "copy-from": "survivor_suit",
     "looks_like": "survivor_suit",
     "subtypes": [
@@ -598,7 +599,7 @@
     "name": {
       "str": "Atlas Load Assistance Frame"
     },
-    "description": "A powered load-assistance frame. Its cumbersome chassis and battery drain limit its usefulness away from a base.",
+    "description": "A powered load-assistance frame.  Its cumbersome chassis and battery drain limit its usefulness away from a base.",
     "copy-from": "utility_exoskeleton_off",
     "looks_like": "utility_exoskeleton_off",
     "subtypes": [
@@ -621,9 +622,10 @@
     "type": "ITEM",
     "id": "ec_lp_atlas_frame_on",
     "name": {
-      "str": "Atlas Load Assistance Frame (on)"
+      "str": "Atlas Load Assistance Frame (on)",
+      "str_pl": "Atlas Load Assistance Frames (on)"
     },
-    "description": "A powered load-assistance frame. Its cumbersome chassis and battery drain limit its usefulness away from a base. The unit is active.",
+    "description": "A powered load-assistance frame.  Its cumbersome chassis and battery drain limit its usefulness away from a base.  The unit is active.",
     "copy-from": "utility_exoskeleton_on",
     "looks_like": "utility_exoskeleton_on",
     "subtypes": [
@@ -650,7 +652,7 @@
     "name": {
       "str": "Borealis Environmental Suit"
     },
-    "description": "A robust insulated sealed test garment. A separate breathing mask is still necessary.",
+    "description": "A robust insulated sealed test garment.  A separate breathing mask is still necessary.",
     "copy-from": "hazmat_suit",
     "looks_like": "hazmat_suit",
     "subtypes": [
@@ -687,7 +689,7 @@
     "name": {
       "str": "Sentinel Composite Shield"
     },
-    "description": "A rigid composite forearm shield. It favors a deliberate defensive fighting style.",
+    "description": "A rigid composite forearm shield.  It favors a deliberate defensive fighting style.",
     "subtypes": [
       "ARMOR"
     ],
@@ -729,7 +731,7 @@
     "name": {
       "str": "Argus Tactical Helmet"
     },
-    "description": "A well-padded protective research helmet with a broad test visor. Its passive optical components confer no new scanning powers.",
+    "description": "A well-padded protective research helmet with a broad test visor.  Its passive optical components confer no new scanning powers.",
     "copy-from": "helmet_army",
     "looks_like": "helmet_army",
     "subtypes": [
@@ -779,7 +781,7 @@
     "name": {
       "str": "TerraCore Filtration Unit"
     },
-    "description": "An efficient battery-powered filtration prototype. Like conventional purification tools, it treats water in containers and requires energy.",
+    "description": "An efficient battery-powered filtration prototype.  Like conventional purification tools, it treats water in containers and requires energy.",
     "copy-from": "water_purifier",
     "looks_like": "water_purifier",
     "subtypes": [
@@ -794,7 +796,7 @@
     "name": {
       "str": "Nomad Fabricator"
     },
-    "description": "A rugged deployed precision work surface. Its jigs improve crafting but it is not an automatic manufacturer.",
+    "description": "A rugged deployed precision work surface.  Its jigs improve crafting but it is not an automatic manufacturer.",
     "copy-from": "workbench",
     "looks_like": "workbench",
     "weight": "35 kg",
@@ -810,7 +812,7 @@
     "name": {
       "str": "Haven Survival Module"
     },
-    "description": "A compact shelter kit that deploys as a conventional tent. Its unique design is packed into a lightweight carry bag.",
+    "description": "A compact shelter kit that deploys as a conventional tent.  Its unique design is packed into a lightweight carry bag.",
     "copy-from": "tent_kit",
     "looks_like": "tent_kit",
     "subtypes": [
@@ -834,7 +836,7 @@
     "name": {
       "str": "Verdant Growth Station"
     },
-    "description": "A compact plant-starting workstation; it provides a surface for preparation. Plant growth still uses normal soil and farming mechanics.",
+    "description": "A compact plant-starting workstation; it provides a surface for preparation.  Plant growth still uses normal soil and farming mechanics.",
     "copy-from": "workbench",
     "looks_like": "workbench",
     "weight": "22 kg",
@@ -850,7 +852,7 @@
     "name": {
       "str": "Pathfinder Environmental Scanner"
     },
-    "description": "A rugged weather instrument that reports temperature, pressure and humidity using native weather functions. It does not reveal monsters or terrain.",
+    "description": "A rugged weather instrument that reports temperature, pressure and humidity using native weather functions.  It does not reveal monsters or terrain.",
     "copy-from": "weather_reader",
     "looks_like": "weather_reader",
     "subtypes": [
@@ -865,7 +867,7 @@
     "name": {
       "str": "Lifeline Medical Station"
     },
-    "description": "A medical instrument bench with secured compartments. It helps normal crafting and does not automatically treat injuries.",
+    "description": "A medical instrument bench with secured compartments.  It helps normal crafting and does not automatically treat injuries.",
     "copy-from": "workbench",
     "looks_like": "workbench",
     "weight": "45 kg",
@@ -881,7 +883,7 @@
     "name": {
       "str": "Phoenix Trauma Kit"
     },
-    "description": "A sealed high-quality dressing kit. A single use provides strong conventional bandaging, without instantly restoring health.",
+    "description": "A sealed high-quality dressing kit.  A single use provides strong conventional bandaging, without instantly restoring health.",
     "copy-from": "bandages",
     "looks_like": "bandages",
     "weight": "180 g",
@@ -899,7 +901,7 @@
     "name": {
       "str": "Asclepius Diagnostic Unit"
     },
-    "description": "A compact monitor with an acoustic diagnostic attachment. It uses conventional diagnostic functions rather than exposing hidden health values.",
+    "description": "A compact monitor with an acoustic diagnostic attachment.  It uses conventional diagnostic functions rather than exposing hidden health values.",
     "copy-from": "stethoscope",
     "looks_like": "stethoscope",
     "subtypes": [
@@ -931,7 +933,7 @@
     "name": {
       "str": "Helios Portable Power Module"
     },
-    "description": "A portable grid-connected experimental solar module. Output is modest and only available in sunlight.",
+    "description": "A portable grid-connected experimental solar module.  Output is modest and only available in sunlight.",
     "copy-from": "solar_panel",
     "looks_like": "solar_panel",
     "weight": "7 kg",
@@ -972,7 +974,7 @@
     "name": {
       "str": "Nightwatch Optical System"
     },
-    "description": "A rugged low-light optic. It uses ordinary batteries and still limits vision when unpowered.",
+    "description": "A rugged low-light optic.  It uses ordinary batteries and still limits vision when unpowered.",
     "copy-from": "goggles_nv",
     "looks_like": "goggles_nv",
     "subtypes": [
@@ -994,9 +996,10 @@
     "type": "ITEM",
     "id": "ec_lp_nightwatch_on",
     "name": {
-      "str": "Nightwatch Optical System (on)"
+      "str": "Nightwatch Optical System (on)",
+      "str_pl": "Nightwatch Optical Systems (on)"
     },
-    "description": "A rugged low-light optic. It uses ordinary batteries and still limits vision when unpowered. The unit is active.",
+    "description": "A rugged low-light optic.  It uses ordinary batteries and still limits vision when unpowered.  The unit is active.",
     "copy-from": "goggles_nv_on",
     "looks_like": "goggles_nv_on",
     "subtypes": [
@@ -1029,7 +1032,7 @@
     "name": {
       "str": "Marathon Handheld Terminal"
     },
-    "description": "A rugged pre-release e-book and field-document terminal. It uses normal digital file and battery mechanics.",
+    "description": "A rugged pre-release e-book and field-document terminal.  It uses normal digital file and battery mechanics.",
     "copy-from": "eink_tablet_pc",
     "looks_like": "eink_tablet_pc",
     "subtypes": [
@@ -1059,9 +1062,10 @@
     "type": "ITEM",
     "id": "ec_lp_marathon_on",
     "name": {
-      "str": "Marathon Handheld Terminal (on)"
+      "str": "Marathon Handheld Terminal (on)",
+      "str_pl": "Marathon Handheld Terminals (on)"
     },
-    "description": "A rugged pre-release e-book and field-document terminal. It uses normal digital file and battery mechanics. The unit is active.",
+    "description": "A rugged pre-release e-book and field-document terminal.  It uses normal digital file and battery mechanics.  The unit is active.",
     "copy-from": "eink_tablet_pc_on",
     "looks_like": "eink_tablet_pc_on",
     "subtypes": [
@@ -1092,7 +1096,7 @@
     "name": {
       "str": "Titan Electric Motor"
     },
-    "description": "A high-output experimental traction motor with substantial power requirements. Installation uses standard vehicle mechanics.",
+    "description": "A high-output experimental traction motor with substantial power requirements.  Installation uses standard vehicle mechanics.",
     "copy-from": "motor_enhanced",
     "looks_like": "motor_enhanced",
     "weight": "145 kg",
@@ -1119,7 +1123,7 @@
     "name": {
       "str": "Atlas Vehicle Storage Cell"
     },
-    "description": "A large rechargeable prototype storage battery. Still requires an external source of power.",
+    "description": "A large rechargeable prototype storage battery.  Still requires an external source of power.",
     "copy-from": "storage_battery",
     "looks_like": "storage_battery",
     "subtypes": [
@@ -1144,7 +1148,7 @@
     "name": {
       "str": "Helios Vehicle Solar Array"
     },
-    "description": "A compact high-efficiency roof-mounted panel with limited power output. Intended for installation on vehicles.",
+    "description": "A compact high-efficiency roof-mounted panel with limited power output.  Intended for installation on vehicles.",
     "copy-from": "solar_panel",
     "looks_like": "solar_panel",
     "weight": "4 kg",
@@ -1156,7 +1160,7 @@
     "name": {
       "str": "Behemoth Technical Dossier"
     },
-    "description": "Proprietary charge acceptance procedures for the XR-19 program. The complete weapon cannot be manufactured from this file.",
+    "description": "Proprietary charge acceptance procedures for the XR-19 program.  The complete weapon cannot be manufactured from this file.",
     "copy-from": "textbook_fabrication",
     "looks_like": "textbook_fabrication",
     "subtypes": [
@@ -1220,7 +1224,7 @@
     "type": "ITEM",
     "id": "ec_lp_doc_warden",
     "name": {
-      "str": "Warden Service Notes"
+      "str_sp": "Warden Service Notes"
     },
     "description": "A field service publication for compatible sealed test charges.",
     "copy-from": "textbook_fabrication",
@@ -1310,7 +1314,7 @@
     "name": {
       "str": "Helios Engineering Manual"
     },
-    "description": "Maintenance notes on the program’s solar and energy storage hardware.",
+    "description": "Maintenance notes on the program's solar and energy storage hardware.",
     "copy-from": "textbook_fabrication",
     "looks_like": "textbook_fabrication",
     "subtypes": [
@@ -1464,7 +1468,7 @@
     "name": {
       "str": "blacksite archive record 1"
     },
-    "description": "Shift handover: the annex entrance was sealed after the second alarm. Keep the test equipment in its transport packaging.",
+    "description": "Shift handover: the annex entrance was sealed after the second alarm.  Keep the test equipment in its transport packaging.",
     "weight": "8 g",
     "volume": "5 ml",
     "material": [
@@ -1483,7 +1487,7 @@
     "name": {
       "str": "blacksite archive record 2"
     },
-    "description": "An engineer circled the serial numbers and crossed out the delivery dates. The final page records an aborted demonstration.",
+    "description": "An engineer circled the serial numbers and crossed out the delivery dates.  The final page records an aborted demonstration.",
     "weight": "8 g",
     "volume": "5 ml",
     "material": [
@@ -1578,7 +1582,7 @@
     "name": {
       "str": "convoy archive record 1"
     },
-    "description": "Dispatch was suspended after the transport failed its scheduled check-in. No return authorization was issued.",
+    "description": "Dispatch was suspended after the transport failed its scheduled check-in.  No return authorization was issued.",
     "weight": "8 g",
     "volume": "5 ml",
     "material": [
@@ -1749,7 +1753,7 @@
     "name": {
       "str": "biomed archive record 4"
     },
-    "description": "The sterilization schedule stopped abruptly. Several entries were never signed.",
+    "description": "The sterilization schedule stopped abruptly.  Several entries were never signed.",
     "weight": "8 g",
     "volume": "5 ml",
     "material": [
@@ -1996,7 +2000,7 @@
     "name": {
       "str": "shelter archive record 5"
     },
-    "description": "A grocery inventory is badly out of date. Someone has crossed out nearly every entry.",
+    "description": "A grocery inventory is badly out of date.  Someone has crossed out nearly every entry.",
     "weight": "8 g",
     "volume": "5 ml",
     "material": [
@@ -2034,7 +2038,7 @@
     "name": {
       "str": "expo archive record 1"
     },
-    "description": "The show organizer announces a temporary cancellation. Demonstration equipment is to remain on display.",
+    "description": "The show organizer announces a temporary cancellation.  Demonstration equipment is to remain on display.",
     "weight": "8 g",
     "volume": "5 ml",
     "material": [
@@ -2186,7 +2190,7 @@
     "name": {
       "str": "testing archive record 3"
     },
-    "description": "A checklist marks the test as incomplete. The attached pages are missing.",
+    "description": "A checklist marks the test as incomplete.  The attached pages are missing.",
     "weight": "8 g",
     "volume": "5 ml",
     "material": [

@@ -7,7 +7,7 @@
     "name": {
       "str": "marine diesel engine"
     },
-    "description": "An enclosed marine diesel engine with corrosion-resistant housing. Uses ordinary diesel and vehicle propulsion.",
+    "description": "An enclosed marine diesel engine with corrosion-resistant housing.  Uses ordinary diesel and vehicle propulsion.",
     "weight": "155 kg",
     "volume": "180 L",
     "subtypes": [
@@ -22,7 +22,7 @@
     "name": {
       "str": "marine electric motor"
     },
-    "description": "A sealed traction motor salvaged from a marine propulsion system. It still needs a sizable battery bank.",
+    "description": "A sealed traction motor salvaged from a marine propulsion system.  It still needs a sizable battery bank.",
     "weight": "55 kg",
     "volume": "38 L"
   },
@@ -32,7 +32,8 @@
     "copy-from": "storage_battery",
     "looks_like": "storage_battery",
     "name": {
-      "str": "marine storage battery"
+      "str": "marine storage battery",
+      "str_pl": "marine storage batteries"
     },
     "description": "A marine-rated heavy rechargeable battery with sealed terminals.",
     "weight": "82 kg",
@@ -49,7 +50,7 @@
     "name": {
       "str": "reinforced marine hull"
     },
-    "description": "A fabricated steel flotation section for a vessel. Heavy, durable and repairable.",
+    "description": "A fabricated steel flotation section for a vessel.  Heavy, durable and repairable.",
     "weight": "16 kg",
     "volume": "25 L"
   },
@@ -73,7 +74,7 @@
     "name": {
       "str": "marine solar module"
     },
-    "description": "A weather-resistant solar module with rugged mounts. Normal sunlight-dependent power.",
+    "description": "A weather-resistant solar module with rugged mounts.  Normal sunlight-dependent power.",
     "weight": "4 kg",
     "volume": "16 L"
   },
@@ -110,7 +111,7 @@
     "name": {
       "str": "commercial fishing net"
     },
-    "description": "A bundled heavy fishing net with floats. The game uses the normal fishing action rather than passive net simulation.",
+    "description": "A bundled heavy fishing net with floats.  The game uses the normal fishing action rather than passive net simulation.",
     "weight": "3 kg",
     "volume": "6 L",
     "subtypes": [
@@ -179,7 +180,7 @@
     "name": {
       "str": "marine navigation console"
     },
-    "description": "A rugged weather and barometric instrument. Uses the existing weather readout; no radar, sonar or chart overlay.",
+    "description": "A rugged weather and barometric instrument.  Uses the existing weather readout; no radar, sonar or chart overlay.",
     "weight": "3 kg",
     "volume": "6 L",
     "subtypes": [
@@ -194,7 +195,7 @@
     "name": {
       "str": "commercial diving suit"
     },
-    "description": "A thick commercial diving suit. A separate mask and breathing apparatus are still needed.",
+    "description": "A thick commercial diving suit.  A separate mask and breathing apparatus are still needed.",
     "weight": "3 kg",
     "volume": "8 L",
     "warmth": 45,
@@ -210,7 +211,7 @@
     "name": {
       "str": "packed emergency life raft"
     },
-    "description": "A compact emergency inflatable boat package. Use the ordinary unfolding action.",
+    "description": "A compact emergency inflatable boat package.  Use the ordinary unfolding action.",
     "weight": "32 kg",
     "volume": "9 L",
     "subtypes": [
@@ -225,7 +226,7 @@
     "name": {
       "str": "marine water filtration unit"
     },
-    "description": "A rugged vessel-mounted purification unit. Uses normal native water-purification mechanics, not automatic desalination.",
+    "description": "A rugged vessel-mounted purification unit.  Uses normal native water-purification mechanics, not automatic desalination.",
     "weight": "4 kg",
     "volume": "5 L",
     "subtypes": [

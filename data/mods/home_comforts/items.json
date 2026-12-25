@@ -70,7 +70,8 @@
     "id": "ec_hc_sketch",
     "category": "other",
     "name": {
-      "str": "framed handmade sketch"
+      "str": "framed handmade sketch",
+      "str_pl": "framed handmade sketches"
     },
     "description": "A drawing in a small wooden frame.  It serves no practical purpose, but makes a shelter feel a little more like home.",
     "looks_like": "home_picture",

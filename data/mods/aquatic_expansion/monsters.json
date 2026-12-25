@@ -7,7 +7,7 @@
     "name": {
       "str": "waterlogged zombie"
     },
-    "description": "Its sodden clothing hangs heavily over gray skin. Webbing has begun to stretch between its fingers.",
+    "description": "Its sodden clothing hangs heavily over gray skin.  Webbing has begun to stretch between its fingers.",
     "upgrades": {
       "half_life": 180,
       "into_group": "ec_aq_early_evolution"
@@ -31,7 +31,7 @@
     "name": {
       "str": "drowned deckhand"
     },
-    "description": "A moldy flotation vest clings to this corpse. Its fingers curl like hooks as it drags itself along.",
+    "description": "A moldy flotation vest clings to this corpse.  Its fingers curl like hooks as it drags itself along.",
     "upgrades": {
       "half_life": 180,
       "into_group": "ec_aq_early_evolution"
@@ -165,7 +165,7 @@
     "name": {
       "str": "drowned brute"
     },
-    "description": "Muscles bulge from the seams of a torn sailor’s uniform. Its webbed hands are as wide as dinner plates.",
+    "description": "Muscles bulge from the seams of a torn sailor's uniform.  Its webbed hands are as wide as dinner plates.",
     "upgrades": false,
     "hp": 240,
     "speed": 95,
@@ -198,7 +198,7 @@
     "name": {
       "str": "abyssal stalker"
     },
-    "description": "A pale, taut shape with elongated limbs and a gaping mouth. Its body folds almost flat before it darts forward.",
+    "description": "A pale, taut shape with elongated limbs and a gaping mouth.  Its body folds almost flat before it darts forward.",
     "upgrades": false,
     "hp": 155,
     "speed": 142,
@@ -233,7 +233,7 @@
     "name": {
       "str": "bloated floater"
     },
-    "description": "Translucent sacs of discolored gas swell around its shoulders. Each twitch forces a wet hiss from its skin.",
+    "description": "Translucent sacs of discolored gas swell around its shoulders.  Each twitch forces a wet hiss from its skin.",
     "upgrades": false,
     "hp": 130,
     "speed": 88,
@@ -286,7 +286,7 @@
     "name": {
       "str": "armored snapping turtle"
     },
-    "description": "Thick ridges of bone rise along the shell of this unusually large snapping turtle. Its neck stretches outward with alarming speed.",
+    "description": "Thick ridges of bone rise along the shell of this unusually large snapping turtle.  Its neck stretches outward with alarming speed.",
     "copy-from": "mon_turtle_abstract",
     "default_faction": "turtle_small_predator",
     "volume": "55 L",
@@ -326,7 +326,7 @@
     "name": {
       "str": "razorfin"
     },
-    "description": "A narrow, angular fish with ragged fin edges. It propels itself in abrupt bursts.",
+    "description": "A narrow, angular fish with ragged fin edges.  It propels itself in abrupt bursts.",
     "upgrades": false,
     "hp": 50,
     "speed": 160,
@@ -378,9 +378,9 @@
   {
     "type": "MONSTER",
     "name": {
-      "str": "dredger crayfish"
+      "str_sp": "dredger crayfish"
     },
-    "description": "A dark, heavy-shelled crayfish covered in patches of silt. Its oversized pincers scrape the ground as it advances.",
+    "description": "A dark, heavy-shelled crayfish covered in patches of silt.  Its oversized pincers scrape the ground as it advances.",
     "default_faction": "crayfish",
     "bodytype": "crab",
     "species": [
@@ -459,7 +459,7 @@
     "name": {
       "str": "infested shorebird"
     },
-    "description": "A coastal bird with ragged plumage, cloudy eyes and small growths along its wings. It rises and dives erratically.",
+    "description": "A coastal bird with ragged plumage, cloudy eyes and small growths along its wings.  It rises and dives erratically.",
     "copy-from": "mon_bird_water_base",
     "default_faction": "bird_small_waterfowl_predator",
     "volume": "2467 ml",
@@ -484,7 +484,7 @@
     "name": {
       "str": "harbor leviathan"
     },
-    "description": "An immense, angular shape moving beneath the surface. Its ragged fins and jaws seem far too large for any familiar species.",
+    "description": "An immense, angular shape moving beneath the surface.  Its ragged fins and jaws seem far too large for any familiar species.",
     "upgrades": false,
     "hp": 780,
     "speed": 155,

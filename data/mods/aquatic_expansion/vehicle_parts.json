@@ -7,7 +7,7 @@
     "name": {
       "str": "marine diesel engine"
     },
-    "description": "An enclosed marine diesel engine with corrosion-resistant housing. Uses ordinary diesel and vehicle propulsion.",
+    "description": "An enclosed marine diesel engine with corrosion-resistant housing.  Uses ordinary diesel and vehicle propulsion.",
     "item": "ec_aq_diesel",
     "power": "90000 W",
     "durability": 280
@@ -20,7 +20,7 @@
     "name": {
       "str": "marine electric motor"
     },
-    "description": "A sealed traction motor salvaged from a marine propulsion system. It still needs a sizable battery bank.",
+    "description": "A sealed traction motor salvaged from a marine propulsion system.  It still needs a sizable battery bank.",
     "item": "ec_aq_motor",
     "power": "42000 W",
     "energy_consumption": "47 kW",
@@ -32,7 +32,8 @@
     "copy-from": "storage_battery",
     "looks_like": "storage_battery",
     "name": {
-      "str": "marine storage battery"
+      "str": "marine storage battery",
+      "str_pl": "marine storage batteries"
     },
     "description": "A marine-rated heavy rechargeable battery with sealed terminals.",
     "item": "ec_aq_battery",
@@ -46,7 +47,7 @@
     "name": {
       "str": "reinforced marine hull"
     },
-    "description": "A fabricated steel flotation section for a vessel. Heavy, durable and repairable.",
+    "description": "A fabricated steel flotation section for a vessel.  Heavy, durable and repairable.",
     "item": "ec_aq_steel_hull",
     "durability": 300
   },
@@ -70,7 +71,7 @@
     "name": {
       "str": "marine solar module"
     },
-    "description": "A weather-resistant solar module with rugged mounts. Normal sunlight-dependent power.",
+    "description": "A weather-resistant solar module with rugged mounts.  Normal sunlight-dependent power.",
     "item": "ec_aq_solar",
     "epower": "55 W",
     "durability": 35
@@ -150,7 +151,7 @@
     "name": {
       "str": "marine water filtration unit"
     },
-    "description": "A rugged vessel-mounted purification unit. Uses normal native water-purification mechanics, not automatic desalination.",
+    "description": "A rugged vessel-mounted purification unit.  Uses normal native water-purification mechanics, not automatic desalination.",
     "item": "ec_aq_filter"
   }
 ]

@@ -45,7 +45,8 @@
     ],
     "id": "ec_ri_handpress",
     "name": {
-      "str": "small lever oil press"
+      "str": "small lever oil press",
+      "str_pl": "small lever oil presses"
     },
     "description": "A crude reusable lever press for slow extraction of small amounts of oil from seed or nut paste.  It takes significant effort and cannot match a real screw press.",
     "looks_like": "oil_press_manual",

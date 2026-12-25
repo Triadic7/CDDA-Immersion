@@ -6,7 +6,7 @@
     "name": {
       "str": "camper cot kit"
     },
-    "description": "A lightweight raised canvas sleeping berth, less comfortable than a real mattress. This is the prepared installation kit. Install it through the vehicle modification menu.",
+    "description": "A lightweight raised canvas sleeping berth, less comfortable than a real mattress.  This is the prepared installation kit.  Install it through the vehicle modification menu.",
     "looks_like": "mattress",
     "weight": "4500 g",
     "volume": "22 L",
@@ -27,7 +27,7 @@
     "name": {
       "str": "insulated camper berth kit"
     },
-    "description": "A real mattress on a sturdy platform, with a thick insulating quilt and pillow.  Intended for sleeping while parked. This is the prepared installation kit. Install it through the vehicle modification menu.",
+    "description": "A real mattress on a sturdy platform, with a thick insulating quilt and pillow.  Intended for sleeping while parked.  This is the prepared installation kit.  Install it through the vehicle modification menu.",
     "looks_like": "mattress",
     "weight": "28500 g",
     "volume": "320 L",
@@ -49,7 +49,7 @@
     "name": {
       "str": "padded storage bench kit"
     },
-    "description": "A padded, beltable passenger seat with a modest storage compartment underneath. This is the prepared installation kit. Install it through the vehicle modification menu.",
+    "description": "A padded, beltable passenger seat with a modest storage compartment underneath.  This is the prepared installation kit.  Install it through the vehicle modification menu.",
     "looks_like": "seat_bench",
     "weight": "8900 g",
     "volume": "35 L",
@@ -70,7 +70,7 @@
     "name": {
       "str": "camper pantry cabinet kit"
     },
-    "description": "A secured, full-height cabinet for food and supplies.  It occupies a whole vehicle tile and provides no refrigeration. This is the prepared installation kit. Install it through the vehicle modification menu.",
+    "description": "A secured, full-height cabinet for food and supplies.  It occupies a whole vehicle tile and provides no refrigeration.  This is the prepared installation kit.  Install it through the vehicle modification menu.",
     "looks_like": "box_medium_wood",
     "weight": "17500 g",
     "volume": "75 L",
@@ -91,7 +91,7 @@
     "name": {
       "str": "wooden floor locker kit"
     },
-    "description": "A shallow underfloor compartment with a hinged wooden lid.  You can walk over the storage space. This is the prepared installation kit. Install it through the vehicle modification menu.",
+    "description": "A shallow underfloor compartment with a hinged wooden lid.  You can walk over the storage space.  This is the prepared installation kit.  Install it through the vehicle modification menu.",
     "looks_like": "cargo_aisle",
     "weight": "10900 g",
     "volume": "34 L",
@@ -112,7 +112,7 @@
     "name": {
       "str": "canvas cargo organizer kit"
     },
-    "description": "A large set of secured fabric pockets for small belongings.  The low-profile cargo space is passable. This is the prepared installation kit. Install it through the vehicle modification menu.",
+    "description": "A large set of secured fabric pockets for small belongings.  The low-profile cargo space is passable.  This is the prepared installation kit.  Install it through the vehicle modification menu.",
     "looks_like": "bag_canvas",
     "weight": "1350 g",
     "volume": "4 L",
@@ -133,7 +133,7 @@
     "name": {
       "str": "camper dinette table kit"
     },
-    "description": "A compact dining and crafting surface with shallow storage under the top. This is the prepared installation kit. Install it through the vehicle modification menu.",
+    "description": "A compact dining and crafting surface with shallow storage under the top.  This is the prepared installation kit.  Install it through the vehicle modification menu.",
     "looks_like": "w_table",
     "weight": "11000 g",
     "volume": "24 L",
@@ -153,7 +153,7 @@
     "name": {
       "str": "compact camper galley kit"
     },
-    "description": "A compact kitchenette with a water faucet, fume hood and mounts for a limited selection of cookware and small appliances.  Appliances must be acquired and mounted separately. This is the prepared installation kit. Install it through the vehicle modification menu.",
+    "description": "A compact kitchenette with a water faucet, fume hood and mounts for a limited selection of cookware and small appliances.  Appliances must be acquired and mounted separately.  This is the prepared installation kit.  Install it through the vehicle modification menu.",
     "looks_like": "veh_tools_kitchen",
     "weight": "23000 g",
     "volume": "40 L",
@@ -175,7 +175,7 @@
     "name": {
       "str": "camper wash counter kit"
     },
-    "description": "A compact counter with a faucet connected to the vehicle water tanks.  It offers water access and a small storage space, not automatic cleaning. This is the prepared installation kit. Install it through the vehicle modification menu.",
+    "description": "A compact counter with a faucet connected to the vehicle water tanks.  It offers water access and a small storage space, not automatic cleaning.  This is the prepared installation kit.  Install it through the vehicle modification menu.",
     "looks_like": "water_faucet",
     "weight": "7000 g",
     "volume": "18 L",
@@ -196,7 +196,7 @@
     "name": {
       "str": "camper reading lamp kit"
     },
-    "description": "A dim, low-power white ceiling light for a camper interior.  Uses the standard vehicle aisle-light controls. This is the prepared installation kit. Install it through the vehicle modification menu.",
+    "description": "A dim, low-power white ceiling light for a camper interior.  Uses the standard vehicle aisle-light controls.  This is the prepared installation kit.  Install it through the vehicle modification menu.",
     "looks_like": "flashlight",
     "weight": "160 g",
     "volume": "400 ml",
@@ -218,7 +218,7 @@
     "name": {
       "str": "camper privacy curtain kit"
     },
-    "description": "A thick opaque curtain to divide a camper aisle into separate spaces.  It opens and closes using the usual curtain controls. This is the prepared installation kit. Install it through the vehicle modification menu.",
+    "description": "A thick opaque curtain to divide a camper aisle into separate spaces.  It opens and closes using the usual curtain controls.  This is the prepared installation kit.  Install it through the vehicle modification menu.",
     "looks_like": "blanket",
     "weight": "900 g",
     "volume": "4 L",

@@ -6,7 +6,7 @@
     "name": {
       "str": "Containment Breaker"
     },
-    "description": "The armored ridges of this subject seem to pin the remnants of its clothes against its body. Its apparent bulk is misleading: the thick legs tense before each sudden advance.",
+    "description": "The armored ridges of this subject seem to pin the remnants of its clothes against its body.  Its apparent bulk is misleading: the thick legs tense before each sudden advance.",
     "looks_like": "mon_zombie_brute",
     "upgrades": false,
     "death_drops": {},
@@ -47,7 +47,7 @@
     "name": {
       "str": "Nullstalker"
     },
-    "description": "An alarmingly thin shape unfolds from the darkness. Its dangling fingers can scrape the floor even while it prepares to spring forward.",
+    "description": "An alarmingly thin shape unfolds from the darkness.  Its dangling fingers can scrape the floor even while it prepares to spring forward.",
     "looks_like": "mon_zombie_hunter",
     "upgrades": false,
     "death_drops": {},
@@ -91,7 +91,7 @@
     "name": {
       "str": "Aegis Revenant"
     },
-    "description": "A battered suit holds this corpse in an oddly upright stance. Its armored fists rise as it moves toward you.",
+    "description": "A battered suit holds this corpse in an oddly upright stance.  Its armored fists rise as it moves toward you.",
     "looks_like": "mon_zombie_soldier",
     "upgrades": false,
     "death_drops": {},
@@ -124,7 +124,7 @@
     "name": {
       "str": "Aberrant Host"
     },
-    "description": "Cloudy fluid shifts inside translucent growths on its shoulders and distended torso. A thin, irritating vapor escapes wherever the growths rupture.",
+    "description": "Cloudy fluid shifts inside translucent growths on its shoulders and distended torso.  A thin, irritating vapor escapes wherever the growths rupture.",
     "looks_like": "mon_zombie_fat",
     "upgrades": false,
     "death_drops": {},
@@ -161,7 +161,7 @@
     "name": {
       "str": "Sentinel-X"
     },
-    "description": "The worn industrial test frame swivels toward you. A flickering amber light remains steady as its powered limbs snap into motion.",
+    "description": "The worn industrial test frame swivels toward you.  A flickering amber light remains steady as its powered limbs snap into motion.",
     "looks_like": "mon_secubot",
     "upgrades": false,
     "death_drops": {},
@@ -197,7 +197,7 @@
     "name": {
       "str": "Feral Test Subject"
     },
-    "description": "A living former subject, still wearing the remnants of a torn protective uniform. It moves in abrupt, purposeful bursts, teeth clenched and fists raised.",
+    "description": "A living former subject, still wearing the remnants of a torn protective uniform.  It moves in abrupt, purposeful bursts, teeth clenched and fists raised.",
     "looks_like": "mon_feral_human_pipe",
     "upgrades": false,
     "death_drops": {},

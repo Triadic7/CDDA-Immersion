@@ -5,7 +5,7 @@
     "name": {
       "str": "cloth grip wrap"
     },
-    "description": "A salvaged or purpose-made cloth grip wrap for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made cloth grip wrap for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -45,7 +45,7 @@
     "name": {
       "str": "taped grip wrap"
     },
-    "description": "A salvaged or purpose-made taped grip wrap for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made taped grip wrap for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -85,7 +85,7 @@
     "name": {
       "str": "cord grip wrap"
     },
-    "description": "A salvaged or purpose-made cord grip wrap for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made cord grip wrap for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -125,7 +125,7 @@
     "name": {
       "str": "leather grip wrap"
     },
-    "description": "A salvaged or purpose-made leather grip wrap for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made leather grip wrap for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "brown",
@@ -165,7 +165,7 @@
     "name": {
       "str": "padded leather grip"
     },
-    "description": "A salvaged or purpose-made padded leather grip for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made padded leather grip for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "brown",
@@ -206,7 +206,7 @@
     "name": {
       "str": "rubber grip"
     },
-    "description": "A salvaged or purpose-made rubber grip for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made rubber grip for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -246,7 +246,7 @@
     "name": {
       "str": "textured rubber grip"
     },
-    "description": "A salvaged or purpose-made textured rubber grip for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made textured rubber grip for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -286,7 +286,7 @@
     "name": {
       "str": "shaped hardwood grip"
     },
-    "description": "A salvaged or purpose-made shaped hardwood grip for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made shaped hardwood grip for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "brown",
@@ -326,7 +326,7 @@
     "name": {
       "str": "checkered wood grip"
     },
-    "description": "A salvaged or purpose-made checkered wood grip for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made checkered wood grip for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "brown",
@@ -366,7 +366,7 @@
     "name": {
       "str": "light cork grip"
     },
-    "description": "A salvaged or purpose-made light cork grip for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made light cork grip for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "brown",
@@ -405,7 +405,7 @@
     "name": {
       "str": "textured polymer grip"
     },
-    "description": "A salvaged or purpose-made textured polymer grip for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made textured polymer grip for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -444,7 +444,7 @@
     "name": {
       "str": "precision ergonomic grip"
     },
-    "description": "A salvaged or purpose-made precision ergonomic grip for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made precision ergonomic grip for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -484,7 +484,7 @@
     "name": {
       "str": "steel balance pommel"
     },
-    "description": "A salvaged or purpose-made steel balance pommel for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made steel balance pommel for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -516,7 +516,7 @@
     "name": {
       "str": "decorated balance pommel"
     },
-    "description": "A salvaged or purpose-made decorated balance pommel for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made decorated balance pommel for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -549,7 +549,7 @@
     "name": {
       "str": "weighted pommel"
     },
-    "description": "A salvaged or purpose-made weighted pommel for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made weighted pommel for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -582,7 +582,7 @@
     "name": {
       "str": "light alloy pommel"
     },
-    "description": "A salvaged or purpose-made light alloy pommel for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made light alloy pommel for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -614,7 +614,7 @@
     "name": {
       "str": "rounded pommel"
     },
-    "description": "A salvaged or purpose-made rounded pommel for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made rounded pommel for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -646,7 +646,7 @@
     "name": {
       "str": "steel end cap"
     },
-    "description": "A salvaged or purpose-made steel end cap for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made steel end cap for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -682,7 +682,7 @@
     "name": {
       "str": "spiked end cap"
     },
-    "description": "A salvaged or purpose-made spiked end cap for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made spiked end cap for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -719,7 +719,7 @@
     "name": {
       "str": "flanged end cap"
     },
-    "description": "A salvaged or purpose-made flanged end cap for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made flanged end cap for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -756,7 +756,7 @@
     "name": {
       "str": "retention end cap"
     },
-    "description": "A salvaged or purpose-made retention end cap for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made retention end cap for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -792,7 +792,7 @@
     "name": {
       "str": "low-profile end cap"
     },
-    "description": "A salvaged or purpose-made low-profile end cap for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made low-profile end cap for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -828,7 +828,7 @@
     "name": {
       "str": "service knife blade"
     },
-    "description": "A salvaged or purpose-made service knife blade for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made service knife blade for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -861,7 +861,7 @@
     "name": {
       "str": "precision knife blade"
     },
-    "description": "A salvaged or purpose-made precision knife blade for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made precision knife blade for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -895,7 +895,7 @@
     "name": {
       "str": "broad knife blade"
     },
-    "description": "A salvaged or purpose-made broad knife blade for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made broad knife blade for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -929,7 +929,7 @@
     "name": {
       "str": "medium service sword blade"
     },
-    "description": "A salvaged or purpose-made medium service sword blade for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made medium service sword blade for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -961,7 +961,7 @@
     "name": {
       "str": "medium thrusting sword blade"
     },
-    "description": "A salvaged or purpose-made medium thrusting sword blade for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made medium thrusting sword blade for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -994,7 +994,7 @@
     "name": {
       "str": "medium precision sword blade"
     },
-    "description": "A salvaged or purpose-made medium precision sword blade for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made medium precision sword blade for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -1028,7 +1028,7 @@
     "name": {
       "str": "long service sword blade"
     },
-    "description": "A salvaged or purpose-made long service sword blade for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made long service sword blade for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -1060,7 +1060,7 @@
     "name": {
       "str": "long balanced sword blade"
     },
-    "description": "A salvaged or purpose-made long balanced sword blade for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made long balanced sword blade for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -1094,7 +1094,7 @@
     "name": {
       "str": "medium curved sword blade"
     },
-    "description": "A salvaged or purpose-made medium curved sword blade for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made medium curved sword blade for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -1126,7 +1126,7 @@
     "name": {
       "str": "medium chopping sword blade"
     },
-    "description": "A salvaged or purpose-made medium chopping sword blade for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made medium chopping sword blade for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -1160,7 +1160,7 @@
     "name": {
       "str": "long curved sword blade"
     },
-    "description": "A salvaged or purpose-made long curved sword blade for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made long curved sword blade for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -1192,7 +1192,7 @@
     "name": {
       "str": "long precision curved blade"
     },
-    "description": "A salvaged or purpose-made long precision curved blade for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made long precision curved blade for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -1226,7 +1226,7 @@
     "name": {
       "str": "compact replacement axe head"
     },
-    "description": "A salvaged or purpose-made compact replacement axe head for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made compact replacement axe head for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -1258,7 +1258,7 @@
     "name": {
       "str": "light compact axe head"
     },
-    "description": "A salvaged or purpose-made light compact axe head for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made light compact axe head for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -1291,7 +1291,7 @@
     "name": {
       "str": "heavy replacement axe head"
     },
-    "description": "A salvaged or purpose-made heavy replacement axe head for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made heavy replacement axe head for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -1325,7 +1325,7 @@
     "name": {
       "str": "balanced large axe head"
     },
-    "description": "A salvaged or purpose-made balanced large axe head for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made balanced large axe head for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -1359,7 +1359,7 @@
     "name": {
       "str": "compact striking head"
     },
-    "description": "A salvaged or purpose-made compact striking head for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made compact striking head for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -1391,7 +1391,7 @@
     "name": {
       "str": "light compact striking head"
     },
-    "description": "A salvaged or purpose-made light compact striking head for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made light compact striking head for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -1424,7 +1424,7 @@
     "name": {
       "str": "heavy striking head"
     },
-    "description": "A salvaged or purpose-made heavy striking head for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made heavy striking head for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -1457,7 +1457,7 @@
     "name": {
       "str": "rounded replacement mace head"
     },
-    "description": "A salvaged or purpose-made rounded replacement mace head for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made rounded replacement mace head for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -1489,7 +1489,7 @@
     "name": {
       "str": "flanged replacement mace head"
     },
-    "description": "A salvaged or purpose-made flanged replacement mace head for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made flanged replacement mace head for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -1522,7 +1522,7 @@
     "name": {
       "str": "studded replacement mace head"
     },
-    "description": "A salvaged or purpose-made studded replacement mace head for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made studded replacement mace head for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -1555,7 +1555,7 @@
     "name": {
       "str": "service spear head"
     },
-    "description": "A salvaged or purpose-made service spear head for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made service spear head for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -1587,7 +1587,7 @@
     "name": {
       "str": "precision spear head"
     },
-    "description": "A salvaged or purpose-made precision spear head for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made precision spear head for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -1620,7 +1620,7 @@
     "name": {
       "str": "plain crossguard"
     },
-    "description": "A salvaged or purpose-made plain crossguard for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made plain crossguard for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -1655,7 +1655,7 @@
     "name": {
       "str": "reinforced crossguard"
     },
-    "description": "A salvaged or purpose-made reinforced crossguard for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made reinforced crossguard for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -1690,7 +1690,7 @@
     "name": {
       "str": "knuckle guard"
     },
-    "description": "A salvaged or purpose-made knuckle guard for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made knuckle guard for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -1725,7 +1725,7 @@
     "name": {
       "str": "compact guard"
     },
-    "description": "A salvaged or purpose-made compact guard for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made compact guard for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -1759,7 +1759,7 @@
     "name": {
       "str": "curved guard"
     },
-    "description": "A salvaged or purpose-made curved guard for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made curved guard for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -1794,7 +1794,7 @@
     "name": {
       "str": "low-profile alloy guard"
     },
-    "description": "A salvaged or purpose-made low-profile alloy guard for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made low-profile alloy guard for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -1828,7 +1828,7 @@
     "name": {
       "str": "short wooden shaft"
     },
-    "description": "A salvaged or purpose-made short wooden shaft for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made short wooden shaft for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "brown",
@@ -1863,7 +1863,7 @@
     "name": {
       "str": "short hardwood shaft"
     },
-    "description": "A salvaged or purpose-made short hardwood shaft for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made short hardwood shaft for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "brown",
@@ -1898,7 +1898,7 @@
     "name": {
       "str": "short resilient shaft"
     },
-    "description": "A salvaged or purpose-made short resilient shaft for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made short resilient shaft for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "brown",
@@ -1934,7 +1934,7 @@
     "name": {
       "str": "short alloy shaft"
     },
-    "description": "A salvaged or purpose-made short alloy shaft for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made short alloy shaft for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -1969,7 +1969,7 @@
     "name": {
       "str": "long wooden shaft"
     },
-    "description": "A salvaged or purpose-made long wooden shaft for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made long wooden shaft for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "brown",
@@ -2004,7 +2004,7 @@
     "name": {
       "str": "long reinforced shaft"
     },
-    "description": "A salvaged or purpose-made long reinforced shaft for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made long reinforced shaft for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "brown",
@@ -2040,7 +2040,7 @@
     "name": {
       "str": "long resilient composite shaft"
     },
-    "description": "A salvaged or purpose-made long resilient composite shaft for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made long resilient composite shaft for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -2075,7 +2075,7 @@
     "name": {
       "str": "long balanced shaft"
     },
-    "description": "A salvaged or purpose-made long balanced shaft for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made long balanced shaft for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -2111,7 +2111,7 @@
     "name": {
       "str": "steel striking band"
     },
-    "description": "A salvaged or purpose-made steel striking band for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made steel striking band for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -2143,7 +2143,7 @@
     "name": {
       "str": "reinforced striking collar"
     },
-    "description": "A salvaged or purpose-made reinforced striking collar for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made reinforced striking collar for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -2176,7 +2176,7 @@
     "name": {
       "str": "studded striking surface"
     },
-    "description": "A salvaged or purpose-made studded striking surface for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made studded striking surface for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -2209,7 +2209,7 @@
     "name": {
       "str": "blunt striking plate"
     },
-    "description": "A salvaged or purpose-made blunt striking plate for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made blunt striking plate for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -2242,7 +2242,7 @@
     "name": {
       "str": "rounded striking surface"
     },
-    "description": "A salvaged or purpose-made rounded striking surface for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made rounded striking surface for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "brown",
@@ -2275,7 +2275,7 @@
     "name": {
       "str": "roughened striking surface"
     },
-    "description": "A salvaged or purpose-made roughened striking surface for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made roughened striking surface for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -2307,7 +2307,7 @@
     "name": {
       "str": "heavy striking band"
     },
-    "description": "A salvaged or purpose-made heavy striking band for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made heavy striking band for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -2340,7 +2340,7 @@
     "name": {
       "str": "spiked striking surface"
     },
-    "description": "A salvaged or purpose-made spiked striking surface for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made spiked striking surface for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -2373,7 +2373,7 @@
     "name": {
       "str": "cord retention loop"
     },
-    "description": "A salvaged or purpose-made cord retention loop for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made cord retention loop for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -2405,7 +2405,7 @@
     "name": {
       "str": "leather retention loop"
     },
-    "description": "A salvaged or purpose-made leather retention loop for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made leather retention loop for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "brown",
@@ -2437,7 +2437,7 @@
     "name": {
       "str": "cloth retention strap"
     },
-    "description": "A salvaged or purpose-made cloth retention strap for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made cloth retention strap for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -2470,7 +2470,7 @@
     "name": {
       "str": "quick-release retention strap"
     },
-    "description": "A salvaged or purpose-made quick-release retention strap for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made quick-release retention strap for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -2502,7 +2502,7 @@
     "name": {
       "str": "reinforced joint fitting"
     },
-    "description": "A salvaged or purpose-made reinforced joint fitting for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made reinforced joint fitting for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -2540,7 +2540,7 @@
     "name": {
       "str": "metal support sleeve"
     },
-    "description": "A salvaged or purpose-made metal support sleeve for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made metal support sleeve for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -2578,7 +2578,7 @@
     "name": {
       "str": "protective collar"
     },
-    "description": "A salvaged or purpose-made protective collar for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made protective collar for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -2615,7 +2615,7 @@
     "name": {
       "str": "shank support fitting"
     },
-    "description": "A salvaged or purpose-made shank support fitting for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made shank support fitting for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -2653,7 +2653,7 @@
     "name": {
       "str": "shock-absorbing pad"
     },
-    "description": "A salvaged or purpose-made shock-absorbing pad for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made shock-absorbing pad for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -2690,7 +2690,7 @@
     "name": {
       "str": "precision reinforced fitting"
     },
-    "description": "A salvaged or purpose-made precision reinforced fitting for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made precision reinforced fitting for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -2728,7 +2728,7 @@
     "name": {
       "str": "polished edge treatment"
     },
-    "description": "A salvaged or purpose-made polished edge treatment for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made polished edge treatment for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",
@@ -2761,7 +2761,7 @@
     "name": {
       "str": "precision edge treatment"
     },
-    "description": "A salvaged or purpose-made precision edge treatment for compatible melee equipment. It changes only the weapon's handling or combat properties when fitted.",
+    "description": "A salvaged or purpose-made precision edge treatment for compatible melee equipment.  It changes only the weapon's handling or combat properties when fitted.",
     "category": "spare_parts",
     "symbol": ";",
     "color": "light_gray",

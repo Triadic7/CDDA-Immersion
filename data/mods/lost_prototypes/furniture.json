@@ -4,7 +4,7 @@
     "id": "f_ec_lp_nomad",
     "copy-from": "f_workbench",
     "name": "Nomad Fabricator",
-    "description": "A rugged deployed precision work surface. Its jigs improve crafting but it is not an automatic manufacturer.",
+    "description": "A rugged deployed precision work surface.  Its jigs improve crafting but it is not an automatic manufacturer.",
     "looks_like": "f_workbench",
     "deployed_item": "ec_lp_nomad",
     "deconstruct": {
@@ -102,7 +102,7 @@
     "id": "f_ec_lp_verdant",
     "copy-from": "f_workbench",
     "name": "Verdant Growth Station",
-    "description": "A compact plant-starting workstation; it provides a surface for preparation. Plant growth still uses normal soil and farming mechanics.",
+    "description": "A compact plant-starting workstation; it provides a surface for preparation.  Plant growth still uses normal soil and farming mechanics.",
     "looks_like": "f_workbench",
     "deployed_item": "ec_lp_verdant",
     "deconstruct": {
@@ -124,7 +124,7 @@
     "id": "f_ec_lp_lifeline",
     "copy-from": "f_workbench",
     "name": "Lifeline Medical Station",
-    "description": "A medical instrument bench with secured compartments. It helps normal crafting and does not automatically treat injuries.",
+    "description": "A medical instrument bench with secured compartments.  It helps normal crafting and does not automatically treat injuries.",
     "looks_like": "f_workbench",
     "deployed_item": "ec_lp_lifeline",
     "deconstruct": {
