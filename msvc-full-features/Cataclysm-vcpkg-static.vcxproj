@@ -228,12 +228,6 @@
     <ClInclude Include="..\src\messages.h" />
   </ItemGroup>
   <ItemGroup>
-    <Library Include="..\sdkencryptedappticket64.lib">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</ExcludedFromBuild>
-    </Library>
-    <Library Include="..\steam_api64.lib">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</ExcludedFromBuild>
-    </Library>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\src\main.cpp" />
