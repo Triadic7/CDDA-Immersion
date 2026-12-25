@@ -62,3 +62,6 @@ workflow run it. The all-mod engine stage includes the hidden
 architectures plus missing/retired selector values and checks two neighboring
 generated chunks. Verify the actual Windows regression result before treating
 the engine change as tested. Use a fresh world to inspect updated layouts.
+
+
+See [whole-building furnishing generation standards](FURNISHING_GENERATION.md) for approved scoped rarity budgets, five-pass arrangements, architectural variant policy and verification gates.

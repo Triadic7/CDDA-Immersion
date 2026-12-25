@@ -189,3 +189,6 @@ that the current JSON engine does not provide.
 The current architectural standard is [ARCHITECTURAL_GENERATION.md](ARCHITECTURAL_GENERATION.md).
 Use the authored room profiles and coordinated anchor layouts rather than
 independent furniture rolls. Maintain the legacy templates for compatibility.
+
+
+See [whole-building furnishing generation standards](FURNISHING_GENERATION.md) for approved scoped rarity budgets, five-pass arrangements, architectural variant policy and verification gates.

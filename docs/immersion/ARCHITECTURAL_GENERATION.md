@@ -199,3 +199,6 @@ unknown/missing parameter fallbacks. Offline preview:
 It draws committed rows with actual sprites and a fixed seed; it is not an
 engine screenshot, and excludes runtime visibility, RGB light shading, NPC
 simulation, item rolls, and regional/overmap spawn behavior.
+
+
+See [whole-building furnishing generation standards](FURNISHING_GENERATION.md) for approved scoped rarity budgets, five-pass arrangements, architectural variant policy and verification gates.
