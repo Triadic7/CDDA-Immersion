@@ -227,3 +227,22 @@ See [whole-building furnishing generation standards](FURNISHING_GENERATION.md) f
 - Compare priority benchmarks (tower, Blacksite, airport, shipyard), then audit
   all location-bearing packs against the published baseline. Static atlas
   previews are not engine runtime tests.
+
+### Occupancy/security checkpoint
+
+The priority benchmark was sampled before the rollout, then the final pass
+audited 699 floor options across 14 packs and 19 fixed-seed comparisons. The
+baseline is development commit `251a1c47aa3353f82a6b3fef15c78ba4d070eb23`.
+Run `python build-scripts/validate_immersion_complete.py --base 251a1c47aa3353f82a6b3fef15c78ba4d070eb23 --report complete-validation.json`
+and `python build-scripts/render_immersion_complete.py --base 251a1c47aa3353f82a6b3fef15c78ba4d070eb23 --output previews`.
+The audit preserves old gameplay records, vehicle chunks, transitions, special
+and rare furniture, projected access with doors openable, and validates new
+optional side room locks and adjacent card readers. The existing vanilla
+electronic locked metal door permits destructive entry; it does not implement
+a guessed keypad code. Galvanized locked doors use the existing military card
+reader terrain transformation. Some rooms are too constrained by existing
+placements to support additional private partitions; compact kitchenettes are
+a fallback, not a claim of complete private apartment coverage. The mapgen
+chance records are candidate placements across alternative floors, not
+simultaneous guaranteed monster counts. Runtime behavior and loot balance
+still require manual testing with the existing executable.
