@@ -13,7 +13,7 @@ import subprocess
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 MODS='aquatic_expansion better_interiors forgotten_places last_evacuation lost_prototypes megastructures modern_homes renewable_industry specialist_survivors survivor_camp_plus underground_expansion urban_diversity vehicle_engineering_expanded vertical_cataclysm'.split()
 BASE='4a8940495d5ea8096fc7596cd247bc3a44bea4f4'
-MANIFEST=json.loads(pathlib.Path(__file__).with_name('immersion_room_manifest.json').read_text())
+MANIFEST=json.loads(pathlib.Path(__file__).with_name('immersion_room_manifest.json').read_text(encoding='utf-8'))
 ROOMS=MANIFEST['rooms']
 ROOM_BY_ID={r['id']:r for r in ROOMS}
 PROFILE={
@@ -34,7 +34,7 @@ PROFILE={
 }
 DEFS={}
 for p in list((ROOT/'data/json/furniture_and_terrain').rglob('*.json'))+[p for m in MODS+['immersion_furniture_core'] for p in (ROOT/'data/mods'/m).glob('*.json')]:
-    try: data=json.loads(p.read_text())
+    try: data=json.loads(p.read_text(encoding='utf-8'))
     except ValueError:continue
     if not isinstance(data,list):continue
     for o in data:

@@ -20,10 +20,10 @@ def payload_hash(objects):
     return hashlib.sha256('\n'.join(sorted(records)).encode()).hexdigest()
 
 def validate():
-    expected=json.loads((ROOT/'build-scripts/benchmark_payload_manifest.json').read_text())
+    expected=json.loads((ROOT/'build-scripts/benchmark_payload_manifest.json').read_text(encoding='utf-8'))
     levels={};seen_payload=set();sprites=set();encounters=0;geometry=defaultdict(set)
     for mod in (TOWER,LAB):
-        data=json.loads((ROOT/'data/mods'/mod/'mapgen.json').read_text())
+        data=json.loads((ROOT/'data/mods'/mod/'mapgen.json').read_text(encoding='utf-8'))
         if mod==LAB:
             wrappers=[e for e in data if str(e.get('om_terrain','')).startswith(B_PREFIX+'_')]
             for e in wrappers:

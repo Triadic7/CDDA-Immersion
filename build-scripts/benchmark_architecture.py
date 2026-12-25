@@ -14,7 +14,7 @@ from refine_immersion_architecture import decode
 def save(path, entries):
     # Retain exact formatting of unchanged existing objects. Only the benchmark
     # records and appended definitions should appear in the diff.
-    raw=path.read_text(); decoder=json.JSONDecoder(); i=raw.index('[')+1
+    raw=path.read_text(encoding='utf-8'); decoder=json.JSONDecoder(); i=raw.index('[')+1
     existing=defaultdict(deque)
     while True:
         while i<len(raw) and (raw[i].isspace() or raw[i]==','):i+=1
@@ -28,7 +28,7 @@ def save(path, entries):
         if existing[key]:return existing[key].popleft()
         if compact:return json.dumps(item,ensure_ascii=False,separators=(',',':'))
         return json.dumps(item,indent=2,ensure_ascii=False).replace('\n','\n  ')
-    path.write_text('[\n'+',\n'.join('  '+emit(e) for e in entries)+'\n]\n')
+    path.write_text('[\n'+',\n'.join('  '+emit(e) for e in entries)+'\n]\n',encoding='utf-8')
 
 TOWER='vertical_cataclysm'
 LAB='lost_prototypes'
@@ -655,7 +655,7 @@ def source_by_floor(entries,prefix,regex):
 
 def build_tower():
     path=ROOT/'data/mods'/TOWER
-    maps=json.loads((path/'mapgen.json').read_text());defs=json.loads((path/'overmap_terrain.json').read_text());specials=json.loads((path/'city_buildings.json').read_text())
+    maps=json.loads((path/'mapgen.json').read_text(encoding='utf-8'));defs=json.loads((path/'overmap_terrain.json').read_text(encoding='utf-8'));specials=json.loads((path/'city_buildings.json').read_text(encoding='utf-8'))
     # Preserve established above-ground heights, add two functional basement
     # levels per existing special. No new surface occurrences or rarity.
     for v in range(3):
@@ -687,7 +687,7 @@ def build_tower():
 
 def build_blacksite():
     path=ROOT/'data/mods'/LAB
-    maps=json.loads((path/'mapgen.json').read_text());defs=json.loads((path/'overmap_terrain.json').read_text());specials=json.loads((path/'overmap_special.json').read_text())
+    maps=json.loads((path/'mapgen.json').read_text(encoding='utf-8'));defs=json.loads((path/'overmap_terrain.json').read_text(encoding='utf-8'));specials=json.loads((path/'overmap_special.json').read_text(encoding='utf-8'))
     sp=next(s for s in specials if s['id']==B_PREFIX)
     for d in defs:
         if d['id'].startswith(B_PREFIX+'_') and d['id'].endswith('_g') and int(d['id'].split('_')[-3])<2 and int(d['id'].split('_')[-2])<2:
@@ -729,10 +729,10 @@ def build_blacksite():
     save(path/'mapgen.json',maps);save(path/'overmap_terrain.json',defs);save(path/'overmap_special.json',specials)
 def floor_data(mod):
     path=ROOT/'data/mods'/mod
-    entries=json.loads((path/'mapgen.json').read_text())
+    entries=json.loads((path/'mapgen.json').read_text(encoding='utf-8'))
     by_id={e['om_terrain']:e['object'] for e in entries if isinstance(e.get('om_terrain'),str)}
     nests={e['nested_mapgen_id']:e['object'] for e in entries if isinstance(e.get('nested_mapgen_id'),str)}
-    specials=json.loads((path/('city_buildings.json' if mod==TOWER else 'overmap_special.json')).read_text())
+    specials=json.loads((path/('city_buildings.json' if mod==TOWER else 'overmap_special.json')).read_text(encoding='utf-8'))
     for s in specials:
         if not s['id'].startswith(T_PREFIX if mod==TOWER else B_PREFIX):continue
         for variant in (VARIANTS if mod==LAB else [s['id'].split('_')[-1]]):
