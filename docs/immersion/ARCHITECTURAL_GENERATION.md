@@ -131,3 +131,34 @@ a migration, not an idempotent incremental generator). No engine changes.
 The compiler uses the existing room manifest and preserves loot and encounter
 payloads while moving blocked placements to reachable local floor when possible.
 A static preview is not proof of runtime lighting, spawning, or pathfinding.
+
+### Static QA and preview interpretation
+
+Run the support-site migration for the abandoned work camp and vehicle staging
+pads, then `whole_building_connectivity.py` to open narrow partitions between
+adjacent occupied wings. The latter preserves fixed fixtures and only opens
+walls between indoor components. It does not connect separate buildings
+across a yard, roof, water or void.
+
+`validate_whole_building_architecture.py` compares against the preceding
+revision. It checks 24×24 mappings, terrain/furniture IDs, unchanged placement
+payloads, retained unique fixtures, exact old transition cells and corresponding
+up/down stairs on deterministic first-choice floors. It reports, rather than
+silently suppressing, separate indoor components and water-group spawn
+coordinates. A static check is not a guarantee that the engine will spawn a
+monster or that an encounter is balanced.
+
+`render_whole_building_variants.py --output PATH` renders each available floor
+option (including roofs) at eight pixels per tile from the existing UltiCa and
+mod atlases. A uniform option index is used for each chunk in a sheet for
+comparison; in-game random selection is independent. The renderer omits
+runtime lighting, loot objects, NPCs, vehicles, group encounter resolution,
+visibility, graffiti and fields. It reports missing sprite IDs separately.
+Do not infer a complete new architectural variant from a furniture-only
+weighted option. The offshore vehicle-only Haven has no JSON terrain rows.
+
+This migration preserves existing overmap special definitions and rarity.
+It does not establish new world-generation frequency measurements or a
+condition-based substitution system. Architectural programs are deliberately
+constrained by the existing roofs, vertical shafts, unique fixtures and
+water/vehicle maps; this is not a hand-authored redesign of every exterior.

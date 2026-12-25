@@ -1,0 +1,34 @@
+{
+  "stats": {
+    "row_maps": 4078,
+    "changed_row_maps": 2411,
+    "direct_encounter_records": 12710,
+    "upstairs_alignment_checks": 216,
+    "floor_options": 649,
+    "custom_furniture_used": 200
+  },
+  "blocked_encounters": {
+    "('aquatic_expansion', 'ec_aq_water_edge')": 528,
+    "('aquatic_expansion', 'ec_aq_leviathan')": 4
+  },
+  "multiple_indoor_components": {
+    "last_evacuation": 8,
+    "lost_prototypes": 3
+  },
+  "vertical_transition_cells": {
+    "aquatic_expansion": 120,
+    "better_interiors": 0,
+    "forgotten_places": 0,
+    "last_evacuation": 18,
+    "lost_prototypes": 224,
+    "megastructures": 0,
+    "modern_homes": 12,
+    "renewable_industry": 0,
+    "specialist_survivors": 0,
+    "survivor_camp_plus": 0,
+    "underground_expansion": 72,
+    "urban_diversity": 6,
+    "vehicle_engineering_expanded": 0,
+    "vertical_cataclysm": 1302
+  }
+}

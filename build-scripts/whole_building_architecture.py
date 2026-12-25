@@ -225,7 +225,7 @@ class Planner:
         return True
     def furnish(self,c,role,choice):
         r=ROOM[role]; layout=r['layouts'][choice%4]
-        surface={'bath':'t_linoleum_gray','bed':'t_carpet_wood_green','lounge':'t_carpet_red','dining':'t_floor','island':'t_linoleum_gray','lab':'t_thconc_floor'}.get(r['shape'])
+        surface={'bath':'t_linoleum_gray','bed':'t_carpet_wood_green','lounge':'t_carpet_wood_green','dining':'t_floor','island':'t_linoleum_gray','lab':'t_thconc_floor'}.get(r['shape'])
         if surface in DEFS:
             for p in c:
                 if p not in self.fixed and p not in self.doors and p not in self.corridors:self.T[p]=surface
@@ -277,7 +277,7 @@ class Planner:
                 opts=[p for p in accessible if p not in self.F and any(n not in c for n in neighbors(p)) and all(n not in self.F for n in neighbors(p))]
                 if opts:self.F[min(opts,key=lambda p:(p[1],p[0]))]=f
         center=min(accessible,key=lambda p:abs(p[0]-(x0+x1)/2)+abs(p[1]-(y0+y1)/2)+(8 if p in self.F else 0))
-        if center not in self.F:self.T[center]=r['light']
+        if center not in self.F and r['light']:self.T[center]=r['light']
     def run(self):
         groups=comps(self.area)
         roles=PROGRAMS[self.style].split()
