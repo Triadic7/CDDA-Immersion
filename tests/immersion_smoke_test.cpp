@@ -7,6 +7,13 @@
 #include "cata_catch.h"
 #include "coordinates.h"
 #include "map.h"
+#include "game_inventory.h"
+#include "item_pocket.h"
+#include "map_selector.h"
+#include "pocket_type.h"
+#include "map_helpers.h"
+#include "player_helpers.h"
+#include "player_activity.h"
 #include "mapgen_functions.h"
 #include "mapgendata.h"
 #include "mongroup.h"
@@ -95,4 +102,53 @@ TEST_CASE( "immersion_blacksite_architecture_switch", "[.][immersion_enabled][ar
                    ter_str_id( x == 0 ? "t_stairs_up" : "t_stairs_down" ).id() );
         }
     }
+}
+
+
+// Planning recursive looting must not modify source contents or target a sealed pocket.
+TEST_CASE( "immersion_recursive_loot_preserves_source_and_pocket_restrictions",
+           "[immersion][inventory]" )
+{
+    clear_map();
+    avatar &u = get_avatar();
+    clear_character( u, true );
+    map &here = get_map();
+    const tripoint_bub_ms pos = u.pos_bub();
+    item bag( itype_id( "test_backpack" ) );
+    item inner( itype_id( "test_jug_large_open" ) );
+    item sealed( itype_id( "test_watertight_open_sealed_container_1L" ) );
+    const item rock( itype_id( "test_rock" ) );
+    const item rag( itype_id( "test_rag" ) );
+    REQUIRE( inner.put_in( rock, pocket_type::CONTAINER ).success() );
+    REQUIRE( sealed.put_in( rag, pocket_type::CONTAINER ).success() );
+    REQUIRE( sealed.seal() );
+    REQUIRE( bag.put_in( inner, pocket_type::CONTAINER ).success() );
+    REQUIRE( bag.put_in( sealed, pocket_type::CONTAINER ).success() );
+    item_location root( map_cursor( pos ), &here.add_item( pos, bag ) );
+    const units::mass before = root->weight();
+    const drop_locations planned = game_menus::inv::immersion_loot_contents( root, false );
+    REQUIRE( planned.size() == 1 );
+    CHECK( planned.front().first->typeId() == rock.typeId() );
+    CHECK( planned.front().first.has_parent() );
+    CHECK( planned.front().second == 0 );
+    CHECK( root->weight() == before );
+    CHECK( game_menus::inv::immersion_loot_contents( root, true ).empty() );
+    CHECK( root->weight() == before );
+    // Native pickup activity must actually transfer the selected leaf, not duplicate it.
+    REQUIRE( u.wear_item( item( itype_id( "test_backpack" ) ), false ) );
+    u.pick_up( planned );
+    for( int turns = 0; turns < 100 && !u.activity.is_null(); ++turns ) {
+        u.set_moves( 100 );
+        u.activity.do_turn( u );
+    }
+    REQUIRE( u.activity.is_null() );
+    REQUIRE( root );
+    CHECK( root->weight() == before - rock.weight() );
+    REQUIRE( u.top_items_loc().size() == 1 );
+    const auto carried = u.top_items_loc().front()->all_items_top();
+    REQUIRE( carried.size() == 1 );
+    CHECK( carried.front()->typeId() == rock.typeId() );
+    // The sealed rag remains in the original container after the activity.
+    CHECK( game_menus::inv::immersion_loot_contents( root, false ).empty() );
+    clear_character( u, true );
 }

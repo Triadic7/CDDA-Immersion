@@ -43,6 +43,13 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python build-scripts/validate_benchmark_architecture.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify expanded soundpack and coverage
+        shell: pwsh
+        run: |
+          python .github/scripts/validate_immersion_audio.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python .github/scripts/audit_immersion_audio_coverage.py --check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Identify compatible verified compiled-engine cache
         id: engine-identity
         shell: pwsh

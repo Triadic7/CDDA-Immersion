@@ -1,4 +1,6 @@
 #if defined(TILES)
+#include <imgui/imgui.h>
+#include <cstdint>
 #include "cata_tiles.h"
 
 #include <algorithm>
@@ -2415,6 +2417,45 @@ cata_tiles::find_tile_looks_like_by_string_id( std::string_view id, TILE_CATEGOR
     }
     const T &obj = s_id.obj();
     return find_tile_looks_like( obj.looks_like, category, "", looks_like_jumps_limit - 1 );
+}
+
+// Draw the original atlas rectangle without generating or copying a texture.
+bool texture::draw_inventory_icon( float size ) const
+{
+    int w = 0;
+    int h = 0;
+    if( !sdl_texture_ptr || SDL_QueryTexture( sdl_texture_ptr.get(), nullptr, nullptr, &w, &h ) != 0 ||
+        w <= 0 || h <= 0 || srcrect.w <= 0 || srcrect.h <= 0 ) {
+        return false;
+    }
+    const float scale = size / std::max( srcrect.w, srcrect.h );
+    ImGui::Image( static_cast<ImTextureID>( reinterpret_cast<std::uintptr_t>( sdl_texture_ptr.get() ) ),
+                  ImVec2( srcrect.w * scale, srcrect.h * scale ),
+                  ImVec2( static_cast<float>( srcrect.x ) / w, static_cast<float>( srcrect.y ) / h ),
+                  ImVec2( static_cast<float>( srcrect.x + srcrect.w ) / w,
+                          static_cast<float>( srcrect.y + srcrect.h ) / h ) );
+    return true;
+}
+
+bool cata_tiles::draw_inventory_icon( const item &it, float size ) const
+{
+    if( !tileset_ptr ) {
+        return false;
+    }
+    auto lookup = find_tile_looks_like( it.typeId().str(), TILE_CATEGORY::ITEM,
+                                      it.has_itype_variant() ? it.itype_variant().id : "" );
+    if( !lookup ) {
+        return false;
+    }
+    const auto *sprites = lookup->tile().fg.pick( 0u );
+    if( !sprites || sprites->empty() ) {
+        sprites = lookup->tile().bg.pick( 0u );
+    }
+    if( !sprites || sprites->empty() || sprites->front() < 0 ) {
+        return false;
+    }
+    const texture *sprite = tileset_ptr->get_tile( sprites->front() );
+    return sprite && sprite->draw_inventory_icon( size );
 }
 
 std::optional<tile_lookup_res>

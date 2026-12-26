@@ -2449,6 +2449,10 @@ void options_manager::add_options_graphics()
              to_translation( "Enable colored illumination in orthographic tilesets." ),
              true, COPT_CURSES_HIDE );
 
+        add( "IMM_INVENTORY_UI", page_id, to_translation( "Immersion inventory (preview)" ),
+             to_translation( "Use the new three-panel inventory and pickup interface. Disable to use the original menus." ),
+             false, COPT_CURSES_HIDE );
+
         add( "TILES", page_id, to_translation( "Choose tileset" ),
              to_translation( "Choose the tileset you want to use." ),
              build_tilesets_list(), "UltimateCataclysm", COPT_CURSES_HIDE

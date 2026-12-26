@@ -2536,7 +2536,7 @@ bool game::do_regular_action( action_id &act, avatar &player_character,
             } else {
                 if( act == ACTION_PICKUP_ALL ) {
                     pickup_all();
-                } else {
+                } else if( !game_menus::inv::immersion( true ) ) {
                     pickup();
                 }
             }

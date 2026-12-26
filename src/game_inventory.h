@@ -68,6 +68,8 @@ drop_locations titled_multi_filter_menu( const item_location_filter &filter, Cha
 */
 /*@{*/
 
+bool immersion( bool environment_focus );
+drop_locations immersion_loot_contents( const item_location &root, bool ammo_only );
 void common();
 void common( item_location &loc );
 void compare( const std::optional<tripoint_rel_ms> &offset );

@@ -136,6 +136,7 @@ class texture
                  const SDL_Rect &rect ) : sdl_texture_ptr( std::move( ptr ) ),
             srcrect( rect ) { }
         texture() = default;
+        bool draw_inventory_icon( float size ) const;
 
         /// Returns the width (first) and height (second) of the stored texture.
         std::pair<int, int> dimension() const {
@@ -429,6 +430,8 @@ struct formatted_text {
  */
 using color_block_overlay_container = std::pair<SDL_BlendMode, std::multimap<point, SDL_Color>>;
 
+class item;
+
 class cata_tiles
 {
         friend class cata_tiles_test_helper;
@@ -448,6 +451,9 @@ class cata_tiles
         bool is_valid() {
             return tileset_ptr != nullptr;
         }
+
+        /** Draw an item sprite from the active tileset atlas in an ImGui row. */
+        bool draw_inventory_icon( const item &it, float size ) const;
 
         /** Draw to screen */
         void draw( const point &dest, const tripoint_bub_ms &center, int width, int height,

@@ -2,6 +2,8 @@
 
 #include <imgui/imgui.h>
 #include <algorithm>
+#include <array>
+#include <utility>
 #include <bitset>
 #include <cmath>
 #include <functional>
@@ -42,6 +44,17 @@
 #include "iuse.h"
 #include "iuse_actor.h"
 #include "map.h"
+#include "map_selector.h"
+#include "line.h"
+#include "item_search.h"
+#include "item_category.h"
+#include "uistate.h"
+#include "vehicle.h"
+#include "vehicle_selector.h"
+#ifdef TILES
+#include "cata_tiles.h"
+#include "sdltiles.h"
+#endif
 #include "mapdata.h"
 #include "messages.h"
 #include "npc.h"
@@ -250,8 +263,601 @@ static drop_locations inv_internal_multi( Character &u, const inventory_selector
     return inv_s.execute();
 }
 
+// Immersion uses real item locations and delegates all mutations to the native activities.
+// The tree is a view only: it never owns or copies game items.
+namespace
+{
+struct immersion_row {
+    item_location loc;
+    int parent = -1;
+    int panel = 0;
+    int depth = 0;
+    bool pocket = false;
+    std::string label;
+    bool open = false;
+};
+
+bool immersion_accessible( const item_location &loc )
+{
+    if( !loc ) {
+        return false;
+    }
+    for( item_location current = loc; current.has_parent(); current = current.parent_item() ) {
+        if( (!current.parent_pocket() || current.parent_pocket()->sealed() || current.parent_pocket()->is_forbidden()) ||
+            current.parent_item()->has_flag( flag_id( "NO_UNLOAD" ) ) ||
+            current->has_flag( flag_id( "IRREMOVABLE" ) ) ) {
+            return false;
+        }
+    }
+    return !loc->made_of_from_type( phase_id::LIQUID ) &&
+           !loc->made_of_from_type( phase_id::GAS );
+}
+} // namespace
+
+// Collect disjoint, accessible leaves. Containers are deliberately not taken along with contents.
+drop_locations game_menus::inv::immersion_loot_contents( const item_location &root, bool ammo_only )
+{
+    drop_locations result;
+    std::function<void( item_location, bool )> visit =
+    [&]( item_location loc, bool in_magazine ) {
+        if( !immersion_accessible( loc ) || loc->has_flag( flag_id( "NO_UNLOAD" ) ) ) {
+            return;
+        }
+        bool has_pockets = false;
+        for( item_pocket *p : loc->get_all_standard_pockets() ) {
+            has_pockets = true;
+            if( p->sealed() || p->is_forbidden() ) {
+                continue;
+            }
+            for( item *child : p->all_items_top() ) {
+                visit( item_location( loc, child ), in_magazine || p->is_type( pocket_type::MAGAZINE ) );
+            }
+        }
+        if( loc != root && !has_pockets && ( !ammo_only || ( in_magazine && loc->is_ammo() ) ) ) {
+            result.emplace_back( loc, 0 );
+        }
+    };
+    visit( root, false );
+    return result;
+}
+
+namespace
+{
+class immersion_inventory_window : public cataimgui::window
+{
+    avatar &u;
+    input_context ctxt{ "INVENTORY" };
+    std::vector<immersion_row> rows;
+    std::array<std::vector<int>, 3> visible;
+    std::array<int, 3> cursor{ -1, -1, -1 };
+    std::array<std::array<char, 128>, 3> filters{};
+    int active;
+    std::set<int> marked;
+    int drag_source = -1;
+    int drag_target = -1;
+    int drag_panel = -1;
+    bool focus_filter = false;
+    bool scroll_selection = false;
+    bool rebuild = false;
+    std::string command;
+
+    int add_item( const item_location &loc, int panel, int parent, int depth,
+                  bool add_children = true )
+    {
+        const int index = rows.size();
+        rows.push_back( { loc, parent, panel, depth, false, "", false } );
+        if( add_children ) {
+            add_pockets( loc, panel, index, depth + 1 );
+        }
+        return index;
+    }
+
+    void add_pockets( item_location loc, int panel, int parent, int depth )
+    {
+        int number = 0;
+        for( item_pocket *p : loc->get_all_standard_pockets() ) {
+            ++number;
+            const int index = rows.size();
+            std::string description = p->get_description().translated();
+            if( description.empty() ) {
+                description = _( "Pocket" );
+            }
+            std::string title = string_format( "%s %d (%d)", description, number,
+                                               static_cast<int>( p->all_items_top().size() ) );
+            if( p->sealed() ) {
+                title += _( " [sealed]" );
+            }
+            rows.push_back( { loc, parent, panel, depth, true, title, depth == 0 } );
+            if( !p->sealed() && !p->is_forbidden() ) {
+                for( item *child : p->all_items_top() ) {
+                    add_item( item_location( loc, child ), panel, index, depth + 1 );
+                }
+            }
+        }
+    }
+
+    void populate()
+    {
+        rows.clear();
+        marked.clear();
+        cursor = { -1, -1, -1 };
+        auto add_gear = [&]( const item_location &loc ) {
+            if( loc ) {
+                add_item( loc, 1, -1, 0, false );
+                const int header = rows.size();
+                rows.push_back( { loc, -1, 0, 0, true, loc->display_name(), true } );
+                add_pockets( loc, 0, header, 1 );
+            }
+        };
+        add_gear( u.get_wielded_item() );
+        for( const item_location &loc : u.top_items_loc() ) {
+            if( loc != u.get_wielded_item() ) {
+                add_gear( loc );
+            }
+        }
+        map &here = get_map();
+        for( const tripoint_bub_ms &pos : closest_points_first( u.pos_bub(),
+                uistate.immersion_inventory_nearby ? 1 : 0 ) ) {
+            if( pos != u.pos_bub() &&
+                !here.clear_path( u.pos_bub(), pos, rl_dist( u.pos_bub(), pos ), 1, 100 ) ) {
+                continue;
+            }
+            if( here.accessible_items( pos ) ) {
+                for( item &it : here.i_at( pos ) ) {
+                    add_item( item_location( map_cursor( pos ), &it ), 2, -1, 0 );
+                }
+            }
+            const std::optional<vpart_reference> cargo = here.veh_at( pos ).cargo();
+            if( cargo ) {
+                const vehicle_cursor vc( cargo->vehicle(), cargo->part_index() );
+                for( item &it : cargo->items() ) {
+                    add_item( item_location( vc, &it ), 2, -1, 0 );
+                }
+            }
+        }
+    }
+
+    std::string name( int i ) const
+    {
+        const auto &r = rows[i];
+        return r.pocket ? r.label : r.loc->display_name();
+    }
+
+    void select( int panel, int i )
+    {
+        active = panel;
+        cursor[panel] = i;
+    }
+
+    void target( int panel, int i )
+    {
+        if( ImGui::BeginDragDropTarget() ) {
+            if( const ImGuiPayload *p = ImGui::AcceptDragDropPayload( "IMM_ITEM" ) ) {
+                if( p->DataSize == sizeof( int ) ) {
+                    drag_source = *static_cast<const int *>( p->Data );
+                    drag_target = i;
+                    drag_panel = panel;
+                    command = "DRAG";
+                }
+            }
+            ImGui::EndDragDropTarget();
+        }
+    }
+
+    void draw_panel( int panel )
+    {
+        ImGui::PushID( panel );
+        if( focus_filter && active == panel ) {
+            ImGui::SetKeyboardFocusHere();
+            focus_filter = false;
+        }
+        ImGui::SetNextItemWidth( -1 );
+        ImGui::InputText( "##filter", filters[panel].data(), filters[panel].size() );
+        if( ImGui::IsItemActive() ) {
+            active = panel;
+        }
+        const char *sorts[] = { _( "Original order" ), _( "Name" ), _( "Category" ) };
+        ImGui::SetNextItemWidth( -1 );
+        ImGui::Combo( "##sort", &uistate.immersion_inventory_sort[panel], sorts, 3 );
+        if( panel == 0 ) {
+            const char *views[] = { _( "Pockets" ), _( "Categories" ), _( "Flat" ) };
+            ImGui::SetNextItemWidth( -1 );
+            ImGui::Combo( "##view", &uistate.immersion_inventory_view, views, 3 );
+        } else if( panel == 2 ) {
+            if( ImGui::Checkbox( _( "All reachable adjacent tiles" ),
+                                 &uistate.immersion_inventory_nearby ) ) {
+                rebuild = true;
+            }
+        }
+        const bool flat = panel == 0 && uistate.immersion_inventory_view != 0;
+        const std::string filter = filters[panel].data();
+        const auto matches = item_filter_from_string( filter );
+        auto &list = visible[panel];
+        list.clear();
+        for( int i = 0; i < static_cast<int>( rows.size() ); ++i ) {
+            const auto &r = rows[i];
+            if( r.panel != panel || ( flat && r.pocket ) || !r.loc ) {
+                continue;
+            }
+            if( !filter.empty() && ( r.pocket || !matches( *r.loc ) ) ) {
+                continue;
+            }
+            bool show = true;
+            if( !flat && filter.empty() ) {
+                for( int p = r.parent; p >= 0; p = rows[p].parent ) {
+                    if( !rows[p].open ) {
+                        show = false;
+                        break;
+                    }
+                }
+            }
+            if( show ) {
+                list.push_back( i );
+            }
+        }
+        const int sort = uistate.immersion_inventory_sort[panel];
+        if( sort != 0 || ( flat && uistate.immersion_inventory_view == 1 ) ) {
+            auto less = [&]( int a, int b ) {
+                    if( sort == 2 || ( flat && uistate.immersion_inventory_view == 1 ) ) {
+                        const auto ca = rows[a].loc->get_category_shallow().name_header();
+                        const auto cb = rows[b].loc->get_category_shallow().name_header();
+                        if( ca != cb ) {
+                            return ca < cb;
+                        }
+                    }
+                    return remove_color_tags( name( a ) ) < remove_color_tags( name( b ) );
+            };
+            if( flat || panel == 1 || !filter.empty() ) {
+                std::stable_sort( list.begin(), list.end(), less );
+            } else {
+                std::map<int, std::vector<int>> siblings;
+                for( int i : list ) {
+                    siblings[rows[i].parent].push_back( i );
+                }
+                list.clear();
+                std::function<void( int )> append = [&]( int parent ) {
+                    auto &group = siblings[parent];
+                    std::stable_sort( group.begin(), group.end(), less );
+                    for( int i : group ) {
+                        list.push_back( i );
+                        append( i );
+                    }
+                };
+                append( -1 );
+            }
+        }
+        if( std::find( list.begin(), list.end(), cursor[panel] ) == list.end() ) {
+            cursor[panel] = list.empty() ? -1 : list.front();
+        }
+        if( ImGui::BeginChild( "items", ImVec2( 0, std::max( 50.f, ImGui::GetContentRegionAvail().y - ImGui::GetFrameHeightWithSpacing() * ( uistate.immersion_inventory_details ? 6 : 4 ) ) ), ImGuiChildFlags_Borders ) ) {
+            std::string category;
+            for( int i : list ) {
+                auto &r = rows[i];
+                if( flat && uistate.immersion_inventory_view == 1 ) {
+                    const std::string cat = r.loc->get_category_shallow().name_header();
+                    if( cat != category ) {
+                        ImGui::TextUnformatted( cat.c_str() );
+                        category = cat;
+                    }
+                }
+                ImGui::PushID( i );
+                const bool expandable = i + 1 < static_cast<int>( rows.size() ) &&
+                                        rows[i + 1].parent == i;
+                if( !flat && filter.empty() ) {
+                    ImGui::Indent( r.depth * ImGui::GetFontSize() );
+                    if( expandable ) {
+                        if( ImGui::SmallButton( r.open ? "-" : "+" ) ) {
+                            r.open = !r.open;
+                        }
+                        ImGui::SameLine();
+                    }
+                }
+                if( panel == 2 && !r.pocket ) {
+                    bool checked = marked.count( i ) != 0;
+                    if( ImGui::Checkbox( "##mark", &checked ) ) {
+                        if( checked ) {
+                            marked.insert( i );
+                        } else {
+                            marked.erase( i );
+                        }
+                        select( panel, i );
+                    }
+                    ImGui::SameLine();
+                }
+                const ImVec2 start = ImGui::GetCursorScreenPos();
+                const float row_height = ImGui::GetTextLineHeightWithSpacing();
+                if( ImGui::Selectable( "##item", active == panel && cursor[panel] == i,
+                                      ImGuiSelectableFlags_AllowDoubleClick, ImVec2( 0, row_height ) ) ) {
+                    select( panel, i );
+                    if( ImGui::IsMouseDoubleClicked( 0 ) ) {
+                        if( expandable ) {
+                            r.open = !r.open;
+                        } else if( !r.pocket ) {
+                            command = panel == 2 ? "TAKE" : "CONFIRM";
+                        }
+                    }
+                }
+                if( scroll_selection && panel == active && cursor[panel] == i ) {
+                    ImGui::SetScrollHereY();
+                    scroll_selection = false;
+                }
+                if( !r.pocket && ImGui::BeginDragDropSource() ) {
+                    ImGui::SetDragDropPayload( "IMM_ITEM", &i, sizeof( i ) );
+                    ImGui::TextUnformatted( remove_color_tags( name( i ) ).c_str() );
+                    ImGui::EndDragDropSource();
+                }
+                target( panel, i );
+                const ImVec2 end = ImGui::GetCursorScreenPos();
+                ImGui::SetCursorScreenPos( start );
+                cataimgui::draw_colored_text( name( i ), r.pocket ? c_light_gray : r.loc->color_in_inventory( &u ) );
+#ifdef TILES
+                if( !r.pocket && closetilecontext && closetilecontext->is_valid() ) {
+                    ImGui::SameLine();
+                    closetilecontext->draw_inventory_icon( *r.loc, row_height );
+                }
+#endif
+                ImGui::SetCursorScreenPos( end );
+                if( !flat && filter.empty() ) {
+                    ImGui::Unindent( r.depth * ImGui::GetFontSize() );
+                }
+                ImGui::PopID();
+            }
+        }
+        ImGui::EndChild();
+        target( panel, -1 );
+        ImGui::PopID();
+    }
+
+    void draw_controls() override
+    {
+        cataimgui::PushMonoFont();
+        ImGui::PushStyleColor( ImGuiCol_ChildBg, ImVec4( 0, 0, 0, 1 ) );
+        const float footer = ImGui::GetFrameHeightWithSpacing() * ( uistate.immersion_inventory_details ? 5 : 3 );
+        if( ImGui::BeginTable( "ImmersionInventoryPanels", 3, ImGuiTableFlags_Resizable |
+                              ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_SizingStretchSame,
+                              ImVec2( 0, std::max( 100.f, ImGui::GetContentRegionAvail().y - footer ) ) ) ) {
+            ImGui::TableSetupColumn( _( "Inventory" ) );
+            ImGui::TableSetupColumn( _( "Worn / wielded" ) );
+            ImGui::TableSetupColumn( _( "Environment" ) );
+            ImGui::TableHeadersRow();
+            ImGui::TableNextRow();
+            for( int p = 0; p < 3; ++p ) {
+                ImGui::TableSetColumnIndex( p );
+                draw_panel( p );
+            }
+            ImGui::EndTable();
+        }
+        const int i = cursor[active];
+        const bool item = i >= 0 && !rows[i].pocket && rows[i].loc;
+        if( item ) {
+            if( active == 2 ) {
+                action_button( "TAKE", marked.empty() ? _( "Take" ) : string_format( _( "Take marked (%d)" ), static_cast<int>( marked.size() ) ) );
+                ImGui::SameLine();
+                action_button( "CONTENTS", _( "Take contents" ) );
+                ImGui::SameLine();
+                action_button( "MAGAZINES", _( "Take magazine ammo" ) );
+            } else {
+                action_button( "DROP", ctxt.get_button_text( "DROP" ) );
+                ImGui::SameLine();
+                action_button( "UNLOAD", ctxt.get_button_text( "UNLOAD" ) );
+            }
+            ImGui::SameLine();
+            action_button( "WIELD", ctxt.get_button_text( "WIELD" ) );
+            ImGui::SameLine();
+            action_button( "WEAR", ctxt.get_button_text( "WEAR" ) );
+            ImGui::SameLine();
+            action_button( "CONFIRM", _( "Item actions" ) );
+        }
+        ImGui::Checkbox( _( "Details" ), &uistate.immersion_inventory_details );
+        ImGui::SameLine();
+        action_button( "VANILLA", _( "Vanilla menu" ) );
+        ImGui::SameLine();
+        action_button( "QUIT", ctxt.get_button_text( "QUIT" ) );
+        if( uistate.immersion_inventory_details && item ) {
+            cataimgui::draw_colored_text( rows[i].loc->display_name(), rows[i].loc->color_in_inventory( &u ) );
+            ImGui::TextUnformatted( string_format( _( "Weight: %.2f %s   Volume: %s" ),
+                                    convert_weight( rows[i].loc->weight() ), weight_units(),
+                                    format_volume( rows[i].loc->volume() ) ).c_str() );
+        }
+        ImGui::PopStyleColor();
+        ImGui::PopFont();
+    }
+
+    cataimgui::bounds get_bounds() override
+    {
+        return { 0.f, 0.f, ImGui::GetMainViewport()->Size.x, ImGui::GetMainViewport()->Size.y };
+    }
+
+    public:
+        explicit immersion_inventory_window( avatar &who, bool environment ) :
+            window( "Immersion Inventory", ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoMove |
+                    ImGuiWindowFlags_NoResize ), u( who ), active( environment ? 2 : 0 ) {
+            uistate.immersion_inventory_filters.resize( 3 );
+            uistate.immersion_inventory_sort.resize( 3 );
+            for( int p = 0; p < 3; ++p ) {
+                const std::string &f = uistate.immersion_inventory_filters[p];
+                std::copy_n( f.begin(), std::min( f.size(), filters[p].size() - 1 ), filters[p].begin() );
+                uistate.immersion_inventory_sort[p] = std::clamp( uistate.immersion_inventory_sort[p], 0, 2 );
+            }
+            uistate.immersion_inventory_view = std::clamp( uistate.immersion_inventory_view, 0, 2 );
+            for( const char *a : { "UP", "DOWN", "LEFT", "RIGHT", "NEXT_TAB", "PREV_TAB", "CONFIRM",
+                                   "QUIT", "HELP_KEYBINDINGS", "WIELD", "WEAR", "UNLOAD", "DROP",
+                                   "SHOW_HIDE_CONTENTS", "VIEW_CATEGORY_MODE", "INVENTORY_FILTER", "SELECT",
+                                   "MOUSE_MOVE" } ) {
+                ctxt.register_action( a );
+            }
+            ctxt.set_timeout( 50 );
+            populate();
+        }
+        ~immersion_inventory_window() override {
+            for( int p = 0; p < 3; ++p ) {
+                uistate.immersion_inventory_filters[p] = filters[p].data();
+            }
+        }
+
+        // Return a deferred operation; execute only after the window has been destroyed.
+        std::function<bool()> run() {
+            while( get_is_open() ) {
+                ui_manager::redraw();
+                const std::string a = !command.empty() ? std::exchange( command, "" ) :
+                                      has_button_action() ? get_button_action() : ctxt.handle_input();
+                if( rebuild ) {
+                    rebuild = false;
+                    populate();
+                }
+                if( a == "VANILLA" ) {
+                    return [] { return false; };
+                }
+                if( a == "QUIT" ) {
+                    break;
+                }
+                if( ImGui::GetIO().WantTextInput && !has_button_action() &&
+                    a != "DRAG" && a != "TAKE" && a != "CONTENTS" && a != "MAGAZINES" ) {
+                    continue;
+                }
+                if( a == "LEFT" || a == "PREV_TAB" ) {
+                    active = ( active + 2 ) % 3;
+                } else if( a == "RIGHT" || a == "NEXT_TAB" ) {
+                    active = ( active + 1 ) % 3;
+                } else if( a == "UP" || a == "DOWN" ) {
+                    const auto &v = visible[active];
+                    auto pos = std::find( v.begin(), v.end(), cursor[active] );
+                    if( pos != v.end() ) {
+                        if( a == "UP" && pos != v.begin() ) {
+                            --pos;
+                        } else if( a == "DOWN" && pos + 1 != v.end() ) {
+                            ++pos;
+                        }
+                        cursor[active] = *pos;
+                        scroll_selection = true;
+                    }
+                } else if( a == "INVENTORY_FILTER" ) {
+                    focus_filter = true;
+                } else if( a == "VIEW_CATEGORY_MODE" ) {
+                    uistate.immersion_inventory_view = ( uistate.immersion_inventory_view + 1 ) % 3;
+                } else if( a == "DRAG" && drag_source >= 0 && drag_source < static_cast<int>( rows.size() ) ) {
+                    const item_location src = rows[drag_source].loc;
+                    const int from = rows[drag_source].panel;
+                    const int to = drag_panel;
+                    const item_location dst = drag_target >= 0 ? rows[drag_target].loc : item_location();
+                    const bool pocket_target = drag_target >= 0 && rows[drag_target].pocket;
+                    return [src, dst, from, to, pocket_target]() mutable {
+                        avatar &who = get_avatar();
+                        if( !immersion_accessible( src ) ) {
+                            return true;
+                        }
+                        if( from == 2 && to == 0 ) {
+                            who.pick_up( { { src, 0 } } );
+                        } else if( from != 2 && to == 2 ) {
+                            who.drop( src, who.pos_bub() );
+                        } else if( to == 1 && from != 1 ) {
+                            who.wear( src );
+                        } else if( from == 0 && to == 0 && dst && src != dst && !pocket_target &&
+                                   !dst->get_all_standard_pockets().empty() && immersion_accessible( dst ) ) {
+                            for( item_location p = dst; p; p = p.has_parent() ? p.parent_item() : item_location() ) {
+                                if( p == src ) {
+                                    return true;
+                                }
+                            }
+                            who.assign_activity( insert_item_activity_actor( dst, { { src, src->count() } }, false, false ) );
+                        } else {
+                            add_msg( _( "Use the native pocket menu to target a specific pocket." ) );
+                        }
+                        return true;
+                    };
+                } else if( cursor[active] >= 0 ) {
+                    auto &r = rows[cursor[active]];
+                    if( a == "SHOW_HIDE_CONTENTS" || ( a == "CONFIRM" && r.pocket ) ) {
+                        r.open = !r.open;
+                    } else if( !r.pocket && r.loc &&
+                               ( a == "TAKE" || a == "CONTENTS" || a == "MAGAZINES" ||
+                                 a == "WIELD" || a == "WEAR" || a == "DROP" || a == "UNLOAD" || a == "CONFIRM" ) ) {
+                        const int panel = active;
+                        item_location loc = r.loc;
+                        std::vector<item_location> roots;
+                        if( panel == 2 && !marked.empty() &&
+                            ( a == "TAKE" || a == "CONTENTS" || a == "MAGAZINES" ) ) {
+                            for( int mark : marked ) {
+                                if( mark >= 0 && mark < static_cast<int>( rows.size() ) &&
+                                    immersion_accessible( rows[mark].loc ) ) {
+                                    roots.push_back( rows[mark].loc );
+                                }
+                            }
+                        } else {
+                            roots.push_back( loc );
+                        }
+                        return [a, panel, loc, roots]() mutable {
+                            avatar &who = get_avatar();
+                            if( !immersion_accessible( loc ) ) {
+                                add_msg( _( "That item is not directly accessible." ) );
+                                return true;
+                            }
+                            if( panel == 2 && ( a == "TAKE" || a == "CONFIRM" ||
+                                                a == "CONTENTS" || a == "MAGAZINES" ) ) {
+                                drop_locations items;
+                                for( const item_location &root : roots ) {
+                                    bool covered = false;
+                                    for( item_location p = root; p.has_parent(); ) {
+                                        p = p.parent_item();
+                                        if( std::find( roots.begin(), roots.end(), p ) != roots.end() ) {
+                                            covered = true;
+                                            break;
+                                        }
+                                    }
+                                    if( covered || !immersion_accessible( root ) ) {
+                                        continue;
+                                    }
+                                    if( a == "TAKE" || a == "CONFIRM" ) {
+                                        items.emplace_back( root, 0 );
+                                    } else {
+                                        drop_locations leaves = game_menus::inv::immersion_loot_contents( root, a == "MAGAZINES" );
+                                        items.splice( items.end(), leaves );
+                                    }
+                                }
+                                if( !items.empty() ) {
+                                    who.pick_up( items );
+                                } else {
+                                    add_msg( _( "There are no accessible matching contents." ) );
+                                }
+                            } else if( a == "WIELD" ) {
+                                who.wield( loc );
+                            } else if( a == "WEAR" ) {
+                                who.wear( loc );
+                            } else if( a == "DROP" && panel != 2 ) {
+                                who.drop( loc, who.pos_bub() );
+                            } else if( a == "UNLOAD" && panel != 2 ) {
+                                who.unload( loc );
+                            } else if( a == "CONFIRM" && panel != 2 ) {
+                                g->inventory_item_menu( loc );
+                            }
+                            return true;
+                        };
+                    }
+                }
+            }
+            return [] { return true; };
+        }
+};
+} // namespace
+
+bool game_menus::inv::immersion( bool environment_focus )
+{
+    if( !get_option<bool>( "IMM_INVENTORY_UI" ) ) {
+        return false;
+    }
+    std::function<bool()> action;
+    {
+        immersion_inventory_window window( get_avatar(), environment_focus );
+        action = window.run();
+    }
+    return action();
+}
+
 void game_menus::inv::common()
 {
+    if( immersion( false ) ) {
+        return;
+    }
     avatar &you = get_avatar();
     // Return to inventory menu on those inputs
     static const std::set<int> loop_options = { { '\0', '=', 'f', '<', '>'}};
