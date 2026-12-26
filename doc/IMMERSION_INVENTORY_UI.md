@@ -1,4 +1,4 @@
-# Immersion inventory 1.1 — opt-in preview
+# Immersion inventory 1.2 — opt-in preview
 
 Enable **Immersion inventory (preview)** in the tileset options. Keyboard inventory
 and pickup open the new three-panel inventory. Mouse-targeted pickup, pickup-all,
@@ -46,7 +46,7 @@ size menu remembers width and height; the three columns are independently resiza
   original item locations survive. Width, height, sort, filters and details persist
   through UI state. The latest native game message is visible in the footer.
 - Native colored item names/condition markers and actual active tileset sprites are
-  rendered in the right-hand slot of each item row, including nested contents.
+  rendered in the left-hand slot of each item row, including nested contents.
   Missing atlas entries stay blank, rather than substituting unrelated icons.
 
 ## Validation and limitations
@@ -61,3 +61,16 @@ quantity selector rather than expandable individual subrows; per-window size is
 set via sliders. Pocket-specific drop acceptance is checked by the activity, not
 guaranteed by the drag preview. Advanced pocket rules can still use the vanilla
 menu. No engine-side simulation guarantee is made based solely on syntax checks.
+
+## Inventory 1.2 and shared presentation
+
+- Category colors are loaded from `data/raw/immersion_ui_palette.json`; unknown
+  categories use native colors. Disable category coloring in tileset options.
+- Dotted tree branches, short indented pocket names, weight and volume columns
+  when there is enough width, and coverage pictograms with native coverage,
+  encumbrance and layer tooltips.
+- During a drag, green denotes all whole selected items fit the pocket preview,
+  yellow denotes some fit and gray denotes none fit. Hover for projected free
+  weight/volume. Preview is intentionally conservative for partial charge
+  stacks; the actual transfer continues through native insertion checks.
+- F8 is a configurable vanilla fallback in inventory and crafting.

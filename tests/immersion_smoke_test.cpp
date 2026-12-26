@@ -9,6 +9,7 @@
 #include "coordinates.h"
 #include "map.h"
 #include "game_inventory.h"
+#include "immersion_ui.h"
 #include "item_pocket.h"
 #include "map_selector.h"
 #include "pocket_type.h"
@@ -255,4 +256,15 @@ TEST_CASE( "immersion_bulk_magazines_conserve_ammunition", "[immersion][inventor
     }
     CHECK( rounds == 24 );
     clear_character( u, true );
+}
+
+// Coverage symbols are based on real armor coverage rather than the item name.
+TEST_CASE( "immersion_ui_coverage_uses_bodyparts", "[immersion][inventory][ui]" )
+{
+    const item pants( itype_id( "test_pants_fur" ) );
+    const item gloves( itype_id( "test_boxing_gloves" ) );
+    const item rock( itype_id( "test_rock" ) );
+    CHECK( immersion_ui::coverage_codes( pants ) == "L" );
+    CHECK( immersion_ui::coverage_codes( gloves ) == "G" );
+    CHECK( immersion_ui::coverage_codes( rock ).empty() );
 }
