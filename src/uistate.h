@@ -130,6 +130,8 @@ class uistatedata
         int immersion_inventory_view = 0;
         bool immersion_inventory_nearby = true;
         bool immersion_inventory_details = false;
+        int immersion_inventory_width = 90;
+        int immersion_inventory_height = 85;
         bool unload_auto_contain = true;
         std::optional<bool> hide_entries_override = std::nullopt;
 

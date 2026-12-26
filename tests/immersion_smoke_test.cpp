@@ -2,6 +2,7 @@
 #include <string>
 
 #include "avatar.h"
+#include "activity_actor_definitions.h"
 #include "calendar.h"
 #include "cata_variant.h"
 #include "cata_catch.h"
@@ -150,5 +151,108 @@ TEST_CASE( "immersion_recursive_loot_preserves_source_and_pocket_restrictions",
     CHECK( carried.front()->typeId() == rock.typeId() );
     // The sealed rag remains in the original container after the activity.
     CHECK( game_menus::inv::immersion_loot_contents( root, false ).empty() );
+    clear_character( u, true );
+}
+
+namespace
+{
+void finish_immersion_activity( avatar &u )
+{
+    for( int turns = 0; turns < 1000 && !u.activity.is_null(); ++turns ) {
+        u.set_moves( 100 );
+        u.activity.do_turn( u );
+    }
+    REQUIRE( u.activity.is_null() );
+}
+} // namespace
+
+TEST_CASE( "immersion_exact_pocket_transfer_is_conservative", "[immersion][inventory]" )
+{
+    clear_map();
+    avatar &u = get_avatar();
+    clear_character( u, true );
+    map &here = get_map();
+    const tripoint_bub_ms pos = u.pos_bub();
+    // This existing test item has two separate 250 ml storage pockets.
+    u.set_wielded_item( item( itype_id( "test_watertight_open_sealed_multipocket_container_2x250ml" ) ) );
+    item_location dest = u.get_wielded_item();
+    REQUIRE( dest );
+    REQUIRE( dest->get_all_standard_pockets().size() == 2 );
+    const item rock( itype_id( "test_rock" ) );
+    const item rag( itype_id( "test_rag" ) );
+    item_location first( map_cursor( pos ), &here.add_item( pos, rock ) );
+    item_location second( map_cursor( pos ), &here.add_item( pos, rag ) );
+    REQUIRE( dest->get_all_standard_pockets()[1]->can_contain( rock ).success() );
+    // Both items are selected but only the rock can fit. The rag must remain on the ground.
+    u.assign_activity( insert_item_activity_actor( dest, { { first, first->count() }, { second, second->count() } },
+                       false, false, 1 ) );
+    finish_immersion_activity( u );
+    REQUIRE( dest );
+    CHECK( dest->get_all_standard_pockets()[0]->all_items_top().empty() );
+    REQUIRE( dest->get_all_standard_pockets()[1]->all_items_top().size() == 1 );
+    CHECK( dest->get_all_standard_pockets()[1]->all_items_top().front()->typeId() == rock.typeId() );
+    REQUIRE( second );
+    CHECK( second->typeId() == rag.typeId() );
+    CHECK_FALSE( first );
+    // Move the rock from the second pocket into the first, using the actual nested item location.
+    item_location nested( dest, dest->get_all_standard_pockets()[1]->all_items_top().front() );
+    u.assign_activity( insert_item_activity_actor( dest, { { nested, nested->count() } }, false, false, 0 ) );
+    finish_immersion_activity( u );
+    REQUIRE( dest );
+    CHECK( dest->get_all_standard_pockets()[1]->all_items_top().empty() );
+    REQUIRE( dest->get_all_standard_pockets()[0]->all_items_top().size() == 1 );
+    CHECK( dest->get_all_standard_pockets()[0]->all_items_top().front()->typeId() == rock.typeId() );
+    // Disabled pocket, cancellation, and same-pocket drops must leave contents untouched.
+    dest->get_all_standard_pockets()[1]->settings.set_disabled( true );
+    u.assign_activity( insert_item_activity_actor( dest, { { second, second->count() } }, false, false, 1 ) );
+    finish_immersion_activity( u );
+    CHECK( second );
+    CHECK( dest->get_all_standard_pockets()[1]->all_items_top().empty() );
+    dest->get_all_standard_pockets()[1]->settings.set_disabled( false );
+    u.assign_activity( insert_item_activity_actor( dest, { { second, second->count() } }, false, false, 1 ) );
+    u.cancel_activity();
+    CHECK( second );
+    CHECK( dest->get_all_standard_pockets()[1]->all_items_top().empty() );
+    clear_character( u, true );
+}
+
+TEST_CASE( "immersion_bulk_magazines_conserve_ammunition", "[immersion][inventory]" )
+{
+    clear_map();
+    avatar &u = get_avatar();
+    clear_character( u, true );
+    item pack( itype_id( "test_backpack" ) );
+    const itype_id ammo( "test_9mm_ammo" );
+    item short_mag( itype_id( "test_glockmag" ) );
+    item long_mag( itype_id( "test_glockbigmag" ) );
+    short_mag.ammo_set( ammo, 8 );
+    long_mag.ammo_set( ammo, 16 );
+    REQUIRE( pack.put_in( short_mag, pocket_type::CONTAINER ).success() );
+    REQUIRE( pack.put_in( long_mag, pocket_type::CONTAINER ).success() );
+    REQUIRE( u.wear_item( pack, false ) );
+    item_location worn = u.top_items_loc().front();
+    std::vector<item_location> magazines;
+    for( item *child : worn->all_items_top() ) {
+        magazines.emplace_back( worn, child );
+    }
+    REQUIRE( magazines.size() == 2 );
+    unload_activity_actor::start_magazine_batch( u, magazines );
+    finish_immersion_activity( u );
+    int rounds = 0;
+    for( const item_location &mag : magazines ) {
+        REQUIRE( mag );
+        CHECK( mag->ammo_remaining() == 0 );
+    }
+    for( item_location loc : u.all_items_loc() ) {
+        if( loc && loc->typeId() == ammo ) {
+            rounds += loc->charges;
+        }
+    }
+    for( const item &ground : get_map().i_at( u.pos_bub() ) ) {
+        if( ground.typeId() == ammo ) {
+            rounds += ground.charges;
+        }
+    }
+    CHECK( rounds == 24 );
     clear_character( u, true );
 }

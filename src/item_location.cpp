@@ -950,7 +950,7 @@ bool item_location::is_efile() const
     return parent_item() && parent_item()->is_estorage();
 }
 
-ret_val<void> item_location::parents_can_contain_recursive( item *it ) const
+ret_val<void> item_location::parents_can_contain_recursive( item *it, const item_pocket *destination ) const
 {
     item_pocket *parent_pocket;
     units::mass it_weight = it->weight();
@@ -959,7 +959,7 @@ ret_val<void> item_location::parents_can_contain_recursive( item *it ) const
     item_location current_location = *this;
     //item_location class cannot return current pocket so use first pocket for innermost container
     //Only used for weight and volume multipliers
-    const item_pocket *current_pocket = get_item()->get_all_standard_pockets().front();
+    const item_pocket *current_pocket = destination ? destination : get_item()->get_all_standard_pockets().front();
     const pocket_data *current_pocket_data = current_pocket->get_pocket_data();
 
     //Repeat until top-most container reached

@@ -365,6 +365,8 @@ void uistatedata::serialize( JsonOut &json ) const
     json.member( "immersion_inventory_view", immersion_inventory_view );
     json.member( "immersion_inventory_nearby", immersion_inventory_nearby );
     json.member( "immersion_inventory_details", immersion_inventory_details );
+    json.member( "immersion_inventory_width", immersion_inventory_width );
+    json.member( "immersion_inventory_height", immersion_inventory_height );
 
 
     /**** if you want to save whatever so it's whatever when the game is started next, declare here and.... ****/
@@ -457,6 +459,8 @@ void uistatedata::deserialize( const JsonObject &jo )
     jo.read( "immersion_inventory_view", immersion_inventory_view );
     jo.read( "immersion_inventory_nearby", immersion_inventory_nearby );
     jo.read( "immersion_inventory_details", immersion_inventory_details );
+    jo.read( "immersion_inventory_width", immersion_inventory_width );
+    jo.read( "immersion_inventory_height", immersion_inventory_height );
 
     // the rest
     jo.read( "ags_pay_gas_selected_pump", ags_pay_gas_selected_pump );

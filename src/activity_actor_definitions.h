@@ -1116,9 +1116,12 @@ class unload_activity_actor : public activity_actor
     private:
         int moves_total;
         item_location target;
+        std::vector<item_location> remaining_magazines;
+        bool magazine_batch = false;
     public:
         unload_activity_actor( int moves_total, const item_location &target ) :
             moves_total( moves_total ), target( target ) {}
+        static void start_magazine_batch( Character &who, std::vector<item_location> targets );
         const activity_id &get_type() const override {
             static const activity_id ACT_UNLOAD( "ACT_UNLOAD" );
             return ACT_UNLOAD;
@@ -1126,7 +1129,8 @@ class unload_activity_actor : public activity_actor
 
         bool can_resume_with_internal( const activity_actor &other, const Character & ) const override {
             const unload_activity_actor &act = static_cast<const unload_activity_actor &>( other );
-            return target == act.target;
+            return target == act.target && magazine_batch == act.magazine_batch &&
+                   remaining_magazines == act.remaining_magazines;
         }
 
         void start( player_activity &act, Character & ) override;
@@ -1577,15 +1581,18 @@ class insert_item_activity_actor : public activity_actor
         bool reopen_menu;
         // allow put charge items into holster's nested  pocket
         bool allow_fill_count_by_charge_item_nested;
+        // Optional exact storage pocket; -1 retains the original insertion behavior.
+        int target_pocket = -1;
 
     public:
 
         insert_item_activity_actor() = default;
         insert_item_activity_actor( const item_location &holster, const drop_locations &holstered_list,
-                                    bool reopen_menu = false, bool allow_fill_count_by_charge_item_nested = true ) : holster( holster ),
+                                    bool reopen_menu = false, bool allow_fill_count_by_charge_item_nested = true,
+                                    int target_pocket = -1 ) : holster( holster ),
             items( holstered_list ),
             reopen_menu( reopen_menu ), allow_fill_count_by_charge_item_nested(
-                allow_fill_count_by_charge_item_nested ) {}
+                allow_fill_count_by_charge_item_nested ), target_pocket( target_pocket ) {}
 
         const activity_id &get_type() const override {
             static const activity_id ACT_INSERT_ITEM( "ACT_INSERT_ITEM" );

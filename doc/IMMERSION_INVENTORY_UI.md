@@ -1,46 +1,63 @@
-# Immersion inventory 1.0 – opt-in preview
+# Immersion inventory 1.1 — opt-in preview
 
-Enable **Immersion inventory (preview)** in the tileset options. The normal inventory
-and keyboard pickup commands open the three-column screen. Mouse-targeted pickup,
-pickup-all, advanced inventory, specialized selectors and the vanilla menus are unchanged.
-The bottom Vanilla menu button returns to the original inventory or pickup menu.
-Disable the option to restore the original behavior globally; it is disabled by default
-until graphical and runtime validation has been completed.
+Enable **Immersion inventory (preview)** in the tileset options. Keyboard inventory
+and pickup open the new three-panel inventory. Mouse-targeted pickup, pickup-all,
+advanced inventory, specialized selectors and the vanilla menus remain available.
+The new window has no title bar, is centered at 90% width and 85% height by default,
+and uses the configured native CDDA monospace font and twice-height rows. The Window
+size menu remembers width and height; the three columns are independently resizable.
 
-## Using the preview
+## Interaction
 
-- Inventory opens with separately expandable gear and pocket rows. Category and flat
-  modes are available. The middle pane displays actual worn/wielded gear.
-- Filters and sort modes are independent. Category/flat mode, filter text, sorting,
-  adjacent-tile scope and the optional detail strip are stored in UI state, rather than
-  character save data. The table dividers can be dragged to resize the panes.
-- Environment can show the player's tile or all reachable adjacent tiles, including
-  vehicle cargo. Select an item with the mouse or arrow keys; switch panels using
-  left/right or tab. Check multiple nearby rows to act on them together.
-- Take contents recursively selects accessible leaves; Take magazine ammo selects ammo
-  in unsealed magazine pockets. A selected ancestor takes precedence over descendants
-  to avoid duplicate targets. Sealed, forbidden, irremovable and liquid/gas contents
-  are skipped. This is not a replacement for the vanilla liquid handling or unload menu.
-- Drag nearby items to inventory to pick them up, carried items to environment to drop
-  at the player's feet, or items onto worn to wear. Drag a carried nested item onto a
-  carried container item to queue native insertion. Exact pocket-target drag is not
-  implemented; use the native pocket organizer. Existing pocket settings, restrictions
-  and native interruptible activities remain authoritative.
-- Native item names, their condition markers, actual active tileset atlas foreground
-  sprites (with looks-like resolution), and the normal monospace UI font are used.
-  Items without a matching sprite have no custom icon.
-- Wield, wear and unload use native actions (including configured w/W). No default
-  Space or Shift+Space action was introduced. Other advanced operations remain in
-  vanilla menus. The menu closes when an action is scheduled.
+- Inventory displays storage gear and its individually expandable pockets; Worn
+  displays clothing and wielded items. Pocket names identify the owning item, pocket
+  number, item count and used/total volume. Hover for free volume and weight.
+- Each panel offers its own filter, order, expand/collapse and select/clear actions.
+  Inventory can also display categories or a flat list. Equipment shows layer labels;
+  environment shows ground/vehicle source and relative tile coordinates.
+- Identical non-charge, non-container items at the same source or in the same pocket
+  can display as one counted row. Selection represents the real item locations.
+  Quantity 0 means all; a positive quantity limits a single selected stack.
+- Mark rows with a checkbox, sweep across checkboxes with left mouse held, Ctrl-click
+  to toggle and Shift-click to mark a range. Drag from a marked row to move the
+  selected items in that panel. Selection of a container takes precedence over
+  selection of its children.
+- Drag an item or a marked group directly onto a **named storage pocket** to insert
+  there. The existing insertion activity validates reach, item ownership, pocket
+  whitelist/blacklist, volume, weight, length, parent capacity, liquids/spillage,
+  sealed/restricted containers and cycles. It removes source items only after
+  successful insertion. Charges can be partially transferred when space is limited.
+  Other rejected items stay where they were. Exact insertion into a magazine well
+  or ammo magazine must use native reload instead. Items owned by other factions
+  require the normal pickup path; nested moves may conservatively reject capacity
+  when the source and target share an already-full enclosing container.
+- Drag nearby items to inventory without a specific pocket to use native pickup;
+  drag carried items to environment to drop them at the player's feet. Wear or wield
+  individual items using the normal configured keybindings or the context buttons.
+- **Take contents** recursively selects accessible leaves; **Take magazine ammo**
+  takes reachable ammo in unsealed magazine pockets. **Unload magazines** schedules
+  a native batch for marked carried magazines or their accessible containers;
+  cancellation stops later magazines. Liquid handling remains in the vanilla menu.
+- After a transfer, the same inventory session is resumed by the native menu
+  continuation once the activity finishes. Instant or rejected actions reopen
+  immediately. This deliberately does not block normal world ticks, movement costs
+  or interruption checks. If the player moves or dies, the continuation is discarded.
+  Filter, selection, expansion and scroll state survive these transfers where the
+  original item locations survive. Width, height, sort, filters and details persist
+  through UI state. The latest native game message is visible in the footer.
+- Native colored item names/condition markers and actual active tileset sprites are
+  rendered in the right-hand slot of each item row, including nested contents.
+  Missing atlas entries stay blank, rather than substituting unrelated icons.
 
-## Validation and release
+## Validation and limitations
 
-The source introduces no item, save, simulation or mod schema changes. UI state fields
-are optional when loading old user state. The Windows CI checks source data and audio,
-runs the existing Immersion smoke tests plus the recursive-loot test, and packages the
-complete game with the current soundpack and mod data. A changed C++ source hash requires
-one fresh native compile; subsequent identical engine hashes reuse compiled binaries.
-Windows rendering, interactive input and gameplay testing are still required before
-enabling the interface by default. In particular, exact pocket targeting, bulk unloading
-of carried magazines, full keyboard parity and persistent per-item expansion are
-not complete in this preview.
+Windows CI checks all existing data, soundpack and architecture, then builds and runs
+the native Immersion smoke tests including exact-pocket insertion, failed/disabled
+pocket rejection, cancellation, recursive transfer and magazine conservation.
+Changed C++ requires one new native build; identical source hashes can use the
+compiled-cache branch. The opt-in preview remains disabled by default until mouse
+and graphical behavior has been tested in-game. Group rows are represented by a
+quantity selector rather than expandable individual subrows; per-window size is
+set via sliders. Pocket-specific drop acceptance is checked by the activity, not
+guaranteed by the drag preview. Advanced pocket rules can still use the vanilla
+menu. No engine-side simulation guarantee is made based solely on syntax checks.
