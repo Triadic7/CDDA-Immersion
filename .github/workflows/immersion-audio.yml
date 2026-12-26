@@ -6,6 +6,9 @@ on:
     paths:
       - 'data/sound/CC-Sounds/**'
       - '.github/scripts/validate_immersion_audio.py'
+      - '.github/scripts/audit_immersion_audio_coverage.py'
+      - 'data/mods/**/immersion_audio_speech.json'
+      - 'data/mods/immersion_furniture_core/furniture*.json'
       - '.github/workflows/immersion-audio.yml'
 permissions:
   contents: read
@@ -15,9 +18,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Validate bundled audio references and attribution
-        run: python3 .github/scripts/validate_immersion_audio.py
+        run: |
+          python3 .github/scripts/validate_immersion_audio.py
+          python3 .github/scripts/audit_immersion_audio_coverage.py --check
       - name: Package audio-only install
-        run: zip -q -r CDDA-Immersion-Audio.zip data/sound/CC-Sounds
+        run: zip -q -r CDDA-Immersion-Audio.zip data/sound/CC-Sounds data/mods/*/immersion_audio_speech.json
       - uses: actions/upload-artifact@v4
         with:
           name: CDDA-Immersion-Audio

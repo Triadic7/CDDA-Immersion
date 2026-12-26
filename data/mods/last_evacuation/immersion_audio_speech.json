@@ -1,0 +1,160 @@
+[
+  {
+    "sound": "\"BASTARD!\"",
+    "type": "speech",
+    "volume": 12,
+    "speaker": [
+      "mon_ec_le_enforcer"
+    ]
+  },
+  {
+    "sound": "\"BITCH!\"",
+    "type": "speech",
+    "volume": 12,
+    "speaker": [
+      "mon_ec_le_enforcer"
+    ]
+  },
+  {
+    "sound": "\"DIE!\"",
+    "type": "speech",
+    "volume": 12,
+    "speaker": [
+      "mon_ec_le_enforcer"
+    ]
+  },
+  {
+    "sound": "\"FUCK!\"",
+    "type": "speech",
+    "volume": 12,
+    "speaker": [
+      "mon_ec_le_enforcer"
+    ]
+  },
+  {
+    "sound": "exasperated screaming.",
+    "type": "speech",
+    "volume": 12,
+    "speaker": [
+      "mon_ec_le_enforcer"
+    ]
+  },
+  {
+    "sound": "garbled speech.",
+    "type": "speech",
+    "volume": 8,
+    "speaker": [
+      "mon_ec_le_enforcer"
+    ]
+  },
+  {
+    "sound": "gargling.",
+    "type": "speech",
+    "volume": 10,
+    "speaker": [
+      "mon_ec_le_medic",
+      "mon_ec_le_quarantined",
+      "mon_ec_le_responder"
+    ]
+  },
+  {
+    "sound": "gasping.",
+    "type": "speech",
+    "volume": 5,
+    "speaker": [
+      "mon_ec_le_medic",
+      "mon_ec_le_quarantined",
+      "mon_ec_le_responder"
+    ]
+  },
+  {
+    "sound": "groaning.",
+    "type": "speech",
+    "volume": 20,
+    "speaker": [
+      "mon_ec_le_medic",
+      "mon_ec_le_quarantined",
+      "mon_ec_le_responder"
+    ]
+  },
+  {
+    "sound": "growling.",
+    "type": "speech",
+    "volume": 15,
+    "speaker": [
+      "mon_ec_le_medic",
+      "mon_ec_le_quarantined",
+      "mon_ec_le_responder"
+    ]
+  },
+  {
+    "sound": "grunting.",
+    "type": "speech",
+    "volume": 10,
+    "speaker": [
+      "mon_ec_le_medic",
+      "mon_ec_le_quarantined",
+      "mon_ec_le_responder"
+    ]
+  },
+  {
+    "sound": "heavy breathing.",
+    "type": "speech",
+    "volume": 5,
+    "speaker": [
+      "mon_ec_le_enforcer"
+    ]
+  },
+  {
+    "sound": "incoherent yelling.",
+    "type": "speech",
+    "volume": 12,
+    "speaker": [
+      "mon_ec_le_enforcer"
+    ]
+  },
+  {
+    "sound": "loud grunting.",
+    "type": "speech",
+    "volume": 10,
+    "speaker": [
+      "mon_ec_le_enforcer"
+    ]
+  },
+  {
+    "sound": "loud screaming.",
+    "type": "speech",
+    "volume": 12,
+    "speaker": [
+      "mon_ec_le_enforcer"
+    ]
+  },
+  {
+    "sound": "moaning.",
+    "type": "speech",
+    "volume": 20,
+    "speaker": [
+      "mon_ec_le_medic",
+      "mon_ec_le_quarantined",
+      "mon_ec_le_responder"
+    ]
+  },
+  {
+    "sound": "mutterings.",
+    "type": "speech",
+    "volume": 5,
+    "speaker": [
+      "mon_ec_le_enforcer"
+    ]
+  },
+  {
+    "sound": "wheezing.",
+    "type": "speech",
+    "volume": 10,
+    "speaker": [
+      "mon_ec_le_medic",
+      "mon_ec_le_quarantined",
+      "mon_ec_le_responder"
+    ]
+  }
+]

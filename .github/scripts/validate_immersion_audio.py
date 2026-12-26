@@ -46,7 +46,11 @@ def main():
                        for line in file.read_text(encoding="utf-8-sig").splitlines()
                        if path.name in line]
             if not any(license_name in line.upper()
-                       for line in credits for license_name in ("CC0", "CC 0", "CC BY", "CC-BY")):
+                       for line in credits for license_name in ("CC0", "CC 0", "CC BY", "CC-BY")) and not (
+                    path.parent == pack / "immersion_sfx"
+                    and any(line.startswith(f"- {path.name}: original ")
+                            and "for CDDA Immersion" in line for line in credits)
+            ):
                 errors.append(f"No compatible local credit: {ref}")
     for path in pack.rglob("*.ogg"):
         if path.relative_to(pack).as_posix() not in refs:
