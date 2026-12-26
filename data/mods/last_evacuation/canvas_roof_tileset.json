@@ -1,0 +1,23 @@
+[
+  {
+    "type": "mod_tileset",
+    "compatibility": [
+      "UltiCa",
+      "UltimateCataclysm"
+    ],
+    "tiles-new": [
+      {
+        "file": "mod_tileset/canvas_roof.png",
+        "sprite_width": 32,
+        "sprite_height": 32,
+        "tiles": [
+          {
+            "id": "t_canvas_roof",
+            "fg": 0,
+            "rotates": false
+          }
+        ]
+      }
+    ]
+  }
+]

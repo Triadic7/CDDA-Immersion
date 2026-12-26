@@ -1,0 +1,5084 @@
+[
+  {
+    "type": "furniture",
+    "id": "f_bookcase_e22_1x1_r1_0_0",
+    "copy-from": "f_bookcase",
+    "looks_like": "f_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_bookcase_e22_1x1_r2_0_0",
+    "copy-from": "f_bookcase",
+    "looks_like": "f_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_bookcase_e22_1x1_r3_0_0",
+    "copy-from": "f_bookcase",
+    "looks_like": "f_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_bookcase_e22_2x1_r0_0_0",
+    "copy-from": "f_bookcase",
+    "looks_like": "f_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_bookcase_e22_2x1_r0_1_0",
+    "copy-from": "f_bookcase",
+    "looks_like": "f_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_bookcase_e22_2x1_r1_0_0",
+    "copy-from": "f_bookcase",
+    "looks_like": "f_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_bookcase_e22_2x1_r1_0_1",
+    "copy-from": "f_bookcase",
+    "looks_like": "f_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_bookcase_e22_2x1_r2_0_0",
+    "copy-from": "f_bookcase",
+    "looks_like": "f_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_bookcase_e22_2x1_r2_1_0",
+    "copy-from": "f_bookcase",
+    "looks_like": "f_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_bookcase_e22_2x1_r3_0_0",
+    "copy-from": "f_bookcase",
+    "looks_like": "f_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_bookcase_e22_2x1_r3_0_1",
+    "copy-from": "f_bookcase",
+    "looks_like": "f_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_bookcase_e22_3x1_r0_0_0",
+    "copy-from": "f_bookcase",
+    "looks_like": "f_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_bookcase_e22_3x1_r0_1_0",
+    "copy-from": "f_bookcase",
+    "looks_like": "f_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_bookcase_e22_3x1_r0_2_0",
+    "copy-from": "f_bookcase",
+    "looks_like": "f_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_bookcase_e22_3x1_r1_0_0",
+    "copy-from": "f_bookcase",
+    "looks_like": "f_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_bookcase_e22_3x1_r1_0_1",
+    "copy-from": "f_bookcase",
+    "looks_like": "f_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_bookcase_e22_3x1_r1_0_2",
+    "copy-from": "f_bookcase",
+    "looks_like": "f_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_bookcase_e22_3x1_r3_0_0",
+    "copy-from": "f_bookcase",
+    "looks_like": "f_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_bookcase_e22_3x1_r3_0_1",
+    "copy-from": "f_bookcase",
+    "looks_like": "f_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_bookcase_e22_3x1_r3_0_2",
+    "copy-from": "f_bookcase",
+    "looks_like": "f_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_chair_e22_1x1_r1_0_0",
+    "copy-from": "f_chair",
+    "looks_like": "f_chair"
+  },
+  {
+    "type": "furniture",
+    "id": "f_chair_e22_1x1_r2_0_0",
+    "copy-from": "f_chair",
+    "looks_like": "f_chair"
+  },
+  {
+    "type": "furniture",
+    "id": "f_chair_e22_1x1_r3_0_0",
+    "copy-from": "f_chair",
+    "looks_like": "f_chair"
+  },
+  {
+    "type": "furniture",
+    "id": "f_crate_c_e22_1x1_r1_0_0",
+    "copy-from": "f_crate_c",
+    "looks_like": "f_crate_c"
+  },
+  {
+    "type": "furniture",
+    "id": "f_crate_c_e22_1x1_r2_0_0",
+    "copy-from": "f_crate_c",
+    "looks_like": "f_crate_c"
+  },
+  {
+    "type": "furniture",
+    "id": "f_crate_c_e22_1x1_r3_0_0",
+    "copy-from": "f_crate_c",
+    "looks_like": "f_crate_c"
+  },
+  {
+    "type": "furniture",
+    "id": "f_cupboard_e22_1x1_r1_0_0",
+    "copy-from": "f_cupboard",
+    "looks_like": "f_cupboard"
+  },
+  {
+    "type": "furniture",
+    "id": "f_cupboard_e22_1x1_r2_0_0",
+    "copy-from": "f_cupboard",
+    "looks_like": "f_cupboard"
+  },
+  {
+    "type": "furniture",
+    "id": "f_cupboard_e22_1x1_r3_0_0",
+    "copy-from": "f_cupboard",
+    "looks_like": "f_cupboard"
+  },
+  {
+    "type": "furniture",
+    "id": "f_cupboard_e22_2x1_r0_0_0",
+    "copy-from": "f_cupboard",
+    "looks_like": "f_cupboard"
+  },
+  {
+    "type": "furniture",
+    "id": "f_cupboard_e22_2x1_r0_1_0",
+    "copy-from": "f_cupboard",
+    "looks_like": "f_cupboard"
+  },
+  {
+    "type": "furniture",
+    "id": "f_cupboard_e22_2x1_r1_0_0",
+    "copy-from": "f_cupboard",
+    "looks_like": "f_cupboard"
+  },
+  {
+    "type": "furniture",
+    "id": "f_cupboard_e22_2x1_r1_0_1",
+    "copy-from": "f_cupboard",
+    "looks_like": "f_cupboard"
+  },
+  {
+    "type": "furniture",
+    "id": "f_cupboard_e22_2x1_r2_0_0",
+    "copy-from": "f_cupboard",
+    "looks_like": "f_cupboard"
+  },
+  {
+    "type": "furniture",
+    "id": "f_cupboard_e22_2x1_r2_1_0",
+    "copy-from": "f_cupboard",
+    "looks_like": "f_cupboard"
+  },
+  {
+    "type": "furniture",
+    "id": "f_cupboard_e22_2x1_r3_0_0",
+    "copy-from": "f_cupboard",
+    "looks_like": "f_cupboard"
+  },
+  {
+    "type": "furniture",
+    "id": "f_cupboard_e22_2x1_r3_0_1",
+    "copy-from": "f_cupboard",
+    "looks_like": "f_cupboard"
+  },
+  {
+    "type": "furniture",
+    "id": "f_dryer_e22_1x1_r1_0_0",
+    "copy-from": "f_dryer",
+    "looks_like": "f_dryer"
+  },
+  {
+    "type": "furniture",
+    "id": "f_dryer_e22_1x1_r3_0_0",
+    "copy-from": "f_dryer",
+    "looks_like": "f_dryer"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_accessible_toilet_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_accessible_toilet",
+    "looks_like": "f_imm_accessible_toilet"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_accessible_toilet_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_accessible_toilet",
+    "looks_like": "f_imm_accessible_toilet"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_accessible_toilet_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_accessible_toilet",
+    "looks_like": "f_imm_accessible_toilet"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_adjustable_hospital_bed_e22_1x2_r0_0_0",
+    "copy-from": "f_imm_adjustable_hospital_bed",
+    "looks_like": "f_imm_adjustable_hospital_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_adjustable_hospital_bed_e22_1x2_r0_0_1",
+    "copy-from": "f_imm_adjustable_hospital_bed",
+    "looks_like": "f_imm_adjustable_hospital_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_adjustable_hospital_bed_e22_1x2_r1_0_0",
+    "copy-from": "f_imm_adjustable_hospital_bed",
+    "looks_like": "f_imm_adjustable_hospital_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_adjustable_hospital_bed_e22_1x2_r1_1_0",
+    "copy-from": "f_imm_adjustable_hospital_bed",
+    "looks_like": "f_imm_adjustable_hospital_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_adjustable_hospital_bed_e22_1x2_r2_0_0",
+    "copy-from": "f_imm_adjustable_hospital_bed",
+    "looks_like": "f_imm_adjustable_hospital_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_adjustable_hospital_bed_e22_1x2_r2_0_1",
+    "copy-from": "f_imm_adjustable_hospital_bed",
+    "looks_like": "f_imm_adjustable_hospital_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_adjustable_hospital_bed_e22_1x2_r3_0_0",
+    "copy-from": "f_imm_adjustable_hospital_bed",
+    "looks_like": "f_imm_adjustable_hospital_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_adjustable_hospital_bed_e22_1x2_r3_1_0",
+    "copy-from": "f_imm_adjustable_hospital_bed",
+    "looks_like": "f_imm_adjustable_hospital_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_assembly_workbench_e22_2x1_r0_0_0",
+    "copy-from": "f_imm_assembly_workbench",
+    "looks_like": "f_imm_assembly_workbench"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_assembly_workbench_e22_2x1_r0_1_0",
+    "copy-from": "f_imm_assembly_workbench",
+    "looks_like": "f_imm_assembly_workbench"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_assembly_workbench_e22_2x1_r1_0_0",
+    "copy-from": "f_imm_assembly_workbench",
+    "looks_like": "f_imm_assembly_workbench"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_assembly_workbench_e22_2x1_r1_0_1",
+    "copy-from": "f_imm_assembly_workbench",
+    "looks_like": "f_imm_assembly_workbench"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_assembly_workbench_e22_2x1_r2_0_0",
+    "copy-from": "f_imm_assembly_workbench",
+    "looks_like": "f_imm_assembly_workbench"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_assembly_workbench_e22_2x1_r2_1_0",
+    "copy-from": "f_imm_assembly_workbench",
+    "looks_like": "f_imm_assembly_workbench"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_assembly_workbench_e22_2x1_r3_0_0",
+    "copy-from": "f_imm_assembly_workbench",
+    "looks_like": "f_imm_assembly_workbench"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_assembly_workbench_e22_2x1_r3_0_1",
+    "copy-from": "f_imm_assembly_workbench",
+    "looks_like": "f_imm_assembly_workbench"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_bedroom_wardrobe_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_bedroom_wardrobe",
+    "looks_like": "f_imm_bedroom_wardrobe"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_bedroom_wardrobe_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_bedroom_wardrobe",
+    "looks_like": "f_imm_bedroom_wardrobe"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_bedroom_wardrobe_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_bedroom_wardrobe",
+    "looks_like": "f_imm_bedroom_wardrobe"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_bench_drill_press_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_bench_drill_press",
+    "looks_like": "f_imm_bench_drill_press"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_bench_drill_press_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_bench_drill_press",
+    "looks_like": "f_imm_bench_drill_press"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_bench_drill_press_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_bench_drill_press",
+    "looks_like": "f_imm_bench_drill_press"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_benchtop_centrifuge_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_benchtop_centrifuge",
+    "looks_like": "f_imm_benchtop_centrifuge"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_benchtop_centrifuge_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_benchtop_centrifuge",
+    "looks_like": "f_imm_benchtop_centrifuge"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_benchtop_centrifuge_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_benchtop_centrifuge",
+    "looks_like": "f_imm_benchtop_centrifuge"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_bilge_pump_housing_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_bilge_pump_housing",
+    "looks_like": "f_imm_bilge_pump_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_bilge_pump_housing_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_bilge_pump_housing",
+    "looks_like": "f_imm_bilge_pump_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_bilge_pump_housing_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_bilge_pump_housing",
+    "looks_like": "f_imm_bilge_pump_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_biosafety_work_cabinet_e22_2x1_r0_0_0",
+    "copy-from": "f_imm_biosafety_work_cabinet",
+    "looks_like": "f_imm_biosafety_work_cabinet"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_biosafety_work_cabinet_e22_2x1_r0_1_0",
+    "copy-from": "f_imm_biosafety_work_cabinet",
+    "looks_like": "f_imm_biosafety_work_cabinet"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_biosafety_work_cabinet_e22_2x1_r1_0_0",
+    "copy-from": "f_imm_biosafety_work_cabinet",
+    "looks_like": "f_imm_biosafety_work_cabinet"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_biosafety_work_cabinet_e22_2x1_r1_0_1",
+    "copy-from": "f_imm_biosafety_work_cabinet",
+    "looks_like": "f_imm_biosafety_work_cabinet"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_biosafety_work_cabinet_e22_2x1_r2_0_0",
+    "copy-from": "f_imm_biosafety_work_cabinet",
+    "looks_like": "f_imm_biosafety_work_cabinet"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_biosafety_work_cabinet_e22_2x1_r2_1_0",
+    "copy-from": "f_imm_biosafety_work_cabinet",
+    "looks_like": "f_imm_biosafety_work_cabinet"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_biosafety_work_cabinet_e22_2x1_r3_0_0",
+    "copy-from": "f_imm_biosafety_work_cabinet",
+    "looks_like": "f_imm_biosafety_work_cabinet"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_biosafety_work_cabinet_e22_2x1_r3_0_1",
+    "copy-from": "f_imm_biosafety_work_cabinet",
+    "looks_like": "f_imm_biosafety_work_cabinet"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_brass_standing_lamp_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_brass_standing_lamp",
+    "looks_like": "f_imm_brass_standing_lamp"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_brass_standing_lamp_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_brass_standing_lamp",
+    "looks_like": "f_imm_brass_standing_lamp"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_brass_standing_lamp_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_brass_standing_lamp",
+    "looks_like": "f_imm_brass_standing_lamp"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_bridge_navigation_console_e22_2x1_r0_0_0",
+    "copy-from": "f_imm_bridge_navigation_console",
+    "looks_like": "f_imm_bridge_navigation_console"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_bridge_navigation_console_e22_2x1_r0_1_0",
+    "copy-from": "f_imm_bridge_navigation_console",
+    "looks_like": "f_imm_bridge_navigation_console"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_bridge_navigation_console_e22_2x1_r1_0_0",
+    "copy-from": "f_imm_bridge_navigation_console",
+    "looks_like": "f_imm_bridge_navigation_console"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_bridge_navigation_console_e22_2x1_r1_0_1",
+    "copy-from": "f_imm_bridge_navigation_console",
+    "looks_like": "f_imm_bridge_navigation_console"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_bridge_navigation_console_e22_2x1_r2_0_0",
+    "copy-from": "f_imm_bridge_navigation_console",
+    "looks_like": "f_imm_bridge_navigation_console"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_bridge_navigation_console_e22_2x1_r2_1_0",
+    "copy-from": "f_imm_bridge_navigation_console",
+    "looks_like": "f_imm_bridge_navigation_console"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_bridge_navigation_console_e22_2x1_r3_0_0",
+    "copy-from": "f_imm_bridge_navigation_console",
+    "looks_like": "f_imm_bridge_navigation_console"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_bridge_navigation_console_e22_2x1_r3_0_1",
+    "copy-from": "f_imm_bridge_navigation_console",
+    "looks_like": "f_imm_bridge_navigation_console"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_built_in_dishwasher_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_built_in_dishwasher",
+    "looks_like": "f_imm_built_in_dishwasher"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_built_in_dishwasher_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_built_in_dishwasher",
+    "looks_like": "f_imm_built_in_dishwasher"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_built_in_dishwasher_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_built_in_dishwasher",
+    "looks_like": "f_imm_built_in_dishwasher"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_cafe_booth_e22_2x1_r0_0_0",
+    "copy-from": "f_imm_cafe_booth",
+    "looks_like": "f_imm_cafe_booth"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_cafe_booth_e22_2x1_r0_1_0",
+    "copy-from": "f_imm_cafe_booth",
+    "looks_like": "f_imm_cafe_booth"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_cafe_booth_e22_2x1_r1_0_0",
+    "copy-from": "f_imm_cafe_booth",
+    "looks_like": "f_imm_cafe_booth"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_cafe_booth_e22_2x1_r1_0_1",
+    "copy-from": "f_imm_cafe_booth",
+    "looks_like": "f_imm_cafe_booth"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_cafe_booth_e22_2x1_r2_0_0",
+    "copy-from": "f_imm_cafe_booth",
+    "looks_like": "f_imm_cafe_booth"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_cafe_booth_e22_2x1_r2_1_0",
+    "copy-from": "f_imm_cafe_booth",
+    "looks_like": "f_imm_cafe_booth"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_cafe_booth_e22_2x1_r3_0_0",
+    "copy-from": "f_imm_cafe_booth",
+    "looks_like": "f_imm_cafe_booth"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_cafe_booth_e22_2x1_r3_0_1",
+    "copy-from": "f_imm_cafe_booth",
+    "looks_like": "f_imm_cafe_booth"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_ceramic_interior_planter_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_ceramic_interior_planter",
+    "looks_like": "f_imm_ceramic_interior_planter"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_ceramic_interior_planter_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_ceramic_interior_planter",
+    "looks_like": "f_imm_ceramic_interior_planter"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_ceramic_interior_planter_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_ceramic_interior_planter",
+    "looks_like": "f_imm_ceramic_interior_planter"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_chemical_emergency_eyewash_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_chemical_emergency_eyewash",
+    "looks_like": "f_imm_chemical_emergency_eyewash"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_chemical_emergency_eyewash_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_chemical_emergency_eyewash",
+    "looks_like": "f_imm_chemical_emergency_eyewash"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_chemical_emergency_eyewash_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_chemical_emergency_eyewash",
+    "looks_like": "f_imm_chemical_emergency_eyewash"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_chemical_workstation_e22_2x1_r0_0_0",
+    "copy-from": "f_imm_chemical_workstation",
+    "looks_like": "f_imm_chemical_workstation"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_chemical_workstation_e22_2x1_r0_1_0",
+    "copy-from": "f_imm_chemical_workstation",
+    "looks_like": "f_imm_chemical_workstation"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_chemical_workstation_e22_2x1_r1_0_0",
+    "copy-from": "f_imm_chemical_workstation",
+    "looks_like": "f_imm_chemical_workstation"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_chemical_workstation_e22_2x1_r1_0_1",
+    "copy-from": "f_imm_chemical_workstation",
+    "looks_like": "f_imm_chemical_workstation"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_chemical_workstation_e22_2x1_r2_0_0",
+    "copy-from": "f_imm_chemical_workstation",
+    "looks_like": "f_imm_chemical_workstation"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_chemical_workstation_e22_2x1_r2_1_0",
+    "copy-from": "f_imm_chemical_workstation",
+    "looks_like": "f_imm_chemical_workstation"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_chemical_workstation_e22_2x1_r3_0_0",
+    "copy-from": "f_imm_chemical_workstation",
+    "looks_like": "f_imm_chemical_workstation"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_chemical_workstation_e22_2x1_r3_0_1",
+    "copy-from": "f_imm_chemical_workstation",
+    "looks_like": "f_imm_chemical_workstation"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_chest_freezer_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_chest_freezer",
+    "looks_like": "f_imm_chest_freezer"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_chest_freezer_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_chest_freezer",
+    "looks_like": "f_imm_chest_freezer"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_chest_freezer_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_chest_freezer",
+    "looks_like": "f_imm_chest_freezer"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_chromatography_workstation_e22_2x1_r0_0_0",
+    "copy-from": "f_imm_chromatography_workstation",
+    "looks_like": "f_imm_chromatography_workstation"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_chromatography_workstation_e22_2x1_r0_1_0",
+    "copy-from": "f_imm_chromatography_workstation",
+    "looks_like": "f_imm_chromatography_workstation"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_chromatography_workstation_e22_2x1_r1_0_0",
+    "copy-from": "f_imm_chromatography_workstation",
+    "looks_like": "f_imm_chromatography_workstation"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_chromatography_workstation_e22_2x1_r1_0_1",
+    "copy-from": "f_imm_chromatography_workstation",
+    "looks_like": "f_imm_chromatography_workstation"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_chromatography_workstation_e22_2x1_r2_0_0",
+    "copy-from": "f_imm_chromatography_workstation",
+    "looks_like": "f_imm_chromatography_workstation"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_chromatography_workstation_e22_2x1_r2_1_0",
+    "copy-from": "f_imm_chromatography_workstation",
+    "looks_like": "f_imm_chromatography_workstation"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_chromatography_workstation_e22_2x1_r3_0_0",
+    "copy-from": "f_imm_chromatography_workstation",
+    "looks_like": "f_imm_chromatography_workstation"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_chromatography_workstation_e22_2x1_r3_0_1",
+    "copy-from": "f_imm_chromatography_workstation",
+    "looks_like": "f_imm_chromatography_workstation"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_clinical_sterilization_unit_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_clinical_sterilization_unit",
+    "looks_like": "f_imm_clinical_sterilization_unit"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_clinical_sterilization_unit_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_clinical_sterilization_unit",
+    "looks_like": "f_imm_clinical_sterilization_unit"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_clinical_sterilization_unit_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_clinical_sterilization_unit",
+    "looks_like": "f_imm_clinical_sterilization_unit"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_clothing_display_mannequin_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_clothing_display_mannequin",
+    "looks_like": "f_imm_clothing_display_mannequin"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_clothing_display_mannequin_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_clothing_display_mannequin",
+    "looks_like": "f_imm_clothing_display_mannequin"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_clothing_rail_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_clothing_rail",
+    "looks_like": "f_imm_clothing_rail"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_clothing_rail_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_clothing_rail",
+    "looks_like": "f_imm_clothing_rail"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_clothing_rail_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_clothing_rail",
+    "looks_like": "f_imm_clothing_rail"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_commercial_upright_fridge_e22_2x1_r0_0_0",
+    "copy-from": "f_imm_commercial_upright_fridge",
+    "looks_like": "f_imm_commercial_upright_fridge"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_commercial_upright_fridge_e22_2x1_r0_1_0",
+    "copy-from": "f_imm_commercial_upright_fridge",
+    "looks_like": "f_imm_commercial_upright_fridge"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_commercial_upright_fridge_e22_2x1_r1_0_0",
+    "copy-from": "f_imm_commercial_upright_fridge",
+    "looks_like": "f_imm_commercial_upright_fridge"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_commercial_upright_fridge_e22_2x1_r1_0_1",
+    "copy-from": "f_imm_commercial_upright_fridge",
+    "looks_like": "f_imm_commercial_upright_fridge"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_commercial_upright_fridge_e22_2x1_r2_0_0",
+    "copy-from": "f_imm_commercial_upright_fridge",
+    "looks_like": "f_imm_commercial_upright_fridge"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_commercial_upright_fridge_e22_2x1_r2_1_0",
+    "copy-from": "f_imm_commercial_upright_fridge",
+    "looks_like": "f_imm_commercial_upright_fridge"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_commercial_upright_fridge_e22_2x1_r3_0_0",
+    "copy-from": "f_imm_commercial_upright_fridge",
+    "looks_like": "f_imm_commercial_upright_fridge"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_commercial_upright_fridge_e22_2x1_r3_0_1",
+    "copy-from": "f_imm_commercial_upright_fridge",
+    "looks_like": "f_imm_commercial_upright_fridge"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_commercial_water_heater_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_commercial_water_heater",
+    "looks_like": "f_imm_commercial_water_heater"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_commercial_water_heater_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_commercial_water_heater",
+    "looks_like": "f_imm_commercial_water_heater"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_commercial_water_heater_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_commercial_water_heater",
+    "looks_like": "f_imm_commercial_water_heater"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_compact_computer_desk_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_compact_computer_desk",
+    "looks_like": "f_imm_compact_computer_desk"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_compact_computer_desk_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_compact_computer_desk",
+    "looks_like": "f_imm_compact_computer_desk"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_compact_computer_desk_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_compact_computer_desk",
+    "looks_like": "f_imm_compact_computer_desk"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_compact_loveseat_e22_2x1_r0_0_0",
+    "copy-from": "f_imm_compact_loveseat",
+    "looks_like": "f_imm_compact_loveseat"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_compact_loveseat_e22_2x1_r0_1_0",
+    "copy-from": "f_imm_compact_loveseat",
+    "looks_like": "f_imm_compact_loveseat"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_compact_loveseat_e22_2x1_r1_0_0",
+    "copy-from": "f_imm_compact_loveseat",
+    "looks_like": "f_imm_compact_loveseat"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_compact_loveseat_e22_2x1_r1_0_1",
+    "copy-from": "f_imm_compact_loveseat",
+    "looks_like": "f_imm_compact_loveseat"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_compact_loveseat_e22_2x1_r2_0_0",
+    "copy-from": "f_imm_compact_loveseat",
+    "looks_like": "f_imm_compact_loveseat"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_compact_loveseat_e22_2x1_r2_1_0",
+    "copy-from": "f_imm_compact_loveseat",
+    "looks_like": "f_imm_compact_loveseat"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_compact_loveseat_e22_2x1_r3_0_0",
+    "copy-from": "f_imm_compact_loveseat",
+    "looks_like": "f_imm_compact_loveseat"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_compact_loveseat_e22_2x1_r3_0_1",
+    "copy-from": "f_imm_compact_loveseat",
+    "looks_like": "f_imm_compact_loveseat"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_compact_nightstand_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_compact_nightstand",
+    "looks_like": "f_imm_compact_nightstand"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_compact_nightstand_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_compact_nightstand",
+    "looks_like": "f_imm_compact_nightstand"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_compact_nightstand_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_compact_nightstand",
+    "looks_like": "f_imm_compact_nightstand"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_compact_toilet_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_compact_toilet",
+    "looks_like": "f_imm_compact_toilet"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_compact_toilet_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_compact_toilet",
+    "looks_like": "f_imm_compact_toilet"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_compact_toilet_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_compact_toilet",
+    "looks_like": "f_imm_compact_toilet"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_compact_undercounter_fridge_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_compact_undercounter_fridge",
+    "looks_like": "f_imm_compact_undercounter_fridge"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_compact_undercounter_fridge_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_compact_undercounter_fridge",
+    "looks_like": "f_imm_compact_undercounter_fridge"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_compact_undercounter_fridge_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_compact_undercounter_fridge",
+    "looks_like": "f_imm_compact_undercounter_fridge"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_conference_table_e22_2x3_r0_0_0",
+    "copy-from": "f_imm_conference_table",
+    "looks_like": "f_imm_conference_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_conference_table_e22_2x3_r0_0_1",
+    "copy-from": "f_imm_conference_table",
+    "looks_like": "f_imm_conference_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_conference_table_e22_2x3_r0_0_2",
+    "copy-from": "f_imm_conference_table",
+    "looks_like": "f_imm_conference_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_conference_table_e22_2x3_r0_1_0",
+    "copy-from": "f_imm_conference_table",
+    "looks_like": "f_imm_conference_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_conference_table_e22_2x3_r0_1_1",
+    "copy-from": "f_imm_conference_table",
+    "looks_like": "f_imm_conference_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_conference_table_e22_2x3_r0_1_2",
+    "copy-from": "f_imm_conference_table",
+    "looks_like": "f_imm_conference_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_conference_table_e22_2x3_r1_0_0",
+    "copy-from": "f_imm_conference_table",
+    "looks_like": "f_imm_conference_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_conference_table_e22_2x3_r1_0_1",
+    "copy-from": "f_imm_conference_table",
+    "looks_like": "f_imm_conference_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_conference_table_e22_2x3_r1_1_0",
+    "copy-from": "f_imm_conference_table",
+    "looks_like": "f_imm_conference_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_conference_table_e22_2x3_r1_1_1",
+    "copy-from": "f_imm_conference_table",
+    "looks_like": "f_imm_conference_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_conference_table_e22_2x3_r1_2_0",
+    "copy-from": "f_imm_conference_table",
+    "looks_like": "f_imm_conference_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_conference_table_e22_2x3_r1_2_1",
+    "copy-from": "f_imm_conference_table",
+    "looks_like": "f_imm_conference_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_conference_table_e22_2x3_r2_0_0",
+    "copy-from": "f_imm_conference_table",
+    "looks_like": "f_imm_conference_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_conference_table_e22_2x3_r2_0_1",
+    "copy-from": "f_imm_conference_table",
+    "looks_like": "f_imm_conference_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_conference_table_e22_2x3_r2_0_2",
+    "copy-from": "f_imm_conference_table",
+    "looks_like": "f_imm_conference_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_conference_table_e22_2x3_r2_1_0",
+    "copy-from": "f_imm_conference_table",
+    "looks_like": "f_imm_conference_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_conference_table_e22_2x3_r2_1_1",
+    "copy-from": "f_imm_conference_table",
+    "looks_like": "f_imm_conference_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_conference_table_e22_2x3_r2_1_2",
+    "copy-from": "f_imm_conference_table",
+    "looks_like": "f_imm_conference_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_conference_table_e22_2x3_r3_0_0",
+    "copy-from": "f_imm_conference_table",
+    "looks_like": "f_imm_conference_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_conference_table_e22_2x3_r3_0_1",
+    "copy-from": "f_imm_conference_table",
+    "looks_like": "f_imm_conference_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_conference_table_e22_2x3_r3_1_0",
+    "copy-from": "f_imm_conference_table",
+    "looks_like": "f_imm_conference_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_conference_table_e22_2x3_r3_1_1",
+    "copy-from": "f_imm_conference_table",
+    "looks_like": "f_imm_conference_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_conference_table_e22_2x3_r3_2_0",
+    "copy-from": "f_imm_conference_table",
+    "looks_like": "f_imm_conference_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_conference_table_e22_2x3_r3_2_1",
+    "copy-from": "f_imm_conference_table",
+    "looks_like": "f_imm_conference_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_containment_pod_housing_e22_2x2_r0_0_0",
+    "copy-from": "f_imm_containment_pod_housing",
+    "looks_like": "f_imm_containment_pod_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_containment_pod_housing_e22_2x2_r0_0_1",
+    "copy-from": "f_imm_containment_pod_housing",
+    "looks_like": "f_imm_containment_pod_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_containment_pod_housing_e22_2x2_r0_1_0",
+    "copy-from": "f_imm_containment_pod_housing",
+    "looks_like": "f_imm_containment_pod_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_containment_pod_housing_e22_2x2_r0_1_1",
+    "copy-from": "f_imm_containment_pod_housing",
+    "looks_like": "f_imm_containment_pod_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_containment_pod_housing_e22_2x2_r1_0_0",
+    "copy-from": "f_imm_containment_pod_housing",
+    "looks_like": "f_imm_containment_pod_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_containment_pod_housing_e22_2x2_r1_0_1",
+    "copy-from": "f_imm_containment_pod_housing",
+    "looks_like": "f_imm_containment_pod_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_containment_pod_housing_e22_2x2_r1_1_0",
+    "copy-from": "f_imm_containment_pod_housing",
+    "looks_like": "f_imm_containment_pod_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_containment_pod_housing_e22_2x2_r1_1_1",
+    "copy-from": "f_imm_containment_pod_housing",
+    "looks_like": "f_imm_containment_pod_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_containment_pod_housing_e22_2x2_r2_0_0",
+    "copy-from": "f_imm_containment_pod_housing",
+    "looks_like": "f_imm_containment_pod_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_containment_pod_housing_e22_2x2_r2_0_1",
+    "copy-from": "f_imm_containment_pod_housing",
+    "looks_like": "f_imm_containment_pod_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_containment_pod_housing_e22_2x2_r2_1_0",
+    "copy-from": "f_imm_containment_pod_housing",
+    "looks_like": "f_imm_containment_pod_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_containment_pod_housing_e22_2x2_r2_1_1",
+    "copy-from": "f_imm_containment_pod_housing",
+    "looks_like": "f_imm_containment_pod_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_containment_pod_housing_e22_2x2_r3_0_0",
+    "copy-from": "f_imm_containment_pod_housing",
+    "looks_like": "f_imm_containment_pod_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_containment_pod_housing_e22_2x2_r3_0_1",
+    "copy-from": "f_imm_containment_pod_housing",
+    "looks_like": "f_imm_containment_pod_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_containment_pod_housing_e22_2x2_r3_1_0",
+    "copy-from": "f_imm_containment_pod_housing",
+    "looks_like": "f_imm_containment_pod_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_containment_pod_housing_e22_2x2_r3_1_1",
+    "copy-from": "f_imm_containment_pod_housing",
+    "looks_like": "f_imm_containment_pod_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_conveyor_drive_unit_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_conveyor_drive_unit",
+    "looks_like": "f_imm_conveyor_drive_unit"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_conveyor_drive_unit_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_conveyor_drive_unit",
+    "looks_like": "f_imm_conveyor_drive_unit"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_conveyor_drive_unit_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_conveyor_drive_unit",
+    "looks_like": "f_imm_conveyor_drive_unit"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_corner_shower_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_corner_shower",
+    "looks_like": "f_imm_corner_shower"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_corner_shower_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_corner_shower",
+    "looks_like": "f_imm_corner_shower"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_corner_shower_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_corner_shower",
+    "looks_like": "f_imm_corner_shower"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_corner_workstation_desk_e22_2x1_r0_0_0",
+    "copy-from": "f_imm_corner_workstation_desk",
+    "looks_like": "f_imm_corner_workstation_desk"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_corner_workstation_desk_e22_2x1_r0_1_0",
+    "copy-from": "f_imm_corner_workstation_desk",
+    "looks_like": "f_imm_corner_workstation_desk"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_corner_workstation_desk_e22_2x1_r1_0_0",
+    "copy-from": "f_imm_corner_workstation_desk",
+    "looks_like": "f_imm_corner_workstation_desk"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_corner_workstation_desk_e22_2x1_r1_0_1",
+    "copy-from": "f_imm_corner_workstation_desk",
+    "looks_like": "f_imm_corner_workstation_desk"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_corner_workstation_desk_e22_2x1_r2_0_0",
+    "copy-from": "f_imm_corner_workstation_desk",
+    "looks_like": "f_imm_corner_workstation_desk"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_corner_workstation_desk_e22_2x1_r2_1_0",
+    "copy-from": "f_imm_corner_workstation_desk",
+    "looks_like": "f_imm_corner_workstation_desk"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_corner_workstation_desk_e22_2x1_r3_0_0",
+    "copy-from": "f_imm_corner_workstation_desk",
+    "looks_like": "f_imm_corner_workstation_desk"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_corner_workstation_desk_e22_2x1_r3_0_1",
+    "copy-from": "f_imm_corner_workstation_desk",
+    "looks_like": "f_imm_corner_workstation_desk"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_deck_winch_housing_e22_2x1_r0_0_0",
+    "copy-from": "f_imm_deck_winch_housing",
+    "looks_like": "f_imm_deck_winch_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_deck_winch_housing_e22_2x1_r0_1_0",
+    "copy-from": "f_imm_deck_winch_housing",
+    "looks_like": "f_imm_deck_winch_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_deck_winch_housing_e22_2x1_r1_0_0",
+    "copy-from": "f_imm_deck_winch_housing",
+    "looks_like": "f_imm_deck_winch_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_deck_winch_housing_e22_2x1_r1_0_1",
+    "copy-from": "f_imm_deck_winch_housing",
+    "looks_like": "f_imm_deck_winch_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_deck_winch_housing_e22_2x1_r2_0_0",
+    "copy-from": "f_imm_deck_winch_housing",
+    "looks_like": "f_imm_deck_winch_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_deck_winch_housing_e22_2x1_r2_1_0",
+    "copy-from": "f_imm_deck_winch_housing",
+    "looks_like": "f_imm_deck_winch_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_deck_winch_housing_e22_2x1_r3_0_0",
+    "copy-from": "f_imm_deck_winch_housing",
+    "looks_like": "f_imm_deck_winch_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_deck_winch_housing_e22_2x1_r3_0_1",
+    "copy-from": "f_imm_deck_winch_housing",
+    "looks_like": "f_imm_deck_winch_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_decorative_folding_screen_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_decorative_folding_screen",
+    "looks_like": "f_imm_decorative_folding_screen"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_decorative_folding_screen_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_decorative_folding_screen",
+    "looks_like": "f_imm_decorative_folding_screen"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_decorative_folding_screen_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_decorative_folding_screen",
+    "looks_like": "f_imm_decorative_folding_screen"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_diner_booth_e22_2x1_r0_0_0",
+    "copy-from": "f_imm_diner_booth",
+    "looks_like": "f_imm_diner_booth"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_diner_booth_e22_2x1_r0_1_0",
+    "copy-from": "f_imm_diner_booth",
+    "looks_like": "f_imm_diner_booth"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_diner_booth_e22_2x1_r1_0_0",
+    "copy-from": "f_imm_diner_booth",
+    "looks_like": "f_imm_diner_booth"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_diner_booth_e22_2x1_r1_0_1",
+    "copy-from": "f_imm_diner_booth",
+    "looks_like": "f_imm_diner_booth"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_diner_booth_e22_2x1_r2_0_0",
+    "copy-from": "f_imm_diner_booth",
+    "looks_like": "f_imm_diner_booth"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_diner_booth_e22_2x1_r2_1_0",
+    "copy-from": "f_imm_diner_booth",
+    "looks_like": "f_imm_diner_booth"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_diner_booth_e22_2x1_r3_0_0",
+    "copy-from": "f_imm_diner_booth",
+    "looks_like": "f_imm_diner_booth"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_diner_booth_e22_2x1_r3_0_1",
+    "copy-from": "f_imm_diner_booth",
+    "looks_like": "f_imm_diner_booth"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_display_bookcase_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_display_bookcase",
+    "looks_like": "f_imm_display_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_display_bookcase_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_display_bookcase",
+    "looks_like": "f_imm_display_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_display_bookcase_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_display_bookcase",
+    "looks_like": "f_imm_display_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_display_bookcase_e22_2x1_r0_0_0",
+    "copy-from": "f_imm_display_bookcase",
+    "looks_like": "f_imm_display_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_display_bookcase_e22_2x1_r0_1_0",
+    "copy-from": "f_imm_display_bookcase",
+    "looks_like": "f_imm_display_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_display_bookcase_e22_2x1_r1_0_0",
+    "copy-from": "f_imm_display_bookcase",
+    "looks_like": "f_imm_display_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_display_bookcase_e22_2x1_r1_0_1",
+    "copy-from": "f_imm_display_bookcase",
+    "looks_like": "f_imm_display_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_display_bookcase_e22_2x1_r2_0_0",
+    "copy-from": "f_imm_display_bookcase",
+    "looks_like": "f_imm_display_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_display_bookcase_e22_2x1_r2_1_0",
+    "copy-from": "f_imm_display_bookcase",
+    "looks_like": "f_imm_display_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_display_bookcase_e22_2x1_r3_0_0",
+    "copy-from": "f_imm_display_bookcase",
+    "looks_like": "f_imm_display_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_display_bookcase_e22_2x1_r3_0_1",
+    "copy-from": "f_imm_display_bookcase",
+    "looks_like": "f_imm_display_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_display_bookcase_e22_3x1_r2_0_0",
+    "copy-from": "f_imm_display_bookcase",
+    "looks_like": "f_imm_display_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_display_bookcase_e22_3x1_r2_1_0",
+    "copy-from": "f_imm_display_bookcase",
+    "looks_like": "f_imm_display_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_display_bookcase_e22_3x1_r2_2_0",
+    "copy-from": "f_imm_display_bookcase",
+    "looks_like": "f_imm_display_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_display_bookcase_e22_3x1_r3_0_0",
+    "copy-from": "f_imm_display_bookcase",
+    "looks_like": "f_imm_display_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_display_bookcase_e22_3x1_r3_0_1",
+    "copy-from": "f_imm_display_bookcase",
+    "looks_like": "f_imm_display_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_display_bookcase_e22_3x1_r3_0_2",
+    "copy-from": "f_imm_display_bookcase",
+    "looks_like": "f_imm_display_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_double_basin_kitchen_sink_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_double_basin_kitchen_sink",
+    "looks_like": "f_imm_double_basin_kitchen_sink"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_double_basin_kitchen_sink_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_double_basin_kitchen_sink",
+    "looks_like": "f_imm_double_basin_kitchen_sink"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_double_basin_kitchen_sink_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_double_basin_kitchen_sink",
+    "looks_like": "f_imm_double_basin_kitchen_sink"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_double_door_refrigerator_e22_2x1_r0_0_0",
+    "copy-from": "f_imm_double_door_refrigerator",
+    "looks_like": "f_imm_double_door_refrigerator"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_double_door_refrigerator_e22_2x1_r0_1_0",
+    "copy-from": "f_imm_double_door_refrigerator",
+    "looks_like": "f_imm_double_door_refrigerator"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_double_door_refrigerator_e22_2x1_r1_0_0",
+    "copy-from": "f_imm_double_door_refrigerator",
+    "looks_like": "f_imm_double_door_refrigerator"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_double_door_refrigerator_e22_2x1_r1_0_1",
+    "copy-from": "f_imm_double_door_refrigerator",
+    "looks_like": "f_imm_double_door_refrigerator"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_double_door_refrigerator_e22_2x1_r2_0_0",
+    "copy-from": "f_imm_double_door_refrigerator",
+    "looks_like": "f_imm_double_door_refrigerator"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_double_door_refrigerator_e22_2x1_r2_1_0",
+    "copy-from": "f_imm_double_door_refrigerator",
+    "looks_like": "f_imm_double_door_refrigerator"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_double_door_refrigerator_e22_2x1_r3_0_0",
+    "copy-from": "f_imm_double_door_refrigerator",
+    "looks_like": "f_imm_double_door_refrigerator"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_double_door_refrigerator_e22_2x1_r3_0_1",
+    "copy-from": "f_imm_double_door_refrigerator",
+    "looks_like": "f_imm_double_door_refrigerator"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_electric_range_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_electric_range",
+    "looks_like": "f_imm_electric_range"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_electric_range_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_electric_range",
+    "looks_like": "f_imm_electric_range"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_electric_range_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_electric_range",
+    "looks_like": "f_imm_electric_range"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_electrical_conduit_bank_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_electrical_conduit_bank",
+    "looks_like": "f_imm_electrical_conduit_bank"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_electrical_conduit_bank_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_electrical_conduit_bank",
+    "looks_like": "f_imm_electrical_conduit_bank"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_electrical_conduit_bank_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_electrical_conduit_bank",
+    "looks_like": "f_imm_electrical_conduit_bank"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_electrical_control_cabinet_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_electrical_control_cabinet",
+    "looks_like": "f_imm_electrical_control_cabinet"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_electrical_control_cabinet_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_electrical_control_cabinet",
+    "looks_like": "f_imm_electrical_control_cabinet"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_electrical_control_cabinet_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_electrical_control_cabinet",
+    "looks_like": "f_imm_electrical_control_cabinet"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_electron_microscope_station_e22_2x1_r0_0_0",
+    "copy-from": "f_imm_electron_microscope_station",
+    "looks_like": "f_imm_electron_microscope_station"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_electron_microscope_station_e22_2x1_r0_1_0",
+    "copy-from": "f_imm_electron_microscope_station",
+    "looks_like": "f_imm_electron_microscope_station"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_electron_microscope_station_e22_2x1_r1_0_0",
+    "copy-from": "f_imm_electron_microscope_station",
+    "looks_like": "f_imm_electron_microscope_station"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_electron_microscope_station_e22_2x1_r1_0_1",
+    "copy-from": "f_imm_electron_microscope_station",
+    "looks_like": "f_imm_electron_microscope_station"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_electron_microscope_station_e22_2x1_r2_0_0",
+    "copy-from": "f_imm_electron_microscope_station",
+    "looks_like": "f_imm_electron_microscope_station"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_electron_microscope_station_e22_2x1_r2_1_0",
+    "copy-from": "f_imm_electron_microscope_station",
+    "looks_like": "f_imm_electron_microscope_station"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_electron_microscope_station_e22_2x1_r3_0_0",
+    "copy-from": "f_imm_electron_microscope_station",
+    "looks_like": "f_imm_electron_microscope_station"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_electron_microscope_station_e22_2x1_r3_0_1",
+    "copy-from": "f_imm_electron_microscope_station",
+    "looks_like": "f_imm_electron_microscope_station"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_examination_couch_e22_1x2_r0_0_0",
+    "copy-from": "f_imm_examination_couch",
+    "looks_like": "f_imm_examination_couch"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_examination_couch_e22_1x2_r0_0_1",
+    "copy-from": "f_imm_examination_couch",
+    "looks_like": "f_imm_examination_couch"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_examination_couch_e22_1x2_r1_0_0",
+    "copy-from": "f_imm_examination_couch",
+    "looks_like": "f_imm_examination_couch"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_examination_couch_e22_1x2_r1_1_0",
+    "copy-from": "f_imm_examination_couch",
+    "looks_like": "f_imm_examination_couch"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_examination_couch_e22_1x2_r2_0_0",
+    "copy-from": "f_imm_examination_couch",
+    "looks_like": "f_imm_examination_couch"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_examination_couch_e22_1x2_r2_0_1",
+    "copy-from": "f_imm_examination_couch",
+    "looks_like": "f_imm_examination_couch"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_examination_couch_e22_1x2_r3_0_0",
+    "copy-from": "f_imm_examination_couch",
+    "looks_like": "f_imm_examination_couch"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_examination_couch_e22_1x2_r3_1_0",
+    "copy-from": "f_imm_examination_couch",
+    "looks_like": "f_imm_examination_couch"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_executive_office_chair_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_executive_office_chair",
+    "looks_like": "f_imm_executive_office_chair"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_executive_office_chair_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_executive_office_chair",
+    "looks_like": "f_imm_executive_office_chair"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_executive_office_chair_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_executive_office_chair",
+    "looks_like": "f_imm_executive_office_chair"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_executive_walnut_desk_e22_2x1_r0_0_0",
+    "copy-from": "f_imm_executive_walnut_desk",
+    "looks_like": "f_imm_executive_walnut_desk"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_executive_walnut_desk_e22_2x1_r0_1_0",
+    "copy-from": "f_imm_executive_walnut_desk",
+    "looks_like": "f_imm_executive_walnut_desk"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_executive_walnut_desk_e22_2x1_r1_0_0",
+    "copy-from": "f_imm_executive_walnut_desk",
+    "looks_like": "f_imm_executive_walnut_desk"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_executive_walnut_desk_e22_2x1_r1_0_1",
+    "copy-from": "f_imm_executive_walnut_desk",
+    "looks_like": "f_imm_executive_walnut_desk"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_executive_walnut_desk_e22_2x1_r2_0_0",
+    "copy-from": "f_imm_executive_walnut_desk",
+    "looks_like": "f_imm_executive_walnut_desk"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_executive_walnut_desk_e22_2x1_r2_1_0",
+    "copy-from": "f_imm_executive_walnut_desk",
+    "looks_like": "f_imm_executive_walnut_desk"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_executive_walnut_desk_e22_2x1_r3_0_0",
+    "copy-from": "f_imm_executive_walnut_desk",
+    "looks_like": "f_imm_executive_walnut_desk"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_executive_walnut_desk_e22_2x1_r3_0_1",
+    "copy-from": "f_imm_executive_walnut_desk",
+    "looks_like": "f_imm_executive_walnut_desk"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_fabric_sofa_e22_3x1_r0_0_0",
+    "copy-from": "f_imm_fabric_sofa",
+    "looks_like": "f_imm_fabric_sofa"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_fabric_sofa_e22_3x1_r0_1_0",
+    "copy-from": "f_imm_fabric_sofa",
+    "looks_like": "f_imm_fabric_sofa"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_fabric_sofa_e22_3x1_r0_2_0",
+    "copy-from": "f_imm_fabric_sofa",
+    "looks_like": "f_imm_fabric_sofa"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_fabric_sofa_e22_3x1_r1_0_0",
+    "copy-from": "f_imm_fabric_sofa",
+    "looks_like": "f_imm_fabric_sofa"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_fabric_sofa_e22_3x1_r1_0_1",
+    "copy-from": "f_imm_fabric_sofa",
+    "looks_like": "f_imm_fabric_sofa"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_fabric_sofa_e22_3x1_r1_0_2",
+    "copy-from": "f_imm_fabric_sofa",
+    "looks_like": "f_imm_fabric_sofa"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_fabric_sofa_e22_3x1_r2_0_0",
+    "copy-from": "f_imm_fabric_sofa",
+    "looks_like": "f_imm_fabric_sofa"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_fabric_sofa_e22_3x1_r2_1_0",
+    "copy-from": "f_imm_fabric_sofa",
+    "looks_like": "f_imm_fabric_sofa"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_fabric_sofa_e22_3x1_r2_2_0",
+    "copy-from": "f_imm_fabric_sofa",
+    "looks_like": "f_imm_fabric_sofa"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_fabric_sofa_e22_3x1_r3_0_0",
+    "copy-from": "f_imm_fabric_sofa",
+    "looks_like": "f_imm_fabric_sofa"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_fabric_sofa_e22_3x1_r3_0_1",
+    "copy-from": "f_imm_fabric_sofa",
+    "looks_like": "f_imm_fabric_sofa"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_fabric_sofa_e22_3x1_r3_0_2",
+    "copy-from": "f_imm_fabric_sofa",
+    "looks_like": "f_imm_fabric_sofa"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_fitness_treadmill_e22_1x2_r0_0_0",
+    "copy-from": "f_imm_fitness_treadmill",
+    "looks_like": "f_imm_fitness_treadmill"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_fitness_treadmill_e22_1x2_r0_0_1",
+    "copy-from": "f_imm_fitness_treadmill",
+    "looks_like": "f_imm_fitness_treadmill"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_fitness_treadmill_e22_1x2_r1_0_0",
+    "copy-from": "f_imm_fitness_treadmill",
+    "looks_like": "f_imm_fitness_treadmill"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_fitness_treadmill_e22_1x2_r1_1_0",
+    "copy-from": "f_imm_fitness_treadmill",
+    "looks_like": "f_imm_fitness_treadmill"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_fitness_treadmill_e22_1x2_r2_0_0",
+    "copy-from": "f_imm_fitness_treadmill",
+    "looks_like": "f_imm_fitness_treadmill"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_fitness_treadmill_e22_1x2_r2_0_1",
+    "copy-from": "f_imm_fitness_treadmill",
+    "looks_like": "f_imm_fitness_treadmill"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_fitness_treadmill_e22_1x2_r3_0_0",
+    "copy-from": "f_imm_fitness_treadmill",
+    "looks_like": "f_imm_fitness_treadmill"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_fitness_treadmill_e22_1x2_r3_1_0",
+    "copy-from": "f_imm_fitness_treadmill",
+    "looks_like": "f_imm_fitness_treadmill"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_freestanding_gas_range_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_freestanding_gas_range",
+    "looks_like": "f_imm_freestanding_gas_range"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_freestanding_gas_range_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_freestanding_gas_range",
+    "looks_like": "f_imm_freestanding_gas_range"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_freestanding_gas_range_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_freestanding_gas_range",
+    "looks_like": "f_imm_freestanding_gas_range"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_garden_planter_box_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_garden_planter_box",
+    "looks_like": "f_imm_garden_planter_box"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_garden_planter_box_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_garden_planter_box",
+    "looks_like": "f_imm_garden_planter_box"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_glass_coffee_table_e22_2x1_r0_0_0",
+    "copy-from": "f_imm_glass_coffee_table",
+    "looks_like": "f_imm_glass_coffee_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_glass_coffee_table_e22_2x1_r0_1_0",
+    "copy-from": "f_imm_glass_coffee_table",
+    "looks_like": "f_imm_glass_coffee_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_glass_coffee_table_e22_2x1_r1_0_0",
+    "copy-from": "f_imm_glass_coffee_table",
+    "looks_like": "f_imm_glass_coffee_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_glass_coffee_table_e22_2x1_r1_0_1",
+    "copy-from": "f_imm_glass_coffee_table",
+    "looks_like": "f_imm_glass_coffee_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_glass_coffee_table_e22_2x1_r2_0_0",
+    "copy-from": "f_imm_glass_coffee_table",
+    "looks_like": "f_imm_glass_coffee_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_glass_coffee_table_e22_2x1_r2_1_0",
+    "copy-from": "f_imm_glass_coffee_table",
+    "looks_like": "f_imm_glass_coffee_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_glass_coffee_table_e22_2x1_r3_0_0",
+    "copy-from": "f_imm_glass_coffee_table",
+    "looks_like": "f_imm_glass_coffee_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_glass_coffee_table_e22_2x1_r3_0_1",
+    "copy-from": "f_imm_glass_coffee_table",
+    "looks_like": "f_imm_glass_coffee_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_glass_retail_display_e22_2x1_r0_0_0",
+    "copy-from": "f_imm_glass_retail_display",
+    "looks_like": "f_imm_glass_retail_display"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_glass_retail_display_e22_2x1_r0_1_0",
+    "copy-from": "f_imm_glass_retail_display",
+    "looks_like": "f_imm_glass_retail_display"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_glass_retail_display_e22_2x1_r1_0_0",
+    "copy-from": "f_imm_glass_retail_display",
+    "looks_like": "f_imm_glass_retail_display"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_glass_retail_display_e22_2x1_r1_0_1",
+    "copy-from": "f_imm_glass_retail_display",
+    "looks_like": "f_imm_glass_retail_display"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_glass_retail_display_e22_2x1_r2_0_0",
+    "copy-from": "f_imm_glass_retail_display",
+    "looks_like": "f_imm_glass_retail_display"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_glass_retail_display_e22_2x1_r2_1_0",
+    "copy-from": "f_imm_glass_retail_display",
+    "looks_like": "f_imm_glass_retail_display"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_glass_retail_display_e22_2x1_r3_0_0",
+    "copy-from": "f_imm_glass_retail_display",
+    "looks_like": "f_imm_glass_retail_display"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_glass_retail_display_e22_2x1_r3_0_1",
+    "copy-from": "f_imm_glass_retail_display",
+    "looks_like": "f_imm_glass_retail_display"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_glass_shower_cubicle_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_glass_shower_cubicle",
+    "looks_like": "f_imm_glass_shower_cubicle"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_glass_shower_cubicle_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_glass_shower_cubicle",
+    "looks_like": "f_imm_glass_shower_cubicle"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_glass_shower_cubicle_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_glass_shower_cubicle",
+    "looks_like": "f_imm_glass_shower_cubicle"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_guard_station_bench_e22_2x1_r0_0_0",
+    "copy-from": "f_imm_guard_station_bench",
+    "looks_like": "f_imm_guard_station_bench"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_guard_station_bench_e22_2x1_r0_1_0",
+    "copy-from": "f_imm_guard_station_bench",
+    "looks_like": "f_imm_guard_station_bench"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_guard_station_bench_e22_2x1_r1_0_0",
+    "copy-from": "f_imm_guard_station_bench",
+    "looks_like": "f_imm_guard_station_bench"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_guard_station_bench_e22_2x1_r1_0_1",
+    "copy-from": "f_imm_guard_station_bench",
+    "looks_like": "f_imm_guard_station_bench"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_guard_station_bench_e22_2x1_r2_0_0",
+    "copy-from": "f_imm_guard_station_bench",
+    "looks_like": "f_imm_guard_station_bench"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_guard_station_bench_e22_2x1_r2_1_0",
+    "copy-from": "f_imm_guard_station_bench",
+    "looks_like": "f_imm_guard_station_bench"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_guard_station_bench_e22_2x1_r3_0_0",
+    "copy-from": "f_imm_guard_station_bench",
+    "looks_like": "f_imm_guard_station_bench"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_guard_station_bench_e22_2x1_r3_0_1",
+    "copy-from": "f_imm_guard_station_bench",
+    "looks_like": "f_imm_guard_station_bench"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_hose_reel_station_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_hose_reel_station",
+    "looks_like": "f_imm_hose_reel_station"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_hose_reel_station_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_hose_reel_station",
+    "looks_like": "f_imm_hose_reel_station"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_hose_reel_station_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_hose_reel_station",
+    "looks_like": "f_imm_hose_reel_station"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_hydraulic_power_unit_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_hydraulic_power_unit",
+    "looks_like": "f_imm_hydraulic_power_unit"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_hydraulic_power_unit_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_hydraulic_power_unit",
+    "looks_like": "f_imm_hydraulic_power_unit"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_hydraulic_power_unit_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_hydraulic_power_unit",
+    "looks_like": "f_imm_hydraulic_power_unit"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_hydraulic_press_e22_2x2_r1_0_0",
+    "copy-from": "f_imm_hydraulic_press",
+    "looks_like": "f_imm_hydraulic_press"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_hydraulic_press_e22_2x2_r1_0_1",
+    "copy-from": "f_imm_hydraulic_press",
+    "looks_like": "f_imm_hydraulic_press"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_hydraulic_press_e22_2x2_r1_1_0",
+    "copy-from": "f_imm_hydraulic_press",
+    "looks_like": "f_imm_hydraulic_press"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_hydraulic_press_e22_2x2_r1_1_1",
+    "copy-from": "f_imm_hydraulic_press",
+    "looks_like": "f_imm_hydraulic_press"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_hydraulic_press_e22_2x2_r2_0_0",
+    "copy-from": "f_imm_hydraulic_press",
+    "looks_like": "f_imm_hydraulic_press"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_hydraulic_press_e22_2x2_r2_0_1",
+    "copy-from": "f_imm_hydraulic_press",
+    "looks_like": "f_imm_hydraulic_press"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_hydraulic_press_e22_2x2_r2_1_0",
+    "copy-from": "f_imm_hydraulic_press",
+    "looks_like": "f_imm_hydraulic_press"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_hydraulic_press_e22_2x2_r2_1_1",
+    "copy-from": "f_imm_hydraulic_press",
+    "looks_like": "f_imm_hydraulic_press"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_hydraulic_press_e22_2x2_r3_0_0",
+    "copy-from": "f_imm_hydraulic_press",
+    "looks_like": "f_imm_hydraulic_press"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_hydraulic_press_e22_2x2_r3_0_1",
+    "copy-from": "f_imm_hydraulic_press",
+    "looks_like": "f_imm_hydraulic_press"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_hydraulic_press_e22_2x2_r3_1_0",
+    "copy-from": "f_imm_hydraulic_press",
+    "looks_like": "f_imm_hydraulic_press"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_hydraulic_press_e22_2x2_r3_1_1",
+    "copy-from": "f_imm_hydraulic_press",
+    "looks_like": "f_imm_hydraulic_press"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_indoor_bamboo_planter_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_indoor_bamboo_planter",
+    "looks_like": "f_imm_indoor_bamboo_planter"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_indoor_bamboo_planter_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_indoor_bamboo_planter",
+    "looks_like": "f_imm_indoor_bamboo_planter"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_indoor_bamboo_planter_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_indoor_bamboo_planter",
+    "looks_like": "f_imm_indoor_bamboo_planter"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_indoor_ficus_planter_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_indoor_ficus_planter",
+    "looks_like": "f_imm_indoor_ficus_planter"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_indoor_ficus_planter_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_indoor_ficus_planter",
+    "looks_like": "f_imm_indoor_ficus_planter"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_indoor_ficus_planter_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_indoor_ficus_planter",
+    "looks_like": "f_imm_indoor_ficus_planter"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_industrial_air_compressor_e22_2x1_r0_0_0",
+    "copy-from": "f_imm_industrial_air_compressor",
+    "looks_like": "f_imm_industrial_air_compressor"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_industrial_air_compressor_e22_2x1_r0_1_0",
+    "copy-from": "f_imm_industrial_air_compressor",
+    "looks_like": "f_imm_industrial_air_compressor"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_industrial_air_compressor_e22_2x1_r1_0_0",
+    "copy-from": "f_imm_industrial_air_compressor",
+    "looks_like": "f_imm_industrial_air_compressor"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_industrial_air_compressor_e22_2x1_r1_0_1",
+    "copy-from": "f_imm_industrial_air_compressor",
+    "looks_like": "f_imm_industrial_air_compressor"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_industrial_air_compressor_e22_2x1_r2_0_0",
+    "copy-from": "f_imm_industrial_air_compressor",
+    "looks_like": "f_imm_industrial_air_compressor"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_industrial_air_compressor_e22_2x1_r2_1_0",
+    "copy-from": "f_imm_industrial_air_compressor",
+    "looks_like": "f_imm_industrial_air_compressor"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_industrial_air_compressor_e22_2x1_r3_0_0",
+    "copy-from": "f_imm_industrial_air_compressor",
+    "looks_like": "f_imm_industrial_air_compressor"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_industrial_air_compressor_e22_2x1_r3_0_1",
+    "copy-from": "f_imm_industrial_air_compressor",
+    "looks_like": "f_imm_industrial_air_compressor"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_industrial_mixer_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_industrial_mixer",
+    "looks_like": "f_imm_industrial_mixer"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_industrial_mixer_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_industrial_mixer",
+    "looks_like": "f_imm_industrial_mixer"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_industrial_mixer_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_industrial_mixer",
+    "looks_like": "f_imm_industrial_mixer"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_industrial_pump_housing_e22_2x1_r0_0_0",
+    "copy-from": "f_imm_industrial_pump_housing",
+    "looks_like": "f_imm_industrial_pump_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_industrial_pump_housing_e22_2x1_r0_1_0",
+    "copy-from": "f_imm_industrial_pump_housing",
+    "looks_like": "f_imm_industrial_pump_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_industrial_pump_housing_e22_2x1_r1_0_0",
+    "copy-from": "f_imm_industrial_pump_housing",
+    "looks_like": "f_imm_industrial_pump_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_industrial_pump_housing_e22_2x1_r1_0_1",
+    "copy-from": "f_imm_industrial_pump_housing",
+    "looks_like": "f_imm_industrial_pump_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_industrial_pump_housing_e22_2x1_r2_0_0",
+    "copy-from": "f_imm_industrial_pump_housing",
+    "looks_like": "f_imm_industrial_pump_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_industrial_pump_housing_e22_2x1_r2_1_0",
+    "copy-from": "f_imm_industrial_pump_housing",
+    "looks_like": "f_imm_industrial_pump_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_industrial_pump_housing_e22_2x1_r3_0_0",
+    "copy-from": "f_imm_industrial_pump_housing",
+    "looks_like": "f_imm_industrial_pump_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_industrial_pump_housing_e22_2x1_r3_0_1",
+    "copy-from": "f_imm_industrial_pump_housing",
+    "looks_like": "f_imm_industrial_pump_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_industrial_tool_board_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_industrial_tool_board",
+    "looks_like": "f_imm_industrial_tool_board"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_industrial_tool_board_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_industrial_tool_board",
+    "looks_like": "f_imm_industrial_tool_board"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_industrial_tool_board_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_industrial_tool_board",
+    "looks_like": "f_imm_industrial_tool_board"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_industrial_tool_cabinet_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_industrial_tool_cabinet",
+    "looks_like": "f_imm_industrial_tool_cabinet"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_industrial_tool_cabinet_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_industrial_tool_cabinet",
+    "looks_like": "f_imm_industrial_tool_cabinet"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_industrial_tool_cabinet_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_industrial_tool_cabinet",
+    "looks_like": "f_imm_industrial_tool_cabinet"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_industrial_wash_sink_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_industrial_wash_sink",
+    "looks_like": "f_imm_industrial_wash_sink"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_industrial_wash_sink_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_industrial_wash_sink",
+    "looks_like": "f_imm_industrial_wash_sink"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_industrial_wash_sink_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_industrial_wash_sink",
+    "looks_like": "f_imm_industrial_wash_sink"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_inspection_workstation_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_inspection_workstation",
+    "looks_like": "f_imm_inspection_workstation"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_inspection_workstation_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_inspection_workstation",
+    "looks_like": "f_imm_inspection_workstation"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_inspection_workstation_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_inspection_workstation",
+    "looks_like": "f_imm_inspection_workstation"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_intensive_care_bed_e22_1x2_r0_0_0",
+    "copy-from": "f_imm_intensive_care_bed",
+    "looks_like": "f_imm_intensive_care_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_intensive_care_bed_e22_1x2_r0_0_1",
+    "copy-from": "f_imm_intensive_care_bed",
+    "looks_like": "f_imm_intensive_care_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_intensive_care_bed_e22_1x2_r1_0_0",
+    "copy-from": "f_imm_intensive_care_bed",
+    "looks_like": "f_imm_intensive_care_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_intensive_care_bed_e22_1x2_r1_1_0",
+    "copy-from": "f_imm_intensive_care_bed",
+    "looks_like": "f_imm_intensive_care_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_intensive_care_bed_e22_1x2_r2_0_0",
+    "copy-from": "f_imm_intensive_care_bed",
+    "looks_like": "f_imm_intensive_care_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_intensive_care_bed_e22_1x2_r2_0_1",
+    "copy-from": "f_imm_intensive_care_bed",
+    "looks_like": "f_imm_intensive_care_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_intensive_care_bed_e22_1x2_r3_0_0",
+    "copy-from": "f_imm_intensive_care_bed",
+    "looks_like": "f_imm_intensive_care_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_intensive_care_bed_e22_1x2_r3_1_0",
+    "copy-from": "f_imm_intensive_care_bed",
+    "looks_like": "f_imm_intensive_care_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_iv_infusion_stand_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_iv_infusion_stand",
+    "looks_like": "f_imm_iv_infusion_stand"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_iv_infusion_stand_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_iv_infusion_stand",
+    "looks_like": "f_imm_iv_infusion_stand"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_iv_infusion_stand_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_iv_infusion_stand",
+    "looks_like": "f_imm_iv_infusion_stand"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_kitchen_island_e22_2x1_r0_0_0",
+    "copy-from": "f_imm_kitchen_island",
+    "looks_like": "f_imm_kitchen_island"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_kitchen_island_e22_2x1_r0_1_0",
+    "copy-from": "f_imm_kitchen_island",
+    "looks_like": "f_imm_kitchen_island"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_kitchen_island_e22_2x1_r1_0_0",
+    "copy-from": "f_imm_kitchen_island",
+    "looks_like": "f_imm_kitchen_island"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_kitchen_island_e22_2x1_r1_0_1",
+    "copy-from": "f_imm_kitchen_island",
+    "looks_like": "f_imm_kitchen_island"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_kitchen_island_e22_2x1_r2_0_0",
+    "copy-from": "f_imm_kitchen_island",
+    "looks_like": "f_imm_kitchen_island"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_kitchen_island_e22_2x1_r2_1_0",
+    "copy-from": "f_imm_kitchen_island",
+    "looks_like": "f_imm_kitchen_island"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_kitchen_island_e22_2x1_r3_0_0",
+    "copy-from": "f_imm_kitchen_island",
+    "looks_like": "f_imm_kitchen_island"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_kitchen_island_e22_2x1_r3_0_1",
+    "copy-from": "f_imm_kitchen_island",
+    "looks_like": "f_imm_kitchen_island"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_laboratory_decontamination_shower_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_laboratory_decontamination_shower",
+    "looks_like": "f_imm_laboratory_decontamination_shower"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_laboratory_decontamination_shower_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_laboratory_decontamination_shower",
+    "looks_like": "f_imm_laboratory_decontamination_shower"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_laboratory_decontamination_shower_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_laboratory_decontamination_shower",
+    "looks_like": "f_imm_laboratory_decontamination_shower"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_laboratory_equipment_cabinet_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_laboratory_equipment_cabinet",
+    "looks_like": "f_imm_laboratory_equipment_cabinet"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_laboratory_equipment_cabinet_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_laboratory_equipment_cabinet",
+    "looks_like": "f_imm_laboratory_equipment_cabinet"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_laboratory_equipment_cabinet_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_laboratory_equipment_cabinet",
+    "looks_like": "f_imm_laboratory_equipment_cabinet"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_laboratory_fume_hood_e22_2x1_r0_0_0",
+    "copy-from": "f_imm_laboratory_fume_hood",
+    "looks_like": "f_imm_laboratory_fume_hood"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_laboratory_fume_hood_e22_2x1_r0_1_0",
+    "copy-from": "f_imm_laboratory_fume_hood",
+    "looks_like": "f_imm_laboratory_fume_hood"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_laboratory_fume_hood_e22_2x1_r1_0_0",
+    "copy-from": "f_imm_laboratory_fume_hood",
+    "looks_like": "f_imm_laboratory_fume_hood"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_laboratory_fume_hood_e22_2x1_r1_0_1",
+    "copy-from": "f_imm_laboratory_fume_hood",
+    "looks_like": "f_imm_laboratory_fume_hood"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_laboratory_fume_hood_e22_2x1_r2_0_0",
+    "copy-from": "f_imm_laboratory_fume_hood",
+    "looks_like": "f_imm_laboratory_fume_hood"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_laboratory_fume_hood_e22_2x1_r2_1_0",
+    "copy-from": "f_imm_laboratory_fume_hood",
+    "looks_like": "f_imm_laboratory_fume_hood"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_laboratory_fume_hood_e22_2x1_r3_0_0",
+    "copy-from": "f_imm_laboratory_fume_hood",
+    "looks_like": "f_imm_laboratory_fume_hood"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_laboratory_fume_hood_e22_2x1_r3_0_1",
+    "copy-from": "f_imm_laboratory_fume_hood",
+    "looks_like": "f_imm_laboratory_fume_hood"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_large_framed_mirror_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_large_framed_mirror",
+    "looks_like": "f_imm_large_framed_mirror"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_leather_club_chair_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_leather_club_chair",
+    "looks_like": "f_imm_leather_club_chair"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_leather_club_chair_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_leather_club_chair",
+    "looks_like": "f_imm_leather_club_chair"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_leather_club_chair_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_leather_club_chair",
+    "looks_like": "f_imm_leather_club_chair"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_leather_sofa_e22_3x1_r1_0_0",
+    "copy-from": "f_imm_leather_sofa",
+    "looks_like": "f_imm_leather_sofa"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_leather_sofa_e22_3x1_r1_0_1",
+    "copy-from": "f_imm_leather_sofa",
+    "looks_like": "f_imm_leather_sofa"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_leather_sofa_e22_3x1_r1_0_2",
+    "copy-from": "f_imm_leather_sofa",
+    "looks_like": "f_imm_leather_sofa"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_leather_sofa_e22_3x1_r2_0_0",
+    "copy-from": "f_imm_leather_sofa",
+    "looks_like": "f_imm_leather_sofa"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_leather_sofa_e22_3x1_r2_1_0",
+    "copy-from": "f_imm_leather_sofa",
+    "looks_like": "f_imm_leather_sofa"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_leather_sofa_e22_3x1_r2_2_0",
+    "copy-from": "f_imm_leather_sofa",
+    "looks_like": "f_imm_leather_sofa"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_leather_sofa_e22_3x1_r3_0_0",
+    "copy-from": "f_imm_leather_sofa",
+    "looks_like": "f_imm_leather_sofa"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_leather_sofa_e22_3x1_r3_0_1",
+    "copy-from": "f_imm_leather_sofa",
+    "looks_like": "f_imm_leather_sofa"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_leather_sofa_e22_3x1_r3_0_2",
+    "copy-from": "f_imm_leather_sofa",
+    "looks_like": "f_imm_leather_sofa"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_linen_armchair_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_linen_armchair",
+    "looks_like": "f_imm_linen_armchair"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_linen_armchair_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_linen_armchair",
+    "looks_like": "f_imm_linen_armchair"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_linen_armchair_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_linen_armchair",
+    "looks_like": "f_imm_linen_armchair"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_low_bookcase_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_low_bookcase",
+    "looks_like": "f_imm_low_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_low_bookcase_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_low_bookcase",
+    "looks_like": "f_imm_low_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_low_bookcase_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_low_bookcase",
+    "looks_like": "f_imm_low_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_low_bookcase_e22_2x1_r0_0_0",
+    "copy-from": "f_imm_low_bookcase",
+    "looks_like": "f_imm_low_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_low_bookcase_e22_2x1_r0_1_0",
+    "copy-from": "f_imm_low_bookcase",
+    "looks_like": "f_imm_low_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_low_bookcase_e22_2x1_r1_0_0",
+    "copy-from": "f_imm_low_bookcase",
+    "looks_like": "f_imm_low_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_low_bookcase_e22_2x1_r1_0_1",
+    "copy-from": "f_imm_low_bookcase",
+    "looks_like": "f_imm_low_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_low_bookcase_e22_2x1_r2_0_0",
+    "copy-from": "f_imm_low_bookcase",
+    "looks_like": "f_imm_low_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_low_bookcase_e22_2x1_r2_1_0",
+    "copy-from": "f_imm_low_bookcase",
+    "looks_like": "f_imm_low_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_low_bookcase_e22_2x1_r3_0_0",
+    "copy-from": "f_imm_low_bookcase",
+    "looks_like": "f_imm_low_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_low_bookcase_e22_2x1_r3_0_1",
+    "copy-from": "f_imm_low_bookcase",
+    "looks_like": "f_imm_low_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_low_bookcase_e22_3x1_r0_0_0",
+    "copy-from": "f_imm_low_bookcase",
+    "looks_like": "f_imm_low_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_low_bookcase_e22_3x1_r0_1_0",
+    "copy-from": "f_imm_low_bookcase",
+    "looks_like": "f_imm_low_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_low_bookcase_e22_3x1_r0_2_0",
+    "copy-from": "f_imm_low_bookcase",
+    "looks_like": "f_imm_low_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_low_bookcase_e22_3x1_r2_0_0",
+    "copy-from": "f_imm_low_bookcase",
+    "looks_like": "f_imm_low_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_low_bookcase_e22_3x1_r2_1_0",
+    "copy-from": "f_imm_low_bookcase",
+    "looks_like": "f_imm_low_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_low_bookcase_e22_3x1_r2_2_0",
+    "copy-from": "f_imm_low_bookcase",
+    "looks_like": "f_imm_low_bookcase"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_low_platform_bed_e22_2x2_r0_0_0",
+    "copy-from": "f_imm_low_platform_bed",
+    "looks_like": "f_imm_low_platform_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_low_platform_bed_e22_2x2_r0_0_1",
+    "copy-from": "f_imm_low_platform_bed",
+    "looks_like": "f_imm_low_platform_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_low_platform_bed_e22_2x2_r0_1_0",
+    "copy-from": "f_imm_low_platform_bed",
+    "looks_like": "f_imm_low_platform_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_low_platform_bed_e22_2x2_r0_1_1",
+    "copy-from": "f_imm_low_platform_bed",
+    "looks_like": "f_imm_low_platform_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_low_platform_bed_e22_2x2_r1_0_0",
+    "copy-from": "f_imm_low_platform_bed",
+    "looks_like": "f_imm_low_platform_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_low_platform_bed_e22_2x2_r1_0_1",
+    "copy-from": "f_imm_low_platform_bed",
+    "looks_like": "f_imm_low_platform_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_low_platform_bed_e22_2x2_r1_1_0",
+    "copy-from": "f_imm_low_platform_bed",
+    "looks_like": "f_imm_low_platform_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_low_platform_bed_e22_2x2_r1_1_1",
+    "copy-from": "f_imm_low_platform_bed",
+    "looks_like": "f_imm_low_platform_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_low_platform_bed_e22_2x2_r2_0_0",
+    "copy-from": "f_imm_low_platform_bed",
+    "looks_like": "f_imm_low_platform_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_low_platform_bed_e22_2x2_r2_0_1",
+    "copy-from": "f_imm_low_platform_bed",
+    "looks_like": "f_imm_low_platform_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_low_platform_bed_e22_2x2_r2_1_0",
+    "copy-from": "f_imm_low_platform_bed",
+    "looks_like": "f_imm_low_platform_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_low_platform_bed_e22_2x2_r2_1_1",
+    "copy-from": "f_imm_low_platform_bed",
+    "looks_like": "f_imm_low_platform_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_low_platform_bed_e22_2x2_r3_0_0",
+    "copy-from": "f_imm_low_platform_bed",
+    "looks_like": "f_imm_low_platform_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_low_platform_bed_e22_2x2_r3_0_1",
+    "copy-from": "f_imm_low_platform_bed",
+    "looks_like": "f_imm_low_platform_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_low_platform_bed_e22_2x2_r3_1_0",
+    "copy-from": "f_imm_low_platform_bed",
+    "looks_like": "f_imm_low_platform_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_low_platform_bed_e22_2x2_r3_1_1",
+    "copy-from": "f_imm_low_platform_bed",
+    "looks_like": "f_imm_low_platform_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_low_product_display_stand_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_low_product_display_stand",
+    "looks_like": "f_imm_low_product_display_stand"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_low_product_display_stand_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_low_product_display_stand",
+    "looks_like": "f_imm_low_product_display_stand"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_low_product_display_stand_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_low_product_display_stand",
+    "looks_like": "f_imm_low_product_display_stand"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_low_product_display_stand_e22_2x1_r1_0_0",
+    "copy-from": "f_imm_low_product_display_stand",
+    "looks_like": "f_imm_low_product_display_stand"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_low_product_display_stand_e22_2x1_r1_0_1",
+    "copy-from": "f_imm_low_product_display_stand",
+    "looks_like": "f_imm_low_product_display_stand"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_low_product_display_stand_e22_2x1_r3_0_0",
+    "copy-from": "f_imm_low_product_display_stand",
+    "looks_like": "f_imm_low_product_display_stand"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_low_product_display_stand_e22_2x1_r3_0_1",
+    "copy-from": "f_imm_low_product_display_stand",
+    "looks_like": "f_imm_low_product_display_stand"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_machine_shop_workbench_e22_2x1_r0_0_0",
+    "copy-from": "f_imm_machine_shop_workbench",
+    "looks_like": "f_imm_machine_shop_workbench"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_machine_shop_workbench_e22_2x1_r0_1_0",
+    "copy-from": "f_imm_machine_shop_workbench",
+    "looks_like": "f_imm_machine_shop_workbench"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_machine_shop_workbench_e22_2x1_r1_0_0",
+    "copy-from": "f_imm_machine_shop_workbench",
+    "looks_like": "f_imm_machine_shop_workbench"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_machine_shop_workbench_e22_2x1_r1_0_1",
+    "copy-from": "f_imm_machine_shop_workbench",
+    "looks_like": "f_imm_machine_shop_workbench"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_machine_shop_workbench_e22_2x1_r2_0_0",
+    "copy-from": "f_imm_machine_shop_workbench",
+    "looks_like": "f_imm_machine_shop_workbench"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_machine_shop_workbench_e22_2x1_r2_1_0",
+    "copy-from": "f_imm_machine_shop_workbench",
+    "looks_like": "f_imm_machine_shop_workbench"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_machine_shop_workbench_e22_2x1_r3_0_0",
+    "copy-from": "f_imm_machine_shop_workbench",
+    "looks_like": "f_imm_machine_shop_workbench"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_machine_shop_workbench_e22_2x1_r3_0_1",
+    "copy-from": "f_imm_machine_shop_workbench",
+    "looks_like": "f_imm_machine_shop_workbench"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_marine_engine_housing_e22_2x2_r0_0_0",
+    "copy-from": "f_imm_marine_engine_housing",
+    "looks_like": "f_imm_marine_engine_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_marine_engine_housing_e22_2x2_r0_0_1",
+    "copy-from": "f_imm_marine_engine_housing",
+    "looks_like": "f_imm_marine_engine_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_marine_engine_housing_e22_2x2_r0_1_0",
+    "copy-from": "f_imm_marine_engine_housing",
+    "looks_like": "f_imm_marine_engine_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_marine_engine_housing_e22_2x2_r0_1_1",
+    "copy-from": "f_imm_marine_engine_housing",
+    "looks_like": "f_imm_marine_engine_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_marine_engine_housing_e22_2x2_r1_0_0",
+    "copy-from": "f_imm_marine_engine_housing",
+    "looks_like": "f_imm_marine_engine_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_marine_engine_housing_e22_2x2_r1_0_1",
+    "copy-from": "f_imm_marine_engine_housing",
+    "looks_like": "f_imm_marine_engine_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_marine_engine_housing_e22_2x2_r1_1_0",
+    "copy-from": "f_imm_marine_engine_housing",
+    "looks_like": "f_imm_marine_engine_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_marine_engine_housing_e22_2x2_r1_1_1",
+    "copy-from": "f_imm_marine_engine_housing",
+    "looks_like": "f_imm_marine_engine_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_marine_engine_housing_e22_2x2_r2_0_0",
+    "copy-from": "f_imm_marine_engine_housing",
+    "looks_like": "f_imm_marine_engine_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_marine_engine_housing_e22_2x2_r2_0_1",
+    "copy-from": "f_imm_marine_engine_housing",
+    "looks_like": "f_imm_marine_engine_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_marine_engine_housing_e22_2x2_r2_1_0",
+    "copy-from": "f_imm_marine_engine_housing",
+    "looks_like": "f_imm_marine_engine_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_marine_engine_housing_e22_2x2_r2_1_1",
+    "copy-from": "f_imm_marine_engine_housing",
+    "looks_like": "f_imm_marine_engine_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_marine_engine_housing_e22_2x2_r3_0_0",
+    "copy-from": "f_imm_marine_engine_housing",
+    "looks_like": "f_imm_marine_engine_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_marine_engine_housing_e22_2x2_r3_0_1",
+    "copy-from": "f_imm_marine_engine_housing",
+    "looks_like": "f_imm_marine_engine_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_marine_engine_housing_e22_2x2_r3_1_0",
+    "copy-from": "f_imm_marine_engine_housing",
+    "looks_like": "f_imm_marine_engine_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_marine_engine_housing_e22_2x2_r3_1_1",
+    "copy-from": "f_imm_marine_engine_housing",
+    "looks_like": "f_imm_marine_engine_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_mass_spectrometer_housing_e22_2x1_r0_0_0",
+    "copy-from": "f_imm_mass_spectrometer_housing",
+    "looks_like": "f_imm_mass_spectrometer_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_mass_spectrometer_housing_e22_2x1_r0_1_0",
+    "copy-from": "f_imm_mass_spectrometer_housing",
+    "looks_like": "f_imm_mass_spectrometer_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_mass_spectrometer_housing_e22_2x1_r1_0_0",
+    "copy-from": "f_imm_mass_spectrometer_housing",
+    "looks_like": "f_imm_mass_spectrometer_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_mass_spectrometer_housing_e22_2x1_r1_0_1",
+    "copy-from": "f_imm_mass_spectrometer_housing",
+    "looks_like": "f_imm_mass_spectrometer_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_mass_spectrometer_housing_e22_2x1_r2_0_0",
+    "copy-from": "f_imm_mass_spectrometer_housing",
+    "looks_like": "f_imm_mass_spectrometer_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_mass_spectrometer_housing_e22_2x1_r2_1_0",
+    "copy-from": "f_imm_mass_spectrometer_housing",
+    "looks_like": "f_imm_mass_spectrometer_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_mass_spectrometer_housing_e22_2x1_r3_0_0",
+    "copy-from": "f_imm_mass_spectrometer_housing",
+    "looks_like": "f_imm_mass_spectrometer_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_mass_spectrometer_housing_e22_2x1_r3_0_1",
+    "copy-from": "f_imm_mass_spectrometer_housing",
+    "looks_like": "f_imm_mass_spectrometer_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_media_console_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_media_console",
+    "looks_like": "f_imm_media_console"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_media_console_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_media_console",
+    "looks_like": "f_imm_media_console"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_media_console_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_media_console",
+    "looks_like": "f_imm_media_console"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_mesh_office_chair_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_mesh_office_chair",
+    "looks_like": "f_imm_mesh_office_chair"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_mesh_office_chair_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_mesh_office_chair",
+    "looks_like": "f_imm_mesh_office_chair"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_mesh_office_chair_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_mesh_office_chair",
+    "looks_like": "f_imm_mesh_office_chair"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_modern_lounge_chair_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_modern_lounge_chair",
+    "looks_like": "f_imm_modern_lounge_chair"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_modern_lounge_chair_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_modern_lounge_chair",
+    "looks_like": "f_imm_modern_lounge_chair"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_modern_lounge_chair_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_modern_lounge_chair",
+    "looks_like": "f_imm_modern_lounge_chair"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_modern_standing_lamp_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_modern_standing_lamp",
+    "looks_like": "f_imm_modern_standing_lamp"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_modern_standing_lamp_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_modern_standing_lamp",
+    "looks_like": "f_imm_modern_standing_lamp"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_modern_standing_lamp_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_modern_standing_lamp",
+    "looks_like": "f_imm_modern_standing_lamp"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_oak_coffee_table_e22_2x1_r0_0_0",
+    "copy-from": "f_imm_oak_coffee_table",
+    "looks_like": "f_imm_oak_coffee_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_oak_coffee_table_e22_2x1_r0_1_0",
+    "copy-from": "f_imm_oak_coffee_table",
+    "looks_like": "f_imm_oak_coffee_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_oak_coffee_table_e22_2x1_r1_0_0",
+    "copy-from": "f_imm_oak_coffee_table",
+    "looks_like": "f_imm_oak_coffee_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_oak_coffee_table_e22_2x1_r1_0_1",
+    "copy-from": "f_imm_oak_coffee_table",
+    "looks_like": "f_imm_oak_coffee_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_oak_coffee_table_e22_2x1_r2_0_0",
+    "copy-from": "f_imm_oak_coffee_table",
+    "looks_like": "f_imm_oak_coffee_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_oak_coffee_table_e22_2x1_r2_1_0",
+    "copy-from": "f_imm_oak_coffee_table",
+    "looks_like": "f_imm_oak_coffee_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_oak_coffee_table_e22_2x1_r3_0_0",
+    "copy-from": "f_imm_oak_coffee_table",
+    "looks_like": "f_imm_oak_coffee_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_oak_coffee_table_e22_2x1_r3_0_1",
+    "copy-from": "f_imm_oak_coffee_table",
+    "looks_like": "f_imm_oak_coffee_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_oak_framed_bed_e22_2x2_r0_0_0",
+    "copy-from": "f_imm_oak_framed_bed",
+    "looks_like": "f_imm_oak_framed_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_oak_framed_bed_e22_2x2_r0_0_1",
+    "copy-from": "f_imm_oak_framed_bed",
+    "looks_like": "f_imm_oak_framed_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_oak_framed_bed_e22_2x2_r0_1_0",
+    "copy-from": "f_imm_oak_framed_bed",
+    "looks_like": "f_imm_oak_framed_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_oak_framed_bed_e22_2x2_r0_1_1",
+    "copy-from": "f_imm_oak_framed_bed",
+    "looks_like": "f_imm_oak_framed_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_oak_framed_bed_e22_2x2_r1_0_0",
+    "copy-from": "f_imm_oak_framed_bed",
+    "looks_like": "f_imm_oak_framed_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_oak_framed_bed_e22_2x2_r1_0_1",
+    "copy-from": "f_imm_oak_framed_bed",
+    "looks_like": "f_imm_oak_framed_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_oak_framed_bed_e22_2x2_r1_1_0",
+    "copy-from": "f_imm_oak_framed_bed",
+    "looks_like": "f_imm_oak_framed_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_oak_framed_bed_e22_2x2_r1_1_1",
+    "copy-from": "f_imm_oak_framed_bed",
+    "looks_like": "f_imm_oak_framed_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_oak_framed_bed_e22_2x2_r2_0_0",
+    "copy-from": "f_imm_oak_framed_bed",
+    "looks_like": "f_imm_oak_framed_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_oak_framed_bed_e22_2x2_r2_0_1",
+    "copy-from": "f_imm_oak_framed_bed",
+    "looks_like": "f_imm_oak_framed_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_oak_framed_bed_e22_2x2_r2_1_0",
+    "copy-from": "f_imm_oak_framed_bed",
+    "looks_like": "f_imm_oak_framed_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_oak_framed_bed_e22_2x2_r2_1_1",
+    "copy-from": "f_imm_oak_framed_bed",
+    "looks_like": "f_imm_oak_framed_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_oak_framed_bed_e22_2x2_r3_0_0",
+    "copy-from": "f_imm_oak_framed_bed",
+    "looks_like": "f_imm_oak_framed_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_oak_framed_bed_e22_2x2_r3_0_1",
+    "copy-from": "f_imm_oak_framed_bed",
+    "looks_like": "f_imm_oak_framed_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_oak_framed_bed_e22_2x2_r3_1_0",
+    "copy-from": "f_imm_oak_framed_bed",
+    "looks_like": "f_imm_oak_framed_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_oak_framed_bed_e22_2x2_r3_1_1",
+    "copy-from": "f_imm_oak_framed_bed",
+    "looks_like": "f_imm_oak_framed_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_office_filing_unit_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_office_filing_unit",
+    "looks_like": "f_imm_office_filing_unit"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_office_filing_unit_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_office_filing_unit",
+    "looks_like": "f_imm_office_filing_unit"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_office_filing_unit_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_office_filing_unit",
+    "looks_like": "f_imm_office_filing_unit"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_office_printer_station_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_office_printer_station",
+    "looks_like": "f_imm_office_printer_station"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_office_printer_station_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_office_printer_station",
+    "looks_like": "f_imm_office_printer_station"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_office_printer_station_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_office_printer_station",
+    "looks_like": "f_imm_office_printer_station"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_oval_framed_mirror_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_oval_framed_mirror",
+    "looks_like": "f_imm_oval_framed_mirror"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_patient_monitoring_workstation_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_patient_monitoring_workstation",
+    "looks_like": "f_imm_patient_monitoring_workstation"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_patient_monitoring_workstation_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_patient_monitoring_workstation",
+    "looks_like": "f_imm_patient_monitoring_workstation"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_patient_monitoring_workstation_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_patient_monitoring_workstation",
+    "looks_like": "f_imm_patient_monitoring_workstation"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_pedestal_washbasin_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_pedestal_washbasin",
+    "looks_like": "f_imm_pedestal_washbasin"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_pedestal_washbasin_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_pedestal_washbasin",
+    "looks_like": "f_imm_pedestal_washbasin"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_pedestal_washbasin_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_pedestal_washbasin",
+    "looks_like": "f_imm_pedestal_washbasin"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_porcelain_kitchen_sink_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_porcelain_kitchen_sink",
+    "looks_like": "f_imm_porcelain_kitchen_sink"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_porcelain_kitchen_sink_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_porcelain_kitchen_sink",
+    "looks_like": "f_imm_porcelain_kitchen_sink"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_porcelain_kitchen_sink_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_porcelain_kitchen_sink",
+    "looks_like": "f_imm_porcelain_kitchen_sink"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_porcelain_toilet_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_porcelain_toilet",
+    "looks_like": "f_imm_porcelain_toilet"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_porcelain_toilet_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_porcelain_toilet",
+    "looks_like": "f_imm_porcelain_toilet"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_porcelain_toilet_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_porcelain_toilet",
+    "looks_like": "f_imm_porcelain_toilet"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_portable_exam_table_e22_1x2_r0_0_0",
+    "copy-from": "f_imm_portable_exam_table",
+    "looks_like": "f_imm_portable_exam_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_portable_exam_table_e22_1x2_r0_0_1",
+    "copy-from": "f_imm_portable_exam_table",
+    "looks_like": "f_imm_portable_exam_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_portable_exam_table_e22_1x2_r1_0_0",
+    "copy-from": "f_imm_portable_exam_table",
+    "looks_like": "f_imm_portable_exam_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_portable_exam_table_e22_1x2_r1_1_0",
+    "copy-from": "f_imm_portable_exam_table",
+    "looks_like": "f_imm_portable_exam_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_portable_exam_table_e22_1x2_r2_0_0",
+    "copy-from": "f_imm_portable_exam_table",
+    "looks_like": "f_imm_portable_exam_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_portable_exam_table_e22_1x2_r2_0_1",
+    "copy-from": "f_imm_portable_exam_table",
+    "looks_like": "f_imm_portable_exam_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_portable_exam_table_e22_1x2_r3_0_0",
+    "copy-from": "f_imm_portable_exam_table",
+    "looks_like": "f_imm_portable_exam_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_portable_exam_table_e22_1x2_r3_1_0",
+    "copy-from": "f_imm_portable_exam_table",
+    "looks_like": "f_imm_portable_exam_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_precision_lathe_e22_2x2_r0_0_0",
+    "copy-from": "f_imm_precision_lathe",
+    "looks_like": "f_imm_precision_lathe"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_precision_lathe_e22_2x2_r0_0_1",
+    "copy-from": "f_imm_precision_lathe",
+    "looks_like": "f_imm_precision_lathe"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_precision_lathe_e22_2x2_r0_1_0",
+    "copy-from": "f_imm_precision_lathe",
+    "looks_like": "f_imm_precision_lathe"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_precision_lathe_e22_2x2_r0_1_1",
+    "copy-from": "f_imm_precision_lathe",
+    "looks_like": "f_imm_precision_lathe"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_precision_lathe_e22_2x2_r1_0_0",
+    "copy-from": "f_imm_precision_lathe",
+    "looks_like": "f_imm_precision_lathe"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_precision_lathe_e22_2x2_r1_0_1",
+    "copy-from": "f_imm_precision_lathe",
+    "looks_like": "f_imm_precision_lathe"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_precision_lathe_e22_2x2_r1_1_0",
+    "copy-from": "f_imm_precision_lathe",
+    "looks_like": "f_imm_precision_lathe"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_precision_lathe_e22_2x2_r1_1_1",
+    "copy-from": "f_imm_precision_lathe",
+    "looks_like": "f_imm_precision_lathe"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_precision_lathe_e22_2x2_r2_0_0",
+    "copy-from": "f_imm_precision_lathe",
+    "looks_like": "f_imm_precision_lathe"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_precision_lathe_e22_2x2_r2_0_1",
+    "copy-from": "f_imm_precision_lathe",
+    "looks_like": "f_imm_precision_lathe"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_precision_lathe_e22_2x2_r2_1_0",
+    "copy-from": "f_imm_precision_lathe",
+    "looks_like": "f_imm_precision_lathe"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_precision_lathe_e22_2x2_r2_1_1",
+    "copy-from": "f_imm_precision_lathe",
+    "looks_like": "f_imm_precision_lathe"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_precision_lathe_e22_2x2_r3_0_0",
+    "copy-from": "f_imm_precision_lathe",
+    "looks_like": "f_imm_precision_lathe"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_precision_lathe_e22_2x2_r3_0_1",
+    "copy-from": "f_imm_precision_lathe",
+    "looks_like": "f_imm_precision_lathe"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_precision_lathe_e22_2x2_r3_1_0",
+    "copy-from": "f_imm_precision_lathe",
+    "looks_like": "f_imm_precision_lathe"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_precision_lathe_e22_2x2_r3_1_1",
+    "copy-from": "f_imm_precision_lathe",
+    "looks_like": "f_imm_precision_lathe"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_radar_display_station_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_radar_display_station",
+    "looks_like": "f_imm_radar_display_station"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_radar_display_station_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_radar_display_station",
+    "looks_like": "f_imm_radar_display_station"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_radar_display_station_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_radar_display_station",
+    "looks_like": "f_imm_radar_display_station"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_reception_workstation_e22_2x1_r0_0_0",
+    "copy-from": "f_imm_reception_workstation",
+    "looks_like": "f_imm_reception_workstation"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_reception_workstation_e22_2x1_r0_1_0",
+    "copy-from": "f_imm_reception_workstation",
+    "looks_like": "f_imm_reception_workstation"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_reception_workstation_e22_2x1_r1_0_0",
+    "copy-from": "f_imm_reception_workstation",
+    "looks_like": "f_imm_reception_workstation"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_reception_workstation_e22_2x1_r1_0_1",
+    "copy-from": "f_imm_reception_workstation",
+    "looks_like": "f_imm_reception_workstation"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_reception_workstation_e22_2x1_r2_0_0",
+    "copy-from": "f_imm_reception_workstation",
+    "looks_like": "f_imm_reception_workstation"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_reception_workstation_e22_2x1_r2_1_0",
+    "copy-from": "f_imm_reception_workstation",
+    "looks_like": "f_imm_reception_workstation"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_reception_workstation_e22_2x1_r3_0_0",
+    "copy-from": "f_imm_reception_workstation",
+    "looks_like": "f_imm_reception_workstation"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_reception_workstation_e22_2x1_r3_0_1",
+    "copy-from": "f_imm_reception_workstation",
+    "looks_like": "f_imm_reception_workstation"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_reinforced_sample_chamber_e22_2x2_r0_0_0",
+    "copy-from": "f_imm_reinforced_sample_chamber",
+    "looks_like": "f_imm_reinforced_sample_chamber"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_reinforced_sample_chamber_e22_2x2_r0_0_1",
+    "copy-from": "f_imm_reinforced_sample_chamber",
+    "looks_like": "f_imm_reinforced_sample_chamber"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_reinforced_sample_chamber_e22_2x2_r0_1_0",
+    "copy-from": "f_imm_reinforced_sample_chamber",
+    "looks_like": "f_imm_reinforced_sample_chamber"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_reinforced_sample_chamber_e22_2x2_r0_1_1",
+    "copy-from": "f_imm_reinforced_sample_chamber",
+    "looks_like": "f_imm_reinforced_sample_chamber"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_reinforced_sample_chamber_e22_2x2_r1_0_0",
+    "copy-from": "f_imm_reinforced_sample_chamber",
+    "looks_like": "f_imm_reinforced_sample_chamber"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_reinforced_sample_chamber_e22_2x2_r1_0_1",
+    "copy-from": "f_imm_reinforced_sample_chamber",
+    "looks_like": "f_imm_reinforced_sample_chamber"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_reinforced_sample_chamber_e22_2x2_r1_1_0",
+    "copy-from": "f_imm_reinforced_sample_chamber",
+    "looks_like": "f_imm_reinforced_sample_chamber"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_reinforced_sample_chamber_e22_2x2_r1_1_1",
+    "copy-from": "f_imm_reinforced_sample_chamber",
+    "looks_like": "f_imm_reinforced_sample_chamber"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_reinforced_sample_chamber_e22_2x2_r2_0_0",
+    "copy-from": "f_imm_reinforced_sample_chamber",
+    "looks_like": "f_imm_reinforced_sample_chamber"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_reinforced_sample_chamber_e22_2x2_r2_0_1",
+    "copy-from": "f_imm_reinforced_sample_chamber",
+    "looks_like": "f_imm_reinforced_sample_chamber"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_reinforced_sample_chamber_e22_2x2_r2_1_0",
+    "copy-from": "f_imm_reinforced_sample_chamber",
+    "looks_like": "f_imm_reinforced_sample_chamber"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_reinforced_sample_chamber_e22_2x2_r2_1_1",
+    "copy-from": "f_imm_reinforced_sample_chamber",
+    "looks_like": "f_imm_reinforced_sample_chamber"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_reinforced_sample_chamber_e22_2x2_r3_0_0",
+    "copy-from": "f_imm_reinforced_sample_chamber",
+    "looks_like": "f_imm_reinforced_sample_chamber"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_reinforced_sample_chamber_e22_2x2_r3_0_1",
+    "copy-from": "f_imm_reinforced_sample_chamber",
+    "looks_like": "f_imm_reinforced_sample_chamber"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_reinforced_sample_chamber_e22_2x2_r3_1_0",
+    "copy-from": "f_imm_reinforced_sample_chamber",
+    "looks_like": "f_imm_reinforced_sample_chamber"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_reinforced_sample_chamber_e22_2x2_r3_1_1",
+    "copy-from": "f_imm_reinforced_sample_chamber",
+    "looks_like": "f_imm_reinforced_sample_chamber"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_research_monitoring_console_e22_2x1_r0_0_0",
+    "copy-from": "f_imm_research_monitoring_console",
+    "looks_like": "f_imm_research_monitoring_console"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_research_monitoring_console_e22_2x1_r0_1_0",
+    "copy-from": "f_imm_research_monitoring_console",
+    "looks_like": "f_imm_research_monitoring_console"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_research_monitoring_console_e22_2x1_r1_0_0",
+    "copy-from": "f_imm_research_monitoring_console",
+    "looks_like": "f_imm_research_monitoring_console"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_research_monitoring_console_e22_2x1_r1_0_1",
+    "copy-from": "f_imm_research_monitoring_console",
+    "looks_like": "f_imm_research_monitoring_console"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_research_monitoring_console_e22_2x1_r2_0_0",
+    "copy-from": "f_imm_research_monitoring_console",
+    "looks_like": "f_imm_research_monitoring_console"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_research_monitoring_console_e22_2x1_r2_1_0",
+    "copy-from": "f_imm_research_monitoring_console",
+    "looks_like": "f_imm_research_monitoring_console"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_research_monitoring_console_e22_2x1_r3_0_0",
+    "copy-from": "f_imm_research_monitoring_console",
+    "looks_like": "f_imm_research_monitoring_console"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_research_monitoring_console_e22_2x1_r3_0_1",
+    "copy-from": "f_imm_research_monitoring_console",
+    "looks_like": "f_imm_research_monitoring_console"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_restaurant_preparation_table_e22_2x1_r0_0_0",
+    "copy-from": "f_imm_restaurant_preparation_table",
+    "looks_like": "f_imm_restaurant_preparation_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_restaurant_preparation_table_e22_2x1_r0_1_0",
+    "copy-from": "f_imm_restaurant_preparation_table",
+    "looks_like": "f_imm_restaurant_preparation_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_restaurant_preparation_table_e22_2x1_r1_0_0",
+    "copy-from": "f_imm_restaurant_preparation_table",
+    "looks_like": "f_imm_restaurant_preparation_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_restaurant_preparation_table_e22_2x1_r1_0_1",
+    "copy-from": "f_imm_restaurant_preparation_table",
+    "looks_like": "f_imm_restaurant_preparation_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_restaurant_preparation_table_e22_2x1_r2_0_0",
+    "copy-from": "f_imm_restaurant_preparation_table",
+    "looks_like": "f_imm_restaurant_preparation_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_restaurant_preparation_table_e22_2x1_r2_1_0",
+    "copy-from": "f_imm_restaurant_preparation_table",
+    "looks_like": "f_imm_restaurant_preparation_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_restaurant_preparation_table_e22_2x1_r3_0_0",
+    "copy-from": "f_imm_restaurant_preparation_table",
+    "looks_like": "f_imm_restaurant_preparation_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_restaurant_preparation_table_e22_2x1_r3_0_1",
+    "copy-from": "f_imm_restaurant_preparation_table",
+    "looks_like": "f_imm_restaurant_preparation_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_roller_conveyor_segment_e22_4x1_r1_0_0",
+    "copy-from": "f_imm_roller_conveyor_segment",
+    "looks_like": "f_imm_roller_conveyor_segment"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_roller_conveyor_segment_e22_4x1_r1_0_1",
+    "copy-from": "f_imm_roller_conveyor_segment",
+    "looks_like": "f_imm_roller_conveyor_segment"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_roller_conveyor_segment_e22_4x1_r1_0_2",
+    "copy-from": "f_imm_roller_conveyor_segment",
+    "looks_like": "f_imm_roller_conveyor_segment"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_roller_conveyor_segment_e22_4x1_r1_0_3",
+    "copy-from": "f_imm_roller_conveyor_segment",
+    "looks_like": "f_imm_roller_conveyor_segment"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_roller_conveyor_segment_e22_4x1_r2_0_0",
+    "copy-from": "f_imm_roller_conveyor_segment",
+    "looks_like": "f_imm_roller_conveyor_segment"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_roller_conveyor_segment_e22_4x1_r2_1_0",
+    "copy-from": "f_imm_roller_conveyor_segment",
+    "looks_like": "f_imm_roller_conveyor_segment"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_roller_conveyor_segment_e22_4x1_r2_2_0",
+    "copy-from": "f_imm_roller_conveyor_segment",
+    "looks_like": "f_imm_roller_conveyor_segment"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_roller_conveyor_segment_e22_4x1_r2_3_0",
+    "copy-from": "f_imm_roller_conveyor_segment",
+    "looks_like": "f_imm_roller_conveyor_segment"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_roller_conveyor_segment_e22_4x1_r3_0_0",
+    "copy-from": "f_imm_roller_conveyor_segment",
+    "looks_like": "f_imm_roller_conveyor_segment"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_roller_conveyor_segment_e22_4x1_r3_0_1",
+    "copy-from": "f_imm_roller_conveyor_segment",
+    "looks_like": "f_imm_roller_conveyor_segment"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_roller_conveyor_segment_e22_4x1_r3_0_2",
+    "copy-from": "f_imm_roller_conveyor_segment",
+    "looks_like": "f_imm_roller_conveyor_segment"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_roller_conveyor_segment_e22_4x1_r3_0_3",
+    "copy-from": "f_imm_roller_conveyor_segment",
+    "looks_like": "f_imm_roller_conveyor_segment"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_round_coffee_table_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_round_coffee_table",
+    "looks_like": "f_imm_round_coffee_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_round_coffee_table_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_round_coffee_table",
+    "looks_like": "f_imm_round_coffee_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_rowing_exercise_unit_e22_1x2_r0_0_0",
+    "copy-from": "f_imm_rowing_exercise_unit",
+    "looks_like": "f_imm_rowing_exercise_unit"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_rowing_exercise_unit_e22_1x2_r0_0_1",
+    "copy-from": "f_imm_rowing_exercise_unit",
+    "looks_like": "f_imm_rowing_exercise_unit"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_rowing_exercise_unit_e22_1x2_r1_0_0",
+    "copy-from": "f_imm_rowing_exercise_unit",
+    "looks_like": "f_imm_rowing_exercise_unit"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_rowing_exercise_unit_e22_1x2_r1_1_0",
+    "copy-from": "f_imm_rowing_exercise_unit",
+    "looks_like": "f_imm_rowing_exercise_unit"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_rowing_exercise_unit_e22_1x2_r2_0_0",
+    "copy-from": "f_imm_rowing_exercise_unit",
+    "looks_like": "f_imm_rowing_exercise_unit"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_rowing_exercise_unit_e22_1x2_r2_0_1",
+    "copy-from": "f_imm_rowing_exercise_unit",
+    "looks_like": "f_imm_rowing_exercise_unit"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_rowing_exercise_unit_e22_1x2_r3_0_0",
+    "copy-from": "f_imm_rowing_exercise_unit",
+    "looks_like": "f_imm_rowing_exercise_unit"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_rowing_exercise_unit_e22_1x2_r3_1_0",
+    "copy-from": "f_imm_rowing_exercise_unit",
+    "looks_like": "f_imm_rowing_exercise_unit"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_salvaged_workshop_bench_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_salvaged_workshop_bench",
+    "looks_like": "f_imm_salvaged_workshop_bench"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_salvaged_workshop_bench_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_salvaged_workshop_bench",
+    "looks_like": "f_imm_salvaged_workshop_bench"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_salvaged_workshop_bench_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_salvaged_workshop_bench",
+    "looks_like": "f_imm_salvaged_workshop_bench"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_security_monitoring_station_e22_2x1_r0_0_0",
+    "copy-from": "f_imm_security_monitoring_station",
+    "looks_like": "f_imm_security_monitoring_station"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_security_monitoring_station_e22_2x1_r0_1_0",
+    "copy-from": "f_imm_security_monitoring_station",
+    "looks_like": "f_imm_security_monitoring_station"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_security_monitoring_station_e22_2x1_r1_0_0",
+    "copy-from": "f_imm_security_monitoring_station",
+    "looks_like": "f_imm_security_monitoring_station"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_security_monitoring_station_e22_2x1_r1_0_1",
+    "copy-from": "f_imm_security_monitoring_station",
+    "looks_like": "f_imm_security_monitoring_station"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_security_monitoring_station_e22_2x1_r2_0_0",
+    "copy-from": "f_imm_security_monitoring_station",
+    "looks_like": "f_imm_security_monitoring_station"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_security_monitoring_station_e22_2x1_r2_1_0",
+    "copy-from": "f_imm_security_monitoring_station",
+    "looks_like": "f_imm_security_monitoring_station"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_security_monitoring_station_e22_2x1_r3_0_0",
+    "copy-from": "f_imm_security_monitoring_station",
+    "looks_like": "f_imm_security_monitoring_station"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_security_monitoring_station_e22_2x1_r3_0_1",
+    "copy-from": "f_imm_security_monitoring_station",
+    "looks_like": "f_imm_security_monitoring_station"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_self_service_kiosk_housing_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_self_service_kiosk_housing",
+    "looks_like": "f_imm_self_service_kiosk_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_self_service_kiosk_housing_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_self_service_kiosk_housing",
+    "looks_like": "f_imm_self_service_kiosk_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_self_service_kiosk_housing_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_self_service_kiosk_housing",
+    "looks_like": "f_imm_self_service_kiosk_housing"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_service_desk_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_service_desk",
+    "looks_like": "f_imm_service_desk"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_service_desk_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_service_desk",
+    "looks_like": "f_imm_service_desk"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_service_desk_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_service_desk",
+    "looks_like": "f_imm_service_desk"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_side_table_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_side_table",
+    "looks_like": "f_imm_side_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_side_table_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_side_table",
+    "looks_like": "f_imm_side_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_side_table_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_side_table",
+    "looks_like": "f_imm_side_table"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_stackable_meeting_chair_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_stackable_meeting_chair",
+    "looks_like": "f_imm_stackable_meeting_chair"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_stackable_meeting_chair_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_stackable_meeting_chair",
+    "looks_like": "f_imm_stackable_meeting_chair"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_stackable_meeting_chair_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_stackable_meeting_chair",
+    "looks_like": "f_imm_stackable_meeting_chair"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_steel_bunk_bed_e22_1x2_r0_0_0",
+    "copy-from": "f_imm_steel_bunk_bed",
+    "looks_like": "f_imm_steel_bunk_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_steel_bunk_bed_e22_1x2_r0_0_1",
+    "copy-from": "f_imm_steel_bunk_bed",
+    "looks_like": "f_imm_steel_bunk_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_steel_bunk_bed_e22_1x2_r1_0_0",
+    "copy-from": "f_imm_steel_bunk_bed",
+    "looks_like": "f_imm_steel_bunk_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_steel_bunk_bed_e22_1x2_r1_1_0",
+    "copy-from": "f_imm_steel_bunk_bed",
+    "looks_like": "f_imm_steel_bunk_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_steel_bunk_bed_e22_1x2_r2_0_0",
+    "copy-from": "f_imm_steel_bunk_bed",
+    "looks_like": "f_imm_steel_bunk_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_steel_bunk_bed_e22_1x2_r2_0_1",
+    "copy-from": "f_imm_steel_bunk_bed",
+    "looks_like": "f_imm_steel_bunk_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_steel_bunk_bed_e22_1x2_r3_0_0",
+    "copy-from": "f_imm_steel_bunk_bed",
+    "looks_like": "f_imm_steel_bunk_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_steel_bunk_bed_e22_1x2_r3_1_0",
+    "copy-from": "f_imm_steel_bunk_bed",
+    "looks_like": "f_imm_steel_bunk_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_supermarket_checkout_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_supermarket_checkout",
+    "looks_like": "f_imm_supermarket_checkout"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_tailors_mannequin_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_tailors_mannequin",
+    "looks_like": "f_imm_tailors_mannequin"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_tailors_mannequin_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_tailors_mannequin",
+    "looks_like": "f_imm_tailors_mannequin"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_tailors_mannequin_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_tailors_mannequin",
+    "looks_like": "f_imm_tailors_mannequin"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_television_cabinet_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_television_cabinet",
+    "looks_like": "f_imm_television_cabinet"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_television_cabinet_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_television_cabinet",
+    "looks_like": "f_imm_television_cabinet"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_television_cabinet_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_television_cabinet",
+    "looks_like": "f_imm_television_cabinet"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_toolroom_lathe_e22_2x2_r0_0_0",
+    "copy-from": "f_imm_toolroom_lathe",
+    "looks_like": "f_imm_toolroom_lathe"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_toolroom_lathe_e22_2x2_r0_0_1",
+    "copy-from": "f_imm_toolroom_lathe",
+    "looks_like": "f_imm_toolroom_lathe"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_toolroom_lathe_e22_2x2_r0_1_0",
+    "copy-from": "f_imm_toolroom_lathe",
+    "looks_like": "f_imm_toolroom_lathe"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_toolroom_lathe_e22_2x2_r0_1_1",
+    "copy-from": "f_imm_toolroom_lathe",
+    "looks_like": "f_imm_toolroom_lathe"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_toolroom_lathe_e22_2x2_r1_0_0",
+    "copy-from": "f_imm_toolroom_lathe",
+    "looks_like": "f_imm_toolroom_lathe"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_toolroom_lathe_e22_2x2_r1_0_1",
+    "copy-from": "f_imm_toolroom_lathe",
+    "looks_like": "f_imm_toolroom_lathe"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_toolroom_lathe_e22_2x2_r1_1_0",
+    "copy-from": "f_imm_toolroom_lathe",
+    "looks_like": "f_imm_toolroom_lathe"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_toolroom_lathe_e22_2x2_r1_1_1",
+    "copy-from": "f_imm_toolroom_lathe",
+    "looks_like": "f_imm_toolroom_lathe"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_toolroom_lathe_e22_2x2_r2_0_0",
+    "copy-from": "f_imm_toolroom_lathe",
+    "looks_like": "f_imm_toolroom_lathe"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_toolroom_lathe_e22_2x2_r2_0_1",
+    "copy-from": "f_imm_toolroom_lathe",
+    "looks_like": "f_imm_toolroom_lathe"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_toolroom_lathe_e22_2x2_r2_1_0",
+    "copy-from": "f_imm_toolroom_lathe",
+    "looks_like": "f_imm_toolroom_lathe"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_toolroom_lathe_e22_2x2_r2_1_1",
+    "copy-from": "f_imm_toolroom_lathe",
+    "looks_like": "f_imm_toolroom_lathe"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_toolroom_lathe_e22_2x2_r3_0_0",
+    "copy-from": "f_imm_toolroom_lathe",
+    "looks_like": "f_imm_toolroom_lathe"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_toolroom_lathe_e22_2x2_r3_0_1",
+    "copy-from": "f_imm_toolroom_lathe",
+    "looks_like": "f_imm_toolroom_lathe"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_toolroom_lathe_e22_2x2_r3_1_0",
+    "copy-from": "f_imm_toolroom_lathe",
+    "looks_like": "f_imm_toolroom_lathe"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_toolroom_lathe_e22_2x2_r3_1_1",
+    "copy-from": "f_imm_toolroom_lathe",
+    "looks_like": "f_imm_toolroom_lathe"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_tufted_settee_e22_2x1_r0_0_0",
+    "copy-from": "f_imm_tufted_settee",
+    "looks_like": "f_imm_tufted_settee"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_tufted_settee_e22_2x1_r0_1_0",
+    "copy-from": "f_imm_tufted_settee",
+    "looks_like": "f_imm_tufted_settee"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_tufted_settee_e22_2x1_r1_0_0",
+    "copy-from": "f_imm_tufted_settee",
+    "looks_like": "f_imm_tufted_settee"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_tufted_settee_e22_2x1_r1_0_1",
+    "copy-from": "f_imm_tufted_settee",
+    "looks_like": "f_imm_tufted_settee"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_tufted_settee_e22_2x1_r2_0_0",
+    "copy-from": "f_imm_tufted_settee",
+    "looks_like": "f_imm_tufted_settee"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_tufted_settee_e22_2x1_r2_1_0",
+    "copy-from": "f_imm_tufted_settee",
+    "looks_like": "f_imm_tufted_settee"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_tufted_settee_e22_2x1_r3_0_0",
+    "copy-from": "f_imm_tufted_settee",
+    "looks_like": "f_imm_tufted_settee"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_tufted_settee_e22_2x1_r3_0_1",
+    "copy-from": "f_imm_tufted_settee",
+    "looks_like": "f_imm_tufted_settee"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_twin_tank_compressor_e22_2x1_r0_0_0",
+    "copy-from": "f_imm_twin_tank_compressor",
+    "looks_like": "f_imm_twin_tank_compressor"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_twin_tank_compressor_e22_2x1_r0_1_0",
+    "copy-from": "f_imm_twin_tank_compressor",
+    "looks_like": "f_imm_twin_tank_compressor"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_twin_tank_compressor_e22_2x1_r1_0_0",
+    "copy-from": "f_imm_twin_tank_compressor",
+    "looks_like": "f_imm_twin_tank_compressor"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_twin_tank_compressor_e22_2x1_r1_0_1",
+    "copy-from": "f_imm_twin_tank_compressor",
+    "looks_like": "f_imm_twin_tank_compressor"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_twin_tank_compressor_e22_2x1_r2_0_0",
+    "copy-from": "f_imm_twin_tank_compressor",
+    "looks_like": "f_imm_twin_tank_compressor"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_twin_tank_compressor_e22_2x1_r2_1_0",
+    "copy-from": "f_imm_twin_tank_compressor",
+    "looks_like": "f_imm_twin_tank_compressor"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_twin_tank_compressor_e22_2x1_r3_0_0",
+    "copy-from": "f_imm_twin_tank_compressor",
+    "looks_like": "f_imm_twin_tank_compressor"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_twin_tank_compressor_e22_2x1_r3_0_1",
+    "copy-from": "f_imm_twin_tank_compressor",
+    "looks_like": "f_imm_twin_tank_compressor"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_upholstered_bed_e22_2x2_r0_0_0",
+    "copy-from": "f_imm_upholstered_bed",
+    "looks_like": "f_imm_upholstered_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_upholstered_bed_e22_2x2_r0_0_1",
+    "copy-from": "f_imm_upholstered_bed",
+    "looks_like": "f_imm_upholstered_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_upholstered_bed_e22_2x2_r0_1_0",
+    "copy-from": "f_imm_upholstered_bed",
+    "looks_like": "f_imm_upholstered_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_upholstered_bed_e22_2x2_r0_1_1",
+    "copy-from": "f_imm_upholstered_bed",
+    "looks_like": "f_imm_upholstered_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_upholstered_bed_e22_2x2_r1_0_0",
+    "copy-from": "f_imm_upholstered_bed",
+    "looks_like": "f_imm_upholstered_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_upholstered_bed_e22_2x2_r1_0_1",
+    "copy-from": "f_imm_upholstered_bed",
+    "looks_like": "f_imm_upholstered_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_upholstered_bed_e22_2x2_r1_1_0",
+    "copy-from": "f_imm_upholstered_bed",
+    "looks_like": "f_imm_upholstered_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_upholstered_bed_e22_2x2_r1_1_1",
+    "copy-from": "f_imm_upholstered_bed",
+    "looks_like": "f_imm_upholstered_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_upholstered_bed_e22_2x2_r2_0_0",
+    "copy-from": "f_imm_upholstered_bed",
+    "looks_like": "f_imm_upholstered_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_upholstered_bed_e22_2x2_r2_0_1",
+    "copy-from": "f_imm_upholstered_bed",
+    "looks_like": "f_imm_upholstered_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_upholstered_bed_e22_2x2_r2_1_0",
+    "copy-from": "f_imm_upholstered_bed",
+    "looks_like": "f_imm_upholstered_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_upholstered_bed_e22_2x2_r2_1_1",
+    "copy-from": "f_imm_upholstered_bed",
+    "looks_like": "f_imm_upholstered_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_upholstered_bed_e22_2x2_r3_0_0",
+    "copy-from": "f_imm_upholstered_bed",
+    "looks_like": "f_imm_upholstered_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_upholstered_bed_e22_2x2_r3_0_1",
+    "copy-from": "f_imm_upholstered_bed",
+    "looks_like": "f_imm_upholstered_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_upholstered_bed_e22_2x2_r3_1_0",
+    "copy-from": "f_imm_upholstered_bed",
+    "looks_like": "f_imm_upholstered_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_upholstered_bed_e22_2x2_r3_1_1",
+    "copy-from": "f_imm_upholstered_bed",
+    "looks_like": "f_imm_upholstered_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_vanity_basin_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_vanity_basin",
+    "looks_like": "f_imm_vanity_basin"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_vanity_basin_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_vanity_basin",
+    "looks_like": "f_imm_vanity_basin"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_vanity_basin_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_vanity_basin",
+    "looks_like": "f_imm_vanity_basin"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_vanity_mirror_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_vanity_mirror",
+    "looks_like": "f_imm_vanity_mirror"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_vanity_mirror_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_vanity_mirror",
+    "looks_like": "f_imm_vanity_mirror"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_vanity_mirror_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_vanity_mirror",
+    "looks_like": "f_imm_vanity_mirror"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_ventilation_filtration_unit_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_ventilation_filtration_unit",
+    "looks_like": "f_imm_ventilation_filtration_unit"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_ventilation_filtration_unit_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_ventilation_filtration_unit",
+    "looks_like": "f_imm_ventilation_filtration_unit"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_ventilation_filtration_unit_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_ventilation_filtration_unit",
+    "looks_like": "f_imm_ventilation_filtration_unit"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_visitor_chair_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_visitor_chair",
+    "looks_like": "f_imm_visitor_chair"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_visitor_chair_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_visitor_chair",
+    "looks_like": "f_imm_visitor_chair"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_visitor_chair_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_visitor_chair",
+    "looks_like": "f_imm_visitor_chair"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_walk_through_metal_detector_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_walk_through_metal_detector",
+    "looks_like": "f_imm_walk_through_metal_detector"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_walk_through_metal_detector_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_walk_through_metal_detector",
+    "looks_like": "f_imm_walk_through_metal_detector"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_walk_through_metal_detector_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_walk_through_metal_detector",
+    "looks_like": "f_imm_walk_through_metal_detector"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_wall_mounted_basin_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_wall_mounted_basin",
+    "looks_like": "f_imm_wall_mounted_basin"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_wall_mounted_basin_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_wall_mounted_basin",
+    "looks_like": "f_imm_wall_mounted_basin"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_wall_mounted_basin_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_wall_mounted_basin",
+    "looks_like": "f_imm_wall_mounted_basin"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_welding_workbench_e22_2x1_r0_0_0",
+    "copy-from": "f_imm_welding_workbench",
+    "looks_like": "f_imm_welding_workbench"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_welding_workbench_e22_2x1_r0_1_0",
+    "copy-from": "f_imm_welding_workbench",
+    "looks_like": "f_imm_welding_workbench"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_welding_workbench_e22_2x1_r1_0_0",
+    "copy-from": "f_imm_welding_workbench",
+    "looks_like": "f_imm_welding_workbench"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_welding_workbench_e22_2x1_r1_0_1",
+    "copy-from": "f_imm_welding_workbench",
+    "looks_like": "f_imm_welding_workbench"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_welding_workbench_e22_2x1_r2_0_0",
+    "copy-from": "f_imm_welding_workbench",
+    "looks_like": "f_imm_welding_workbench"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_welding_workbench_e22_2x1_r2_1_0",
+    "copy-from": "f_imm_welding_workbench",
+    "looks_like": "f_imm_welding_workbench"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_welding_workbench_e22_2x1_r3_0_0",
+    "copy-from": "f_imm_welding_workbench",
+    "looks_like": "f_imm_welding_workbench"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_welding_workbench_e22_2x1_r3_0_1",
+    "copy-from": "f_imm_welding_workbench",
+    "looks_like": "f_imm_welding_workbench"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_white_workstation_desk_e22_2x1_r0_0_0",
+    "copy-from": "f_imm_white_workstation_desk",
+    "looks_like": "f_imm_white_workstation_desk"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_white_workstation_desk_e22_2x1_r0_1_0",
+    "copy-from": "f_imm_white_workstation_desk",
+    "looks_like": "f_imm_white_workstation_desk"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_white_workstation_desk_e22_2x1_r1_0_0",
+    "copy-from": "f_imm_white_workstation_desk",
+    "looks_like": "f_imm_white_workstation_desk"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_white_workstation_desk_e22_2x1_r1_0_1",
+    "copy-from": "f_imm_white_workstation_desk",
+    "looks_like": "f_imm_white_workstation_desk"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_white_workstation_desk_e22_2x1_r2_0_0",
+    "copy-from": "f_imm_white_workstation_desk",
+    "looks_like": "f_imm_white_workstation_desk"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_white_workstation_desk_e22_2x1_r2_1_0",
+    "copy-from": "f_imm_white_workstation_desk",
+    "looks_like": "f_imm_white_workstation_desk"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_white_workstation_desk_e22_2x1_r3_0_0",
+    "copy-from": "f_imm_white_workstation_desk",
+    "looks_like": "f_imm_white_workstation_desk"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_white_workstation_desk_e22_2x1_r3_0_1",
+    "copy-from": "f_imm_white_workstation_desk",
+    "looks_like": "f_imm_white_workstation_desk"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_wingback_armchair_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_wingback_armchair",
+    "looks_like": "f_imm_wingback_armchair"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_wingback_armchair_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_wingback_armchair",
+    "looks_like": "f_imm_wingback_armchair"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_wingback_armchair_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_wingback_armchair",
+    "looks_like": "f_imm_wingback_armchair"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_wooden_dresser_e22_1x1_r1_0_0",
+    "copy-from": "f_imm_wooden_dresser",
+    "looks_like": "f_imm_wooden_dresser"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_wooden_dresser_e22_1x1_r2_0_0",
+    "copy-from": "f_imm_wooden_dresser",
+    "looks_like": "f_imm_wooden_dresser"
+  },
+  {
+    "type": "furniture",
+    "id": "f_imm_wooden_dresser_e22_1x1_r3_0_0",
+    "copy-from": "f_imm_wooden_dresser",
+    "looks_like": "f_imm_wooden_dresser"
+  },
+  {
+    "type": "furniture",
+    "id": "f_locker_e22_1x1_r1_0_0",
+    "copy-from": "f_locker",
+    "looks_like": "f_locker"
+  },
+  {
+    "type": "furniture",
+    "id": "f_locker_e22_1x1_r2_0_0",
+    "copy-from": "f_locker",
+    "looks_like": "f_locker"
+  },
+  {
+    "type": "furniture",
+    "id": "f_locker_e22_1x1_r3_0_0",
+    "copy-from": "f_locker",
+    "looks_like": "f_locker"
+  },
+  {
+    "type": "furniture",
+    "id": "f_locker_e22_2x1_r0_0_0",
+    "copy-from": "f_locker",
+    "looks_like": "f_locker"
+  },
+  {
+    "type": "furniture",
+    "id": "f_locker_e22_2x1_r0_1_0",
+    "copy-from": "f_locker",
+    "looks_like": "f_locker"
+  },
+  {
+    "type": "furniture",
+    "id": "f_locker_e22_2x1_r1_0_0",
+    "copy-from": "f_locker",
+    "looks_like": "f_locker"
+  },
+  {
+    "type": "furniture",
+    "id": "f_locker_e22_2x1_r1_0_1",
+    "copy-from": "f_locker",
+    "looks_like": "f_locker"
+  },
+  {
+    "type": "furniture",
+    "id": "f_locker_e22_2x1_r2_0_0",
+    "copy-from": "f_locker",
+    "looks_like": "f_locker"
+  },
+  {
+    "type": "furniture",
+    "id": "f_locker_e22_2x1_r2_1_0",
+    "copy-from": "f_locker",
+    "looks_like": "f_locker"
+  },
+  {
+    "type": "furniture",
+    "id": "f_locker_e22_2x1_r3_0_0",
+    "copy-from": "f_locker",
+    "looks_like": "f_locker"
+  },
+  {
+    "type": "furniture",
+    "id": "f_locker_e22_2x1_r3_0_1",
+    "copy-from": "f_locker",
+    "looks_like": "f_locker"
+  },
+  {
+    "type": "furniture",
+    "id": "f_rack_coat_e22_1x1_r2_0_0",
+    "copy-from": "f_rack_coat",
+    "looks_like": "f_rack_coat"
+  },
+  {
+    "type": "furniture",
+    "id": "f_rack_coat_e22_1x1_r3_0_0",
+    "copy-from": "f_rack_coat",
+    "looks_like": "f_rack_coat"
+  },
+  {
+    "type": "furniture",
+    "id": "f_rack_e22_1x1_r1_0_0",
+    "copy-from": "f_rack",
+    "looks_like": "f_rack"
+  },
+  {
+    "type": "furniture",
+    "id": "f_rack_e22_1x1_r2_0_0",
+    "copy-from": "f_rack",
+    "looks_like": "f_rack"
+  },
+  {
+    "type": "furniture",
+    "id": "f_rack_e22_1x1_r3_0_0",
+    "copy-from": "f_rack",
+    "looks_like": "f_rack"
+  },
+  {
+    "type": "furniture",
+    "id": "f_rack_e22_3x1_r0_0_0",
+    "copy-from": "f_rack",
+    "looks_like": "f_rack"
+  },
+  {
+    "type": "furniture",
+    "id": "f_rack_e22_3x1_r0_1_0",
+    "copy-from": "f_rack",
+    "looks_like": "f_rack"
+  },
+  {
+    "type": "furniture",
+    "id": "f_rack_e22_3x1_r0_2_0",
+    "copy-from": "f_rack",
+    "looks_like": "f_rack"
+  },
+  {
+    "type": "furniture",
+    "id": "f_rack_e22_3x1_r1_0_0",
+    "copy-from": "f_rack",
+    "looks_like": "f_rack"
+  },
+  {
+    "type": "furniture",
+    "id": "f_rack_e22_3x1_r1_0_1",
+    "copy-from": "f_rack",
+    "looks_like": "f_rack"
+  },
+  {
+    "type": "furniture",
+    "id": "f_rack_e22_3x1_r1_0_2",
+    "copy-from": "f_rack",
+    "looks_like": "f_rack"
+  },
+  {
+    "type": "furniture",
+    "id": "f_rack_e22_3x1_r2_0_0",
+    "copy-from": "f_rack",
+    "looks_like": "f_rack"
+  },
+  {
+    "type": "furniture",
+    "id": "f_rack_e22_3x1_r2_1_0",
+    "copy-from": "f_rack",
+    "looks_like": "f_rack"
+  },
+  {
+    "type": "furniture",
+    "id": "f_rack_e22_3x1_r2_2_0",
+    "copy-from": "f_rack",
+    "looks_like": "f_rack"
+  },
+  {
+    "type": "furniture",
+    "id": "f_rack_e22_3x1_r3_0_0",
+    "copy-from": "f_rack",
+    "looks_like": "f_rack"
+  },
+  {
+    "type": "furniture",
+    "id": "f_rack_e22_3x1_r3_0_1",
+    "copy-from": "f_rack",
+    "looks_like": "f_rack"
+  },
+  {
+    "type": "furniture",
+    "id": "f_rack_e22_3x1_r3_0_2",
+    "copy-from": "f_rack",
+    "looks_like": "f_rack"
+  },
+  {
+    "type": "furniture",
+    "id": "f_rack_wood_e22_1x1_r1_0_0",
+    "copy-from": "f_rack_wood",
+    "looks_like": "f_rack_wood"
+  },
+  {
+    "type": "furniture",
+    "id": "f_rack_wood_e22_1x1_r2_0_0",
+    "copy-from": "f_rack_wood",
+    "looks_like": "f_rack_wood"
+  },
+  {
+    "type": "furniture",
+    "id": "f_rack_wood_e22_1x1_r3_0_0",
+    "copy-from": "f_rack_wood",
+    "looks_like": "f_rack_wood"
+  },
+  {
+    "type": "furniture",
+    "id": "f_rack_wood_e22_3x1_r0_0_0",
+    "copy-from": "f_rack_wood",
+    "looks_like": "f_rack_wood"
+  },
+  {
+    "type": "furniture",
+    "id": "f_rack_wood_e22_3x1_r0_1_0",
+    "copy-from": "f_rack_wood",
+    "looks_like": "f_rack_wood"
+  },
+  {
+    "type": "furniture",
+    "id": "f_rack_wood_e22_3x1_r0_2_0",
+    "copy-from": "f_rack_wood",
+    "looks_like": "f_rack_wood"
+  },
+  {
+    "type": "furniture",
+    "id": "f_rack_wood_e22_3x1_r1_0_0",
+    "copy-from": "f_rack_wood",
+    "looks_like": "f_rack_wood"
+  },
+  {
+    "type": "furniture",
+    "id": "f_rack_wood_e22_3x1_r1_0_1",
+    "copy-from": "f_rack_wood",
+    "looks_like": "f_rack_wood"
+  },
+  {
+    "type": "furniture",
+    "id": "f_rack_wood_e22_3x1_r1_0_2",
+    "copy-from": "f_rack_wood",
+    "looks_like": "f_rack_wood"
+  },
+  {
+    "type": "furniture",
+    "id": "f_rack_wood_e22_3x1_r2_0_0",
+    "copy-from": "f_rack_wood",
+    "looks_like": "f_rack_wood"
+  },
+  {
+    "type": "furniture",
+    "id": "f_rack_wood_e22_3x1_r2_1_0",
+    "copy-from": "f_rack_wood",
+    "looks_like": "f_rack_wood"
+  },
+  {
+    "type": "furniture",
+    "id": "f_rack_wood_e22_3x1_r2_2_0",
+    "copy-from": "f_rack_wood",
+    "looks_like": "f_rack_wood"
+  },
+  {
+    "type": "furniture",
+    "id": "f_rack_wood_e22_3x1_r3_0_0",
+    "copy-from": "f_rack_wood",
+    "looks_like": "f_rack_wood"
+  },
+  {
+    "type": "furniture",
+    "id": "f_rack_wood_e22_3x1_r3_0_1",
+    "copy-from": "f_rack_wood",
+    "looks_like": "f_rack_wood"
+  },
+  {
+    "type": "furniture",
+    "id": "f_rack_wood_e22_3x1_r3_0_2",
+    "copy-from": "f_rack_wood",
+    "looks_like": "f_rack_wood"
+  },
+  {
+    "type": "furniture",
+    "id": "f_trashcan_e22_1x1_r1_0_0",
+    "copy-from": "f_trashcan",
+    "looks_like": "f_trashcan"
+  },
+  {
+    "type": "furniture",
+    "id": "f_trashcan_e22_1x1_r2_0_0",
+    "copy-from": "f_trashcan",
+    "looks_like": "f_trashcan"
+  },
+  {
+    "type": "furniture",
+    "id": "f_trashcan_e22_1x1_r3_0_0",
+    "copy-from": "f_trashcan",
+    "looks_like": "f_trashcan"
+  },
+  {
+    "type": "furniture",
+    "id": "f_washer_e22_1x1_r1_0_0",
+    "copy-from": "f_washer",
+    "looks_like": "f_washer"
+  },
+  {
+    "type": "furniture",
+    "id": "f_washer_e22_1x1_r3_0_0",
+    "copy-from": "f_washer",
+    "looks_like": "f_washer"
+  }
+]

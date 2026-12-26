@@ -1,7 +1,6 @@
 [
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_luxury_residential_1",
     "object": {
       "mapgensize": [
@@ -19,7 +18,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_luxury_residential_2",
     "object": {
       "mapgensize": [
@@ -37,7 +35,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_luxury_residential_3",
     "object": {
       "mapgensize": [
@@ -55,7 +52,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_luxury_residential_4",
     "object": {
       "mapgensize": [
@@ -73,7 +69,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_everyday_residential_1",
     "object": {
       "mapgensize": [
@@ -91,7 +86,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_everyday_residential_2",
     "object": {
       "mapgensize": [
@@ -109,7 +103,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_everyday_residential_3",
     "object": {
       "mapgensize": [
@@ -127,7 +120,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_everyday_residential_4",
     "object": {
       "mapgensize": [
@@ -145,7 +137,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_kitchens_and_food_1",
     "object": {
       "mapgensize": [
@@ -163,7 +154,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_kitchens_and_food_2",
     "object": {
       "mapgensize": [
@@ -181,7 +171,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_kitchens_and_food_3",
     "object": {
       "mapgensize": [
@@ -199,7 +188,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_kitchens_and_food_4",
     "object": {
       "mapgensize": [
@@ -217,7 +205,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_sanitation_and_service_1",
     "object": {
       "mapgensize": [
@@ -235,7 +222,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_sanitation_and_service_2",
     "object": {
       "mapgensize": [
@@ -253,7 +239,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_sanitation_and_service_3",
     "object": {
       "mapgensize": [
@@ -271,7 +256,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_sanitation_and_service_4",
     "object": {
       "mapgensize": [
@@ -289,7 +273,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_corporate_1",
     "object": {
       "mapgensize": [
@@ -307,7 +290,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_corporate_2",
     "object": {
       "mapgensize": [
@@ -325,7 +307,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_corporate_3",
     "object": {
       "mapgensize": [
@@ -343,7 +324,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_corporate_4",
     "object": {
       "mapgensize": [
@@ -361,7 +341,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_research_1",
     "object": {
       "mapgensize": [
@@ -379,7 +358,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_research_2",
     "object": {
       "mapgensize": [
@@ -397,7 +375,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_research_3",
     "object": {
       "mapgensize": [
@@ -423,7 +400,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_research_4",
     "object": {
       "mapgensize": [
@@ -449,7 +425,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_clinical_1",
     "object": {
       "mapgensize": [
@@ -467,7 +442,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_clinical_2",
     "object": {
       "mapgensize": [
@@ -485,7 +459,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_clinical_3",
     "object": {
       "mapgensize": [
@@ -511,7 +484,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_clinical_4",
     "object": {
       "mapgensize": [
@@ -537,7 +509,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_precision_industry_1",
     "object": {
       "mapgensize": [
@@ -555,7 +526,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_precision_industry_2",
     "object": {
       "mapgensize": [
@@ -573,7 +543,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_precision_industry_3",
     "object": {
       "mapgensize": [
@@ -591,7 +560,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_precision_industry_4",
     "object": {
       "mapgensize": [
@@ -609,7 +577,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_production_and_utilities_1",
     "object": {
       "mapgensize": [
@@ -627,7 +594,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_production_and_utilities_2",
     "object": {
       "mapgensize": [
@@ -645,7 +611,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_production_and_utilities_3",
     "object": {
       "mapgensize": [
@@ -663,7 +628,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_production_and_utilities_4",
     "object": {
       "mapgensize": [
@@ -681,7 +645,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_maritime_1",
     "object": {
       "mapgensize": [
@@ -699,7 +662,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_maritime_2",
     "object": {
       "mapgensize": [
@@ -717,7 +679,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_maritime_3",
     "object": {
       "mapgensize": [
@@ -735,7 +696,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_maritime_4",
     "object": {
       "mapgensize": [
@@ -753,7 +713,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_retail_and_hospitality_1",
     "object": {
       "mapgensize": [
@@ -771,7 +730,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_retail_and_hospitality_2",
     "object": {
       "mapgensize": [
@@ -789,7 +747,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_retail_and_hospitality_3",
     "object": {
       "mapgensize": [
@@ -807,7 +764,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_retail_and_hospitality_4",
     "object": {
       "mapgensize": [
@@ -825,7 +781,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_security_and_response_1",
     "object": {
       "mapgensize": [
@@ -843,7 +798,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_security_and_response_2",
     "object": {
       "mapgensize": [
@@ -861,7 +815,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_security_and_response_3",
     "object": {
       "mapgensize": [
@@ -887,7 +840,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_security_and_response_4",
     "object": {
       "mapgensize": [
@@ -913,7 +865,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_recreation_and_public_1",
     "object": {
       "mapgensize": [
@@ -931,7 +882,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_recreation_and_public_2",
     "object": {
       "mapgensize": [
@@ -949,7 +899,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_recreation_and_public_3",
     "object": {
       "mapgensize": [
@@ -967,7 +916,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_recreation_and_public_4",
     "object": {
       "mapgensize": [
@@ -985,7 +933,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_outdoor_and_transitional_1",
     "object": {
       "mapgensize": [
@@ -1003,7 +950,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_outdoor_and_transitional_2",
     "object": {
       "mapgensize": [
@@ -1021,7 +967,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_outdoor_and_transitional_3",
     "object": {
       "mapgensize": [
@@ -1039,7 +984,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_outdoor_and_transitional_4",
     "object": {
       "mapgensize": [
@@ -1057,7 +1001,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_survivor_and_rural_1",
     "object": {
       "mapgensize": [
@@ -1075,7 +1018,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_survivor_and_rural_2",
     "object": {
       "mapgensize": [
@@ -1093,7 +1035,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_survivor_and_rural_3",
     "object": {
       "mapgensize": [
@@ -1119,7 +1060,6 @@
   },
   {
     "type": "mapgen",
-    "method": "json",
     "nested_mapgen_id": "imm_scene_survivor_and_rural_4",
     "object": {
       "mapgensize": [

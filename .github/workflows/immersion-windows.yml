@@ -43,6 +43,19 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python build-scripts/validate_benchmark_architecture.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Identify compatible verified compiled-engine cache
+        id: engine-identity
+        shell: pwsh
+        run: |
+          $legacy = '0fb9e53927b89ca12fca58e36b977fb163e7ab60'
+          git fetch --depth=1 origin $legacy
+          if ($LASTEXITCODE -eq 0) {
+            git diff --quiet $legacy HEAD -- src tests msvc-full-features build-data .github/vcpkg_triplets vcpkg.json vcpkg-configuration.json Makefile CMakeLists.txt cmake third-party
+            if ($LASTEXITCODE -eq 0) {
+              "legacy-key=immersion-engine-v1-Windows-d6b78e303726dae1625d234a2c53cdcc3d3c9ab19873cae7c2f841303848a8d2" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+            }
+          }
+          exit 0
       - name: Restore compiled engine and test binaries
         id: engine-cache
         uses: actions/cache/restore@v4
@@ -55,7 +68,7 @@ jobs:
             zzip.exe
             tools/format/json_formatter.exe
             tools/format/*.dll
-          key: immersion-engine-v1-${{ runner.os }}-${{ hashFiles('src/**', 'tests/**', 'msvc-full-features/**', 'build-data/**', 'build-scripts/**', '.github/vcpkg_triplets/**', 'vcpkg.json', 'vcpkg-configuration.json', 'Makefile', 'CMakeLists.txt', 'cmake/**', 'third-party/**', '.github/workflows/immersion-windows.yml') }}
+          key: ${{ steps.engine-identity.outputs.legacy-key || format('immersion-engine-v2-{0}-{1}', runner.os, hashFiles('src/**', 'tests/**', 'msvc-full-features/**', 'build-data/**', '.github/vcpkg_triplets/**', 'vcpkg.json', 'vcpkg-configuration.json', 'Makefile', 'CMakeLists.txt', 'cmake/**', 'third-party/**')) }}
       - uses: lukka/get-cmake@latest
         if: steps.engine-cache.outputs.cache-hit != 'true'
         with:
@@ -214,6 +227,8 @@ jobs:
           if (-not (Test-Path 'bindist/cataclysm-tiles.exe')) { throw 'Executable missing' }
           if (-not (Test-Path 'bindist/data/json')) { throw 'Game data missing' }
           if (-not (Test-Path 'bindist/gfx')) { throw 'Graphics missing' }
+          if (-not (Test-Path 'bindist/data/sound/CC-Sounds')) { throw 'Bundled soundpack missing' }
+          if (-not (Test-Path 'bindist/data/mods/immersion_furniture_core/architecture_e27_segments.png')) { throw 'Architecture sprites missing' }
           if (-not (Test-Path 'cataclysmdda-0.I.zip')) { throw 'Package missing' }
       - uses: actions/upload-artifact@v4
         with:

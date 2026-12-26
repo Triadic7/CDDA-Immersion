@@ -126,7 +126,7 @@
     "name": {
       "str": "expedition dinette kit"
     },
-    "description": "A secured dining and crafting table with a shallow compartment below it. Install through the vehicle modification menu.",
+    "description": "A secured dining and crafting table with a shallow compartment below it.  Install through the vehicle modification menu.",
     "looks_like": "w_table",
     "weight": "18000 g",
     "volume": "45 L",
