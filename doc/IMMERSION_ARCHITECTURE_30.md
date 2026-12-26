@@ -57,3 +57,13 @@ The Windows integration workflow reuses cached native binaries when their build
 inputs match, then runs engine integration tests and packages matching current
 data, graphics and soundpack. Do not distribute a build before those tests and
 package checks succeed.
+
+### Windows integration follow-up
+
+The initial native integration run found obsolete mapgen method members, deferred
+furniture inheritance on segment IDs, and missing legacy Blacksite stair
+positions. The follow-up removes obsolete members, resolves generated segment
+inheritance directly against vanilla parents, declares the clearing behavior of
+complete nested chunks, and restores the existing Blacksite stair connections.
+The manifest now covers 292 aligned stairs. The original Windows test assertions
+remain unchanged; package verification is still gated on a successful rerun.
