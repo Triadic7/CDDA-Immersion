@@ -8,6 +8,13 @@
   },
   {
     "type": "keybinding",
+    "id": "IMM_VANILLA_MENU",
+    "category": "CRAFTING",
+    "name": "Switch to vanilla menu",
+    "bindings": [ { "input_method": "keyboard_any", "key": "F8" } ]
+  },
+  {
+    "type": "keybinding",
     "id": "UILIST.UP",
     "name": "Pan up",
     "bindings": [

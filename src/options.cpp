@@ -2453,6 +2453,10 @@ void options_manager::add_options_graphics()
              to_translation( "Use the new three-panel inventory and pickup interface. Disable to use the original menus." ),
              false, COPT_CURSES_HIDE );
 
+        add( "IMM_CRAFT_UI", page_id, to_translation( "Immersion crafting (preview)" ),
+             to_translation( "Use the three-panel crafting interface. F8 switches to the original menu." ),
+             false, COPT_CURSES_HIDE );
+
         add( "IMM_CATEGORY_COLORS", page_id, to_translation( "Immersion item category colors" ),
              to_translation( "Color item names by category in the Immersion inventory and crafting menus." ),
              true, COPT_CURSES_HIDE );

@@ -1,4 +1,10 @@
 #include "crafting_gui.h"
+#include "immersion_ui.h"
+#include "cata_imgui.h"
+#ifdef TILES
+#include "cata_tiles.h"
+#include "sdltiles.h"
+#endif
 
 #include <algorithm>
 #include <chrono>
@@ -1243,6 +1249,82 @@ static bool selection_ok( const std::vector<const recipe *> &list, const int cur
     return false;
 }
 
+// The alternate presentation shares the vanilla recipe list, availability and confirmation.
+class immersion_crafting_window : public cataimgui::window
+{
+    std::function<void()> content;
+    cataimgui::bounds get_bounds() override {
+        const ImVec2 screen = ImGui::GetMainViewport()->Size;
+        return { screen.x * .05f, screen.y * .07f, screen.x * .90f, screen.y * .86f };
+    }
+    void draw_controls() override {
+        cataimgui::PushMonoFont();
+        ImGui::PushStyleColor( ImGuiCol_ChildBg, ImVec4( 0, 0, 0, 1 ) );
+        content();
+        ImGui::PopStyleColor();
+        ImGui::PopFont();
+    }
+    public:
+        explicit immersion_crafting_window( std::function<void()> draw ) :
+            window( "##ImmersionCrafting", ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoCollapse |
+                    ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoResize ), content( std::move( draw ) ) {
+            force_to_back = true;
+        }
+};
+
+// Return currently craftable prerequisite candidates, not a promise that every
+// alternative can be crafted from the same stockpile. Re-evaluate after each craft.
+static std::vector<const recipe *> immersion_prerequisites( const recipe &target,
+        Character &crafter, const recipe_subset &known, int count )
+{
+    std::vector<const recipe *> result;
+    std::set<recipe_id> visited;
+    const inventory &inv = crafter.crafting_inventory();
+    std::function<void( const recipe &, int, int )> visit = [&]( const recipe &r, int batch,
+            int depth ) {
+        if( depth > 5 || result.size() >= 24 || !visited.insert( r.ident() ).second ) {
+            return;
+        }
+        const auto filter = r.get_component_filter( recipe_filter_flags::none );
+        for( const auto &alternatives : r.simple_requirements().get_components() ) {
+            const auto has = [&]( const item_comp &c ) {
+                if( c.count <= 0 ) {
+                    return true; // reusable/nonconsumed requirement
+                }
+                const int qty = c.count * batch;
+                return item( c.type ).count_by_charges() ?
+                       inv.has_charges( c.type, qty, filter ) :
+                       inv.has_amount( c.type, qty, false, filter );
+            };
+            if( std::any_of( alternatives.begin(), alternatives.end(), has ) ) {
+                continue;
+            }
+            for( const item_comp &c : alternatives ) {
+                for( const recipe *candidate : known.recipes_that_produce( c.type ) ) {
+                    if( candidate->is_nested() || candidate->is_practice() ||
+                        visited.count( candidate->ident() ) ) {
+                        continue;
+                    }
+                    availability a( crafter, candidate );
+                    if( a.can_craft && a.crafter_has_primary_skill && a.has_all_skills &&
+                        crafter.lighting_craft_speed_multiplier( *candidate ) > 0.0f ) {
+                        if( std::find( result.begin(), result.end(), candidate ) == result.end() ) {
+                            result.push_back( candidate );
+                        }
+                    } else {
+                        visit( *candidate, 1, depth + 1 );
+                    }
+                    if( result.size() >= 24 ) {
+                        return;
+                    }
+                }
+            }
+        }
+    };
+    visit( target, count, 0 );
+    return result;
+}
+
 std::pair<Character *, const recipe *> select_crafter_and_crafting_recipe( int &batch_size_out,
         const recipe_id &goto_recipe, Character *crafter, std::string filterstring, bool camp_crafting,
         inventory *inventory_override )
@@ -1277,6 +1359,14 @@ std::pair<Character *, const recipe *> select_crafter_and_crafting_recipe( int &
     inclusive_rectangle<point> mouseover_area_recipe;
     std::vector<std::string> keybinding_tips;
     int keybinding_x = 0;
+    std::unique_ptr<immersion_crafting_window> modern;
+    std::string modern_action;
+    const recipe *prerequisite_choice = nullptr;
+    int last_drawn_line = -1;
+    const recipe *last_plan_recipe = nullptr;
+    Character *last_plan_crafter = nullptr;
+    int last_plan_count = 0;
+    std::vector<const recipe *> plan_steps;
     ui_adaptor ui;
     ui.on_screen_resize( [&]( ui_adaptor & ui ) {
         const int freeWidth = TERMX - FULL_SCREEN_WIDTH;
@@ -1333,7 +1423,8 @@ std::pair<Character *, const recipe *> select_crafter_and_crafting_recipe( int &
                                              item_info );
         } else {
             item_info_width = 0;
-            w_iteminfo = {};
+            w_iteminfo = catacurses::newwin( std::max( 1, dataHeight - tailHeight ),
+                                             std::max( 1, width / 3 ), point( wStart, headHeight + subHeadHeight ) );
         }
 
         ui.position( point( wStart, 0 ), point( width, TERMY ) );
@@ -1414,6 +1505,9 @@ std::pair<Character *, const recipe *> select_crafter_and_crafting_recipe( int &
     }
 
     ui.on_redraw( [&]( ui_adaptor & ui ) {
+        if( modern ) {
+            return;
+        }
         if( highlight_unread_recipes && recalc_unread ) {
             if( filterstring.empty() ) {
                 for( const std::string &cat : crafting_categories ) {
@@ -1602,6 +1696,236 @@ std::pair<Character *, const recipe *> select_crafter_and_crafting_recipe( int &
         }
     } );
 
+    if( get_option<bool>( "IMM_CRAFT_UI" ) && !camp_crafting && !inventory_override ) {
+        for( const char *a : { "IMM_VANILLA_MENU", "ANY_INPUT", "COORDINATE", "MOUSE_MOVE" } ) {
+            ctxt.register_action( a );
+        }
+        ctxt.set_timeout( 16 );
+        modern = std::make_unique<immersion_crafting_window>( [&]() {
+            if( recalc ) {
+                return;
+            }
+            const auto button = [&]( const char *label, const char *action, bool enabled = true ) {
+                ImGui::BeginDisabled( !enabled );
+                if( ImGui::Button( label ) ) {
+                    modern_action = action;
+                }
+                ImGui::EndDisabled();
+            };
+            const auto tabs = [&]( const std::vector<std::string> &names, bool sub ) {
+                ImGui::PushID( sub ? "subcategories" : "categories" );
+                ImGui::BeginChild( "tabs", ImVec2( 0, ImGui::GetFrameHeightWithSpacing() * 2 ),
+                                   false, ImGuiWindowFlags_HorizontalScrollbar );
+                for( size_t i = 0; i < names.size(); ++i ) {
+                    ImGui::PushID( static_cast<int>( i ) );
+                    const bool selected = ( sub ? subtab.cur_index() : tab.cur_index() ) == static_cast<int>( i );
+                    if( selected ) {
+                        ImGui::PushStyleColor( ImGuiCol_Button, ImVec4( .13f, .16f, .40f, 1 ) );
+                    }
+                    const std::string label = sub ? get_subcat_unprefixed( tab.cur(), names[i] ) :
+                                              get_cat_unprefixed( names[i] );
+                    if( ImGui::SmallButton( label.c_str() ) ) {
+                        batch = false;
+                        filterstring.clear();
+                        if( sub ) {
+                            subtab.set_index( i );
+                        } else {
+                            tab.set_index( i );
+                            subtab = tab_list( crafting_category_id( tab.cur() )->subcategories );
+                        }
+                        recalc = true;
+                    }
+                    if( selected ) {
+                        ImGui::PopStyleColor();
+                    }
+                    ImGui::PopID();
+                    ImGui::SameLine();
+                }
+                ImGui::EndChild();
+                ImGui::PopID();
+            };
+            tabs( crafting_categories, false );
+            tabs( crafting_category_id( tab.cur() )->subcategories, true );
+            button( _( "Filter" ), "FILTER" );
+            ImGui::SameLine();
+            button( _( "Reset" ), "RESET_FILTER" );
+            ImGui::SameLine();
+            ImGui::TextUnformatted( filterstring.c_str() );
+            ImGui::SameLine();
+            ImGui::TextUnformatted( crafter->disp_name().c_str() );
+            const bool selected = line >= 0 && static_cast<size_t>( line ) < current.size() &&
+                                  static_cast<size_t>( line ) < available.size();
+            const recipe *rec = selected ? current[line] : nullptr;
+            const float height = std::max( 60.f, ImGui::GetContentRegionAvail().y -
+                                          ImGui::GetFrameHeightWithSpacing() * 3 );
+            if( ImGui::BeginTable( "crafting_panels", 3, ImGuiTableFlags_Resizable |
+                                  ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_SizingStretchSame,
+                                  ImVec2( 0, height ) ) ) {
+                ImGui::TableSetupColumn( _( "Recipes" ) );
+                ImGui::TableSetupColumn( _( "Requirements" ) );
+                ImGui::TableSetupColumn( _( "Recipe result" ) );
+                ImGui::TableHeadersRow();
+                ImGui::TableNextColumn();
+                ImGui::BeginChild( "recipes", ImVec2( 0, height - ImGui::GetFrameHeightWithSpacing() ), true );
+                const float row_height = ImGui::GetFontSize() * 1.8f;
+                const float stride = row_height + ImGui::GetStyle().ItemSpacing.y;
+                if( last_drawn_line != line && line >= 0 ) {
+                    const float top = line * stride;
+                    const float scroll = ImGui::GetScrollY();
+                    const float visible_height = ImGui::GetWindowHeight() - stride;
+                    if( top < scroll || top + stride > scroll + visible_height ) {
+                        ImGui::SetScrollY( std::max( 0.f, top - visible_height / 2 ) );
+                    }
+                }
+                last_drawn_line = line;
+                ImGuiListClipper clipper;
+                clipper.Begin( static_cast<int>( std::min( current.size(), available.size() ) ),
+                               row_height + ImGui::GetStyle().ItemSpacing.y );
+                while( clipper.Step() ) {
+                for( int i = clipper.DisplayStart; i < clipper.DisplayEnd; ++i ) {
+                    const recipe &r = *current[i];
+                    ImGui::PushID( i );
+                    const float step = ImGui::GetFontSize() * .7f;
+                    const float offset = std::min( indent[i], 6 ) * step;
+                    ImGui::Indent( offset );
+                    const ImVec2 start = ImGui::GetCursorScreenPos();
+                    const float rh = row_height;
+                    if( ImGui::Selectable( "##recipe", line == i, ImGuiSelectableFlags_AllowDoubleClick,
+                                           ImVec2( 0, rh ) ) ) {
+                        last_line = line;
+                        line = i;
+                        user_moved_line = highlight_unread_recipes;
+                        if( ImGui::IsMouseDoubleClicked( 0 ) ) {
+                            modern_action = "CONFIRM";
+                        }
+                    }
+                    const ImVec2 end = ImGui::GetCursorScreenPos();
+                    if( offset > 0 ) {
+                        immersion_ui::dotted_line( ImGui::GetWindowDrawList(),
+                            ImVec2( start.x - step / 2, start.y ), ImVec2( start.x - step / 2, start.y + rh / 2 ) );
+                        immersion_ui::dotted_line( ImGui::GetWindowDrawList(),
+                            ImVec2( start.x - step / 2, start.y + rh / 2 ), ImVec2( start.x, start.y + rh / 2 ) );
+                    }
+                    nc_color color = available[i].color( true );
+                    float icon_width = 0.f;
+                    if( !r.is_nested() && !r.is_practice() && r.result().is_valid() ) {
+                        const item result( r.result() );
+                        color = immersion_ui::item_color( result, color );
+#ifdef TILES
+                        if( closetilecontext && closetilecontext->is_valid() ) {
+                            ImGui::SetCursorScreenPos( start );
+                            closetilecontext->draw_inventory_icon( result, rh );
+                            icon_width = rh;
+                        }
+#endif
+                    }
+                    ImGui::SetCursorScreenPos( ImVec2( start.x + icon_width, start.y + ( rh - ImGui::GetFontSize() ) / 2 ) );
+                    const std::string status = available[i].can_craft && available[i].crafter_has_primary_skill ?
+                                               "<color_light_green>+ </color>" : "<color_red>- </color>";
+                    const std::string name = batch ? string_format( "%d x %s", i + 1, r.result_name() ) : r.result_name();
+                    cataimgui::draw_colored_text( status + ( r.is_nested() ? "> " : "" ) + name +
+                        ( highlight_unread_recipes && !uistate.read_recipes.count( r.ident() ) ? " <color_light_green>NEW!</color>" : "" ), color );
+                    ImGui::SetCursorScreenPos( end );
+                    ImGui::Unindent( offset );
+                    ImGui::PopID();
+                }
+                }
+                ImGui::EndChild();
+                rec = selected ? current[line] : nullptr;
+                ImGui::TableNextColumn();
+                ImGui::BeginChild( "requirements", ImVec2( 0, height - ImGui::GetFrameHeightWithSpacing() ), true );
+                if( rec ) {
+                    const int fold = std::max( 20, static_cast<int>( ImGui::GetContentRegionAvail().x /
+                                                   std::max( 1.f, ImGui::CalcTextSize( "M" ).x ) ) - 2 );
+                    const int count = batch ? line + 1 : 1;
+                    const nc_color color = available[line].color( true );
+                    const auto &info = cached_recipe_info( r_info_cache, *rec, available[line], *crafter,
+                                                           "", count, fold, color, crafting_group );
+                    for( const std::string &entry : info ) {
+                        cataimgui::draw_colored_text( entry, color );
+                    }
+                    if( !rec->is_nested() && !rec->is_practice() && !available[line].can_craft &&
+                        ImGui::CollapsingHeader( _( "Craft missing components" ) ) ) {
+                        // Cache while the selection is unchanged. The native confirmation
+                        // rechecks the chosen step before returning to the crafting engine.
+                        const bool refresh = ImGui::SmallButton( _( "Refresh candidates" ) );
+                        if( last_plan_recipe != rec || last_plan_count != count || last_plan_crafter != crafter || refresh ) {
+                            plan_steps = immersion_prerequisites( *rec, *crafter, available_recipes, count );
+                            last_plan_recipe = rec;
+                            last_plan_count = count;
+                            last_plan_crafter = crafter;
+                        }
+                        ImGui::TextWrapped( "%s", _( "Available prerequisite recipes; craft one step, then revisit the target. Shared materials and alternatives require rechecking." ) );
+                        for( const recipe *step : plan_steps ) {
+                            ImGui::PushID( step );
+                            if( ImGui::Button( step->result_name().c_str() ) ) {
+                                prerequisite_choice = step;
+                                modern_action = "IMM_PREREQUISITE";
+                            }
+                            ImGui::PopID();
+                        }
+                        if( plan_steps.empty() ) {
+                            ImGui::TextWrapped( "%s", _( "No currently craftable prerequisite found." ) );
+                        }
+                    }
+                }
+                ImGui::EndChild();
+                ImGui::TableNextColumn();
+                ImGui::BeginChild( "result", ImVec2( 0, height - ImGui::GetFrameHeightWithSpacing() ), true );
+                if( rec ) {
+                    if( rec->is_practice() ) {
+                        cataimgui::draw_colored_text( practice_recipe_description( *rec, *crafter ), c_light_gray,
+                                                     ImGui::GetContentRegionAvail().x );
+                    } else if( rec->is_nested() ) {
+                        cataimgui::draw_colored_text( rec->description.translated() + "\n\n" +
+                            list_nested( *crafter, rec, available_recipes ), c_light_gray,
+                            ImGui::GetContentRegionAvail().x );
+                    } else {
+                        const item_info_data data = result_info.get_result_data( rec, batch ? line + 1 : 1,
+                                                    line_item_info, w_iteminfo );
+                        const auto &entries = data.get_item_display();
+                        for( size_t first = 0; first < entries.size(); ) {
+                            size_t end = first + 1;
+                            while( end < entries.size() && entries[end].sType == entries[first].sType &&
+                                   entries[end].bIsArt == entries[first].bIsArt ) {
+                                ++end;
+                            }
+                            ImGui::PushID( static_cast<int>( first ) );
+                            const std::string title = entries[first].bIsArt ? _( "ASCII illustration" ) :
+                                                      entries[first].sType;
+                            if( ImGui::CollapsingHeader( title.c_str(), entries[first].bIsArt ?
+                                                        0 : ImGuiTreeNodeFlags_DefaultOpen ) ) {
+                                const std::vector<iteminfo> part( entries.begin() + first, entries.begin() + end );
+                                cataimgui::draw_colored_text( format_item_info( part, {} ), c_light_gray,
+                                                            entries[first].bIsArt ? 0.f : ImGui::GetContentRegionAvail().x );
+                            }
+                            ImGui::PopID();
+                            first = end;
+                        }
+                    }
+                }
+                ImGui::EndChild();
+                ImGui::EndTable();
+            }
+            button( rec && rec->is_nested() ? _( "Expand / collapse" ) : _( "Craft" ), "CONFIRM", selected );
+            ImGui::SameLine(); button( _( "Batch" ), "CYCLE_BATCH", selected );
+            ImGui::SameLine(); button( _( "Favorite" ), "TOGGLE_FAVORITE", selected );
+            ImGui::SameLine(); button( _( "Crafter" ), "CHOOSE_CRAFTER" );
+            ImGui::SameLine(); button( _( "Related" ), "RELATED_RECIPES", selected );
+            ImGui::SameLine(); button( _( "Describe" ), "HELP_RECIPE", selected );
+            ImGui::SameLine(); button( _( "Show / hide" ), "HIDE_SHOW_RECIPE", selected );
+            if( highlight_unread_recipes ) {
+                button( _( "Read / unread" ), "TOGGLE_RECIPE_UNREAD", selected );
+                ImGui::SameLine(); button( _( "Unread first" ), "TOGGLE_UNREAD_RECIPES_FIRST" );
+                ImGui::SameLine(); button( _( "Mark all read" ), "MARK_ALL_RECIPES_READ" );
+                ImGui::SameLine();
+            }
+            button( _( "Keybindings" ), "HELP_KEYBINDINGS" );
+            ImGui::SameLine(); button( ctxt.get_button_text( "IMM_VANILLA_MENU", _( "Vanilla menu" ) ).c_str(), "IMM_VANILLA_MENU" );
+            ImGui::SameLine(); button( _( "Close" ), "QUIT" );
+        } );
+    }
+
     do {
         if( recalc ) {
             // When we switch tabs, redraw the header
@@ -1738,13 +2062,13 @@ std::pair<Character *, const recipe *> select_crafter_and_crafting_recipe( int &
         }
         keepline = false;
 
-        if( highlight_unread_recipes && !current.empty() && user_moved_line ) {
+        if( highlight_unread_recipes && !current.empty() && user_moved_line && line >= 0 && line < static_cast<int>( current.size() ) ) {
             // only automatically mark as read when moving cursor up or down by
             // one line, which means that the user is likely reading through the
             // list.
             user_moved_line = false;
             uistate.read_recipes.insert( current[line]->ident() );
-            if( last_line != -1 ) {
+            if( last_line >= 0 && last_line < static_cast<int>( current.size() ) ) {
                 uistate.read_recipes.insert( current[last_line]->ident() );
                 last_line = -1;
             }
@@ -1755,7 +2079,35 @@ std::pair<Character *, const recipe *> select_crafter_and_crafting_recipe( int &
         just_toggled_unread = false;
         ui_manager::redraw();
         const int scroll_item_info_lines = catacurses::getmaxy( w_iteminfo ) - 4;
-        std::string action = ctxt.handle_input();
+        const bool clicked = modern && !modern_action.empty();
+        std::string action = clicked ? std::exchange( modern_action, "" ) : ctxt.handle_input();
+        if( modern && action == "IMM_VANILLA_MENU" ) {
+            modern.reset();
+            ctxt.reset_timeout();
+            ctxt = make_crafting_context( highlight_unread_recipes );
+            ui.mark_resize();
+            ui.invalidate_ui();
+            recalc_unread = highlight_unread_recipes;
+            continue;
+        }
+        if( modern && action == "IMM_PREREQUISITE" && prerequisite_choice ) {
+            const availability check( *crafter, prerequisite_choice );
+            if( check.can_craft && check.crafter_has_primary_skill && check.has_all_skills &&
+                crafter->lighting_craft_speed_multiplier( *prerequisite_choice ) > 0.0f &&
+                crafter->check_eligible_containers_for_crafting( *prerequisite_choice, 1 ) ) {
+                chosen = prerequisite_choice;
+                batch_size_out = 1;
+                done = true;
+                uistate.read_recipes.insert( chosen->ident() );
+            }
+            prerequisite_choice = nullptr;
+            continue;
+        }
+        if( modern && ( recalc || ( !clicked && ( ctxt.get_raw_input().type == input_event_t::mouse ||
+                        ImGui::GetIO().WantTextInput ||
+                        ImGui::IsPopupOpen( "", ImGuiPopupFlags_AnyPopupId | ImGuiPopupFlags_AnyPopupLevel ) ) ) ) ) {
+            continue;
+        }
         const int recmax = static_cast<int>( current.size() );
         const int scroll_rate = recmax > 20 ? 10 : 3;
 
