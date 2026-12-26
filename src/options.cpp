@@ -2453,6 +2453,10 @@ void options_manager::add_options_graphics()
              to_translation( "Use the new three-panel inventory and pickup interface. Disable to use the original menus." ),
              false, COPT_CURSES_HIDE );
 
+        add( "IMM_CATEGORY_COLORS", page_id, to_translation( "Immersion item category colors" ),
+             to_translation( "Color item names by category in the Immersion inventory and crafting menus." ),
+             true, COPT_CURSES_HIDE );
+
         add( "TILES", page_id, to_translation( "Choose tileset" ),
              to_translation( "Choose the tileset you want to use." ),
              build_tilesets_list(), "UltimateCataclysm", COPT_CURSES_HIDE
