@@ -67,3 +67,8 @@ inheritance directly against vanilla parents, declares the clearing behavior of
 complete nested chunks, and restores the existing Blacksite stair connections.
 The manifest now covers 292 aligned stairs. The original Windows test assertions
 remain unchanged; package verification is still gated on a successful rerun.
+
+The next native run passed all 118 all-mod assertions but detected connection
+groups being loaded after the segment definitions. The segment definition file
+is now ordered after the existing connection groups and base furniture. This
+preserves connected furniture behavior as well as the fixed-orientation sprites.

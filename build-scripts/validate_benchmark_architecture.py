@@ -75,7 +75,7 @@ def main():
         assert up==down,(name,seed,z,'stairs mismatch')
         stats['aligned_stairs']+=len(up)
     core=ROOT/'data/mods/immersion_furniture_core'
-    defs=json.loads((core/'architecture_e27_segments.json').read_text(encoding='utf-8'))
+    defs=json.loads((core/'furniture_segments.json').read_text(encoding='utf-8'))
     tile=json.loads((core/'architecture_e27_tileset.json').read_text(encoding='utf-8'))[0]['tiles-new'][0]
     with (core/tile['file']).open('rb') as f:
         png=f.read(24)
