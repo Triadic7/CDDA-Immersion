@@ -74,3 +74,6 @@ menu. No engine-side simulation guarantee is made based solely on syntax checks.
   weight/volume. Preview is intentionally conservative for partial charge
   stacks; the actual transfer continues through native insertion checks.
 - F8 is a configurable vanilla fallback in inventory and crafting.
+
+## 1.3 follow-up
+Collapse all collapses the container roots as well as individual pockets. Visible hierarchical rows display dotted ancestor guides. Dragging worn or wielded items into exact pockets is allowed only when native removal and pocket restrictions permit it; dropping on a container with exactly one fully eligible pocket can target that pocket directly. Ambiguous container drops require selecting a pocket. Actions still consume native game time and return to the inventory when possible. Shared accent presets and custom RGB live under Options → Tileset.

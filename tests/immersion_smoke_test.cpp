@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <array>
 #include <string>
 
@@ -10,6 +11,8 @@
 #include "map.h"
 #include "game_inventory.h"
 #include "immersion_ui.h"
+#include "immersion_camp_schedule.h"
+#include "immersion_camp_orders.h"
 #include "item_pocket.h"
 #include "map_selector.h"
 #include "pocket_type.h"
@@ -217,6 +220,51 @@ TEST_CASE( "immersion_exact_pocket_transfer_is_conservative", "[immersion][inven
     clear_character( u, true );
 }
 
+TEST_CASE( "immersion_equipped_items_can_move_into_exact_pockets", "[immersion][inventory]" )
+{
+    clear_map();
+    avatar &u = get_avatar();
+    clear_character( u, true );
+    REQUIRE( u.wear_item( item( itype_id( "test_backpack" ) ), false ) );
+    item_location dest = u.top_items_loc().front();
+    REQUIRE( dest );
+    const item rock( itype_id( "test_rock" ) );
+    u.set_wielded_item( rock );
+    item_location source = u.get_wielded_item();
+    REQUIRE( source );
+    dest->get_all_standard_pockets()[0]->settings.set_disabled( true );
+    u.assign_activity( insert_item_activity_actor( dest, { { source, 1 } }, false, false, 0 ) );
+    finish_immersion_activity( u );
+    CHECK( u.get_wielded_item() == source );
+    CHECK( dest->all_items_top().empty() );
+
+    dest->get_all_standard_pockets()[0]->settings.set_disabled( false );
+    u.assign_activity( insert_item_activity_actor( dest, { { source, 1 } }, false, false, 0 ) );
+    finish_immersion_activity( u );
+    CHECK_FALSE( u.get_wielded_item() );
+    REQUIRE( dest->all_items_top().size() == 1 );
+    CHECK( dest->all_items_top().front()->typeId() == rock.typeId() );
+
+    const itype_id socks( "socks" );
+    REQUIRE( u.wear_item( item( socks ), false ) );
+    item_location clothing;
+    for( const item_location &loc : u.top_items_loc() ) {
+        if( loc->typeId() == socks ) {
+            clothing = loc;
+        }
+    }
+    REQUIRE( clothing );
+    REQUIRE( dest->get_all_standard_pockets()[0]->can_contain( *clothing ).success() );
+    u.assign_activity( insert_item_activity_actor( dest, { { clothing, 1 } }, false, false, 0 ) );
+    finish_immersion_activity( u );
+    CHECK_FALSE( clothing );
+    REQUIRE( dest->all_items_top().size() == 2 );
+    const auto contents = dest->all_items_top();
+    CHECK( std::any_of( contents.begin(), contents.end(),
+    [&]( const item *it ) { return it->typeId() == socks; } ) );
+    clear_character( u, true );
+}
+
 TEST_CASE( "immersion_bulk_magazines_conserve_ammunition", "[immersion][inventory]" )
 {
     clear_map();
@@ -267,4 +315,36 @@ TEST_CASE( "immersion_ui_coverage_uses_bodyparts", "[immersion][inventory][ui]" 
     CHECK( immersion_ui::coverage_codes( pants ) == "L" );
     CHECK( immersion_ui::coverage_codes( gloves ) == "G" );
     CHECK( immersion_ui::coverage_codes( rock ).empty() );
+}
+
+
+TEST_CASE( "immersion_camp_daily_work_shift", "[immersion][camp]" )
+{
+    using immersion_camp::within_work_shift;
+    CHECK( within_work_shift( 0, 8, 17, 23 ) );
+    CHECK_FALSE( within_work_shift( 2, 8, 17, 12 ) );
+    CHECK_FALSE( within_work_shift( 1, 8, 17, 7 ) );
+    CHECK( within_work_shift( 1, 8, 17, 8 ) );
+    CHECK( within_work_shift( 1, 8, 17, 16 ) );
+    CHECK_FALSE( within_work_shift( 1, 8, 17, 17 ) );
+    CHECK( within_work_shift( 1, 22, 6, 23 ) );
+    CHECK( within_work_shift( 1, 22, 6, 0 ) );
+    CHECK_FALSE( within_work_shift( 1, 22, 6, 6 ) );
+    CHECK( within_work_shift( 1, 8, 8, 14 ) );
+}
+
+TEST_CASE( "immersion_camp_order_completion_requires_matching_generation", "[immersion][camp]" )
+{
+    npc worker;
+    worker.set_value( "imm_camp_order_generation", 5 );
+    worker.set_value( "imm_camp_order_mode", 1 );
+    worker.set_value( "imm_camp_order_count", 2 );
+    worker.set_value( "imm_camp_order_pending", 1 );
+    const item unused( itype_id( "test_rock" ) );
+    // A stale craft generation cannot alter the current production order.
+    immersion_camp::record_order_completion( worker, unused );
+    CHECK( immersion_camp::work_setting( worker, "imm_camp_order_count", 0, 1000000 ) == 2 );
+    CHECK( immersion_camp::work_setting( worker, "imm_camp_order_pending", 0, 1 ) == 1 );
+    worker.set_value( "imm_camp_order_count", -1 );
+    CHECK( immersion_camp::work_setting( worker, "imm_camp_order_count", 0, 1000000 ) == 0 );
 }

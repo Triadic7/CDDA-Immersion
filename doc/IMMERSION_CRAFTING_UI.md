@@ -33,3 +33,6 @@ and native smoke tests (including pocket and ammunition conservation) and the
 new body-coverage regression. Native GUI rendering and mouse interaction still
 need hands-on testing. Sidebar is unchanged. No save or recipe simulation
 format changes are introduced by this preview.
+
+## 1.1 follow-up
+The crafting and inventory previews share configurable accent colors. Native actions and category colors remain intact. The existing prerequisite selection is a one-step helper, not a fully automatic recursive chain. NPC workbench selection now preserves an explicit target rather than replacing it with a nearby preferred bench.
