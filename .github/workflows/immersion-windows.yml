@@ -23,6 +23,7 @@ on:
       - 'LICENSE*'
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: immersion-windows-${{ github.ref }}
   cancel-in-progress: false
@@ -35,7 +36,33 @@ jobs:
       CDDA_RELEASE_BUILD: 1
       VCPKG_OVERLAY_TRIPLETS: ${{ github.workspace }}\.github\vcpkg_triplets
     steps:
+      # One-time queued build: retain normal same-branch concurrency and fail closed
+      # if the specifically requested predecessor did not succeed.
+      - name: Verify predecessor and avoid duplicate queued builds
+        if: github.event_name == 'push' && github.ref == 'refs/heads/development' && github.event.before == 'c08789f08cca6b9b7ff60c86dd5a8dcded218f0c' && github.event.head_commit.message == 'Queue Visual and Audio Polish 1.0 after Windows run 52136873265'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $priorJson = gh api "repos/$env:GITHUB_REPOSITORY/actions/runs/52136873265"
+          if ($LASTEXITCODE -ne 0) { throw 'Could not verify predecessor workflow run' }
+          $prior = $priorJson | ConvertFrom-Json
+          if ($prior.head_sha -ne '6968cca6242c2a3a803924a621c81d9efa846cc8' -or $prior.head_branch -ne 'development' -or
+              $prior.status -ne 'completed' -or $prior.conclusion -ne 'success') {
+            throw "Follow-up build not started: predecessor status=$($prior.status) conclusion=$($prior.conclusion)"
+          }
+          $runsJson = gh api --method GET "repos/$env:GITHUB_REPOSITORY/actions/workflows/immersion-windows.yml/runs" -f branch=development -f head_sha=c08789f08cca6b9b7ff60c86dd5a8dcded218f0c -F per_page=100
+          if ($LASTEXITCODE -ne 0) { throw 'Could not verify whether the requested source was already built' }
+          $runs = ($runsJson | ConvertFrom-Json).workflow_runs
+          $duplicate = $runs | Where-Object {
+            $_.id -ne [long]$env:GITHUB_RUN_ID -and
+            ($_.status -ne 'completed' -or $_.conclusion -eq 'success')
+          }
+          if ($duplicate) { throw "Follow-up build not started: a build for the requested source already exists ($($duplicate.id -join ', '))" }
+          Write-Host 'Predecessor succeeded; compiling the requested source exactly once.'
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/development' && github.event.before == 'c08789f08cca6b9b7ff60c86dd5a8dcded218f0c' && github.event.head_commit.message == 'Queue Visual and Audio Polish 1.0 after Windows run 52136873265') && 'c08789f08cca6b9b7ff60c86dd5a8dcded218f0c' || github.sha }}
       - name: Check Immersion JSON and structure
         shell: pwsh
         run: |
@@ -119,11 +146,13 @@ jobs:
       - name: Write version metadata
         shell: pwsh
         run: |
+          $sourceSha = (git rev-parse HEAD).Trim()
+          if ($LASTEXITCODE -ne 0 -or !$sourceSha) { throw 'Could not identify the checked-out source' }
           @(
             'CDDA Immersion - Windows x64'
             'Upstream baseline: 588986c1f8542ca74b7efd8ffd84594ff065b6de'
-            "Immersion commit: $env:GITHUB_SHA"
-            "Commit URL: $env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/commit/$env:GITHUB_SHA"
+            "Immersion commit: $sourceSha"
+            "Commit URL: $env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/commit/$sourceSha"
           ) | Set-Content -Encoding utf8 VERSION.txt
       - name: Prefetch pinned PDCurses archive with verified SHA512
         if: steps.engine-cache.outputs.cache-hit != 'true'
