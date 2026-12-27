@@ -32,6 +32,8 @@
 #include "weather.h"
 #include "weighted_list.h"
 
+struct ImDrawList;
+struct ImVec2;
 class Character;
 class JsonObject;
 class cata_path;
@@ -137,6 +139,8 @@ class texture
             srcrect( rect ) { }
         texture() = default;
         bool draw_inventory_icon( float size ) const;
+        bool draw_planner_sprite( ImDrawList &list, const ImVec2 &lo, const ImVec2 &hi,
+                                  unsigned tint, int rotation ) const;
 
         /// Returns the width (first) and height (second) of the stored texture.
         std::pair<int, int> dimension() const {
@@ -454,6 +458,10 @@ class cata_tiles
 
         /** Draw an item sprite from the active tileset atlas in an ImGui row. */
         bool draw_inventory_icon( const item &it, float size ) const;
+        // Orthographic planning thumbnail using real atlas layers, without changing game camera.
+        bool draw_planner_tile( const std::string &id, TILE_CATEGORY category, ImDrawList &list,
+                                const ImVec2 &lo, const ImVec2 &hi, int subtile, int rotation,
+                                unsigned seed, unsigned tint ) const;
 
         /** Draw to screen */
         void draw( const point &dest, const tripoint_bub_ms &center, int width, int height,

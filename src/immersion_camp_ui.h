@@ -3,6 +3,9 @@
 #define CATA_SRC_IMMERSION_CAMP_UI_H
 
 #include <array>
+#include <climits>
+#include <map>
+#include <tuple>
 #include <string>
 #include <vector>
 
@@ -17,6 +20,8 @@
 #include "immersion_ui.h"
 #include "immersion_camp_schedule.h"
 #include "immersion_camp_orders.h"
+#include "immersion_camp_map.h"
+#include "bodypart.h"
 #include "recipe_dictionary.h"
 #include "input_context.h"
 #include "map.h"
@@ -36,7 +41,7 @@ namespace immersion_camp
 {
 // This view deliberately uses existing camp members, saved job priorities and zones.
 // Only native activities perform construction or consume resources.
-enum class action { none, close, vanilla, zones, assign, inspect, place, erase, craft, craft_at, order, cancel_order };
+enum class action { none, close, vanilla, zones, assign, inspect, erase, craft, craft_at, order, cancel_order, zone_rename, zone_resize, zone_remove };
 
 struct session {
     std::array<char, 128> search{};
@@ -45,6 +50,16 @@ struct session {
     int selection = -1;
     int resident = 0;
     int placement_mode = 0;
+    planner_state planner;
+    int zone_selection = -1;
+    int zone_template = 0;
+    bool resize_on_map = false;
+    bool bulk = false;
+    bool matrix = false;
+    std::vector<recipe_id> recipes;
+    int recipe_worker = -1;
+    std::string filtered_recipe_search;
+    std::vector<recipe_id> filtered_recipes;
     std::array<char, 128> recipe_search{};
     recipe_id production_recipe;
     int order_mode = 0;
@@ -58,10 +73,12 @@ class camp_window : public cataimgui::window
     session &state;
     std::vector<npc_ptr> residents;
     std::vector<construction_category_id> categories;
+    std::map<construction_category_id, std::map<construction_group_str_id, std::vector<int>>> catalog;
+    std::string catalog_search = "\n";
 
     cataimgui::bounds get_bounds() override {
         const ImVec2 screen = ImGui::GetMainViewport()->Size;
-        return { screen.x * .07f, screen.y * .08f, screen.x * .86f, screen.y * .84f };
+        return { screen.x * .045f, screen.y * .06f, screen.x * .91f, screen.y * .86f };
     }
 
     void command( const char *label, action a ) {
@@ -84,8 +101,55 @@ class camp_window : public cataimgui::window
             }
         }
         ImGui::Text( _( "Residents working or on missions: %d" ), working );
+        ImGui::Text( _( "Residents available / idle: %d" ), static_cast<int>( residents.size() ) - working );
+        if( owner && !residents.empty() ) {
+            ImGui::Text( _( "Estimated food days at 2500 kcal/person: %.1f" ),
+                         owner->food_supply().kcal() / ( 2500.0 * residents.size() ) );
+        }
+        long long blueprint_tiles = 0;
+        for( const auto &ref : zone_manager::get_manager().get_zones( camp.get_owner() ) ) {
+            const auto &z = ref.get();
+            if( z.get_enabled() && z.get_type() == zone_type_id( "CONSTRUCTION_BLUEPRINT" ) ) {
+                const auto a = z.get_start_point();
+                const auto b = z.get_end_point();
+                blueprint_tiles += static_cast<long long>( b.x() - a.x() + 1 ) *
+                                   ( b.y() - a.y() + 1 ) * ( b.z() - a.z() + 1 );
+            }
+        }
+        ImGui::Text( _( "Enabled blueprint zone tiles (including completed tiles): %lld" ), blueprint_tiles );
+        ImGui::Separator();
+        for( const auto &n : residents ) {
+            if( n ) {
+                const auto id = order_recipe( *n );
+                const std::string status = n->has_companion_mission() ? _( "Camp mission" ) :
+                                           n->has_player_activity() ? n->activity.get_verb().translated() :
+                                           n->has_destination() ? _( "Traveling" ) : _( "Idle" );
+                ImGui::Text( "%s — %s", n->disp_name().c_str(), status.c_str() );
+                if( id.is_valid() && work_setting( *n, "imm_camp_order_mode", 0, 3 ) ) {
+                    ImGui::TextDisabled( "%s: %s", _( "Production" ), id->result_name().c_str() );
+                }
+            }
+        }
         ImGui::Separator();
         command( _( "Native camp missions" ), action::vanilla );
+    }
+
+    static const char *job_help( const activity_id &id ) {
+        const std::map<std::string, const char *> help = {
+            { "ACT_MULTIPLE_BUTCHER", translate_marker( "Designate a corpse zone; provide suitable butchering tools." ) },
+            { "ACT_MULTIPLE_CONSTRUCTION", translate_marker( "Place blueprints in Architect; supply materials and tools in camp storage." ) },
+            { "ACT_VEHICLE_REPAIR", translate_marker( "Mark a vehicle repair zone and provide appropriate tools and parts." ) },
+            { "ACT_VEHICLE_DECONSTRUCTION", translate_marker( "Mark a vehicle deconstruction zone; provide removal tools." ) },
+            { "ACT_MULTIPLE_FARM", translate_marker( "Set up a farm plot with seed choices, seeds and digging tools." ) },
+            { "ACT_MULTIPLE_CHOP_TREES", translate_marker( "Mark a chop trees zone and provide an axe or suitable cutting tool." ) },
+            { "ACT_MULTIPLE_CHOP_PLANKS", translate_marker( "Put logs in a wood zone and supply a suitable plank-cutting tool." ) },
+            { "ACT_MULTIPLE_FISH", translate_marker( "Mark a fishing spot near fishable water and provide fishing equipment." ) },
+            { "ACT_MOVE_LOOT", translate_marker( "Create unsorted loot and destination loot zones; put items in the source." ) },
+            { "ACT_TIDY_UP", translate_marker( "Create an unsorted loot zone for items left behind by jobs." ) },
+            { "ACT_MULTIPLE_DIS", translate_marker( "Mark a disassembly zone, place items and supply disassembly tools." ) }
+        };
+        auto it = help.find( id.str() );
+        return it == help.end() ? _( "Uses native job requirements." ) : _( it->second );
     }
 
     void resident_list( bool priorities, bool schedule = false, bool production = false ) {
@@ -93,6 +157,60 @@ class camp_window : public cataimgui::window
             ImGui::TextUnformatted( _( "No assigned residents." ) );
             command( _( "Assign residents" ), action::assign );
             return;
+        }
+        if( priorities || schedule ) {
+            ImGui::Checkbox( _( "Apply changes to all residents" ), &state.bulk );
+        }
+        if( priorities ) {
+            ImGui::SameLine();
+            ImGui::Checkbox( _( "Priority matrix" ), &state.matrix );
+            if( state.matrix && residents.front() ) {
+                auto jobs = residents.front()->job.get_prioritised_vector();
+                std::sort( jobs.begin(), jobs.end() );
+                if( ImGui::BeginTable( "##priorities", jobs.size() + 1,
+                                       ImGuiTableFlags_Borders | ImGuiTableFlags_ScrollX |
+                                       ImGuiTableFlags_ScrollY | ImGuiTableFlags_SizingFixedFit ) ) {
+                    ImGui::TableSetupColumn( _( "Resident" ), ImGuiTableColumnFlags_WidthFixed, 150 );
+                    for( const auto &id : jobs ) {
+                        ImGui::TableSetupColumn( player_activity( id ).get_verb().translated().c_str() );
+                    }
+                    ImGui::TableSetupScrollFreeze( 1, 1 );
+                    ImGui::TableHeadersRow();
+                    for( const auto &n : residents ) {
+                        if( !n ) {
+                            continue;
+                        }
+                        ImGui::PushID( n->getID().get_value() );
+                        ImGui::TableNextRow();
+                        ImGui::TableNextColumn();
+                        ImGui::TextUnformatted( n->disp_name().c_str() );
+                        for( const auto &id : jobs ) {
+                            ImGui::TableNextColumn();
+                            ImGui::PushID( id.c_str() );
+                            const int v = n->job.get_priority_of_job( id );
+                            int priority = v <= 0 ? 0 : 6 - std::min( 5, v );
+                            ImGui::SetNextItemWidth( 85 );
+                            if( ImGui::SliderInt( "##priority", &priority, 0, 5 ) ) {
+                                n->job.set_task_priority( id, priority == 0 ? 0 : 6 - priority );
+                                if( state.bulk ) {
+                                    for( const auto &other : residents ) {
+                                        if( other ) {
+                                            other->job.set_task_priority( id, priority == 0 ? 0 : 6 - priority );
+                                        }
+                                    }
+                                }
+                            }
+                            if( ImGui::IsItemHovered() ) {
+                                ImGui::SetTooltip( "%s", job_help( id ) );
+                            }
+                            ImGui::PopID();
+                        }
+                        ImGui::PopID();
+                    }
+                    ImGui::EndTable();
+                }
+                return;
+            }
         }
         state.resident = std::clamp( state.resident, 0, static_cast<int>( residents.size() ) - 1 );
         if( ImGui::BeginTable( "residents", 2, ImGuiTableFlags_Resizable |
@@ -104,6 +222,7 @@ class camp_window : public cataimgui::window
                 if( residents[i] && ImGui::Selectable( residents[i]->disp_name().c_str(),
                                                       state.resident == static_cast<int>( i ) ) ) {
                     state.resident = i;
+                    state.production_recipe = recipe_id::NULL_ID();
                 }
                 ImGui::PopID();
             }
@@ -120,6 +239,27 @@ class camp_window : public cataimgui::window
                                             n->has_player_activity() ? n->activity.get_verb().translated() :
                                             n->has_destination() ? _( "Traveling" ) : _( "Idle" );
                 ImGui::TextWrapped( "%s", current.c_str() );
+                const auto setting = [&]( const std::string &key, int value ) {
+                    n->set_value( key, value );
+                    if( state.bulk ) {
+                        for( const auto &other : residents ) {
+                            if( other ) {
+                                other->set_value( key, value );
+                            }
+                        }
+                    }
+                };
+                if( !priorities && !schedule && !production ) {
+                    for( const bodypart_id &bp : n->get_all_body_parts( get_body_part_flags::only_main ) ) {
+                        const int max_hp = n->get_part_hp_max( bp );
+                        const int hp = n->get_part_hp_cur( bp );
+                        const int bars = max_hp > 0 ? std::clamp( ( hp * 5 + max_hp - 1 ) / max_hp, 0, 5 ) : 0;
+                        ImGui::Text( "%-14s %d/%d", body_part_name( bp ).c_str(), hp, max_hp );
+                        ImGui::SameLine();
+                        ImGui::TextColored( ImVec4( bars >= 4 ? .35f : .9f, bars >= 3 ? .85f : .25f, .18f, 1 ),
+                                            "%s", ( std::string( bars, '|' ) + std::string( 5 - bars, '.' ) ).c_str() );
+                    }
+                }
                 if( production ) {
                     ImGui::Separator();
                     const bool ready = n->is_active() && !n->has_companion_mission() &&
@@ -138,26 +278,97 @@ class camp_window : public cataimgui::window
                         if( work_setting( *n, "imm_camp_order_pending", 0, 1 ) ) {
                             ImGui::TextUnformatted( _( "In-progress craft outstanding" ) );
                         }
-                        command( _( "Stop future crafts" ), action::cancel_order );
+                        ImGui::Text( _( "Completed batches: %d" ), work_setting( *n, "imm_camp_order_completed", 0, 1000000 ) );
+                        bool paused = work_setting( *n, "imm_camp_order_paused", 0, 1 ) != 0;
+                        if( ImGui::Checkbox( _( "Pause future batches" ), &paused ) ) {
+                            n->set_value( "imm_camp_order_paused", paused ? 1 : 0 );
+                        }
+                        command( _( "Stop current order / advance queue" ), action::cancel_order );
                     }
+                    if( !mode && work_setting( *n, "imm_camp_order_pending", 0, 1 ) ) {
+                        ImGui::TextWrapped( "%s", _( "An unfinished craft is still reserved. Finish it before the queue advances, or explicitly replace the order." ) );
+                    }
+                    auto queue = local_queue( *n );
+                    ImGui::Separator();
+                    ImGui::Text( _( "Queued orders: %d / 8" ), static_cast<int>( queue.size() ) );
+                    int move_up = -1;
+                    int remove = -1;
+                    for( size_t i = 0; i < queue.size(); ++i ) {
+                        ImGui::PushID( static_cast<int>( i ) );
+                        const auto &entry = queue[i];
+                        ImGui::TextWrapped( "%s — %s %d", entry.recipe.is_valid() ?
+                                            entry.recipe->result_name().c_str() : entry.recipe.str().c_str(),
+                                            entry.mode == 1 ? _( "Batches" ) :
+                                            entry.mode == 2 ? _( "Stock target" ) : _( "Forever" ), entry.count );
+                        if( i > 0 && ImGui::SmallButton( _( "Move up" ) ) ) {
+                            move_up = i;
+                        }
+                        ImGui::SameLine();
+                        if( ImGui::SmallButton( _( "Remove" ) ) ) {
+                            remove = i;
+                        }
+                        ImGui::PopID();
+                    }
+                    if( remove >= 0 ) {
+                        queue.erase( queue.begin() + remove );
+                        save_local_queue( *n, queue );
+                    } else if( move_up > 0 ) {
+                        std::swap( queue[move_up], queue[move_up - 1] );
+                        save_local_queue( *n, queue );
+                    }
+                    if( !queue.empty() && !mode ) {
+                        bool paused = work_setting( *n, "imm_camp_order_paused", 0, 1 ) != 0;
+                        if( ImGui::Checkbox( _( "Pause queue" ), &paused ) ) {
+                            n->set_value( "imm_camp_order_paused", paused ? 1 : 0 );
+                        }
+                    }
+                    ImGui::TextWrapped( "%s", _( "Queued recipes use this resident's existing workbench. Stock/forever orders require stopping the current order to advance." ) );
                     ImGui::InputTextWithHint( "##recipe_search", _( "Search known recipes..." ),
                                               state.recipe_search.data(), state.recipe_search.size() );
+                    if( state.recipe_worker != n->getID().get_value() ||
+                        ImGui::Button( _( "Refresh known recipes" ) ) ) {
+                        state.recipe_worker = n->getID().get_value();
+                        state.recipes.clear();
+                        for( const recipe *r : n->get_group_available_recipes() ) {
+                            if( order_recipe_supported( *r ) ) {
+                                state.recipes.push_back( r->ident() );
+                            }
+                        }
+                        std::sort( state.recipes.begin(), state.recipes.end(), []( const recipe_id &a, const recipe_id &b ) {
+                            return a->result_name() < b->result_name();
+                        } );
+                        state.filtered_recipe_search = "\n";
+                    }
+                    if( state.filtered_recipe_search != state.recipe_search.data() ) {
+                        state.filtered_recipe_search = state.recipe_search.data();
+                        state.filtered_recipes.clear();
+                        for( const auto &id : state.recipes ) {
+                            if( lcmatch( id->result_name(), state.filtered_recipe_search ) ) {
+                                state.filtered_recipes.push_back( id );
+                            }
+                        }
+                    }
+                    ImGui::Text( _( "Matching supported recipes: %d" ), static_cast<int>( state.filtered_recipes.size() ) );
                     if( ImGui::BeginChild( "##recipe_results", ImVec2( 0, 180 ), ImGuiChildFlags_Borders ) ) {
-                        if( state.recipe_search[0] ) {
-                            for( const recipe *r : n->get_group_available_recipes() ) {
-                                if( order_recipe_supported( *r ) && lcmatch( r->result_name(), state.recipe_search.data() ) ) {
-                                    ImGui::PushID( r->ident().c_str() );
-                                    if( ImGui::Selectable( r->result_name().c_str(), state.production_recipe == r->ident() ) ) {
-                                        state.production_recipe = r->ident();
-                                    }
-                                    ImGui::PopID();
+                        ImGuiListClipper clipper;
+                        clipper.Begin( state.filtered_recipes.size() );
+                        while( clipper.Step() ) {
+                            for( int i = clipper.DisplayStart; i < clipper.DisplayEnd; ++i ) {
+                                const auto &id = state.filtered_recipes[i];
+                                ImGui::PushID( id.c_str() );
+                                if( ImGui::Selectable( id->result_name().c_str(), state.production_recipe == id ) ) {
+                                    state.production_recipe = id;
                                 }
+                                ImGui::PopID();
                             }
                         }
                     }
                     ImGui::EndChild();
                     if( state.production_recipe.is_valid() ) {
-                        ImGui::TextWrapped( "%s", state.production_recipe->result_name().c_str() );
+                        const recipe &r = *state.production_recipe;
+                        ImGui::TextWrapped( "%s", r.result_name().c_str() );
+                        cataimgui::draw_colored_text( r.simple_requirements().list_all(), c_light_gray,
+                                                      ImGui::GetContentRegionAvail().x );
                     }
                     const char *order_modes[] = { _( "Craft X batches" ), _( "Maintain X nearby stock" ), _( "Repeat forever" ) };
                     ImGui::Combo( _( "Order type" ), &state.order_mode, order_modes, 3 );
@@ -169,6 +380,15 @@ class camp_window : public cataimgui::window
                                           !n->has_recipe( &*state.production_recipe ) );
                     command( _( "Set recurring order at workbench" ), action::order );
                     ImGui::EndDisabled();
+                    const diag_value *station = n->maybe_get_value( "imm_camp_order_station" );
+                    ImGui::BeginDisabled( queue.size() >= 8 || !station || !station->is_tripoint() ||
+                                          !state.production_recipe.is_valid() ||
+                                          !n->has_recipe( &*state.production_recipe ) );
+                    if( ImGui::Button( _( "Queue at existing workbench" ) ) ) {
+                        queue.push_back( { state.production_recipe, state.order_mode + 1, state.order_count } );
+                        save_local_queue( *n, queue );
+                    }
+                    ImGui::EndDisabled();
                     ImGui::TextWrapped( "%s", _( "Requires a loaded safe workbench and reachable supplies. Stops when inputs are missing; only actual completed crafts count." ) );
                 } else if( schedule ) {
                     ImGui::Separator();
@@ -177,16 +397,52 @@ class camp_window : public cataimgui::window
                     int end = work_setting( *n, "imm_camp_shift_end", 17, 23 );
                     const char *modes[] = { _( "Any hour" ), _( "Daily work shift" ), _( "Pause new work" ) };
                     if( ImGui::Combo( _( "Work schedule" ), &mode, modes, 3 ) ) {
-                        n->set_value( "imm_camp_shift_mode", mode );
+                        setting( "imm_camp_shift_mode", mode );
                     }
                     if( mode == 1 ) {
                         if( ImGui::SliderInt( _( "Start hour" ), &start, 0, 23 ) ) {
-                            n->set_value( "imm_camp_shift_start", start );
+                            setting( "imm_camp_shift_start", start );
                         }
                         if( ImGui::SliderInt( _( "End hour" ), &end, 0, 23 ) ) {
-                            n->set_value( "imm_camp_shift_end", end );
+                            setting( "imm_camp_shift_end", end );
                         }
                     }
+                    bool hourly = work_setting( *n, "imm_camp_hourly", 0, 1 ) != 0;
+                    if( ImGui::Checkbox( _( "Use individual hourly schedule" ), &hourly ) ) {
+                        setting( "imm_camp_hourly", hourly ? 1 : 0 );
+                    }
+                    bool study = work_setting( *n, "imm_camp_idle_study", 0, 1 ) != 0;
+                    if( ImGui::Checkbox( _( "Read skill books during idle time" ), &study ) ) {
+                        setting( "imm_camp_idle_study", study ? 1 : 0 );
+                    }
+                    if( hourly ) {
+                        ImGui::TextUnformatted( _( "Click a slot to cycle Free / Work / Study." ) );
+                        if( ImGui::Button( _( "Day shift template" ) ) ) {
+                            for( int h = 0; h < 24; ++h ) {
+                                setting( hourly_key( h ), h >= 8 && h < 17 ? 1 : 0 );
+                            }
+                        }
+                        ImGui::SameLine();
+                        if( ImGui::Button( _( "Night shift template" ) ) ) {
+                            for( int h = 0; h < 24; ++h ) {
+                                setting( hourly_key( h ), h >= 20 || h < 5 ? 1 : 0 );
+                            }
+                        }
+                        for( int h = 0; h < 24; ++h ) {
+                            if( h % 4 ) {
+                                ImGui::SameLine();
+                            }
+                            const int slot = hourly_slot( *n, h );
+                            const char *names[] = { _( "Free" ), _( "Work" ), _( "Study" ) };
+                            ImGui::PushID( h );
+                            const std::string label = std::to_string( h ) + ": " + names[slot];
+                            if( ImGui::Button( label.c_str(), ImVec2( 100, 0 ) ) ) {
+                                setting( hourly_key( h ), ( slot + 1 ) % 3 );
+                            }
+                            ImGui::PopID();
+                        }
+                    }
+                    ImGui::TextWrapped( "%s", _( "Study uses readable skill books the NPC carries; native needs and safety take precedence." ) );
                     ImGui::TextWrapped( "%s", _( "Shifts govern new autonomous local jobs. Active work, emergency responses, meals and explicit orders retain native behavior." ) );
                 } else if( priorities ) {
                     ImGui::Separator();
@@ -198,12 +454,20 @@ class camp_window : public cataimgui::window
                         ImGui::SetNextItemWidth( 110 );
                         if( ImGui::SliderInt( "##priority", &priority, 0, 5 ) ) {
                             n->job.set_task_priority( id, priority == 0 ? 0 : 6 - priority );
+                            if( state.bulk ) {
+                                for( const auto &other : residents ) {
+                                    if( other ) {
+                                        other->job.set_task_priority( id, priority == 0 ? 0 : 6 - priority );
+                                    }
+                                }
+                            }
                         }
                         if( ImGui::IsItemHovered() ) {
                             ImGui::SetTooltip( _( "Native priority: %d" ), native );
                         }
                         ImGui::SameLine();
                         ImGui::TextUnformatted( player_activity( id ).get_verb().translated().c_str() );
+                        ImGui::TextWrapped( "%s", job_help( id ) );
                         ImGui::PopID();
                     }
                 } else {
@@ -217,94 +481,312 @@ class camp_window : public cataimgui::window
         }
     }
 
+    std::string construction_label( const construction &con ) const {
+        if( con.post_terrain.empty() ) {
+            return con.group->name();
+        }
+        if( con.post_is_furniture ) {
+            const furn_str_id id( con.post_terrain );
+            return id.is_valid() ? id.obj().name() : con.group->name();
+        }
+        const ter_str_id id( con.post_terrain );
+        return id.is_valid() ? id.obj().name() : con.group->name();
+    }
+
     void architect() {
+        const auto &all = get_constructions();
+        const float height = std::max( 120.f, ImGui::GetContentRegionAvail().y - 225.f );
+        ImGui::BeginChild( "##architect_catalog", ImVec2( ImGui::GetContentRegionAvail().x * .25f, height ),
+                           ImGuiChildFlags_Borders );
         ImGui::SetNextItemWidth( -1 );
         ImGui::InputTextWithHint( "##construction_search", _( "Search construction..." ),
                                   state.search.data(), state.search.size() );
-        state.category = std::clamp( state.category, 0, static_cast<int>( categories.size() ) );
-        const std::string current = state.category == 0 ? _( "All categories" ) :
-                                    categories[state.category - 1]->name();
-        if( ImGui::BeginCombo( "##category", current.c_str() ) ) {
-            if( ImGui::Selectable( _( "All categories" ), state.category == 0 ) ) {
-                state.category = 0;
-            }
-            for( size_t i = 0; i < categories.size(); ++i ) {
-                if( ImGui::Selectable( categories[i]->name().c_str(),
-                                      state.category == static_cast<int>( i + 1 ) ) ) {
-                    state.category = i + 1;
-                }
-            }
-            ImGui::EndCombo();
-        }
-        const auto &all = get_constructions();
-        if( ImGui::BeginTable( "construction_catalog", 2, ImGuiTableFlags_Resizable |
-                               ImGuiTableFlags_BordersInnerV ) ) {
-            const float height = std::max( 60.f, ImGui::GetContentRegionAvail().y -
-                                           ImGui::GetFrameHeightWithSpacing() * 2 );
-            ImGui::TableNextColumn();
-            ImGui::BeginChild( "catalog_list", ImVec2( 0, height ), ImGuiChildFlags_Borders );
+        if( catalog_search != state.search.data() ) {
+            catalog_search = state.search.data();
+            catalog.clear();
             for( size_t i = 0; i < all.size(); ++i ) {
                 const construction &con = all[i];
-                if( !con.on_display || ( state.category != 0 &&
-                    con.category != categories[state.category - 1] ) ) {
-                    continue;
+                if( con.on_display && ( lcmatch( con.group->name(), catalog_search ) ||
+                                        lcmatch( construction_label( con ), catalog_search ) ) ) {
+                    catalog[con.category][con.group].push_back( i );
                 }
-                const std::string label = con.group->name() +
-                                          ( con.post_terrain.empty() ? "" : " — " + con.post_terrain );
-                if( !lcmatch( label, state.search.data() ) ) {
-                    continue;
-                }
-                ImGui::PushID( static_cast<int>( i ) );
-                if( ImGui::Selectable( label.c_str(), state.selection == static_cast<int>( i ) ) ) {
-                    state.selection = i;
-                }
-                ImGui::PopID();
             }
-            ImGui::EndChild();
-            ImGui::TableNextColumn();
-            ImGui::BeginChild( "catalog_cost", ImVec2( 0, height ), ImGuiChildFlags_Borders );
-            if( state.selection >= 0 && state.selection < static_cast<int>( all.size() ) ) {
-                const construction &con = all[state.selection];
-                ImGui::TextWrapped( "%s", con.group->name().c_str() );
-                ImGui::TextWrapped( "%s", con.pre_note.translated().c_str() );
-                const time_duration duration = time_duration::from_moves( con.time );
-                ImGui::Text( _( "Base labor: %s" ), to_string( duration ).c_str() );
-                ImGui::Text( _( "Estimated camp food: %d kcal" ),
-                             camp.time_to_food( duration, con.activity_level ) );
-                for( const auto &skill : con.required_skills ) {
-                    ImGui::Text( "%s: %d", skill.first->name().c_str(), skill.second );
-                }
-                const std::string requirements = con.requirements->list_all();
-                cataimgui::draw_colored_text( requirements, c_light_gray,
-                                             ImGui::GetContentRegionAvail().x );
-                ImGui::Separator();
-                ImGui::TextUnformatted( _( "Residents meeting skill requirements:" ) );
-                for( const npc_ptr &r : residents ) {
-                    if( r && std::all_of( con.required_skills.begin(), con.required_skills.end(),
-                    [&]( const auto &skill ) { return r->get_skill_level( skill.first ) >= skill.second; } ) ) {
-                        ImGui::TextUnformatted( r->disp_name().c_str() );
+        }
+        for( const construction_category_id &category : categories ) {
+            const auto &groups = catalog[category];
+            if( groups.empty() ) {
+                continue;
+            }
+            ImGui::PushID( category.c_str() );
+            if( state.search[0] ) {
+                ImGui::SetNextItemOpen( true, ImGuiCond_Always );
+            }
+            if( ImGui::TreeNode( category->name().c_str() ) ) {
+                for( const auto &entry : groups ) {
+                    const auto &indices = entry.second;
+                    ImGui::PushID( entry.first.c_str() );
+                    const bool open = indices.size() == 1 || ImGui::TreeNode( entry.first->name().c_str() );
+                    if( open ) {
+                        for( int i : indices ) {
+                            const construction &con = all[i];
+                            ImGui::PushID( i );
+#ifdef TILES
+                            if( closetilecontext && !con.post_terrain.empty() ) {
+                                const ImVec2 lo = ImGui::GetCursorScreenPos();
+                                const float sz = ImGui::GetTextLineHeight();
+                                closetilecontext->draw_planner_tile( con.post_terrain,
+                                        con.post_is_furniture ? TILE_CATEGORY::FURNITURE : TILE_CATEGORY::TERRAIN,
+                                        *ImGui::GetWindowDrawList(), lo, ImVec2( lo.x + sz, lo.y + sz ),
+                                        -1, 0, 0, IM_COL32_WHITE );
+                                ImGui::Dummy( ImVec2( sz, sz ) );
+                                ImGui::SameLine();
+                            }
+#endif
+                            const std::string label = indices.size() == 1 ? entry.first->name() :
+                                                      construction_label( con );
+                            if( ImGui::Selectable( label.c_str(), state.selection == i ) ) {
+                                state.selection = i;
+                                state.planner.clear_draft();
+                            }
+                            ImGui::PopID();
+                        }
+                        if( indices.size() != 1 ) {
+                            ImGui::TreePop();
+                        }
                     }
+                    ImGui::PopID();
                 }
-                const char *modes[] = { _( "Single tile" ), _( "Line" ), _( "Filled rectangle" ) };
-                ImGui::Combo( _( "Placement" ), &state.placement_mode, modes, 3 );
-                command( _( "Place blueprint on map" ), action::place );
-                ImGui::SameLine();
-                command( _( "Remove blueprint zone" ), action::erase );
-                ImGui::TextWrapped( "%s", _( "Blueprints reserve no materials. Workers use native construction jobs, paths and requirements." ) );
+                ImGui::TreePop();
             }
+            ImGui::PopID();
+        }
+        ImGui::EndChild();
+        ImGui::SameLine();
+        ImGui::BeginChild( "##architect_map", ImVec2( 0, height ), ImGuiChildFlags_Borders,
+                           ImGuiWindowFlags_NoScrollWithMouse );
+        const construction *con = state.selection >= 0 && state.selection < static_cast<int>( all.size() ) ?
+                                  &all[state.selection] : nullptr;
+        const char *modes[] = { _( "Single" ), _( "Line" ), _( "Rectangle outline" ), _( "Fill" ) };
+        for( int i = 0; i < 4; ++i ) {
+            if( i ) {
+                ImGui::SameLine();
+            }
+            if( ImGui::RadioButton( modes[i], state.placement_mode == i ) ) {
+                state.placement_mode = i;
+                state.planner.anchor.reset();
+                state.planner.clear_draft();
+            }
+        }
+        if( !con ) {
+            ImGui::TextUnformatted( _( "Choose a construction from the catalog." ) );
+        }
+        draw_planner_map( camp, state.planner, static_cast<brush>( state.placement_mode ), true, con );
+        ImGui::EndChild();
+        if( con ) {
+            const int count = std::max( 1, static_cast<int>( state.planner.pending.size() ) );
+            const time_duration duration = time_duration::from_moves( static_cast<int>(
+                                               std::min<long long>( INT_MAX, static_cast<long long>( con->time ) * count ) ) );
+            ImGui::Text( _( "%s — %d planned tiles | Base labor: %s" ), con->group->name().c_str(),
+                         static_cast<int>( state.planner.pending.size() ), to_string( duration ).c_str() );
+            ImGui::Text( _( "Estimated food: %d kcal" ), camp.time_to_food( duration, con->activity_level ) );
+            ImGui::SameLine();
+            ImGui::BeginDisabled( state.planner.pending.empty() );
+            if( ImGui::Button( _( "Confirm blueprint" ) ) ) {
+                commit_plan( camp, state.planner, *con );
+            }
+            ImGui::SameLine();
+            if( ImGui::Button( _( "Discard draft" ) ) ) {
+                state.planner.clear_draft();
+            }
+            ImGui::EndDisabled();
+            ImGui::SameLine();
+            command( _( "Remove blueprint zone" ), action::erase );
+            ImGui::BeginDisabled( !state.planner.has_undo );
+            if( ImGui::SmallButton( _( "Undo draft" ) ) ) {
+                state.planner.redo = std::move( state.planner.pending );
+                state.planner.pending = std::move( state.planner.undo );
+                state.planner.has_undo = false;
+                state.planner.has_redo = true;
+            }
+            ImGui::EndDisabled();
+            ImGui::SameLine();
+            ImGui::BeginDisabled( !state.planner.has_redo );
+            if( ImGui::SmallButton( _( "Redo draft" ) ) ) {
+                state.planner.undo = std::move( state.planner.pending );
+                state.planner.pending = std::move( state.planner.redo );
+                state.planner.has_undo = true;
+                state.planner.has_redo = false;
+            }
+            ImGui::EndDisabled();
+            ImGui::SameLine();
+            ImGui::BeginDisabled( state.planner.pending.empty() );
+            if( ImGui::SmallButton( _( "Copy shape" ) ) ) {
+                state.planner.clipboard = state.planner.pending;
+            }
+            ImGui::EndDisabled();
+            ImGui::SameLine();
+            ImGui::BeginDisabled( state.planner.clipboard.empty() );
+            if( ImGui::SmallButton( state.planner.paste_armed ? _( "Click map to paste" ) : _( "Paste shape" ) ) ) {
+                state.planner.paste_armed = !state.planner.paste_armed;
+            }
+            ImGui::EndDisabled();
+            if( !state.planner.feedback.empty() ) {
+                ImGui::TextWrapped( "%s", state.planner.feedback.c_str() );
+            }
+            ImGui::BeginChild( "##costs", ImVec2( 0, 0 ), ImGuiChildFlags_Borders );
+            for( const auto &skill : con->required_skills ) {
+                ImGui::Text( "%s: %d", skill.first->name().c_str(), skill.second );
+                ImGui::SameLine();
+            }
+            ImGui::NewLine();
+            ImGui::TextWrapped( "%s", con->pre_note.translated().c_str() );
+            ImGui::TextDisabled( _( "Requirements per tile / construction stage:" ) );
+            cataimgui::draw_colored_text( con->requirements->list_all(), c_light_gray,
+                                         ImGui::GetContentRegionAvail().x );
             ImGui::EndChild();
-            ImGui::EndTable();
+        }
+        if( !state.planner.feedback.empty() ) {
+            ImGui::TextWrapped( "%s", state.planner.feedback.c_str() );
         }
     }
 
     void zone_list() {
-        command( _( "Open native zone manager" ), action::zones );
-        for( const auto &ref : zone_manager::get_manager().get_zones( camp.get_owner() ) ) {
-            const zone_data &zone = ref.get();
-            if( camp.point_within_camp( coords::project_to<coords::omt>( zone.get_start_point() ) ) ) {
-                ImGui::TextWrapped( "%s — %s", zone.get_name().c_str(), zone.get_type()->name().c_str() );
+        auto zones = zone_manager::get_manager().get_zones( camp.get_owner() );
+        ImGui::BeginChild( "##zone_catalog", ImVec2( ImGui::GetContentRegionAvail().x * .29f, 0 ),
+                           ImGuiChildFlags_Borders );
+        command( _( "Native zone editor / add" ), action::zones );
+        if( ImGui::Button( _( "Show all types" ) ) ) {
+            state.planner.hidden.clear();
+            state.planner.show_zones = true;
+        }
+        std::set<zone_type_id> types;
+        for( const auto &ref : zones ) {
+            types.insert( ref.get().get_type() );
+        }
+        for( const zone_type_id &type : types ) {
+            ImGui::PushID( type.c_str() );
+            bool visible = !state.planner.hidden.count( type );
+            const unsigned color = zone_color( type, 255 );
+            ImGui::ColorButton( "##zone_color", ImGui::ColorConvertU32ToFloat4( color ),
+                                ImGuiColorEditFlags_NoTooltip, ImVec2( 13, 13 ) );
+            ImGui::SameLine();
+            if( ImGui::Checkbox( type->name().c_str(), &visible ) ) {
+                if( visible ) {
+                    state.planner.hidden.erase( type );
+                } else {
+                    state.planner.hidden.insert( type );
+                }
+            }
+            ImGui::PopID();
+        }
+        ImGui::Separator();
+        for( size_t i = 0; i < zones.size(); ++i ) {
+            zone_data &zone = zones[i].get();
+            ImGui::PushID( static_cast<int>( i ) );
+            if( ImGui::Selectable( zone.get_name().c_str(), state.zone_selection == static_cast<int>( i ) ) ) {
+                state.zone_selection = i;
+                state.resize_on_map = false;
+                state.planner.clear_draft();
+                state.planner.center = zone.get_center_point();
+            }
+            ImGui::PopID();
+        }
+        if( state.zone_selection >= 0 && state.zone_selection < static_cast<int>( zones.size() ) ) {
+            zone_data &z = zones[state.zone_selection].get();
+            ImGui::Separator();
+            ImGui::TextWrapped( "%s", z.get_type()->name().c_str() );
+            bool enabled = z.get_enabled();
+            ImGui::BeginDisabled( z.get_is_vehicle() || z.get_is_personal() );
+            if( ImGui::Checkbox( _( "Enabled for native jobs" ), &enabled ) ) {
+                z.set_enabled( enabled );
+                zone_manager::get_manager().cache_data();
+                zone_manager::get_manager().save_zones();
+            }
+            command( _( "Rename" ), action::zone_rename );
+            if( ImGui::Button( _( "Resize on map" ) ) ) {
+                state.zone_template = 0;
+                state.resize_on_map = true;
+                state.planner.clear_draft();
+            }
+            command( _( "Native resize" ), action::zone_resize );
+            command( _( "Remove" ), action::zone_remove );
+            ImGui::EndDisabled();
+        }
+        ImGui::EndChild();
+        ImGui::SameLine();
+        ImGui::BeginChild( "##zone_map", ImVec2( 0, 0 ), ImGuiChildFlags_Borders,
+                           ImGuiWindowFlags_NoScrollWithMouse );
+        const std::array<zone_type_id, 5> templates = {{
+                zone_type_id( "CAMP_STORAGE" ), zone_type_id( "LOOT_UNSORTED" ),
+                zone_type_id( "LOOT_BOOKS" ), zone_type_id( "LOOT_TOOLS" ), zone_type_id( "LOOT_WOOD" )
+            }};
+        const char *template_names[] = { _( "Inspect only" ), _( "Camp storage" ), _( "Unsorted loot" ),
+                                _( "Books" ), _( "Tools" ), _( "Wood" ) };
+        ImGui::SetNextItemWidth( 200 );
+        if( ImGui::Combo( _( "Zone brush" ), &state.zone_template, template_names, 6 ) ) {
+            state.planner.clear_draft();
+            state.resize_on_map = false;
+        }
+        ImGui::SameLine();
+        if( state.resize_on_map ) {
+            ImGui::TextUnformatted( _( "Draw the new zone rectangle" ) );
+            ImGui::SameLine();
+            if( ImGui::SmallButton( _( "Cancel resize" ) ) ) {
+                state.resize_on_map = false;
+                state.planner.clear_draft();
             }
         }
+        ImGui::BeginDisabled( ( state.zone_template == 0 && !state.resize_on_map ) ||
+                              state.planner.pending.empty() );
+        if( ImGui::Button( _( "Confirm zone" ) ) ) {
+            if( !state.planner.pending.empty() &&
+                std::all_of( state.planner.pending.begin(), state.planner.pending.end(),
+            [&]( const auto &p ) { return plan_tile_valid( camp, p, false ); } ) ) {
+                auto &mgr = zone_manager::get_manager();
+                auto &here = get_map();
+                const auto start = here.get_abs( state.planner.pending.front() );
+                const auto end = here.get_abs( state.planner.pending.back() );
+                bool changed = false;
+                if( state.resize_on_map && state.zone_selection >= 0 &&
+                    state.zone_selection < static_cast<int>( zones.size() ) ) {
+                    zone_data &z = zones[state.zone_selection].get();
+                    if( !z.get_is_personal() && !z.get_is_vehicle() &&
+                        ( z.get_type() != zone_type_id( "CONSTRUCTION_BLUEPRINT" ) ||
+                          std::all_of( state.planner.pending.begin(), state.planner.pending.end(),
+                    [&]( const auto &p ) {
+                        const auto *other = mgr.get_zone_at( here.get_abs( p ), z.get_type(), camp.get_owner() );
+                        return !other || other == &z;
+                    } ) ) ) {
+                        z.set_position( std::make_pair( start, end ) );
+                        mgr.cache_data();
+                        changed = true;
+                    }
+                } else if( state.zone_template > 0 ) {
+                    const auto &type = templates[state.zone_template - 1];
+                    if( type.is_valid() ) {
+                        mgr.add( type->name(), type, camp.get_owner(), false, true, start, end,
+                                 nullptr, true );
+                        changed = true;
+                    }
+                }
+                if( changed ) {
+                    state.planner.feedback = mgr.save_zones() ? _( "Zone saved." ) :
+                                             _( "Zone changed in memory; save failed." );
+                    state.planner.clear_draft();
+                    state.resize_on_map = false;
+                } else {
+                    state.planner.feedback = _( "Could not change this zone: overlaps or invalid zone type." );
+                }
+            } else {
+                state.planner.feedback = _( "Zone contains unknown, vehicle-occupied or out-of-camp tiles." );
+            }
+        }
+        ImGui::EndDisabled();
+        if( !state.planner.feedback.empty() ) {
+            ImGui::TextWrapped( "%s", state.planner.feedback.c_str() );
+        }
+        draw_planner_map( camp, state.planner, brush::fill, state.zone_template != 0 || state.resize_on_map, nullptr, true );
+        ImGui::EndChild();
     }
 
     void draw_controls() override {
@@ -322,6 +804,11 @@ class camp_window : public cataimgui::window
                 ImGui::PushStyleColor( ImGuiCol_Button, ImGui::GetStyleColorVec4( ImGuiCol_ButtonActive ) );
             }
             if( ImGui::Button( tabs[i] ) ) {
+                if( state.tab != i ) {
+                    state.planner.clear_draft();
+                    state.planner.feedback.clear();
+                    state.resize_on_map = false;
+                }
                 state.tab = i;
             }
             if( selected ) {
@@ -360,71 +847,6 @@ class camp_window : public cataimgui::window
         }
 };
 
-inline void place_blueprint( basecamp &camp, const session &state )
-{
-    const auto &all = get_constructions();
-    if( state.selection < 0 || state.selection >= static_cast<int>( all.size() ) ) {
-        return;
-    }
-    const construction &con = all[state.selection];
-    const auto first = g->look_around();
-    if( !first ) {
-        return;
-    }
-    const auto last = state.placement_mode != 0 ? g->look_around() : first;
-    if( !last ) {
-        return;
-    }
-    map &here = get_map();
-    const tripoint_bub_ms lo( std::min( first->x(), last->x() ),
-                              std::min( first->y(), last->y() ), first->z() );
-    const tripoint_bub_ms hi( std::max( first->x(), last->x() ),
-                              std::max( first->y(), last->y() ), first->z() );
-    if( first->z() != last->z() || !here.inbounds( lo ) || !here.inbounds( hi ) ||
-        ( hi.x() - lo.x() + 1 ) * ( hi.y() - lo.y() + 1 ) > 576 ) {
-        add_msg( _( "Select up to 576 tiles on a single loaded floor." ) );
-        return;
-    }
-    zone_manager &mgr = zone_manager::get_manager();
-    const zone_type_id type( "CONSTRUCTION_BLUEPRINT" );
-    std::vector<tripoint_bub_ms> tiles;
-    if( state.placement_mode == 1 ) {
-        tiles.push_back( *first );
-        for( const tripoint &p : line_to( first->raw(), last->raw() ) ) {
-            if( p != first->raw() ) {
-                tiles.emplace_back( p );
-            }
-        }
-    } else {
-        for( int y = lo.y(); y <= hi.y(); ++y ) {
-            for( int x = lo.x(); x <= hi.x(); ++x ) {
-                tiles.emplace_back( x, y, lo.z() );
-            }
-        }
-    }
-    for( const tripoint_bub_ms &p : tiles ) {
-        const auto abs = here.get_abs( p );
-        if( !camp.point_within_camp( coords::project_to<coords::omt>( abs ) ) ||
-            here.veh_at( p ) || mgr.get_zone_at( abs, type, camp.get_owner() ) ) {
-            add_msg( _( "Blueprint overlaps a vehicle, another blueprint, or lies outside camp." ) );
-            return;
-        }
-    }
-    const auto add_zone = [&]( const tripoint_bub_ms &a, const tripoint_bub_ms &b ) {
-        mgr.add( con.group->name(), type, camp.get_owner(), false, true, here.get_abs( a ),
-                 here.get_abs( b ), make_shared_fast<blueprint_options>( con.post_terrain, con.group, con.id ),
-                 true );
-    };
-    if( state.placement_mode == 1 ) {
-        for( const tripoint_bub_ms &p : tiles ) {
-            add_zone( p, p );
-        }
-    } else {
-        add_zone( lo, hi );
-    }
-    mgr.save_zones();
-}
-
 inline void erase_blueprint( basecamp &camp )
 {
     const auto pos = g->look_around();
@@ -432,7 +854,7 @@ inline void erase_blueprint( basecamp &camp )
         return;
     }
     const tripoint_abs_ms abs = get_map().get_abs( *pos );
-    if( !camp.point_within_camp( coords::project_to<coords::omt>( abs ) ) ) {
+    if( !planning_area( camp, abs ) ) {
         return;
     }
     zone_manager &mgr = zone_manager::get_manager();
@@ -448,6 +870,7 @@ inline void erase_blueprint( basecamp &camp )
             query_yn( _( "Remove entire blueprint zone %s? Existing partial construction will remain." ),
                       zone.get_name() ) ) {
             mgr.remove( zone );
+            mgr.cache_data();
             mgr.save_zones();
             return;
         }
@@ -457,7 +880,9 @@ inline void erase_blueprint( basecamp &camp )
 // Return false to open the original bulletin board after the ImGui window is gone.
 inline bool show( basecamp &camp )
 {
+    static int last_tab = 0;
     session state;
+    state.tab = last_tab;
     input_context ctxt( "IMM_CAMP" );
     for( const char *a : { "QUIT", "IMM_VANILLA_MENU", "HELP_KEYBINDINGS", "ANY_INPUT", "MOUSE_MOVE" } ) {
         ctxt.register_action( a );
@@ -482,11 +907,47 @@ inline bool show( basecamp &camp )
                 }
             }
         }
+        last_tab = state.tab;
         switch( state.next ) {
             case action::vanilla: return false;
             case action::close:
             case action::none: return true;
-            case action::zones: g->zones_manager(); break;
+            case action::zones: g->zones_manager(); state.zone_selection = -1; break;
+            case action::zone_rename:
+            case action::zone_resize:
+            case action::zone_remove: {
+                zone_manager &mgr = zone_manager::get_manager();
+                auto zones = mgr.get_zones( camp.get_owner() );
+                if( state.zone_selection < 0 || state.zone_selection >= static_cast<int>( zones.size() ) ) {
+                    break;
+                }
+                zone_data &z = zones[state.zone_selection].get();
+                if( state.next == action::zone_rename ) {
+                    z.set_name();
+                } else if( !z.get_is_personal() && !z.get_is_vehicle() ) {
+                    if( state.next == action::zone_remove ) {
+                        if( query_yn( _( "Remove zone %s?" ), z.get_name() ) ) {
+                            mgr.remove( z );
+                            state.zone_selection = -1;
+                        }
+                    } else {
+                        const auto a = g->look_around();
+                        const auto b = a ? g->look_around() : a;
+                        if( a && b && a->z() == b->z() && get_map().inbounds( *a ) &&
+                            get_map().inbounds( *b ) ) {
+                            const tripoint_bub_ms lo( std::min( a->x(), b->x() ), std::min( a->y(), b->y() ), a->z() );
+                            const tripoint_bub_ms hi( std::max( a->x(), b->x() ), std::max( a->y(), b->y() ), a->z() );
+                            if( planning_area( camp, get_map().get_abs( lo ) ) &&
+                                planning_area( camp, get_map().get_abs( hi ) ) ) {
+                                z.set_position( std::make_pair( get_map().get_abs( lo ), get_map().get_abs( hi ) ) );
+                            }
+                        }
+                    }
+                }
+                mgr.cache_data();
+                mgr.save_zones();
+                break;
+            }
             case action::assign: camp.worker_assignment_ui(); break;
             case action::inspect: {
                 const auto residents = camp.get_npcs_assigned();
@@ -496,7 +957,6 @@ inline bool show( basecamp &camp )
                 }
                 break;
             }
-            case action::place: place_blueprint( camp, state ); break;
             case action::erase: erase_blueprint( camp ); break;
             case action::cancel_order: {
                 const auto residents = camp.get_npcs_assigned();
@@ -525,7 +985,8 @@ inline bool show( basecamp &camp )
                 const auto abs = get_map().get_abs( *station );
                 bool reserved = false;
                 for( const npc_ptr &other : residents ) {
-                    if( other && other != worker && work_setting( *other, "imm_camp_order_mode", 0, 3 ) ) {
+                    if( other && other != worker && ( work_setting( *other, "imm_camp_order_mode", 0, 3 ) ||
+                        work_setting( *other, "imm_camp_order_pending", 0, 1 ) || !local_queue( *other ).empty() ) ) {
                         const diag_value *v = other->maybe_get_value( "imm_camp_order_station" );
                         reserved |= v && v->is_tripoint() && v->tripoint() == abs;
                     }
@@ -540,6 +1001,8 @@ inline bool show( basecamp &camp )
                 worker->set_value( "imm_camp_order_station", abs );
                 worker->set_value( "imm_camp_order_count", state.order_count );
                 worker->set_value( "imm_camp_order_pending", 0 );
+                worker->set_value( "imm_camp_order_completed", 0 );
+                worker->set_value( "imm_camp_order_paused", 0 );
                 break;
             }
             case action::craft:

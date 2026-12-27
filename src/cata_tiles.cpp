@@ -2437,6 +2437,65 @@ bool texture::draw_inventory_icon( float size ) const
     return true;
 }
 
+bool texture::draw_planner_sprite( ImDrawList &list, const ImVec2 &lo, const ImVec2 &hi,
+                                   unsigned tint, int rotation ) const
+{
+    int w = 0;
+    int h = 0;
+    if( !sdl_texture_ptr || SDL_QueryTexture( sdl_texture_ptr.get(), nullptr, nullptr, &w, &h ) != 0 ||
+        w <= 0 || h <= 0 || srcrect.w <= 0 || srcrect.h <= 0 ) {
+        return false;
+    }
+    const float scale = std::min( ( hi.x - lo.x ) / srcrect.w, ( hi.y - lo.y ) / srcrect.h );
+    const ImVec2 end( lo.x + srcrect.w * scale, lo.y + srcrect.h * scale );
+    const ImVec2 uv0( static_cast<float>( srcrect.x ) / w, static_cast<float>( srcrect.y ) / h );
+    const ImVec2 uv1( static_cast<float>( srcrect.x + srcrect.w ) / w,
+                      static_cast<float>( srcrect.y + srcrect.h ) / h );
+    const std::array<ImVec2, 4> uv = {{ uv0, ImVec2( uv1.x, uv0.y ), uv1,
+                                          ImVec2( uv0.x, uv1.y ) }};
+    const int r = ( rotation % 4 + 4 ) % 4;
+    list.AddImageQuad( static_cast<ImTextureID>( reinterpret_cast<std::uintptr_t>( sdl_texture_ptr.get() ) ),
+                       lo, ImVec2( end.x, lo.y ), end, ImVec2( lo.x, end.y ),
+                       uv[r], uv[( r + 1 ) % 4], uv[( r + 2 ) % 4], uv[( r + 3 ) % 4], tint );
+    return true;
+}
+
+bool cata_tiles::draw_planner_tile( const std::string &id, TILE_CATEGORY category, ImDrawList &list,
+                                  const ImVec2 &lo, const ImVec2 &hi, int subtile, int rotation,
+                                  unsigned seed, unsigned tint ) const
+{
+    if( !tileset_ptr ) {
+        return false;
+    }
+    auto lookup = find_tile_looks_like( id, category, "" );
+    if( !lookup ) {
+        return false;
+    }
+    if( lookup->tile().multitile && subtile >= 0 && subtile < static_cast<int>( multitile_keys.size() ) ) {
+        if( auto sub = find_tile_with_season( lookup->id() + "_" + multitile_keys[subtile] ) ) {
+            lookup = sub;
+        }
+    }
+    bool drawn = false;
+    const auto layer = [&]( const weighted_int_list<std::vector<int>> &sprites, bool fg ) {
+        const auto *picked = sprites.pick( seed );
+        if( !picked || picked->empty() ) {
+            return;
+        }
+        const int r = std::max( 0, rotation );
+        const int index = ( *picked )[r % picked->size()];
+        if( index >= 0 ) {
+            if( const texture *sprite = tileset_ptr->get_tile( index ) ) {
+                drawn |= sprite->draw_planner_sprite( list, lo, hi, tint,
+                         fg && picked->size() == 1 && lookup->tile().rotates ? r : 0 );
+            }
+        }
+    };
+    layer( lookup->tile().bg, false );
+    layer( lookup->tile().fg, true );
+    return drawn;
+}
+
 bool cata_tiles::draw_inventory_icon( const item &it, float size ) const
 {
     if( !tileset_ptr ) {
