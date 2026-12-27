@@ -12,6 +12,7 @@
 #include "game_inventory.h"
 #include "immersion_ui.h"
 #include "immersion_camp_schedule.h"
+#include "immersion_camp_plan.h"
 #include "immersion_camp_orders.h"
 #include "item_pocket.h"
 #include "map_selector.h"
@@ -347,4 +348,62 @@ TEST_CASE( "immersion_camp_order_completion_requires_matching_generation", "[imm
     CHECK( immersion_camp::work_setting( worker, "imm_camp_order_pending", 0, 1 ) == 1 );
     worker.set_value( "imm_camp_order_count", -1 );
     CHECK( immersion_camp::work_setting( worker, "imm_camp_order_count", 0, 1000000 ) == 0 );
+}
+
+TEST_CASE( "immersion_camp_blueprint_brush_footprints", "[immersion][camp]" )
+{
+    using namespace immersion_camp;
+    const tripoint_bub_ms a( 4, 5, 0 );
+    const tripoint_bub_ms b( 8, 8, 0 );
+    const auto filled = footprint( a, b, brush::fill );
+    CHECK( filled.size() == 20 );
+    CHECK( filled == footprint( b, a, brush::fill ) );
+    CHECK( footprint( a, b, brush::outline ).size() == 14 );
+    CHECK( footprint( a, a, brush::outline ) == std::vector<tripoint_bub_ms>{ a } );
+    CHECK( footprint( a, b, brush::single ) == std::vector<tripoint_bub_ms>{ b } );
+    const auto line = footprint( a, b, brush::line );
+    REQUIRE( line.size() == 5 );
+    CHECK( line.front() == a );
+    CHECK( line.back() == b );
+    CHECK( footprint( a, tripoint_bub_ms( 8, 8, 1 ), brush::line ).empty() );
+    CHECK( footprint( a, tripoint_bub_ms( 100, 100, 0 ), brush::fill ).empty() );
+    const auto runs = zone_runs( footprint( a, b, brush::outline ) );
+    int total = 0;
+    for( const auto &run : runs ) {
+        CHECK( run.first.y() == run.second.y() );
+        total += run.second.x() - run.first.x() + 1;
+    }
+    CHECK( total == 14 );
+    CHECK( zone_runs( { a, a, tripoint_bub_ms( 5, 5, 0 ) } ).size() == 1 );
+}
+
+TEST_CASE( "immersion_camp_hourly_schedule_and_queue", "[immersion][camp]" )
+{
+    using namespace immersion_camp;
+    npc worker;
+    CHECK( hourly_slot( worker, 8 ) == 1 );
+    worker.set_value( "imm_camp_hour_8", 2 );
+    CHECK( hourly_slot( worker, 8 ) == 2 );
+    worker.set_value( "imm_camp_hour_8", 9 );
+    CHECK( hourly_slot( worker, 8 ) == 1 );
+    for( int id = 1; id < 32; ++id ) {
+        int due = 0;
+        for( int minute = 0; minute < 60; ++minute ) {
+            due += job_search_due( id, minute );
+        }
+        CHECK( due == 6 );
+    }
+    const std::vector<queued_order> queue = {
+        { recipe_id( "test_first" ), 1, 3 }, { recipe_id( "test_second" ), 2, 8 }
+    };
+    save_local_queue( worker, queue );
+    const auto loaded = local_queue( worker );
+    REQUIRE( loaded.size() == 2 );
+    CHECK( loaded[0].recipe == queue[0].recipe );
+    CHECK( loaded[1].count == 8 );
+    CHECK( loaded[1].mode == 2 );
+    CHECK_FALSE( promote_local_order( worker ) ); // invalid recipe must remain queued
+    CHECK( local_queue( worker ).size() == 2 );
+    save_local_queue( worker, {} );
+    CHECK( local_queue( worker ).empty() );
 }
