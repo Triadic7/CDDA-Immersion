@@ -2462,6 +2462,14 @@ void options_manager::add_options_graphics()
              to_translation( "Open the camp management view at your bulletin board. F8 opens the native board." ),
              false, COPT_CURSES_HIDE );
 
+        add( "IMM_MODERN_CONTROLS", page_id, to_translation( "Immersion modern controls" ),
+             to_translation( "Right-click world objects for native actions. Basic shows common actions, Most adds situational actions, All expands available commands. Escape or selecting Stop hauling / Release drops active dragging. Classic preserves original mouse controls." ),
+             { { "classic", to_translation( "Classic (off)" ) },
+               { "basic", to_translation( "Basic" ) },
+               { "most", to_translation( "Most actions" ) },
+               { "all", to_translation( "All actions" ) } },
+             "classic", COPT_CURSES_HIDE );
+
         add( "IMM_UI_THEME", page_id, to_translation( "Immersion UI accent" ),
              to_translation( "Select the shared accent for inventory, crafting and camp management." ),
              { { "blue", to_translation( "Classic blue" ) }, { "charcoal", to_translation( "Charcoal" ) },

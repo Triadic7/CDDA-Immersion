@@ -1,6 +1,27 @@
 [
   {
     "type": "keybinding",
+    "id": "IMM_MOUSE_EXAMINE",
+    "category": "DEFAULTMODE",
+    "name": "Modern controls: examine selected tile",
+    "bindings": [ { "input_method": "mouse", "key": "MOUSE_MIDDLE" } ]
+  },
+  {
+    "type": "keybinding",
+    "id": "IMM_MOUSE_ZOOM_IN",
+    "category": "DEFAULTMODE",
+    "name": "Modern controls: zoom in",
+    "bindings": [ { "input_method": "mouse", "key": "SCROLL_UP" } ]
+  },
+  {
+    "type": "keybinding",
+    "id": "IMM_MOUSE_ZOOM_OUT",
+    "category": "DEFAULTMODE",
+    "name": "Modern controls: zoom out",
+    "bindings": [ { "input_method": "mouse", "key": "SCROLL_DOWN" } ]
+  },
+  {
+    "type": "keybinding",
     "id": "IMM_VANILLA_MENU",
     "category": "IMM_CAMP",
     "name": "Switch to vanilla camp board",

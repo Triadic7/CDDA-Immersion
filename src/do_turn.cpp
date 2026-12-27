@@ -38,6 +38,7 @@
 #include "help.h"
 #include "input.h"
 #include "input_context.h"
+#include "immersion_controls.h"
 #include "make_static.h"
 #include "magic_enchantment.h"
 #include "map.h"
@@ -239,7 +240,12 @@ void handle_key_blocking_activity()
         input_context ctxt = get_default_mode_input_context();
         const std::string action = ctxt.handle_input( 0 );
         bool refresh = true;
-        if( action == "pause" ) {
+        if( action == "main_menu" && immersion_controls::enabled() &&
+            immersion_controls::release_active_drag() ) {
+            u.abort_automove();
+        } else if( action == "main_menu" && immersion_controls::enabled() && u.has_destination() ) {
+            u.abort_automove();
+        } else if( action == "pause" ) {
             if( u.activity.is_interruptible_with_kb() ) {
                 g->cancel_activity_query( _( "Confirm:" ) );
             }

@@ -12,6 +12,7 @@
 #include "map.h"
 #include "game_inventory.h"
 #include "immersion_ui.h"
+#include "immersion_controls.h"
 #include "immersion_survivor_radio.h"
 #include "json.h"
 #include "json_loader.h"
@@ -695,4 +696,59 @@ TEST_CASE( "immersion_survivor_radio_save_and_no_catchup", "[immersion][radio]" 
     restored.receive_survivor_radio( scheduled, tripoint_abs_omt( 20, 20, -3 ) );
     CHECK( Messages::size() == messages );
     CHECK( snapshot( restored ) == consumed );
+}
+
+TEST_CASE( "immersion_modern_controls_policy", "[immersion][smoke][controls]" )
+{
+    using namespace immersion_controls;
+    CHECK( parse_detail( "classic" ) == immersion_controls::detail::classic );
+    CHECK( parse_detail( "basic" ) == immersion_controls::detail::basic );
+    CHECK( parse_detail( "most" ) == immersion_controls::detail::most );
+    CHECK( parse_detail( "all" ) == immersion_controls::detail::all );
+    CHECK( parse_detail( "invalid" ) == immersion_controls::detail::classic );
+    CHECK_FALSE( menu_action( ACTION_NULL ) );
+    CHECK_FALSE( menu_action( ACTION_TIMEOUT ) );
+    CHECK_FALSE( menu_action( ACTION_SELECT ) );
+    CHECK_FALSE( menu_action( ACTION_SEC_SELECT ) );
+    CHECK_FALSE( menu_action( ACTION_CLICK_AND_DRAG ) );
+    CHECK_FALSE( menu_action( NUM_ACTIONS ) );
+    CHECK( menu_action( ACTION_MEND ) );
+    CHECK( action_group( ACTION_WEAR ) == group::inventory );
+    CHECK( action_group( ACTION_CRAFT ) == group::craft );
+    CHECK( action_group( ACTION_DEBUG ) == group::developer );
+    CHECK( action_group( ACTION_FIRE ) == group::combat );
+    CHECK( targeted_action( ACTION_OPEN ) );
+    CHECK( targeted_action( ACTION_GRAB ) );
+    CHECK_FALSE( targeted_action( ACTION_CRAFT ) );
+    CHECK( modal_context( "VEH_INTERACT" ) );
+    CHECK( modal_context( "CRAFTING" ) );
+    CHECK_FALSE( modal_context( "DEFAULTMODE" ) );
+    CHECK_FALSE( modal_context( "YESNO" ) );
+    CHECK_FALSE( modal_context( "STRING_INPUT" ) );
+    CHECK_FALSE( modal_right_click( immersion_controls::detail::basic, "ERROR" ) );
+    CHECK( modal_right_click( immersion_controls::detail::most, "ERROR" ) );
+    CHECK_FALSE( modal_right_click( immersion_controls::detail::most, "QUIT" ) );
+    CHECK( modal_right_click( immersion_controls::detail::all, "QUIT" ) );
+    CHECK_FALSE( modal_right_click( immersion_controls::detail::all, "SEC_SELECT" ) );
+    CHECK_FALSE( modal_command( "SEC_SELECT" ) );
+    CHECK( modal_command( "REPAIR" ) );
+}
+
+TEST_CASE( "immersion_release_uses_native_grab_and_haul", "[immersion][smoke][controls]" )
+{
+    clear_map();
+    clear_avatar();
+    avatar &you = get_avatar();
+    const tripoint_bub_ms adjacent = you.pos_bub() + tripoint_rel_ms( 1, 0, 0 );
+    get_map().furn_set( adjacent, furn_str_id( "f_chair" ) );
+    you.grab( object_type::FURNITURE, adjacent - you.pos_bub() );
+    REQUIRE( you.get_grab_type() == object_type::FURNITURE );
+    CHECK( immersion_controls::release_active_drag() );
+    CHECK( you.get_grab_type() == object_type::NONE );
+    you.start_autohaul();
+    REQUIRE( you.is_autohauling() );
+    CHECK( immersion_controls::release_active_drag() );
+    CHECK_FALSE( you.is_hauling() );
+    CHECK_FALSE( you.is_autohauling() );
+    CHECK_FALSE( immersion_controls::release_active_drag() );
 }

@@ -375,6 +375,8 @@ class avatar : public Character
         std::set<character_id> follower_ids;
 
         mutable bool aim_cache_dirty = true;
+        // Temporary cursor hint during a modern-controls attack; never serialized.
+        std::optional<tripoint_bub_ms> immersion_target_hint;
 
         const mood_face_id &character_mood_face( bool clear_cache = false ) const;
 

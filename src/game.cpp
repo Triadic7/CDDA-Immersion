@@ -39,6 +39,7 @@
 #include "achievement.h"
 #include "achievement_steam.h"
 #include "action.h"
+#include "immersion_controls.h"
 #include "activity_actor_definitions.h"
 #include "activity_handlers.h"
 #include "activity_type.h"
@@ -2898,6 +2899,11 @@ input_context get_default_mode_input_context()
     ctxt.register_action( "SELECT" );
     ctxt.register_action( "CLICK_AND_DRAG" );
     ctxt.register_action( "SEC_SELECT" );
+    if( immersion_controls::enabled() ) {
+        ctxt.register_action( "IMM_MOUSE_EXAMINE" );
+        ctxt.register_action( "IMM_MOUSE_ZOOM_IN" );
+        ctxt.register_action( "IMM_MOUSE_ZOOM_OUT" );
+    }
     return ctxt;
 }
 

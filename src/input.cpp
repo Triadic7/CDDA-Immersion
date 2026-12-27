@@ -640,6 +640,10 @@ void input_manager::init_keycode_mapping()
                             translate_marker_context( "key name", "MOUSE_RIGHT_PRESSED" ) );
     add_mouse_keycode_pair( MouseInput::RightButtonReleased,
                             translate_marker_context( "key name", "MOUSE_RIGHT" ) );
+    add_mouse_keycode_pair( MouseInput::MiddleButtonPressed,
+                            translate_marker_context( "key name", "MOUSE_MIDDLE_PRESSED" ) );
+    add_mouse_keycode_pair( MouseInput::MiddleButtonReleased,
+                            translate_marker_context( "key name", "MOUSE_MIDDLE" ) );
     add_mouse_keycode_pair( MouseInput::ScrollWheelUp,
                             translate_marker_context( "key name", "SCROLL_UP" ) );
     add_mouse_keycode_pair( MouseInput::ScrollWheelDown,

@@ -25,6 +25,8 @@
 #include "help.h"
 #include "imgui/imgui.h"
 #include "input.h"
+#include "immersion_controls.h"
+#include "uilist.h"
 #include "map.h"
 #include "options.h"
 #include "output.h"
@@ -447,7 +449,35 @@ const std::string &input_context::handle_input( const int timeout )
             break;
         }
 
-        const std::string &action = input_to_action( next_action );
+        const std::string *selected_action = &input_to_action( next_action );
+        // Specialized native mouse bindings always win. All mode makes a list-level
+        // right-click Quit a selectable command while Escape retains native cancellation.
+        // Never intercept activity polling, text entry, confirmation dialogs or nested uilists.
+        if( next_action.type == input_event_t::mouse &&
+            next_action.get_first_input() == static_cast<int>( MouseInput::RightButtonReleased ) &&
+            timeout < 0 && immersion_controls::modal_context( category ) &&
+            immersion_controls::enabled() &&
+            immersion_controls::modal_right_click( immersion_controls::parse_detail(
+                    get_option<std::string>( "IMM_MODERN_CONTROLS" ) ), *selected_action ) ) {
+            uilist native_actions;
+            native_actions.text = _( "Actions for current selection" );
+            for( size_t i = 0; i < registered_actions.size(); ++i ) {
+                if( immersion_controls::modal_command( registered_actions[i] ) ) {
+                    native_actions.addentry( static_cast<int>( i ), true, -1,
+                                             get_action_name( registered_actions[i] ) );
+                }
+            }
+            inp_mngr.reset_timeout();
+            native_actions.query();
+            inp_mngr.set_timeout( timeout );
+            if( native_actions.ret >= 0 &&
+                static_cast<size_t>( native_actions.ret ) < registered_actions.size() ) {
+                selected_action = &registered_actions[native_actions.ret];
+            } else {
+                continue;
+            }
+        }
+        const std::string &action = *selected_action;
 
         //Special global key to toggle language to english and back
         if( action == "toggle_language_to_en" ) {
