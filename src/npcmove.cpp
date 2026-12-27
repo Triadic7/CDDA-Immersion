@@ -75,6 +75,8 @@
 #include "monster.h"
 #include "mtype.h"
 #include "npc.h"
+#include "immersion_camp_schedule.h"
+#include "immersion_camp_orders.h"
 #include "npc_attack.h"
 #include "npc_opinion.h"
 #include "npctalk.h"
@@ -1539,7 +1541,9 @@ void npc::move()
             }
         }
         if( assigned_camp && attitude != NPCATT_ACTIVITY ) {
-            if( has_job() && calendar::once_every( 10_minutes ) && find_job_to_perform() ) {
+            if( immersion_camp::may_start_local_work( *this, calendar::turn ) &&
+                calendar::once_every( 10_minutes ) &&
+                ( immersion_camp::start_local_order( *this ) || ( has_job() && find_job_to_perform() ) ) ) {
                 action = npc_player_activity;
             } else {
                 action = npc_worker_downtime;
@@ -3343,6 +3347,7 @@ bool npc::find_job_to_perform()
         player_activity scan_act = player_activity( elem );
         if( elem == ACT_MOVE_LOOT ) {
             assign_activity( elem );
+            return true;
         } else if( generic_multi_activity_handler( scan_act, *this->as_character(), true ) ) {
             assign_activity( elem );
             return true;

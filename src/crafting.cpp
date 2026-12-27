@@ -27,6 +27,7 @@
 #include "color.h"
 #include "coordinates.h"
 #include "craft_command.h"
+#include "immersion_camp_orders.h"
 #include "crafting_gui.h"
 #include "creature.h"
 #include "debug.h"
@@ -843,8 +844,14 @@ static item_location place_craft_or_disassembly(
 
     // Check if we are standing next to a workbench. If so, just use that.
     float best_bench_multi = 0.0f;
+    const bool explicit_target = target.has_value();
     map &here = get_map();
     for( const tripoint_bub_ms &adj : here.points_in_radius( ch.pos_bub(), 1 ) ) {
+        if( explicit_target ) {
+            // An explicit workstation is authoritative; otherwise choose the best
+            // nearby bench in the usual way.
+            break;
+        }
         if( here.dangerous_field_at( adj ) ) {
             continue;
         }
@@ -1532,6 +1539,9 @@ void Character::complete_craft( item &craft, const std::optional<tripoint_bub_ms
         // only wield crafted items if there's only one
         bool allow_wield = newits.size() == 1;
         spawn_items( *this, newits, loc, relative_rot, should_heat, allow_wield );
+        if( is_npc() && !newits.empty() ) {
+            immersion_camp::record_order_completion( *as_npc(), craft );
+        }
     }
 
     // messages, learning of recipe
@@ -1614,6 +1624,11 @@ bool Character::can_continue_craft( item &craft, const requirement_data &continu
 
     // Avoid building an inventory from the map if we don't have to, as it is expensive
     if( !continue_reqs.is_empty() ) {
+        if( is_npc() && craft.get_var( "imm_camp_order_generation", 0.0 ) > 0 ) {
+            // Preserve unfinished work. A player must explicitly resume a damaged
+            // ordered craft, rather than consuming more resources unattended.
+            return false;
+        }
 
         auto std_filter = [&rec]( const item & it ) {
             return rec.get_component_filter()( it ) && ( it.is_container_empty() ||
@@ -1911,6 +1926,9 @@ comp_selection<item_comp> Character::select_item_component( const std::vector<it
         } else if( !map_has.empty() ) {
             selected.use_from = usage_from::map;
             selected.comp = map_has[0].first;
+        } else if( !mixed.empty() ) {
+            selected.use_from = usage_from::both;
+            selected.comp = mixed[0].first;
         } else {
             debugmsg( "Attempted a recipe with no available components!" );
             selected.use_from = usage_from::cancel;
