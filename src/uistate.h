@@ -128,6 +128,9 @@ class uistatedata
         std::vector<std::string> immersion_inventory_filters = { "", "", "" };
         std::vector<int> immersion_inventory_sort = { 0, 0, 0 };
         int immersion_inventory_view = 0;
+        int immersion_environment_view = 0;
+        bool immersion_inventory_remember = true;
+        std::vector<float> immersion_inventory_panel_widths = { 1.f, 1.f, 1.f };
         bool immersion_inventory_nearby = true;
         bool immersion_inventory_details = false;
         int immersion_inventory_width = 90;

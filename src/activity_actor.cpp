@@ -56,6 +56,7 @@
 #include "harvest.h"
 #include "iexamine.h"
 #include "inventory.h"
+#include "immersion_inventory_utils.h"
 #include "item.h"
 #include "item_components.h"
 #include "item_contents.h"
@@ -5433,7 +5434,7 @@ static ret_val<void> insert_into_exact_pocket( item_location &dest, drop_locatio
     for( item_location loc : { src, dest } ) {
         while( loc.has_parent() ) {
             const item_pocket *parent = loc.parent_pocket();
-            if( !parent || parent->sealed() || parent->is_forbidden() ||
+            if( !parent || !immersion_inventory::can_loot_pocket( *loc.parent_item(), *parent ) ||
                 loc.parent_item()->has_flag( flag_id( "NO_UNLOAD" ) ) ||
                 loc->has_flag( flag_id( "IRREMOVABLE" ) ) ) {
                 return ret_val<void>::make_failure( _( "A containing pocket is inaccessible." ) );
@@ -5516,6 +5517,41 @@ static ret_val<void> insert_into_exact_pocket( item_location &dest, drop_locatio
     return ret_val<void>::make_success();
 }
 
+// Choose a suitable real pocket only at execution time, after preceding items
+// have changed capacity. The same conservative exact-pocket path does the move.
+static ret_val<void> insert_into_automatic_pocket( item_location &dest, drop_location &source,
+        Character &who, int &moved )
+{
+    const auto pockets = dest->get_all_standard_pockets();
+    item copy = *source.first;
+    if( copy.count_by_charges() ) {
+        copy.charges = std::min( copy.charges, source.second );
+    }
+    std::vector<int> candidates;
+    for( int i = 0; i < static_cast<int>( pockets.size() ); ++i ) {
+        const item_pocket &p = *pockets[i];
+        if( p.is_type( pocket_type::CONTAINER ) && !p.sealed() && !p.is_forbidden() &&
+            p.settings.accepts_item( copy ) &&
+            !( source.first.has_parent() && source.first.parent_pocket() == &p ) ) {
+            candidates.push_back( i );
+        }
+    }
+    // Prefer a pocket fitting the entire requested stack, then allow the same
+    // partial-charge behavior as an explicit pocket transfer.
+    const auto whole_fits = [&]( int i ) {
+        return pockets[i]->can_contain( copy ).success() &&
+               dest.parents_can_contain_recursive( &copy, pockets[i] ).success();
+    };
+    std::stable_partition( candidates.begin(), candidates.end(), whole_fits );
+    for( int index : candidates ) {
+        const auto ret = insert_into_exact_pocket( dest, source, index, who, moved );
+        if( ret.success() ) {
+            return ret;
+        }
+    }
+    return ret_val<void>::make_failure( _( "No accessible storage pocket can fit that item." ) );
+}
+
 void insert_item_activity_actor::finish( player_activity &act, Character &who )
 {
     if( !holster || items.empty() ) {
@@ -5537,12 +5573,19 @@ void insert_item_activity_actor::finish( player_activity &act, Character &who )
         }
         ret_val<void> ret = ret_val<void>::make_failure( _( "item can't be stored there" ) );
 
-        if( target_pocket >= 0 ) {
+        if( target_pocket != -1 ) {
             int moved = 0;
-            ret = insert_into_exact_pocket( holster, holstered_item, target_pocket, who, moved );
+            ret = target_pocket == immersion_inventory::automatic_pocket ?
+                  insert_into_automatic_pocket( holster, holstered_item, who, moved ) :
+                  insert_into_exact_pocket( holster, holstered_item, target_pocket, who, moved );
             if( ret.success() ) {
-                who.add_msg_if_player( _( "Moved %d %s into %s, pocket %d." ), moved,
-                                       it.tname( moved ), holster->tname(), target_pocket + 1 );
+                if( target_pocket == immersion_inventory::automatic_pocket ) {
+                    who.add_msg_if_player( _( "Moved %d %s into %s." ), moved,
+                                           it.tname( moved ), holster->tname() );
+                } else {
+                    who.add_msg_if_player( _( "Moved %d %s into %s, pocket %d." ), moved,
+                                           it.tname( moved ), holster->tname(), target_pocket + 1 );
+                }
                 handler.add_unsealed( holster );
                 handler.unseal_pocket_containing( holstered_item.first );
                 if( it.count_by_charges() && moved < it.charges ) {
@@ -5607,7 +5650,7 @@ void insert_item_activity_actor::finish( player_activity &act, Character &who )
     }
 
     items.pop_front();
-    if( items.empty() || ( !success && target_pocket < 0 ) || items.front().first == item_location::nowhere ) {
+    if( items.empty() || ( !success && target_pocket == -1 ) || items.front().first == item_location::nowhere ) {
         holster.make_active();
         handler.handle_by( who );
         act.set_to_null();

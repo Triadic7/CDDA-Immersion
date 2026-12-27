@@ -1800,6 +1800,7 @@ std::pair<Character *, const recipe *> select_crafter_and_crafting_recipe( int &
                             modern_action = "CONFIRM";
                         }
                     }
+                    const bool hovered = ImGui::IsItemHovered();
                     const ImVec2 end = ImGui::GetCursorScreenPos();
                     if( offset > 0 ) {
                         immersion_ui::dotted_line( ImGui::GetWindowDrawList(),
@@ -1807,11 +1808,12 @@ std::pair<Character *, const recipe *> select_crafter_and_crafting_recipe( int &
                         immersion_ui::dotted_line( ImGui::GetWindowDrawList(),
                             ImVec2( start.x - step / 2, start.y + rh / 2 ), ImVec2( start.x, start.y + rh / 2 ) );
                     }
-                    nc_color color = available[i].color( true );
+                    const nc_color color = available[i].color( true );
+                    std::optional<item> category_item;
                     float icon_width = 0.f;
                     if( !r.is_nested() && !r.is_practice() && r.result().is_valid() ) {
                         const item result( r.result() );
-                        color = immersion_ui::item_color( result, color );
+                        category_item = result;
 #ifdef TILES
                         if( closetilecontext && closetilecontext->is_valid() ) {
                             ImGui::SetCursorScreenPos( start );
@@ -1824,8 +1826,13 @@ std::pair<Character *, const recipe *> select_crafter_and_crafting_recipe( int &
                     const std::string status = available[i].can_craft && available[i].crafter_has_primary_skill ?
                                                "<color_light_green>+ </color>" : "<color_red>- </color>";
                     const std::string name = batch ? string_format( "%d x %s", i + 1, r.result_name() ) : r.result_name();
-                    cataimgui::draw_colored_text( status + ( r.is_nested() ? "> " : "" ) + name +
-                        ( highlight_unread_recipes && !uistate.read_recipes.count( r.ident() ) ? " <color_light_green>NEW!</color>" : "" ), color );
+                    const std::string text = status + ( r.is_nested() ? "> " : "" ) + name +
+                        ( highlight_unread_recipes && !uistate.read_recipes.count( r.ident() ) ? " <color_light_green>NEW!</color>" : "" );
+                    if( category_item ) {
+                        immersion_ui::draw_item_text( text, *category_item, color, line == i, hovered );
+                    } else {
+                        cataimgui::draw_colored_text( text, color );
+                    }
                     ImGui::SetCursorScreenPos( end );
                     ImGui::Unindent( offset );
                     ImGui::PopID();
@@ -1924,6 +1931,14 @@ std::pair<Character *, const recipe *> select_crafter_and_crafting_recipe( int &
             button( _( "Keybindings" ), "HELP_KEYBINDINGS" );
             ImGui::SameLine(); button( ctxt.get_button_text( "IMM_VANILLA_MENU", _( "Vanilla menu" ) ).c_str(), "IMM_VANILLA_MENU" );
             ImGui::SameLine(); button( _( "Close" ), "QUIT" );
+            ImGui::SameLine();
+            if( ImGui::Button( _( "Options" ) ) ) {
+                ImGui::OpenPopup( "crafting_options" );
+            }
+            if( ImGui::BeginPopup( "crafting_options" ) ) {
+                immersion_ui::appearance_controls();
+                ImGui::EndPopup();
+            }
         } );
     }
 

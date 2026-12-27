@@ -11,6 +11,8 @@
 #include "map.h"
 #include "game_inventory.h"
 #include "immersion_ui.h"
+#include "immersion_inventory_utils.h"
+#include "immersion_inventory_tree.h"
 #include "immersion_camp_schedule.h"
 #include "immersion_camp_plan.h"
 #include "immersion_camp_orders.h"
@@ -170,6 +172,133 @@ void finish_immersion_activity( avatar &u )
     REQUIRE( u.activity.is_null() );
 }
 } // namespace
+
+// Both presentation modes use the same corpse locations. Normal death drops in a
+// forbidden container pocket are lootable, but that pocket must stay forbidden for insertion.
+TEST_CASE( "immersion_loots_real_corpse_storage_without_exposing_dissectables",
+           "[immersion][inventory]" )
+{
+    clear_map();
+    avatar &u = get_avatar();
+    clear_character( u, true );
+    map &here = get_map();
+    const tripoint_bub_ms pos = u.pos_bub();
+    item corpse = item::make_corpse( mtype_id( "mon_zombie" ) );
+    const item rock( itype_id( "test_rock" ) );
+    const item rag( itype_id( "test_rag" ) );
+    corpse.force_insert_item( rock, pocket_type::CONTAINER );
+    corpse.force_insert_item( rag, pocket_type::CONTAINER );
+    corpse.force_insert_item( rock, pocket_type::CORPSE );
+    item_location root( map_cursor( pos ), &here.add_item( pos, corpse ) );
+    REQUIRE( root );
+    const auto pockets = root->get_all_standard_pockets();
+    REQUIRE_FALSE( pockets.empty() );
+    REQUIRE( pockets.front()->is_forbidden() );
+    CHECK( immersion_inventory::can_loot_pocket( *root, *pockets.front() ) );
+    REQUIRE( u.wear_item( item( itype_id( "test_backpack" ) ), false ) );
+    const auto planned = game_menus::inv::immersion_loot_contents( root, false );
+    REQUIRE( planned.size() == 2 );
+    // Pick one from the expanded body by its actual nested location, not its row.
+    item_location first = planned.front().first;
+    u.pick_up( { { first, 0 } } );
+    finish_immersion_activity( u );
+    CHECK_FALSE( first );
+    REQUIRE( root->all_items_top().size() == 1 );
+    // Direct drag from the same corpse into a worn container uses the same
+    // extraction exception, without making corpse pockets valid destinations.
+    item_location dest = u.top_items_loc().front();
+    item_location second( root, root->all_items_top().front() );
+    u.assign_activity( insert_item_activity_actor( dest, { { second, second->count() } },
+                       false, false, immersion_inventory::automatic_pocket ) );
+    finish_immersion_activity( u );
+    CHECK_FALSE( second );
+    CHECK( root->all_items_top().empty() );
+    CHECK( dest->all_items_top().size() == 2 );
+    CHECK( root->get_all_standard_pockets().front()->is_forbidden() );
+    REQUIRE( root->all_items_top( pocket_type::CORPSE ).size() == 1 );
+    CHECK( root->all_items_top( pocket_type::CORPSE ).front()->typeId() == rock.typeId() );
+    clear_character( u, true );
+}
+
+TEST_CASE( "immersion_smart_storage_with_multiple_eligible_pockets", "[immersion][inventory]" )
+{
+    clear_map();
+    avatar &u = get_avatar();
+    clear_character( u, true );
+    map &here = get_map();
+    const tripoint_bub_ms pos = u.pos_bub();
+    u.set_wielded_item( item( itype_id( "test_watertight_open_sealed_multipocket_container_2x250ml" ) ) );
+    item_location dest = u.get_wielded_item();
+    REQUIRE( dest );
+    const item rock( itype_id( "test_rock" ) );
+    const auto pockets = dest->get_all_standard_pockets();
+    REQUIRE( pockets.size() == 2 );
+    REQUIRE( pockets[0]->can_contain( rock ).success() );
+    REQUIRE( pockets[1]->can_contain( rock ).success() );
+    item_location first( map_cursor( pos ), &here.add_item( pos, rock ) );
+    u.assign_activity( insert_item_activity_actor( dest, { { first, first->count() } }, false, false,
+                       immersion_inventory::automatic_pocket ) );
+    finish_immersion_activity( u );
+    CHECK_FALSE( first );
+    CHECK( dest->all_items_top().size() == 1 );
+    // The only remaining candidate can be disabled; no item is removed.
+    for( item_pocket *pocket : dest->get_all_standard_pockets() ) {
+        pocket->settings.set_disabled( true );
+    }
+    item_location second( map_cursor( pos ), &here.add_item( pos, rock ) );
+    u.assign_activity( insert_item_activity_actor( dest, { { second, second->count() } }, false, false,
+                       immersion_inventory::automatic_pocket ) );
+    finish_immersion_activity( u );
+    CHECK( second );
+    CHECK( dest->all_items_top().size() == 1 );
+    clear_character( u, true );
+}
+
+TEST_CASE( "immersion_container_projection_hides_internal_pockets", "[immersion][inventory][ui]" )
+{
+    struct row {
+        int parent;
+        int depth;
+        int pocket_index;
+        bool open;
+    };
+    // Gear -> pocket -> physical box -> pocket -> item; empty sibling pocket.
+    using namespace immersion_inventory;
+    std::vector<row> rows = { { -1, 0, -2, true }, { 0, 1, 0, false },
+        { 1, 2, -1, true }, { 2, 3, 0, false }, { 3, 4, -1, false },
+        { 0, 1, 1, false }
+    };
+    CHECK( hidden_pocket( rows, 1, containers_view ) );
+    CHECK_FALSE( hidden_pocket( rows, 1, pockets_view ) );
+    CHECK( shown_parent( rows, 2, containers_view ) == 0 );
+    CHECK( shown_depth( rows, 4, containers_view ) == 2 );
+    CHECK( shown_depth( rows, 4, pockets_view ) == 4 );
+    CHECK( ancestors_open( rows, 4, containers_view ) );
+    CHECK_FALSE( ancestors_open( rows, 4, pockets_view ) );
+    CHECK( has_shown_children( rows, 0, containers_view ) );
+    rows[0].open = false;
+    CHECK_FALSE( ancestors_open( rows, 2, containers_view ) );
+    CHECK_FALSE( ancestors_open( rows, 1, pockets_view ) );
+    CHECK_FALSE( ancestors_open( rows, 5, pockets_view ) );
+    rows[0].open = true;
+    rows[2].open = false;
+    CHECK_FALSE( ancestors_open( rows, 4, containers_view ) );
+    CHECK( ancestors_open( rows, 2, containers_view ) );
+}
+
+TEST_CASE( "immersion_rgb_palette_has_light_readable_defaults", "[immersion][inventory][ui]" )
+{
+    for( const auto &style : immersion_ui::category_styles ) {
+        const auto color = immersion_ui::parse_rgb( style.rgb );
+        REQUIRE( color.has_value() );
+        CHECK( immersion_ui::luminance( *color ) >= .30f );
+    }
+    CHECK_FALSE( immersion_ui::parse_rgb( "NOPE12" ) );
+    const ImVec4 dark = immersion_ui::readable_color( ImVec4( 0.f, 0.f, 0.f, 1.f ) );
+    CHECK( immersion_ui::luminance( dark ) >= .30f );
+    const float rgb[] = { 1.f, 0.f, 1.f };
+    CHECK( immersion_ui::rgb_string( rgb ) == "FF00FF" );
+}
 
 TEST_CASE( "immersion_exact_pocket_transfer_is_conservative", "[immersion][inventory]" )
 {

@@ -4,7 +4,6 @@
 
 #include <algorithm>
 #include <cmath>
-#include <map>
 #include <set>
 #include <string>
 #include <imgui/imgui.h>
@@ -12,15 +11,13 @@
 #include "bodypart.h"
 #include "body_part_set.h"
 #include "cata_imgui.h"
-#include "cata_path.h"
 #include "cata_utility.h"
 #include "color.h"
-#include "flexbuffer_json.h"
 #include "item.h"
+#include "immersion_ui_palette.h"
 #include "item_category.h"
 #include "itype.h"
 #include "options.h"
-#include "path_info.h"
 #include "translations.h"
 
 namespace immersion_ui
@@ -30,9 +27,17 @@ inline ImVec4 accent()
 {
     const std::string theme = get_option<std::string>( "IMM_UI_THEME" );
     if( theme == "custom" ) {
-        return ImVec4( get_option<int>( "IMM_UI_RED" ) / 255.f,
+        ImVec4 custom( get_option<int>( "IMM_UI_RED" ) / 255.f,
                        get_option<int>( "IMM_UI_GREEN" ) / 255.f,
                        get_option<int>( "IMM_UI_BLUE" ) / 255.f, 1 );
+        const float brightest = std::max( { custom.x, custom.y, custom.z } );
+        if( brightest > .45f ) {
+            const float scale = .45f / brightest;
+            custom.x *= scale;
+            custom.y *= scale;
+            custom.z *= scale;
+        }
+        return custom;
     }
     if( theme == "charcoal" ) { return ImVec4( .27f, .27f, .27f, 1 ); }
     if( theme == "forest" ) { return ImVec4( .13f, .32f, .18f, 1 ); }
@@ -67,34 +72,135 @@ class accent_scope
         accent_scope &operator=( const accent_scope & ) = delete;
 };
 
-// One palette for both menus. Unknown categories retain the player's native color.
-inline nc_color item_color( const item &it, const nc_color &fallback )
+// Category colors are RGB (not the limited native terminal-color names).
+inline const category_style &style_for( const item &it )
+{
+    const std::string cat = it.get_category_shallow().id.str();
+    if( cat == "corpses" || it.is_corpse() ) {
+        return category_styles[11];
+    }
+    if( it.is_medication() || it.is_medical_tool() || cat == "drugs" || cat == "medical" ) {
+        return category_styles[3];
+    }
+    if( it.is_gun() || cat == "guns" || cat == "weapons" ) {
+        return category_styles[1];
+    }
+    if( it.is_magazine() || it.is_ammo() || cat == "ammo" || cat == "magazines" ||
+        cat == "tool_magazine" ) {
+        return category_styles[2];
+    }
+    if( it.get_comestible() && it.get_comestible()->comesttype == "DRINK" ) {
+        return category_styles[5];
+    }
+    if( cat == "food" ) {
+        return category_styles[4];
+    }
+    if( cat == "container" ) {
+        return category_styles[7];
+    }
+    if( cat == "clothing" || cat == "armor" || cat == "exosuit" || it.is_armor() ) {
+        return category_styles[0];
+    }
+    if( it.is_book() || cat == "books" || cat == "manuals" || cat == "ma_manuals" || cat == "maps" ) {
+        return category_styles[9];
+    }
+    if( cat == "software" || cat == "e_files" || cat == "bionics" || cat == "electronics" ||
+        it.has_flag( flag_id( "ELECTRONIC" ) ) ) {
+        return category_styles[8];
+    }
+    if( cat == "tools" ) {
+        return category_styles[6];
+    }
+    if( cat == "spare_parts" || cat == "veh_parts" || cat == "chems" || cat == "mods" ) {
+        return category_styles[10];
+    }
+    return category_styles[12];
+}
+
+inline ImVec4 category_color( const category_style &style )
+{
+    return parse_rgb( get_option<std::string>( style.option ) ).value_or(
+               *parse_rgb( style.rgb ) );
+}
+
+// Only the normal text color changes; colored damage/status segments remain native.
+inline void draw_item_text( const std::string &name, const item &it, nc_color fallback,
+                           bool highlighted = false, bool hovered = false )
 {
     if( !get_option<bool>( "IMM_CATEGORY_COLORS" ) ) {
-        return fallback;
+        cataimgui::draw_colored_text( name, fallback );
+        return;
     }
-    static const std::map<std::string, std::string> palette = [] {
-        std::map<std::string, std::string> result;
-        read_from_file_optional_json( PATH_INFO::datadir_path() / "raw" / "immersion_ui_palette.json",
-        [&]( const JsonValue & value ) {
-            value.read( result );
-        } );
-        return result;
-    }();
-    std::string cat = it.get_category_shallow().id.str();
-    if( it.is_medication() || it.is_medical_tool() ) {
-        cat = "medical";
-    } else if( it.is_gun() ) {
-        cat = "guns";
-    } else if( it.is_magazine() || it.is_ammo() ) {
-        cat = "ammo";
-    } else if( it.get_comestible() && it.get_comestible()->comesttype == "DRINK" ) {
-        cat = "drink";
-    } else if( it.is_book() ) {
-        cat = "books";
+    const float background = hovered ? luminance( ImGui::GetStyleColorVec4( ImGuiCol_HeaderHovered ) ) :
+                             highlighted ? luminance( ImGui::GetStyleColorVec4( ImGuiCol_Header ) ) : 0.f;
+    ImGui::PushStyleColor( ImGuiCol_Text, readable_color( category_color( style_for( it ) ), background ) );
+    cataimgui::draw_colored_text( name );
+    ImGui::PopStyleColor();
+}
+
+// Called only from a collapsed-by-default Options popup in the two menus.
+inline void appearance_controls()
+{
+    const char *themes[] = { "blue", "charcoal", "forest", "amber", "slate", "purple", "custom" };
+    const char *labels[] = { _( "Classic blue" ), _( "Charcoal / gray" ), _( "Forest" ), _( "Amber" ),
+                             _( "Slate" ), _( "Purple" ), _( "Custom RGB" ) };
+    const std::string active = get_option<std::string>( "IMM_UI_THEME" );
+    int selected = 0;
+    for( int i = 0; i < 7; ++i ) {
+        if( active == themes[i] ) {
+            selected = i;
+        }
     }
-    const auto found = palette.find( cat );
-    return found == palette.end() ? fallback : color_from_string( found->second );
+    bool changed = false;
+    if( ImGui::Combo( _( "Theme" ), &selected, labels, 7 ) ) {
+        get_options().get_option( "IMM_UI_THEME" ).setValue( std::string( themes[selected] ) );
+        changed = true;
+    }
+    if( selected == 6 ) {
+        int rgb[] = { get_option<int>( "IMM_UI_RED" ), get_option<int>( "IMM_UI_GREEN" ),
+                      get_option<int>( "IMM_UI_BLUE" ) };
+        if( ImGui::SliderInt3( _( "Accent RGB" ), rgb, 0, 255 ) ) {
+            get_options().get_option( "IMM_UI_RED" ).setValue( rgb[0] );
+            get_options().get_option( "IMM_UI_GREEN" ).setValue( rgb[1] );
+            get_options().get_option( "IMM_UI_BLUE" ).setValue( rgb[2] );
+            changed = true;
+        }
+        if( ImGui::IsItemHovered() ) {
+            ImGui::SetTooltip( "%s", _( "Bright accents are dimmed to keep text legible." ) );
+        }
+    }
+    bool enabled = get_option<bool>( "IMM_CATEGORY_COLORS" );
+    if( ImGui::Checkbox( _( "Colored item names" ), &enabled ) ) {
+        get_options().get_option( "IMM_CATEGORY_COLORS" ).setValue( std::string( enabled ? "true" : "false" ) );
+        changed = true;
+    }
+    if( ImGui::TreeNode( _( "Item category colors" ) ) ) {
+        for( const auto &style : category_styles ) {
+            ImGui::PushID( style.option );
+            const ImVec4 color = category_color( style );
+            float rgb[] = { color.x, color.y, color.z };
+            if( ImGui::ColorEdit3( "##rgb", rgb, ImGuiColorEditFlags_NoInputs ) ) {
+                get_options().get_option( style.option ).setValue( rgb_string( rgb ) );
+                changed = true;
+            }
+            ImGui::SameLine();
+            ImGui::TextColored( readable_color( category_color( style ) ), "%s", _( style.label ) );
+            if( luminance( category_color( style ) ) < .30f && ImGui::IsItemHovered() ) {
+                ImGui::SetTooltip( "%s", _( "This color is dark; displayed text is automatically lightened." ) );
+            }
+            ImGui::PopID();
+        }
+        if( ImGui::Button( _( "Reset category colors" ) ) ) {
+            for( const auto &style : category_styles ) {
+                get_options().get_option( style.option ).setValue( std::string( style.rgb ) );
+            }
+            changed = true;
+        }
+        ImGui::TreePop();
+    }
+    if( changed ) {
+        get_options().save();
+    }
 }
 
 // Dotted tree connectors are drawn in screen space, not added to translated names.
@@ -106,7 +212,7 @@ inline void dotted_line( ImDrawList *draw, ImVec2 a, ImVec2 b )
     for( float d = 0; d < distance; d += 4.f ) {
         const float t = d / distance;
         draw->AddCircleFilled( ImVec2( a.x + dx * t, a.y + dy * t ), 0.75f,
-                               IM_COL32( 210, 210, 210, 190 ), 4 );
+                               IM_COL32( 145, 145, 145, 170 ), 4 );
     }
 }
 

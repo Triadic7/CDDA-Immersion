@@ -1,19 +1,23 @@
-# Immersion inventory 1.2 — opt-in preview
+# Immersion inventory 1.3 — opt-in preview
 
 Enable **Immersion inventory (preview)** in the tileset options. Keyboard inventory
 and pickup open the new three-panel inventory. Mouse-targeted pickup, pickup-all,
 advanced inventory, specialized selectors and the vanilla menus remain available.
 The new window has no title bar, is centered at 90% width and 85% height by default,
-and uses the configured native CDDA monospace font and twice-height rows. The Window
-size menu remembers width and height; the three columns are independently resizable.
+and uses the configured native CDDA monospace font and twice-height rows. The bottom
+Options popup remembers width and height; the three columns remain independently resizable.
 
 ## Interaction
 
-- Inventory displays storage gear and its individually expandable pockets; Worn
-  displays clothing and wielded items. Pocket names identify the owning item, pocket
-  number, item count and used/total volume. Hover for free volume and weight.
+- Inventory and Environment default to **Containers**, which shows actual items directly
+  under the clothing, bag, corpse, or other physical container. Nested containers
+  remain expandable. Empty internal pockets are not displayed. Select **Pockets (advanced)**
+  to see each individual numbered pocket, its capacity and its contents. Both views
+  operate on the same backing item locations. Worn keeps the clothing and wielded list;
+  hover equippables for native coverage and layer information, and storage items for capacity.
 - Each panel offers its own filter, order, expand/collapse and select/clear actions.
-  Inventory can also display categories or a flat list. Equipment shows layer labels;
+  Inventory and Environment can also display categories or a flat list independently.
+  Search looks inside collapsed roots. Equipment shows layer labels;
   environment shows ground/vehicle source and relative tile coordinates.
 - Identical non-charge, non-container items at the same source or in the same pocket
   can display as one counted row. Selection represents the real item locations.
@@ -22,8 +26,9 @@ size menu remembers width and height; the three columns are independently resiza
   to toggle and Shift-click to mark a range. Drag from a marked row to move the
   selected items in that panel. Selection of a container takes precedence over
   selection of its children.
-- Drag an item or a marked group directly onto a **named storage pocket** to insert
-  there. The existing insertion activity validates reach, item ownership, pocket
+- Drag an item or a marked group onto a **container** to automatically choose an
+  eligible pocket for each item at delivery, or directly onto a **named storage pocket**
+  in advanced view to select it precisely. The existing insertion activity validates reach, item ownership, pocket
   whitelist/blacklist, volume, weight, length, parent capacity, liquids/spillage,
   sealed/restricted containers and cycles. It removes source items only after
   successful insertion. Charges can be partially transferred when space is limited.
@@ -34,8 +39,10 @@ size menu remembers width and height; the three columns are independently resiza
 - Drag nearby items to inventory without a specific pocket to use native pickup;
   drag carried items to environment to drop them at the player's feet. Wear or wield
   individual items using the normal configured keybindings or the context buttons.
-- **Take contents** recursively selects accessible leaves; **Take magazine ammo**
-  takes reachable ammo in unsealed magazine pockets. **Unload magazines** schedules
+- **Take all** selects the immediate contents of a corpse or container, including
+  clothing and bags with their contents; **Take contents** recursively selects accessible
+  leaves; **Take magazine ammo** takes reachable ammo in unsealed magazine pockets.
+  **Unload all** invokes native container unloading; **Unload magazines** schedules
   a native batch for marked carried magazines or their accessible containers;
   cancellation stops later magazines. Liquid handling remains in the vanilla menu.
 - After a transfer, the same inventory session is resumed by the native menu
@@ -43,8 +50,11 @@ size menu remembers width and height; the three columns are independently resiza
   immediately. This deliberately does not block normal world ticks, movement costs
   or interruption checks. If the player moves or dies, the continuation is discarded.
   Filter, selection, expansion and scroll state survive these transfers where the
-  original item locations survive. Width, height, sort, filters and details persist
-  through UI state. The latest native game message is visible in the footer.
+  original item locations survive. On ordinary close/reopen, **Remember inventory layout**
+  retains expansion, active panel and scroll for still-valid item locations during
+  the running game. Checked transfer selections are intentionally cleared on manual
+  reopen. Width, height, panel proportions, view modes, sort, filters and details
+  persist in world UI state. The latest native game message is visible in the footer.
 - Native colored item names/condition markers and actual active tileset sprites are
   rendered in the left-hand slot of each item row, including nested contents.
   Missing atlas entries stay blank, rather than substituting unrelated icons.
@@ -62,18 +72,36 @@ set via sliders. Pocket-specific drop acceptance is checked by the activity, not
 guaranteed by the drag preview. Advanced pocket rules can still use the vanilla
 menu. No engine-side simulation guarantee is made based solely on syntax checks.
 
-## Inventory 1.2 and shared presentation
+## Inventory 1.3 and shared presentation
 
-- Category colors are loaded from `data/raw/immersion_ui_palette.json`; unknown
-  categories use native colors. Disable category coloring in tileset options.
-- Dotted tree branches, short indented pocket names, weight and volume columns
-  when there is enough width, and coverage pictograms with native coverage,
-  encumbrance and layer tooltips.
-- During a drag, green denotes all whole selected items fit the pocket preview,
-  yellow denotes some fit and gray denotes none fit. Hover for projected free
-  weight/volume. Preview is intentionally conservative for partial charge
-  stacks; the actual transfer continues through native insertion checks.
-- F8 is a configurable vanilla fallback in inventory and crafting.
+- The compact bottom **Options** popup is closed by default in inventory and crafting;
+  the existing shared accent presets (Classic blue, Charcoal/gray, Forest, Amber,
+  Slate, Purple and Custom RGB) remain available. Very bright custom accents are
+  dimmed so text remains visible.
+- The shared RGB palette now has 13 light, distinguishable category groups. Change
+  each group in the popup with an RGB color picker, see a live text preview, and reset
+  the palette to its defaults. The global game options store these choices; overly
+  dark colors are lightened for legibility. Colored status segments and item sprites
+  remain native. Disable category coloring without affecting the vanilla UI.
+- Subtle dotted ancestor guides follow the projected tree. Collapse all in either
+  hierarchical view hides every descendant including empty pocket rows.
+- A corpse's ordinary CONTAINER storage is intentionally forbidden for insertion by
+  the base game. The Immersion extraction check now distinguishes that from truly
+  restricted storage; normal corpse loot can be picked up or dragged in either view.
+  Dissection-only CORPSE pockets are never displayed or extracted. Sealed/forbidden
+  non-corpse pockets, ownership, non-removable items and liquid restrictions still apply.
+- During a drag, explicit pockets retain their existing green/yellow fit preview.
+  Automatic container placement chooses at execution time, prefers whole charge stacks
+  and checks actual remaining space after each item. It does not guarantee every
+  item will fit; rejected items stay at their source.
+- F8 remains a configurable vanilla fallback. Inventory and Crafting opt-in settings
+  remain unchanged.
 
-## 1.3 follow-up
-Collapse all collapses the container roots as well as individual pockets. Visible hierarchical rows display dotted ancestor guides. Dragging worn or wielded items into exact pockets is allowed only when native removal and pocket restrictions permit it; dropping on a container with exactly one fully eligible pocket can target that pocket directly. Ambiguous container drops require selecting a pocket. Actions still consume native game time and return to the inventory when possible. Shared accent presets and custom RGB live under Options → Tileset.
+### Verification
+
+The native smoke tests add coverage for actual corpse extraction and automatic
+storage when multiple pockets fit, hidden/advanced tree projection, collapse
+behavior and RGB contrast. The standalone projection and color math can be tested
+without a full engine build. Native activity regressions and graphical Windows
+playtesting require a rebuilt executable with SDL tiles; a syntax check alone
+does not certify gameplay.

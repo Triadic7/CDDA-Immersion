@@ -1581,7 +1581,7 @@ class insert_item_activity_actor : public activity_actor
         bool reopen_menu;
         // allow put charge items into holster's nested  pocket
         bool allow_fill_count_by_charge_item_nested;
-        // Optional exact storage pocket; -1 retains the original insertion behavior.
+        // Exact storage pocket >= 0; -2 selects automatically; -1 retains native insertion.
         int target_pocket = -1;
 
     public:

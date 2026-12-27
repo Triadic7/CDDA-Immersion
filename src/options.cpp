@@ -20,6 +20,7 @@
 #include "game_constants.h"
 #include "generic_factory.h"
 #include "input_context.h"
+#include "immersion_ui_palette.h"
 #include "input_popup.h"
 #include "json.h"
 #include "lang_stats.h"
@@ -2482,6 +2483,12 @@ void options_manager::add_options_graphics()
         add( "IMM_CATEGORY_COLORS", page_id, to_translation( "Immersion item category colors" ),
              to_translation( "Color item names by category in the Immersion inventory and crafting menus." ),
              true, COPT_CURSES_HIDE );
+
+        for( const auto &style : immersion_ui::category_styles ) {
+            add( style.option, page_id, to_translation( style.label ),
+                 to_translation( "Immersion item name color (six hexadecimal RGB digits)." ),
+                 std::string( style.rgb ), 6, COPT_CURSES_HIDE );
+        }
 
         add( "TILES", page_id, to_translation( "Choose tileset" ),
              to_translation( "Choose the tileset you want to use." ),

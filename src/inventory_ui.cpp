@@ -363,6 +363,9 @@ void uistatedata::serialize( JsonOut &json ) const
     json.member( "immersion_inventory_filters", immersion_inventory_filters );
     json.member( "immersion_inventory_sort", immersion_inventory_sort );
     json.member( "immersion_inventory_view", immersion_inventory_view );
+    json.member( "immersion_environment_view", immersion_environment_view );
+    json.member( "immersion_inventory_remember", immersion_inventory_remember );
+    json.member( "immersion_inventory_panel_widths", immersion_inventory_panel_widths );
     json.member( "immersion_inventory_nearby", immersion_inventory_nearby );
     json.member( "immersion_inventory_details", immersion_inventory_details );
     json.member( "immersion_inventory_width", immersion_inventory_width );
@@ -457,6 +460,9 @@ void uistatedata::deserialize( const JsonObject &jo )
     jo.read( "immersion_inventory_filters", immersion_inventory_filters );
     jo.read( "immersion_inventory_sort", immersion_inventory_sort );
     jo.read( "immersion_inventory_view", immersion_inventory_view );
+    jo.read( "immersion_environment_view", immersion_environment_view );
+    jo.read( "immersion_inventory_remember", immersion_inventory_remember );
+    jo.read( "immersion_inventory_panel_widths", immersion_inventory_panel_widths );
     jo.read( "immersion_inventory_nearby", immersion_inventory_nearby );
     jo.read( "immersion_inventory_details", immersion_inventory_details );
     jo.read( "immersion_inventory_width", immersion_inventory_width );
