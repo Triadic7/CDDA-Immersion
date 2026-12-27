@@ -35,6 +35,67 @@ inline recipe_id order_recipe( const npc &worker )
     return value && value->is_str() ? recipe_id( value->str() ) : recipe_id::NULL_ID();
 }
 
+// Small bounded per-resident FIFO, using existing serialized NPC variables.
+// Orders share the chosen workbench; moving an order never consumes resources.
+struct queued_order {
+    recipe_id recipe;
+    int mode = 0;
+    int count = 0;
+};
+inline std::string queue_key( int index, const char *field )
+{
+    return "imm_camp_queue_" + std::to_string( index ) + "_" + field;
+}
+inline std::vector<queued_order> local_queue( const npc &worker )
+{
+    std::vector<queued_order> result;
+    const int size = work_setting( worker, "imm_camp_queue_size", 0, 8 );
+    for( int i = 0; i < size; ++i ) {
+        const diag_value *v = worker.maybe_get_value( queue_key( i, "recipe" ) );
+        const int mode = work_setting( worker, queue_key( i, "mode" ).c_str(), 0, 3 );
+        const int count = work_setting( worker, queue_key( i, "count" ).c_str(), 0, 1000000 );
+        if( v && v->is_str() && mode && count ) {
+            result.push_back( { recipe_id( v->str() ), mode, count } );
+        }
+    }
+    return result;
+}
+inline void save_local_queue( npc &worker, const std::vector<queued_order> &orders )
+{
+    const int size = std::min( 8, static_cast<int>( orders.size() ) );
+    for( int i = 0; i < size; ++i ) {
+        worker.set_value( queue_key( i, "recipe" ), orders[i].recipe.str() );
+        worker.set_value( queue_key( i, "mode" ), orders[i].mode );
+        worker.set_value( queue_key( i, "count" ), orders[i].count );
+    }
+    worker.set_value( "imm_camp_queue_size", size );
+}
+inline bool promote_local_order( npc &worker )
+{
+    if( work_setting( worker, "imm_camp_order_mode", 0, 3 ) ||
+        work_setting( worker, "imm_camp_order_pending", 0, 1 ) ||
+        work_setting( worker, "imm_camp_order_paused", 0, 1 ) ) {
+        return false;
+    }
+    auto orders = local_queue( worker );
+    if( orders.empty() ) {
+        return false;
+    }
+    const auto &next = orders.front();
+    if( !next.recipe.is_valid() || !order_recipe_supported( *next.recipe ) ) {
+        return false; // Keep invalid queue entry visible and let the player remove it.
+    }
+    const int generation = work_setting( worker, "imm_camp_order_generation", 0, 1000000 );
+    worker.set_value( "imm_camp_order_generation", generation % 1000000 + 1 );
+    worker.set_value( "imm_camp_order_recipe", next.recipe.str() );
+    worker.set_value( "imm_camp_order_mode", next.mode );
+    worker.set_value( "imm_camp_order_count", next.count );
+    worker.set_value( "imm_camp_order_completed", 0 );
+    orders.erase( orders.begin() );
+    save_local_queue( worker, orders );
+    return true;
+}
+
 inline bool order_station_valid( basecamp &camp, const tripoint_bub_ms &station )
 {
     map &here = get_map();
@@ -47,12 +108,14 @@ inline bool order_station_valid( basecamp &camp, const tripoint_bub_ms &station 
 // Start one native craft, or resume a matching unfinished one. No remote simulation.
 inline bool start_local_order( npc &worker )
 {
+    promote_local_order( worker );
     const int mode = work_setting( worker, "imm_camp_order_mode", 0, 3 );
     const int target = work_setting( worker, "imm_camp_order_count", 0, 1000000 );
     const int generation = work_setting( worker, "imm_camp_order_generation", 0, 1000000 );
     const recipe_id id = order_recipe( worker );
     const diag_value *pos = worker.maybe_get_value( "imm_camp_order_station" );
-    if( mode == 0 || ( mode != 3 && target == 0 ) || generation == 0 ||
+    if( work_setting( worker, "imm_camp_order_paused", 0, 1 ) ||
+        mode == 0 || ( mode != 3 && target == 0 ) || generation == 0 ||
         !id.is_valid() || !order_recipe_supported( *id ) || !pos || !pos->is_tripoint() ||
         !worker.assigned_camp || worker.has_companion_mission() || worker.has_destination() ||
         worker.has_player_activity() ) {
@@ -117,6 +180,8 @@ inline void record_order_completion( npc &worker, const item &craft )
         return;
     }
     worker.set_value( "imm_camp_order_pending", 0 );
+    worker.set_value( "imm_camp_order_completed", std::min( 1000000,
+                      work_setting( worker, "imm_camp_order_completed", 0, 1000000 ) + 1 ) );
     if( mode == 1 ) {
         const int remaining = std::max( 0, work_setting( worker, "imm_camp_order_count", 0, 1000000 ) - 1 );
         worker.set_value( "imm_camp_order_count", remaining );

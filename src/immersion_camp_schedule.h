@@ -6,6 +6,10 @@
 #include <cmath>
 
 #include "calendar.h"
+#include "activity_actor_definitions.h"
+#include "item_location.h"
+#include "itype.h"
+#include "skill.h"
 #include "math_parser_diag_value.h"
 #include "npc.h"
 
@@ -35,12 +39,57 @@ inline bool within_work_shift( int mode, int start, int end, int hour )
     return start < end ? hour >= start && hour < end : hour >= start || hour < end;
 }
 
+// 0 free, 1 work, 2 study. Existing shifts are preserved unless hourly mode is enabled.
+inline std::string hourly_key( int hour )
+{
+    return "imm_camp_hour_" + std::to_string( hour );
+}
+
+inline int hourly_slot( const npc &worker, int hour )
+{
+    return work_setting( worker, hourly_key( hour ).c_str(), 1, 2 );
+}
+
+inline bool job_search_due( int id, int minute )
+{
+    return minute % 10 == ( id % 10 + 10 ) % 10;
+}
+
 inline bool may_start_local_work( const npc &worker, const time_point &now )
 {
+    if( work_setting( worker, "imm_camp_hourly", 0, 1 ) ) {
+        return hourly_slot( worker, hour_of_day<int>( now ) ) == 1;
+    }
     return within_work_shift( work_setting( worker, "imm_camp_shift_mode", 0, 2 ),
                               work_setting( worker, "imm_camp_shift_start", 8, 23 ),
                               work_setting( worker, "imm_camp_shift_end", 17, 23 ),
                               hour_of_day<int>( now ) );
+}
+// Autonomous study deliberately uses books already possessed by the resident.
+inline bool start_idle_study( npc &worker )
+{
+    const bool hourly = work_setting( worker, "imm_camp_hourly", 0, 1 ) != 0;
+    const int slot = hourly_slot( worker, hour_of_day<int>( calendar::turn ) );
+    if( !( ( hourly && slot == 2 ) || work_setting( worker, "imm_camp_idle_study", 0, 1 ) ) ||
+        worker.has_player_activity() || worker.has_destination() || worker.has_companion_mission() ||
+        worker.get_sleepiness() >= static_cast<int>( sleepiness_levels::TIRED ) ||
+        worker.get_thirst() >= 80 || worker.get_hunger() >= 100 ) {
+        return false;
+    }
+    for( item_location book : worker.top_items_loc() ) {
+        if( !book || !book->is_book() || !book->type->book ||
+            book->type->book->skill.is_null() ||
+            worker.get_knowledge_level( book->type->book->skill ) >= book->type->book->level ||
+            !worker.get_skill_level_object( book->type->book->skill ).can_train() ||
+            worker.check_read_condition( *book ) != read_condition_result::SUCCESS ) {
+            continue;
+        }
+        item_location ereader;
+        worker.assign_activity( read_activity_actor( worker.time_to_read( *book, worker ),
+                                book, ereader, false, worker.getID().get_value() ) );
+        return true;
+    }
+    return false;
 }
 } // namespace immersion_camp
 #endif

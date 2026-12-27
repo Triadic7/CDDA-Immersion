@@ -1541,9 +1541,13 @@ void npc::move()
             }
         }
         if( assigned_camp && attitude != NPCATT_ACTIVITY ) {
-            if( immersion_camp::may_start_local_work( *this, calendar::turn ) &&
-                calendar::once_every( 10_minutes ) &&
-                ( immersion_camp::start_local_order( *this ) || ( has_job() && find_job_to_perform() ) ) ) {
+            const bool due = calendar::once_every( 1_minutes ) &&
+                             immersion_camp::job_search_due( getID().get_value(),
+                                     minute_of_hour<int>( calendar::turn ) );
+            if( due && ( ( immersion_camp::may_start_local_work( *this, calendar::turn ) &&
+                          ( immersion_camp::start_local_order( *this ) ||
+                            ( has_job() && find_job_to_perform() ) ) ) ||
+                         immersion_camp::start_idle_study( *this ) ) ) {
                 action = npc_player_activity;
             } else {
                 action = npc_worker_downtime;
