@@ -6470,6 +6470,15 @@ void game::examine( const tripoint_bub_ms &examp, bool with_pickup, bool door_se
                 if( warn_player_maybe_anger_local_faction( false, true ) &&
                     immersion_doors::toggle( here, u.pos_bub(), examp ) ) {
                     u.mod_moves( -to_moves<int>( 1_seconds ) );
+                    // Play a local latch sound only after the native terrain change succeeds.
+                    // A quiet mechanical click uses the normal audible movement sound path.
+                    if( change->locking ) {
+                        sounds::sound( examp, 2, sounds::sound_t::movement, _( "a soft click." ),
+                                       true, "door_security", "lock" );
+                    } else {
+                        sounds::sound( examp, 2, sounds::sound_t::movement, _( "a soft click." ),
+                                       true, "door_security", "unlock" );
+                    }
                     add_msg( change->locking ? _( "You lock the door." ) : _( "You unlock the door." ) );
                 }
                 return;

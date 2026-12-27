@@ -29,3 +29,6 @@ Existing CC-Sounds recordings reused by the supplemental mappings retain their o
 - starter_multiple.ogg: original procedural sound for CDDA Immersion.
 - trumpet_blast.ogg: original procedural sound for CDDA Immersion.
 - whistle.ogg: original procedural sound for CDDA Immersion.
+
+- door_lock.ogg: original generated for CDDA Immersion (OpenAI Sound); trimmed, faded and encoded.
+- door_unlock.ogg: original generated for CDDA Immersion (OpenAI Sound); trimmed, faded and encoded.

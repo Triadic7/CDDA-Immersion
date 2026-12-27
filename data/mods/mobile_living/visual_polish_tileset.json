@@ -1,0 +1,43 @@
+[
+  {
+    "type": "mod_tileset",
+    "compatibility": [
+      "UltiCa",
+      "UltimateCataclysm"
+    ],
+    "tiles-new": [
+      {
+        "file": "mod_tileset/visual_polish.png",
+        "sprite_width": 32,
+        "sprite_height": 32,
+        "tiles": [
+          {
+            "id": "ec_ml_storage_seat_kit",
+            "fg": 0,
+            "rotates": false
+          },
+          {
+            "id": "ec_ml_floor_locker_kit",
+            "fg": 1,
+            "rotates": false
+          },
+          {
+            "id": "ec_ml_dinette_kit",
+            "fg": 2,
+            "rotates": false
+          },
+          {
+            "id": "vp_ec_ml_cargo_pockets",
+            "fg": 3,
+            "rotates": true
+          },
+          {
+            "id": "vp_ec_ml_reading_lamp",
+            "fg": 4,
+            "rotates": true
+          }
+        ]
+      }
+    ]
+  }
+]

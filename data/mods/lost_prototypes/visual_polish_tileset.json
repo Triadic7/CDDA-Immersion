@@ -1,0 +1,68 @@
+[
+  {
+    "type": "mod_tileset",
+    "compatibility": [
+      "UltiCa",
+      "UltimateCataclysm"
+    ],
+    "tiles-new": [
+      {
+        "file": "mod_tileset/visual_polish.png",
+        "sprite_width": 32,
+        "sprite_height": 32,
+        "tiles": [
+          {
+            "id": "ec_lp_substrate",
+            "fg": 0,
+            "rotates": false
+          },
+          {
+            "id": "ec_lp_alloy_stock",
+            "fg": 1,
+            "rotates": false
+          },
+          {
+            "id": "ec_lp_composite_stock",
+            "fg": 2,
+            "rotates": false
+          },
+          {
+            "id": "ec_lp_circuit_stock",
+            "fg": 3,
+            "rotates": false
+          },
+          {
+            "id": "ec_lp_filter_stock",
+            "fg": 4,
+            "rotates": false
+          },
+          {
+            "id": "ec_lp_medical_stock",
+            "fg": 5,
+            "rotates": false
+          },
+          {
+            "id": "ec_lp_behemoth_charge",
+            "fg": 6,
+            "rotates": false
+          },
+          {
+            "id": "ec_lp_lancer_charge",
+            "fg": 7,
+            "rotates": false
+          },
+          {
+            "id": "ec_lp_thunderhead_charge",
+            "fg": 8,
+            "rotates": false
+          },
+          {
+            "id": "ec_lp_warden_charge",
+            "fg": 9,
+            "rotates": false
+          }
+        ]
+      }
+    ]
+  }
+]

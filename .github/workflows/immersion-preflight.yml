@@ -8,6 +8,9 @@ on:
       - 'data/json/**'
       - 'build-scripts/validate_immersion_data.py'
       - 'build-scripts/*benchmark*'
+      - 'build-scripts/audit_visual_polish.py'
+      - 'build-scripts/generate_visual_polish.py'
+      - 'gfx/UltimateCataclysm/**'
       - '.github/workflows/immersion-preflight.yml'
   pull_request:
     branches: [main, development]
@@ -16,6 +19,9 @@ on:
       - 'data/json/**'
       - 'build-scripts/validate_immersion_data.py'
       - 'build-scripts/*benchmark*'
+      - 'build-scripts/audit_visual_polish.py'
+      - 'build-scripts/generate_visual_polish.py'
+      - 'gfx/UltimateCataclysm/**'
       - '.github/workflows/immersion-preflight.yml'
 permissions:
   contents: read
@@ -29,3 +35,10 @@ jobs:
         run: python3 build-scripts/validate_immersion_data.py
       - name: Validate whole-building benchmark architecture
         run: python3 build-scripts/validate_benchmark_architecture.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install sprite validation dependency
+        run: python3 -m pip install --disable-pip-version-check Pillow
+      - name: Audit UltiCa tile registration and sprite references
+        run: python3 build-scripts/audit_visual_polish.py

@@ -59,3 +59,20 @@ These checks do not substitute for in-game listening, engine data loading,
 or validation of contextual mixing. The audio-only additions need no
 recompiled executable; copy the updated CC-Sounds folder and corresponding
 mod speech JSON files into the existing installation, then restart.
+
+
+## Visual & Audio Polish 1.0
+
+Three additional original instrumental ambient tracks, generated for Immersion
+using OpenAI Sound, expand each of the existing title, mp3 and sound playlists
+from three tracks to six. After the Rain, Concrete Horizon and Last Light are
+75 seconds each, level-matched approximately to the prior score, gently faded
+and encoded as Ogg Vorbis. They contain no imported third-party music.
+The original tracks, danger channels and audio options are unchanged.
+
+Door Security now emits a quiet native movement sound only after a successful
+lock or unlock transition. Separate short original latch recordings are
+registered as door_security/lock and door_security/unlock. The game API uses
+normal hearing, sound settings and spatial volume; failed or cancelled actions
+emit no latch event. The player-facing lock messages remain unchanged.
+This C++ sound hook requires a newly compiled executable.

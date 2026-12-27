@@ -17,6 +17,18 @@
           {
             "file": "music/empty-roads.ogg",
             "volume": 75
+          },
+          {
+            "file": "music/after-the-rain.ogg",
+            "volume": 75
+          },
+          {
+            "file": "music/concrete-horizon.ogg",
+            "volume": 75
+          },
+          {
+            "file": "music/last-light.ogg",
+            "volume": 75
           }
         ]
       },
@@ -35,6 +47,18 @@
           {
             "file": "music/empty-roads.ogg",
             "volume": 75
+          },
+          {
+            "file": "music/after-the-rain.ogg",
+            "volume": 75
+          },
+          {
+            "file": "music/concrete-horizon.ogg",
+            "volume": 75
+          },
+          {
+            "file": "music/last-light.ogg",
+            "volume": 75
           }
         ]
       },
@@ -52,6 +76,18 @@
           },
           {
             "file": "music/empty-roads.ogg",
+            "volume": 75
+          },
+          {
+            "file": "music/after-the-rain.ogg",
+            "volume": 75
+          },
+          {
+            "file": "music/concrete-horizon.ogg",
+            "volume": 75
+          },
+          {
+            "file": "music/last-light.ogg",
             "volume": 75
           }
         ]

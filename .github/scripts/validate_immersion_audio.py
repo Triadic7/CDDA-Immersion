@@ -10,6 +10,8 @@ def main():
     errors = []
     refs = set()
     playlist_ids = set()
+    playlist_tracks = {}
+    latch_variants = {}
     effect_count = 0
     if "NAME: CC-Sounds" not in (pack / "soundpack.txt").read_text():
         errors.append("The pack must have the engine's default CC-Sounds ID.")
@@ -20,17 +22,34 @@ def main():
                 if entry["type"] == "sound_effect":
                     effect_count += 1
                     refs.update(entry["files"])
+                    if entry["id"] == "door_security":
+                        variant = entry["variant"]
+                        if variant in latch_variants:
+                            errors.append(f"Duplicate door security variant: {variant}")
+                        latch_variants[variant] = entry["files"]
                 elif entry["type"] == "playlist":
                     for playlist in entry["playlists"]:
                         identifier = playlist["id"]
                         if identifier in playlist_ids:
                             errors.append(f"Duplicate playlist: {identifier}")
                         playlist_ids.add(identifier)
-                        refs.update(track["file"] for track in playlist["files"])
+                        files = [track["file"] for track in playlist["files"]]
+                        playlist_tracks[identifier] = files
+                        refs.update(files)
         except (ValueError, KeyError, TypeError) as exc:
             errors.append(f"{path}: {exc}")
     if not {"title", "mp3", "sound"} <= playlist_ids:
         errors.append("Missing background, music player, or stereo playlist.")
+    expected_music = {f"music/{name}.ogg" for name in (
+        "abandoned-industry", "distant-shelter", "empty-roads",
+        "after-the-rain", "concrete-horizon", "last-light")}
+    for playlist in ("title", "mp3", "sound"):
+        files = playlist_tracks.get(playlist, [])
+        if not expected_music <= set(files) or len(files) != len(set(files)):
+            errors.append(f"Incomplete or duplicate soundtrack entries: {playlist}")
+    for variant in ("lock", "unlock"):
+        if latch_variants.get(variant) != [f"immersion_sfx/door_{variant}.ogg"]:
+            errors.append(f"Missing distinct latch recording: {variant}")
     if effect_count < 1000:
         errors.append(f"Unexpectedly incomplete sound effects: {effect_count}")
     for ref in sorted(refs):

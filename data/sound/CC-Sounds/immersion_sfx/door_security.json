@@ -1,0 +1,20 @@
+[
+  {
+    "type": "sound_effect",
+    "id": "door_security",
+    "variant": "lock",
+    "volume": 75,
+    "files": [
+      "immersion_sfx/door_lock.ogg"
+    ]
+  },
+  {
+    "type": "sound_effect",
+    "id": "door_security",
+    "variant": "unlock",
+    "volume": 75,
+    "files": [
+      "immersion_sfx/door_unlock.ogg"
+    ]
+  }
+]
