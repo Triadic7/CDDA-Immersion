@@ -46,6 +46,7 @@
 #include "handle_liquid.h"
 #include "harvest.h"
 #include "input_context.h"
+#include "immersion_camp_ui.h"
 #include "input_enums.h"
 #include "inventory.h"
 #include "item.h"
@@ -2296,6 +2297,11 @@ void iexamine::bulletin_board( Character &you, const tripoint_bub_ms &examp )
         temp_camp->validate_assignees();
         temp_camp->validate_sort_points();
         temp_camp->scan_pseudo_items();
+
+        if( you.is_avatar() && get_option<bool>( "IMM_CAMP_UI" ) &&
+            immersion_camp::show( *temp_camp ) ) {
+            return;
+        }
 
         const std::string title = "Base Missions";
         mission_data mission_key;
