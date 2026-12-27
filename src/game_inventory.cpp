@@ -381,7 +381,7 @@ class immersion_inventory_window : public cataimgui::window
         state->row_states.clear();
         for( int i = 0; i < static_cast<int>( rows.size() ); ++i ) {
             const immersion_row &r = rows[i];
-            if( r.loc && ( r.pocket || r.open || marked.count( i ) || cursor[r.panel] == i ) ) {
+            if( r.loc ) {
                 state->row_states.push_back( { r.loc, r.panel, r.pocket_index, r.open,
                                               marked.count( i ) != 0, cursor[r.panel] == i } );
             }
@@ -662,7 +662,9 @@ class immersion_inventory_window : public cataimgui::window
                 pocket->is_forbidden() || !pocket->settings.accepts_item( *loc ) ||
                 !immersion_accessible( r.loc ) || loc->is_bucket_nonempty() ||
                 loc->is_frozen_liquid() || loc->has_flag( flag_id( "IRREMOVABLE" ) ) ||
-                ( !loc.has_parent() && ( u.is_worn( *loc ) || loc == u.get_wielded_item() ) ) ||
+                ( !loc.has_parent() && u.is_worn( *loc ) && !u.can_takeoff( *loc ).success() ) ||
+                ( loc == u.get_wielded_item() && ( !u.can_unwield( *loc ).success() ||
+                                                  loc->has_flag( flag_id( "NO_UNWIELD" ) ) ) ) ||
                 r.loc->has_flag( flag_id( "NO_RELOAD" ) ) ) {
                 result.reason = _( "Restricted, already here, or inaccessible" );
                 continue;
@@ -746,7 +748,7 @@ class immersion_inventory_window : public cataimgui::window
         if( ImGui::SmallButton( _( "Collapse all" ) ) ) {
             for( auto &r : rows ) {
                 if( r.panel == panel ) {
-                    r.open = r.pocket_index == -2;
+                    r.open = false;
                 }
             }
         }
@@ -972,11 +974,29 @@ class immersion_inventory_window : public cataimgui::window
                 }
                 if( !flat && filter.empty() && r.depth > 0 ) {
                     const float step = ImGui::GetFontSize() * 0.65f;
-                    const float x = start.x - step * 0.5f;
-                    immersion_ui::dotted_line( ImGui::GetWindowDrawList(),
-                                              ImVec2( x, start.y - 3.f ), ImVec2( x, start.y + row_height / 2 ) );
-                    immersion_ui::dotted_line( ImGui::GetWindowDrawList(),
-                                              ImVec2( x, start.y + row_height / 2 ), ImVec2( start.x, start.y + row_height / 2 ) );
+                    const float left = ImGui::GetWindowPos().x + ImGui::GetStyle().WindowPadding.x;
+                    const auto later_sibling = [&]( int node ) {
+                        const auto here = std::find( list.begin(), list.end(), node );
+                        return here != list.end() && std::any_of( std::next( here ), list.end(),
+                        [&]( int other ) { return rows[other].parent == rows[node].parent; } );
+                    };
+                    for( int node = i; rows[node].parent >= 0; node = rows[node].parent ) {
+                        if( rows[node].depth > 6 ) {
+                            continue;
+                        }
+                        const float x = left + ( rows[node].depth - 0.5f ) * step;
+                        const bool continues = later_sibling( node );
+                        if( node == i || continues ) {
+                            immersion_ui::dotted_line( ImGui::GetWindowDrawList(),
+                                    ImVec2( x, start.y - ImGui::GetStyle().ItemSpacing.y ),
+                                    ImVec2( x, start.y + ( continues ? row_height : row_height / 2 ) ) );
+                        }
+                        if( node == i ) {
+                            immersion_ui::dotted_line( ImGui::GetWindowDrawList(),
+                                    ImVec2( x, start.y + row_height / 2 ),
+                                    ImVec2( left + rows[node].depth * step, start.y + row_height / 2 ) );
+                        }
+                    }
                 }
 #ifdef TILES
                 if( icon && width > row_height && closetilecontext && closetilecontext->is_valid() ) {
@@ -1026,6 +1046,7 @@ class immersion_inventory_window : public cataimgui::window
     {
         // CDDA's configured game monospace font, not ImGui's GUI font.
         cataimgui::PushMonoFont();
+        const immersion_ui::accent_scope theme;
         ImGui::PushStyleColor( ImGuiCol_ChildBg, ImVec4( 0, 0, 0, 1 ) );
         if( !ImGui::IsMouseDown( ImGuiMouseButton_Left ) ) {
             sweep.reset();
@@ -1216,10 +1237,35 @@ class immersion_inventory_window : public cataimgui::window
                     uistate.immersion_inventory_view = ( uistate.immersion_inventory_view + 1 ) % 3;
                 } else if( a == "DRAG" && drag_source >= 0 && drag_source < static_cast<int>( rows.size() ) ) {
                     const int from = rows[drag_source].panel;
-                    const int to = drag_panel;
-                    const int pocket = drag_target >= 0 ? rows[drag_target].pocket_index : -1;
+                    int to = drag_panel;
+                    int pocket = drag_target >= 0 ? rows[drag_target].pocket_index : -1;
                     const item_location dst = drag_target >= 0 ? rows[drag_target].loc : item_location();
                     auto roots = selected_roots( drag_source, true );
+                    if( dst && pocket < 0 && to != 2 && !dst->get_all_standard_pockets().empty() ) {
+                        int unique = -1;
+                        int n = 0;
+                        for( const item_pocket *candidate : dst->get_all_standard_pockets() ) {
+                            immersion_row probe = rows[drag_target];
+                            probe.panel = 0;
+                            probe.pocket_index = n;
+                            const pocket_preview fit = preview_pocket( probe, drag_source );
+                            if( fit.count > 0 && fit.accepts == fit.count ) {
+                                if( unique >= 0 ) {
+                                    unique = -1;
+                                    break;
+                                }
+                                unique = n;
+                            }
+                            ++n;
+                            ( void )candidate;
+                        }
+                        if( unique < 0 ) {
+                            add_msg( _( "Expand the container and choose an eligible pocket." ) );
+                            continue;
+                        }
+                        pocket = unique;
+                        to = 0;
+                    }
                     const int limit = drag_source == cursor[from] && !marked.count( drag_source ) ? quantity : 0;
                     should_return = true;
                     return [roots, from, to, dst, pocket, limit]() mutable {

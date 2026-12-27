@@ -5462,8 +5462,14 @@ static ret_val<void> insert_into_exact_pocket( item_location &dest, drop_locatio
             !original.is_owned_by( who, true ) ) {
             return ret_val<void>::make_failure( _( "Use normal pickup for inaccessible or owned items." ) );
         }
-    } else if( !src.has_parent() && ( who.is_worn( original ) || src == who.get_wielded_item() ) ) {
-        return ret_val<void>::make_failure( _( "Take off or unwield this item first." ) );
+    } else if( !src.has_parent() ) {
+        if( who.is_worn( original ) && !who.can_takeoff( original ).success() ) {
+            return who.can_takeoff( original );
+        }
+        if( src == who.get_wielded_item() && ( !who.can_unwield( original ).success() ||
+                original.has_flag( flag_id( "NO_UNWIELD" ) ) ) ) {
+            return ret_val<void>::make_failure( _( "You cannot unwield that item." ) );
+        }
     }
 
     item copy = original;
@@ -5544,6 +5550,9 @@ void insert_item_activity_actor::finish( player_activity &act, Character &who )
                 } else {
                     holstered_item.first.remove_item();
                 }
+                who.calc_encumbrance();
+                who.recalc_sight_limits();
+                who.invalidate_weight_carried_cache();
             }
         } else if( !it.count_by_charges() ) {
             ret = try_insert( holster, holstered_item, nullptr, carrier, false );
