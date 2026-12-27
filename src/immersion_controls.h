@@ -7,13 +7,14 @@
 
 namespace immersion_controls
 {
-enum class detail { classic, basic, most, all };
+// Keep this type distinct from the global translation-cache namespace detail.
+enum class menu_detail { classic, basic, most, all };
 
 /// Decode the saved Tileset option; unknown values retain classic behavior.
-constexpr detail parse_detail( std::string_view value )
+constexpr menu_detail parse_detail( std::string_view value )
 {
-    return value == "basic" ? detail::basic : value == "most" ? detail::most :
-           value == "all" ? detail::all : detail::classic;
+    return value == "basic" ? menu_detail::basic : value == "most" ? menu_detail::most :
+           value == "all" ? menu_detail::all : menu_detail::classic;
 }
 
 /// Raw input events and invalid identifiers must never be offered as commands.
@@ -100,11 +101,11 @@ constexpr bool modal_context( std::string_view c )
 }
 /// In All mode, replace screen-level right-click Quit with a menu containing Quit.
 /// Native specialized mouse actions (e.g. a row-specific context menu) always win.
-constexpr bool modal_right_click( detail mode, std::string_view existing_action )
+constexpr bool modal_right_click( menu_detail mode, std::string_view existing_action )
 {
-    return ( mode == detail::most || mode == detail::all ) &&
+    return ( mode == menu_detail::most || mode == menu_detail::all ) &&
            ( existing_action == "ERROR" ||
-             ( mode == detail::all && existing_action == "QUIT" ) );
+             ( mode == menu_detail::all && existing_action == "QUIT" ) );
 }
 
 constexpr bool modal_command( std::string_view id )

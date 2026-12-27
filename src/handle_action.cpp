@@ -3154,7 +3154,7 @@ bool game::do_regular_action( action_id &act, avatar &player_character,
 bool immersion_controls::enabled()
 {
 #if defined(TILES)
-    return parse_detail( get_option<std::string>( "IMM_MODERN_CONTROLS" ) ) != detail::classic;
+    return parse_detail( get_option<std::string>( "IMM_MODERN_CONTROLS" ) ) != menu_detail::classic;
 #else
     return false;
 #endif
@@ -3205,11 +3205,12 @@ static std::string immersion_group_name( immersion_controls::group group )
 // Build/platform gating and competitive-mode checks remain in the original dispatcher.
 static bool immersion_global_action_available( const input_context &ctxt, action_id act )
 {
-    using namespace immersion_controls;
-    if( !menu_action( act ) ) {
+    namespace controls = immersion_controls;
+    if( !controls::menu_action( act ) ) {
         return false;
     }
-    if( act == ACTION_SUICIDE || act == ACTION_QUICKLOAD || action_group( act ) == group::developer ) {
+    if( act == ACTION_SUICIDE || act == ACTION_QUICKLOAD ||
+        controls::action_group( act ) == controls::group::developer ) {
         return !ctxt.keys_bound_to( action_ident( act ) ).empty();
     }
     return true;
@@ -3218,12 +3219,12 @@ static bool immersion_global_action_available( const input_context &ctxt, action
 static immersion_context_choice immersion_all_actions( input_context &ctxt,
         std::optional<immersion_controls::group> direct_group = std::nullopt )
 {
-    using namespace immersion_controls;
-    std::map<group, std::vector<action_id>> actions;
+    namespace controls = immersion_controls;
+    std::map<controls::group, std::vector<action_id>> actions;
     for( const std::string &id : ctxt.immersion_registered_actions() ) {
         action_id act = look_up_action( id );
         if( immersion_global_action_available( ctxt, act ) ) {
-            actions[action_group( act )].push_back( act );
+            actions[controls::action_group( act )].push_back( act );
         }
     }
     while( true ) {
@@ -3239,7 +3240,8 @@ static immersion_context_choice immersion_all_actions( input_context &ctxt,
                 return {};
             }
         }
-        auto found = actions.find( direct_group ? *direct_group : static_cast<group>( groups.ret ) );
+        auto found = actions.find( direct_group ? *direct_group :
+                                   static_cast<controls::group>( groups.ret ) );
         if( found == actions.end() ) {
             return {};
         }
@@ -3265,13 +3267,17 @@ static immersion_context_choice immersion_all_actions( input_context &ctxt,
 static immersion_context_choice immersion_tile_menu( input_context &ctxt,
         const tripoint_bub_ms &p, bool driving )
 {
-    using namespace immersion_controls;
+    namespace controls = immersion_controls;
     map &here = get_map();
     avatar &you = get_avatar();
-    const immersion_controls::detail mode = parse_detail( get_option<std::string>( "IMM_MODERN_CONTROLS" ) );
-    const bool most = mode == immersion_controls::detail::most || mode == immersion_controls::detail::all;
+    const controls::menu_detail mode = controls::parse_detail(
+                                           get_option<std::string>( "IMM_MODERN_CONTROLS" ) );
+    const bool most = mode == controls::menu_detail::most ||
+                      mode == controls::menu_detail::all;
     const bool self = p == you.pos_bub();
-    const bool near = p.z() == you.posz() && square_dist( p.xy(), you.pos_bub().xy() ) <= 1;
+    // Avoid the Windows SDK near/far macros in local identifiers.
+    const bool within_reach = p.z() == you.posz() &&
+                              square_dist( p.xy(), you.pos_bub().xy() ) <= 1;
     const optional_vpart_position vp = here.veh_at( p );
     const Creature *critter = get_creature_tracker().creature_at( p );
     if( critter && !you.sees( here, *critter ) ) {
@@ -3298,13 +3304,13 @@ static immersion_context_choice immersion_tile_menu( input_context &ctxt,
         add( ACTION_SELECT, true, here.has_flag( ter_furn_flag::TFLAG_WINDOW, p ) ?
              _( "Climb through / move here" ) : _( "Move here" ) );
     }
-    const auto lock_change = near ? immersion_doors::available_change( here, you.pos_bub(), p ) :
-                             std::nullopt;
+    const auto lock_change = within_reach ?
+                             immersion_doors::available_change( here, you.pos_bub(), p ) : std::nullopt;
     const bool examinable = lock_change || vp || critter || here.has_flag( ter_furn_flag::TFLAG_CONSOLE, p ) ||
                             ( here.has_furn( p ) && here.furn( p ).obj().can_examine( p ) ) ||
                             here.ter( p ).obj().can_examine( p ) ||
                             here.partial_con_at( p ) != nullptr || here.can_see_trap_at( p, you );
-    if( near && examinable && ( !driving || self ) ) {
+    if( within_reach && examinable && ( !driving || self ) ) {
         const auto native_examine = [&]( iexamine_examine_function fn ) {
             return here.has_furn( p ) ? here.furn( p ).obj().has_examine( fn ) :
                    here.ter( p ).obj().has_examine( fn );
@@ -3341,7 +3347,7 @@ static immersion_context_choice immersion_tile_menu( input_context &ctxt,
     if( !driving && ( you.is_hauling() || you.is_autohauling() ) ) {
         add( ACTION_HAUL_TOGGLE, false, _( "Stop hauling" ) );
     }
-    if( near && !driving ) {
+    if( within_reach && !driving ) {
         const bool openable_vehicle = vp && vp->vehicle().next_part_to_open( vp->part_index() ) >= 0;
         if( openable_vehicle || can_interact_at( ACTION_OPEN, here, p ) ) {
             add( ACTION_OPEN, true, _( "Open" ) );
@@ -3398,7 +3404,7 @@ static immersion_context_choice immersion_tile_menu( input_context &ctxt,
     // Ranged and reach attacks still open the native targeting/confirmation UI.
     if( critter && !self && !driving ) {
         if( critter->attitude_to( you ) == Creature::Attitude::HOSTILE ) {
-            add( ACTION_AUTOATTACK, true, _( "Melee attack" ), near,
+            add( ACTION_AUTOATTACK, true, _( "Melee attack" ), within_reach,
                  _( "Move next to the creature first." ) );
         }
         const item_location weapon = you.get_wielded_item();
@@ -3411,7 +3417,7 @@ static immersion_context_choice immersion_tile_menu( input_context &ctxt,
                            &vp->vehicle() ) ) ) {
         add( ACTION_CONTROL_VEHICLE, false, _( "Vehicle controls" ) );
     }
-    if( self || mode == immersion_controls::detail::all ) {
+    if( self || mode == controls::menu_detail::all ) {
         add( ACTION_INVENTORY, false, _( "Inventory" ) );
         add( ACTION_WEAR, false, _( "Wear equipment" ) );
         add( ACTION_EAT, false, _( "Eat / drink" ) );
@@ -3433,12 +3439,12 @@ static immersion_context_choice immersion_tile_menu( input_context &ctxt,
     }
     const int all = static_cast<int>( choices.size() );
     menu.addentry( all, true, -1, _( "More actions…" ) );
-    std::vector<group> shortcuts;
-    if( mode == immersion_controls::detail::all ) {
+    std::vector<controls::group> shortcuts;
+    if( mode == controls::menu_detail::all ) {
         for( const std::string &id : ctxt.immersion_registered_actions() ) {
             const action_id act = look_up_action( id );
             if( immersion_global_action_available( ctxt, act ) ) {
-                const group category = action_group( act );
+                const controls::group category = controls::action_group( act );
                 if( std::find( shortcuts.begin(), shortcuts.end(), category ) == shortcuts.end() ) {
                     shortcuts.push_back( category );
                 }

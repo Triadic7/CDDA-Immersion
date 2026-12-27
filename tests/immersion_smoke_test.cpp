@@ -700,38 +700,38 @@ TEST_CASE( "immersion_survivor_radio_save_and_no_catchup", "[immersion][radio]" 
 
 TEST_CASE( "immersion_modern_controls_policy", "[immersion][smoke][controls]" )
 {
-    using namespace immersion_controls;
-    CHECK( parse_detail( "classic" ) == immersion_controls::detail::classic );
-    CHECK( parse_detail( "basic" ) == immersion_controls::detail::basic );
-    CHECK( parse_detail( "most" ) == immersion_controls::detail::most );
-    CHECK( parse_detail( "all" ) == immersion_controls::detail::all );
-    CHECK( parse_detail( "invalid" ) == immersion_controls::detail::classic );
-    CHECK_FALSE( menu_action( ACTION_NULL ) );
-    CHECK_FALSE( menu_action( ACTION_TIMEOUT ) );
-    CHECK_FALSE( menu_action( ACTION_SELECT ) );
-    CHECK_FALSE( menu_action( ACTION_SEC_SELECT ) );
-    CHECK_FALSE( menu_action( ACTION_CLICK_AND_DRAG ) );
-    CHECK_FALSE( menu_action( NUM_ACTIONS ) );
-    CHECK( menu_action( ACTION_MEND ) );
-    CHECK( action_group( ACTION_WEAR ) == group::inventory );
-    CHECK( action_group( ACTION_CRAFT ) == group::craft );
-    CHECK( action_group( ACTION_DEBUG ) == group::developer );
-    CHECK( action_group( ACTION_FIRE ) == group::combat );
-    CHECK( targeted_action( ACTION_OPEN ) );
-    CHECK( targeted_action( ACTION_GRAB ) );
-    CHECK_FALSE( targeted_action( ACTION_CRAFT ) );
-    CHECK( modal_context( "VEH_INTERACT" ) );
-    CHECK( modal_context( "CRAFTING" ) );
-    CHECK_FALSE( modal_context( "DEFAULTMODE" ) );
-    CHECK_FALSE( modal_context( "YESNO" ) );
-    CHECK_FALSE( modal_context( "STRING_INPUT" ) );
-    CHECK_FALSE( modal_right_click( immersion_controls::detail::basic, "ERROR" ) );
-    CHECK( modal_right_click( immersion_controls::detail::most, "ERROR" ) );
-    CHECK_FALSE( modal_right_click( immersion_controls::detail::most, "QUIT" ) );
-    CHECK( modal_right_click( immersion_controls::detail::all, "QUIT" ) );
-    CHECK_FALSE( modal_right_click( immersion_controls::detail::all, "SEC_SELECT" ) );
-    CHECK_FALSE( modal_command( "SEC_SELECT" ) );
-    CHECK( modal_command( "REPAIR" ) );
+    namespace controls = immersion_controls;
+    CHECK( controls::parse_detail( "classic" ) == controls::menu_detail::classic );
+    CHECK( controls::parse_detail( "basic" ) == controls::menu_detail::basic );
+    CHECK( controls::parse_detail( "most" ) == controls::menu_detail::most );
+    CHECK( controls::parse_detail( "all" ) == controls::menu_detail::all );
+    CHECK( controls::parse_detail( "invalid" ) == controls::menu_detail::classic );
+    CHECK_FALSE( controls::menu_action( ACTION_NULL ) );
+    CHECK_FALSE( controls::menu_action( ACTION_TIMEOUT ) );
+    CHECK_FALSE( controls::menu_action( ACTION_SELECT ) );
+    CHECK_FALSE( controls::menu_action( ACTION_SEC_SELECT ) );
+    CHECK_FALSE( controls::menu_action( ACTION_CLICK_AND_DRAG ) );
+    CHECK_FALSE( controls::menu_action( NUM_ACTIONS ) );
+    CHECK( controls::menu_action( ACTION_MEND ) );
+    CHECK( controls::action_group( ACTION_WEAR ) == controls::group::inventory );
+    CHECK( controls::action_group( ACTION_CRAFT ) == controls::group::craft );
+    CHECK( controls::action_group( ACTION_DEBUG ) == controls::group::developer );
+    CHECK( controls::action_group( ACTION_FIRE ) == controls::group::combat );
+    CHECK( controls::targeted_action( ACTION_OPEN ) );
+    CHECK( controls::targeted_action( ACTION_GRAB ) );
+    CHECK_FALSE( controls::targeted_action( ACTION_CRAFT ) );
+    CHECK( controls::modal_context( "VEH_INTERACT" ) );
+    CHECK( controls::modal_context( "CRAFTING" ) );
+    CHECK_FALSE( controls::modal_context( "DEFAULTMODE" ) );
+    CHECK_FALSE( controls::modal_context( "YESNO" ) );
+    CHECK_FALSE( controls::modal_context( "STRING_INPUT" ) );
+    CHECK_FALSE( controls::modal_right_click( controls::menu_detail::basic, "ERROR" ) );
+    CHECK( controls::modal_right_click( controls::menu_detail::most, "ERROR" ) );
+    CHECK_FALSE( controls::modal_right_click( controls::menu_detail::most, "QUIT" ) );
+    CHECK( controls::modal_right_click( controls::menu_detail::all, "QUIT" ) );
+    CHECK_FALSE( controls::modal_right_click( controls::menu_detail::all, "SEC_SELECT" ) );
+    CHECK_FALSE( controls::modal_command( "SEC_SELECT" ) );
+    CHECK( controls::modal_command( "REPAIR" ) );
 }
 
 TEST_CASE( "immersion_release_uses_native_grab_and_haul", "[immersion][smoke][controls]" )
