@@ -179,6 +179,9 @@ class overmapbuffer
         // Immersion: only naturally spawned, independent survivors are enrolled.
         bool register_immersion_scavenger( npc &who );
         bool immersion_controls_npc( const npc &who ) const;
+        // Called only by a powered, carried receiver on a scheduled minute.
+        void receive_survivor_radio( time_point now, const tripoint_abs_omt &player );
+        bool survivor_radio_holding( const npc &who, time_point now ) const;
         void advance_immersion_world( time_point now, const tripoint_abs_omt &player );
         bool immersion_siege_enabled() const;
         static int immersion_siege_demand( int residents, int footprint, int activity );
@@ -619,6 +622,15 @@ class overmapbuffer
         static constexpr size_t immersion_actor_cap = 256;
         static constexpr size_t immersion_site_cap = 2048;
         static constexpr size_t immersion_region_cap = 512;
+        // Real NPC IDs, not synthetic contacts. Keep a bounded regional roster and
+        // one world-wide consumed broadcast instant, not a message history.
+        std::map<point_abs_om, std::vector<character_id>> survivor_radio_rosters;
+        time_point survivor_radio_last = calendar::before_time_starts;
+        struct survivor_radio_meeting {
+            tripoint_abs_omt position;
+            time_point until;
+        };
+        std::map<character_id, survivor_radio_meeting> survivor_radio_meetings;
         std::map<character_id, immersion_scavenger> immersion_actors;
         std::set<std::pair<time_point, character_id>> immersion_due;
         std::map<tripoint_abs_omt, immersion_site> immersion_sites;

@@ -1,6 +1,7 @@
 #include <algorithm>
 #include <array>
 #include <string>
+#include <sstream>
 
 #include "avatar.h"
 #include "activity_actor_definitions.h"
@@ -11,6 +12,11 @@
 #include "map.h"
 #include "game_inventory.h"
 #include "immersion_ui.h"
+#include "immersion_survivor_radio.h"
+#include "json.h"
+#include "json_loader.h"
+#include "messages.h"
+#include "options_helpers.h"
 #include "immersion_door_security.h"
 #include "immersion_equipment_compare.h"
 #include "immersion_inventory_utils.h"
@@ -627,4 +633,66 @@ TEST_CASE( "immersion_door_security_native_lock_cycle", "[immersion][doors]" )
     CHECK_FALSE( immersion_doors::toggle( here, inside, door ) );
     u.setpos( here, old_position );
     clear_map();
+}
+
+TEST_CASE( "immersion_survivor_radio_daily_schedule", "[immersion][radio]" )
+{
+    using namespace immersion_survivor_radio;
+    CHECK( frequency < 0 );
+    for( int day = 0; day < 366; ++day ) {
+        int count = 0;
+        int previous = -30;
+        for( int minute = 0; minute < minutes_per_day; ++minute ) {
+            if( is_scheduled( day, minute ) ) {
+                CHECK( minute - previous >= 30 );
+                previous = minute;
+                ++count;
+            }
+        }
+        CHECK( count == daily_count( day ) );
+        CHECK( count >= 4 );
+        CHECK( count <= 8 );
+        CHECK_FALSE( is_scheduled( day, -1 ) );
+        CHECK_FALSE( is_scheduled( day, minutes_per_day ) );
+        CHECK( roster_limit( -day, day ) >= 6 );
+        CHECK( roster_limit( -day, day ) <= 10 );
+    }
+}
+
+TEST_CASE( "immersion_survivor_radio_save_and_no_catchup", "[immersion][radio]" )
+{
+    using namespace immersion_survivor_radio;
+    override_option enabled( "IMM_SURVIVOR_NETWORK", "true" );
+    overmapbuffer empty;
+    const time_point scheduled = calendar::turn_zero + scheduled_minute( 3, 0 ) * 1_minutes +
+                                 3_days;
+    const tripoint_abs_omt pos( 20, 20, 0 );
+    const auto snapshot = []( const overmapbuffer &state ) {
+        std::ostringstream out;
+        JsonOut json( out );
+        state.serialize_immersion_world( json );
+        return out.str();
+    };
+    const std::string initial = snapshot( empty );
+    const size_t messages = Messages::size();
+    empty.receive_survivor_radio( scheduled + 1_turns, pos );
+    CHECK( snapshot( empty ) == initial );
+    empty.receive_survivor_radio( scheduled, pos );
+    CHECK( Messages::size() == messages ); // no NPCs, no invented report
+    const std::string consumed = snapshot( empty );
+    CHECK( consumed != initial );
+    empty.receive_survivor_radio( scheduled, pos + point::east );
+    CHECK( snapshot( empty ) == consumed ); // same instant, new region/receiver
+    overmapbuffer restored;
+    restored.deserialize_immersion_world( json_loader::from_string( consumed ) );
+    CHECK( snapshot( restored ) == consumed );
+    restored.receive_survivor_radio( scheduled, pos );
+    CHECK( snapshot( restored ) == consumed );
+    // Old saves have no radio fields; loading one initializes an empty network.
+    restored.deserialize_immersion_world( json_loader::from_string(
+            R"({"version":2,"actors":[],"sites":[],"regions":[],"settlements":[]})" ) );
+    CHECK( snapshot( restored ) == initial );
+    restored.receive_survivor_radio( scheduled, tripoint_abs_omt( 20, 20, -3 ) );
+    CHECK( Messages::size() == messages );
+    CHECK( snapshot( restored ) == consumed );
 }

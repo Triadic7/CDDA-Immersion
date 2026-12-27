@@ -13,6 +13,9 @@
 #include <tuple>
 
 #include "avatar.h"
+#include "display.h"
+#include "immersion_survivor_radio.h"
+#include "sounds.h"
 #include "basecamp.h"
 #include "calendar.h"
 #include "cata_assert.h"
@@ -263,6 +266,9 @@ void overmapbuffer::reset()
 
 void overmapbuffer::clear()
 {
+    survivor_radio_rosters.clear();
+    survivor_radio_meetings.clear();
+    survivor_radio_last = calendar::before_time_starts;
     immersion_actors.clear();
     immersion_due.clear();
     immersion_sites.clear();
@@ -2062,6 +2068,266 @@ bool immersion_near_player( const tripoint_abs_omt &pos, const tripoint_abs_omt 
 }
 } // namespace
 
+// Only real independent NPCs are eligible. Hostility is intentionally not a
+// filter, but player allies, authored NPCs and mission participants are protected.
+static bool survivor_radio_eligible( const npc &who )
+{
+    return who.get_fac_id().str().compare( 0, 5, "solo_" ) == 0 &&
+           who.get_unique_id().empty() && !who.is_player_ally() && !who.is_following() &&
+           !who.is_shopkeeper() && !who.has_companion_mission() && !who.assigned_camp &&
+           who.chatbin.missions_assigned.empty() && !who.marked_for_death &&
+           !who.is_dead_state() && !who.is_hallucination() &&
+           ( who.mission == NPC_MISSION_NULL || who.mission == NPC_MISSION_TRAVELLING );
+}
+
+bool overmapbuffer::survivor_radio_holding( const npc &who, time_point now ) const
+{
+    const auto found = survivor_radio_meetings.find( who.getID() );
+    return found != survivor_radio_meetings.end() && found->second.until > now &&
+           get_option<bool>( "IMM_SURVIVOR_NETWORK" ) && survivor_radio_eligible( who ) &&
+           who.pos_abs_omt() == found->second.position && !who.is_active();
+}
+
+void overmapbuffer::receive_survivor_radio( time_point now, const tripoint_abs_omt &player )
+{
+    using namespace immersion_survivor_radio;
+    // Exactly one scheduled instant across all receivers and regions. No replay
+    // on startup, waking, retuning, power restoration or after a time skip.
+    const int elapsed = to_minutes<int>( now - calendar::turn_zero );
+    if( !get_option<bool>( "IMM_SURVIVOR_NETWORK" ) || elapsed < 0 ||
+        !is_scheduled( elapsed / minutes_per_day, elapsed % minutes_per_day ) ||
+        ( now - calendar::turn_zero ) % 1_minutes != 0_turns || now <= survivor_radio_last ) {
+        return;
+    }
+    survivor_radio_last = now;
+    for( auto it = survivor_radio_meetings.begin(); it != survivor_radio_meetings.end(); ) {
+        if( it->second.until <= now ) {
+            it = survivor_radio_meetings.erase( it );
+        } else {
+            ++it;
+        }
+    }
+    // Handheld terrestrial reception does not penetrate deep underground.
+    if( player.z() < -1 ) {
+        return;
+    }
+    const point_abs_om region = project_to<coords::om>( player.xy() );
+    std::map<character_id, shared_ptr_fast<npc>> candidates;
+    // Only already-loaded overmaps: no world generation or remote map loads.
+    for( int dy = -1; dy <= 1; ++dy ) {
+        for( int dx = -1; dx <= 1; ++dx ) {
+            const auto found = overmaps.find( region + point( dx, dy ) );
+            if( found == overmaps.end() ) {
+                continue;
+            }
+            for( const auto &who : found->second->get_npcs() ) {
+                if( who && survivor_radio_eligible( *who ) && who->getID().is_valid() &&
+                    who->pos_abs_omt().z() >= -1 ) {
+                    candidates.emplace( who->getID(), who );
+                }
+            }
+        }
+    }
+    if( candidates.empty() ) {
+        return;
+    }
+    // Keep existing identities if still eligible; refill vacancies from actual
+    // NPCs, favoring the receiving region. No replacement actor is fabricated.
+    if( survivor_radio_rosters.size() >= immersion_region_cap &&
+        survivor_radio_rosters.count( region ) == 0 ) {
+        return;
+    }
+    auto &roster = survivor_radio_rosters[region];
+    const size_t limit = roster_limit( region.x(), region.y() );
+    roster.erase( std::remove_if( roster.begin(), roster.end(), [&]( character_id id ) {
+        return candidates.count( id ) == 0;
+    } ), roster.end() );
+    std::vector<character_id> nearby;
+    for( const auto &entry : candidates ) {
+        if( rl_dist( entry.second->pos_abs_omt().xy(), player.xy() ) <= contact_range &&
+            std::find( roster.begin(), roster.end(), entry.first ) == roster.end() ) {
+            nearby.push_back( entry.first );
+        }
+    }
+    while( roster.size() < limit && !nearby.empty() ) {
+        const size_t index = rng( 0, nearby.size() - 1 );
+        roster.push_back( nearby[index] );
+        nearby.erase( nearby.begin() + index );
+    }
+    std::vector<shared_ptr_fast<npc>> reachable;
+    for( character_id id : roster ) {
+        const auto &who = candidates.at( id );
+        if( rl_dist( who->pos_abs_omt().xy(), player.xy() ) <= contact_range &&
+            std::abs( who->pos_abs_omt().z() - player.z() ) <= 2 ) {
+            reachable.push_back( who );
+        }
+    }
+    if( reachable.empty() ) {
+        return;
+    }
+    npc &who = *random_entry( reachable );
+    tripoint_abs_omt location = who.pos_abs_omt();
+    std::string report;
+    const auto actor = immersion_actors.find( who.getID() );
+    // A real NPC can intend to remain at its current position, never teleport.
+    // Both native overmap movement and the living-world scheduler honor this
+    // bounded pause, but active NPC AI, evacuation and missions take priority.
+    if( one_in( 20 ) && !who.is_active() && !survivor_radio_holding( who, now ) &&
+        survivor_radio_meetings.size() < immersion_actor_cap ) {
+        const auto threat = immersion_settlements.find(
+                                actor == immersion_actors.end() ? location : actor->second.home );
+        if( threat == immersion_settlements.end() || threat->second.evacuate_until <= now ) {
+            const int hours = rng( 6, 48 );
+            survivor_radio_meetings[who.getID()] = { location, now + hours * 1_hours };
+            report = string_format( _( "I'll try to stay here for %d hours. If you come by, announce yourself." ),
+                                    hours );
+        }
+    }
+    // Only use actual visible entities from the active broadcaster's own view.
+    // Never inspect unloaded interiors, inventories, or sealed containers.
+    map &here = get_map();
+    if( report.empty() && here.inbounds( location ) && who.is_active() ) {
+        struct observation {
+            tripoint_abs_omt where;
+            std::string description;
+        };
+        std::vector<observation> observations;
+        for( const monster &mon : g->all_monsters() ) {
+            if( !mon.is_hallucination() && !mon.is_dead_state() && mon.attitude_to( who ) == Creature::Attitude::HOSTILE &&
+                who.sees( here, mon ) && rl_dist( who.pos_bub(), mon.pos_bub() ) <= 12 ) {
+                observations.push_back( { mon.pos_abs_omt(), string_format(
+                        _( "Spotted %s nearby. Be careful." ), mon.get_name() ) } );
+            }
+        }
+        for( const tripoint_bub_ms &p : here.points_in_radius( who.pos_bub(), 5 ) ) {
+            if( !here.inbounds( p ) || !who.sees( here, p ) ) {
+                continue;
+            }
+            const tripoint_abs_omt pos = project_to<coords::omt>( here.get_abs( p ) );
+            if( const optional_vpart_position vp = here.veh_at( p ) ) {
+                observations.push_back( { pos, string_format(
+                        _( "Saw a vehicle here: %s. No idea if it runs." ), vp->vehicle().disp_name() ) } );
+            }
+            if( !here.has_flag( ter_furn_flag::TFLAG_SEALED, p ) && here.sees_some_items( p, who ) ) {
+                for( const item &it : here.i_at( p ) ) {
+                    if( it.mission_id < 0 && it.get_owner().is_null() &&
+                        ( it.is_food() || it.is_ammo() || it.is_tool() ) ) {
+                        observations.push_back( { pos, string_format(
+                                _( "Saw %s here. Might not be there for long." ), it.tname() ) } );
+                        break;
+                    }
+                }
+            }
+        }
+        if( !observations.empty() && x_in_y( 2, 3 ) ) {
+            const observation &seen = random_entry( observations );
+            location = seen.where;
+            report = seen.description;
+        }
+    }
+    // Off-screen horde reports use actual group presence at the NPC's position,
+    // not a randomized enemy, a guessed count or the contents of a distant map.
+    if( report.empty() && !here.inbounds( location ) ) {
+        for( const mongroup *group : monsters_at( location ) ) {
+            if( group->horde && group->immersion_member_count() > 0 ) {
+                report = _( "Watch out for infected movement around here. I can't tell how many." );
+                break;
+            }
+        }
+    }
+    if( report.empty() ) {
+        const auto om = overmaps.find( project_to<coords::om>( location.xy() ) );
+        if( om == overmaps.end() ) {
+            return;
+        }
+        const auto terrain_at = [&]( const tripoint_abs_omt &p ) {
+            const point_om_omt local = project_remain<coords::om>( p.xy() ).remainder;
+            return om->second->ter( { local, p.z() } );
+        };
+        const auto landmark = []( const oter_id &terrain ) {
+            return terrain->get_travel_cost_type() == oter_travel_cost_type::other &&
+                   !terrain->is_water() && !terrain->is_wooded();
+        };
+        const tripoint_abs_omt speaker = location;
+        oter_id terrain = terrain_at( speaker );
+        // When a survivor is traveling on a road or through fields, prefer a
+        // nearby real surface landmark over a report about another road tile.
+        // Use the native overmap sight-cost rule without any calls that can
+        // load or generate an overmap. No below-ground landmarks are inferred.
+        if( speaker.z() == 0 && !landmark( terrain ) ) {
+            std::vector<tripoint_abs_omt> visible;
+            for( int dy = -3; dy <= 3; ++dy ) {
+                for( int dx = -3; dx <= 3; ++dx ) {
+                    const tripoint_abs_omt target = speaker + point( dx, dy );
+                    if( target == speaker || project_to<coords::om>( target.xy() ) != om->first ||
+                        !landmark( terrain_at( target ) ) ) {
+                        continue;
+                    }
+                    int sight_points = 3;
+                    for( const tripoint_abs_omt &p : line_to( speaker, target ) ) {
+                        sight_points -= static_cast<int>( terrain_at( p )->get_see_cost() );
+                    }
+                    if( sight_points >= 0 ) {
+                        visible.push_back( target );
+                    }
+                }
+            }
+            if( !visible.empty() ) {
+                location = random_entry( visible );
+                terrain = terrain_at( location );
+            }
+        }
+        const std::string name = terrain->get_name( om_vision_level::full );
+        // Report only the real landmark, not an unobserved interior or loot.
+        const std::vector<std::string> places = {
+            _( "I'm near %s. Might be worth a look." ),
+            _( "Passing %s. Haven't checked inside." ),
+            _( "My current landmark is %s." ),
+            _( "If you're scouting, I can confirm there's %s here." ),
+            _( "I'm in the vicinity of %s. No promises about supplies." ),
+            _( "For anyone mapping the area: %s is here." ),
+            _( "My position is around %s. Keep your eyes open." ),
+            _( "Made it as far as %s. Can't tell what is inside." ),
+            _( "Checking the area near %s. Take care if you're coming this way." ),
+            _( "There's %s at my position. That's all I've got for now." ),
+            _( "I'm calling from around %s. Use your own judgment." ),
+            _( "For reference, I'm at %s." )
+        };
+        const std::vector<std::string> chatter = {
+            _( "Anyone else still listening?" ), _( "Keep your batteries dry." ),
+            _( "Stay safe out there." ), _( "Don't take unnecessary chances." ),
+            _( "Checking in. Hope someone's still on this frequency." ),
+            _( "Hard to know who to trust these days." ),
+            _( "If you're traveling, keep an eye on your surroundings." ),
+            _( "Sometimes the quiet is worse than the noise." ),
+            _( "I'm keeping this short to save power." ), _( "Good luck, whoever hears this." ),
+            _( "No idea what tomorrow brings." ), _( "Take care of your gear." ),
+            _( "Remember to leave yourself a way out." ), _( "Hope you've found somewhere safe." ),
+            _( "Still here. That's something." ), _( "Over and out." )
+        };
+        if( one_in( 4 ) ) {
+            location = speaker;
+            report = random_entry( chatter );
+        } else {
+            const std::vector<std::string> nearby_places = {
+                _( "There's %s near my route. Might be worth checking." ),
+                _( "For anyone scouting the area, there's %s near here." ),
+                _( "Noticed %s in the vicinity. Haven't checked inside." ),
+                _( "My route passes close to %s. Use your own judgment." )
+            };
+            report = string_format( random_entry( location == speaker ? places : nearby_places ), name );
+            // Composable, translation-safe variation without inventing facts.
+            if( one_in( 2 ) ) {
+                report += " " + random_entry( chatter );
+            }
+        }
+    }
+    // Coordinates use the exact same representation as the native overmap footer.
+    add_msg( m_info, _( "Radio | %s: %s [%s]" ), who.get_name(), report,
+             display::overmap_position_text( location ) );
+    sfx::play_variant_sound( "radio", "static", 100 );
+}
+
 bool overmapbuffer::register_immersion_scavenger( npc &who )
 {
     if( !get_option<bool>( "IMM_LIVING_WORLD" ) || !immersion_independent( who ) ||
@@ -2243,6 +2509,12 @@ void overmapbuffer::advance_immersion_world( time_point now, const tripoint_abs_
                     continue;
                 }
             }
+            if( survivor_radio_holding( *who, now ) ) {
+                who->goal = npc::no_goal_point;
+                rec.due = std::min( survivor_radio_meetings.at( id ).until, now + 30_minutes );
+                immersion_due.emplace( rec.due, id );
+                continue;
+            }
             if( rec.phase == 0 ) {
                 // Independent survivors can converge on a real, already established
                 // shelter. No recruitment into player camps or authored settlements.
@@ -2377,6 +2649,30 @@ void overmapbuffer::serialize_immersion_world( JsonOut &json ) const
 {
     json.start_object();
     json.member( "version", 2 );
+    json.member( "radio_last", survivor_radio_last );
+    json.member( "radio_rosters" );
+    json.start_array();
+    for( const auto &entry : survivor_radio_rosters ) {
+        json.start_object();
+        json.member( "region", entry.first );
+        std::vector<int> ids;
+        for( character_id id : entry.second ) {
+            ids.push_back( id.get_value() );
+        }
+        json.member( "ids", ids );
+        json.end_object();
+    }
+    json.end_array();
+    json.member( "radio_meetings" );
+    json.start_array();
+    for( const auto &entry : survivor_radio_meetings ) {
+        json.start_object();
+        json.member( "id", entry.first.get_value() );
+        json.member( "position", entry.second.position );
+        json.member( "until", entry.second.until );
+        json.end_object();
+    }
+    json.end_array();
     json.member( "actors" );
     json.start_array();
     for( const auto &entry : immersion_actors ) {
@@ -2443,6 +2739,9 @@ void overmapbuffer::serialize_immersion_world( JsonOut &json ) const
 
 void overmapbuffer::deserialize_immersion_world( const JsonValue &value )
 {
+    survivor_radio_rosters.clear();
+    survivor_radio_meetings.clear();
+    survivor_radio_last = calendar::before_time_starts;
     immersion_actors.clear();
     immersion_due.clear();
     immersion_sites.clear();
@@ -2453,6 +2752,41 @@ void overmapbuffer::deserialize_immersion_world( const JsonValue &value )
     const int version = data.get_int( "version" );
     if( version != 1 && version != 2 ) {
         data.throw_error( "Unsupported Immersion world simulation save version" );
+    }
+    data.read( "radio_last", survivor_radio_last );
+    if( data.has_member( "radio_rosters" ) ) {
+        for( JsonObject row : data.get_array( "radio_rosters" ) ) {
+            if( survivor_radio_rosters.size() >= immersion_region_cap ) {
+                break;
+            }
+            point_abs_om region;
+            row.read( "region", region );
+            auto &ids = survivor_radio_rosters[region];
+            for( int value : row.get_array( "ids" ) ) {
+                const character_id id( value );
+                if( ids.size() >= static_cast<size_t>( immersion_survivor_radio::roster_limit(
+                            region.x(), region.y() ) ) ) {
+                    break;
+                }
+                if( id.is_valid() && std::find( ids.begin(), ids.end(), id ) == ids.end() ) {
+                    ids.push_back( id );
+                }
+            }
+        }
+    }
+    if( data.has_member( "radio_meetings" ) ) {
+        for( JsonObject row : data.get_array( "radio_meetings" ) ) {
+            if( survivor_radio_meetings.size() >= immersion_actor_cap ) {
+                break;
+            }
+            const character_id id( row.get_int( "id" ) );
+            survivor_radio_meeting meeting;
+            row.read( "position", meeting.position );
+            row.read( "until", meeting.until );
+            if( id.is_valid() ) {
+                survivor_radio_meetings.emplace( id, meeting );
+            }
+        }
     }
     for( JsonObject row : data.get_array( "actors" ) ) {
         if( immersion_actors.size() >= immersion_actor_cap ) {

@@ -2824,6 +2824,11 @@ void options_manager::add_options_world_default()
          COPT_ALWAYS_HIDE
        );
 
+    add( "IMM_SURVIVOR_NETWORK", "world_default", to_translation( "Survivor radio network (Immersion)" ),
+         to_translation( "Receive occasional regional survivor reports on a powered portable radio. "
+                         "Uses real existing NPCs; does not generate loot or reveal the map." ),
+         true, COPT_NO_HIDE );
+
     add( "IMM_LIVING_WORLD", "world_default", to_translation( "Living world (Immersion)" ),
          to_translation( "Enable bounded off-screen travel and scavenging for new independent NPCs. "
                          "Does not increase NPC spawning or simulate distant combat." ), false, COPT_NO_HIDE );

@@ -413,7 +413,8 @@ void overmap_npc_move()
         npc *npc_to_add = elem.get();
         if( ( !npc_to_add->is_active() || rl_dist( u.pos_bub(), npc_to_add->pos_bub() ) > SEEX * 2 ) &&
             npc_to_add->mission == NPC_MISSION_TRAVELLING &&
-            !overmap_buffer.immersion_controls_npc( *npc_to_add ) ) {
+            !overmap_buffer.immersion_controls_npc( *npc_to_add ) &&
+            !overmap_buffer.survivor_radio_holding( *npc_to_add, calendar::turn ) ) {
             travelling_npcs.push_back( npc_to_add );
         }
     }
