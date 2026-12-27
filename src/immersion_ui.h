@@ -2,6 +2,7 @@
 #ifndef CATA_SRC_IMMERSION_UI_H
 #define CATA_SRC_IMMERSION_UI_H
 
+#include <algorithm>
 #include <cmath>
 #include <map>
 #include <set>
@@ -24,6 +25,48 @@
 
 namespace immersion_ui
 {
+// Shared accents preserve black backgrounds and native category/status colors.
+inline ImVec4 accent()
+{
+    const std::string theme = get_option<std::string>( "IMM_UI_THEME" );
+    if( theme == "custom" ) {
+        return ImVec4( get_option<int>( "IMM_UI_RED" ) / 255.f,
+                       get_option<int>( "IMM_UI_GREEN" ) / 255.f,
+                       get_option<int>( "IMM_UI_BLUE" ) / 255.f, 1 );
+    }
+    if( theme == "charcoal" ) { return ImVec4( .27f, .27f, .27f, 1 ); }
+    if( theme == "forest" ) { return ImVec4( .13f, .32f, .18f, 1 ); }
+    if( theme == "amber" ) { return ImVec4( .43f, .27f, .09f, 1 ); }
+    if( theme == "slate" ) { return ImVec4( .20f, .30f, .37f, 1 ); }
+    if( theme == "purple" ) { return ImVec4( .34f, .16f, .40f, 1 ); }
+    return ImVec4( .13f, .16f, .40f, 1 );
+}
+
+class accent_scope
+{
+    public:
+        accent_scope() {
+            const ImVec4 base = accent();
+            const ImVec4 hover( std::min( base.x + .12f, 1.f ),
+                                std::min( base.y + .12f, 1.f ),
+                                std::min( base.z + .12f, 1.f ), 1 );
+            ImGui::PushStyleColor( ImGuiCol_Button, base );
+            ImGui::PushStyleColor( ImGuiCol_ButtonHovered, hover );
+            ImGui::PushStyleColor( ImGuiCol_ButtonActive, hover );
+            ImGui::PushStyleColor( ImGuiCol_Header, base );
+            ImGui::PushStyleColor( ImGuiCol_HeaderHovered, hover );
+            ImGui::PushStyleColor( ImGuiCol_HeaderActive, hover );
+            ImGui::PushStyleColor( ImGuiCol_FrameBgHovered, base );
+            ImGui::PushStyleColor( ImGuiCol_FrameBgActive, hover );
+            ImGui::PushStyleColor( ImGuiCol_CheckMark, hover );
+        }
+        ~accent_scope() {
+            ImGui::PopStyleColor( 9 );
+        }
+        accent_scope( const accent_scope & ) = delete;
+        accent_scope &operator=( const accent_scope & ) = delete;
+};
+
 // One palette for both menus. Unknown categories retain the player's native color.
 inline nc_color item_color( const item &it, const nc_color &fallback )
 {

@@ -1259,6 +1259,7 @@ class immersion_crafting_window : public cataimgui::window
     }
     void draw_controls() override {
         cataimgui::PushMonoFont();
+        const immersion_ui::accent_scope theme;
         ImGui::PushStyleColor( ImGuiCol_ChildBg, ImVec4( 0, 0, 0, 1 ) );
         content();
         ImGui::PopStyleColor();
@@ -1720,7 +1721,7 @@ std::pair<Character *, const recipe *> select_crafter_and_crafting_recipe( int &
                     ImGui::PushID( static_cast<int>( i ) );
                     const bool selected = ( sub ? subtab.cur_index() : tab.cur_index() ) == static_cast<int>( i );
                     if( selected ) {
-                        ImGui::PushStyleColor( ImGuiCol_Button, ImVec4( .13f, .16f, .40f, 1 ) );
+                        ImGui::PushStyleColor( ImGuiCol_Button, immersion_ui::accent() );
                     }
                     const std::string label = sub ? get_subcat_unprefixed( tab.cur(), names[i] ) :
                                               get_cat_unprefixed( names[i] );

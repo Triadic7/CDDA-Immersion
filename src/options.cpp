@@ -2457,6 +2457,28 @@ void options_manager::add_options_graphics()
              to_translation( "Use the three-panel crafting interface. F8 switches to the original menu." ),
              false, COPT_CURSES_HIDE );
 
+        add( "IMM_CAMP_UI", page_id, to_translation( "Immersion camp management (preview)" ),
+             to_translation( "Open the camp management view at your bulletin board. F8 opens the native board." ),
+             false, COPT_CURSES_HIDE );
+
+        add( "IMM_UI_THEME", page_id, to_translation( "Immersion UI accent" ),
+             to_translation( "Select the shared accent for inventory, crafting and camp management." ),
+             { { "blue", to_translation( "Classic blue" ) }, { "charcoal", to_translation( "Charcoal" ) },
+               { "forest", to_translation( "Forest" ) }, { "amber", to_translation( "Amber" ) },
+               { "slate", to_translation( "Slate" ) }, { "purple", to_translation( "Purple" ) },
+               { "custom", to_translation( "Custom RGB" ) } },
+             "blue", COPT_CURSES_HIDE );
+
+        add( "IMM_UI_RED", page_id, to_translation( "Immersion accent red" ),
+             to_translation( "Custom accent red channel (0–255)." ), 0, 255, 33, COPT_CURSES_HIDE );
+        get_option( "IMM_UI_RED" ).setPrerequisite( "IMM_UI_THEME", { "custom" } );
+        add( "IMM_UI_GREEN", page_id, to_translation( "Immersion accent green" ),
+             to_translation( "Custom accent green channel (0–255)." ), 0, 255, 41, COPT_CURSES_HIDE );
+        get_option( "IMM_UI_GREEN" ).setPrerequisite( "IMM_UI_THEME", { "custom" } );
+        add( "IMM_UI_BLUE", page_id, to_translation( "Immersion accent blue" ),
+             to_translation( "Custom accent blue channel (0–255)." ), 0, 255, 102, COPT_CURSES_HIDE );
+        get_option( "IMM_UI_BLUE" ).setPrerequisite( "IMM_UI_THEME", { "custom" } );
+
         add( "IMM_CATEGORY_COLORS", page_id, to_translation( "Immersion item category colors" ),
              to_translation( "Color item names by category in the Immersion inventory and crafting menus." ),
              true, COPT_CURSES_HIDE );
