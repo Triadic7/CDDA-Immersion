@@ -1,4 +1,4 @@
-# Immersion inventory 1.3 — opt-in preview
+# Immersion inventory 1.4 — opt-in preview
 
 Enable **Immersion inventory (preview)** in the tileset options. Keyboard inventory
 and pickup open the new three-panel inventory. Mouse-targeted pickup, pickup-all,
@@ -105,3 +105,17 @@ behavior and RGB contrast. The standalone projection and color math can be teste
 without a full engine build. Native activity regressions and graphical Windows
 playtesting require a rebuilt executable with SDL tiles; a syntax check alone
 does not certify gameplay.
+
+
+## Inventory 1.4 — equipment comparison
+
+Hover unworn armor or clothing in any panel. The existing coverage and storage
+tooltip gains the closest currently worn item that shares actual body parts and
+armor layers; ties use worn order. It shows worn → hovered coverage, encumbrance,
+warmth, and nominal bash, cut and bullet resistance per overlapping body part.
+Identical limb rows are grouped; multiple matches are identified by count.
+There is no recommendation to automatically remove gear and no prediction of
+total outfit protection, layering penalties or wearability. Worn and non-armor
+items do not receive a comparison. If no same-layer item is worn, the tooltip says
+so. Disable the default-on comparison through the existing Inventory Options
+popup; the setting is stored globally. All other hover and layout features remain.

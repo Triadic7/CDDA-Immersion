@@ -1,5 +1,6 @@
 #include "game_inventory.h"
 #include "immersion_ui.h"
+#include "immersion_equipment_compare.h"
 #include "immersion_inventory_utils.h"
 #include "immersion_inventory_tree.h"
 
@@ -1096,6 +1097,12 @@ class immersion_inventory_window : public cataimgui::window
                         details += string_format( _( "Storage: %s / %s" ),
                                                   format_volume( used ), format_volume( capacity ) );
                     }
+                    if( get_option<bool>( "IMM_EQUIPMENT_COMPARE" ) ) {
+                        const std::string comparison = immersion_ui::equipment_comparison( *r.loc, u );
+                        if( !comparison.empty() ) {
+                            details += "\n" + comparison;
+                        }
+                    }
                     if( !details.empty() ) {
                         ImGui::SetTooltip( "%s", details.c_str() );
                     }
@@ -1204,6 +1211,12 @@ class immersion_inventory_window : public cataimgui::window
         if( ImGui::BeginPopup( "inventory_options" ) ) {
             ImGui::Checkbox( _( "Remember inventory layout" ), &uistate.immersion_inventory_remember );
             ImGui::Checkbox( _( "Details" ), &uistate.immersion_inventory_details );
+            bool compare = get_option<bool>( "IMM_EQUIPMENT_COMPARE" );
+            if( ImGui::Checkbox( _( "Compare equipment on hover" ), &compare ) ) {
+                get_options().get_option( "IMM_EQUIPMENT_COMPARE" ).setValue(
+                    std::string( compare ? "true" : "false" ) );
+                get_options().save();
+            }
             bool changed = ImGui::SliderInt( _( "Width (%)" ), &uistate.immersion_inventory_width, 60, 100 );
             changed = ImGui::SliderInt( _( "Height (%)" ), &uistate.immersion_inventory_height, 60, 100 ) || changed;
             if( changed ) {

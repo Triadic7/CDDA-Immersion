@@ -141,6 +141,7 @@
 #include "magic_enchantment.h"
 #include "main_menu.h"
 #include "make_static.h"
+#include "immersion_door_security.h"
 #include "map.h"
 #include "map_item_stack.h"
 #include "map_iterator.h"
@@ -6311,7 +6312,7 @@ void game::examine( bool with_pickup )
         return;
     }
     u.manual_examine = true;
-    examine( *examp, with_pickup );
+    examine( *examp, with_pickup, true );
     u.manual_examine = false;
 }
 
@@ -6382,7 +6383,7 @@ static std::string get_fire_fuel_string( const tripoint_bub_ms &examp )
     return {};
 }
 
-void game::examine( const tripoint_bub_ms &examp, bool with_pickup )
+void game::examine( const tripoint_bub_ms &examp, bool with_pickup, bool door_security )
 {
     map &here = get_map();
 
@@ -6453,6 +6454,31 @@ void game::examine( const tripoint_bub_ms &examp, bool with_pickup )
     const ter_t &xter_t = here.ter( examp ).obj();
 
     const tripoint_bub_ms player_pos = u.pos_bub();
+
+    // Manual examine offers a reversible native lock action without replacing
+    // existing peephole, lockpick, trap, pickup or vehicle interactions.
+    if( door_security && !u.is_mounted() && !u.in_vehicle &&
+        !u.has_effect( efftype_id( "incorporeal" ) ) ) {
+        const auto change = immersion_doors::available_change( here, player_pos, examp );
+        if( change ) {
+            uilist security_menu;
+            security_menu.text = here.name( examp );
+            security_menu.addentry( 0, true, 'l', change->locking ? _( "Lock door" ) : _( "Unlock door" ) );
+            security_menu.addentry( 1, true, 'e', _( "Examine normally" ) );
+            security_menu.query();
+            if( security_menu.ret == 0 ) {
+                if( warn_player_maybe_anger_local_faction( false, true ) &&
+                    immersion_doors::toggle( here, u.pos_bub(), examp ) ) {
+                    u.mod_moves( -to_moves<int>( 1_seconds ) );
+                    add_msg( change->locking ? _( "You lock the door." ) : _( "You unlock the door." ) );
+                }
+                return;
+            }
+            if( security_menu.ret != 1 ) {
+                return;
+            }
+        }
+    }
 
     if( here.has_furn( examp ) ) {
         if( !u.cant_do_mounted() ) {

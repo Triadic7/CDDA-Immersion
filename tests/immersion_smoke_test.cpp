@@ -11,6 +11,8 @@
 #include "map.h"
 #include "game_inventory.h"
 #include "immersion_ui.h"
+#include "immersion_door_security.h"
+#include "immersion_equipment_compare.h"
 #include "immersion_inventory_utils.h"
 #include "immersion_inventory_tree.h"
 #include "immersion_camp_schedule.h"
@@ -535,4 +537,94 @@ TEST_CASE( "immersion_camp_hourly_schedule_and_queue", "[immersion][camp]" )
     CHECK( local_queue( worker ).size() == 2 );
     save_local_queue( worker, {} );
     CHECK( local_queue( worker ).empty() );
+}
+
+TEST_CASE( "immersion_hover_comparison_matches_body_parts_and_layer", "[immersion][inventory]" )
+{
+    avatar &u = get_avatar();
+    clear_character( u, true );
+    const item pack( itype_id( "test_backpack" ) );
+    const item mini( itype_id( "test_mini_backpack" ) );
+    const item shirt( itype_id( "test_longshirt" ) );
+    const item rock( itype_id( "test_rock" ) );
+    REQUIRE( immersion_ui::comparison_parts( pack, mini ).size() == 1 );
+    CHECK( immersion_ui::comparison_parts( pack, shirt ).empty() );
+    CHECK( immersion_ui::comparison_parts( pack, rock ).empty() );
+    CHECK( immersion_ui::comparison_parts( pack, pack ).empty() );
+    CHECK_FALSE( immersion_ui::equipment_comparison( mini, u ).empty() );
+    REQUIRE( u.wear_item( pack, false ) );
+    REQUIRE( u.wear_item( shirt, false ) );
+    const std::string tooltip = immersion_ui::equipment_comparison( mini, u );
+    CHECK( tooltip.find( "Coverage" ) != std::string::npos );
+    CHECK( tooltip.find( "Enc." ) != std::string::npos );
+    CHECK( tooltip.find( "Bullet" ) != std::string::npos );
+    CHECK( immersion_ui::equipment_comparison( rock, u ).empty() );
+    for( const item_location &loc : u.top_items_loc() ) {
+        REQUIRE( loc );
+        if( u.is_worn( *loc ) ) {
+            CHECK( immersion_ui::equipment_comparison( *loc, u ).empty() );
+        }
+    }
+    clear_character( u, true );
+}
+
+TEST_CASE( "immersion_door_security_native_lock_cycle", "[immersion][doors]" )
+{
+    clear_map();
+    map &here = get_map();
+    avatar &u = get_avatar();
+    const tripoint_bub_ms door{ 60, 60, 0 };
+    const tripoint_bub_ms inside{ 60, 59, 0 };
+    const tripoint_bub_ms outside{ 60, 61, 0 };
+    const tripoint_bub_ms old_position = u.pos_bub();
+    u.setpos( here, inside );
+    here.ter_set( inside, ter_str_id( "t_floor" ) );
+    here.ter_set( outside, ter_str_id( "t_grass" ) );
+    here.ter_set( tripoint_bub_ms{ 59, 60, 0 }, ter_str_id( "t_wall" ) );
+    here.ter_set( tripoint_bub_ms{ 61, 60, 0 }, ter_str_id( "t_wall" ) );
+    const std::pair<const char *, const char *> pairs[] = {
+        { "t_door_c", "t_door_locked" },
+        { "t_door_c_peep", "t_door_locked_peep" },
+        { "t_door_metal_c", "t_door_metal_pickable" }
+    };
+    for( const auto &pair : pairs ) {
+        CAPTURE( pair.first );
+        here.ter_set( door, ter_str_id( pair.first ) );
+        here.build_map_cache( 0, true );
+        REQUIRE( immersion_doors::correct_side( here, inside, door ) );
+        CHECK_FALSE( immersion_doors::toggle( here, outside, door ) );
+        CHECK_FALSE( immersion_doors::toggle( here, { 59, 59, 0 }, door ) );
+        CHECK_FALSE( immersion_doors::toggle( here, { 60, 59, 1 }, door ) );
+        here.set_map_damage( door, 5 );
+        REQUIRE( immersion_doors::toggle( here, inside, door ) );
+        CHECK( here.ter( door ) == ter_str_id( pair.second ) );
+        CHECK( here.get_map_damage( door ) == 5 );
+        CHECK( here.ter( door )->lockpick_result == ter_str_id( pair.first ) );
+        CHECK_FALSE( here.open_door( u, door, false, true ) );
+        CHECK_FALSE( immersion_doors::toggle( here, outside, door ) );
+        REQUIRE( immersion_doors::toggle( here, inside, door ) );
+        CHECK( here.ter( door ) == ter_str_id( pair.first ) );
+        CHECK( here.get_map_damage( door ) == 5 );
+        CHECK( here.open_door( u, door, false, true ) );
+    }
+    for( const char *excluded : { "t_door_o", "t_door_b", "t_door_locked_alarm",
+                                  "t_door_makeshift_c", "t_door_glass_c", "t_door_metal_elocked",
+                                  "t_door_metal_locked", "t_door_metal_interior_locked",
+                                  "t_door_metal_c_peep", "t_door_bar_locked" } ) {
+        CAPTURE( excluded );
+        here.ter_set( door, ter_str_id( excluded ) );
+        CHECK_FALSE( immersion_doors::toggle( here, inside, door ) );
+        CHECK( here.ter( door ) == ter_str_id( excluded ) );
+    }
+    here.ter_set( door, ter_str_id( "t_door_c" ) );
+    here.ter_set( outside, ter_str_id( "t_floor" ) );
+    here.build_map_cache( 0, true );
+    CHECK_FALSE( immersion_doors::toggle( here, inside, door ) );
+    CHECK_FALSE( immersion_doors::toggle( here, outside, door ) );
+    here.ter_set( inside, ter_str_id( "t_grass" ) );
+    here.ter_set( outside, ter_str_id( "t_grass" ) );
+    here.build_map_cache( 0, true );
+    CHECK_FALSE( immersion_doors::toggle( here, inside, door ) );
+    u.setpos( here, old_position );
+    clear_map();
 }

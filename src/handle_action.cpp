@@ -2519,7 +2519,7 @@ bool game::do_regular_action( action_id &act, avatar &player_character,
         case ACTION_EXAMINE_AND_PICKUP:
             if( mouse_target ) {
                 // Examine including item pickup if ACTION_EXAMINE_AND_PICKUP is used
-                examine( *mouse_target, act == ACTION_EXAMINE_AND_PICKUP );
+                examine( *mouse_target, act == ACTION_EXAMINE_AND_PICKUP, true );
             } else {
                 examine( act == ACTION_EXAMINE_AND_PICKUP );
             }

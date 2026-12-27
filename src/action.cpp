@@ -25,6 +25,7 @@
 #include "inventory.h"
 #include "item.h"
 #include "item_location.h"
+#include "immersion_door_security.h"
 #include "map.h"
 #include "map_iterator.h"
 #include "map_scale_constants.h"
@@ -662,6 +663,9 @@ bool can_move_vertical_at( const map &here, const tripoint_bub_ms &p, int movez 
 
 bool can_examine_at( map &here, const tripoint_bub_ms &p, bool with_pickup )
 {
+    if( immersion_doors::available_change( here, get_player_character().pos_bub(), p ) ) {
+        return true;
+    }
     if( here.veh_at( p ) ) {
         return true;
     }
