@@ -1,0 +1,4 @@
+Windows x64 build request
+Source: 94d06fc98199d8febf178761ffe37fcf5a3dda86
+Purpose: Inventory 1.3 playtesting and native regression validation.
+This marker triggers the existing Windows workflow without changing game code or the engine-cache key.
