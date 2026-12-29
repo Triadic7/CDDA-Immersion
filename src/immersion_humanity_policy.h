@@ -3,8 +3,11 @@
 #define CATA_SRC_IMMERSION_HUMANITY_POLICY_H
 
 #include <algorithm>
+#include <cstdlib>
 #include <cstdint>
 #include <string>
+#include <sstream>
+#include <vector>
 
 namespace immersion_humanity
 {
@@ -24,6 +27,64 @@ inline habit habit_for( int id, int slot )
 inline bool has_habit( int id, habit h )
 {
     return habit_for( id, 0 ) == h || habit_for( id, 1 ) == h;
+}
+// Directed, bounded records; IDs are native character IDs, never names.
+inline constexpr size_t max_contacts = 24;
+struct contact {
+    int id = 0;
+    int affinity = 0;
+    int last = 0;
+};
+using ledger = std::vector<contact>;
+inline contact *find( ledger &entries, int id )
+{
+    const auto it = std::find_if( entries.begin(), entries.end(),
+    [id]( const contact &c ) { return c.id == id; } );
+    return it == entries.end() ? nullptr : &*it;
+}
+inline contact &touch( ledger &entries, int id, int now, int delta )
+{
+    contact *c = find( entries, id );
+    if( !c ) {
+        if( entries.size() >= max_contacts ) {
+            const auto weakest = std::min_element( entries.begin(), entries.end(),
+            []( const contact &a, const contact &b ) {
+                const int aa = std::abs( a.affinity );
+                const int bb = std::abs( b.affinity );
+                return aa == bb ? a.last < b.last : aa < bb;
+            } );
+            entries.erase( weakest );
+        }
+        entries.push_back( { id, 0, now } );
+        c = &entries.back();
+    }
+    c->affinity = std::clamp( c->affinity + std::clamp( delta, -100, 100 ), -100, 100 );
+    c->last = now;
+    return *c;
+}
+inline std::string encode( const ledger &entries )
+{
+    std::ostringstream out;
+    for( const contact &c : entries ) {
+        out << c.id << ' ' << c.affinity << ' ' << c.last << '\n';
+    }
+    return out.str();
+}
+inline ledger decode( const std::string &saved )
+{
+    ledger result;
+    if( saved.size() > 8192 ) {
+        return result;
+    }
+    std::istringstream in( saved );
+    contact c;
+    while( result.size() < max_contacts && in >> c.id >> c.affinity >> c.last ) {
+        if( c.id > 0 && !find( result, c.id ) ) {
+            c.affinity = std::clamp( c.affinity, -100, 100 );
+            result.push_back( c );
+        }
+    }
+    return result;
 }
 } // namespace immersion_humanity
 #endif
