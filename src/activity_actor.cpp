@@ -78,6 +78,7 @@
 #include "monster.h"
 #include "mtype.h"
 #include "npc.h"
+#include "immersion_humanity.h"
 #include "options.h"
 #include "output.h"
 #include "overmap_ui.h"
@@ -7723,6 +7724,13 @@ void firstaid_activity_actor::finish( player_activity &act, Character &who )
     const bodypart_id healed = bodypart_id( act.str_values[0] );
     int charges_consumed = actor->finish_using( who, *patient,
                            *used_tool, healed );
+    // Record completed native treatment, not activity start or every healing tick.
+    if( npc *recipient = patient->as_npc() ) {
+        if( npc *medic = who.as_npc(); medic && immersion_humanity::real_active( *medic ) ) {
+            immersion_humanity::record( *recipient, *medic,
+                                        immersion_humanity::event_kind::treatment, 8, 60 * 60 );
+        }
+    }
     std::list<item>used;
     if( used_tool->has_flag( flag_SINGLE_USE ) ) {
         it.remove_item();

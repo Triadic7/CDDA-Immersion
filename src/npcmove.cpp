@@ -78,6 +78,7 @@
 #include "immersion_camp_schedule.h"
 #include "immersion_camp_orders.h"
 #include "immersion_living_world.h"
+#include "immersion_humanity.h"
 #include "npc_attack.h"
 #include "npc_opinion.h"
 #include "npctalk.h"
@@ -1573,6 +1574,11 @@ void npc::move()
                 action = npc_worker_downtime;
                 goal = pos_abs_omt();
             }
+        }
+        // Optional speech is not a competing activity and never replaces native work.
+        if( action == npc_undecided && !activity && !assigned_camp &&
+            !is_walking_with() && !fetching_item && immersion_socialize() ) {
+            return;
         }
         if( action == npc_undecided && !assigned_camp && !activity &&
             immersion_local_routine() ) {
@@ -3576,6 +3582,138 @@ void npc::see_item_say_smth( const itype_id &object, const std::string &smth )
             }
         }
     }
+}
+
+// Bounded physical conversation: no offscreen contacts, no map loads.
+bool npc::immersion_socialize()
+{
+    namespace human = immersion_humanity;
+    if( !get_option<bool>( "IMM_LIVING_WORLD" ) || !calendar::once_every( 1_minutes ) ||
+        !human::real_active( *this ) || !is_safe() || is_enemy() || in_sleep_state() ||
+        is_mute() || in_vehicle || is_crouching() || is_prone() ||
+        get_hunger() >= 100 || get_thirst() >= 80 ||
+        get_sleepiness() >= static_cast<int>( sleepiness_levels::TIRED ) ||
+        !( overmap_buffer.immersion_local_routines_allowed( *this ) ||
+           ( is_player_ally() && is_stationary() ) ) ) {
+        return false;
+    }
+    Character &player = get_player_character();
+    if( player.in_sleep_state() || player.is_crouching() || player.is_prone() ) {
+        return false;
+    }
+    const int id = getID().get_value();
+    const int period = human::has_habit( id, human::habit::sociable ) ? 30 :
+                       human::has_habit( id, human::habit::loner ) ? 90 : 60;
+    const int now = to_turn<int>( calendar::turn );
+    const auto recent = [now]( const Character &who, const char *key, int seconds ) {
+        const diag_value *v = who.maybe_get_value( key );
+        return v && v->is_dbl() && now >= v->dbl() && now - v->dbl() < seconds;
+    };
+    if( recent( *this, "imm_humanity_last_chat", period * 60 ) ||
+        recent( player, "imm_humanity_local_chat", 20 * 60 ) ) {
+        return false;
+    }
+    map &here = get_map();
+    creature_tracker &creatures = get_creature_tracker();
+    for( const tripoint_bub_ms &pos : closest_points_first( pos_bub(), 2 ) ) {
+        if( !here.inbounds( pos ) ) {
+            continue;
+        }
+        npc *other = creatures.creature_at<npc>( pos );
+        if( !other || other == this || !human::real_active( *other ) || other->is_enemy() ||
+            other->in_sleep_state() || other->is_deaf() || other->in_vehicle ||
+            other->is_crouching() || other->is_prone() || other->activity ||
+            !other->is_safe() || !sees( here, *other ) || !other->sees( here, *this ) ||
+            attitude_to( *other ) == Attitude::HOSTILE ||
+            other->attitude_to( *this ) == Attitude::HOSTILE ||
+            !( overmap_buffer.immersion_local_routines_allowed( *other ) ||
+               ( other->is_player_ally() && other->is_stationary() ) ) ||
+            recent( *other, "imm_humanity_last_chat", 30 * 60 ) ||
+            !other->can_hear( pos_bub(), indoor_voice() ) ) {
+            continue;
+        }
+        // A known ally can receive one genuine spare food item. Never use
+        // containers, gifts from someone else's faction, or essential reserves.
+        auto known = human::load( *this );
+        const auto *relationship = human::find( known, other->getID().get_value() );
+        if( personality.altruism >= 5 && relationship && relationship->affinity >= 20 &&
+            is_ally( *other ) && rl_dist( pos_bub(), other->pos_bub() ) <= 1 &&
+            other->get_hunger() >= 100 && other->immersion_load_pressure() < 0.65 ) {
+            const auto inventory = all_items_loc();
+            int food_stacks = 0;
+            for( const item_location &loc : inventory ) {
+                food_stacks += loc && loc->is_food() && will_eat( *loc ).success() ? 1 : 0;
+            }
+            if( food_stacks > 2 ) {
+                for( item_location loc : inventory ) {
+                    if( !loc || !loc->is_food() || loc->active || loc->is_favorite ||
+                        loc->mission_id >= 0 || loc->type->drop_action ||
+                        loc->has_flag( flag_id( "MISSION_ITEM" ) ) ||
+                        !loc->get_old_owner().is_null() ||
+                        ( !loc->get_owner().is_null() && loc->get_owner() != get_fac_id() ) ||
+                        is_worn( *loc ) || is_wielding( *loc ) ||
+                        loc->made_of_from_type( phase_id::LIQUID ) ||
+                        !loc->all_items_top().empty() || !can_drop( *loc ).success() ||
+                        ( loc->count_by_charges() && loc->charges != 1 ) ||
+                        !other->will_eat( *loc ).success() || !other->can_take_that( *loc ) ) {
+                        continue;
+                    }
+                    bool protected_parent = false;
+                    for( item_location parent = loc; parent.has_parent(); ) {
+                        parent = parent.parent_item();
+                        if( !parent || parent->is_gun() || parent->is_magazine() ||
+                            parent->is_tool() || parent->is_favorite ||
+                            parent->mission_id >= 0 ) {
+                            protected_parent = true;
+                            break;
+                        }
+                    }
+                    if( protected_parent ) {
+                        continue;
+                    }
+                    item cargo = *loc;
+                    cargo.set_owner( *other );
+                    const int cost = item_handling_cost( cargo );
+                    if( other->i_add( std::move( cargo ), false, nullptr, nullptr, false, false ) ) {
+                        loc.remove_item();
+                        invalidate_inventory_validity_cache();
+                        invalidate_weight_carried_cache();
+                        invalidate_crafting_inventory();
+                        mod_moves( -std::max( 1, cost ) );
+                        human::record( *other, *this, human::event_kind::shared_food, 6, 30 * 60 );
+                        set_value( "imm_humanity_last_chat", now );
+                        other->set_value( "imm_humanity_last_chat", now );
+                        player.set_value( "imm_humanity_local_chat", now );
+                        say( _( "Here, have something to eat." ) );
+                        return true;
+                    }
+                }
+            }
+        }
+        const int affinity = personality.altruism >= 5 ? 2 : 1;
+        if( !human::record( *other, *this, human::event_kind::chat, affinity, 30 * 60 ) ) {
+            continue;
+        }
+        if( has_trait( trait_id( "LOVES_BOOKS" ) ) ) {
+            say( _( "A good book would be a welcome change of pace." ) );
+        } else if( has_trait( trait_id( "BADTEMPER" ) ) ) {
+            say( _( "I'm getting tired of all this." ) );
+        } else if( has_trait( trait_id( "OPTIMISTIC" ) ) ) {
+            say( _( "At least we're still here." ) );
+        } else if( personality.altruism >= 5 ) {
+            say( _( "Look after yourself out there." ) );
+        } else {
+            say( _( "It's good to see another living face." ) );
+        }
+        // Both were physically present; only the listener heard the spoken line.
+        // The speaker knows whom they addressed, but affinity need not be symmetric.
+        human::record( *this, *other, human::event_kind::chat, 1, 30 * 60 );
+        set_value( "imm_humanity_last_chat", now );
+        other->set_value( "imm_humanity_last_chat", now );
+        player.set_value( "imm_humanity_local_chat", now );
+        return false;
+    }
+    return false;
 }
 
 // Only active, enrolled independent survivors enter this routine. Native

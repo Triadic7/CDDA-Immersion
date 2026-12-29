@@ -1,4 +1,5 @@
 #include "npc.h"
+#include "immersion_humanity.h"
 
 #include <algorithm>
 #include <climits>
@@ -1816,6 +1817,11 @@ void npc::on_attacked( const Creature &attacker )
 
     if( is_hallucination() ) {
         die( &here, nullptr );
+    }
+    if( const npc *aggressor = attacker.as_npc(); aggressor &&
+        immersion_humanity::real_active( *aggressor ) ) {
+        immersion_humanity::record( *this, *aggressor,
+                                    immersion_humanity::event_kind::attack, -12, 10 * 60 );
     }
     if( attacker.is_avatar() && !is_enemy() && !is_dead() && !guaranteed_hostile() ) {
         make_angry();
