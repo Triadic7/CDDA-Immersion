@@ -1,4 +1,4 @@
 Windows x64 build request
-Source: 68f430474ba5ba4df1958bd5ca96fa9b7c535ae0
-Purpose: Survivor Network 1.0 engine compilation, native regression validation and Windows packaging.
+Source: 14230437730fce9981639a38aaee16563bd017a6
+Purpose: Humanity 1.0 engine compilation, native regression validation and Windows packaging.
 This marker triggers the existing Windows workflow without changing game code or the engine-cache key.
