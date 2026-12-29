@@ -971,7 +971,7 @@ void Character::start_craft( craft_command &command, const std::optional<tripoin
         return;
     }
 
-    if( is_avatar() ) {
+    if( is_avatar() || command.is_personal() ) {
         assign_activity( craft_activity_actor( craft_in_world, command.is_long() ) );
     } else {
         // set flag to craft
@@ -1624,7 +1624,8 @@ bool Character::can_continue_craft( item &craft, const requirement_data &continu
 
     // Avoid building an inventory from the map if we don't have to, as it is expensive
     if( !continue_reqs.is_empty() ) {
-        if( is_npc() && craft.get_var( "imm_camp_order_generation", 0.0 ) > 0 ) {
+        if( is_npc() && ( craft.get_var( "imm_camp_order_generation", 0.0 ) > 0 ||
+                          craft.get_var( "imm_auto_craft", 0.0 ) > 0 ) ) {
             // Preserve unfinished work. A player must explicitly resume a damaged
             // ordered craft, rather than consuming more resources unattended.
             return false;
@@ -1712,6 +1713,9 @@ bool Character::can_continue_craft( item &craft, const requirement_data &continu
     }
 
     if( !craft.has_tools_to_continue() ) {
+        if( is_npc() && craft.get_var( "imm_auto_craft", 0.0 ) > 0 ) {
+            return false; // never reselect nearby tools for a private craft
+        }
 
         const std::vector<std::vector<tool_comp>> &tool_reqs = rec.simple_requirements().get_tools();
         const int batch_size = craft.get_making_batch_size();
@@ -2405,7 +2409,10 @@ bool Character::craft_consume_tools( item &craft, int multiplier, bool start_cra
                 craft.get_cached_tool_selections();
 
     inventory map_inv;
-    map_inv.form_from_map( pos_bub(), PICKUP_RANGE, this );
+    const bool private_craft = is_npc() && craft.get_var( "imm_auto_craft", 0.0 ) > 0;
+    if( !private_craft ) {
+        map_inv.form_from_map( pos_bub(), PICKUP_RANGE, this );
+    }
 
     for( const comp_selection<tool_comp> &tool_sel : cached_tool_selections ) {
         itype_id type = tool_sel.comp.type;

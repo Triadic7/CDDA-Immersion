@@ -15,6 +15,8 @@
 #include "immersion_controls.h"
 #include "immersion_living_world.h"
 #include "immersion_humanity_policy.h"
+#include "immersion_autonomy.h"
+#include "immersion_autonomy_policy.h"
 #include "immersion_survivor_radio.h"
 #include "json.h"
 #include "json_loader.h"
@@ -858,4 +860,38 @@ TEST_CASE( "immersion_humanity_stable_habits_and_directed_memories", "[immersion
     CHECK( decode( "" ).empty() );
     CHECK( decode( std::string( 8193, 'x' ) ).empty() );
     CHECK_FALSE( remember( one, -1, 0, event_kind::chat, 1, 0 ) );
+}
+
+TEST_CASE( "immersion_autonomy_local_policy", "[immersion][autonomy]" )
+{
+    using namespace immersion_autonomy;
+    for( int mask = 0; mask < 64; ++mask ) {
+        auto ordered = priorities( mask & 1, mask & 2, mask & 4, mask & 8, mask & 16,
+                                  mask & 32 );
+        std::sort( ordered.begin(), ordered.end() );
+        CHECK( std::adjacent_find( ordered.begin(), ordered.end() ) == ordered.end() );
+        CHECK( ordered.front() == goal::storage );
+        CHECK( ordered.back() == goal::explore );
+    }
+    CHECK( local_eligible( true, true, true, false, false ) );
+    CHECK_FALSE( local_eligible( true, true, false, true, true ) );
+    CHECK_FALSE( local_eligible( false, false, true, true, true ) );
+    CHECK( task_safe( true, true, true, false, false, 99, 79, false ) );
+    CHECK_FALSE( task_safe( true, false, true, false, false, 0, 0, false ) );
+    CHECK_FALSE( task_safe( true, true, true, true, false, 0, 0, false ) );
+    CHECK_FALSE( task_safe( true, true, true, false, false, 100, 0, false ) );
+    CHECK_FALSE( task_safe( true, true, true, false, false, 0, 80, false ) );
+    CHECK_FALSE( task_safe( true, true, true, false, false, 0, 0, true ) );
+    npc fresh;
+    CHECK( current( fresh ) == goal::none );
+    CHECK_FALSE( marked_activity( fresh ) );
+    CHECK_FALSE( safe_identity( fresh ) );
+    begin( fresh, goal::explore, travel_seconds );
+    CHECK( current( fresh ) == goal::explore );
+    CHECK_FALSE( expired( now(), number( fresh, deadline_key ) ) );
+    finish( fresh, false );
+    CHECK( current( fresh ) == goal::none );
+    CHECK_FALSE( due( now(), number( fresh, next_key ) ) );
+    fresh.set_value( goal_key, 999 );
+    CHECK( current( fresh ) == goal::none );
 }

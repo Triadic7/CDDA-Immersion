@@ -2841,6 +2841,13 @@ void options_manager::add_options_world_default()
          to_translation( "Enable bounded off-screen travel and scavenging for new independent NPCs. "
                          "Does not increase NPC spawning or simulate distant combat." ), false, COPT_NO_HIDE );
 
+    add( "IMM_NPC_AUTONOMY", "world_default", to_translation( "Local NPC autonomy (Immersion)" ),
+         to_translation( "Allow ordinary loaded survivors to pursue safe personal objectives, even after meeting you. No additional offscreen simulation." ),
+         true, COPT_NO_HIDE );
+    add( "IMM_NPC_COMPANION_AUTONOMY", "world_default", to_translation( "Companion idle activities (Immersion)" ),
+         to_translation( "Allow waiting companions to read or relax without leaving their position. Orders and guard duties take priority." ),
+         false, COPT_NO_HIDE );
+
     add( "IMM_HORDE_MIGRATION", "world_default", to_translation( "Persistent migrating hordes (Immersion)" ),
          to_translation( "With Living World and wandering hordes enabled, move existing distant zombie groups "
                          "in bounded steps instead of spawning additional hordes." ), true, COPT_NO_HIDE );

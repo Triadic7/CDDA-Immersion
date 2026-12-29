@@ -2497,7 +2497,7 @@ std::optional<int> iuse::water_purifier( Character *p, item *it, const tripoint_
 
 
 // Part of iuse::water_tablets, but with the user interaction split out so it can be unit tested
-std::optional<int> iuse::purify_water( Character *p, item *purifier, item_location &water )
+std::optional<int> iuse::purify_water( Character *p, item *purifier, item_location &water, bool personal )
 {
     const double default_ratio = 4; // Existing pur_tablets will not have the var
     const int max_water_per_tablet = static_cast<int>( purifier->get_var( "water_per_tablet",
@@ -2518,13 +2518,16 @@ std::optional<int> iuse::purify_water( Character *p, item *purifier, item_locati
     float to_consume_f = charges_of_water;
     to_consume_f /= max_water_per_tablet;
 
-    const int available = p->crafting_inventory().count_item( itype_pur_tablets );
+    const int available = ( personal ? p->crafting_inventory( p->pos_bub(), -1 ) :
+                            p->crafting_inventory() ).count_item( itype_pur_tablets );
     if( available * max_water_per_tablet >= charges_of_water ) {
         int to_consume = std::ceil( to_consume_f );
         p->add_msg_if_player( m_info, _( "Purifying %i water using %i %s" ), charges_of_water, to_consume,
                               purifier->tname( to_consume ) );
         // Pull from surrounding map first because it will update to_consume
-        get_map().use_amount( p->pos_bub(), PICKUP_RANGE, itype_pur_tablets, to_consume );
+        if( !personal ) {
+            get_map().use_amount( p->pos_bub(), PICKUP_RANGE, itype_pur_tablets, to_consume );
+        }
         // Then pull from inventory
         if( to_consume > 0 ) {
             p->use_amount( itype_pur_tablets, to_consume );
@@ -3950,6 +3953,13 @@ void iuse::play_music( Character *p, const tripoint_bub_ms &source, const int vo
         }
     };
 
+    if( volume == 0 && p && p->is_npc() ) {
+        if( lambda_should_do_effects( p ) ) {
+            lambda_add_music_effects( *p );
+        }
+        return;
+    }
+
     // check NPCs that can hear the source of the music
     for( npc &guy : g->all_npcs() ) {
         if( guy.is_active() && lambda_should_do_effects( &guy ) ) {
@@ -3981,11 +3991,19 @@ void iuse::play_music( Character *p, const tripoint_bub_ms &source, const int vo
     }
 }
 
-std::optional<int> iuse::mp3_on( Character *p, item *, const tripoint_bub_ms &pos )
+std::optional<int> iuse::mp3_on( Character *p, item *device, const tripoint_bub_ms &pos )
 {
+    if( device->has_var( "imm_auto_music" ) &&
+        ( !p || !p->is_npc() || device->get_var( "imm_auto_music", 0.0 ) != p->getID().get_value() ) ) {
+        device->erase_var( "imm_auto_music" );
+        device->convert( itype_mp3, p ).active = false;
+        return 0;
+    }
     // mp3 player in inventory, we can listen
     play_music( p, pos, 0, 20 );
-    music::activate_music_id( music::music_id::mp3 );
+    if( !p || p->is_avatar() ) {
+        music::activate_music_id( music::music_id::mp3 );
+    }
     return 1;
 }
 
@@ -4006,7 +4024,9 @@ std::optional<int> iuse::mp3_deactivate( Character *p, item *it, const tripoint_
         it->convert( itype_afs_wraitheon_smartphone, p ).active = false;
     }
     p->mod_moves( -200 );
-    music::deactivate_music_id( music::music_id::mp3 );
+    if( p->is_avatar() ) {
+        music::deactivate_music_id( music::music_id::mp3 );
+    }
 
     return 0;
 

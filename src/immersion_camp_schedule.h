@@ -74,7 +74,7 @@ inline bool can_study_book( npc &worker, const item &book )
            worker.check_read_condition( book ) == read_condition_result::SUCCESS;
 }
 
-inline bool start_owned_book_study( npc &worker )
+inline bool start_owned_book_study( npc &worker, bool personal = false )
 {
     if( worker.activity || worker.has_destination() || worker.has_companion_mission() ||
         worker.get_sleepiness() >= static_cast<int>( sleepiness_levels::TIRED ) ||
@@ -82,12 +82,29 @@ inline bool start_owned_book_study( npc &worker )
         return false;
     }
     for( item_location book : worker.all_items_loc() ) {
-        if( !book || !can_study_book( worker, *book ) ) {
+        if( !book || ( personal && !book->is_owned_by( worker, true ) ) ||
+            !can_study_book( worker, *book ) ) {
             continue;
         }
         item_location ereader;
         worker.assign_activity( read_activity_actor( worker.time_to_read( *book, worker ),
                                 book, ereader, false, worker.getID().get_value() ) );
+        return true;
+    }
+    return false;
+}
+inline bool start_owned_book_leisure( npc &worker )
+{
+    for( item_location book : worker.all_items_loc() ) {
+        if( !book || !book->is_book() || !book->type->book ||
+            !book->type->book->martial_art.is_null() ||
+            !book->is_owned_by( worker, true ) || book->get_remaining_chapters( worker ) <= 0 ||
+            worker.book_fun_for( *book, worker ) <= 0 ||
+            worker.check_read_condition( *book ) != read_condition_result::SUCCESS ) {
+            continue;
+        }
+        worker.assign_activity( read_activity_actor( worker.time_to_read( *book, worker ),
+                                book, item_location(), false, worker.getID().get_value() ) );
         return true;
     }
     return false;

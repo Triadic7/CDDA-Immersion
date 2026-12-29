@@ -1212,7 +1212,11 @@ class npc : public Character
         // Look around and pick an item
         void find_item();
         // Optional active-only stockpile errands and timed study.
-        bool immersion_local_routine();
+        bool immersion_local_routine( bool deliberate_storage = false );
+        bool immersion_repair_owned();
+        bool immersion_autonomy_step();
+        void immersion_stop_music();
+        void immersion_cancel_autonomy();
         bool immersion_socialize();
         double immersion_load_pressure() const;
         void immersion_cancel_study();

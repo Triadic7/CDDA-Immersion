@@ -1,5 +1,7 @@
 #include "npc.h"
 #include "immersion_humanity.h"
+#include "immersion_autonomy_policy.h"
+#include "immersion_autonomy.h"
 
 #include <algorithm>
 #include <climits>
@@ -3272,11 +3274,49 @@ void npc::immersion_cancel_study()
     }
 }
 
+void npc::immersion_stop_music()
+{
+    if( !maybe_get_value( immersion_autonomy::music_key ) ) {
+        return;
+    }
+    for( item_location loc : all_items_loc() ) {
+        if( loc && loc->get_var( immersion_autonomy::music_key, 0.0 ) == getID().get_value() ) {
+            loc->erase_var( immersion_autonomy::music_key );
+            if( loc->typeId() == itype_id( "mp3_on" ) ) {
+                loc->convert( itype_id( "mp3" ), this ).active = false;
+            }
+        }
+    }
+    remove_value( immersion_autonomy::music_key );
+}
+
+void npc::immersion_cancel_autonomy()
+{
+    if( immersion_autonomy::marked_activity( *this ) ) {
+        cancel_activity();
+        // A native order may already have changed our attitude or mission.
+        if( mission == NPC_MISSION_ACTIVITY ) {
+            mission = get_previous_mission();
+        }
+        if( attitude == NPCATT_ACTIVITY ) {
+            attitude = get_previous_attitude();
+        }
+        current_activity_id = activity_id::NULL_ID();
+        backlog.clear();
+    }
+    if( immersion_autonomy::current( *this ) != immersion_autonomy::goal::none ||
+        maybe_get_value( immersion_autonomy::activity_key ) ) {
+        immersion_autonomy::finish( *this, false );
+    }
+}
+
 void npc::on_unload()
 {
     // Native on_load grants activity moves for elapsed time. Autonomous study
     // is deliberately local-only, so do not let it gain offscreen knowledge.
     immersion_cancel_study();
+    immersion_cancel_autonomy();
+    immersion_stop_music();
 }
 
 // A throtled version of player::update_body since npc's don't need to-the-turn updates.
@@ -3292,6 +3332,8 @@ void npc::on_load( map *here )
 {
     // Also handles a save made mid-chapter; restart normally when next eligible.
     immersion_cancel_study();
+    immersion_cancel_autonomy();
+    immersion_stop_music();
     const auto advance_effects = [&]( const time_duration & elapsed_dur ) {
         for( auto &elem : *effects ) {
             for( auto &_effect_it : elem.second ) {

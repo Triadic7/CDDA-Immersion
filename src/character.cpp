@@ -9073,6 +9073,14 @@ void Character::assign_activity( const activity_actor &actor )
 
 void Character::assign_activity( const player_activity &act )
 {
+    // A new native assignment supersedes an optional Immersion activity,
+    // even when the new activity has the same native activity ID.
+    if( is_npc() && maybe_get_value( "imm_auto_activity" ) ) {
+        const player_activity next( act );
+        static_cast<npc *>( this )->immersion_cancel_autonomy();
+        assign_activity( next );
+        return;
+    }
     bool resuming = false;
     if( !backlog.empty() && backlog.front().can_resume_with( act, *this ) ) {
         resuming = true;

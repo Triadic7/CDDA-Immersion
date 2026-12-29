@@ -1,4 +1,5 @@
 #include "activity_handlers.h"
+#include "immersion_autonomy.h"
 
 #include <algorithm>
 #include <cmath>
@@ -1208,7 +1209,16 @@ struct weldrig_hack {
 
 void activity_handlers::repair_item_finish( player_activity *act, Character *you )
 {
-    ::repair_item_finish( act, you, false );
+    const bool personal = you->is_npc() && immersion_autonomy::marked_activity( *you->as_npc() ) &&
+                          immersion_autonomy::current( *you->as_npc() ) == immersion_autonomy::goal::repair;
+    if( personal && ( act->targets.size() != 2 || !act->targets[0] || !act->targets[1] ||
+                      !act->targets[0].held_by( *you ) || !act->targets[1].held_by( *you ) ||
+                      !act->targets[0]->is_owned_by( *you, true ) ||
+                      !act->targets[1]->is_owned_by( *you, true ) ) ) {
+        act->set_to_null();
+        return;
+    }
+    ::repair_item_finish( act, you, personal );
 }
 
 void repair_item_finish( player_activity *act, Character *you, bool no_menu )

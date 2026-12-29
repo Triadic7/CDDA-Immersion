@@ -79,6 +79,8 @@
 #include "immersion_camp_orders.h"
 #include "immersion_living_world.h"
 #include "immersion_humanity.h"
+#include "immersion_autonomy.h"
+#include "immersion_door_security.h"
 #include "npc_attack.h"
 #include "npc_opinion.h"
 #include "npctalk.h"
@@ -1508,6 +1510,43 @@ void npc::move()
         action = npc_follow_player;
     }
 
+    // Discretionary tasks never survive an emergency, explicit order, or unload.
+    if( maybe_get_value( immersion_autonomy::activity_key ) ) {
+        if( !immersion_autonomy::marked_activity( *this ) ) {
+            immersion_autonomy::finish( *this, true );
+        } else if( !get_option<bool>( "IMM_NPC_AUTONOMY" ) ||
+                   action != npc_undecided || !is_safe() || in_sleep_state() ||
+                   mission != NPC_MISSION_ACTIVITY || attitude != NPCATT_ACTIVITY ||
+                   get_thirst() >= 80 || get_hunger() >= 100 ||
+                   get_sleepiness() >= static_cast<int>( sleepiness_levels::TIRED ) ||
+                   !immersion_autonomy::safe_identity( *this ) ||
+                   immersion_autonomy::expired( immersion_autonomy::now(),
+                       immersion_autonomy::number( *this, immersion_autonomy::deadline_key ) ) ||
+                   ( assigned_camp && immersion_camp::may_start_local_work( *this, calendar::turn ) &&
+                     ( has_job() || !immersion_camp::order_recipe( *this ).is_null() ) ) ||
+                   ( !assigned_camp && !immersion_autonomy::companion_allowed( *this ) &&
+                     !overmap_buffer.immersion_local_routines_allowed( *this ) ) ) {
+            immersion_cancel_autonomy();
+        }
+    }
+    if( !maybe_get_value( immersion_autonomy::activity_key ) &&
+        immersion_autonomy::current( *this ) != immersion_autonomy::goal::none &&
+        ( action != npc_undecided || !is_safe() || !get_option<bool>( "IMM_NPC_AUTONOMY" ) ||
+          !immersion_autonomy::safe_identity( *this ) || has_destination() ||
+          fetching_item || get_thirst() >= 80 || get_hunger() >= 100 ||
+          get_sleepiness() >= static_cast<int>( sleepiness_levels::TIRED ) ) ) {
+        immersion_autonomy::finish( *this, false );
+    }
+    if( maybe_get_value( immersion_autonomy::music_key ) &&
+        ( action != npc_undecided || !is_safe() || in_sleep_state() ||
+          !immersion_autonomy::safe_identity( *this ) ||
+          ( !assigned_camp && !immersion_autonomy::companion_allowed( *this ) &&
+            !overmap_buffer.immersion_local_routines_allowed( *this ) ) ||
+          !get_option<bool>( "IMM_NPC_AUTONOMY" ) ||
+          immersion_autonomy::expired( immersion_autonomy::now(),
+              immersion_autonomy::number( *this, immersion_autonomy::music_key ) ) ) ) {
+        immersion_stop_music();
+    }
     if( maybe_get_value( immersion_living_world::study_key ) ) {
         if( activity.id() != activity_id( "ACT_READ" ) ||
             !immersion_living_world::marked_study( activity.str_values ) ) {
@@ -1570,6 +1609,8 @@ void npc::move()
                             ( has_job() && find_job_to_perform() ) ) ) ||
                          immersion_camp::start_idle_study( *this ) ) ) {
                 action = npc_player_activity;
+            } else if( immersion_autonomy_step() ) {
+                return;
             } else {
                 action = npc_worker_downtime;
                 goal = pos_abs_omt();
@@ -1581,7 +1622,18 @@ void npc::move()
             return;
         }
         if( action == npc_undecided && !assigned_camp && !activity &&
+            ( immersion_autonomy::current( *this ) == immersion_autonomy::goal::explore ||
+              immersion_autonomy::current( *this ) == immersion_autonomy::goal::return_home ||
+              immersion_autonomy::current( *this ) == immersion_autonomy::goal::rest ) &&
+            immersion_autonomy_step() ) {
+            return;
+        }
+        if( action == npc_undecided && !assigned_camp && !activity &&
             immersion_local_routine() ) {
+            return;
+        }
+        if( action == npc_undecided && !assigned_camp && !activity && !fetching_item &&
+            immersion_autonomy_step() ) {
             return;
         }
         if( is_stationary( true ) && !assigned_camp && !has_flag( json_flag_CANNOT_MOVE ) ) {
@@ -1712,7 +1764,16 @@ void npc::execute_action( npc_action action )
             // Find a nice spot to sleep
             tripoint_bub_ms best_spot = pos_bub();
             int best_sleepy = evaluate_sleep_spot( best_spot );
-            for( const tripoint_bub_ms &p : closest_points_first( pos_bub(), MAX_VIEW_DISTANCE ) ) {
+            const bool personal_sleep = !is_player_ally() && get_option<bool>( "IMM_NPC_AUTONOMY" ) &&
+                                        overmap_buffer.immersion_local_routines_allowed( *this );
+            for( const tripoint_bub_ms &p : closest_points_first( pos_bub(),
+                    personal_sleep ? 6 : MAX_VIEW_DISTANCE ) ) {
+                if( personal_sleep && ( !here.inbounds( p ) || p.z() != posz() ||
+                    here.is_outside( p ) || project_to<coords::omt>( here.get_abs( p ) ) != pos_abs_omt() ||
+                    !here.has_floor( p ) || !here.passable( p ) || here.veh_at( p ) ||
+                    here.can_see_trap_at( p, *this ) || sees_dangerous_field( p ) ) ) {
+                    continue;
+                }
                 if( !could_move_onto( p ) || !g->is_empty( p ) ) {
                     continue;
                 }
@@ -1729,7 +1790,15 @@ void npc::execute_action( npc_action action )
             if( is_walking_with() ) {
                 complain_about( "napping", 30_minutes, chat_snippets().snip_warn_sleep.translated() );
             }
-            update_path( best_spot );
+            update_path( best_spot, personal_sleep, personal_sleep );
+            if( personal_sleep && !std::all_of( path.begin(), path.end(),
+                [&]( const tripoint_bub_ms &p ) {
+                    return here.inbounds( p ) && p.z() == posz() && !here.is_outside( p ) &&
+                           here.passable( p ) && !here.veh_at( p ) && !sees_dangerous_field( p ) &&
+                           !here.can_see_trap_at( p, *this ) && !g->is_dangerous_tile( p );
+                } ) ) {
+                path.clear();
+            }
             // TODO: Handle empty path better
             if( best_spot == pos_bub() || path.empty() ) {
                 move_pause();
@@ -2643,7 +2712,16 @@ npc_action npc::address_needs( float danger )
     // TODO: More risky attempts at sleep when exhausted
     if( could_sleep() ) {
         if( !is_player_ally() ) {
-            // TODO: Make tired NPCs handle sleep offscreen
+            // Local survivors can actually sleep in their established shelter.
+            if( get_option<bool>( "IMM_NPC_AUTONOMY" ) && is_safe() &&
+                immersion_autonomy::safe_identity( *this ) &&
+                overmap_buffer.immersion_local_routines_allowed( *this ) &&
+                !get_map().is_outside( pos_bub() ) ) {
+                const auto home = overmap_buffer.immersion_local_home( *this );
+                if( home && *home == pos_abs_omt() ) {
+                    return npc_sleep;
+                }
+            }
             set_sleepiness( 0 );
             return npc_undecided;
         }
@@ -3716,6 +3794,396 @@ bool npc::immersion_socialize()
     return false;
 }
 
+// A low-frequency personal objective is selected only after native needs,
+// directions, assigned tasks and existing local stockpile work have run.
+bool npc::immersion_autonomy_step()
+{
+    namespace aut = immersion_autonomy;
+    using aut::goal;
+    using immersion_humanity::habit;
+    if( !aut::task_safe( get_option<bool>( "IMM_NPC_AUTONOMY" ), is_safe(),
+                        aut::safe_identity( *this ), has_destination() || activity || fetching_item ||
+                        !backlog.empty() || has_stashed_activity(),
+                        in_sleep_state(), get_hunger(), get_thirst(),
+                        get_sleepiness() >= static_cast<int>( sleepiness_levels::TIRED ) ) ||
+        is_crouching() || is_prone() || has_flag( json_flag_CANNOT_MOVE ) ) {
+        return false;
+    }
+    const bool independent = overmap_buffer.immersion_local_routines_allowed( *this );
+    const bool companion = aut::companion_allowed( *this );
+    if( !independent && !assigned_camp && !companion ) {
+        return false;
+    }
+    if( assigned_camp && immersion_camp::may_start_local_work( *this, calendar::turn ) &&
+        ( has_job() || !immersion_camp::order_recipe( *this ).is_null() ) ) {
+        return false;
+    }
+    map &here = get_map();
+    const int now = aut::now();
+    const auto home = independent ? overmap_buffer.immersion_local_home( *this ) : std::nullopt;
+    const bool at_home = home && pos_abs_omt() == *home && !here.is_outside( pos_bub() );
+    const auto safe_tile = [&]( const tripoint_bub_ms &p ) {
+        return here.inbounds( p ) && p.z() == posz() && here.has_floor( p ) &&
+               here.passable( p ) && !here.veh_at( p ) &&
+               !here.has_flag( ter_furn_flag::TFLAG_SWIMMABLE, p ) &&
+               !here.can_see_trap_at( p, *this ) && !sees_dangerous_field( p ) &&
+               !g->is_dangerous_tile( p ) && ( p == pos_bub() || g->is_empty( p ) );
+    };
+    const goal active = aut::current( *this );
+    if( active == goal::rest ) {
+        if( !aut::expired( now, aut::number( *this, aut::deadline_key ) ) &&
+            safe_tile( pos_bub() ) ) {
+            const diag_value *seat = maybe_get_value( aut::target_key );
+            if( !companion && seat && seat->is_tripoint() && here.inbounds( seat->tripoint() ) ) {
+                const tripoint_bub_ms p = here.get_bub( seat->tripoint() );
+                if( p != pos_bub() && rl_dist( pos_bub(), p ) <= 4 && safe_tile( p ) &&
+                    here.has_flag_furn( ter_furn_flag::TFLAG_CAN_SIT, p ) &&
+                    update_path( p, true, true ) && !path.empty() && path.size() <= 8 &&
+                    std::all_of( path.begin(), path.end(), safe_tile ) ) {
+                    move_to( path.front(), true );
+                    return true;
+                }
+            }
+            path.clear();
+            move_pause();
+            return true;
+        }
+        aut::finish( *this, true );
+    } else if( active == goal::explore || active == goal::return_home ) {
+        const diag_value *target = maybe_get_value( aut::target_key );
+        const diag_value *anchor = maybe_get_value( aut::anchor_key );
+        if( !independent || !target || !target->is_tripoint() || !anchor ||
+            !anchor->is_tripoint() || !here.inbounds( target->tripoint() ) ||
+            !here.inbounds( anchor->tripoint() ) ||
+            aut::expired( now, aut::number( *this, aut::deadline_key ) ) ) {
+            path.clear();
+            aut::finish( *this, false );
+            return false;
+        }
+        const tripoint_bub_ms dest = here.get_bub( target->tripoint() );
+        const tripoint_bub_ms origin = here.get_bub( anchor->tripoint() );
+        if( pos_bub() == dest ) {
+            path.clear();
+            if( active == goal::explore ) {
+                set_value( aut::last_visit_key, pos_abs() );
+                find_item();
+                if( fetching_item ) {
+                    aut::finish( *this, true );
+                    return false;
+                }
+                if( home && project_to<coords::omt>( here.get_abs( origin ) ) == *home ) {
+                    // Native looting may interrupt the return; never force an NPC
+                    // away from a newly selected survival task.
+                    aut::begin( *this, goal::return_home, aut::travel_seconds );
+                    set_value( aut::target_key, here.get_abs( origin ) );
+                } else {
+                    aut::finish( *this, true );
+                }
+            } else {
+                aut::finish( *this, true );
+            }
+            return false;
+        }
+        if( !safe_tile( dest ) || rl_dist( origin, dest ) > 8 ||
+            !update_path( dest, true, true ) || path.empty() || path.size() > 16 ||
+            !std::all_of( path.begin(), path.end(), [&]( const tripoint_bub_ms &p ) {
+                return safe_tile( p ) && rl_dist( origin, p ) <= 8;
+            } ) ) {
+            path.clear();
+            aut::finish( *this, false );
+            return false;
+        }
+        move_to( path.front(), true );
+        return true;
+    } else if( active != goal::none ) {
+        aut::finish( *this, true );
+    }
+    if( !aut::due( now, aut::number( *this, aut::next_key ) ) ||
+        !calendar::once_every( 1_minutes ) ||
+        ( minute_of_hour<int>( calendar::turn ) + getID().get_value() ) % 3 != 0 ) {
+        return false;
+    }
+    const int id = getID().get_value();
+    const auto has = [id]( habit h ) { return immersion_humanity::has_habit( id, h ); };
+    const auto ordered = aut::priorities( has( habit::organized ),
+                         has_trait( trait_id( "LOVES_BOOKS" ) ) || has( habit::curious ),
+                         has( habit::hardworking ), has( habit::laid_back ), has( habit::sociable ),
+                         has( habit::wanderer ) );
+    const auto task_key = []( goal task ) {
+        return "imm_auto_task_" + std::to_string( static_cast<int>( task ) );
+    };
+    for( goal task : ordered ) {
+        const std::string key = task_key( task );
+        if( !aut::due( now, aut::number( *this, key.c_str() ) ) ) {
+            continue;
+        }
+        bool started = false;
+        if( task == goal::storage && independent && immersion_load_pressure() >= 0.55 ) {
+            started = immersion_local_routine( true );
+        } else if( task == goal::repair && at_home ) {
+            started = immersion_repair_owned();
+        } else if( task == goal::study || task == goal::leisure ) {
+            if( task == goal::study ? immersion_camp::start_owned_book_study( *this, true ) :
+                immersion_camp::start_owned_book_leisure( *this ) ) {
+                aut::begin( *this, task, 60 * 60 );
+                aut::mark_activity( *this );
+                mod_moves( -1 );
+                started = true;
+            }
+        } else if( task == goal::water && at_home ) {
+            item_location tablets;
+            item_location water;
+            bool safe_tablets = true;
+            for( item_location loc : all_items_loc() ) {
+                if( !loc ) {
+                    continue;
+                }
+                if( loc->typeId() == itype_id( "pur_tablets" ) ) {
+                    safe_tablets &= aut::owned_leaf( *this, *loc );
+                    tablets = loc;
+                }
+                if( loc->is_watertight_container() && loc->is_owned_by( *this, true ) &&
+                    !loc->is_favorite && loc->mission_id < 0 &&
+                    loc->has_item_with( [&]( const item &it ) {
+                        return it.typeId() == itype_id( "water" ) && aut::owned_leaf( *this, it );
+                    } ) ) {
+                    water = loc;
+                }
+            }
+            if( safe_tablets && tablets && water && !water->has_item_with( [&]( const item &it ) {
+                    return it.typeId() == itype_id( "water" ) && !aut::owned_leaf( *this, it );
+                } ) ) {
+                iuse::purify_water( this, &*tablets, water, true );
+                started = water && water->has_item_with( []( const item &it ) {
+                    return it.typeId() == itype_id( "water_purifying" );
+                } );
+                if( started ) {
+                    aut::begin( *this, task, 60 );
+                    mod_moves( -1 );
+                    add_msg_if_player_sees( pos_bub(), _( "%s treats their drinking water." ), disp_name() );
+                }
+            }
+        } else if( task == goal::meal && at_home && here.can_put_items( pos_bub() ) &&
+                   here.i_at( pos_bub() ).empty() && !here.veh_at( pos_bub() ) ) {
+            // All tools and ingredients must come from carried possessions.
+            bool private_inventory = true;
+            for( item_location loc : all_items_loc() ) {
+                if( loc && !loc->is_owned_by( *this, true ) ) {
+                    private_inventory = false;
+                    break;
+                }
+            }
+            if( private_inventory ) {
+                for( const char *name : { "fried_eggs", "scrambled_eggs", "boiled_egg",
+                                          "meat_cooked", "fish_cooked", "veggy_cooked" } ) {
+                    const recipe_id recipe( name );
+                    if( !recipe.is_valid() || !knows_recipe( &*recipe ) ||
+                        !immersion_camp::order_recipe_supported( *recipe ) ) {
+                        continue;
+                    }
+                    const item result( recipe->result() );
+                    if( !result.is_food() || !will_eat( result ).success() ) {
+                        continue;
+                    }
+                    craft_command command( &*recipe, 1, false, this, pos_bub() );
+                    if( command.execute_automatic( 0, true ) ) {
+                        aut::begin( *this, task, 60 * 60 );
+                        aut::mark_activity( *this );
+                        mod_moves( -1 );
+                        started = true;
+                        break;
+                    }
+                }
+            }
+        } else if( task == goal::security && at_home &&
+                   get_player_character().pos_abs_omt() != *home &&
+                   rl_dist( get_player_character().pos_bub(), pos_bub() ) > 12 ) {
+            bool alone = true;
+            for( npc &other : g->all_npcs() ) {
+                if( &other != this && other.is_active() && ( other.pos_abs_omt() == *home ||
+                    rl_dist( other.pos_bub(), pos_bub() ) <= 12 ) ) {
+                    alone = false;
+                    break;
+                }
+            }
+            if( alone ) {
+                for( const tripoint_bub_ms &door : closest_points_first( pos_bub(), 1 ) ) {
+                    if( !here.inbounds( door ) || !g->is_empty( door ) ||
+                        !immersion_doors::correct_side( here, pos_bub(), door ) ) {
+                        continue;
+                    }
+                    const ter_str_id closing = here.ter( door ).obj().close;
+                    const auto close_lock = immersion_doors::change_for( closing );
+                    if( close_lock && close_lock->locking && here.i_at( door ).empty() ) {
+                        doors::close_door( here, *this, door );
+                        if( here.ter( door ).id() == closing ) {
+                            aut::begin( *this, task, 60 );
+                            started = true;
+                            break; // One action; a later security pass may lock it.
+                        }
+                    }
+                    const auto change = immersion_doors::available_change( here, pos_bub(), door );
+                    if( !change || !change->locking ) {
+                        continue;
+                    }
+                    if( immersion_doors::toggle( here, pos_bub(), door ) ) {
+                        // Never create a lock this NPC cannot natively unlock.
+                        if( !doors::can_unlock_door( here, *this, door ) ) {
+                            immersion_doors::toggle( here, pos_bub(), door );
+                            continue;
+                        }
+                        mod_moves( -get_speed() );
+                        sounds::sound( door, 3, sounds::sound_t::activity, _( "click" ) );
+                        aut::begin( *this, task, 60 );
+                        started = true;
+                        break;
+                    }
+                }
+            }
+        } else if( task == goal::music && !companion && !maybe_get_value( aut::music_key ) ) {
+            for( item_location device : all_items_loc() ) {
+                if( device && device->typeId() == itype_id( "mp3" ) && !device->active &&
+                    device->is_owned_by( *this, true ) && !device->is_favorite &&
+                    device->mission_id < 0 && device->ammo_sufficient( this ) &&
+                    device->get_use( "MP3" ) ) {
+                    invoke_item( &*device, "MP3", pos_bub() );
+                    if( device && device->active && device->typeId() == itype_id( "mp3_on" ) ) {
+                        device->set_var( aut::music_key, id );
+                        set_value( aut::music_key, now + 5 * 60 );
+                        aut::begin( *this, task, 60 );
+                        started = true;
+                        break;
+                    }
+                }
+            }
+        } else if( task == goal::explore && independent && !is_stationary( true ) ) {
+            // A small loaded-area excursion: no stairs, doors, bashing, danger,
+            // unloaded terrain or opportunistic claims on someone else's stockpile.
+            const diag_value *last = maybe_get_value( aut::last_visit_key );
+            std::vector<std::pair<int, tripoint_bub_ms>> candidates;
+            for( const tripoint_bub_ms &p : closest_points_first( pos_bub(), 6 ) ) {
+                if( rl_dist( pos_bub(), p ) < 3 || !safe_tile( p ) || !sees( here, p ) ||
+                    ( home && project_to<coords::omt>( here.get_abs( p ) ) != *home ) ||
+                    ( last && last->is_tripoint() && last->tripoint() == here.get_abs( p ) ) ) {
+                    continue;
+                }
+                int score = rl_dist( pos_bub(), p );
+                if( here.has_furn( p ) ) {
+                    score += 4; // inspect a real furnishing rather than empty floor
+                }
+                for( const item &it : here.i_at( p ) ) {
+                    if( it.get_owner().is_null() && !it.active && it.mission_id < 0 &&
+                        ( it.is_food() || it.is_medication() || it.is_tool() ) ) {
+                        score += 12; // visible supplies, not knowledge of hidden contents
+                        break;
+                    }
+                }
+                candidates.emplace_back( score, p );
+            }
+            std::stable_sort( candidates.begin(), candidates.end(), []( const auto &a, const auto &b ) {
+                return a.first > b.first;
+            } );
+            int tried = 0;
+            for( const auto &candidate : candidates ) {
+                if( ++tried > 3 ) {
+                    break;
+                }
+                const tripoint_bub_ms &p = candidate.second;
+                const tripoint_bub_ms origin = pos_bub();
+                if( !update_path( p, true, true ) || path.empty() || path.size() > 16 ||
+                    !std::all_of( path.begin(), path.end(), [&]( const tripoint_bub_ms &step ) {
+                        return safe_tile( step ) && rl_dist( origin, step ) <= 8;
+                    } ) ) {
+                    path.clear();
+                    continue;
+                }
+                aut::begin( *this, task, aut::travel_seconds );
+                set_value( aut::anchor_key, pos_abs() );
+                set_value( aut::target_key, here.get_abs( p ) );
+                move_to( path.front(), true );
+                started = true;
+                break;
+            }
+        } else if( task == goal::rest && ( at_home || companion || assigned_camp ) &&
+                   safe_tile( pos_bub() ) ) {
+            aut::begin( *this, task, 90 );
+            if( independent && at_home ) {
+                for( const tripoint_bub_ms &p : closest_points_first( pos_bub(), 4 ) ) {
+                    if( safe_tile( p ) && sees( here, p ) &&
+                        here.has_flag_furn( ter_furn_flag::TFLAG_CAN_SIT, p ) ) {
+                        set_value( aut::target_key, here.get_abs( p ) );
+                        break;
+                    }
+                }
+            }
+            move_pause();
+            started = true;
+        }
+        if( started ) {
+            set_value( key, now + aut::task_cooldown( task ) );
+            // One-shot jobs still get a global cooldown.
+            set_value( aut::next_key, now + aut::successful_pause );
+            return true;
+        }
+    }
+    aut::finish( *this, false );
+    return false;
+}
+
+// One native repair attempt, no player-facing target/material menu.
+bool npc::immersion_repair_owned()
+{
+    namespace aut = immersion_autonomy;
+    const auto items = all_items_loc();
+    // Select only carried, owned tools and damaged worn armor. Repair materials
+    // are separately restricted to the NPC's own pockets in the native actor.
+    int tools_checked = 0;
+    for( item_location tool : items ) {
+        if( !tool || !tool->is_owned_by( *this, true ) || tool->active ||
+            !tool->get_old_owner().is_null() || tool->mission_id >= 0 ) {
+            continue;
+        }
+        for( const auto &use : tool->type->use_methods ) {
+            const auto *actor = dynamic_cast<const repair_item_actor *>( use.second.get_actor_ptr() );
+            if( !actor ) {
+                continue;
+            }
+            if( ++tools_checked > 8 ) {
+                remove_value( aut::goal_key );
+                return false;
+            }
+            if( !actor->can_use_tool( *this, *tool, false ) ) {
+                continue;
+            }
+            for( item_location target : items ) {
+                if( !target || target == tool || !is_worn( *target ) ||
+                    !target->is_armor() || target->damage() <= target->degradation() ||
+                    target->is_favorite || target->mission_id >= 0 ||
+                    !target->is_owned_by( *this, true ) ) {
+                    continue;
+                }
+                aut::begin( *this, aut::goal::repair, 30 * 60 );
+                const auto chance = actor->repair_chance( *this, *target, repair_item_actor::RT_REPAIR );
+                if( actor->default_action( *target, get_skill_level( actor->used_skill ) ) !=
+                    repair_item_actor::RT_REPAIR || chance.first <= 0 || chance.second > chance.first ||
+                    !actor->can_repair_target( *this, *target, false, true ) ) {
+                    remove_value( aut::goal_key );
+                    continue;
+                }
+                assign_activity( activity_id( "ACT_REPAIR_ITEM" ), std::max( 1, actor->move_cost ),
+                                 get_item_position( &*tool ), INT_MIN );
+                activity.targets = { tool, target };
+                activity.str_values = { use.first };
+                activity.values = { 1 }; // native repeat_type::ONCE
+                aut::mark_activity( *this );
+                mod_moves( -1 );
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
 // Only active, enrolled independent survivors enter this routine. Native
 // emergency, combat, sleep, follower and assigned activity logic runs first.
 double npc::immersion_load_pressure() const
@@ -3725,7 +4193,7 @@ double npc::immersion_load_pressure() const
             units::to_milliliter( volume_capacity() ) );
 }
 
-bool npc::immersion_local_routine()
+bool npc::immersion_local_routine( bool deliberate_storage )
 {
     namespace living = immersion_living_world;
     if( !overmap_buffer.immersion_local_routines_allowed( *this ) || !is_safe() ||
@@ -3734,14 +4202,15 @@ bool npc::immersion_local_routine()
         return false;
     }
     const double load = immersion_load_pressure();
-    const bool due = calendar::once_every( 1_minutes ) &&
-                     living::routine_due( getID().get_value(), minute_of_hour<int>( calendar::turn ) );
+    const bool due = deliberate_storage || ( calendar::once_every( 1_minutes ) &&
+                     living::routine_due( getID().get_value(), minute_of_hour<int>( calendar::turn ) ) );
     const bool was_returning = maybe_get_value( living::return_key ) != nullptr;
     const bool organized = immersion_humanity::has_habit( getID().get_value(),
                            immersion_humanity::habit::organized );
     const bool returning = ( due || was_returning ) &&
                            ( living::return_for_storage( load, was_returning ) ||
-                             ( organized && !was_returning && load >= 0.65 ) );
+                             ( organized && !was_returning && load >= 0.65 ) ||
+                             ( deliberate_storage && load >= 0.55 ) );
     if( returning ) {
         set_value( living::return_key, 1 );
     } else {
@@ -3822,7 +4291,7 @@ bool npc::immersion_local_routine()
     // Native literacy and book eligibility remain authoritative.
     const bool study = ( due || retrieving || extra_study ) && !returning && pos_abs_omt() == *home &&
                        !here.is_outside( pos_bub() ) && get_thirst() < 80 && get_hunger() < 100;
-    if( study ) {
+    if( study && ( retrieving || !get_option<bool>( "IMM_NPC_AUTONOMY" ) ) ) {
         set_value( living::study_key, 1 );
         if( immersion_camp::start_owned_book_study( *this ) ) {
             activity.str_values = { living::study_key };
@@ -4525,6 +4994,7 @@ bool npc::do_player_activity()
     // ( even if other move-using things occur inbetween )
     // so here - if no moves are used in a multi-type activity do_turn(), then subtract a nominal amount
     // to satisfy the infinite loop counter.
+    const bool personal_activity = immersion_autonomy::marked_activity( *this );
     const bool multi_type = activity ? activity.is_multi_type() : false;
     const int moves_before = moves;
     while( moves > 0 && activity ) {
@@ -4538,6 +5008,12 @@ bool npc::do_player_activity()
     }
     /* if the activity is finished, grab any backlog or change the mission */
     if( !has_destination() && !activity ) {
+        if( personal_activity ) {
+            revert_after_activity();
+            immersion_autonomy::finish( *this, true );
+            set_moves( 0 );
+            return true;
+        }
         // workaround: auto resuming craft activity may cause infinite loop
         while( !backlog.empty() && backlog.front().id() == ACT_CRAFT ) {
             backlog.pop_front();

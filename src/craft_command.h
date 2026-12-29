@@ -75,7 +75,8 @@ class craft_command
         /** Executes with saved location, NOT the same as execute( std::nullopt )! */
         void execute( bool only_cache_comps = false );
         // Start an explicitly ordered NPC craft without player prompts.
-        bool execute_automatic( int order_generation );
+        bool execute_automatic( int order_generation, bool personal = false );
+        bool is_personal() const { return personal_only; }
 
         /**
          * Consumes the selected components and returns the resulting in progress craft item.
@@ -113,6 +114,7 @@ class craft_command
 
         recipe_filter_flags flags = recipe_filter_flags::none;
         int automatic_order_generation = 0;
+        bool personal_only = false;
         std::function<bool( const item & )> component_filter() const;
 
         // Location of the workbench to place the item on

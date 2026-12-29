@@ -5,6 +5,7 @@
 #include "game.h"
 #include "skill.h"
 #include "immersion_humanity.h"
+#include "immersion_autonomy.h"
 #include "immersion_ui.h"
 #include "input_context.h"
 #include "item_location.h"
@@ -50,6 +51,27 @@ inline const char *relationship_name( int affinity )
     return _( "Acquaintance" );
 }
 
+inline const char *objective_name( immersion_autonomy::goal current )
+{
+    using immersion_autonomy::goal;
+    switch( current ) {
+        case goal::storage: return _( "Organizing belongings" );
+        case goal::repair: return _( "Repairing equipment" );
+        case goal::meal: return _( "Preparing food" );
+        case goal::water: return _( "Treating water" );
+        case goal::security: return _( "Securing shelter" );
+        case goal::study: return _( "Studying" );
+        case goal::leisure: return _( "Reading for pleasure" );
+        case goal::music: return _( "Listening to music" );
+        case goal::rest: return _( "Resting" );
+        case goal::explore: return _( "Exploring nearby" );
+        case goal::return_home: return _( "Returning to shelter" );
+        case goal::social: return _( "Socializing" );
+        case goal::sleep: return _( "Sleeping" );
+        case goal::none: return _( "No personal objective" );
+    }
+    return "";
+}
 inline constexpr int classic_menu = -2;
 inline constexpr int closed_menu = -1;
 
@@ -74,6 +96,13 @@ class profile_window : public cataimgui::window
             return;
         }
         ImGui::TextWrapped( "%s", who.describe_mission().c_str() );
+        if( who.in_sleep_state() ) {
+            ImGui::TextUnformatted( _( "Sleeping" ) );
+        } else if( immersion_autonomy::current( who ) != immersion_autonomy::goal::none ) {
+            ImGui::TextUnformatted( objective_name( immersion_autonomy::current( who ) ) );
+        } else if( who.maybe_get_value( immersion_autonomy::music_key ) ) {
+            ImGui::TextUnformatted( _( "Listening to music" ) );
+        }
         ImGui::Separator();
         const std::vector<trait_id> traits = who.get_mutations( true, true,
         []( const mutation_branch &m ) { return static_cast<bool>( m.personality_score ); } );
