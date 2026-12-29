@@ -30,10 +30,17 @@ inline bool has_habit( int id, habit h )
 }
 // Directed, bounded records; IDs are native character IDs, never names.
 inline constexpr size_t max_contacts = 24;
+enum class event_kind { chat = 1, treatment, attack, death, shared_food };
+struct memory {
+    event_kind event;
+    int when;
+};
+inline constexpr size_t max_memories = 4;
 struct contact {
     int id = 0;
     int affinity = 0;
     int last = 0;
+    std::vector<memory> memories;
 };
 using ledger = std::vector<contact>;
 inline contact *find( ledger &entries, int id )
@@ -55,18 +62,43 @@ inline contact &touch( ledger &entries, int id, int now, int delta )
             } );
             entries.erase( weakest );
         }
-        entries.push_back( { id, 0, now } );
+        entries.push_back( { id, 0, now, {} } );
         c = &entries.back();
     }
     c->affinity = std::clamp( c->affinity + std::clamp( delta, -100, 100 ), -100, 100 );
     c->last = now;
     return *c;
 }
+// One actual event per call, capped history and per-event cooldown.
+inline bool remember( ledger &entries, int id, int now, event_kind kind, int delta,
+                      int cooldown )
+{
+    if( id <= 0 ) {
+        return false;
+    }
+    if( const contact *c = find( entries, id ) ) {
+        for( const memory &m : c->memories ) {
+            if( m.event == kind && ( static_cast<int64_t>( now ) - m.when < cooldown ) ) {
+                return false;
+            }
+        }
+    }
+    contact &c = touch( entries, id, now, delta );
+    if( c.memories.size() >= max_memories ) {
+        c.memories.erase( c.memories.begin() );
+    }
+    c.memories.push_back( { kind, now } );
+    return true;
+}
 inline std::string encode( const ledger &entries )
 {
     std::ostringstream out;
     for( const contact &c : entries ) {
-        out << c.id << ' ' << c.affinity << ' ' << c.last << '\n';
+        out << c.id << ' ' << c.affinity << ' ' << c.last;
+        for( const memory &m : c.memories ) {
+            out << ' ' << static_cast<int>( m.event ) << ' ' << m.when;
+        }
+        out << '\n';
     }
     return out.str();
 }
@@ -77,8 +109,20 @@ inline ledger decode( const std::string &saved )
         return result;
     }
     std::istringstream in( saved );
-    contact c;
-    while( result.size() < max_contacts && in >> c.id >> c.affinity >> c.last ) {
+    std::string line;
+    while( result.size() < max_contacts && std::getline( in, line ) ) {
+        std::istringstream row( line );
+        contact c;
+        if( !( row >> c.id >> c.affinity >> c.last ) ) {
+            continue;
+        }
+        int kind;
+        int when;
+        while( c.memories.size() < max_memories && row >> kind >> when ) {
+            if( kind >= 1 && kind <= 5 ) {
+                c.memories.push_back( { static_cast<event_kind>( kind ), when } );
+            }
+        }
         if( c.id > 0 && !find( result, c.id ) ) {
             c.affinity = std::clamp( c.affinity, -100, 100 );
             result.push_back( c );
