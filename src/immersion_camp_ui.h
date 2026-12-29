@@ -18,6 +18,7 @@
 #include "game.h"
 #include "faction.h"
 #include "immersion_ui.h"
+#include "immersion_npc_ui.h"
 #include "immersion_camp_schedule.h"
 #include "immersion_camp_orders.h"
 #include "immersion_camp_map.h"
@@ -953,7 +954,11 @@ inline bool show( basecamp &camp )
                 const auto residents = camp.get_npcs_assigned();
                 if( state.resident >= 0 && state.resident < static_cast<int>( residents.size() ) &&
                     residents[state.resident] ) {
-                    residents[state.resident]->disp_info();
+                    const npc_ptr &who = residents[state.resident];
+                    if( immersion_humanity::show_profile( *who, {}, who->is_player_ally() ) ==
+                        immersion_humanity::classic_menu ) {
+                        who->disp_info();
+                    }
                 }
                 break;
             }

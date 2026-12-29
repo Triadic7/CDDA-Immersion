@@ -162,6 +162,7 @@
 #include "move_mode.h"
 #include "mtype.h"
 #include "npc.h"
+#include "immersion_npc_ui.h"
 #include "npctrade.h"
 #include "omdata.h"
 #include "options.h"
@@ -6170,9 +6171,19 @@ bool game::npc_menu( npc &who )
         amenu.addentry( trade, true, 'b', _( "Trade" ) );
     }
 
-    amenu.query();
-
-    const int choice = amenu.ret;
+    int choice = immersion_humanity::classic_menu;
+    if( get_option<bool>( "IMM_INVENTORY_UI" ) ) {
+        const bool trusted = !who.is_hallucination() &&
+                             ( debug_mode || who.is_player_ally() || who.op_of_u.trust >= 5 );
+        choice = immersion_humanity::show_profile( who, amenu.entries, trusted );
+    }
+    if( choice == immersion_humanity::classic_menu ) {
+        amenu.query();
+        choice = amenu.ret;
+    }
+    if( choice == immersion_humanity::closed_menu ) {
+        return true;
+    }
     if( choice == talk ) {
         u.talk_to( get_talker_for( who ) );
     } else if( choice == swap_pos ) {
