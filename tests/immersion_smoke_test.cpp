@@ -14,6 +14,7 @@
 #include "immersion_ui.h"
 #include "immersion_controls.h"
 #include "immersion_living_world.h"
+#include "immersion_humanity_policy.h"
 #include "immersion_survivor_radio.h"
 #include "json.h"
 #include "json_loader.h"
@@ -825,4 +826,36 @@ TEST_CASE( "immersion_living_world_capacity_and_transfer", "[immersion][living_w
     CHECK_FALSE( empty.immersion_local_routines_allowed( unregistered ) );
     CHECK_FALSE( empty.immersion_local_home( unregistered ).has_value() );
     CHECK_FALSE( immersion_camp::can_study_book( unregistered, item( itype_id( "test_rock" ) ) ) );
+}
+
+
+TEST_CASE( "immersion_humanity_stable_habits_and_directed_memories", "[immersion][humanity]" )
+{
+    using namespace immersion_humanity;
+    for( int id = 1; id < 200; ++id ) {
+        CHECK( static_cast<int>( habit_for( id, 0 ) ) < 4 );
+        CHECK( static_cast<int>( habit_for( id, 1 ) ) >= 4 );
+        CHECK( has_habit( id, habit_for( id, 0 ) ) );
+    }
+    ledger one;
+    ledger two;
+    REQUIRE( remember( one, 2, 100, event_kind::chat, 2, 60 ) );
+    CHECK_FALSE( remember( one, 2, 159, event_kind::chat, 2, 60 ) );
+    CHECK( remember( one, 2, 160, event_kind::chat, 2, 60 ) );
+    CHECK( two.empty() );
+    for( int i = 0; i < 8; ++i ) {
+        REQUIRE( remember( one, 2, 200 + i, event_kind::treatment, 70, 0 ) );
+    }
+    CHECK( one.front().affinity == 100 );
+    CHECK( one.front().memories.size() == max_memories );
+    CHECK( remember( one, 2, 300, event_kind::shared_food, 6, 0 ) );
+    for( int i = 3; i < 100; ++i ) {
+        remember( one, i, 500 + i, event_kind::chat, 1, 0 );
+    }
+    CHECK( one.size() == max_contacts );
+    REQUIRE( find( one, 2 ) != nullptr );
+    CHECK( encode( decode( encode( one ) ) ) == encode( one ) );
+    CHECK( decode( "" ).empty() );
+    CHECK( decode( std::string( 8193, 'x' ) ).empty() );
+    CHECK_FALSE( remember( one, -1, 0, event_kind::chat, 1, 0 ) );
 }
