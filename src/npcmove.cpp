@@ -3737,14 +3737,24 @@ bool npc::immersion_local_routine()
     const bool due = calendar::once_every( 1_minutes ) &&
                      living::routine_due( getID().get_value(), minute_of_hour<int>( calendar::turn ) );
     const bool was_returning = maybe_get_value( living::return_key ) != nullptr;
-    const bool returning = ( due || was_returning ) && living::return_for_storage( load, was_returning );
+    const bool organized = immersion_humanity::has_habit( getID().get_value(),
+                           immersion_humanity::habit::organized );
+    const bool returning = ( due || was_returning ) &&
+                           ( living::return_for_storage( load, was_returning ) ||
+                             ( organized && !was_returning && load >= 0.65 ) );
     if( returning ) {
         set_value( living::return_key, 1 );
     } else {
         remove_value( living::return_key );
     }
     const bool retrieving = maybe_get_value( living::retrieve_key ) != nullptr;
-    if( !returning && !due && !retrieving ) {
+    const bool keen_reader = has_trait( trait_id( "LOVES_BOOKS" ) ) ||
+                             immersion_humanity::has_habit( getID().get_value(),
+                                 immersion_humanity::habit::curious );
+    const bool extra_study = keen_reader && calendar::once_every( 1_minutes ) &&
+                             living::routine_due( getID().get_value() + 5,
+                                 minute_of_hour<int>( calendar::turn ) );
+    if( !returning && !due && !retrieving && !extra_study ) {
         return false;
     }
     map &here = get_map();
@@ -3809,7 +3819,8 @@ bool npc::immersion_local_routine()
 
     // A real possessed book is usable even if an appropriate storage tile has
     // not yet been found. Start one chapter, then yield to the native AI.
-    const bool study = ( due || retrieving ) && !returning && pos_abs_omt() == *home &&
+    // Native literacy and book eligibility remain authoritative.
+    const bool study = ( due || retrieving || extra_study ) && !returning && pos_abs_omt() == *home &&
                        !here.is_outside( pos_bub() ) && get_thirst() < 80 && get_hunger() < 100;
     if( study ) {
         set_value( living::study_key, 1 );
