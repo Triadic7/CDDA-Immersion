@@ -179,6 +179,9 @@ class overmapbuffer
         // Immersion: only naturally spawned, independent survivors are enrolled.
         bool register_immersion_scavenger( npc &who );
         bool immersion_controls_npc( const npc &who ) const;
+        // Active-home lookup never generates or loads an overmap.
+        std::optional<tripoint_abs_omt> immersion_local_home( npc &who );
+        bool immersion_local_routines_allowed( const npc &who ) const;
         // Called only by a powered, carried receiver on a scheduled minute.
         void receive_survivor_radio( time_point now, const tripoint_abs_omt &player );
         bool survivor_radio_holding( const npc &who, time_point now ) const;

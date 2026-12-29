@@ -3183,6 +3183,23 @@ struct immersion_context_choice {
     bool use_target = false;
 };
 
+// Native actions that may be queued after a safe walk. No world changes take
+// place until the avatar actually reaches the required tile.
+static bool immersion_visible_corpse( map &here, const tripoint_bub_ms &p, bool reviving )
+{
+    if( !here.inbounds( p ) || !get_avatar().sees( here, p ) ||
+        !here.sees_some_items( p, get_avatar() ) ||
+        here.has_flag( ter_furn_flag::TFLAG_SEALED, p ) ) {
+        return false;
+    }
+    for( const item &it : here.i_at( p ) ) {
+        if( reviving ? it.can_revive() : it.is_corpse() ) {
+            return true;
+        }
+    }
+    return false;
+}
+
 // These labels are independent of key bindings; the command IDs are read from the live context.
 static std::string immersion_group_name( immersion_controls::group group )
 {
@@ -3262,6 +3279,21 @@ static immersion_context_choice immersion_all_actions( input_context &ctxt,
     }
 }
 
+// A distant examination is tied to a visible target, not just an empty
+// coordinate. Cancel if furniture, vehicle or creature changes during approach.
+static std::vector<std::string> immersion_examine_snapshot( map &here, const tripoint_bub_ms &p )
+{
+    const Creature *critter = get_creature_tracker().creature_at( p );
+    const auto vp = here.veh_at( p );
+    std::string subject;
+    if( critter && get_avatar().sees( here, *critter ) ) {
+        const npc *person = dynamic_cast<const npc *>( critter );
+        subject = person ? std::to_string( person->getID().get_value() ) : critter->get_name();
+    }
+    return { "immersion_interact", here.ter( p ).id().str(), here.furn( p ).id().str(),
+             vp ? vp->vehicle().disp_name() : std::string(), subject };
+}
+
 // Produce the world context menu from the visible tile, not a list of fixed terrain IDs.
 // Inquiry uses native checks; mutation or activity creation only occurs in the dispatcher after choice.
 static immersion_context_choice immersion_tile_menu( input_context &ctxt,
@@ -3306,11 +3338,9 @@ static immersion_context_choice immersion_tile_menu( input_context &ctxt,
     }
     const auto lock_change = within_reach ?
                              immersion_doors::available_change( here, you.pos_bub(), p ) : std::nullopt;
-    const bool examinable = lock_change || vp || critter || here.has_flag( ter_furn_flag::TFLAG_CONSOLE, p ) ||
-                            ( here.has_furn( p ) && here.furn( p ).obj().can_examine( p ) ) ||
-                            here.ter( p ).obj().can_examine( p ) ||
-                            here.partial_con_at( p ) != nullptr || here.can_see_trap_at( p, you );
-    if( within_reach && examinable && ( !driving || self ) ) {
+    // E is intentionally available even for empty containers, fire fuel, and
+    // other native examine fallbacks that do not advertise can_examine().
+    if( ( !driving || self ) && p.z() == you.posz() ) {
         const auto native_examine = [&]( iexamine_examine_function fn ) {
             return here.has_furn( p ) ? here.furn( p ).obj().has_examine( fn ) :
                    here.ter( p ).obj().has_examine( fn );
@@ -3336,7 +3366,8 @@ static immersion_context_choice immersion_tile_menu( input_context &ctxt,
         } else if( here.has_flag( ter_furn_flag::TFLAG_CONSOLE, p ) ) {
             interaction = _( "Use terminal…" );
         }
-        add( ACTION_EXAMINE, true, interaction );
+        add( ACTION_EXAMINE, true, within_reach ? interaction :
+             string_format( _( "Approach and %s" ), interaction ) );
         if( lock_change ) {
             add( ACTION_EXAMINE, true, lock_change->locking ? _( "Lock door…" ) : _( "Unlock door…" ) );
         }
@@ -3368,23 +3399,12 @@ static immersion_context_choice immersion_tile_menu( input_context &ctxt,
             add( ACTION_HAUL, false, _( "Haul items" ), self && !here.get_haulable_items( p ).empty(),
                  self ? _( "There are no haulable items here." ) : _( "Stand on this tile first." ) );
         }
-        if( here.sees_some_items( p, you ) ) {
-            // The original butcher UI only works on the player's own tile.
+        if( self && here.sees_some_items( p, you ) && !immersion_visible_corpse( here, p, false ) ) {
             add( ACTION_BUTCHER, false, _( "Butcher / dissect / disassemble" ),
-                 self && can_butcher_at( here, p ),
-                 self ? _( "No suitable tools or items." ) : _( "Stand on this tile first." ) );
+                 can_butcher_at( here, p ), _( "No suitable tools or items." ) );
         }
-        bool reviving_corpse = false;
-        if( here.sees_some_items( p, you ) ) {
-            for( const item &it : here.i_at( p ) ) {
-                if( it.can_revive() ) {
-                    reviving_corpse = true;
-                    break;
-                }
-            }
-        }
-        if( reviving_corpse || here.is_bashable( p ) ) {
-            add( ACTION_SMASH, true, reviving_corpse ? _( "Pulp corpse" ) : _( "Smash" ) );
+        if( !immersion_visible_corpse( here, p, true ) && here.is_bashable( p ) ) {
+            add( ACTION_SMASH, true, _( "Smash" ) );
         }
         if( most && ( here.has_furn( p ) || here.has_flag( ter_furn_flag::TFLAG_LOCKED, p ) ) ) {
             add( ACTION_ITEMACTION, false, _( "Use applicable tool…" ) );
@@ -3399,6 +3419,16 @@ static immersion_context_choice immersion_tile_menu( input_context &ctxt,
         if( here.has_flag( ter_furn_flag::TFLAG_GOES_DOWN, p ) ) {
             add( ACTION_MOVE_DOWN, false, _( "Climb down" ), self && can_move_vertical_at( here, p, -1 ),
                  _( "Stand on the ladder or stairs first." ) );
+        }
+    }
+    if( !driving && p.z() == you.posz() ) {
+        if( immersion_visible_corpse( here, p, false ) ) {
+            add( ACTION_BUTCHER, true, self ? _( "Butcher / dissect…" ) :
+                 _( "Approach and butcher / dissect…" ) );
+        }
+        if( immersion_visible_corpse( here, p, true ) ) {
+            add( ACTION_SMASH, true, within_reach ? _( "Pulp corpse" ) :
+                 _( "Approach and pulp corpse" ) );
         }
     }
     // Ranged and reach attacks still open the native targeting/confirmation UI.
@@ -3476,6 +3506,7 @@ bool game::handle_action()
     input_context ctxt;
     action_id act = ACTION_NULL;
     user_turn current_turn;
+    std::optional<tripoint_bub_ms> mouse_target;
     avatar &player_character = get_avatar();
     if( player_character.activity.id() != activity_id( "ACT_AIM" ) ) {
         player_character.immersion_target_hint.reset();
@@ -3499,9 +3530,35 @@ bool game::handle_action()
             handle_key_blocking_activity();
         }
     } else if( player_character.has_destination_activity() ) {
-        // starts destination activity after the player successfully reached his destination
-        player_character.start_destination_activity();
-        return false;
+        // An ordinary saved destination activity is used as the cancellation
+        // token. Native abort_automove clears it; never run an interaction remotely.
+        const player_activity arrival = player_character.get_destination_activity();
+        if( arrival.id() == activity_id( "ACT_TRAVELLING" ) &&
+            arrival.str_values.size() == 5 && arrival.str_values.front() == "immersion_interact" &&
+            arrival.values.size() == 1 ) {
+            player_character.clear_destination();
+            const tripoint_bub_ms target = here.get_bub( arrival.placement );
+            const action_id queued = static_cast<action_id>( arrival.values.front() );
+            const bool reach = here.inbounds( target ) && target.z() == player_character.posz() &&
+                               square_dist( target.xy(), player_character.pos_bub().xy() ) <= 1;
+            if( immersion_controls::enabled() && reach && !has_vehicle_control( player_character ) &&
+                !player_character.is_dead_state() &&
+                immersion_controls::may_arrive( queued, reach, player_character.sees( here, target ),
+                        target == player_character.pos_bub(),
+                        queued == ACTION_BUTCHER && immersion_visible_corpse( here, target, false ),
+                        queued == ACTION_SMASH && immersion_visible_corpse( here, target, true ),
+                        queued == ACTION_EXAMINE && arrival.str_values == immersion_examine_snapshot( here, target ) ) ) {
+                act = queued;
+                mouse_target = target;
+                ++user_action_counter;
+            } else {
+                add_msg( m_info, _( "The selected interaction is no longer available." ) );
+                return false;
+            }
+        } else {
+            player_character.start_destination_activity();
+            return false;
+        }
     } else if( uistate.open_menu ) {
         // make a copy so that uistate.open_menu can be assigned a new function
         // during the execution of the copied old function
@@ -3528,7 +3585,6 @@ bool game::handle_action()
 
     // If performing an action with right mouse button, co-ordinates
     // of location clicked.
-    std::optional<tripoint_bub_ms> mouse_target;
     bool immersion_move_selected = false;
 
     if( uquit == QUIT_WATCH && action == "QUIT" ) {
@@ -3560,17 +3616,25 @@ bool game::handle_action()
                 if( !player_character.sees( here, *p ) ) {
                     return false;
                 }
-                const bool canceled_preview = !destination_preview.empty();
                 player_character.clear_destination();
                 destination_preview.clear();
-                if( act == ACTION_SEC_SELECT && canceled_preview ) {
-                    return false;
-                }
                 immersion_context_choice choice;
                 if( action == "IMM_MOUSE_EXAMINE" ) {
                     choice = { ACTION_LOOK, true };
                 } else {
+                    immersion_context_target = *p;
+                    if( !veh_ctrl && p->z() == player_character.posz() ) {
+                        const auto route = safe_route_to( player_character, *p, 0,
+                        []( const std::string & ) {} );
+                        if( route ) {
+                            destination_preview = *route;
+                        }
+                    }
+                    invalidate_main_ui_adaptor();
                     choice = immersion_tile_menu( ctxt, *p, veh_ctrl );
+                    immersion_context_target.reset();
+                    destination_preview.clear();
+                    invalidate_main_ui_adaptor();
                 }
                 if( choice.action == ACTION_NULL ) {
                     return false;
@@ -3587,6 +3651,22 @@ bool game::handle_action()
                     immersion_move_selected = true;
                 } else if( choice.use_target ) {
                     mouse_target = p;
+                    const bool butcher_here = act == ACTION_BUTCHER;
+                    const bool approach = butcher_here ? *p != player_character.pos_bub() :
+                                          square_dist( p->xy(), player_character.pos_bub().xy() ) > 1;
+                    if( !veh_ctrl && approach &&
+                        ( butcher_here || act == ACTION_EXAMINE || act == ACTION_SMASH ) ) {
+                        const auto route = safe_route_to( player_character, *p, butcher_here ? 0 : 1,
+                        []( const std::string & msg ) { add_msg( msg ); } );
+                        if( route && !route->empty() ) {
+                            player_activity arrival( activity_id( "ACT_TRAVELLING" ) );
+                            arrival.str_values = immersion_examine_snapshot( here, *p );
+                            arrival.values.push_back( static_cast<int>( act ) );
+                            arrival.placement = here.get_abs( *p );
+                            player_character.set_destination( *route, arrival );
+                        }
+                        return false;
+                    }
                 }
                 // These non-world commands have their own native special handlers.
                 if( act == ACTION_KEYBINDINGS ) {

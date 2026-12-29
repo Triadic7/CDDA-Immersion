@@ -3226,8 +3226,31 @@ void npc::add_new_mission( class mission *miss )
     chatbin.add_new_mission( miss );
 }
 
+void npc::immersion_cancel_study()
+{
+    if( maybe_get_value( "imm_lw_study" ) ) {
+        if( activity.id() == activity_id( "ACT_READ" ) &&
+            activity.str_values == std::vector<std::string>{ "imm_lw_study" } ) {
+            cancel_activity();
+            // Preserve a newer native attitude or mission (e.g. hostility).
+            if( mission == NPC_MISSION_ACTIVITY ) {
+                mission = get_previous_mission();
+            }
+            if( attitude == NPCATT_ACTIVITY ) {
+                attitude = get_previous_attitude();
+            }
+            current_activity_id = activity_id::NULL_ID();
+            backlog.clear();
+        }
+        remove_value( "imm_lw_study" );
+    }
+}
+
 void npc::on_unload()
 {
+    // Native on_load grants activity moves for elapsed time. Autonomous study
+    // is deliberately local-only, so do not let it gain offscreen knowledge.
+    immersion_cancel_study();
 }
 
 // A throtled version of player::update_body since npc's don't need to-the-turn updates.
@@ -3241,6 +3264,8 @@ void npc::npc_update_body()
 
 void npc::on_load( map *here )
 {
+    // Also handles a save made mid-chapter; restart normally when next eligible.
+    immersion_cancel_study();
     const auto advance_effects = [&]( const time_duration & elapsed_dur ) {
         for( auto &elem : *effects ) {
             for( auto &_effect_it : elem.second ) {

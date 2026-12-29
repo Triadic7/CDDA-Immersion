@@ -32,6 +32,16 @@ constexpr bool targeted_action( action_id act )
            act == ACTION_PICKUP || act == ACTION_GRAB || act == ACTION_PEEK;
 }
 
+/// Only these explicitly selected context actions may execute on arrival.
+constexpr bool may_arrive( action_id act, bool reachable, bool visible, bool same_tile,
+                           bool corpse, bool reviving_corpse, bool unchanged )
+{
+    return reachable && visible &&
+           ( ( act == ACTION_EXAMINE && unchanged ) ||
+             ( act == ACTION_BUTCHER && same_tile && corpse ) ||
+             ( act == ACTION_SMASH && reviving_corpse ) );
+}
+
 /// Categorize runtime-registered gameplay commands without duplicating the key table.
 enum class group { movement, view, interact, inventory, combat, craft, info, game, developer };
 constexpr group action_group( action_id act )

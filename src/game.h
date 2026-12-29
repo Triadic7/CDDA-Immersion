@@ -1269,6 +1269,8 @@ class game
 
         // Preview for auto move route
         std::vector<tripoint_bub_ms> destination_preview; // NOLINT(cata-serialize)
+        // Context selection is transient and independent of a committed route.
+        std::optional<tripoint_bub_ms> immersion_context_target; // NOLINT(cata-serialize)
 
         // NOLINTNEXTLINE(cata-serialize)
         std::chrono::time_point<std::chrono::steady_clock> last_mouse_edge_scroll;

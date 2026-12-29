@@ -13,6 +13,7 @@
 #include "game_inventory.h"
 #include "immersion_ui.h"
 #include "immersion_controls.h"
+#include "immersion_living_world.h"
 #include "immersion_survivor_radio.h"
 #include "json.h"
 #include "json_loader.h"
@@ -751,4 +752,77 @@ TEST_CASE( "immersion_release_uses_native_grab_and_haul", "[immersion][smoke][co
     CHECK_FALSE( you.is_hauling() );
     CHECK_FALSE( you.is_autohauling() );
     CHECK_FALSE( immersion_controls::release_active_drag() );
+}
+
+TEST_CASE( "immersion_context_arrival_guards", "[immersion][controls]" )
+{
+    using immersion_controls::may_arrive;
+    CHECK( may_arrive( ACTION_EXAMINE, true, true, false, false, false, true ) );
+    CHECK_FALSE( may_arrive( ACTION_EXAMINE, true, true, false, false, false, false ) );
+    CHECK_FALSE( may_arrive( ACTION_EXAMINE, false, true, false, false, false, true ) );
+    CHECK_FALSE( may_arrive( ACTION_EXAMINE, true, false, false, false, false, true ) );
+    CHECK( may_arrive( ACTION_BUTCHER, true, true, true, true, false, false ) );
+    CHECK_FALSE( may_arrive( ACTION_BUTCHER, true, true, false, true, false, false ) );
+    CHECK_FALSE( may_arrive( ACTION_BUTCHER, true, true, true, false, false, false ) );
+    CHECK( may_arrive( ACTION_SMASH, true, true, false, true, true, false ) );
+    CHECK_FALSE( may_arrive( ACTION_SMASH, true, true, false, true, false, true ) );
+    CHECK_FALSE( may_arrive( ACTION_FIRE, true, true, true, true, true, true ) );
+}
+
+TEST_CASE( "immersion_context_native_destination_cancel", "[immersion][controls]" )
+{
+    avatar &u = get_avatar();
+    const tripoint_bub_ms target = u.pos_bub() + tripoint_rel_ms( 1, 0, 0 );
+    player_activity arrival( activity_id( "ACT_TRAVELLING" ) );
+    arrival.str_values = { "immersion_interact", "terrain", "furniture", "", "" };
+    arrival.values = { static_cast<int>( ACTION_BUTCHER ) };
+    arrival.placement = get_map().get_abs( target );
+    u.set_destination( { target }, arrival );
+    REQUIRE( u.has_destination() );
+    CHECK( u.get_destination_activity().placement == arrival.placement );
+    u.abort_automove();
+    CHECK_FALSE( u.has_destination() );
+    CHECK_FALSE( u.has_destination_activity() );
+    CHECK( u.get_destination_activity().is_null() );
+}
+
+TEST_CASE( "immersion_living_world_capacity_and_transfer", "[immersion][living_world]" )
+{
+    using namespace immersion_living_world;
+    CHECK( pressure( 10, 100, 90, 100 ) == 0.9 );
+    CHECK( pressure( 80, 100, 10, 100 ) == 0.8 );
+    CHECK( pressure( 0, 0, 0, 0 ) == 0.0 );
+    CHECK( pressure( 1, 0, 0, 0 ) == 1.0 );
+    CHECK_FALSE( prioritize_supplies( 0.49 ) );
+    CHECK( prioritize_supplies( 0.50 ) );
+    CHECK_FALSE( return_for_storage( 0.74, false ) );
+    CHECK( return_for_storage( 0.75, false ) );
+    CHECK( return_for_storage( 0.55, true ) );
+    CHECK_FALSE( return_for_storage( 0.54, true ) );
+    CHECK_FALSE( suspend_scavenging( 0.89 ) );
+    CHECK( suspend_scavenging( 0.9 ) );
+    int source = 7;
+    int destination = 0;
+    CHECK_FALSE( transfer_after_insert( []() { return false; }, [&]() { source = 0; } ) );
+    CHECK( source == 7 );
+    CHECK( destination == 0 );
+    CHECK( transfer_after_insert( [&]() { destination = source; return true; },
+                                   [&]() { source = 0; } ) );
+    CHECK( source + destination == 7 );
+    CHECK( source == 0 );
+    CHECK( marked_study( { study_key } ) );
+    CHECK_FALSE( marked_study( {} ) );
+    CHECK_FALSE( marked_study( { "other" } ) );
+    for( int id = 0; id < 20; ++id ) {
+        int checks = 0;
+        for( int minute = 0; minute < 60; ++minute ) {
+            checks += routine_due( id, minute );
+        }
+        CHECK( checks == 6 );
+    }
+    npc unregistered;
+    overmapbuffer empty;
+    CHECK_FALSE( empty.immersion_local_routines_allowed( unregistered ) );
+    CHECK_FALSE( empty.immersion_local_home( unregistered ).has_value() );
+    CHECK_FALSE( immersion_camp::can_study_book( unregistered, item( itype_id( "test_rock" ) ) ) );
 }

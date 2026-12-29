@@ -1211,6 +1211,10 @@ class npc : public Character
         bool would_take_that( const item &it, const tripoint_bub_ms &p );
         // Look around and pick an item
         void find_item();
+        // Optional active-only stockpile errands and timed study.
+        bool immersion_local_routine();
+        double immersion_load_pressure() const;
+        void immersion_cancel_study();
         // Move to, or grab, our targeted item
         void pick_up_item();
         /** Picks up items and returns a list of them. */

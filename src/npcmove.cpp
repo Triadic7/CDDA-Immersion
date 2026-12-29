@@ -77,6 +77,7 @@
 #include "npc.h"
 #include "immersion_camp_schedule.h"
 #include "immersion_camp_orders.h"
+#include "immersion_living_world.h"
 #include "npc_attack.h"
 #include "npc_opinion.h"
 #include "npctalk.h"
@@ -249,9 +250,17 @@ const std::vector<bionic_id> weapon_cbms = { {
 
 const int avoidance_vehicles_radius = 5;
 
+bool immersion_supply( const item &it )
+{
+    return it.is_food() || it.is_medication() || it.is_ammo() || it.is_magazine() ||
+           it.is_tool() || it.is_book() || it.is_gun() || it.is_armor();
+}
+
 bool good_for_pickup( const item &it, npc &who, const tripoint_bub_ms &there )
 {
-    return who.can_take_that( it ) &&
+    return ( !get_option<bool>( "IMM_LIVING_WORLD" ) ||
+             !it.has_var( immersion_living_world::stockpile_key ) ) &&
+           who.can_take_that( it ) &&
            who.wants_take_that( it ) &&
            who.would_take_that( it, there );
 }
@@ -1498,6 +1507,17 @@ void npc::move()
         action = npc_follow_player;
     }
 
+    if( maybe_get_value( immersion_living_world::study_key ) ) {
+        if( activity.id() != activity_id( "ACT_READ" ) ||
+            !immersion_living_world::marked_study( activity.str_values ) ) {
+            remove_value( immersion_living_world::study_key );
+        } else if( action != npc_undecided || !is_safe() || in_sleep_state() ||
+                   get_thirst() >= 80 || get_hunger() >= 100 ||
+                   get_sleepiness() >= static_cast<int>( sleepiness_levels::TIRED ) ||
+                   !overmap_buffer.immersion_local_routines_allowed( *this ) ) {
+            immersion_cancel_study();
+        }
+    }
     if( action == npc_undecided && attitude == NPCATT_ACTIVITY && !has_flag( json_flag_CANNOT_MOVE ) ) {
         if( has_stashed_activity() ) {
             if( !check_outbounds_activity( get_stashed_activity(), true ) ) {
@@ -1553,6 +1573,10 @@ void npc::move()
                 action = npc_worker_downtime;
                 goal = pos_abs_omt();
             }
+        }
+        if( action == npc_undecided && !assigned_camp && !activity &&
+            immersion_local_routine() ) {
+            return;
         }
         if( is_stationary( true ) && !assigned_camp && !has_flag( json_flag_CANNOT_MOVE ) ) {
             // if we're in a vehicle, stay in the vehicle
@@ -3554,6 +3578,266 @@ void npc::see_item_say_smth( const itype_id &object, const std::string &smth )
     }
 }
 
+// Only active, enrolled independent survivors enter this routine. Native
+// emergency, combat, sleep, follower and assigned activity logic runs first.
+double npc::immersion_load_pressure() const
+{
+    return immersion_living_world::pressure( units::to_gram( weight_carried() ),
+            units::to_gram( weight_capacity() ), units::to_milliliter( volume_carried() ),
+            units::to_milliliter( volume_capacity() ) );
+}
+
+bool npc::immersion_local_routine()
+{
+    namespace living = immersion_living_world;
+    if( !overmap_buffer.immersion_local_routines_allowed( *this ) || !is_safe() ||
+        in_sleep_state() || in_vehicle || has_flag( json_flag_CANNOT_MOVE ) ||
+        get_sleepiness() >= static_cast<int>( sleepiness_levels::TIRED ) ) {
+        return false;
+    }
+    const double load = immersion_load_pressure();
+    const bool due = calendar::once_every( 1_minutes ) &&
+                     living::routine_due( getID().get_value(), minute_of_hour<int>( calendar::turn ) );
+    const bool was_returning = maybe_get_value( living::return_key ) != nullptr;
+    const bool returning = ( due || was_returning ) && living::return_for_storage( load, was_returning );
+    if( returning ) {
+        set_value( living::return_key, 1 );
+    } else {
+        remove_value( living::return_key );
+    }
+    const bool retrieving = maybe_get_value( living::retrieve_key ) != nullptr;
+    if( !returning && !due && !retrieving ) {
+        return false;
+    }
+    map &here = get_map();
+    const auto home = overmap_buffer.immersion_local_home( *this );
+    if( !home ) {
+        remove_value( living::retrieve_key );
+        return false; // no extra map loading, no imaginary storage
+    }
+    const std::string owner = std::to_string( getID().get_value() );
+    const auto ours = [&]( const item &it ) {
+        return it.get_owner() == get_fac_id() && it.get_var( living::stockpile_key ) == owner;
+    };
+    const auto valid = [&]( const tripoint_bub_ms &p ) {
+        if( !here.inbounds( p ) || p.z() != posz() ||
+            project_to<coords::omt>( here.get_abs( p ) ) != *home ||
+            here.is_outside( p ) || !here.has_floor( p ) || !here.can_put_items( p ) ||
+            here.veh_at( p ) || here.has_flag( ter_furn_flag::TFLAG_SEALED, p ) ||
+            here.has_flag( ter_furn_flag::TFLAG_DESTROY_ITEM, p ) ||
+            here.has_flag( ter_furn_flag::TFLAG_SWIMMABLE, p ) ||
+            here.can_see_trap_at( p, *this ) || sees_dangerous_field( p ) ||
+            g->check_zone( zone_type_NO_NPC_PICKUP, p ) ) {
+            return false;
+        }
+        // Never claim a player's or another survivor's container/loose goods.
+        for( const item &it : here.i_at( p ) ) {
+            if( !ours( it ) ) {
+                return false;
+            }
+        }
+        return true;
+    };
+
+    std::optional<tripoint_bub_ms> stock;
+    if( const diag_value *saved = maybe_get_value( living::stockpile_key ) ) {
+        if( saved->is_tripoint() && here.inbounds( saved->tripoint() ) ) {
+            const tripoint_bub_ms p = here.get_bub( saved->tripoint() );
+            if( valid( p ) && ( !returning || here.free_volume( p ) > 0_ml ) ) {
+                stock = p;
+            }
+        }
+    }
+    // Consider at most a radius-four local search, prefer real furniture.
+    // Do not search an entire OMT or generate a dwelling on behalf of an NPC.
+    if( !stock && due && pos_abs_omt() == *home ) {
+        for( const tripoint_bub_ms &p : closest_points_first( pos_bub(), 4 ) ) {
+            if( !valid( p ) || !sees( here, p ) || here.free_volume( p ) <= 0_ml ) {
+                continue;
+            }
+            if( here.has_furn( p ) &&
+                here.has_flag( ter_furn_flag::TFLAG_CONTAINER, p ) ) {
+                stock = p;
+                break;
+            }
+            if( !stock && here.passable( p ) && !here.has_furn( p ) ) {
+                stock = p;
+            }
+        }
+        if( stock ) {
+            set_value( living::stockpile_key, here.get_abs( *stock ) );
+        }
+    }
+
+    // A real possessed book is usable even if an appropriate storage tile has
+    // not yet been found. Start one chapter, then yield to the native AI.
+    const bool study = ( due || retrieving ) && !returning && pos_abs_omt() == *home &&
+                       !here.is_outside( pos_bub() ) && get_thirst() < 80 && get_hunger() < 100;
+    if( study ) {
+        set_value( living::study_key, 1 );
+        if( immersion_camp::start_owned_book_study( *this ) ) {
+            activity.str_values = { living::study_key };
+            remove_value( living::retrieve_key );
+            add_msg_if_player_sees( pos_bub(), _( "%s starts reading." ), disp_name() );
+            mod_moves( -1 );
+            return true;
+        }
+        remove_value( living::study_key );
+    }
+    if( !stock ) {
+        remove_value( living::retrieve_key );
+        if( pos_abs_omt() == *home ) {
+            remove_value( living::return_key );
+        }
+        return false;
+    }
+
+    // Stockpile retrieval is driven by real needs, never by the generic loot
+    // value heuristic. Readable books count only during a safe study interval.
+    const auto wants_supply = [&]( const item &it ) {
+        const item_location weapon = get_wielded_item();
+        return ( it.is_food() && ( get_hunger() >= 100 || get_thirst() >= 80 ) &&
+                 will_eat( it ).success() ) ||
+               ( it.is_medication() && hp_percentage() < 75 ) ||
+               ( it.is_ammo() && weapon && weapon->is_gun() &&
+                 weapon->ammo_types().count( it.ammo_type() ) && weapon->ammo_remaining() == 0 ) ||
+               ( study && immersion_camp::can_study_book( *this, it ) );
+    };
+    item *needed = nullptr;
+    if( ( due || retrieving ) && !returning ) {
+        for( item &it : here.i_at( *stock ) ) {
+            if( ours( it ) && wants_supply( it ) && can_take_that( it ) ) {
+                needed = &it;
+                break;
+            }
+        }
+    }
+    if( needed ) {
+        set_value( living::retrieve_key, 1 );
+    } else {
+        remove_value( living::retrieve_key );
+    }
+    if( !returning && !needed ) {
+        return false;
+    }
+
+    if( square_dist( *stock, pos_bub() ) > 1 ) {
+        // Only route to nearby, already loaded ground. No long-distance/native
+        // overmap destination search is triggered by this feature.
+        if( rl_dist( *stock, pos_bub() ) > SEEX * 2 ) {
+            remove_value( living::retrieve_key );
+            return false;
+        }
+        const std::optional<tripoint_bub_ms> dest = nearest_passable( *stock, pos_bub() );
+        if( !dest ) {
+            remove_value( living::retrieve_key );
+            remove_value( living::return_key );
+            return false;
+        }
+        update_path( *dest, true );
+        if( !path.empty() ) {
+            fetching_item = false;
+            wanted_item = {};
+            move_to_next();
+            return true;
+        }
+        remove_value( living::retrieve_key );
+        remove_value( living::return_key );
+        return false;
+    }
+    if( !sees( here, *stock ) || ( *stock != pos_bub() && !here.accessible_items( *stock ) ) ) {
+        remove_value( living::retrieve_key );
+        remove_value( living::return_key );
+        return false;
+    }
+
+    if( needed ) {
+        // Native insertion with no wield/drop fallback, then remove the actual
+        // original only on success. Preserve charges and all item metadata.
+        item cargo = *needed;
+        cargo.erase_var( living::stockpile_key );
+        const int cost = item_handling_cost( cargo );
+        if( living::transfer_after_insert( [&]() {
+        return static_cast<bool>( i_add( std::move( cargo ), false, nullptr, nullptr, false, false ) );
+        }, [&]() {
+            here.i_rem( *stock, needed );
+        } ) ) {
+            // Keep a requested book-study intent for the next idle decision.
+            if( !study ) {
+                remove_value( living::retrieve_key );
+            }
+            mod_moves( -std::max( 1, cost ) );
+            has_new_items = true;
+            fetching_item = false;
+            wanted_item = {};
+            return true;
+        }
+        remove_value( living::retrieve_key );
+        return false;
+    }
+
+    // Only loose leaves in carried pockets. Never remove worn/wielded items,
+    // working weapons/tools, containers with contents, essential supplies,
+    // stolen goods, active items or quest items.
+    const auto inventory = all_items_loc();
+    int food_stacks = 0;
+    int med_stacks = 0;
+    for( const item_location &loc : inventory ) {
+        if( loc && !loc->is_null() ) {
+            food_stacks += loc->is_food() ? 1 : 0;
+            med_stacks += loc->is_medication() ? 1 : 0;
+        }
+    }
+    for( item_location loc : inventory ) {
+        if( !loc || loc->is_null() || is_worn( *loc ) || is_wielding( *loc ) ||
+            loc->active || loc->is_favorite || loc->mission_id >= 0 || loc->type->drop_action ||
+            loc->has_flag( flag_id( "MISSION_ITEM" ) ) || !loc->get_old_owner().is_null() ||
+            ( !loc->get_owner().is_null() && loc->get_owner() != get_fac_id() ) ||
+            loc->is_ammo() || loc->is_magazine() || loc->is_armor() || loc->is_gun() ||
+            loc->is_tool() || loc->is_melee() || loc->is_craft() || loc->is_relic() ||
+            loc->is_corpse() || loc->made_of_from_type( phase_id::LIQUID ) ||
+            !loc->all_items_top().empty() || !can_drop( *loc ).success() ||
+            ( loc->is_food() && ( food_stacks <= 2 || get_hunger() >= 100 || get_thirst() >= 80 ) ) ||
+            ( loc->is_medication() && ( med_stacks <= 2 || hp_percentage() < 75 ) ) ||
+            loc->volume() > here.free_volume( *stock ) ) {
+            continue;
+        }
+        // Avoid extracting gun/tool internals, even if represented as a container pocket.
+        bool equipment_internal = false;
+        for( item_location parent = loc; parent.has_parent(); ) {
+            parent = parent.parent_item();
+            if( !parent || parent->is_gun() || parent->is_magazine() || parent->is_tool() ) {
+                equipment_internal = true;
+                break;
+            }
+        }
+        if( equipment_internal ) {
+            continue;
+        }
+        item cargo = *loc;
+        cargo.set_owner( *this );
+        cargo.set_var( living::stockpile_key, owner );
+        const int cost = item_handling_cost( cargo );
+        // Native exact placement, no overflow; failure leaves the original untouched.
+        if( living::transfer_after_insert( [&]() {
+        return static_cast<bool>( here.add_item_or_charges_ret_loc( *stock, std::move( cargo ), false ) );
+        }, [&]() {
+            loc.remove_item();
+        } ) ) {
+            invalidate_inventory_validity_cache();
+            invalidate_weight_carried_cache();
+            invalidate_crafting_inventory();
+            mod_moves( -std::max( 1, cost ) );
+            fetching_item = false;
+            wanted_item = {};
+            return true;
+        }
+    }
+    // Full storage or only essentials: avoid endless retries and leave gear alone.
+    remove_value( living::return_key );
+    return false;
+}
+
 void npc::find_item()
 {
     if( is_hallucination() ) {
@@ -3571,6 +3855,12 @@ void npc::find_item()
 
     fetching_item = false;
     wanted_item = {};
+    const bool independent = overmap_buffer.immersion_local_routines_allowed( *this );
+    const double load = independent ? immersion_load_pressure() : 0.0;
+    if( independent && immersion_living_world::suspend_scavenging( load ) ) {
+        return;
+    }
+    const bool prioritize = independent && immersion_living_world::prioritize_supplies( load );
     int best_value = minimum_item_value();
     // Not perfect, but has to mirror pickup code
     units::volume volume_allowed = volume_capacity() - volume_carried();
@@ -3587,9 +3877,9 @@ void npc::find_item()
     }
 
     const auto consider_item =
-        [&best_value, this]
+        [&best_value, this, prioritize]
     ( const item & it, const tripoint_bub_ms & p ) {
-        if( ::good_for_pickup( it, *this, p ) ) {
+        if( ( !prioritize || immersion_supply( it ) ) && ::good_for_pickup( it, *this, p ) ) {
             wanted_item_pos = p;
             best_value = has_item_whitelist() ? 1000 : value( it );
             return true;
@@ -3748,6 +4038,13 @@ void npc::pick_up_item()
         return;
     }
 
+    if( overmap_buffer.immersion_local_routines_allowed( *this ) &&
+        immersion_living_world::suspend_scavenging( immersion_load_pressure() ) ) {
+        fetching_item = false;
+        wanted_item = {};
+        move_pause();
+        return;
+    }
     // Check: Is the item owned? Has the situation changed since we last moved? Am 'I' now
     // standing in front of the shopkeeper/player that I am about to steal from?
     if( wanted_item ) {
@@ -3836,10 +4133,16 @@ template <typename T>
 std::list<item> npc_pickup_from_stack( npc &who, T &items )
 {
     std::list<item> picked_up;
+    const bool independent = overmap_buffer.immersion_local_routines_allowed( who );
+    const bool prioritize = independent && immersion_living_world::prioritize_supplies(
+                                who.immersion_load_pressure() );
 
     for( auto iter = items.begin(); iter != items.end(); ) {
         const item &it = *iter;
-        if( who.can_take_that( it ) && who.wants_take_that( it ) ) {
+        if( ( !get_option<bool>( "IMM_LIVING_WORLD" ) ||
+              !it.has_var( immersion_living_world::stockpile_key ) ) &&
+            ( !prioritize || immersion_supply( it ) ) &&
+            who.can_take_that( it ) && who.wants_take_that( it ) ) {
             picked_up.push_back( it );
             iter = items.erase( iter );
         } else {

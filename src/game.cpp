@@ -4451,6 +4451,10 @@ void game::draw_ter( const tripoint_bub_ms &center, const bool looking, const bo
                   point( POSX - pos.x(), POSY - pos.y() ), c_white, 'X' );
     }
 
+    if( immersion_context_target && immersion_context_target->z() == pos.z() + u.view_offset.z() ) {
+        draw_cursor_unobscuring( *immersion_context_target );
+    }
+
     if( u.controlling_vehicle && !looking ) {
         draw_veh_dir_indicator( false );
         draw_veh_dir_indicator( true );

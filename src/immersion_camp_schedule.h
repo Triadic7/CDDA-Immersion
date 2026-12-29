@@ -65,23 +65,24 @@ inline bool may_start_local_work( const npc &worker, const time_point &now )
                               work_setting( worker, "imm_camp_shift_end", 17, 23 ),
                               hour_of_day<int>( now ) );
 }
-// Autonomous study deliberately uses books already possessed by the resident.
-inline bool start_idle_study( npc &worker )
+// Shared autonomous study uses real books in the resident's inventory, including pockets.
+inline bool can_study_book( npc &worker, const item &book )
 {
-    const bool hourly = work_setting( worker, "imm_camp_hourly", 0, 1 ) != 0;
-    const int slot = hourly_slot( worker, hour_of_day<int>( calendar::turn ) );
-    if( !( ( hourly && slot == 2 ) || work_setting( worker, "imm_camp_idle_study", 0, 1 ) ) ||
-        worker.has_player_activity() || worker.has_destination() || worker.has_companion_mission() ||
+    return book.is_book() && book.type->book && !book.type->book->skill.is_null() &&
+           worker.get_knowledge_level( book.type->book->skill ) < book.type->book->level &&
+           worker.get_skill_level_object( book.type->book->skill ).can_train() &&
+           worker.check_read_condition( book ) == read_condition_result::SUCCESS;
+}
+
+inline bool start_owned_book_study( npc &worker )
+{
+    if( worker.activity || worker.has_destination() || worker.has_companion_mission() ||
         worker.get_sleepiness() >= static_cast<int>( sleepiness_levels::TIRED ) ||
         worker.get_thirst() >= 80 || worker.get_hunger() >= 100 ) {
         return false;
     }
-    for( item_location book : worker.top_items_loc() ) {
-        if( !book || !book->is_book() || !book->type->book ||
-            book->type->book->skill.is_null() ||
-            worker.get_knowledge_level( book->type->book->skill ) >= book->type->book->level ||
-            !worker.get_skill_level_object( book->type->book->skill ).can_train() ||
-            worker.check_read_condition( *book ) != read_condition_result::SUCCESS ) {
+    for( item_location book : worker.all_items_loc() ) {
+        if( !book || !can_study_book( worker, *book ) ) {
             continue;
         }
         item_location ereader;
@@ -90,6 +91,13 @@ inline bool start_idle_study( npc &worker )
         return true;
     }
     return false;
+}
+inline bool start_idle_study( npc &worker )
+{
+    const bool hourly = work_setting( worker, "imm_camp_hourly", 0, 1 ) != 0;
+    const int slot = hourly_slot( worker, hour_of_day<int>( calendar::turn ) );
+    return ( ( hourly && slot == 2 ) || work_setting( worker, "imm_camp_idle_study", 0, 1 ) ) &&
+           start_owned_book_study( worker );
 }
 } // namespace immersion_camp
 #endif
