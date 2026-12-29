@@ -3021,6 +3021,26 @@ void npc::die( map *here, Creature *nkiller )
         }
     }
     dead = true;
+    // Confirmed, witnessed local death only. Native EoC death prevention already ran.
+    if( get_option<bool>( "IMM_LIVING_WORLD" ) && here == &get_map() &&
+        !quiet_death && !lifespan_end && !is_fake() && !is_hallucination() && g ) {
+        for( npc &witness : g->all_npcs() ) {
+            if( &witness == this || !immersion_humanity::real_active( witness ) ||
+                witness.in_sleep_state() || witness.posz() != posz() ||
+                rl_dist( witness.pos_bub(), pos_bub() ) > 8 || !witness.sees( *here, *this ) ) {
+                continue;
+            }
+            auto entries = immersion_humanity::load( witness );
+            const auto *known = immersion_humanity::find( entries, getID().get_value() );
+            if( known && known->affinity >= 20 &&
+                immersion_humanity::record( witness, *this,
+                    immersion_humanity::event_kind::death, 0, 24 * 60 * 60 ) &&
+                !witness.has_trait( trait_id( "PSYCHOPATH" ) ) ) {
+                witness.add_morale( morale_type( "morale_imm_humanity_grief" ),
+                                    known->affinity >= 50 ? -15 : -8, -20, 1_days, 6_hours );
+            }
+        }
+    }
     Character::die( here, nkiller );
 
     if( !quiet_death ) {
