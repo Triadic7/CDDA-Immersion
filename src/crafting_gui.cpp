@@ -1250,24 +1250,24 @@ static bool selection_ok( const std::vector<const recipe *> &list, const int cur
 }
 
 // The alternate presentation shares the vanilla recipe list, availability and confirmation.
-class immersion_crafting_window : public cataimgui::window
+class immersion_crafting_window : public immersion_studio::window
 {
     std::function<void()> content;
     cataimgui::bounds get_bounds() override {
-        const ImVec2 screen = ImGui::GetMainViewport()->Size;
-        return { screen.x * .05f, screen.y * .07f, screen.x * .90f, screen.y * .86f };
+        return studio_bounds( 90, 86 );
     }
     void draw_controls() override {
         cataimgui::PushMonoFont();
+        studio_font();
         const immersion_ui::accent_scope theme;
-        ImGui::PushStyleColor( ImGuiCol_ChildBg, ImVec4( 0, 0, 0, 1 ) );
+        ImGui::PushStyleColor( ImGuiCol_ChildBg, immersion_studio::color( studio().color( "panel_background" ).value_or( 0 ) ) );
         content();
         ImGui::PopStyleColor();
         ImGui::PopFont();
     }
     public:
         explicit immersion_crafting_window( std::function<void()> draw ) :
-            window( "##ImmersionCrafting", ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoCollapse |
+            immersion_studio::window( "crafting", "##ImmersionCrafting", ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoCollapse |
                     ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoResize ), content( std::move( draw ) ) {
             force_to_back = true;
         }
@@ -1759,16 +1759,24 @@ std::pair<Character *, const recipe *> select_crafter_and_crafting_recipe( int &
             const recipe *rec = selected ? current[line] : nullptr;
             const float height = std::max( 60.f, ImGui::GetContentRegionAvail().y -
                                           ImGui::GetFrameHeightWithSpacing() * 3 );
-            if( ImGui::BeginTable( "crafting_panels", 3, ImGuiTableFlags_Resizable |
+            const auto &layout = *immersion_studio::active_layout;
+            const std::string table_id = layout.order.empty() && layout.weights.empty() ? "crafting_panels" :
+                                         "crafting_panels##studio_" +
+                                         std::to_string( immersion_studio::cached( "crafting" ).generation );
+            if( ImGui::BeginTable( table_id.c_str(), 3, ( layout.weights.empty() ? ImGuiTableFlags_Resizable : 0 ) |
                                   ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_SizingStretchSame,
                                   ImVec2( 0, height ) ) ) {
-                ImGui::TableSetupColumn( _( "Recipes" ) );
-                ImGui::TableSetupColumn( _( "Requirements" ) );
-                ImGui::TableSetupColumn( _( "Recipe result" ) );
+                const char *labels[] = { _( "Recipes" ), _( "Requirements" ), _( "Recipe result" ) };
+                for( int col = 0; col < 3; ++col ) {
+                    const int p = layout.at( col );
+                    ImGui::TableSetupColumn( labels[p], ImGuiTableColumnFlags_WidthStretch,
+                                             layout.weight( p ) );
+                }
                 ImGui::TableHeadersRow();
-                ImGui::TableNextColumn();
+                ImGui::TableNextRow();
+                ImGui::TableSetColumnIndex( layout.column( 0 ) );
                 ImGui::BeginChild( "recipes", ImVec2( 0, height - ImGui::GetFrameHeightWithSpacing() ), true );
-                const float row_height = ImGui::GetFontSize() * 1.8f;
+                const float row_height = immersion_studio::row_height( layout, ImGui::GetFontSize(), 1.8f );
                 const float stride = row_height + ImGui::GetStyle().ItemSpacing.y;
                 if( last_drawn_line != line && line >= 0 ) {
                     const float top = line * stride;
@@ -1840,7 +1848,7 @@ std::pair<Character *, const recipe *> select_crafter_and_crafting_recipe( int &
                 }
                 ImGui::EndChild();
                 rec = selected ? current[line] : nullptr;
-                ImGui::TableNextColumn();
+                ImGui::TableSetColumnIndex( layout.column( 1 ) );
                 ImGui::BeginChild( "requirements", ImVec2( 0, height - ImGui::GetFrameHeightWithSpacing() ), true );
                 if( rec ) {
                     const int fold = std::max( 20, static_cast<int>( ImGui::GetContentRegionAvail().x /
@@ -1878,7 +1886,7 @@ std::pair<Character *, const recipe *> select_crafter_and_crafting_recipe( int &
                     }
                 }
                 ImGui::EndChild();
-                ImGui::TableNextColumn();
+                ImGui::TableSetColumnIndex( layout.column( 2 ) );
                 ImGui::BeginChild( "result", ImVec2( 0, height - ImGui::GetFrameHeightWithSpacing() ), true );
                 if( rec ) {
                     if( rec->is_practice() ) {
@@ -1915,13 +1923,28 @@ std::pair<Character *, const recipe *> select_crafter_and_crafting_recipe( int &
                 ImGui::EndChild();
                 ImGui::EndTable();
             }
-            button( rec && rec->is_nested() ? _( "Expand / collapse" ) : _( "Craft" ), "CONFIRM", selected );
-            ImGui::SameLine(); button( _( "Batch" ), "CYCLE_BATCH", selected );
-            ImGui::SameLine(); button( _( "Favorite" ), "TOGGLE_FAVORITE", selected );
-            ImGui::SameLine(); button( _( "Crafter" ), "CHOOSE_CRAFTER" );
-            ImGui::SameLine(); button( _( "Related" ), "RELATED_RECIPES", selected );
-            ImGui::SameLine(); button( _( "Describe" ), "HELP_RECIPE", selected );
-            ImGui::SameLine(); button( _( "Show / hide" ), "HIDE_SHOW_RECIPE", selected );
+            bool first = true;
+            for( const auto &action : layout.action_order() ) {
+                if( !first ) {
+                    ImGui::SameLine();
+                }
+                first = false;
+                if( action == "CONFIRM" ) {
+                    button( rec && rec->is_nested() ? _( "Expand / collapse" ) : _( "Craft" ), "CONFIRM", selected );
+                } else if( action == "CYCLE_BATCH" ) {
+                    button( _( "Batch" ), "CYCLE_BATCH", selected );
+                } else if( action == "TOGGLE_FAVORITE" ) {
+                    button( _( "Favorite" ), "TOGGLE_FAVORITE", selected );
+                } else if( action == "CHOOSE_CRAFTER" ) {
+                    button( _( "Crafter" ), "CHOOSE_CRAFTER" );
+                } else if( action == "RELATED_RECIPES" ) {
+                    button( _( "Related" ), "RELATED_RECIPES", selected );
+                } else if( action == "HELP_RECIPE" ) {
+                    button( _( "Describe" ), "HELP_RECIPE", selected );
+                } else if( action == "HIDE_SHOW_RECIPE" ) {
+                    button( _( "Show / hide" ), "HIDE_SHOW_RECIPE", selected );
+                }
+            }
             if( highlight_unread_recipes ) {
                 button( _( "Read / unread" ), "TOGGLE_RECIPE_UNREAD", selected );
                 ImGui::SameLine(); button( _( "Unread first" ), "TOGGLE_UNREAD_RECIPES_FIRST" );
@@ -1936,6 +1959,10 @@ std::pair<Character *, const recipe *> select_crafter_and_crafting_recipe( int &
                 ImGui::OpenPopup( "crafting_options" );
             }
             if( ImGui::BeginPopup( "crafting_options" ) ) {
+                const auto &error = immersion_studio::cached( "crafting" ).error;
+                if( !error.empty() ) {
+                    ImGui::TextWrapped( "UI Studio: %s", error.c_str() );
+                }
                 immersion_ui::appearance_controls();
                 ImGui::EndPopup();
             }

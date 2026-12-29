@@ -68,7 +68,7 @@ struct session {
     action next = action::none;
 };
 
-class camp_window : public cataimgui::window
+class camp_window : public immersion_studio::window
 {
     basecamp &camp;
     session &state;
@@ -78,6 +78,9 @@ class camp_window : public cataimgui::window
     std::string catalog_search = "\n";
 
     cataimgui::bounds get_bounds() override {
+        if( studio().numbers.count( "width" ) || studio().numbers.count( "height" ) ) {
+            return studio_bounds( 91, 86 );
+        }
         const ImVec2 screen = ImGui::GetMainViewport()->Size;
         return { screen.x * .045f, screen.y * .06f, screen.x * .91f, screen.y * .86f };
     }
@@ -792,12 +795,14 @@ class camp_window : public cataimgui::window
 
     void draw_controls() override {
         cataimgui::PushMonoFont();
+        studio_font();
         const immersion_ui::accent_scope theme;
         ImGui::TextUnformatted( camp.camp_name().c_str() );
         const char *tabs[] = { _( "Overview" ), _( "Residents" ), _( "Architect" ), _( "Zones" ),
                               _( "Work" ), _( "Schedule" ), _( "Production" ) };
-        for( int i = 0; i < 7; ++i ) {
-            if( i ) {
+        for( int col = 0; col < 7; ++col ) {
+            const int i = studio().at( col );
+            if( col ) {
                 ImGui::SameLine();
             }
             const bool selected = state.tab == i;
@@ -838,7 +843,7 @@ class camp_window : public cataimgui::window
 
     public:
         camp_window( basecamp &c, session &s ) :
-            window( "##ImmersionCamp", ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoMove |
+            immersion_studio::window( "camp", "##ImmersionCamp", ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoMove |
                     ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoCollapse ), camp( c ), state( s ),
             residents( c.get_npcs_assigned() ) {
             force_to_back = true;

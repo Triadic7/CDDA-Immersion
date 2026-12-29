@@ -895,3 +895,26 @@ TEST_CASE( "immersion_autonomy_local_policy", "[immersion][autonomy]" )
     fresh.set_value( goal_key, 999 );
     CHECK( current( fresh ) == goal::none );
 }
+
+// Layout definitions only reorder native slots; malformed edits cannot replace them.
+TEST_CASE( "immersion_ui_studio_layout_schema", "[immersion][ui_studio]" )
+{
+    using namespace immersion_studio;
+    std::string error;
+    for( const auto &menu : menus() ) {
+        layout custom = defaults( menu );
+        custom.order = components( menu );
+        std::reverse( custom.order.begin(), custom.order.end() );
+        custom.numbers["width"] = 90;
+        custom.colors["accent"] = 0x454545;
+        auto parsed = parse( serialize( custom ), error );
+        REQUIRE( parsed );
+        CHECK( parsed->order == custom.order );
+        for( int i = 0; i < static_cast<int>( custom.order.size() ); ++i ) {
+            CHECK( parsed->column( parsed->at( i ) ) == i );
+        }
+    }
+    CHECK_FALSE( parse( R"({"version":1,"menu":"inventory","toolbar":["DROP"]})", error ) );
+    CHECK_FALSE( parse( R"({"version":1,"menu":"inventory","background":"#FFFFFF"})", error ) );
+    CHECK_FALSE( parse( R"({"version":1,"menu":"inventory","action":"DROP"})", error ) );
+}

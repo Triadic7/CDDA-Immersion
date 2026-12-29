@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "menu": "inventory",
+  "width": 96,
+  "height": 90,
+  "accent": "#454545",
+  "panel_background": "#101010",
+  "color_clothing": "#B8C9FF",
+  "color_weapons": "#FFB0AA",
+  "color_tools": "#E8C3A0",
+  "order": ["carried", "worn", "environment"],
+  "panel_weights": [1.1, 0.9, 1.0]
+}

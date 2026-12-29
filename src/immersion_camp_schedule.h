@@ -103,8 +103,9 @@ inline bool start_owned_book_leisure( npc &worker )
             worker.check_read_condition( *book ) != read_condition_result::SUCCESS ) {
             continue;
         }
+        item_location ereader;
         worker.assign_activity( read_activity_actor( worker.time_to_read( *book, worker ),
-                                book, item_location(), false, worker.getID().get_value() ) );
+                                book, ereader, false, worker.getID().get_value() ) );
         return true;
     }
     return false;

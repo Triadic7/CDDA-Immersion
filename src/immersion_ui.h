@@ -15,6 +15,7 @@
 #include "color.h"
 #include "item.h"
 #include "immersion_ui_palette.h"
+#include "immersion_ui_studio_runtime.h"
 #include "item_category.h"
 #include "itype.h"
 #include "options.h"
@@ -25,6 +26,11 @@ namespace immersion_ui
 // Shared accents preserve black backgrounds and native category/status colors.
 inline ImVec4 accent()
 {
+    if( immersion_studio::active_layout ) {
+        if( const auto rgb = immersion_studio::active_layout->color( "accent" ) ) {
+            return immersion_studio::accent( *rgb );
+        }
+    }
     const std::string theme = get_option<std::string>( "IMM_UI_THEME" );
     if( theme == "custom" ) {
         ImVec4 custom( get_option<int>( "IMM_UI_RED" ) / 255.f,
@@ -119,6 +125,16 @@ inline const category_style &style_for( const item &it )
 
 inline ImVec4 category_color( const category_style &style )
 {
+    if( immersion_studio::active_layout ) {
+        for( std::size_t i = 0; i < immersion_studio::categories().size(); ++i ) {
+            if( std::string( style.option ) == category_styles[i].option ) {
+                if( const auto rgb = immersion_studio::active_layout->color(
+                            "color_" + immersion_studio::categories()[i] ) ) {
+                    return immersion_studio::color( *rgb );
+                }
+            }
+        }
+    }
     return parse_rgb( get_option<std::string>( style.option ) ).value_or(
                *parse_rgb( style.rgb ) );
 }
@@ -132,7 +148,8 @@ inline void draw_item_text( const std::string &name, const item &it, nc_color fa
         return;
     }
     const float background = hovered ? luminance( ImGui::GetStyleColorVec4( ImGuiCol_HeaderHovered ) ) :
-                             highlighted ? luminance( ImGui::GetStyleColorVec4( ImGuiCol_Header ) ) : 0.f;
+                             highlighted ? luminance( ImGui::GetStyleColorVec4( ImGuiCol_Header ) ) :
+                             luminance( ImGui::GetStyleColorVec4( ImGuiCol_ChildBg ) );
     ImGui::PushStyleColor( ImGuiCol_Text, readable_color( category_color( style_for( it ) ), background ) );
     cataimgui::draw_colored_text( name );
     ImGui::PopStyleColor();
@@ -141,6 +158,9 @@ inline void draw_item_text( const std::string &name, const item &it, nc_color fa
 // Called only from a collapsed-by-default Options popup in the two menus.
 inline void appearance_controls()
 {
+    if( immersion_studio::active_layout && !immersion_studio::active_layout->colors.empty() ) {
+        ImGui::TextWrapped( "%s", _( "UI Studio color overrides take precedence over these settings." ) );
+    }
     const char *themes[] = { "blue", "charcoal", "forest", "amber", "slate", "purple", "custom" };
     const char *labels[] = { _( "Classic blue" ), _( "Charcoal / gray" ), _( "Forest" ), _( "Amber" ),
                              _( "Slate" ), _( "Purple" ), _( "Custom RGB" ) };

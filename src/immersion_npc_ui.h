@@ -77,7 +77,7 @@ inline constexpr int closed_menu = -1;
 
 // Read-only information; all commands return the already validated native
 // uilist entry identifier. No world actions execute inside drawing code.
-class profile_window : public cataimgui::window
+class profile_window : public immersion_studio::window
 {
     const npc &who;
     const std::vector<uilist_entry> &commands;
@@ -87,8 +87,7 @@ class profile_window : public cataimgui::window
     const bool trusted;
 
     cataimgui::bounds get_bounds() override {
-        const ImVec2 screen = ImGui::GetMainViewport()->Size;
-        return { screen.x * .10f, screen.y * .12f, screen.x * .80f, screen.y * .76f };
+        return studio_bounds( 80, 76 );
     }
     void overview() {
         if( !trusted ) {
@@ -177,6 +176,7 @@ class profile_window : public cataimgui::window
     }
     void draw_controls() override {
         cataimgui::PushMonoFont();
+        studio_font();
         const immersion_ui::accent_scope theme;
         ImGui::TextUnformatted( who.disp_name().c_str() );
         ImGui::SameLine();
@@ -191,8 +191,9 @@ class profile_window : public cataimgui::window
         ImGui::Separator();
         const char *tabs[] = { _( "Overview" ), _( "Skills" ), _( "Social" ), _( "Health" ),
                               _( "Gear" ), _( "Actions" ) };
-        for( int i = 0; i < 6; ++i ) {
-            if( i ) { ImGui::SameLine(); }
+        for( int col = 0; col < 6; ++col ) {
+            const int i = studio().at( col );
+            if( col ) { ImGui::SameLine(); }
             ImGui::BeginDisabled( !trusted && i > 0 && i < 5 );
             if( ImGui::Button( tabs[i] ) ) { tab = i; }
             ImGui::EndDisabled();
@@ -226,7 +227,7 @@ class profile_window : public cataimgui::window
     public:
         profile_window( const npc &n, const std::vector<uilist_entry> &actions,
                         int &selected, int &choice, bool &finished, bool access ) :
-            window( "##ImmersionNPC", ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoMove |
+            immersion_studio::window( "npc", "##ImmersionNPC", ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoMove |
                     ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoCollapse ),
             who( n ), commands( actions ), tab( selected ), result( choice ), done( finished ),
             trusted( access ) {

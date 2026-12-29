@@ -373,7 +373,7 @@ drop_locations immersion_take_all( item_location root )
     return result;
 }
 
-class immersion_inventory_window : public cataimgui::window
+class immersion_inventory_window : public immersion_studio::window
 {
     avatar &u;
     std::shared_ptr<immersion_session> state;
@@ -946,7 +946,7 @@ class immersion_inventory_window : public cataimgui::window
                     ImGui::SameLine();
                 }
                 const ImVec2 start = ImGui::GetCursorScreenPos();
-                const float row_height = ImGui::GetTextLineHeightWithSpacing() * 2.f;
+                const float row_height = immersion_studio::row_height( studio(), ImGui::GetTextLineHeightWithSpacing(), 2.f );
                 const float width = std::max( 1.f, ImGui::GetContentRegionAvail().x );
                 const bool highlighted = ( active == panel && cursor[panel] == i ) || marked.count( i );
                 if( ImGui::Selectable( "##item", highlighted, ImGuiSelectableFlags_AllowDoubleClick,
@@ -968,6 +968,11 @@ class immersion_inventory_window : public cataimgui::window
                             command = panel == 2 ? "TAKE" : "CONFIRM";
                         }
                     }
+                }
+                if( !r.pocket && r.loc && ImGui::IsItemClicked( ImGuiMouseButton_Right ) ) {
+                    select( panel, i );
+                    anchor[panel] = i;
+                    ImGui::OpenPopup( "##row_actions" );
                 }
                 if( scroll_selection && panel == active && cursor[panel] == i ) {
                     ImGui::SetScrollHereY();
@@ -1107,6 +1112,30 @@ class immersion_inventory_window : public cataimgui::window
                         ImGui::SetTooltip( "%s", details.c_str() );
                     }
                 }
+                if( !r.pocket && r.loc && ImGui::BeginPopup( "##row_actions" ) ) {
+                    const bool container = !r.loc->get_all_standard_pockets().empty() || marked.count( i );
+                    const auto action = [&]( const char *label, const char *id, bool enabled = true ) {
+                        if( ImGui::MenuItem( label, nullptr, false, enabled ) ) {
+                            select( panel, i );
+                            command = id;
+                        }
+                    };
+                    if( panel == 2 ) {
+                        action( _( "Take" ), "TAKE" );
+                        action( _( "Take all" ), "ALL_CONTENTS", container );
+                        action( _( "Take contents" ), "CONTENTS", container );
+                        action( _( "Take magazine ammo" ), "MAGAZINES", container );
+                    } else {
+                        action( ctxt.get_button_text( "DROP" ).c_str(), "DROP" );
+                        action( r.loc->is_container() ? _( "Unload all" ) : _( "Unload" ), "UNLOAD",
+                                r.loc->is_container() || r.loc->is_gun() || r.loc->is_magazine() );
+                        action( _( "Unload magazines" ), "BULK_UNLOAD", container || r.loc->is_magazine() );
+                        action( _( "Item actions" ), "CONFIRM" );
+                    }
+                    action( _( "Wield" ), "WIELD" );
+                    action( _( "Wear" ), "WEAR", u.can_wear( *r.loc ).success() );
+                    ImGui::EndPopup();
+                }
                 ImGui::SetCursorScreenPos( end );
                 if( !flat && filter.empty() ) {
                     ImGui::Unindent( std::min( depth, 6 ) * ImGui::GetFontSize() * 0.65f );
@@ -1123,8 +1152,9 @@ class immersion_inventory_window : public cataimgui::window
     {
         // CDDA's configured game monospace font, not ImGui's GUI font.
         cataimgui::PushMonoFont();
+        studio_font();
         const immersion_ui::accent_scope theme;
-        ImGui::PushStyleColor( ImGuiCol_ChildBg, ImVec4( 0, 0, 0, 1 ) );
+        ImGui::PushStyleColor( ImGuiCol_ChildBg, immersion_studio::color( studio().color( "panel_background" ).value_or( 0 ) ) );
         if( !ImGui::IsMouseDown( ImGuiMouseButton_Left ) ) {
             sweep.reset();
         }
@@ -1133,65 +1163,80 @@ class immersion_inventory_window : public cataimgui::window
                                        ( active == 2 ? 1 : 0 ) );
         const float table_height = std::max( 100.f, ImGui::GetContentRegionAvail().y - footer );
         panel_height = std::max( 40.f, table_height - line * 6 );
-        if( ImGui::BeginTable( "ImmersionInventoryPanels", 3, ImGuiTableFlags_Resizable |
+        if( ImGui::BeginTable( studio_table_id( "ImmersionInventoryPanels" ).c_str(), 3, ( studio().weights.empty() ? ImGuiTableFlags_Resizable : 0 ) |
                               ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_SizingStretchSame,
                               ImVec2( 0, table_height ) ) ) {
-            ImGui::TableSetupColumn( string_format( _( "Inventory (%.1f / %.1f %s)" ),
-                                     convert_weight( u.weight_carried() ), convert_weight( u.weight_capacity() ),
-                                     weight_units() ).c_str(), ImGuiTableColumnFlags_WidthStretch,
-                                     uistate.immersion_inventory_panel_widths[0] );
-            ImGui::TableSetupColumn( _( "Worn / wielded" ), ImGuiTableColumnFlags_WidthStretch,
-                                     uistate.immersion_inventory_panel_widths[1] );
-            ImGui::TableSetupColumn( _( "Environment" ), ImGuiTableColumnFlags_WidthStretch,
-                                     uistate.immersion_inventory_panel_widths[2] );
+            const std::array<std::string, 3> labels = {
+                string_format( _( "Inventory (%.1f / %.1f %s)" ), convert_weight( u.weight_carried() ),
+                               convert_weight( u.weight_capacity() ), weight_units() ),
+                _( "Worn / wielded" ), _( "Environment" )
+            };
+            for( int col = 0; col < 3; ++col ) {
+                const int p = studio().at( col );
+                ImGui::TableSetupColumn( labels[p].c_str(), ImGuiTableColumnFlags_WidthStretch,
+                                         studio().weight( p, uistate.immersion_inventory_panel_widths[p] ) );
+            }
             ImGui::TableHeadersRow();
             ImGui::TableNextRow();
             std::array<float, 3> widths{};
             for( int p = 0; p < 3; ++p ) {
-                ImGui::TableSetColumnIndex( p );
+                ImGui::TableSetColumnIndex( studio().column( p ) );
                 widths[p] = std::max( 1.f, ImGui::GetContentRegionAvail().x );
                 draw_panel( p );
             }
             ImGui::EndTable();
             const float total = widths[0] + widths[1] + widths[2];
             for( int p = 0; p < 3; ++p ) {
-                uistate.immersion_inventory_panel_widths[p] = widths[p] / total * 3.f;
+                if( studio().weights.empty() && total > 0 ) {
+                    uistate.immersion_inventory_panel_widths[p] = widths[p] / total * 3.f;
+                }
             }
         }
         state->restore_scroll = false;
         const int i = cursor[active];
         const bool item = i >= 0 && !rows[i].pocket && rows[i].loc;
         if( item ) {
-            if( active == 2 ) {
-                const bool selected = std::any_of( marked.begin(), marked.end(), [&]( int row ) {
-                    return rows[row].panel == 2;
-                } );
-                button( "TAKE", selected ? _( "Take selected" ) : _( "Take" ) );
-                ImGui::SameLine();
-                const bool container = !rows[i].loc->get_all_standard_pockets().empty() ||
-                                       marked.count( i );
-                button( "ALL_CONTENTS", _( "Take all" ), container );
-                ImGui::SameLine();
-                button( "CONTENTS", _( "Take contents" ), container );
-                ImGui::SameLine();
-                button( "MAGAZINES", _( "Take magazine ammo" ), container );
-            } else {
-                button( "DROP", ctxt.get_button_text( "DROP" ) );
-                ImGui::SameLine();
-                button( "UNLOAD", rows[i].loc->is_container() ? _( "Unload all" ) :
-                        ctxt.get_button_text( "UNLOAD" ),
-                        rows[i].loc->is_magazine() || rows[i].loc->is_gun() || rows[i].loc->is_container() );
-                ImGui::SameLine();
-                button( "BULK_UNLOAD", _( "Unload magazines" ),
-                        rows[i].loc->is_magazine() || rows[i].loc->is_container() ||
-                        !rows[i].loc->get_all_standard_pockets().empty() || marked.count( i ) );
+            const bool selected = std::any_of( marked.begin(), marked.end(), [&]( int row ) {
+                return rows[row].panel == 2;
+            } );
+            const bool container = !rows[i].loc->get_all_standard_pockets().empty() || marked.count( i );
+            bool first = true;
+            for( const std::string &action : studio().action_order() ) {
+                const bool ground = action == "TAKE" || action == "ALL_CONTENTS" ||
+                                    action == "CONTENTS" || action == "MAGAZINES";
+                const bool owned = action == "DROP" || action == "UNLOAD" || action == "BULK_UNLOAD";
+                if( ( ground && active != 2 ) || ( owned && active == 2 ) ) {
+                    continue;
+                }
+                if( !first ) {
+                    ImGui::SameLine();
+                }
+                first = false;
+                if( action == "TAKE" ) {
+                    button( "TAKE", selected ? _( "Take selected" ) : _( "Take" ) );
+                } else if( action == "ALL_CONTENTS" ) {
+                    button( "ALL_CONTENTS", _( "Take all" ), container );
+                } else if( action == "CONTENTS" ) {
+                    button( "CONTENTS", _( "Take contents" ), container );
+                } else if( action == "MAGAZINES" ) {
+                    button( "MAGAZINES", _( "Take magazine ammo" ), container );
+                } else if( action == "DROP" ) {
+                    button( "DROP", ctxt.get_button_text( "DROP" ) );
+                } else if( action == "UNLOAD" ) {
+                    button( "UNLOAD", rows[i].loc->is_container() ? _( "Unload all" ) :
+                            ctxt.get_button_text( "UNLOAD" ),
+                            rows[i].loc->is_magazine() || rows[i].loc->is_gun() || rows[i].loc->is_container() );
+                } else if( action == "BULK_UNLOAD" ) {
+                    button( "BULK_UNLOAD", _( "Unload magazines" ),
+                            rows[i].loc->is_magazine() || rows[i].loc->is_container() || container );
+                } else if( action == "WIELD" ) {
+                    button( "WIELD", ctxt.get_button_text( "WIELD" ) );
+                } else if( action == "WEAR" ) {
+                    button( "WEAR", ctxt.get_button_text( "WEAR" ), u.can_wear( *rows[i].loc ).success() );
+                } else if( action == "CONFIRM" ) {
+                    button( "CONFIRM", _( "Item actions" ) );
+                }
             }
-            ImGui::SameLine();
-            button( "WIELD", ctxt.get_button_text( "WIELD" ) );
-            ImGui::SameLine();
-            button( "WEAR", ctxt.get_button_text( "WEAR" ), u.can_wear( *rows[i].loc ).success() );
-            ImGui::SameLine();
-            button( "CONFIRM", _( "Item actions" ) );
             const int max_quantity = rows[i].loc->count_by_charges() ? rows[i].loc->count() :
                                      static_cast<int>( rows[i].stack.size() ) + 1;
             if( max_quantity > 1 && !marked.count( i ) ) {
@@ -1223,6 +1268,7 @@ class immersion_inventory_window : public cataimgui::window
                 mark_resized();
             }
             ImGui::Separator();
+            studio_status();
             immersion_ui::appearance_controls();
             ImGui::EndPopup();
         }
@@ -1249,15 +1295,13 @@ class immersion_inventory_window : public cataimgui::window
 
     cataimgui::bounds get_bounds() override
     {
-        const ImVec2 screen = ImGui::GetMainViewport()->Size;
-        const float width = screen.x * std::clamp( uistate.immersion_inventory_width, 60, 100 ) / 100.f;
-        const float height = screen.y * std::clamp( uistate.immersion_inventory_height, 60, 100 ) / 100.f;
-        return { ( screen.x - width ) / 2.f, ( screen.y - height ) / 2.f, width, height };
+        return studio_bounds( std::clamp( uistate.immersion_inventory_width, 60, 100 ),
+                              std::clamp( uistate.immersion_inventory_height, 60, 100 ) );
     }
 
     public:
         explicit immersion_inventory_window( avatar &who, std::shared_ptr<immersion_session> session ) :
-            window( "##ImmersionInventory", ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoCollapse |
+            immersion_studio::window( "inventory", "##ImmersionInventory", ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoCollapse |
                     ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoResize ),
             u( who ), state( std::move( session ) ), active( state->active ) {
             // Do not raise the root above the ImGui dropdown popups it owns.
@@ -1312,7 +1356,7 @@ class immersion_inventory_window : public cataimgui::window
                 // on a dropdown or button as CDDA's inventory confirmation.
                 if( !clicked && ( ctxt.get_raw_input().type == input_event_t::mouse ||
                                  ImGui::GetIO().WantTextInput ||
-                                 ImGui::IsPopupOpen( "", ImGuiPopupFlags_AnyPopupId | ImGuiPopupFlags_AnyPopupLevel ) ) ) {
+                                 ImGui::IsPopupOpen( static_cast<const char *>( nullptr ), ImGuiPopupFlags_AnyPopupId | ImGuiPopupFlags_AnyPopupLevel ) ) ) {
                     continue;
                 }
                 if( a == "VANILLA" || a == "IMM_VANILLA_MENU" ) {
@@ -1322,9 +1366,9 @@ class immersion_inventory_window : public cataimgui::window
                     break;
                 }
                 if( a == "LEFT" || a == "PREV_TAB" ) {
-                    active = ( active + 2 ) % 3;
+                    active = studio().at( ( studio().column( active ) + 2 ) % 3 );
                 } else if( a == "RIGHT" || a == "NEXT_TAB" ) {
-                    active = ( active + 1 ) % 3;
+                    active = studio().at( ( studio().column( active ) + 1 ) % 3 );
                 } else if( a == "UP" || a == "DOWN" ) {
                     const auto &v = visible[active];
                     auto pos = std::find( v.begin(), v.end(), cursor[active] );
