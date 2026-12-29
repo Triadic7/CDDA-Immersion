@@ -1,4 +1,4 @@
 Windows x64 build request
-Source: 14230437730fce9981639a38aaee16563bd017a6
-Purpose: Humanity 1.0 engine compilation, native regression validation and Windows packaging.
+Source: 6874e62d08ec768264b508cccd9b257f92f021c1
+Purpose: Autonomy 1.0, Shelter Life 1.0, Recreation 1.0 and Local Exploration 1.0 engine compilation, native regression validation and Windows packaging.
 This marker triggers the existing Windows workflow without changing game code or the engine-cache key.
