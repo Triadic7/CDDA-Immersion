@@ -66,10 +66,12 @@ static void preview_window( const layout &value, studio_preview::state &preview,
     ImGui::SetNextWindowSize( ImVec2( r.w, r.h ) );
     ImGui::Begin( "##preview", nullptr, ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoResize |
                   ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoCollapse );
+    if( studio_assets::font ) { ImGui::PushFont( studio_assets::font ); }
     studio_preview::draw( value, preview );
+    if( studio_assets::font ) { ImGui::PopFont(); }
     ImGui::End();
 }
-static void render( const layout &value, const fs::path &file, int w, int h )
+static void render( const layout &value, const fs::path &file, int w, int h, const std::string &tab = "" )
 {
     if( w < 640 || h < 480 || w > 3840 || h > 2160 ) { throw std::runtime_error( "Invalid render size" ); }
     SDL_Surface *surface = SDL_CreateRGBSurfaceWithFormat( 0, w, h, 32, SDL_PIXELFORMAT_ARGB8888 );
@@ -77,10 +79,18 @@ static void render( const layout &value, const fs::path &file, int w, int h )
     SDL_Renderer *renderer = SDL_CreateSoftwareRenderer( surface );
     if( !renderer ) { SDL_FreeSurface( surface ); throw std::runtime_error( SDL_GetError() ); }
     IMGUI_CHECKVERSION(); ImGui::CreateContext(); init_style();
+    studio_assets::init( renderer );
     ImGui::GetIO().DisplaySize = ImVec2( static_cast<float>( w ), static_cast<float>( h ) );
     ImGui::GetIO().DeltaTime = 1.f / 60;
     if( !ImGui_ImplSDLRenderer2_Init( renderer ) ) { throw std::runtime_error( "Cannot initialize renderer" ); }
     studio_preview::state preview;
+    if( !tab.empty() ) {
+        const auto &names = value.menu == "crafting" ? studio_preview::craft_categories : components( value.menu );
+        auto found = std::find( names.begin(), names.end(), tab );
+        if( found == names.end() || value.menu == "inventory" ) { throw std::runtime_error( "Invalid preview tab/category" ); }
+        if( value.menu == "crafting" ) { preview.craft_category = static_cast<int>( found - names.begin() ); }
+        else { preview.tab = static_cast<int>( found - names.begin() ); }
+    }
     for( int frame = 0; frame < 3; ++frame ) {
         ImGui_ImplSDLRenderer2_NewFrame(); ImGui::NewFrame();
         preview_window( value, preview, ImVec2( 0, 0 ), ImGui::GetIO().DisplaySize );
@@ -90,6 +100,7 @@ static void render( const layout &value, const fs::path &file, int w, int h )
         SDL_RenderPresent( renderer );
     }
     const int result = SDL_SaveBMP( surface, file.string().c_str() );
+    studio_assets::shutdown();
     ImGui_ImplSDLRenderer2_Shutdown(); ImGui::DestroyContext();
     SDL_DestroyRenderer( renderer ); SDL_FreeSurface( surface );
     if( result != 0 ) { throw std::runtime_error( SDL_GetError() ); }
@@ -164,6 +175,7 @@ static int gui()
     if( !renderer ) { renderer = SDL_CreateRenderer( window, -1, SDL_RENDERER_SOFTWARE ); }
     if( !renderer ) { throw std::runtime_error( SDL_GetError() ); }
     IMGUI_CHECKVERSION(); ImGui::CreateContext(); init_style();
+    studio_assets::init( renderer );
     ImGui_ImplSDL2_InitForSDLRenderer( window, renderer );
     ImGui_ImplSDLRenderer2_Init( renderer );
     layout value = defaults( "inventory" );
@@ -171,16 +183,22 @@ static int gui()
     int selected = 0;
     char directory[2048] = "config/ui";
     std::string status = "Choose the game's config/ui folder.";
+    const bool assets_present = studio_assets::font && studio_assets::get( "backpack" );
     bool done = false;
+    bool full_preview = false;
     while( !done ) {
         SDL_Event event;
         while( SDL_PollEvent( &event ) ) {
             ImGui_ImplSDL2_ProcessEvent( &event );
             if( event.type == SDL_QUIT ) { done = true; }
+            if( event.type == SDL_KEYDOWN && !event.key.repeat && event.key.keysym.sym == SDLK_F9 ) {
+                full_preview = !full_preview;
+            }
         }
         ImGui_ImplSDLRenderer2_NewFrame(); ImGui_ImplSDL2_NewFrame(); ImGui::NewFrame();
         const ImVec2 screen = ImGui::GetIO().DisplaySize;
-        const float side = 320.f;
+        const float side = full_preview ? 0.f : 320.f;
+        if( !full_preview ) {
         ImGui::SetNextWindowPos( ImVec2( 0, 0 ) ); ImGui::SetNextWindowSize( ImVec2( side, screen.y ) );
         ImGui::Begin( "Layout editor", nullptr, ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoResize |
                       ImGuiWindowFlags_NoCollapse );
@@ -189,6 +207,7 @@ static int gui()
             value = defaults( menus()[selected] ); preview = {};
             status = "Menu selected. Load existing layout or start from defaults.";
         }
+        if( ImGui::Button( "Full window preview (F9)" ) ) { full_preview = true; }
         ImGui::InputText( "Config folder", directory, sizeof( directory ) );
         auto file = fs::u8path( directory ) / ( value.menu + ".json" );
         if( ImGui::Button( "Load" ) ) {
@@ -206,6 +225,8 @@ static int gui()
         ImGui::SameLine();
         if( ImGui::Button( "Reset" ) ) { value = defaults( value.menu ); status = "Defaults staged; apply to save."; }
         ImGui::TextWrapped( "%s", status.c_str() );
+        if( !assets_present ) { ImGui::TextWrapped( "Preview assets missing: extract the entire ZIP." ); }
+        if( !preview.notice.empty() ) { ImGui::TextWrapped( "%s", preview.notice.c_str() ); }
         ImGui::Separator(); ImGui::TextUnformatted( "Check a field to override the game setting." );
         for( const auto &field : numeric_fields() ) {
             if( field.first == "row_scale" && selected > 1 ) { continue; }
@@ -240,10 +261,12 @@ static int gui()
         reorder( "Component order", value.order, components( value.menu ) );
         reorder( "Toolbar order", value.actions, toolbar( value.menu ) );
         ImGui::End();
+        }
         preview_window( value, preview, ImVec2( side, 0 ), ImVec2( screen.x - side, screen.y ) );
         ImGui::Render(); SDL_SetRenderDrawColor( renderer, 22, 22, 22, 255 ); SDL_RenderClear( renderer );
         ImGui_ImplSDLRenderer2_RenderDrawData( ImGui::GetDrawData(), renderer ); SDL_RenderPresent( renderer );
     }
+    studio_assets::shutdown();
     ImGui_ImplSDLRenderer2_Shutdown(); ImGui_ImplSDL2_Shutdown(); ImGui::DestroyContext();
     SDL_DestroyRenderer( renderer ); SDL_DestroyWindow( window ); SDL_Quit();
     return 0;
@@ -261,14 +284,28 @@ int main( int argc, char **argv )
             const auto value = read( fs::u8path( argv[2] ) );
             const auto file = fs::u8path( argv[3] ) / ( value.menu + ".json" );
             save( value, file ); std::cout << file.u8string() << '\n';
-        } else if( command == "render" && ( argc == 4 || argc == 6 ) ) {
+        } else if( command == "render" && ( argc == 4 || argc == 6 || argc == 7 ) ) {
             const auto value = read( fs::u8path( argv[2] ) );
-            render( value, fs::u8path( argv[3] ), argc == 6 ? std::stoi( argv[4] ) : 1600,
-                    argc == 6 ? std::stoi( argv[5] ) : 900 );
+            render( value, fs::u8path( argv[3] ), argc >= 6 ? std::stoi( argv[4] ) : 1600,
+                    argc >= 6 ? std::stoi( argv[5] ) : 900, argc == 7 ? argv[6] : "" );
+        } else if( command == "verify-assets" && argc == 2 ) {
+            SDL_Surface *surface = SDL_CreateRGBSurfaceWithFormat( 0, 64, 64, 32, SDL_PIXELFORMAT_ARGB8888 );
+            if( !surface ) { throw std::runtime_error( SDL_GetError() ); }
+            SDL_Renderer *renderer = SDL_CreateSoftwareRenderer( surface );
+            if( !renderer ) { SDL_FreeSurface( surface ); throw std::runtime_error( SDL_GetError() ); }
+            IMGUI_CHECKVERSION(); ImGui::CreateContext(); studio_assets::init( renderer );
+            bool valid = studio_assets::font != nullptr;
+            studio_preview::state p;
+            for( const auto &item : p.items ) { valid = studio_assets::get( item.id ) != nullptr && valid; }
+            for( const auto &recipe : studio_preview::recipes ) { valid = studio_assets::get( recipe.id ) != nullptr && valid; }
+            studio_assets::shutdown(); ImGui::DestroyContext();
+            SDL_DestroyRenderer( renderer ); SDL_FreeSurface( surface );
+            if( !valid ) { throw std::runtime_error( "Missing or invalid preview assets" ); }
+            std::cout << "Verified bundled font and all fixture textures\n";
         } else if( command == "normalize" && argc == 3 ) {
             std::cout << serialize( read( fs::u8path( argv[2] ) ) );
         } else {
-            std::cerr << "ImmersionUIStudio [validate FILE | export FILE CONFIG_UI_DIR | render FILE OUTPUT.bmp [W H] | normalize FILE]\n";
+            std::cerr << "ImmersionUIStudio [validate FILE | export FILE CONFIG_UI_DIR | render FILE OUTPUT.bmp [W H [TAB]] | normalize FILE | verify-assets]\n";
             return 2;
         }
     } catch( const std::exception &error ) {

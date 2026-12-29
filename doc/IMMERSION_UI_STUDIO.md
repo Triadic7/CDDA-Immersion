@@ -104,3 +104,28 @@ and precise pixel parity require manual validation in the Windows game build.
 
 Build compatibility: corrected the previous MSVC failure in NPC leisure reading
 by supplying an lvalue ereader location to the existing read activity actor.
+
+## Studio 1.1: expanded preview fixtures
+
+The preview uses the game's Terminus font and the actual UltiCa atlas sprites
+for fixture inventory and recipe items, extracted during Studio CI. Extract the
+entire ZIP, including its assets directory. Inventory now follows the native
+three-panel filters, views, expansion and selection controls. Crafting has
+category/subcategory bars, filtered recipe rows, selected-recipe requirements
+and collapsible result sections. NPC and Camp use separate interactive tab
+fixtures, including social trees, resident selection, priorities, schedules,
+production and a schematic construction/zone planner. These are sample
+interaction and presentation states, not actual NPCs, recipes, map terrain or
+engine actions; the game remains the authority for gameplay and data.
+
+Render specific tabs, e.g.:
+
+```powershell
+.\ImmersionUIStudio.exe render examples/camp.json schedule.bmp 1600 900 schedule
+.\ImmersionUIStudio.exe render examples/crafting.json food.bmp 1600 900 Food
+.\ImmersionUIStudio.exe verify-assets
+```
+
+CI verifies that the bundled textures and font load and that every NPC and Camp
+tab and the populated crafting categories render distinct previews. This
+update touches only the standalone editor and its workflow, not the engine.

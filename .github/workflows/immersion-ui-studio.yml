@@ -42,6 +42,15 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Studio configure failed' }
       - name: Build editor
         run: cmake --build studio-build --config Release --parallel 4
+      - name: Extract original UltiCa preview assets
+        shell: pwsh
+        run: |
+          python -m pip install Pillow
+          if ($LASTEXITCODE -ne 0) { throw 'Pillow installation failed' }
+          python tools/ui_studio/extract_assets.py studio-build/Release/assets
+          if ($LASTEXITCODE -ne 0) { throw 'Asset extraction failed' }
+          & studio-build/Release/ImmersionUIStudio.exe verify-assets
+          if ($LASTEXITCODE -ne 0) { throw 'Preview asset load failed' }
       - name: Regression tests and native screenshot rendering
         shell: pwsh
         run: |
@@ -56,11 +65,27 @@ jobs:
             $bmp = Get-Item "studio-build/$menu.bmp"
             if ($bmp.Length -lt 100000) { throw "Invalid preview: $menu" }
           }
+          $tabs = @{
+            npc = @('overview','skills','social','health','gear','actions')
+            camp = @('overview','residents','architect','zones','work','schedule','production')
+            crafting = @('All','Weapons','Food','Armor','Tools','Medical','Electronics','Other','Ammo','Chemicals','Practice')
+          }
+          foreach ($menu in $tabs.Keys) {
+            $hashes = @()
+            foreach ($tab in $tabs[$menu]) {
+              $file = "studio-build/$menu-$tab.bmp"
+              & $exe render "tools/ui_studio/examples/$menu.json" $file 1600 900 $tab
+              if ($LASTEXITCODE -ne 0 -or !(Test-Path $file)) { throw "Failed render: $menu/$tab" }
+              $hashes += (Get-FileHash $file).Hash
+            }
+            if (($hashes | Sort-Object -Unique).Count -ne $tabs[$menu].Count) { throw "Duplicate previews: $menu" }
+          }
       - name: Package portable editor
         shell: pwsh
         run: |
           New-Item -Type Directory -Force package, package/previews | Out-Null
           Copy-Item studio-build/Release/ImmersionUIStudio.exe package/
+          Copy-Item studio-build/Release/assets package/assets -Recurse
           Copy-Item doc/IMMERSION_UI_STUDIO.md package/README.md
           Copy-Item tools/ui_studio/examples package/examples -Recurse
           Remove-Item package/examples/invalid.json
