@@ -11,7 +11,7 @@
 namespace immersion_life
 {
 enum class event_kind : int { visited, scavenged, danger, returned, shared, community, arrived, stored, supplies_shared, vehicle_seen,
-                              request_food, request_medicine, request_tools, request_materials };
+                              request_food, request_medicine, request_tools, request_materials, request_water };
 struct event {
     event_kind kind;
     int when;
@@ -41,7 +41,7 @@ inline std::vector<event> decode( const std::string &s )
     int kind, sent;
     event e{};
     while( out.size() < capacity && in >> kind >> e.when >> e.x >> e.y >> e.z >> sent ) {
-        if( kind < 0 || kind > static_cast<int>( event_kind::request_materials ) ||
+        if( kind < 0 || kind > static_cast<int>( event_kind::request_water ) ||
             e.when < 0 || e.z < -20 || e.z > 20 || ( sent != 0 && sent != 1 ) ) {
             return {};
         }
@@ -97,7 +97,7 @@ inline int next_report( const std::vector<event> &events, int now )
     return best;
 }
 
-enum class need : int { none, food, medicine, tools, materials };
+enum class need : int { none, food, medicine, tools, materials, water };
 enum class profession : int { general, medic, mechanic, electrician, carpenter, scout, farmer, cook, tailor };
 inline profession profession_for( const std::string &id )
 {
@@ -177,9 +177,13 @@ struct reserves {
     int medicine = 0;
     int tools = 0;
     int materials = 0;
+    int water = 0;
 };
-inline need resource_need( const reserves &r, profession role )
+inline need resource_need( const reserves &r, profession role, int hunger = 0, int thirst = 0 )
 {
+    if( thirst >= 80 && r.water == 0 ) { return need::water; }
+    if( hunger >= 100 && r.food < 2 ) { return need::food; }
+    if( r.water == 0 ) { return need::water; }
     if( r.food < 2 ) { return need::food; }
     if( r.medicine < ( role == profession::medic ? 3 : 1 ) ) { return need::medicine; }
     if( r.tools == 0 ) { return need::tools; }
@@ -194,6 +198,7 @@ inline event_kind request_event( need wanted )
         case need::food: return event_kind::request_food;
         case need::medicine: return event_kind::request_medicine;
         case need::tools: return event_kind::request_tools;
+        case need::water: return event_kind::request_water;
         default: return event_kind::request_materials;
     }
 }
@@ -204,6 +209,7 @@ inline bool surplus( const reserves &r, need wanted )
         case need::medicine: return r.medicine > 3;
         case need::tools: return r.tools > 2;
         case need::materials: return r.materials > 3;
+        case need::water: return r.water > 2;
         default: return false;
     }
 }
@@ -214,11 +220,21 @@ inline need supply_need( int food, int medicine, int tools )
 }
 inline bool preferred_site( need wanted, const std::string &id )
 {
-    return ( wanted == need::food && id.compare( 0, 9, "s_grocery" ) == 0 ) ||
+    return ( ( wanted == need::food || wanted == need::water ) &&
+               ( id.compare( 0, 9, "s_grocery" ) == 0 || id.compare( 0, 5, "s_gas" ) == 0 ) ) ||
            ( wanted == need::medicine && id.compare( 0, 7, "s_pharm" ) == 0 ) ||
            ( ( wanted == need::tools || wanted == need::materials ) &&
              ( id.compare( 0, 10, "s_hardware" ) == 0 || id == "ec_scp_abandoned_work_camp" ) ) ||
            ( wanted == need::food && id == "ec_bi_cottage" );
+}
+// Relocate only an unanchored independent actor after a persistent shortage
+// and actual arrival at a plausible resource site, with a day-long cooldown.
+inline bool relocation_allowed( need wanted, int shortage_age, int since_move,
+                                bool has_stockpile, bool preferred, bool safe_site )
+{
+    return ( wanted == need::food || wanted == need::water ) &&
+           shortage_age >= 12 * 60 * 60 && since_move >= 24 * 60 * 60 &&
+           !has_stockpile && preferred && safe_site;
 }
 enum class ambition : int { keeper, scholar, maker, explorer, neighbor, provider };
 inline ambition choose_ambition( bool organized, bool reader, bool hardworking,

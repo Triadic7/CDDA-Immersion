@@ -2015,6 +2015,11 @@ bool read_activity_actor::npc_read( npc &learner )
     }
 
     book->mark_chapter_as_read( learner );
+    if( get_option<bool>( "IMM_NPC_ACTION_LOG" ) && !learner.is_hallucination() &&
+        get_player_character().sees( here, learner ) ) {
+        add_msg( m_info, _( "%1$s finishes reading a chapter of %2$s." ),
+                 learner.disp_name(), book->type_name() );
+    }
 
     if( skill &&
         learner.get_knowledge_level( skill ) < islotbook->level &&

@@ -55,6 +55,17 @@ bool transfer_after_insert( Insert insert, Remove remove )
 inline constexpr const char *stockpile_key = "imm_lw_stockpile";
 inline constexpr const char *return_key = "imm_lw_return";
 inline constexpr const char *study_key = "imm_lw_study";
+// Community tokens are scoped to a validated, actually shared home.
+inline std::string community_stockpile( int x, int y, int z )
+{
+    return "community:" + std::to_string( x ) + ":" + std::to_string( y ) + ":" +
+           std::to_string( z );
+}
+inline bool shared_stock_access( const std::string &tag, const std::string &community )
+{
+    return !community.empty() && tag == community;
+}
+inline constexpr const char *stock_retry_key = "imm_lw_stock_retry";
 inline constexpr const char *retrieve_key = "imm_lw_retrieve";
 
 inline bool marked_study( const std::vector<std::string> &values )

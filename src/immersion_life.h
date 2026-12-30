@@ -7,6 +7,7 @@
 #include "immersion_humanity.h"
 #include "immersion_living_world.h"
 #include "item_location.h"
+#include "itype.h"
 
 namespace immersion_life
 {
@@ -18,6 +19,8 @@ inline constexpr const char *danger_time_key = "imm_life_danger_time";
 inline constexpr const char *community_key = "imm_life_community";
 inline constexpr const char *need_key = "imm_life_need";
 inline constexpr const char *request_key = "imm_life_request_time";
+inline constexpr const char *shortage_since_key = "imm_life_shortage_since";
+inline constexpr const char *relocation_key = "imm_life_relocated";
 inline constexpr const char *vehicle_key = "imm_life_vehicle_seen";
 inline profession role( const npc &who )
 {
@@ -68,9 +71,47 @@ inline void record( npc &who, event_kind kind, const tripoint_abs_omt &where )
         who.set_value( events_key, encode( events ) );
     }
 }
+inline bool drink_candidate( const item &it )
+{
+    // Do not count untreated/salt water as a potable reserve. Native will_eat
+    // remains authoritative for actual consumption and pickup.
+    return it.is_food() && !it.is_medication() && it.get_comestible() &&
+           it.get_comestible()->quench > 0 && it.typeId() != itype_id( "water" ) &&
+           it.typeId() != itype_id( "water_salt" ) && it.typeId() != itype_id( "water_pool" );
+}
+inline bool packaged_drink( const item &it )
+{
+    if( !it.is_watertight_container() ) {
+        return false;
+    }
+    const auto contents = it.all_items_top();
+    return contents.size() == 1 && contents.front() &&
+           drink_candidate( *contents.front() ) && contents.front()->mission_id < 0 &&
+           contents.front()->get_owner().is_null() && contents.front()->get_old_owner().is_null();
+}
+// A whole bottle may be transferred without touching its liquid separately.
+// Never transfer mixed, protected, stolen, active or nested cargo.
+inline bool transferable_drink( const item &bottle, const faction_id &owner )
+{
+    if( !bottle.is_watertight_container() ) {
+        return false;
+    }
+    const auto contents = bottle.all_items_top();
+    if( contents.size() != 1 || !contents.front() ) {
+        return false;
+    }
+    const item &drink = *contents.front();
+    return drink_candidate( drink ) && drink.all_items_top().empty() &&
+           !drink.active && !drink.is_favorite && drink.mission_id < 0 &&
+           !drink.type->drop_action && !drink.has_flag( flag_id( "MISSION_ITEM" ) ) &&
+           drink.get_old_owner().is_null() &&
+           ( drink.get_owner().is_null() || drink.get_owner() == owner );
+}
 inline bool matches( need wanted, const item &it )
 {
-    return ( wanted == need::food && it.is_food() && !it.is_medication() ) ||
+    return ( wanted == need::food && it.is_food() && !it.is_medication() &&
+             !it.made_of_from_type( phase_id::LIQUID ) ) ||
+           ( wanted == need::water && ( drink_candidate( it ) || packaged_drink( it ) ) ) ||
            ( wanted == need::medicine && it.is_medication() ) ||
            ( wanted == need::tools && it.is_tool() ) ||
            ( wanted == need::materials && material( it.typeId().str() ) );
@@ -81,7 +122,10 @@ inline bool wanted_resource( const npc &who, const item &it )
     return matches( wanted, it ) && !prototype( it.typeId().str() ) &&
            !it.active && it.mission_id < 0 && it.get_owner().is_null() &&
            it.get_old_owner().is_null() && !it.has_flag( flag_id( "MISSION_ITEM" ) ) &&
-           ( wanted != need::food || who.will_eat( it ).success() );
+           ( wanted != need::food || who.will_eat( it ).success() ) &&
+           ( wanted != need::water ||
+             ( drink_candidate( it ) && who.will_eat( it ).success() ) ||
+             ( packaged_drink( it ) && who.will_eat( *it.all_items_top().front() ).success() ) );
 }
 inline reserves carried( npc &who )
 {
@@ -94,6 +138,9 @@ inline reserves carried( npc &who )
         }
         r.food += matches( need::food, *loc ) &&
                   ( !who.is_active() || who.will_eat( *loc ).success() ) ? 1 : 0;
+        // Nested liquids appear separately in all_items_loc; do not double-count bottles.
+        r.water += drink_candidate( *loc ) &&
+                   ( !who.is_active() || who.will_eat( *loc ).success() ) ? 1 : 0;
         r.medicine += matches( need::medicine, *loc ) ? 1 : 0;
         r.tools += matches( need::tools, *loc ) ? 1 : 0;
         r.materials += matches( need::materials, *loc ) ? 1 : 0;
@@ -102,7 +149,11 @@ inline reserves carried( npc &who )
 }
 inline need shortages( npc &who )
 {
-    const need wanted = resource_need( carried( who ), role( who ) );
+    const need wanted = resource_need( carried( who ), role( who ), who.get_hunger(), who.get_thirst() );
+    if( immersion_autonomy::number( who, need_key, -1 ) != static_cast<int>( wanted ) ||
+        !who.maybe_get_value( shortage_since_key ) ) {
+        who.set_value( shortage_since_key, immersion_autonomy::now() );
+    }
     who.set_value( need_key, static_cast<int>( wanted ) );
     return wanted;
 }

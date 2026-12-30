@@ -60,10 +60,11 @@ inline bool owned_leaf( const Character &who, const item &it )
            !it.is_favorite && !it.active && it.mission_id < 0 &&
            !it.has_flag( flag_id( "MISSION_ITEM" ) ) && it.all_items_top().empty();
 }
-inline bool safe_identity( const npc &who )
+inline bool safe_identity( const npc &who, bool hostile_travel = false )
 {
     return who.is_active() && who.getID().is_valid() && !who.is_dead() &&
-           !who.is_hallucination() && !who.is_fake() && !who.is_enemy() &&
+           !who.is_hallucination() && !who.is_fake() &&
+           ( !who.is_enemy() || ( hostile_travel && who.get_attitude() == NPCATT_KILL ) ) &&
            !who.has_companion_mission() && !who.is_shopkeeper() &&
            !who.is_guarding() && !who.is_mounted() && !who.in_vehicle;
 }

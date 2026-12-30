@@ -64,6 +64,31 @@ inline bool travel_goal( goal task )
 {
     return task == goal::explore || task == goal::return_home;
 }
+// Native needs, danger and assigned work always precede discretionary objectives.
+inline bool survival_task( goal task )
+{
+    return task == goal::water || task == goal::meal || task == goal::storage ||
+           travel_goal( task );
+}
+inline bool personal_task_allowed( goal task, bool urgent, bool hostile )
+{
+    // Safe hostile actors may do immediate inventory storage without changing
+    // their combat attitude. Native activity missions remain excluded.
+    return ( !urgent || survival_task( task ) ) &&
+           ( !hostile || travel_goal( task ) || task == goal::storage );
+}
+inline bool excursion_allowed( bool in_home, bool anchored, int distance, int hour )
+{
+    return in_home || ( anchored && distance <= 8 && hour >= 6 && hour < 21 );
+}
+inline bool social_due( int now, int self_last, int other_last, int period )
+{
+    return now - self_last >= period && now - other_last >= 30 * 60;
+}
+inline bool independent_attitude( bool enemy, bool attacking )
+{
+    return !enemy || attacking; // fleeing is never eligible
+}
 inline constexpr const char *idle_reason_key = "imm_auto_idle_reason";
 enum class idle_reason : int { none, disabled, unsafe, ineligible, order, needs, cooldown, no_task };
 inline bool local_eligible( bool eligible_identity, bool known, bool local_opt_in,

@@ -2049,7 +2049,8 @@ bool immersion_independent( const npc &who, bool local = false )
 {
     return who.get_fac_id().str().compare( 0, 5, "solo_" ) == 0 &&
            ( local || !who.get_known_to_u() ) && who.get_unique_id().empty() &&
-           !who.is_player_ally() && !who.is_following() && !who.is_enemy() &&
+           !who.is_player_ally() && !who.is_following() &&
+           immersion_autonomy::independent_attitude( who.is_enemy(), who.get_attitude() == NPCATT_KILL ) &&
            !who.is_shopkeeper() && !who.has_companion_mission() &&
            !who.assigned_camp && who.chatbin.missions_assigned.empty() &&
            !who.marked_for_death && !who.is_dead_state() && !who.is_hallucination() &&
@@ -2070,7 +2071,9 @@ bool immersion_common_loot( const item &it )
            it.get_old_owner().is_null() && !it.has_flag( flag_id( "MISSION_ITEM" ) ) &&
            ( !it.count_by_charges() || ( it.charges > 0 && it.charges <= 4 ) ) &&
            ( id == "can_beans" || id == "can_corn" || id == "crackers" ||
-             id == "granola" || id == "aspirin" || id == "bandages" );
+             id == "granola" || id == "aspirin" || id == "bandages" ||
+             ( immersion_life::packaged_drink( it ) &&
+               it.all_items_top().front()->typeId() == itype_id( "water_clean" ) ) );
 }
 
 bool immersion_near_player( const tripoint_abs_omt &pos, const tripoint_abs_omt &player )
@@ -2251,6 +2254,8 @@ void overmapbuffer::receive_survivor_radio( time_point now, const tripoint_abs_o
                     report = _( "I could use some basic tools." ); break;
                 case event_kind::request_materials:
                     report = _( "Low on repair materials. Looking for more." ); break;
+                case event_kind::request_water:
+                    report = _( "Running low on drinking water. Looking for a place to refill." ); break;
             }
             event.reported = true;
             who.set_value( immersion_life::events_key, immersion_life::encode( events ) );
@@ -2442,7 +2447,7 @@ bool overmapbuffer::register_immersion_scavenger( npc &who )
 bool overmapbuffer::immersion_controls_npc( const npc &who ) const
 {
     return get_option<bool>( "IMM_LIVING_WORLD" ) && !who.is_active() &&
-           immersion_actors.count( who.getID() ) != 0 && immersion_independent( who );
+           immersion_actors.count( who.getID() ) != 0 && immersion_independent( who, true );
 }
 
 bool overmapbuffer::immersion_local_routines_allowed( const npc &who ) const
@@ -2463,6 +2468,9 @@ bool overmapbuffer::immersion_local_routines_allowed( const npc &who ) const
               ( autonomy && immersion_life::shelter_resident( who ) ) || specialist ),
             who.get_known_to_u(), autonomy, record != immersion_actors.end(),
             get_option<bool>( "IMM_LIVING_WORLD" ) ) ) {
+        return false;
+    }
+    if( who.is_enemy() && ( !who.is_safe() || who.sees( get_map(), get_player_character() ) ) ) {
         return false;
     }
     const auto meeting = survivor_radio_meetings.find( who.getID() );
@@ -2531,7 +2539,7 @@ std::optional<tripoint_abs_omt> overmapbuffer::immersion_local_home( npc &who )
     if( !valid_home( home ) ) {
         return std::nullopt;
     }
-    if( record != immersion_actors.end() && !who.get_known_to_u() && !established ) {
+    if( record != immersion_actors.end() && !established ) {
         record->second.home = home;
     }
     if( get_option<bool>( "IMM_NPC_AUTONOMY" ) && home == who.pos_abs_omt() &&
@@ -2666,9 +2674,7 @@ void overmapbuffer::advance_immersion_world( time_point now, const tripoint_abs_
                 continue;
             }
             rec.due = now + 1_hours;
-        } else if( !immersion_independent( *who ) &&
-                   !( who->is_active() && !who->get_known_to_u() &&
-                      immersion_independent( *who, true ) ) ) {
+        } else if( !immersion_independent( *who, true ) ) {
             // Permanently release players' allies, mission participants and protected NPCs.
             immersion_actors.erase( it );
             continue;
@@ -2690,7 +2696,10 @@ void overmapbuffer::advance_immersion_world( time_point now, const tripoint_abs_
             if( rec.position != who->pos_abs_omt() ) {
                 rec.position = who->pos_abs_omt();
                 const diag_value *stock = who->maybe_get_value( immersion_living_world::stockpile_key );
-                if( !( stock && stock->is_tripoint() &&
+                const diag_value *saved = who->maybe_get_value( immersion_autonomy::home_key );
+                if( saved && saved->is_tripoint() ) {
+                    rec.home = project_to<coords::omt>( saved->tripoint() );
+                } else if( !( stock && stock->is_tripoint() &&
                        project_to<coords::omt>( stock->tripoint() ) == rec.home ) ) {
                     rec.home = rec.position;
                 }
@@ -2780,10 +2789,31 @@ void overmapbuffer::advance_immersion_world( time_point now, const tripoint_abs_
                     }
                     immersion_count( rec.position, false );
                     immersion_life::record( *who, immersion_life::event_kind::visited, rec.position );
-                    if( get_option<bool>( "IMM_DYNAMIC_SETTLEMENTS" ) &&
-                        immersion_sites.count( rec.home ) == 0 && !known_stockpile ) {
-                        // The first successfully visited ordinary site becomes a home.
-                        rec.home = rec.position;
+                    if( get_option<bool>( "IMM_DYNAMIC_SETTLEMENTS" ) && !known_stockpile ) {
+                        const auto wanted = immersion_life::shortages( *who );
+                        const int seconds = to_turn<int>( now );
+                        const auto danger = immersion_settlements.find( rec.position );
+                        const bool safe_site = danger == immersion_settlements.end() ||
+                                               danger->second.evacuate_until <= now;
+                        const bool relocate = immersion_life::relocation_allowed( wanted,
+                            seconds - immersion_autonomy::number( *who,
+                                immersion_life::shortage_since_key, seconds ),
+                            seconds - immersion_autonomy::number( *who,
+                                immersion_life::relocation_key, seconds - 24 * 60 * 60 ),
+                            who->maybe_get_value( immersion_living_world::stockpile_key ) != nullptr,
+                            immersion_life::preferred_site( wanted,
+                                om_it->second->ter( { local, 0 } )->get_type_id().str() ), safe_site );
+                        if( relocate || ( immersion_sites.count( rec.home ) == 0 &&
+                                          !who->maybe_get_value( immersion_autonomy::home_key ) ) ) {
+                            rec.home = rec.position;
+                            if( relocate ) {
+                                who->set_value( immersion_autonomy::home_key, who->pos_abs() );
+                                who->set_value( immersion_life::relocation_key, seconds );
+                                who->remove_value( immersion_life::return_key );
+                                who->remove_value( immersion_life::community_key );
+                                immersion_life::record( *who, immersion_life::event_kind::arrived, rec.home );
+                            }
+                        }
                     }
                 }
                 rec.route = immersion_find_route( rec.position, player, rec.home );
@@ -2862,7 +2892,7 @@ void overmapbuffer::reconcile_immersion_site( map &here, const tripoint_abs_omt 
         return;
     }
     const shared_ptr_fast<npc> actor = immersion_find_actor( rec->first, rec->second.position );
-    if( !actor || actor->is_active() || !immersion_independent( *actor ) ||
+    if( !actor || actor->is_active() || !immersion_independent( *actor, true ) ||
         actor->maybe_get_value( immersion_living_world::return_key ) ||
         immersion_near_player( actor->pos_abs_omt(), get_avatar().pos_abs_omt() ) ) {
         return;
@@ -3277,7 +3307,7 @@ void overmapbuffer::immersion_census( overmap &om, time_point now )
             continue;
         }
         const shared_ptr_fast<npc> who = immersion_find_actor( entry.first, r.position );
-        if( !who || !immersion_independent( *who ) ) {
+        if( !who || !immersion_independent( *who, true ) ) {
             continue;
         }
         if( r.trips == 0 && r.phase == 3 && r.home != r.position ) {

@@ -1,5 +1,6 @@
 #include <algorithm>
 #include <array>
+#include <cstdlib>
 #include <string>
 #include <sstream>
 
@@ -951,7 +952,8 @@ TEST_CASE( "immersion_starting_resident_moves_when_hungry", "[immersion][autonom
     }
     CHECK( resident->pos_abs() != start );
     CHECK( resident->mission == NPC_MISSION_SHELTER );
-    CHECK( resident->pos_abs_omt() == project_to<coords::omt>( start ) );
+    CHECK( std::abs( resident->pos_abs().x() - start.x() ) <= 8 );
+    CHECK( std::abs( resident->pos_abs().y() - start.y() ) <= 8 );
     clear_npcs();
     get_avatar().setpos( here, old_player );
     calendar::turn = old_time;
@@ -1027,26 +1029,26 @@ TEST_CASE( "immersion_life_resource_ambitions", "[immersion][autonomy]" )
 TEST_CASE( "immersion_connected_professions_and_locations", "[immersion][integration]" )
 {
     using namespace immersion_life;
-    CHECK( profession_for( "NC_EC_SS_MEDIC" ) == profession::medic );
-    CHECK( profession_for( "NC_EC_SS_MECHANIC" ) == profession::mechanic );
-    CHECK( profession_for( "NC_EC_SS_ELECTRICIAN" ) == profession::electrician );
-    CHECK( profession_for( "NC_EC_SS_CARPENTER" ) == profession::carpenter );
-    CHECK( profession_for( "NC_EC_SS_SCOUT" ) == profession::scout );
-    CHECK( profession_for( "NC_EC_SS_FARMER" ) == profession::farmer );
-    CHECK( profession_for( "NC_EC_SS_COOK" ) == profession::cook );
-    CHECK( profession_for( "NC_EC_SS_TAILOR" ) == profession::tailor );
-    CHECK( profession_for( "missing" ) == profession::general );
-    CHECK( professional_task( profession::mechanic ) == immersion_autonomy::goal::repair );
-    CHECK( professional_task( profession::cook ) == immersion_autonomy::goal::meal );
-    CHECK( professional_task( profession::general ) == immersion_autonomy::goal::none );
-    CHECK( preferred_job( profession::mechanic, "ACT_VEHICLE_REPAIR" ) );
-    CHECK_FALSE( preferred_job( profession::mechanic, "ACT_VEHICLE_DECONSTRUCTION" ) );
-    CHECK( preferred_job( profession::farmer, "ACT_MULTIPLE_FARM" ) );
-    CHECK( preferred_job( profession::carpenter, "ACT_MULTIPLE_CONSTRUCTION" ) );
-    CHECK( resource_need( { 1, 8, 5, 5 }, profession::medic ) == need::food );
-    CHECK( resource_need( { 2, 2, 1, 3 }, profession::medic ) == need::medicine );
-    CHECK( resource_need( { 2, 1, 1, 1 }, profession::mechanic ) == need::materials );
-    CHECK( resource_need( { 2, 1, 1, 1 }, profession::general ) == need::none );
+    CHECK( profession_for( "NC_EC_SS_MEDIC" ) == immersion_life::profession::medic );
+    CHECK( profession_for( "NC_EC_SS_MECHANIC" ) == immersion_life::profession::mechanic );
+    CHECK( profession_for( "NC_EC_SS_ELECTRICIAN" ) == immersion_life::profession::electrician );
+    CHECK( profession_for( "NC_EC_SS_CARPENTER" ) == immersion_life::profession::carpenter );
+    CHECK( profession_for( "NC_EC_SS_SCOUT" ) == immersion_life::profession::scout );
+    CHECK( profession_for( "NC_EC_SS_FARMER" ) == immersion_life::profession::farmer );
+    CHECK( profession_for( "NC_EC_SS_COOK" ) == immersion_life::profession::cook );
+    CHECK( profession_for( "NC_EC_SS_TAILOR" ) == immersion_life::profession::tailor );
+    CHECK( profession_for( "missing" ) == immersion_life::profession::general );
+    CHECK( professional_task( immersion_life::profession::mechanic ) == immersion_autonomy::goal::repair );
+    CHECK( professional_task( immersion_life::profession::cook ) == immersion_autonomy::goal::meal );
+    CHECK( professional_task( immersion_life::profession::general ) == immersion_autonomy::goal::none );
+    CHECK( preferred_job( immersion_life::profession::mechanic, "ACT_VEHICLE_REPAIR" ) );
+    CHECK_FALSE( preferred_job( immersion_life::profession::mechanic, "ACT_VEHICLE_DECONSTRUCTION" ) );
+    CHECK( preferred_job( immersion_life::profession::farmer, "ACT_MULTIPLE_FARM" ) );
+    CHECK( preferred_job( immersion_life::profession::carpenter, "ACT_MULTIPLE_CONSTRUCTION" ) );
+    CHECK( resource_need( { 1, 8, 5, 5, 2 }, immersion_life::profession::medic ) == need::food );
+    CHECK( resource_need( { 2, 2, 1, 3, 2 }, immersion_life::profession::medic ) == need::medicine );
+    CHECK( resource_need( { 2, 1, 1, 1, 2 }, immersion_life::profession::mechanic ) == need::materials );
+    CHECK( resource_need( { 2, 1, 1, 1, 2 }, immersion_life::profession::general ) == need::none );
     CHECK_FALSE( surplus( { 2, 3, 2, 3 }, need::food ) );
     CHECK_FALSE( surplus( { 2, 3, 2, 3 }, need::medicine ) );
     CHECK_FALSE( surplus( { 2, 3, 2, 3 }, need::tools ) );
@@ -1082,4 +1084,110 @@ TEST_CASE( "immersion_connected_radio_observations", "[immersion][integration]" 
     CHECK( decoded[3].kind == event_kind::vehicle_seen );
     CHECK( next_report( decoded, 105 ) == 2 );
     CHECK( next_report( decoded, 104 + lifetime ) == -1 );
+}
+
+TEST_CASE( "immersion_reliability_policy", "[immersion][autonomy]" )
+{
+    using namespace immersion_autonomy;
+    using namespace immersion_life;
+    CHECK( personal_task_allowed( goal::explore, true, false ) );
+    CHECK( personal_task_allowed( goal::water, true, false ) );
+    CHECK_FALSE( personal_task_allowed( goal::study, true, false ) );
+    CHECK( personal_task_allowed( goal::explore, false, true ) );
+    CHECK_FALSE( personal_task_allowed( goal::study, false, true ) );
+    CHECK( independent_attitude( true, true ) );
+    CHECK_FALSE( independent_attitude( true, false ) );
+    CHECK( excursion_allowed( false, true, 8, 12 ) );
+    CHECK_FALSE( excursion_allowed( false, true, 9, 12 ) );
+    CHECK_FALSE( excursion_allowed( false, true, 4, 22 ) );
+    CHECK( social_due( 3600, 0, 0, 3600 ) );
+    CHECK_FALSE( social_due( 3600, 0, 3500, 3600 ) );
+    CHECK( resource_need( { 5, 3, 3, 3, 0 }, immersion_life::profession::general, 0, 100 ) == need::water );
+    CHECK( resource_need( { 0, 3, 3, 3, 2 }, immersion_life::profession::general, 100, 0 ) == need::food );
+    CHECK( preferred_site( need::water, "s_grocery" ) );
+    CHECK( relocation_allowed( need::water, 43200, 86400, false, true, true ) );
+    CHECK_FALSE( relocation_allowed( need::water, 43200, 86400, true, true, true ) );
+    CHECK_FALSE( relocation_allowed( need::food, 43199, 86400, false, true, true ) );
+    std::vector<event> events;
+    CHECK( remember( events, { request_event( need::water ), 100, 2, 3, 0 } ) );
+    REQUIRE( decode( encode( events ) ).size() == 1 );
+    CHECK( decode( encode( events ) ).front().kind == event_kind::request_water );
+}
+
+// Native fixture: two loaded neutral shelter residents may socialize while the
+// avatar sleeps. No real world or save is modified by this regression.
+TEST_CASE( "immersion_social_pair_independent_of_player_sleep", "[immersion][npc]" )
+{
+    override_option enabled( "IMM_NPC_AUTONOMY", "true" );
+    clear_map();
+    map &here = get_map();
+    avatar &u = get_avatar();
+    const tripoint_bub_ms old_player = u.pos_bub();
+    const time_point old_time = calendar::turn;
+    const tripoint_bub_ms a_pos{ 60, 60, 0 };
+    const tripoint_bub_ms b_pos{ 61, 60, 0 };
+    u.setpos( here, { 65, 65, 0 } );
+    for( int dx = -3; dx <= 4; ++dx ) {
+        for( int dy = -3; dy <= 3; ++dy ) {
+            here.ter_set( a_pos + point( dx, dy ), ter_str_id( "t_floor" ) );
+        }
+    }
+    here.build_map_cache( 0, true );
+    const auto create = [&]( const tripoint_bub_ms &p ) {
+        shared_ptr_fast<npc> actor = make_shared_fast<npc>();
+        actor->normalize();
+        actor->randomize( npc_class_id::NULL_ID() );
+        actor->spawn_at_precise( here.get_abs( p ) );
+        overmap_buffer.insert_npc( actor );
+        g->load_npcs();
+        clear_character( *actor );
+        actor->setpos( here, p );
+        actor->set_attitude( NPCATT_NULL );
+        actor->mission = NPC_MISSION_SHELTER;
+        actor->set_fac( faction_id( "no_faction" ) );
+        actor->toggle_trait( trait_id( "NPC_STARTING_NPC" ) );
+        actor->set_hunger( 0 );
+        actor->set_thirst( 0 );
+        actor->set_sleepiness( 0 );
+        actor->set_value( immersion_autonomy::home_key, actor->pos_abs() );
+        return actor;
+    };
+    // Create the offset actor first because clear_character moves to (60,60).
+    auto b = create( b_pos );
+    auto a = create( a_pos );
+    set_time_to_day();
+    u.add_effect( efftype_id( "sleep" ), 30_minutes );
+    REQUIRE( u.in_sleep_state() );
+    REQUIRE( a->is_active() );
+    REQUIRE( b->is_active() );
+    a->immersion_socialize();
+    CHECK( a->maybe_get_value( "imm_humanity_last_chat" ) != nullptr );
+    CHECK( b->maybe_get_value( "imm_humanity_last_chat" ) != nullptr );
+    spawn_test_monster( "mon_zombie", a_pos + point( 0, 2 ), false );
+    a->regen_ai_cache();
+    CHECK_FALSE( a->is_safe() );
+    const int elapsed = immersion_autonomy::now();
+    a->set_value( "imm_humanity_last_chat", elapsed - 2 * 60 * 60 );
+    b->set_value( "imm_humanity_last_chat", elapsed - 2 * 60 * 60 );
+    CHECK_FALSE( a->immersion_socialize() );
+    CHECK( immersion_autonomy::number( *a, "imm_humanity_last_chat" ) == elapsed - 2 * 60 * 60 );
+    u.remove_effect( efftype_id( "sleep" ) );
+    clear_npcs();
+    clear_creatures();
+    u.setpos( here, old_player );
+    set_time( old_time );
+}
+
+TEST_CASE( "immersion_shared_stockpile_scope", "[immersion]" )
+{
+    using namespace immersion_living_world;
+    const std::string home = community_stockpile( 12, -4, 0 );
+    CHECK( shared_stock_access( home, home ) );
+    CHECK_FALSE( shared_stock_access( home, community_stockpile( 12, -4, 1 ) ) );
+    CHECK_FALSE( shared_stock_access( home, "" ) );
+    CHECK_FALSE( shared_stock_access( "17", home ) );
+    CHECK( immersion_autonomy::personal_task_allowed( immersion_autonomy::goal::storage, false, true ) );
+    CHECK_FALSE( immersion_autonomy::personal_task_allowed( immersion_autonomy::goal::study, false, true ) );
+    CHECK( immersion_life::resource_need( { 0, 3, 1, 1, 0 },
+           immersion_life::profession::general, 150, 120 ) == immersion_life::need::water );
 }

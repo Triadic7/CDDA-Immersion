@@ -110,6 +110,7 @@ inline const char *shortage_name( immersion_life::need value )
         case need::medicine: return _( "Medicine" );
         case need::tools: return _( "Tools" );
         case need::materials: return _( "Repair materials" );
+        case need::water: return _( "Drinking water" );
     }
     return _( "Not assessed" );
 }
@@ -174,7 +175,7 @@ class profile_window : public immersion_studio::window
                        immersion_autonomy::number( who, immersion_autonomy::next_key ) ) ) {
             ImGui::TextUnformatted( _( "Waiting for the next personal activity check" ) );
         }
-        if( who.has_trait( trait_id( "NPC_STARTING_NPC" ) ) && !who.activity &&
+        if( who.maybe_get_value( immersion_autonomy::idle_reason_key ) && !who.activity &&
             immersion_autonomy::current( who ) == immersion_autonomy::goal::none ) {
             using immersion_autonomy::idle_reason;
             const int reason = immersion_autonomy::number( who, immersion_autonomy::idle_reason_key );

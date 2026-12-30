@@ -2839,10 +2839,13 @@ void options_manager::add_options_world_default()
 
     add( "IMM_LIVING_WORLD", "world_default", to_translation( "Living world (Immersion)" ),
          to_translation( "Enable bounded off-screen travel and scavenging for new independent NPCs. "
-                         "Does not increase NPC spawning or simulate distant combat." ), false, COPT_NO_HIDE );
+                         "Does not increase NPC spawning or simulate distant combat." ), true, COPT_NO_HIDE );
 
     add( "IMM_NPC_AUTONOMY", "world_default", to_translation( "Local NPC autonomy (Immersion)" ),
          to_translation( "Allow ordinary loaded survivors to pursue safe personal objectives, even after meeting you. No additional offscreen simulation." ),
+         true, COPT_NO_HIDE );
+    add( "IMM_NPC_ACTION_LOG", "world_default", to_translation( "NPC activity messages (Immersion)" ),
+         to_translation( "Show visible survivor storage, gifts and completed reading in the message log. Native audible speech and consumption messages are unchanged." ),
          true, COPT_NO_HIDE );
     add( "IMM_NPC_COMPANION_AUTONOMY", "world_default", to_translation( "Companion idle activities (Immersion)" ),
          to_translation( "Allow waiting companions to read or relax without leaving their position. Orders and guard duties take priority." ),
