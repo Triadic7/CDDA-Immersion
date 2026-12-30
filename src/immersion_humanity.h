@@ -24,7 +24,8 @@ inline ledger load( const npc &n )
 // The existing creature variable serializer persists this field in old and new saves.
 inline bool record( npc &observer, const npc &other, event_kind kind, int delta, int cooldown )
 {
-    if( !get_option<bool>( "IMM_LIVING_WORLD" ) || !real_active( observer ) ||
+    if( ( !get_option<bool>( "IMM_LIVING_WORLD" ) && !get_option<bool>( "IMM_NPC_AUTONOMY" ) ) ||
+        !real_active( observer ) ||
         !other.getID().is_valid() || other.is_fake() || other.is_hallucination() ||
         observer.getID() == other.getID() ) {
         return false;

@@ -17,6 +17,7 @@
 #include <vector>
 
 #include "calendar.h"
+#include "immersion_life_policy.h"
 #include "character_id.h"
 #include "cata_path.h"
 #include "coordinates.h"
@@ -675,7 +676,8 @@ class overmapbuffer
         std::optional<tripoint_abs_omt> immersion_shelter_near( character_id id,
                 const tripoint_abs_omt &from, const tripoint_abs_omt &player ) const;
         std::vector<tripoint_abs_omt> immersion_find_route( const tripoint_abs_omt &from,
-                const tripoint_abs_omt &player, const std::optional<tripoint_abs_omt> &destination );
+                const tripoint_abs_omt &player, const std::optional<tripoint_abs_omt> &destination,
+                immersion_life::need wanted = immersion_life::need::none );
         shared_ptr_fast<npc> immersion_find_actor( character_id id, const tripoint_abs_omt &pos );
         void immersion_count( const tripoint_abs_omt &site, bool loot );
 

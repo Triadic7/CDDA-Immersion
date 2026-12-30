@@ -17,6 +17,7 @@
 #include "immersion_humanity_policy.h"
 #include "immersion_autonomy.h"
 #include "immersion_autonomy_policy.h"
+#include "immersion_life_policy.h"
 #include "immersion_survivor_radio.h"
 #include "json.h"
 #include "json_loader.h"
@@ -917,4 +918,46 @@ TEST_CASE( "immersion_ui_studio_layout_schema", "[immersion][ui_studio]" )
     CHECK_FALSE( parse( R"({"version":1,"menu":"inventory","toolbar":["DROP"]})", error ) );
     CHECK_FALSE( parse( R"({"version":1,"menu":"inventory","background":"#FFFFFF"})", error ) );
     CHECK_FALSE( parse( R"({"version":1,"menu":"inventory","action":"DROP"})", error ) );
+}
+
+// Radio activity evidence is bounded, recent and consumed once, without replay.
+TEST_CASE( "immersion_life_event_evidence", "[immersion][survivor_network]" )
+{
+    using namespace immersion_life;
+    std::vector<event> events;
+    REQUIRE( remember( events, { event_kind::visited, 100, 2, -3, 0 } ) );
+    CHECK_FALSE( remember( events, { event_kind::visited, 101, 2, -3, 0 } ) );
+    REQUIRE( remember( events, { event_kind::scavenged, 120, 2, -3, 0 } ) );
+    REQUIRE( remember( events, { event_kind::danger, 130, 4, -2, 0 } ) );
+    REQUIRE( next_report( events, 140 ) == 2 );
+    events[2].reported = true;
+    auto loaded = decode( encode( events ) );
+    REQUIRE( loaded.size() == 3 );
+    CHECK( loaded[2].reported );
+    CHECK( loaded[0].y == -3 );
+    CHECK( next_report( loaded, 140 ) == 1 );
+    CHECK( next_report( loaded, 130 + lifetime ) == -1 );
+    CHECK( next_report( loaded, 90 ) == -1 );
+    CHECK( decode( "99 100 0 0 0 0" ).empty() );
+    for( int i = 0; i < 10; ++i ) {
+        remember( loaded, { event_kind::returned, 200 + i, i, 0, 0 } );
+    }
+    CHECK( loaded.size() == capacity );
+}
+
+TEST_CASE( "immersion_life_resource_ambitions", "[immersion][autonomy]" )
+{
+    using namespace immersion_life;
+    CHECK( supply_need( 0, 0, 0 ) == need::food );
+    CHECK( supply_need( 2, 0, 0 ) == need::medicine );
+    CHECK( supply_need( 2, 1, 0 ) == need::tools );
+    CHECK( supply_need( 2, 1, 1 ) == need::none );
+    CHECK( preferred_site( need::food, "s_grocery_1" ) );
+    CHECK_FALSE( preferred_site( need::food, "s_pharm" ) );
+    CHECK( preferred_site( need::medicine, "s_pharm_1" ) );
+    CHECK( preferred_site( need::tools, "s_hardware" ) );
+    CHECK( choose_ambition( false, true, false, false, false ) == ambition::scholar );
+    CHECK( choose_ambition( false, false, false, true, false ) == ambition::explorer );
+    CHECK( ambition_task( ambition::keeper ) == immersion_autonomy::goal::storage );
+    CHECK( ambition_task( ambition::maker ) == immersion_autonomy::goal::repair );
 }

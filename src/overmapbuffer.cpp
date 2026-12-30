@@ -17,6 +17,7 @@
 #include "immersion_survivor_radio.h"
 #include "immersion_living_world.h"
 #include "immersion_autonomy_policy.h"
+#include "immersion_life.h"
 #include "math_parser_diag_value.h"
 #include "sounds.h"
 #include "basecamp.h"
@@ -2089,9 +2090,12 @@ static bool survivor_radio_eligible( const npc &who )
            !who.is_dead_state() && !who.is_hallucination() &&
            ( who.mission == NPC_MISSION_NULL || who.mission == NPC_MISSION_TRAVELLING ||
              ( who.is_active() && who.mission == NPC_MISSION_ACTIVITY &&
-               who.maybe_get_value( immersion_living_world::study_key ) &&
-               who.activity.id() == activity_id( "ACT_READ" ) &&
-               immersion_living_world::marked_study( who.activity.str_values ) ) );
+               ( ( who.maybe_get_value( immersion_living_world::study_key ) &&
+                   who.activity.id() == activity_id( "ACT_READ" ) &&
+                   immersion_living_world::marked_study( who.activity.str_values ) ) ||
+                 immersion_autonomy::marked_activity( who ) ) &&
+               ( who.get_previous_mission() == NPC_MISSION_NULL ||
+                 who.get_previous_mission() == NPC_MISSION_TRAVELLING ) ) );
 }
 
 bool overmapbuffer::survivor_radio_holding( const npc &who, time_point now ) const
@@ -2172,14 +2176,22 @@ void overmapbuffer::receive_survivor_radio( time_point now, const tripoint_abs_o
     for( character_id id : roster ) {
         const auto &who = candidates.at( id );
         if( rl_dist( who->pos_abs_omt().xy(), player.xy() ) <= contact_range &&
-            std::abs( who->pos_abs_omt().z() - player.z() ) <= 2 ) {
+            std::abs( who->pos_abs_omt().z() - player.z() ) <= 2 &&
+            ( !who->is_active() || !who->in_sleep_state() ) ) {
             reachable.push_back( who );
         }
     }
     if( reachable.empty() ) {
         return;
     }
-    npc &who = *random_entry( reachable );
+    std::vector<shared_ptr_fast<npc>> with_events;
+    for( const auto &candidate : reachable ) {
+        if( immersion_life::next_report( immersion_life::observations( *candidate ),
+                                        immersion_autonomy::now() ) >= 0 ) {
+            with_events.push_back( candidate );
+        }
+    }
+    npc &who = *random_entry( with_events.empty() ? reachable : with_events );
     tripoint_abs_omt location = who.pos_abs_omt();
     std::string report;
     const auto actor = immersion_actors.find( who.getID() );
@@ -2195,6 +2207,33 @@ void overmapbuffer::receive_survivor_radio( time_point now, const tripoint_abs_o
             survivor_radio_meetings[who.getID()] = { location, now + hours * 1_hours };
             report = string_format( _( "I'll try to stay here for %d hours. If you come by, announce yourself." ),
                                     hours );
+        }
+    }
+    if( report.empty() ) {
+        auto events = immersion_life::observations( who );
+        const int pending = immersion_life::next_report( events, immersion_autonomy::now() );
+        if( pending >= 0 ) {
+            auto &event = events[pending];
+            location = tripoint_abs_omt( event.x, event.y, event.z );
+            using immersion_life::event_kind;
+            switch( event.kind ) {
+                case event_kind::visited:
+                    report = _( "Reached this area earlier. Haven't confirmed what's inside." ); break;
+                case event_kind::scavenged:
+                    report = _( "Picked up supplies here earlier. No promises about what's left." ); break;
+                case event_kind::danger:
+                    report = _( "Ran into trouble around here earlier. Stay alert." ); break;
+                case event_kind::returned:
+                    report = _( "Made it back indoors after checking the surroundings." ); break;
+                case event_kind::shared:
+                    report = _( "Shared some food with another survivor here." ); break;
+                case event_kind::community:
+                    report = _( "I've been sheltering with another survivor around here." ); break;
+                case event_kind::arrived:
+                    report = _( "Made it to shelter around here." ); break;
+            }
+            event.reported = true;
+            who.set_value( immersion_life::events_key, immersion_life::encode( events ) );
         }
     }
     // Only use actual visible entities from the active broadcaster's own view.
@@ -2324,7 +2363,7 @@ void overmapbuffer::receive_survivor_radio( time_point now, const tripoint_abs_o
             _( "Remember to leave yourself a way out." ), _( "Hope you've found somewhere safe." ),
             _( "Still here. That's something." ), _( "Over and out." )
         };
-        if( one_in( 4 ) ) {
+        if( one_in( 6 ) ) {
             location = speaker;
             report = random_entry( chatter );
         } else {
@@ -2336,7 +2375,7 @@ void overmapbuffer::receive_survivor_radio( time_point now, const tripoint_abs_o
             };
             report = string_format( random_entry( location == speaker ? places : nearby_places ), name );
             // Composable, translation-safe variation without inventing facts.
-            if( one_in( 2 ) ) {
+            if( one_in( 4 ) ) {
                 report += " " + random_entry( chatter );
             }
         }
@@ -2379,7 +2418,8 @@ bool overmapbuffer::immersion_local_routines_allowed( const npc &who ) const
     const auto record = immersion_actors.find( who.getID() );
     const bool autonomy = get_option<bool>( "IMM_NPC_AUTONOMY" );
     if( !who.is_active() ||
-        !immersion_autonomy::local_eligible( immersion_independent( who, autonomy ),
+        !immersion_autonomy::local_eligible( ( immersion_independent( who, autonomy ) ||
+              ( autonomy && immersion_life::shelter_resident( who ) ) ),
             who.get_known_to_u(), autonomy, record != immersion_actors.end(),
             get_option<bool>( "IMM_LIVING_WORLD" ) ) ) {
         return false;
@@ -2409,6 +2449,8 @@ std::optional<tripoint_abs_omt> overmapbuffer::immersion_local_home( npc &who )
     }
     const auto record = immersion_actors.find( who.getID() );
     map &here = get_map();
+    const bool shelter = immersion_life::shelter_resident( who );
+    const diag_value *saved = who.maybe_get_value( immersion_autonomy::home_key );
     const auto valid_home = [&]( const tripoint_abs_omt &p ) {
         const auto om = overmaps.find( project_to<coords::om>( p.xy() ) );
         if( p.z() != who.posz() || !here.inbounds( p ) || om == overmaps.end() ) {
@@ -2425,12 +2467,14 @@ std::optional<tripoint_abs_omt> overmapbuffer::immersion_local_home( npc &who )
             }
         }
         const point_om_omt local = project_remain<coords::om>( p.xy() ).remainder;
-        return immersion_ordinary_site( om->second->ter( { local, p.z() } ) );
+        return immersion_ordinary_site( om->second->ter( { local, p.z() } ) ) ||
+               ( shelter && ( ( p == who.pos_abs_omt() && !here.is_outside( who.pos_bub() ) ) ||
+                 ( saved && saved->is_tripoint() &&
+                   project_to<coords::omt>( saved->tripoint() ) == p ) ) );
     };
     // Save locally without enrolling a known survivor in the offscreen scheduler.
     // A previous stockpile remains authoritative, even if its home is unloaded.
     const diag_value *stock = who.maybe_get_value( immersion_living_world::stockpile_key );
-    const diag_value *saved = who.maybe_get_value( immersion_autonomy::home_key );
     tripoint_abs_omt home = record != immersion_actors.end() ? record->second.home : who.pos_abs_omt();
     const bool established = ( stock && stock->is_tripoint() ) || ( saved && saved->is_tripoint() );
     if( stock && stock->is_tripoint() ) {
@@ -2479,7 +2523,7 @@ void overmapbuffer::immersion_count( const tripoint_abs_omt &site, bool loot )
 
 std::vector<tripoint_abs_omt> overmapbuffer::immersion_find_route(
     const tripoint_abs_omt &from, const tripoint_abs_omt &player,
-    const std::optional<tripoint_abs_omt> &destination )
+    const std::optional<tripoint_abs_omt> &destination, immersion_life::need wanted )
 {
     // BFS is limited to one already-loaded overmap and at most 169 cells.
     // It neither generates terrain nor pathfinds through the reality bubble.
@@ -2495,6 +2539,7 @@ std::vector<tripoint_abs_omt> overmapbuffer::immersion_find_route(
     frontier.push_back( from );
     std::optional<tripoint_abs_omt> found;
     std::optional<tripoint_abs_omt> fallback;
+    std::optional<tripoint_abs_omt> ordinary;
     while( !frontier.empty() && parent.size() <= 169 ) {
         const tripoint_abs_omt current = frontier.front();
         frontier.pop_front();
@@ -2507,8 +2552,14 @@ std::vector<tripoint_abs_omt> overmapbuffer::immersion_find_route(
             }
             if( !destination && immersion_ordinary_site( terrain ) &&
                 immersion_sites.count( current ) == 0 && !om.find_camp( current.xy() ) ) {
-                found = current;
-                break;
+                if( !ordinary ) {
+                    ordinary = current;
+                }
+                if( wanted == immersion_life::need::none ||
+                    immersion_life::preferred_site( wanted, terrain->get_type_id().str() ) ) {
+                    found = current;
+                    break;
+                }
             }
             if( !destination && !fallback && rl_dist( current, from ) >= 3 &&
                 !immersion_ordinary_site( terrain ) ) {
@@ -2532,7 +2583,7 @@ std::vector<tripoint_abs_omt> overmapbuffer::immersion_find_route(
         }
     }
     if( !found ) {
-        found = fallback;
+        found = ordinary ? ordinary : fallback;
     }
     // Reverse route: back() is always the next physically adjacent OMT.
     std::vector<tripoint_abs_omt> route;
@@ -2581,7 +2632,10 @@ void overmapbuffer::advance_immersion_world( time_point now, const tripoint_abs_
         } else if( who->is_active() || immersion_near_player( who->pos_abs_omt(), player ) ) {
             rec.position = who->pos_abs_omt();
             const diag_value *stock = who->maybe_get_value( immersion_living_world::stockpile_key );
-            if( immersion_sites.count( rec.home ) == 0 &&
+            const diag_value *saved = who->maybe_get_value( immersion_autonomy::home_key );
+            if( saved && saved->is_tripoint() ) {
+                rec.home = project_to<coords::omt>( saved->tripoint() );
+            } else if( immersion_sites.count( rec.home ) == 0 &&
                 !( stock && stock->is_tripoint() &&
                    project_to<coords::omt>( stock->tripoint() ) == rec.home ) ) {
                 rec.home = rec.position;
@@ -2654,7 +2708,8 @@ void overmapbuffer::advance_immersion_world( time_point now, const tripoint_abs_
                 // Independent survivors can converge on a real, already established
                 // shelter. No recruitment into player camps or authored settlements.
                 const auto shelter = immersion_shelter_near( id, rec.position, player );
-                if( shelter && *shelter != rec.home && *shelter != rec.position ) {
+                if( shelter && !known_stockpile && !who->maybe_get_value( immersion_autonomy::home_key ) &&
+                    *shelter != rec.home && *shelter != rec.position ) {
                     rec.route = immersion_find_route( rec.position, player, *shelter );
                     if( !rec.route.empty() ) {
                         rec.home = *shelter;
@@ -2663,7 +2718,8 @@ void overmapbuffer::advance_immersion_world( time_point now, const tripoint_abs_
                     }
                 }
                 if( rec.phase == 0 ) {
-                    rec.route = immersion_find_route( rec.position, player, std::nullopt );
+                    rec.route = immersion_find_route( rec.position, player, std::nullopt,
+                                immersion_life::shortages( *who ) );
                     rec.phase = rec.route.empty() ? 0 : 1;
                     rec.due += rec.route.empty() ? 6_hours : 30_minutes;
                 }
@@ -2679,6 +2735,7 @@ void overmapbuffer::advance_immersion_world( time_point now, const tripoint_abs_
                         ++rec.trips;
                     }
                     immersion_count( rec.position, false );
+                    immersion_life::record( *who, immersion_life::event_kind::visited, rec.position );
                     if( get_option<bool>( "IMM_DYNAMIC_SETTLEMENTS" ) &&
                         immersion_sites.count( rec.home ) == 0 && !known_stockpile ) {
                         // The first successfully visited ordinary site becomes a home.
@@ -2710,6 +2767,9 @@ void overmapbuffer::advance_immersion_world( time_point now, const tripoint_abs_
                     rec.position = next;
                     rec.route.pop_back();
                     if( rec.route.empty() ) {
+                        if( rec.phase == 3 && rec.position == rec.home ) {
+                            immersion_life::record( *who, immersion_life::event_kind::arrived, rec.position );
+                        }
                         rec.phase = rec.phase == 1 ? 2 : 0;
                         rec.due += rec.phase == 2 ? 3_hours : 6_hours;
                     } else {
@@ -2774,6 +2834,7 @@ void overmapbuffer::reconcile_immersion_site( map &here, const tripoint_abs_omt 
                         ++rec->second.items;
                     }
                     immersion_count( site, true );
+                    immersion_life::record( *actor, immersion_life::event_kind::scavenged, site );
                     return;
                 }
             }
