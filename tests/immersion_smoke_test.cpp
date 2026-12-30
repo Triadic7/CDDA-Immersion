@@ -15,6 +15,9 @@
 #include "game_inventory.h"
 #include "game.h"
 #include "immersion_life.h"
+#include "immersion_artifact_policy.h"
+#include "monster.h"
+#include "item.h"
 #include "immersion_ui.h"
 #include "immersion_controls.h"
 #include "immersion_living_world.h"
@@ -1270,4 +1273,91 @@ TEST_CASE( "immersion_connected_reliability_2_policy", "[immersion][integration]
     CHECK( life::remember( events, { event_kind::request_water, 109, 0, 0, 0 } ) );
     CHECK( life::decode( life::encode( events ) ).size() == 9 );
     CHECK( radio::dispatchable_population( 100, 50, false ) == 50 );
+}
+
+TEST_CASE( "immersion_artifact_profile_evolution", "[immersion][artifact]" )
+{
+    namespace art = immersion_artifact;
+    for( unsigned seed = 1; seed <= 1024; ++seed ) {
+        const auto a = art::generate( seed, 1 );
+        const auto b = art::generate( seed, 2 );
+        const auto c = art::generate( seed, 3 );
+        CHECK( a.female == b.female );
+        CHECK( b.female == c.female );
+        CHECK( a.drop_roll == c.drop_roll );
+        CHECK( a.quality <= b.quality );
+        CHECK( b.quality <= c.quality );
+        CHECK( c.positive_count > b.positive_count );
+        for( unsigned i = 0; i < static_cast<unsigned>( art::trait::count ); ++i ) {
+            CHECK( a.powers[i] <= b.powers[i] );
+            CHECK( b.powers[i] <= c.powers[i] );
+        }
+        CHECK( art::generate( seed, 3 ).powers == c.powers );
+    }
+    CHECK( art::drops( 1, 5 ) );
+    CHECK_FALSE( art::drops( 1, 6 ) );
+    CHECK( art::drops( 2, 12 ) );
+    CHECK_FALSE( art::drops( 2, 13 ) );
+    CHECK( art::drops( 3, 25 ) );
+    CHECK_FALSE( art::drops( 3, 26 ) );
+    const immersion_life::event sighting{ immersion_life::event_kind::artifact_seen, 100, 5, 6, 0 };
+    const auto restored = immersion_life::decode( immersion_life::encode( { sighting } ) );
+    REQUIRE( restored.size() == 1 );
+    CHECK( restored.front().kind == immersion_life::event_kind::artifact_seen );
+    CHECK( immersion_life::priority( sighting.kind ) == immersion_life::priority( immersion_life::event_kind::danger ) );
+}
+
+TEST_CASE( "immersion_artifact_native_relic_save_and_evolution", "[.][immersion_enabled][artifact]" )
+{
+    clear_map();
+    const mtype_id first( "mon_ec_artifact_zombie" );
+    const mtype_id second( "mon_ec_strange_zombie" );
+    const mtype_id third( "mon_ec_bizarre_zombie" );
+    REQUIRE( first.is_valid() );
+    REQUIRE( second.is_valid() );
+    REQUIRE( third.is_valid() );
+    monster original( first );
+    original.initialize_artifact();
+    REQUIRE( original.artifact_seed > 0 );
+    REQUIRE( original.artifact_relic );
+    CHECK( original.artifact_relic->is_relic() );
+    const int seed = original.artifact_seed;
+    const bool female = original.artifact_female();
+    const int roll = original.artifact_profile.drop_roll;
+    original.set_hp( original.get_hp_max() / 2 );
+
+    std::ostringstream out;
+    JsonOut json( out );
+    original.serialize( json );
+    monster restored;
+    restored.deserialize( json_loader::from_string( out.str() ) );
+    REQUIRE( restored.artifact_relic );
+    CHECK( restored.artifact_seed == seed );
+    CHECK( restored.artifact_female() == female );
+    CHECK( restored.artifact_profile.powers == original.artifact_profile.powers );
+    CHECK( restored.artifact_relic->is_same_relic( *original.artifact_relic ) );
+    CHECK( restored.get_hp() == original.get_hp() );
+
+    restored.poly( second );
+    REQUIRE( restored.artifact_relic );
+    CHECK( restored.artifact_stage() == 2 );
+    CHECK( restored.artifact_seed == seed );
+    CHECK( restored.artifact_female() == female );
+    CHECK( restored.artifact_profile.drop_roll == roll );
+    restored.poly( third );
+    REQUIRE( restored.artifact_relic );
+    CHECK( restored.artifact_stage() == 3 );
+    CHECK( restored.artifact_seed == seed );
+    CHECK( restored.artifact_profile.drop_roll == roll );
+
+    restored.artifact_spent = true;
+    restored.artifact_relic.reset();
+    restored.initialize_artifact();
+    CHECK_FALSE( restored.artifact_relic );
+    CHECK( restored.artifact_power( immersion_artifact::trait::speed ) == 0 );
+    CHECK( restored.artifact_female() == female );
+    monster ordinary( mtype_id( "mon_zombie" ) );
+    ordinary.initialize_artifact();
+    CHECK( ordinary.artifact_seed == 0 );
+    CHECK_FALSE( ordinary.artifact_relic );
 }

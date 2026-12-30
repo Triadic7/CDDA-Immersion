@@ -1,0 +1,78 @@
+[
+  {
+    "type": "MONSTER",
+    "id": "mon_ec_artifact_zombie",
+    "copy-from": "mon_zombie",
+    "name": {
+      "str": "Artifact Zombie"
+    },
+    "description": "A walking corpse with blackened veins and an unnatural purple shimmer in its flesh. Something anomalous seems to have become embedded in it. Its movements may be dangerously unpredictable.",
+    "looks_like": "mon_zombie",
+    "color": "magenta",
+    "hp": 120,
+    "speed": 95,
+    "melee_skill": 5,
+    "melee_dice": 3,
+    "melee_dice_sides": 6,
+    "vision_day": 35,
+    "vision_night": 8,
+    "upgrades": {
+      "half_life": 90,
+      "into": "mon_ec_strange_zombie"
+    },
+    "dodge": 2
+  },
+  {
+    "type": "MONSTER",
+    "id": "mon_ec_strange_zombie",
+    "copy-from": "mon_zombie",
+    "name": {
+      "str": "Strange Zombie"
+    },
+    "description": "Angular growths have pierced its ribs and limbs. Its ruined face is distorted by the force within; no two specimens seem to behave quite alike.",
+    "looks_like": "mon_zombie",
+    "color": "magenta",
+    "hp": 210,
+    "speed": 115,
+    "melee_skill": 7,
+    "melee_dice": 4,
+    "melee_dice_sides": 8,
+    "vision_day": 45,
+    "vision_night": 12,
+    "upgrades": {
+      "half_life": 135,
+      "into": "mon_ec_bizarre_zombie"
+    },
+    "dodge": 3
+  },
+  {
+    "type": "MONSTER",
+    "id": "mon_ec_bizarre_zombie",
+    "copy-from": "mon_zombie",
+    "name": {
+      "str": "Bizarre Zombie"
+    },
+    "description": "Its skull, torso and elongated limbs have erupted into twisted bony protrusions. An impossible energy animates this ruined body, and the changes appear to intensify the longer it survives.",
+    "looks_like": "mon_zombie",
+    "color": "magenta",
+    "hp": 360,
+    "speed": 140,
+    "melee_skill": 10,
+    "melee_dice": 5,
+    "melee_dice_sides": 10,
+    "vision_day": 55,
+    "vision_night": 16,
+    "upgrades": false,
+    "dodge": 4
+  },
+  {
+    "type": "monstergroup",
+    "id": "GROUP_ZOMBIE",
+    "monsters": [
+      {
+        "monster": "mon_ec_artifact_zombie",
+        "weight": 2
+      }
+    ]
+  }
+]

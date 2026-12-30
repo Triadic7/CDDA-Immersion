@@ -112,6 +112,39 @@
             "fg": 23
           }
         ]
+      },
+      {
+        "file": "mod_tileset/artifact_zombies.png",
+        "sprite_width": 32,
+        "sprite_height": 64,
+        "sprite_offset_x": 0,
+        "sprite_offset_y": -32,
+        "tiles": [
+          {
+            "id": "mon_ec_artifact_zombie",
+            "fg": 0
+          },
+          {
+            "id": "mon_ec_strange_zombie",
+            "fg": 1
+          },
+          {
+            "id": "mon_ec_bizarre_zombie",
+            "fg": 2
+          },
+          {
+            "id": "mon_ec_artifact_zombie_female",
+            "fg": 3
+          },
+          {
+            "id": "mon_ec_strange_zombie_female",
+            "fg": 4
+          },
+          {
+            "id": "mon_ec_bizarre_zombie_female",
+            "fg": 5
+          }
+        ]
       }
     ]
   }

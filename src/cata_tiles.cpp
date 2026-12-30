@@ -4322,6 +4322,9 @@ bool cata_tiles::draw_critter_at( const tripoint_bub_ms &p, lit_level ll, int &h
             }
             if( rot_facing >= -1 ) {
                 std::string chosen_id = m->type->id.str();
+                if( m->artifact_female() && tileset_ptr->find_tile_type( chosen_id + "_female" ) ) {
+                    chosen_id += "_female";
+                }
                 if( m->has_effect( effect_ridden ) ) {
                     int pl_under_height = 6;
                     if( m->mounted_player ) {

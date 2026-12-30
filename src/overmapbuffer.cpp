@@ -2281,6 +2281,8 @@ void overmapbuffer::receive_survivor_radio( time_point now, const tripoint_abs_o
                         report = _( "Reached this area earlier. Haven't confirmed what's inside." ); break;
                     case event_kind::scavenged:
                         report = _( "Picked up supplies here earlier. No promises about what's left." ); break;
+                    case event_kind::artifact_seen:
+                        report = _( "Saw a badly distorted infected with strange growths. Keep your distance." ); break;
                     case event_kind::danger:
                         report = _( "Ran into trouble around here earlier. Stay alert." ); break;
                     case event_kind::returned:
@@ -2348,7 +2350,9 @@ void overmapbuffer::receive_survivor_radio( time_point now, const tripoint_abs_o
                     const auto where = mon.pos_abs_omt();
                     const auto key = at( "creature", where );
                     if( novel( key, 3 * 60 * 60 ) ) {
-                        observations.push_back( { where, _( "Spotted a dangerous creature nearby. Be careful." ), key } );
+                        observations.push_back( { where, mon.artifact_stage() ?
+                                                  _( "Spotted a distorted infected with strange growths. Be careful." ) :
+                                                  _( "Spotted a dangerous creature nearby. Be careful." ), key } );
                     }
                 }
             }
@@ -2807,6 +2811,7 @@ std::vector<tripoint_abs_omt> overmapbuffer::immersion_find_route(
                 project_to<coords::om>( next.xy() ) != region ||
                 immersion_near_player( next, player ) ||
                 ( !destination && ( known_at( next, immersion_life::event_kind::danger ) ||
+                  known_at( next, immersion_life::event_kind::artifact_seen ) ||
                   known_at( next, immersion_life::event_kind::siege_near ) ) ) ) {
                 continue;
             }

@@ -192,7 +192,7 @@ inline void exchange_knowledge( npc &listener, const npc &speaker )
     const auto share = [&]( const std::vector<event> &source ) {
         for( event e : source ) {
             if( fresh( e, immersion_autonomy::now() ) &&
-                ( e.kind == event_kind::danger || e.kind == event_kind::siege_near ||
+                ( e.kind == event_kind::danger || e.kind == event_kind::artifact_seen || e.kind == event_kind::siege_near ||
                   e.kind == event_kind::scavenged || e.kind == event_kind::water_source ) ) {
                 e.reported = true;
                 combined.push_back( e );

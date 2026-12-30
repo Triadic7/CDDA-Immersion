@@ -517,6 +517,10 @@ float npc::evaluate_monster( const monster &target, int dist ) const
     float scaled_distance = std::max( 1.0f, dist * dist / ( speed * 250.0f ) );
     float hp_percent = static_cast<float>( target.get_hp() ) / target.get_hp_max();
     float diff = std::max( static_cast<float>( target.type->difficulty ), NPC_DANGER_VERY_LOW );
+    if( target.artifact_stage() && !target.artifact_spent && !target.is_hallucination() ) {
+        diff *= 1.0f + 0.45f * target.artifact_stage() +
+                0.15f * target.artifact_power( immersion_artifact::trait::strength );
+    }
     add_msg_debug( debugmode::DF_NPC_COMBATAI,
                    "<color_yellow>evaluate_monster </color><color_dark_gray>%s thinks %s threat level is <color_light_gray>%1.2f</color><color_dark_gray> before considering situation.  Speed rating: %1.2f; dist: %i; scaled_distance: %1.0f; HP: %1.0f%%</color>",
                    name, target.type->nname(), diff, speed, dist, scaled_distance, hp_percent * 100 );
@@ -884,6 +888,10 @@ void npc::assess_danger()
             continue;
         }
 
+        if( critter.artifact_stage() && !critter.is_hallucination() && !critter.is_dead_state() &&
+            calendar::once_every( 10_seconds ) && overmap_buffer.immersion_observer( *this ) ) {
+            immersion_life::record( *this, immersion_life::event_kind::artifact_seen, critter.pos_abs_omt() );
+        }
         ai_cache.hostile_guys.emplace_back( g->shared_from( critter ) );
         // warn and consider the odds for distant enemies
         int dist = rl_dist( pos_bub(), critter.pos_bub() );
@@ -4557,6 +4565,7 @@ bool npc::immersion_autonomy_step()
                 for( const auto &e : known ) {
                     if( immersion_life::fresh( e, now ) && e.x == where.x() && e.y == where.y() && e.z == where.z() ) {
                         if( e.kind == immersion_life::event_kind::danger ||
+                            e.kind == immersion_life::event_kind::artifact_seen ||
                             e.kind == immersion_life::event_kind::siege_near ) {
                             score -= 30;
                         } else if( e.kind == immersion_life::event_kind::scavenged ) {
