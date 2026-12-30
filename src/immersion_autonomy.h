@@ -8,6 +8,7 @@
 #include "math_parser_diag_value.h"
 #include "item.h"
 #include "immersion_autonomy_policy.h"
+#include "immersion_npc_brain_policy.h"
 #include "npc.h"
 #include "player_activity.h"
 #include "options.h"
@@ -30,19 +31,40 @@ inline int now()
 {
     return to_turn<int>( calendar::turn );
 }
-inline void finish( npc &who, bool success )
+inline void finish( npc &who, immersion_npc_brain::outcome result )
 {
+    using namespace immersion_npc_brain;
+    const goal finished = current( who );
+    if( result == outcome::unconfirmed && finished != goal::none &&
+        number( who, confirmed_key, -1 ) == static_cast<int>( finished ) ) {
+        result = outcome::completed;
+    }
+    who.remove_value( confirmed_key );
+    if( finished != goal::none ) {
+        who.set_value( last_goal_key, static_cast<int>( finished ) );
+        who.set_value( last_outcome_key, static_cast<int>( result ) );
+        who.set_value( last_result_time_key, now() );
+    }
+    who.remove_value( started_key );
     who.remove_value( goal_key );
     who.remove_value( target_key );
     who.remove_value( anchor_key );
     who.remove_value( deadline_key );
     who.remove_value( activity_key );
     who.remove_value( "imm_auto_facility" );
-    who.set_value( next_key, now() + ( success ? successful_pause : retry_seconds ) );
+    who.set_value( next_key, now() + ( result == outcome::completed ?
+                                     successful_pause : retry_seconds ) );
+}
+inline void finish( npc &who, bool success )
+{
+    finish( who, success ? immersion_npc_brain::outcome::completed :
+            immersion_npc_brain::outcome::interrupted );
 }
 inline void begin( npc &who, goal kind, int seconds )
 {
+    who.remove_value( immersion_npc_brain::confirmed_key );
     who.set_value( goal_key, static_cast<int>( kind ) );
+    who.set_value( immersion_npc_brain::started_key, now() );
     who.set_value( deadline_key, now() + seconds );
 }
 inline bool marked_activity( const npc &who )
@@ -53,6 +75,13 @@ inline bool marked_activity( const npc &who )
 inline void mark_activity( npc &who )
 {
     who.set_value( activity_key, who.activity.id().str() );
+}
+// Native action adapters call this only after an observable successful result.
+inline void confirm( npc &who, goal expected )
+{
+    if( expected != goal::none && current( who ) == expected ) {
+        who.set_value( immersion_npc_brain::confirmed_key, static_cast<int>( expected ) );
+    }
 }
 inline bool owned_leaf( const Character &who, const item &it )
 {

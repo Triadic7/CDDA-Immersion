@@ -1560,7 +1560,8 @@ void npc::move()
     // Discretionary tasks never survive an emergency, explicit order, or unload.
     if( maybe_get_value( immersion_autonomy::activity_key ) ) {
         if( !immersion_autonomy::marked_activity( *this ) ) {
-            immersion_autonomy::finish( *this, true );
+            // A vanished activity is not proof of a successful native result.
+            immersion_autonomy::finish( *this, immersion_npc_brain::outcome::unconfirmed );
         } else if( !get_option<bool>( "IMM_NPC_AUTONOMY" ) ||
                    action != npc_undecided || !immersion_safe() || in_sleep_state() ||
                    mission != NPC_MISSION_ACTIVITY || attitude != NPCATT_ACTIVITY ||
@@ -4156,7 +4157,7 @@ bool npc::immersion_autonomy_step()
             move_pause();
             return true;
         }
-        aut::finish( *this, true );
+        aut::finish( *this, aut::expired( now, aut::number( *this, aut::deadline_key ) ) );
     } else if( active == goal::explore || active == goal::return_home ) {
         const diag_value *target = maybe_get_value( aut::target_key );
         const diag_value *anchor = maybe_get_value( aut::anchor_key );
@@ -4215,7 +4216,7 @@ bool npc::immersion_autonomy_step()
         move_to( path.front(), true );
         return true;
     } else if( active != goal::none ) {
-        aut::finish( *this, true );
+        aut::finish( *this, immersion_npc_brain::outcome::unconfirmed );
     }
     if( !aut::due( now, aut::number( *this, aut::next_key ) ) ||
         ( !independent && ( !calendar::once_every( 1_minutes ) ||
@@ -4265,52 +4266,67 @@ bool npc::immersion_autonomy_step()
     }
     const int id = getID().get_value();
     const auto has = [id]( habit h ) { return immersion_humanity::has_habit( id, h ); };
-    auto ordered = aut::priorities( has( habit::organized ),
-                         has_trait( trait_id( "LOVES_BOOKS" ) ) || has( habit::curious ),
-                         has( habit::hardworking ), has( habit::laid_back ), has( habit::sociable ),
-                         has( habit::wanderer ) );
+    namespace brain = immersion_npc_brain;
+    brain::context decision;
+    decision.now = now;
+    decision.hunger = get_hunger();
+    decision.thirst = get_thirst();
+    decision.independent = independent;
+    decision.hostile = hostile;
+    decision.organized = has( habit::organized );
+    decision.reader = has_trait( trait_id( "LOVES_BOOKS" ) ) || has( habit::curious );
+    decision.hardworking = has( habit::hardworking );
+    decision.laid_back = has( habit::laid_back );
+    decision.sociable = has( habit::sociable );
+    decision.wanderer = has( habit::wanderer );
+    const auto profession = immersion_life::role( *this );
+    const auto professional = immersion_life::professional_task( profession );
+    decision.profession = professional;
+    const auto task_for_need = []( immersion_life::need wanted ) {
+        using immersion_life::need;
+        switch( wanted ) {
+            case need::water: return goal::water;
+            case need::food: return goal::meal;
+            case need::medicine: case need::tools: case need::materials: return goal::explore;
+            default: return goal::none;
+        }
+    };
     if( independent ) {
         using immersion_life::ambition;
         int value = aut::number( *this, immersion_life::ambition_key, -1 );
         if( value < 0 || value > static_cast<int>( ambition::provider ) ) {
-            value = static_cast<int>( immersion_life::choose_ambition( has( habit::organized ),
-                    has_trait( trait_id( "LOVES_BOOKS" ) ) || has( habit::curious ),
-                    has( habit::hardworking ), has( habit::wanderer ), has( habit::sociable ) ) );
+            value = static_cast<int>( immersion_life::choose_ambition( decision.organized,
+                     decision.reader, decision.hardworking, decision.wanderer, decision.sociable ) );
             set_value( immersion_life::ambition_key, value );
         }
-        const goal preferred = immersion_life::ambition_task( static_cast<ambition>( value ) );
-        // Native urgent needs have already run; ambition only orders discretionary work.
-        auto selected = std::find( ordered.begin(), ordered.end(), preferred );
-        if( selected != ordered.end() ) {
-            std::rotate( ordered.begin(), selected, selected + 1 );
+        decision.ambition = immersion_life::ambition_task( static_cast<ambition>( value ) );
+        const auto reserves = immersion_life::carried( *this );
+        const auto personal = immersion_life::resource_need( reserves, profession,
+                              decision.hunger, decision.thirst );
+        const auto communal = overmap_buffer.immersion_community_need( *this );
+        decision.personal_need = task_for_need( personal );
+        decision.community_need = task_for_need( communal );
+        immersion_life::note_shortage( *this, personal );
+        // Maintain the existing saved shortage knowledge and radio semantics.
+        const auto wanted = immersion_life::community_objective( personal, communal, reserves,
+                            decision.hunger, decision.thirst );
+        if( aut::number( *this, immersion_life::need_key, -1 ) != static_cast<int>( wanted ) ||
+            !maybe_get_value( immersion_life::shortage_since_key ) ) {
+            set_value( immersion_life::shortage_since_key, now );
         }
+        set_value( immersion_life::need_key, static_cast<int>( wanted ) );
     }
-    const auto profession = immersion_life::role( *this );
-    const auto professional = immersion_life::professional_task( profession );
-    if( professional != goal::none && ( hour_of_day<int>( calendar::turn ) + id ) % 3 != 0 ) {
-        const auto selected = std::find( ordered.begin(), ordered.end(), professional );
-        if( selected != ordered.end() ) {
-            std::rotate( ordered.begin(), selected, selected + 1 );
-        }
+    const auto task_key = []( goal task ) {
+        return "imm_auto_task_" + std::to_string( static_cast<int>( task ) );
+    };
+    for( std::size_t i = 0; i < brain::task_ids.size(); ++i ) {
+        const std::string key = task_key( brain::task_ids[i] );
+        decision.next_allowed[i] = aut::number( *this, key.c_str() );
     }
-    if( independent ) {
-        const auto wanted = immersion_life::shortages( *this, overmap_buffer.immersion_community_need( *this ) );
-        immersion_life::note_shortage( *this, immersion_life::resource_need(
-            immersion_life::carried( *this ), immersion_life::role( *this ), get_hunger(), get_thirst() ) );
-        ( void )wanted;
-    }
-    if( independent ) {
-        const auto explore = std::find( ordered.begin(), ordered.end(), goal::explore );
-        const auto rest = std::find( ordered.begin(), ordered.end(), goal::rest );
-        if( rest < explore ) {
-            std::iter_swap( rest, explore );
-        }
-    }
-    if( independent && needs_supplies && !hostile ) {
-        const goal preferred = get_thirst() >= 80 ? goal::water : goal::meal;
-        const auto selected = std::find( ordered.begin(), ordered.end(), preferred );
-        std::rotate( ordered.begin(), selected, selected + 1 );
-    }
+    const auto ordered = brain::rank( decision );
+    set_value( brain::blocked_count_key, 0 );
+    remove_value( brain::selected_key );
+    remove_value( brain::blocked_key );
     const bool sheltered_work = at_home || ( assigned_camp && !here.is_outside( pos_bub() ) );
     const auto approach_facility = [&]( goal task ) {
         if( !independent || !at_home || ( task != goal::repair && task != goal::study &&
@@ -4380,18 +4396,19 @@ bool npc::immersion_autonomy_step()
         move_to( path.front(), true );
         return true;
     };
-    const auto task_key = []( goal task ) {
-        return "imm_auto_task_" + std::to_string( static_cast<int>( task ) );
-    };
-    for( goal task : ordered ) {
-        if( !aut::personal_task_allowed( task, needs_supplies, hostile ) ) {
+    for( const brain::candidate &candidate : ordered ) {
+        if( candidate.reason != brain::rejection::none ) {
             continue;
         }
+        const goal task = candidate.task;
         const std::string key = task_key( task );
-        if( !aut::due( now, aut::number( *this, key.c_str() ) ) ) {
-            continue;
-        }
+        const auto selected = [&]() {
+            set_value( brain::selected_key, static_cast<int>( task ) );
+            set_value( brain::score_key, candidate.score );
+            set_value( brain::tier_key, static_cast<int>( candidate.priority ) );
+        };
         if( approach_facility( task ) ) {
+            selected();
             return true;
         }
         bool started = false;
@@ -4436,6 +4453,7 @@ bool npc::immersion_autonomy_step()
                 } );
                 if( started ) {
                     aut::begin( *this, task, 60 );
+                    aut::finish( *this, true );
                     mod_moves( -1 );
                     add_msg_if_player_sees( pos_bub(), _( "%s treats their drinking water." ), disp_name() );
                 }
@@ -4496,6 +4514,7 @@ bool npc::immersion_autonomy_step()
                         doors::close_door( here, *this, door );
                         if( here.ter( door ).id() == closing ) {
                             aut::begin( *this, task, 60 );
+                            aut::finish( *this, true );
                             started = true;
                             break; // One action; a later security pass may lock it.
                         }
@@ -4515,6 +4534,7 @@ bool npc::immersion_autonomy_step()
                         sounds::sound( door, 3, sounds::sound_t::activity, _( "click" ) );
                         immersion_life::record( *this, immersion_life::event_kind::secured, pos_abs_omt() );
                         aut::begin( *this, task, 60 );
+                        aut::finish( *this, true );
                         started = true;
                         break;
                     }
@@ -4672,13 +4692,22 @@ bool npc::immersion_autonomy_step()
             started = true;
         }
         if( started ) {
+            selected();
             set_value( key, now + aut::task_cooldown( task ) );
             // One-shot jobs still get a global cooldown.
             set_value( aut::next_key, now + aut::successful_pause );
             return true;
         }
+        // Do not retry an infeasible task every turn. This does not reserve
+        // resources or claim that a native action succeeded.
+        set_value( key, brain::blocked_until( now ) );
+        set_value( brain::blocked_key, static_cast<int>( task ) );
+        set_value( brain::blocked_count_key, aut::number( *this, brain::blocked_count_key ) + 1 );
     }
-    aut::finish( *this, false );
+    aut::finish( *this, brain::outcome::blocked );
+    set_value( brain::last_outcome_key, static_cast<int>( brain::outcome::blocked ) );
+    set_value( brain::last_goal_key, static_cast<int>( goal::none ) );
+    set_value( brain::last_result_time_key, now );
     idle( aut::idle_reason::no_task );
     return false;
 }

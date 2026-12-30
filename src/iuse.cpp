@@ -2716,7 +2716,7 @@ std::optional<int> iuse::radio_tick( Character *carrier, item *it, const tripoin
     return 1;
 }
 
-std::optional<int> iuse::radio_on( Character *, item *it, const tripoint_bub_ms & )
+std::optional<int> iuse::radio_on( Character *p, item *it, const tripoint_bub_ms & )
 {
 
     const auto tower_desc = []( const int noise ) {
@@ -2766,14 +2766,14 @@ std::optional<int> iuse::radio_on( Character *, item *it, const tripoint_bub_ms 
                                 _( "Occasional transmissions from regional survivors. No fixed tower." ) );
     }
     const int debug_entry = static_cast<int>( options.size() ) + 1;
-    if( survivor_enabled && debug_mode ) {
+    if( survivor_enabled && debug_mode && p != nullptr ) {
         scanlist.addentry_desc( debug_entry, true, MENU_AUTOASSIGN,
                                 _( "Survivor network diagnostics (debug)" ),
                                 _( "Inspect loaded contacts and last transmission attempt without sending anything." ) );
     }
     scanlist.query();
     const int sel = scanlist.ret;
-    if( survivor_enabled && debug_mode && sel == debug_entry ) {
+    if( survivor_enabled && debug_mode && p != nullptr && sel == debug_entry ) {
         const std::string receiver = string_format( "Receiver: %s; charges: %d; hearing: %s\n",
                                      it->active ? "on" : "off", it->ammo_remaining( p ),
                                      p->is_deaf() ? "deaf" : "able to hear" );

@@ -24,6 +24,7 @@
 #include "immersion_humanity_policy.h"
 #include "immersion_autonomy.h"
 #include "immersion_autonomy_policy.h"
+#include "immersion_npc_brain_policy.h"
 #include "immersion_life_policy.h"
 #include "immersion_survivor_radio.h"
 #include "json.h"
@@ -717,6 +718,73 @@ TEST_CASE( "immersion_survivor_radio_save_and_no_catchup", "[immersion][radio]" 
     restored.receive_survivor_radio( scheduled, tripoint_abs_omt( 20, 20, -3 ) );
     CHECK( Messages::size() == messages );
     CHECK( snapshot( restored ) == consumed );
+}
+
+TEST_CASE( "immersion_npc_brain_priority_and_fallback", "[immersion][npc][brain]" )
+{
+    namespace brain = immersion_npc_brain;
+    using brain::goal;
+    brain::context c;
+    c.independent = true;
+    c.reader = true;
+    c.laid_back = true;
+    c.profession = goal::repair;
+    c.ambition = goal::study;
+    c.thirst = 120;
+    c.personal_need = goal::water;
+    c.community_need = goal::meal;
+    auto ranked = brain::rank( c );
+    CHECK( ranked.front().task == goal::water );
+    CHECK( ranked.front().priority == brain::tier::survival );
+    for( std::size_t i = 0; i < brain::task_ids.size(); ++i ) {
+        if( brain::task_ids[i] == goal::water ) {
+            c.next_allowed[i] = brain::blocked_until( c.now );
+        }
+    }
+    ranked = brain::rank( c );
+    CHECK( ranked.front().task == goal::explore );
+    CHECK( ranked.front().priority == brain::tier::survival );
+    c.now = immersion_autonomy::retry_seconds;
+    CHECK( brain::rank( c ).front().task == goal::water );
+    c.thirst = 0;
+    c.personal_need = goal::none;
+    c.community_need = goal::meal;
+    CHECK( brain::rank( c ).front().task == goal::meal );
+    brain::candidate active{ goal::study, brain::tier::personal, 30 };
+    brain::candidate incoming{ goal::repair, brain::tier::personal, 80 };
+    CHECK_FALSE( brain::should_preempt( active, incoming, false, true ) );
+    CHECK( brain::should_preempt( active, incoming, false, false ) );
+    CHECK( brain::should_preempt( active, incoming, true, true ) );
+    incoming.priority = brain::tier::survival;
+    CHECK( brain::should_preempt( active, incoming, false, true ) );
+}
+
+// Native saved NPC variables preserve the lifecycle outcome; loss of an activity
+// marker alone is not evidence that a task completed.
+TEST_CASE( "immersion_npc_brain_native_completion_evidence", "[immersion][npc][brain]" )
+{
+    namespace brain = immersion_npc_brain;
+    namespace aut = immersion_autonomy;
+    npc actor;
+    aut::begin( actor, aut::goal::study, 600 );
+    aut::finish( actor, brain::outcome::unconfirmed );
+    CHECK( aut::number( actor, brain::last_outcome_key ) ==
+           static_cast<int>( brain::outcome::unconfirmed ) );
+    aut::begin( actor, aut::goal::study, 600 );
+    aut::confirm( actor, aut::goal::repair );
+    aut::finish( actor, brain::outcome::unconfirmed );
+    CHECK( aut::number( actor, brain::last_outcome_key ) ==
+           static_cast<int>( brain::outcome::unconfirmed ) );
+    aut::begin( actor, aut::goal::study, 600 );
+    aut::confirm( actor, aut::goal::study );
+    aut::finish( actor, brain::outcome::unconfirmed );
+    CHECK( aut::number( actor, brain::last_outcome_key ) ==
+           static_cast<int>( brain::outcome::completed ) );
+    aut::begin( actor, aut::goal::repair, 600 );
+    aut::finish( actor, false );
+    CHECK( aut::number( actor, brain::last_outcome_key ) ==
+           static_cast<int>( brain::outcome::interrupted ) );
+    CHECK( aut::current( actor ) == aut::goal::none );
 }
 
 // A stationary resident with autonomy disabled can be a real broadcaster.

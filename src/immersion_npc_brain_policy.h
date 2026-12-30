@@ -1,0 +1,220 @@
+#pragma once
+#ifndef CATA_SRC_IMMERSION_NPC_BRAIN_POLICY_H
+#define CATA_SRC_IMMERSION_NPC_BRAIN_POLICY_H
+
+#include <algorithm>
+#include <array>
+#include <cstddef>
+#include <limits>
+#include <tuple>
+#include "immersion_autonomy_policy.h"
+
+namespace immersion_npc_brain
+{
+using immersion_autonomy::goal;
+
+// Native emergency actions and explicit orders are evaluated before this planner.
+// A priority tier cannot be overridden by any amount of personality preference.
+enum class tier : int { leisure, personal, community, survival };
+enum class outcome : int { none, completed, interrupted, blocked, unconfirmed };
+enum class rejection : int { none, disallowed, cooling_down, unavailable };
+
+inline constexpr const char *last_goal_key = "imm_brain_last_goal";
+inline constexpr const char *last_outcome_key = "imm_brain_last_outcome";
+inline constexpr const char *last_result_time_key = "imm_brain_last_result_at";
+inline constexpr const char *selected_key = "imm_brain_selected";
+inline constexpr const char *score_key = "imm_brain_score";
+inline constexpr const char *tier_key = "imm_brain_tier";
+inline constexpr const char *blocked_key = "imm_brain_blocked";
+inline constexpr const char *blocked_count_key = "imm_brain_blocked_count";
+inline constexpr const char *started_key = "imm_brain_started";
+inline constexpr const char *confirmed_key = "imm_brain_confirmed";
+
+constexpr std::array<goal, 10> task_ids = {
+    goal::storage, goal::repair, goal::meal, goal::water, goal::security,
+    goal::study, goal::leisure, goal::music, goal::explore, goal::rest
+};
+
+struct context {
+    int hunger = 0;
+    int thirst = 0;
+    int now = 0;
+    bool independent = false;
+    bool hostile = false;
+    bool organized = false;
+    bool reader = false;
+    bool hardworking = false;
+    bool laid_back = false;
+    bool sociable = false;
+    bool wanderer = false;
+    goal profession = goal::none;
+    goal ambition = goal::none;
+    goal personal_need = goal::none;
+    goal community_need = goal::none;
+    // Native task adapters are authoritative for physical feasibility.
+    std::array<int, task_ids.size()> next_allowed{};
+};
+struct candidate {
+    goal task = goal::none;
+    tier priority = tier::leisure;
+    int score = 0;
+    rejection reason = rejection::none;
+};
+
+inline bool urgent( const context &ctx )
+{
+    return ctx.hunger >= 100 || ctx.thirst >= 80;
+}
+
+// Deterministic scores: no random reroll each time the NPC checks its options.
+inline candidate evaluate( const context &ctx, std::size_t index )
+{
+    const goal task = task_ids[index];
+    candidate result;
+    result.task = task;
+    if( !immersion_autonomy::personal_task_allowed( task, urgent( ctx ), ctx.hostile ) ||
+        ( task == goal::explore && !ctx.independent ) ||
+        ( task == goal::storage && !ctx.independent ) ) {
+        result.reason = rejection::disallowed;
+        return result;
+    }
+    if( ctx.now < ctx.next_allowed[index] ) {
+        result.reason = rejection::cooling_down;
+        return result;
+    }
+    switch( task ) {
+        case goal::water:
+            result.priority = tier::personal;
+            result.score = 32 + std::clamp( ctx.thirst, 0, 160 ) / 3;
+            break;
+        case goal::meal:
+            result.priority = tier::personal;
+            result.score = 32 + std::clamp( ctx.hunger, 0, 200 ) / 4;
+            break;
+        case goal::storage:
+            result.priority = tier::personal;
+            result.score = 27 + ( ctx.organized ? 30 : 0 ) + ( ctx.hardworking ? 10 : 0 );
+            break;
+        case goal::repair:
+            result.priority = tier::personal;
+            result.score = 27 + ( ctx.hardworking ? 30 : 0 ) + ( ctx.organized ? 10 : 0 );
+            break;
+        case goal::security:
+            result.priority = tier::personal;
+            result.score = 25 + ( ctx.organized ? 15 : 0 );
+            break;
+        case goal::study:
+            result.priority = tier::personal;
+            result.score = 23 + ( ctx.reader ? 40 : 0 );
+            break;
+        case goal::explore:
+            result.priority = tier::personal;
+            result.score = 32 + ( ctx.wanderer ? 35 : 0 );
+            break;
+        case goal::leisure:
+            result.score = 35 + ( ctx.reader ? 20 : 0 ) + ( ctx.laid_back ? 25 : 0 ) +
+                           ( ctx.sociable ? 10 : 0 );
+            break;
+        case goal::music:
+            result.score = 28 + ( ctx.laid_back ? 25 : 0 );
+            break;
+        case goal::rest:
+            result.score = 20 + ( ctx.laid_back ? 25 : 0 );
+            break;
+        default:
+            result.reason = rejection::unavailable;
+            return result;
+    }
+    if( task == ctx.profession ) {
+        result.score += 20;
+    }
+    if( task == ctx.ambition ) {
+        result.score += 15;
+    }
+    if( ctx.independent && task == ctx.community_need ) {
+        result.priority = tier::community;
+        result.score += 30;
+    }
+    if( ctx.independent && task == ctx.personal_need ) {
+        if( task == goal::meal || task == goal::water ) {
+            result.priority = tier::survival;
+        }
+        result.score += 40;
+    }
+    if( task == goal::explore && ctx.independent ) {
+        // A missing ingredient or unavailable drink must produce a search
+        // fallback, not demote the unmet need below recreation.
+        if( ctx.personal_need == goal::water || ctx.personal_need == goal::meal ) {
+            result.priority = tier::survival;
+            result.score += 15;
+        } else if( ctx.community_need == goal::water || ctx.community_need == goal::meal ) {
+            result.priority = tier::community;
+            result.score += 15;
+        }
+    }
+    // When an immediate need is unmet, direct water/food actions come first,
+    // then searching. Native safety and feasibility still decide if they can run.
+    if( urgent( ctx ) && ctx.independent ) {
+        if( task == goal::water && ctx.thirst >= 80 ) {
+            result.priority = tier::survival;
+            result.score += 120;
+        } else if( task == goal::meal && ctx.hunger >= 100 ) {
+            result.priority = tier::survival;
+            result.score += 80;
+        } else if( task == goal::explore ) {
+            result.priority = tier::survival;
+            result.score += 10;
+        }
+    }
+    // A social/relaxed survivor may pursue leisure before ordinary optional
+    // chores, but not before a shortage, obligation or emergency.
+    if( result.priority == tier::leisure && ( ctx.laid_back || ctx.reader ) &&
+        task == goal::leisure ) {
+        result.priority = tier::personal;
+    }
+    return result;
+}
+
+inline std::array<candidate, task_ids.size()> rank( const context &ctx )
+{
+    std::array<candidate, task_ids.size()> ranked{};
+    for( std::size_t i = 0; i < task_ids.size(); ++i ) {
+        ranked[i] = evaluate( ctx, i );
+    }
+    std::stable_sort( ranked.begin(), ranked.end(), []( const candidate &a, const candidate &b ) {
+        if( ( a.reason == rejection::none ) != ( b.reason == rejection::none ) ) {
+            return a.reason == rejection::none;
+        }
+        return std::tie( a.priority, a.score ) > std::tie( b.priority, b.score );
+    } );
+    return ranked;
+}
+
+// Failed attempts receive a short deadline; successful task cooldowns are
+// still defined by the native autonomy policy and never shortened by ranking.
+inline int blocked_until( int now )
+{
+    return std::min( now, std::numeric_limits<int>::max() -
+                     immersion_autonomy::retry_seconds ) + immersion_autonomy::retry_seconds;
+}
+
+// No score can interrupt native activity ownership or a committed peer-tier task.
+// Emergency events are handled by native AI, not by the score planner.
+inline bool should_preempt( const candidate &active, const candidate &incoming,
+                           bool emergency, bool committed )
+{
+    if( emergency ) {
+        return true;
+    }
+    if( incoming.reason != rejection::none ) {
+        return false;
+    }
+    if( incoming.priority > active.priority ) {
+        return true;
+    }
+    return !committed && incoming.priority == active.priority &&
+           incoming.score >= active.score + 25;
+}
+} // namespace immersion_npc_brain
+
+#endif

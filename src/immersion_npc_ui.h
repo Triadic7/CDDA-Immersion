@@ -3,6 +3,7 @@
 #define CATA_SRC_IMMERSION_NPC_UI_H
 
 #include "game.h"
+#include "debug.h"
 #include "skill.h"
 #include "immersion_humanity.h"
 #include "immersion_autonomy.h"
@@ -132,7 +133,7 @@ class profile_window : public immersion_studio::window
         return studio_bounds( 80, 76 );
     }
     void overview() {
-        if( !trusted ) {
+        if( !trusted && !debug_mode ) {
             ImGui::TextWrapped( "%s", _( "Get to know this survivor to learn more." ) );
             return;
         }
@@ -192,6 +193,36 @@ class profile_window : public immersion_studio::window
                     ImGui::TextUnformatted( _( "No feasible task or safe destination found; will retry" ) ); break;
                 default: break;
             }
+        }
+        if( debug_mode ) {
+            namespace brain = immersion_npc_brain;
+            using immersion_autonomy::number;
+            ImGui::Separator();
+            ImGui::TextUnformatted( _( "Decision engine (debug)" ) );
+            const int selected = number( who, brain::selected_key, -1 );
+            if( immersion_autonomy::valid_goal( selected ) && selected != 0 ) {
+                ImGui::Text( "%s: %s", _( "Last selected objective" ),
+                             objective_name( static_cast<immersion_autonomy::goal>( selected ) ) );
+                ImGui::Text( "%s: %d", _( "Utility score" ), number( who, brain::score_key ) );
+                ImGui::Text( "%s: %d", _( "Priority tier" ), number( who, brain::tier_key ) );
+            }
+            const int blocked = number( who, brain::blocked_key, -1 );
+            if( immersion_autonomy::valid_goal( blocked ) && blocked != 0 ) {
+                ImGui::Text( "%s: %s", _( "Last blocked objective" ),
+                             objective_name( static_cast<immersion_autonomy::goal>( blocked ) ) );
+            }
+            ImGui::Text( "%s: %d", _( "Blocked alternatives" ),
+                         number( who, brain::blocked_count_key ) );
+            const auto result = static_cast<brain::outcome>( number( who, brain::last_outcome_key ) );
+            const char *message = _( "No result recorded" );
+            switch( result ) {
+                case brain::outcome::completed: message = _( "Completed" ); break;
+                case brain::outcome::interrupted: message = _( "Interrupted" ); break;
+                case brain::outcome::blocked: message = _( "Blocked" ); break;
+                case brain::outcome::unconfirmed: message = _( "Unconfirmed native outcome" ); break;
+                default: break;
+            }
+            ImGui::Text( "%s: %s", _( "Last result" ), message );
         }
         ImGui::Separator();
         const std::vector<trait_id> traits = who.get_mutations( true, true,

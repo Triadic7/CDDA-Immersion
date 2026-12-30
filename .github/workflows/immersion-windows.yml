@@ -1,8 +1,8 @@
-name: Immersion Windows x64
+name: NPC roadmap validation
 on:
   workflow_dispatch:
   push:
-    branches: [main, development]
+    branches: ['validation/npc-roadmap']
     paths:
       - '.github/workflows/immersion-windows.yml'
       - 'src/**'
@@ -254,21 +254,4 @@ jobs:
           name: CDDA-Immersion-smoke-logs
           path: immersion-test-logs/
           if-no-files-found: ignore
-          retention-days: 30
-      - name: Package portable game folder
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = 'Stop'
-          .\build-scripts\windist.ps1
-          if (-not (Test-Path 'bindist/cataclysm-tiles.exe')) { throw 'Executable missing' }
-          if (-not (Test-Path 'bindist/data/json')) { throw 'Game data missing' }
-          if (-not (Test-Path 'bindist/gfx')) { throw 'Graphics missing' }
-          if (-not (Test-Path 'bindist/data/sound/CC-Sounds')) { throw 'Bundled soundpack missing' }
-          if (-not (Test-Path 'bindist/data/mods/immersion_furniture_core/architecture_e27_segments.png')) { throw 'Architecture sprites missing' }
-          if (-not (Test-Path 'cataclysmdda-0.I.zip')) { throw 'Package missing' }
-      - uses: actions/upload-artifact@v4
-        with:
-          name: CDDA-Immersion-Windows-x64
-          path: cataclysmdda-0.I.zip
-          if-no-files-found: error
           retention-days: 30

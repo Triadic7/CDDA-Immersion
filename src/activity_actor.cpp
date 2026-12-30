@@ -20,6 +20,7 @@
 
 #include "action.h"
 #include "activity_actor_definitions.h"
+#include "immersion_autonomy.h"
 #include "immersion_life.h"
 #include "overmapbuffer.h"
 #include "activity_handlers.h"
@@ -2017,6 +2018,12 @@ bool read_activity_actor::npc_read( npc &learner )
     }
 
     book->mark_chapter_as_read( learner );
+    if( immersion_autonomy::marked_activity( learner ) ) {
+        const auto task = immersion_autonomy::current( learner );
+        if( task == immersion_autonomy::goal::study || task == immersion_autonomy::goal::leisure ) {
+            immersion_autonomy::confirm( learner, task );
+        }
+    }
     if( overmap_buffer.immersion_observer( learner ) ) {
         immersion_life::record( learner, immersion_life::event_kind::read_book, learner.pos_abs_omt() );
     }
@@ -4345,8 +4352,16 @@ void craft_activity_actor::do_turn( player_activity &act, Character &crafter )
         craft_item.remove_item();
         // We need to cache this before we cancel the activity else we risk Use After Free
         const bool will_continue = is_long;
+        npc *personal_worker = crafter.as_npc();
+        const bool personal_meal = personal_worker &&
+            immersion_autonomy::marked_activity( *personal_worker ) &&
+            immersion_autonomy::current( *personal_worker ) == immersion_autonomy::goal::meal &&
+            item( rec.result() ).is_food();
         crafter.cancel_activity();
         crafter.complete_craft( craft_copy, location );
+        if( personal_meal ) {
+            immersion_autonomy::confirm( *personal_worker, immersion_autonomy::goal::meal );
+        }
         if( npc *worker = crafter.as_npc(); worker && overmap_buffer.immersion_observer( *worker ) &&
             item( rec.result() ).is_food() ) {
             immersion_life::record( *worker, immersion_life::event_kind::prepared_food, worker->pos_abs_omt() );

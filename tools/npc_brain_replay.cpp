@@ -1,0 +1,131 @@
+// Standalone policy regression, intentionally not a native world simulation.
+// Build: g++ -std=c++17 -O2 -Wall -Wextra -pedantic tools/npc_brain_replay.cpp -o brain_replay
+#include "../src/immersion_npc_brain_policy.h"
+#include <cassert>
+#include <chrono>
+#include <iostream>
+#include <random>
+#include <set>
+
+namespace brain = immersion_npc_brain;
+using brain::goal;
+
+static void test_priority()
+{
+    brain::context c;
+    c.independent = true;
+    c.reader = true;
+    c.laid_back = true;
+    c.profession = goal::repair;
+    c.ambition = goal::study;
+    c.thirst = 120;
+    c.personal_need = goal::water;
+    c.community_need = goal::meal;
+    assert( brain::rank( c ).front().task == goal::water );
+    for( std::size_t i = 0; i < brain::task_ids.size(); ++i ) {
+        if( brain::task_ids[i] == goal::water ) {
+            c.next_allowed[i] = brain::blocked_until( 0 );
+        }
+    }
+    assert( brain::rank( c ).front().task == goal::explore );
+    c.now = 120;
+    assert( brain::rank( c ).front().task == goal::water );
+    c.thirst = 0;
+    c.personal_need = goal::none;
+    assert( brain::rank( c ).front().task == goal::meal );
+    brain::candidate a{ goal::study, brain::tier::personal, 30 };
+    brain::candidate b{ goal::repair, brain::tier::personal, 80 };
+    assert( !brain::should_preempt( a, b, false, true ) );
+    assert( brain::should_preempt( a, b, false, false ) );
+    assert( brain::should_preempt( a, b, true, true ) );
+    b.priority = brain::tier::survival;
+    assert( brain::should_preempt( a, b, false, true ) );
+}
+
+int main()
+{
+    test_priority();
+    std::mt19937 rng( 12345 );
+    constexpr int residents = 100;
+    constexpr int days = 30;
+    constexpr int tick = 180;
+    std::array<brain::context, residents> actors{};
+    for( int i = 0; i < residents; ++i ) {
+        auto &c = actors[i];
+        c.independent = true;
+        c.organized = rng() % 2;
+        c.reader = rng() % 2;
+        c.hardworking = rng() % 2;
+        c.laid_back = rng() % 2;
+        c.sociable = rng() % 2;
+        c.wanderer = rng() % 2;
+        c.hostile = i % 5 == 0;
+        c.profession = brain::task_ids[rng() % brain::task_ids.size()];
+        c.ambition = brain::task_ids[rng() % brain::task_ids.size()];
+    }
+    long long evaluations = 0, successes = 0, blocked = 0, exhausted = 0, urgent = 0;
+    const auto start = std::chrono::steady_clock::now();
+    for( int t = 0; t < 86400 * days; t += tick ) {
+        for( auto &c : actors ) {
+            c.now = t;
+            // Synthetic inputs exercise policy and failure fallback, not physical NPCs.
+            c.thirst = std::min( 160, c.thirst + static_cast<int>( rng() % 5 ) );
+            c.hunger = std::min( 200, c.hunger + static_cast<int>( rng() % 4 ) );
+            // Force a regional shortage once per day to exercise real urgent
+            // decision branches even if the ordinary synthetic supply is abundant.
+            if( t % 86400 == 0 ) {
+                c.thirst = 110;
+                c.hunger = 130;
+            }
+            c.personal_need = c.thirst >= 50 ? goal::water :
+                              c.hunger >= 70 ? goal::meal : goal::none;
+            c.community_need = t % 3600 < 1800 ? goal::water : goal::meal;
+            const auto rank = brain::rank( c );
+            const auto repeat = brain::rank( c );
+            std::set<goal> distinct;
+            bool found = false;
+            for( std::size_t j = 0; j < rank.size(); ++j ) {
+                assert( rank[j].task == repeat[j].task && rank[j].score == repeat[j].score );
+                assert( distinct.insert( rank[j].task ).second );
+            }
+            if( brain::urgent( c ) ) {
+                ++urgent;
+            }
+            for( const auto &v : rank ) {
+                if( v.reason != brain::rejection::none ) {
+                    continue;
+                }
+                assert( immersion_autonomy::personal_task_allowed( v.task, brain::urgent( c ), c.hostile ) );
+                auto pos = std::find( brain::task_ids.begin(), brain::task_ids.end(), v.task );
+                auto index = static_cast<std::size_t>( pos - brain::task_ids.begin() );
+                assert( c.next_allowed[index] <= t );
+                if( rng() % 5 == 0 ) {
+                    c.next_allowed[index] = brain::blocked_until( t );
+                    ++blocked;
+                    continue;
+                }
+                c.next_allowed[index] = t + immersion_autonomy::task_cooldown( v.task );
+                if( v.task == goal::water ) {
+                    c.thirst = std::max( 0, c.thirst - 65 );
+                }
+                if( v.task == goal::meal ) {
+                    c.hunger = std::max( 0, c.hunger - 80 );
+                }
+                ++successes;
+                found = true;
+                break;
+            }
+            if( !found ) {
+                ++exhausted;
+            }
+            ++evaluations;
+        }
+    }
+    assert( evaluations == 1440000 );
+    assert( successes > 0 && blocked > 0 && urgent > 0 );
+    const auto elapsed = std::chrono::duration<double>( std::chrono::steady_clock::now() - start ).count();
+    std::cout << "Synthetic policy replay: " << residents << " residents, " << days
+              << " days, " << evaluations << " decisions, " << successes << " selections, "
+              << blocked << " blocked attempts, " << exhausted << " no available task, "
+              << urgent << " urgent contexts, " << elapsed << " seconds.\n";
+}
