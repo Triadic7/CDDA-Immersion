@@ -37,6 +37,7 @@ inline void finish( npc &who, bool success )
     who.remove_value( anchor_key );
     who.remove_value( deadline_key );
     who.remove_value( activity_key );
+    who.remove_value( "imm_auto_facility" );
     who.set_value( next_key, now() + ( success ? successful_pause : retry_seconds ) );
 }
 inline void begin( npc &who, goal kind, int seconds )

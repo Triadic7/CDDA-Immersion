@@ -2022,7 +2022,7 @@ namespace
 bool immersion_ordinary_site( const oter_id &terrain )
 {
     const std::string id = terrain->get_type_id().str();
-    return ( id.size() == 8 && id.compare( 0, 6, "house_" ) == 0 &&
+    return immersion_life::custom_visit( id ) || ( id.size() == 8 && id.compare( 0, 6, "house_" ) == 0 &&
              id[6] >= '0' && id[6] <= '9' && id[7] >= '0' && id[7] <= '9' ) ||
            id == "s_grocery" || id == "s_grocery_1" || id == "s_pharm" ||
            id == "s_pharm_1" || id == "s_gas_1" || id == "s_gas_rural" ||
@@ -2083,6 +2083,12 @@ bool immersion_near_player( const tripoint_abs_omt &pos, const tripoint_abs_omt 
 // filter, but player allies, authored NPCs and mission participants are protected.
 static bool survivor_radio_eligible( const npc &who )
 {
+    // Local specialist contacts are only admitted while actually present and
+    // eligible for local duties; never reserve a meetup or move an authored NPC.
+    if( who.is_active() && immersion_life::specialist_resident( who ) &&
+        overmap_buffer.immersion_local_routines_allowed( who ) ) {
+        return true;
+    }
     return who.get_fac_id().str().compare( 0, 5, "solo_" ) == 0 &&
            who.get_unique_id().empty() && !who.is_player_ally() && !who.is_following() &&
            !who.is_shopkeeper() && !who.has_companion_mission() && !who.assigned_camp &&
@@ -2231,6 +2237,20 @@ void overmapbuffer::receive_survivor_radio( time_point now, const tripoint_abs_o
                     report = _( "I've been sheltering with another survivor around here." ); break;
                 case event_kind::arrived:
                     report = _( "Made it to shelter around here." ); break;
+                case event_kind::stored:
+                    report = _( "Dropped off some of my carried supplies around here." ); break;
+                case event_kind::supplies_shared:
+                    report = _( "Passed some spare supplies to another survivor here." ); break;
+                case event_kind::vehicle_seen:
+                    report = _( "Checked a stationary vehicle around here. Can't promise it runs." ); break;
+                case event_kind::request_food:
+                    report = _( "Running low on food I'm carrying. Keeping an eye out for more." ); break;
+                case event_kind::request_medicine:
+                    report = _( "Short on medical supplies. Anyone have spares?" ); break;
+                case event_kind::request_tools:
+                    report = _( "I could use some basic tools." ); break;
+                case event_kind::request_materials:
+                    report = _( "Low on repair materials. Looking for more." ); break;
             }
             event.reported = true;
             who.set_value( immersion_life::events_key, immersion_life::encode( events ) );
@@ -2373,7 +2393,19 @@ void overmapbuffer::receive_survivor_radio( time_point now, const tripoint_abs_o
                 _( "Noticed %s in the vicinity. Haven't checked inside." ),
                 _( "My route passes close to %s. Use your own judgment." )
             };
-            report = string_format( random_entry( location == speaker ? places : nearby_places ), name );
+            const auto kind = immersion_life::classify_site( terrain->get_type_id().str() );
+            using immersion_life::site_kind;
+            if( kind == site_kind::medical ) {
+                report = string_format( _( "Noticed %s. Might be worth scouting for medical supplies, but I haven't checked inside." ), name );
+            } else if( kind == site_kind::industrial || kind == site_kind::transport ) {
+                report = string_format( _( "There is %s around here. Might be of interest to someone looking for tools; no promises." ), name );
+            } else if( kind == site_kind::relief ) {
+                report = string_format( _( "Saw %s around here. Don't know whether any supplies remain." ), name );
+            } else if( kind == site_kind::research ) {
+                report = string_format( _( "Spotted %s. Haven't checked inside and wouldn't assume it's safe." ), name );
+            } else {
+                report = string_format( random_entry( location == speaker ? places : nearby_places ), name );
+            }
             // Composable, translation-safe variation without inventing facts.
             if( one_in( 4 ) ) {
                 report += " " + random_entry( chatter );
@@ -2417,9 +2449,18 @@ bool overmapbuffer::immersion_local_routines_allowed( const npc &who ) const
 {
     const auto record = immersion_actors.find( who.getID() );
     const bool autonomy = get_option<bool>( "IMM_NPC_AUTONOMY" );
+    bool specialist = false;
+    if( autonomy && immersion_life::specialist_resident( who ) ) {
+        const auto current = who.pos_abs_omt();
+        const auto om = overmaps.find( project_to<coords::om>( current.xy() ) );
+        if( current.z() == 0 && om != overmaps.end() ) {
+            const point_om_omt local = project_remain<coords::om>( current.xy() ).remainder;
+            specialist = immersion_life::specialist_home( om->second->ter( { local, 0 } )->get_type_id().str() );
+        }
+    }
     if( !who.is_active() ||
         !immersion_autonomy::local_eligible( ( immersion_independent( who, autonomy ) ||
-              ( autonomy && immersion_life::shelter_resident( who ) ) ),
+              ( autonomy && immersion_life::shelter_resident( who ) ) || specialist ),
             who.get_known_to_u(), autonomy, record != immersion_actors.end(),
             get_option<bool>( "IMM_LIVING_WORLD" ) ) ) {
         return false;
@@ -2468,6 +2509,8 @@ std::optional<tripoint_abs_omt> overmapbuffer::immersion_local_home( npc &who )
         }
         const point_om_omt local = project_remain<coords::om>( p.xy() ).remainder;
         return immersion_ordinary_site( om->second->ter( { local, p.z() } ) ) ||
+               ( immersion_life::specialist_resident( who ) &&
+                 immersion_life::specialist_home( om->second->ter( { local, p.z() } )->get_type_id().str() ) ) ||
                ( shelter && ( ( p == who.pos_abs_omt() && !here.is_outside( who.pos_bub() ) ) ||
                  ( saved && saved->is_tripoint() &&
                    project_to<coords::omt>( saved->tripoint() ) == p ) ) );
@@ -2718,8 +2761,9 @@ void overmapbuffer::advance_immersion_world( time_point now, const tripoint_abs_
                     }
                 }
                 if( rec.phase == 0 ) {
-                    rec.route = immersion_find_route( rec.position, player, std::nullopt,
-                                immersion_life::shortages( *who ) );
+                    const auto wanted = immersion_life::shortages( *who );
+                    immersion_life::note_shortage( *who, wanted );
+                    rec.route = immersion_find_route( rec.position, player, std::nullopt, wanted );
                     rec.phase = rec.route.empty() ? 0 : 1;
                     rec.due += rec.route.empty() ? 6_hours : 30_minutes;
                 }
@@ -2802,6 +2846,14 @@ void overmapbuffer::reconcile_immersion_site( map &here, const tripoint_abs_omt 
     }
     // Close even if reconciliation fails. No later retry may modify a played map.
     claim->second.closed = true;
+    const auto region = overmaps.find( project_to<coords::om>( site.xy() ) );
+    if( region == overmaps.end() ) {
+        return;
+    }
+    const point_om_omt local = project_remain<coords::om>( site.xy() ).remainder;
+    if( immersion_life::custom_visit( region->second->ter( { local, site.z() } )->get_type_id().str() ) ) {
+        return; // custom locations never lose loot to abstract reconciliation
+    }
     if( !fresh || calendar::turn > claim->second.claimed + 7_days ) {
         return;
     }
@@ -3196,6 +3248,26 @@ void overmapbuffer::immersion_census( overmap &om, time_point now )
         }
     }
 
+    const auto actual_food = []( npc &who, const tripoint_abs_omt &home ) {
+        int food = immersion_life::carried( who ).food;
+        const diag_value *stock = who.maybe_get_value( immersion_living_world::stockpile_key );
+        map &here = get_map();
+        if( stock && stock->is_tripoint() && here.inbounds( stock->tripoint() ) &&
+            project_to<coords::omt>( stock->tripoint() ) == home ) {
+            const auto tile = here.get_bub( stock->tripoint() );
+            const std::string owner = std::to_string( who.getID().get_value() );
+            for( const item &it : here.i_at( tile ) ) {
+                if( food >= 10 ) { break; }
+                if( it.get_owner() == who.get_fac_id() &&
+                    it.get_var( immersion_living_world::stockpile_key ) == owner &&
+                    it.is_food() && !it.is_medication() ) {
+                    ++food;
+                }
+            }
+        }
+        return std::min( 10, food );
+    };
+    std::set<character_id> counted;
     // Only actual enrolled NPCs may establish an independent shelter. Their
     // existing identities/positions are never duplicated or assigned to players.
     for( const auto &entry : immersion_actors ) {
@@ -3217,7 +3289,8 @@ void overmapbuffer::immersion_census( overmap &om, time_point now )
         snapshot &s = observed[r.home];
         s.kind = 1;
         ++s.residents;
-        s.supplies += std::min( 10, r.items );
+        s.supplies += actual_food( *who, r.home );
+        counted.insert( who->getID() );
     }
     size_t npcs_checked = 0;
     for( const auto &who : om.get_npcs() ) {
@@ -3233,6 +3306,29 @@ void overmapbuffer::immersion_census( overmap &om, time_point now )
                 ++camp->second.residents;
             }
             continue;
+        }
+        // A recently established local community is actual NPC membership,
+        // not a new offscreen actor. Count only real members at their home,
+        // once, with no location generation or private inventory simulation.
+        if( !counted.count( who->getID() ) && immersion_independent( *who, true ) ) {
+            const diag_value *community = who->maybe_get_value( immersion_life::community_key );
+            const diag_value *home = who->maybe_get_value( immersion_autonomy::home_key );
+            if( community && community->is_tripoint() && home && home->is_tripoint() ) {
+                const auto place = project_to<coords::omt>( community->tripoint() );
+                if( place == who->pos_abs_omt() && place == project_to<coords::omt>( home->tripoint() ) &&
+                    place.z() == 0 && project_to<coords::om>( place.xy() ) == om.pos() &&
+                    !om.find_camp( place.xy() ) &&
+                    ( !observed.count( place ) || observed.at( place ).kind == 1 ) ) {
+                    const point_om_omt local = project_remain<coords::om>( place.xy() ).remainder;
+                    if( immersion_ordinary_site( om.ter( { local, 0 } ) ) ) {
+                        snapshot &s = observed[place];
+                        s.kind = 1;
+                        ++s.residents;
+                        s.supplies += actual_food( *who, place );
+                        counted.insert( who->getID() );
+                    }
+                }
+            }
         }
         for( auto &entry : observed ) {
             if( entry.second.kind == 2 && rl_dist( who->pos_abs_omt().xy(), entry.first.xy() ) <= 6 ) {

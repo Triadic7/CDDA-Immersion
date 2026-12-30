@@ -961,3 +961,65 @@ TEST_CASE( "immersion_life_resource_ambitions", "[immersion][autonomy]" )
     CHECK( ambition_task( ambition::keeper ) == immersion_autonomy::goal::storage );
     CHECK( ambition_task( ambition::maker ) == immersion_autonomy::goal::repair );
 }
+
+// Role and site integration must not make protected custom facilities
+// eligible for abstract scavenging or replace the native need priority.
+TEST_CASE( "immersion_connected_professions_and_locations", "[immersion][integration]" )
+{
+    using namespace immersion_life;
+    CHECK( profession_for( "NC_EC_SS_MEDIC" ) == profession::medic );
+    CHECK( profession_for( "NC_EC_SS_MECHANIC" ) == profession::mechanic );
+    CHECK( profession_for( "NC_EC_SS_ELECTRICIAN" ) == profession::electrician );
+    CHECK( profession_for( "NC_EC_SS_CARPENTER" ) == profession::carpenter );
+    CHECK( profession_for( "NC_EC_SS_SCOUT" ) == profession::scout );
+    CHECK( profession_for( "NC_EC_SS_FARMER" ) == profession::farmer );
+    CHECK( profession_for( "NC_EC_SS_COOK" ) == profession::cook );
+    CHECK( profession_for( "NC_EC_SS_TAILOR" ) == profession::tailor );
+    CHECK( profession_for( "missing" ) == profession::general );
+    CHECK( professional_task( profession::mechanic ) == immersion_autonomy::goal::repair );
+    CHECK( professional_task( profession::cook ) == immersion_autonomy::goal::meal );
+    CHECK( professional_task( profession::general ) == immersion_autonomy::goal::none );
+    CHECK( preferred_job( profession::mechanic, "ACT_VEHICLE_REPAIR" ) );
+    CHECK_FALSE( preferred_job( profession::mechanic, "ACT_VEHICLE_DECONSTRUCTION" ) );
+    CHECK( preferred_job( profession::farmer, "ACT_MULTIPLE_FARM" ) );
+    CHECK( preferred_job( profession::carpenter, "ACT_MULTIPLE_CONSTRUCTION" ) );
+    CHECK( resource_need( { 1, 8, 5, 5 }, profession::medic ) == need::food );
+    CHECK( resource_need( { 2, 2, 1, 3 }, profession::medic ) == need::medicine );
+    CHECK( resource_need( { 2, 1, 1, 1 }, profession::mechanic ) == need::materials );
+    CHECK( resource_need( { 2, 1, 1, 1 }, profession::general ) == need::none );
+    CHECK_FALSE( surplus( { 2, 3, 2, 3 }, need::food ) );
+    CHECK_FALSE( surplus( { 2, 3, 2, 3 }, need::medicine ) );
+    CHECK_FALSE( surplus( { 2, 3, 2, 3 }, need::tools ) );
+    CHECK( surplus( { 3, 4, 3, 4 }, need::materials ) );
+    CHECK( material( "rag" ) );
+    CHECK_FALSE( material( "ec_lp_composite_stock" ) );
+    CHECK( prototype( "ec_lp_service_tool" ) );
+    CHECK( custom_visit( "ec_bi_cottage" ) );
+    CHECK( custom_visit( "ec_scp_abandoned_work_camp" ) );
+    CHECK_FALSE( custom_visit( "ec_bi_cottage_roof" ) );
+    CHECK_FALSE( custom_visit( "ec_lp_blacksite_0_0_g" ) );
+    CHECK_FALSE( custom_visit( "ec_ss_relief" ) );
+    CHECK( specialist_home( "ec_ss_relief" ) );
+    CHECK_FALSE( specialist_home( "ec_ss_relief_roof" ) );
+    CHECK( classify_site( "ec_lp_blacksite_0_0_g" ) == site_kind::research );
+    CHECK( classify_site( "ec_vc_medical_v1_0_0_z0" ) == site_kind::medical );
+    CHECK( classify_site( "ec_aq_shipyard_0_0_0" ) == site_kind::industrial );
+    CHECK( preferred_site( need::materials, "ec_scp_abandoned_work_camp" ) );
+}
+
+TEST_CASE( "immersion_connected_radio_observations", "[immersion][integration]" )
+{
+    using namespace immersion_life;
+    std::vector<event> events;
+    CHECK( remember( events, { request_event( need::materials ), 100, 2, 3, 0 } ) );
+    CHECK_FALSE( remember( events, { request_event( need::materials ), 101, 2, 3, 0 } ) );
+    CHECK( remember( events, { event_kind::stored, 102, 3, 4, 0 } ) );
+    CHECK( remember( events, { event_kind::supplies_shared, 103, 3, 4, 0 } ) );
+    CHECK( remember( events, { event_kind::vehicle_seen, 104, 3, 5, 0 } ) );
+    const auto decoded = decode( encode( events ) );
+    REQUIRE( decoded.size() == capacity );
+    CHECK( decoded[0].kind == event_kind::request_materials );
+    CHECK( decoded[3].kind == event_kind::vehicle_seen );
+    CHECK( next_report( decoded, 105 ) == 2 );
+    CHECK( next_report( decoded, 104 + lifetime ) == -1 );
+}

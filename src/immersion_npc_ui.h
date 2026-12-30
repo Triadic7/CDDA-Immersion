@@ -6,6 +6,7 @@
 #include "skill.h"
 #include "immersion_humanity.h"
 #include "immersion_autonomy.h"
+#include "immersion_life.h"
 #include "immersion_ui.h"
 #include "input_context.h"
 #include "item_location.h"
@@ -72,6 +73,46 @@ inline const char *objective_name( immersion_autonomy::goal current )
     }
     return "";
 }
+inline const char *profession_name( immersion_life::profession role )
+{
+    using immersion_life::profession;
+    switch( role ) {
+        case profession::medic: return _( "Field medic" );
+        case profession::mechanic: return _( "Vehicle mechanic" );
+        case profession::electrician: return _( "Electronics technician" );
+        case profession::carpenter: return _( "Carpenter" );
+        case profession::scout: return _( "Trail scout" );
+        case profession::farmer: return _( "Grower" );
+        case profession::cook: return _( "Camp cook" );
+        case profession::tailor: return _( "Clothing repairer" );
+        default: return _( "General survivor" );
+    }
+}
+inline const char *ambition_name( immersion_life::ambition value )
+{
+    using immersion_life::ambition;
+    switch( value ) {
+        case ambition::keeper: return _( "Maintain shelter and belongings" );
+        case ambition::scholar: return _( "Learn and study" );
+        case ambition::maker: return _( "Maintain equipment" );
+        case ambition::explorer: return _( "Explore surroundings" );
+        case ambition::neighbor: return _( "Build a comfortable routine" );
+        case ambition::provider: return _( "Provide for survival needs" );
+    }
+    return _( "Not yet selected" );
+}
+inline const char *shortage_name( immersion_life::need value )
+{
+    using immersion_life::need;
+    switch( value ) {
+        case need::none: return _( "No priority shortage" );
+        case need::food: return _( "Food" );
+        case need::medicine: return _( "Medicine" );
+        case need::tools: return _( "Tools" );
+        case need::materials: return _( "Repair materials" );
+    }
+    return _( "Not assessed" );
+}
 inline constexpr int classic_menu = -2;
 inline constexpr int closed_menu = -1;
 
@@ -97,10 +138,41 @@ class profile_window : public immersion_studio::window
         ImGui::TextWrapped( "%s", who.describe_mission().c_str() );
         if( who.in_sleep_state() ) {
             ImGui::TextUnformatted( _( "Sleeping" ) );
+        } else if( who.maybe_get_value( "imm_auto_facility" ) ) {
+            ImGui::TextUnformatted( _( "Approaching a suitable workstation or seat" ) );
         } else if( immersion_autonomy::current( who ) != immersion_autonomy::goal::none ) {
             ImGui::TextUnformatted( objective_name( immersion_autonomy::current( who ) ) );
         } else if( who.maybe_get_value( immersion_autonomy::music_key ) ) {
             ImGui::TextUnformatted( _( "Listening to music" ) );
+        }
+        ImGui::Separator();
+        ImGui::Text( _( "Profession: %s" ), profession_name( immersion_life::role( who ) ) );
+        const int ambition = immersion_autonomy::number( who, immersion_life::ambition_key, -1 );
+        if( ambition >= 0 && ambition <= static_cast<int>( immersion_life::ambition::provider ) ) {
+            ImGui::TextWrapped( _( "Personal ambition: %s" ),
+                               ambition_name( static_cast<immersion_life::ambition>( ambition ) ) );
+        }
+        const int need = immersion_autonomy::number( who, immersion_life::need_key, -1 );
+        ImGui::Text( _( "Last assessed carried supplies: %s" ),
+                     shortage_name( static_cast<immersion_life::need>( need ) ) );
+        if( who.maybe_get_value( immersion_life::community_key ) ) {
+            ImGui::TextUnformatted( _( "Shared shelter affiliation" ) );
+        }
+        if( who.maybe_get_value( immersion_life::return_key ) ) {
+            ImGui::TextUnformatted( _( "Intends to return to shelter" ) );
+        }
+        if( who.in_sleep_state() ) {
+            ImGui::TextUnformatted( _( "Available for personal tasks after waking" ) );
+        } else if( !who.is_safe() ) {
+            ImGui::TextUnformatted( _( "Personal tasks interrupted by danger" ) );
+        } else if( who.get_hunger() >= 100 || who.get_thirst() >= 80 ) {
+            ImGui::TextUnformatted( _( "Survival needs take priority" ) );
+        } else if( who.activity && !immersion_autonomy::marked_activity( who ) ) {
+            ImGui::TextUnformatted( _( "Working on a native activity or order" ) );
+        } else if( immersion_autonomy::current( who ) == immersion_autonomy::goal::none &&
+                   !immersion_autonomy::due( immersion_autonomy::now(),
+                       immersion_autonomy::number( who, immersion_autonomy::next_key ) ) ) {
+            ImGui::TextUnformatted( _( "Waiting for the next personal activity check" ) );
         }
         ImGui::Separator();
         const std::vector<trait_id> traits = who.get_mutations( true, true,

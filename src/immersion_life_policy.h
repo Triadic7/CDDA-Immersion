@@ -10,7 +10,8 @@
 
 namespace immersion_life
 {
-enum class event_kind : int { visited, scavenged, danger, returned, shared, community, arrived };
+enum class event_kind : int { visited, scavenged, danger, returned, shared, community, arrived, stored, supplies_shared, vehicle_seen,
+                              request_food, request_medicine, request_tools, request_materials };
 struct event {
     event_kind kind;
     int when;
@@ -40,7 +41,7 @@ inline std::vector<event> decode( const std::string &s )
     int kind, sent;
     event e{};
     while( out.size() < capacity && in >> kind >> e.when >> e.x >> e.y >> e.z >> sent ) {
-        if( kind < 0 || kind > static_cast<int>( event_kind::arrived ) ||
+        if( kind < 0 || kind > static_cast<int>( event_kind::request_materials ) ||
             e.when < 0 || e.z < -20 || e.z > 20 || ( sent != 0 && sent != 1 ) ) {
             return {};
         }
@@ -79,7 +80,7 @@ inline int priority( event_kind kind )
 {
     switch( kind ) {
         case event_kind::danger: return 4;
-        case event_kind::scavenged: return 3;
+        case event_kind::scavenged: case event_kind::supplies_shared: return 3;
         case event_kind::community: case event_kind::arrived: return 2;
         default: return 1;
     }
@@ -96,7 +97,116 @@ inline int next_report( const std::vector<event> &events, int now )
     return best;
 }
 
-enum class need : int { none, food, medicine, tools };
+enum class need : int { none, food, medicine, tools, materials };
+enum class profession : int { general, medic, mechanic, electrician, carpenter, scout, farmer, cook, tailor };
+inline profession profession_for( const std::string &id )
+{
+    if( id == "NC_EC_SS_MEDIC" ) { return profession::medic; }
+    if( id == "NC_EC_SS_MECHANIC" ) { return profession::mechanic; }
+    if( id == "NC_EC_SS_ELECTRICIAN" ) { return profession::electrician; }
+    if( id == "NC_EC_SS_CARPENTER" ) { return profession::carpenter; }
+    if( id == "NC_EC_SS_SCOUT" ) { return profession::scout; }
+    if( id == "NC_EC_SS_FARMER" ) { return profession::farmer; }
+    if( id == "NC_EC_SS_COOK" ) { return profession::cook; }
+    if( id == "NC_EC_SS_TAILOR" ) { return profession::tailor; }
+    return profession::general;
+}
+inline immersion_autonomy::goal professional_task( profession role )
+{
+    using immersion_autonomy::goal;
+    switch( role ) {
+        case profession::medic: case profession::scout: case profession::farmer: return goal::explore;
+        case profession::mechanic: case profession::electrician:
+        case profession::carpenter: case profession::tailor: return goal::repair;
+        case profession::cook: return goal::meal;
+        default: return goal::none;
+    }
+}
+// Only a tie-break among player-authorized jobs at the same assigned priority.
+inline bool preferred_job( profession role, const std::string &id )
+{
+    switch( role ) {
+        case profession::mechanic: return id == "ACT_VEHICLE_REPAIR";
+        case profession::electrician: return id == "ACT_MULTIPLE_DIS";
+        case profession::carpenter: return id == "ACT_MULTIPLE_CONSTRUCTION" ||
+                   id == "ACT_MULTIPLE_CHOP_PLANKS";
+        case profession::farmer: return id == "ACT_MULTIPLE_FARM";
+        case profession::cook: return id == "ACT_MULTIPLE_BUTCHER" || id == "ACT_MULTIPLE_FISH";
+        default: return false;
+    }
+}
+inline bool material( const std::string &id )
+{
+    return id == "rag" || id == "thread" || id == "scrap" || id == "wire" ||
+           id == "duct_tape" || id == "solder" || id == "nail" || id == "splinter";
+}
+inline bool prototype( const std::string &id )
+{
+    return id.compare( 0, 6, "ec_lp_" ) == 0;
+}
+inline bool custom_visit( const std::string &id )
+{
+    // Only small ground-level residential/work sites, never authored occupied
+    // shelters, large facilities, laboratories or their roof/floor variants.
+    return id == "ec_bi_cottage" || id == "ec_scp_abandoned_work_camp";
+}
+inline bool specialist_home( const std::string &id )
+{
+    return id == "ec_ss_relief" || id == "ec_ss_repair" ||
+           id == "ec_ss_woodland" || id == "ec_ss_garden";
+}
+enum class site_kind { ordinary, residential, industrial, medical, relief, transport, research, other };
+inline site_kind classify_site( const std::string &id )
+{
+    const auto starts = [&]( const char *p ) { return id.rfind( p, 0 ) == 0; };
+    if( starts( "ec_lp_" ) || starts( "ec_aq_platform_" ) ) { return site_kind::research; }
+    if( starts( "ec_le_field_hospital_" ) || starts( "ec_vc_medical_" ) ||
+        id == "ec_ss_relief" ) { return site_kind::medical; }
+    if( starts( "ec_le_" ) ) { return site_kind::relief; }
+    if( starts( "ec_aq_shipyard_" ) || starts( "ec_aq_repair_" ) ||
+        starts( "ec_ms_auto_" ) || starts( "ec_ms_hydro_" ) ||
+        id == "ec_scp_abandoned_work_camp" || id == "ec_ss_repair" ) { return site_kind::industrial; }
+    if( starts( "ec_ms_airport_" ) || starts( "ec_aq_terminal_" ) ||
+        starts( "ec_aq_ferry_terminal_" ) ) { return site_kind::transport; }
+    if( starts( "ec_vc_residential_" ) || starts( "ec_vc_mixed_" ) ||
+        id == "ec_bi_cottage" || id == "ec_ss_garden" || id == "ec_ss_woodland" ) { return site_kind::residential; }
+    return starts( "ec_" ) ? site_kind::other : site_kind::ordinary;
+}
+struct reserves {
+    int food = 0;
+    int medicine = 0;
+    int tools = 0;
+    int materials = 0;
+};
+inline need resource_need( const reserves &r, profession role )
+{
+    if( r.food < 2 ) { return need::food; }
+    if( r.medicine < ( role == profession::medic ? 3 : 1 ) ) { return need::medicine; }
+    if( r.tools == 0 ) { return need::tools; }
+    if( professional_task( role ) == immersion_autonomy::goal::repair && r.materials < 2 ) {
+        return need::materials;
+    }
+    return need::none;
+}
+inline event_kind request_event( need wanted )
+{
+    switch( wanted ) {
+        case need::food: return event_kind::request_food;
+        case need::medicine: return event_kind::request_medicine;
+        case need::tools: return event_kind::request_tools;
+        default: return event_kind::request_materials;
+    }
+}
+inline bool surplus( const reserves &r, need wanted )
+{
+    switch( wanted ) {
+        case need::food: return r.food > 2;
+        case need::medicine: return r.medicine > 3;
+        case need::tools: return r.tools > 2;
+        case need::materials: return r.materials > 3;
+        default: return false;
+    }
+}
 inline need supply_need( int food, int medicine, int tools )
 {
     return food < 2 ? need::food : medicine == 0 ? need::medicine :
@@ -106,7 +216,9 @@ inline bool preferred_site( need wanted, const std::string &id )
 {
     return ( wanted == need::food && id.compare( 0, 9, "s_grocery" ) == 0 ) ||
            ( wanted == need::medicine && id.compare( 0, 7, "s_pharm" ) == 0 ) ||
-           ( wanted == need::tools && id.compare( 0, 10, "s_hardware" ) == 0 );
+           ( ( wanted == need::tools || wanted == need::materials ) &&
+             ( id.compare( 0, 10, "s_hardware" ) == 0 || id == "ec_scp_abandoned_work_camp" ) ) ||
+           ( wanted == need::food && id == "ec_bi_cottage" );
 }
 enum class ambition : int { keeper, scholar, maker, explorer, neighbor, provider };
 inline ambition choose_ambition( bool organized, bool reader, bool hardworking,
