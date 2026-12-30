@@ -54,6 +54,18 @@ inline bool task_safe( bool enabled, bool safe, bool eligible, bool has_order,
     return enabled && safe && eligible && !has_order && !asleep &&
            hunger < 100 && thirst < 80 && !tired;
 }
+// Residents with unmet needs may still look for supplies or return home.
+inline bool resident_travel_safe( bool enabled, bool safe, bool eligible, bool has_order,
+                                  bool asleep, bool tired )
+{
+    return enabled && safe && eligible && !has_order && !asleep && !tired;
+}
+inline bool travel_goal( goal task )
+{
+    return task == goal::explore || task == goal::return_home;
+}
+inline constexpr const char *idle_reason_key = "imm_auto_idle_reason";
+enum class idle_reason : int { none, disabled, unsafe, ineligible, order, needs, cooldown, no_task };
 inline bool local_eligible( bool eligible_identity, bool known, bool local_opt_in,
                            bool enrolled, bool living_world )
 {

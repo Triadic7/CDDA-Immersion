@@ -10,7 +10,10 @@
 #include "cata_catch.h"
 #include "coordinates.h"
 #include "map.h"
+#include "memory_fast.h"
 #include "game_inventory.h"
+#include "game.h"
+#include "immersion_life.h"
 #include "immersion_ui.h"
 #include "immersion_controls.h"
 #include "immersion_living_world.h"
@@ -883,6 +886,14 @@ TEST_CASE( "immersion_autonomy_local_policy", "[immersion][autonomy]" )
     CHECK_FALSE( task_safe( true, true, true, false, false, 100, 0, false ) );
     CHECK_FALSE( task_safe( true, true, true, false, false, 0, 80, false ) );
     CHECK_FALSE( task_safe( true, true, true, false, false, 0, 0, true ) );
+    CHECK( resident_travel_safe( true, true, true, false, false, false ) );
+    CHECK_FALSE( resident_travel_safe( true, false, true, false, false, false ) );
+    CHECK_FALSE( resident_travel_safe( true, true, true, true, false, false ) );
+    CHECK_FALSE( resident_travel_safe( true, true, true, false, true, false ) );
+    CHECK_FALSE( resident_travel_safe( true, true, true, false, false, true ) );
+    CHECK( travel_goal( goal::explore ) );
+    CHECK( travel_goal( goal::return_home ) );
+    CHECK_FALSE( travel_goal( goal::rest ) );
     npc fresh;
     CHECK( current( fresh ) == goal::none );
     CHECK_FALSE( marked_activity( fresh ) );
@@ -895,6 +906,55 @@ TEST_CASE( "immersion_autonomy_local_policy", "[immersion][autonomy]" )
     CHECK_FALSE( due( now(), number( fresh, next_key ) ) );
     fresh.set_value( goal_key, 999 );
     CHECK( current( fresh ) == goal::none );
+}
+
+// Exercise the actual NPC move dispatcher, not just the goal-ordering policy.
+TEST_CASE( "immersion_starting_resident_moves_when_hungry", "[immersion][autonomy][npc]" )
+{
+    override_option enabled( "IMM_NPC_AUTONOMY", "true" );
+    clear_map();
+    map &here = get_map();
+    const tripoint_bub_ms origin{ 60, 60, 0 };
+    for( int dx = -3; dx <= 3; ++dx ) {
+        for( int dy = -3; dy <= 3; ++dy ) {
+            here.ter_set( origin + point( dx, dy ), ter_str_id( "t_floor" ) );
+        }
+    }
+    here.build_map_cache( 0, true );
+    const tripoint_bub_ms old_player = get_avatar().pos_bub();
+    get_avatar().setpos( here, origin + point( 0, 3 ) );
+    shared_ptr_fast<npc> resident = make_shared_fast<npc>();
+    resident->normalize();
+    resident->randomize( npc_class_id::NULL_ID() );
+    resident->spawn_at_precise( here.get_abs( origin ) );
+    overmap_buffer.insert_npc( resident );
+    g->load_npcs();
+    clear_character( *resident );
+    resident->set_attitude( NPCATT_NULL );
+    resident->mission = NPC_MISSION_SHELTER;
+    resident->set_fac( faction_id( "no_faction" ) );
+    resident->toggle_trait( trait_id( "NPC_STARTING_NPC" ) );
+    resident->set_hunger( 100 );
+    resident->set_thirst( 80 );
+    resident->set_sleepiness( 0 );
+    resident->set_value( immersion_autonomy::home_key, resident->pos_abs() );
+    const time_point old_time = calendar::turn;
+    set_time_to_day();
+    REQUIRE( resident->is_active() );
+    REQUIRE( immersion_life::shelter_resident( *resident ) );
+    REQUIRE( overmap_buffer.immersion_local_routines_allowed( *resident ) );
+    const tripoint_abs_ms start = resident->pos_abs();
+    for( int i = 0; i < 30 && resident->pos_abs() == start; ++i ) {
+        resident->set_moves( 100 );
+        resident->move();
+        calendar::turn += 10_seconds;
+    }
+    CHECK( resident->pos_abs() != start );
+    CHECK( resident->mission == NPC_MISSION_SHELTER );
+    CHECK( resident->pos_abs_omt() == project_to<coords::omt>( start ) );
+    clear_npcs();
+    get_avatar().setpos( here, old_player );
+    calendar::turn = old_time;
 }
 
 // Layout definitions only reorder native slots; malformed edits cannot replace them.

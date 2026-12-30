@@ -174,6 +174,24 @@ class profile_window : public immersion_studio::window
                        immersion_autonomy::number( who, immersion_autonomy::next_key ) ) ) {
             ImGui::TextUnformatted( _( "Waiting for the next personal activity check" ) );
         }
+        if( who.has_trait( trait_id( "NPC_STARTING_NPC" ) ) && !who.activity &&
+            immersion_autonomy::current( who ) == immersion_autonomy::goal::none ) {
+            using immersion_autonomy::idle_reason;
+            const int reason = immersion_autonomy::number( who, immersion_autonomy::idle_reason_key );
+            switch( static_cast<idle_reason>( reason ) ) {
+                case idle_reason::disabled:
+                    ImGui::TextUnformatted( _( "Local NPC autonomy is disabled" ) ); break;
+                case idle_reason::ineligible:
+                    ImGui::TextUnformatted( _( "No eligible local shelter routine" ) ); break;
+                case idle_reason::unsafe:
+                    ImGui::TextUnformatted( _( "Waiting for a safe area" ) ); break;
+                case idle_reason::order:
+                    ImGui::TextUnformatted( _( "Native task or order takes priority" ) ); break;
+                case idle_reason::no_task:
+                    ImGui::TextUnformatted( _( "No feasible task or safe destination found; will retry" ) ); break;
+                default: break;
+            }
+        }
         ImGui::Separator();
         const std::vector<trait_id> traits = who.get_mutations( true, true,
         []( const mutation_branch &m ) { return static_cast<bool>( m.personality_score ); } );

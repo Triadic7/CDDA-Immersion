@@ -1491,6 +1491,11 @@ void npc::move()
             print_action( "address_player %s", action );
         }
         if( action == npc_undecided && ai_cache.sound_alerts.empty() && ai_cache.guard_pos &&
+            *ai_cache.guard_pos == pos_abs() && !has_trait( trait_RETURN_TO_START_POS ) &&
+            get_option<bool>( "IMM_NPC_AUTONOMY" ) && immersion_life::shelter_resident( *this ) ) {
+            ai_cache.guard_pos = std::nullopt;
+        }
+        if( action == npc_undecided && ai_cache.sound_alerts.empty() && ai_cache.guard_pos &&
             !has_flag( json_flag_CANNOT_MOVE ) ) {
             tripoint_abs_ms return_guard_pos = *ai_cache.guard_pos;
             add_msg_debug( debugmode::DF_NPC, "NPC %s: returning to guard spot at x(%d) y(%d)", get_name(),
@@ -1553,7 +1558,9 @@ void npc::move()
         immersion_autonomy::current( *this ) != immersion_autonomy::goal::none &&
         ( action != npc_undecided || !is_safe() || !get_option<bool>( "IMM_NPC_AUTONOMY" ) ||
           !immersion_autonomy::safe_identity( *this ) || has_destination() ||
-          fetching_item || get_thirst() >= 80 || get_hunger() >= 100 ||
+          fetching_item || ( ( get_thirst() >= 80 || get_hunger() >= 100 ) &&
+              !( immersion_life::shelter_resident( *this ) &&
+                 immersion_autonomy::travel_goal( immersion_autonomy::current( *this ) ) ) ) ||
           get_sleepiness() >= static_cast<int>( sleepiness_levels::TIRED ) ) ) {
         immersion_autonomy::finish( *this, false );
     }
@@ -3895,17 +3902,31 @@ bool npc::immersion_autonomy_step()
     namespace aut = immersion_autonomy;
     using aut::goal;
     using immersion_humanity::habit;
-    if( !aut::task_safe( get_option<bool>( "IMM_NPC_AUTONOMY" ), is_safe(),
-                        aut::safe_identity( *this ), has_destination() || activity || fetching_item ||
-                        !backlog.empty() || has_stashed_activity(),
-                        in_sleep_state(), get_hunger(), get_thirst(),
-                        get_sleepiness() >= static_cast<int>( sleepiness_levels::TIRED ) ) ||
-        is_crouching() || is_prone() || has_flag( json_flag_CANNOT_MOVE ) ) {
+    const bool resident = immersion_life::shelter_resident( *this );
+    const auto idle = [&]( aut::idle_reason why ) {
+        if( has_trait( trait_id( "NPC_STARTING_NPC" ) ) &&
+            aut::number( *this, aut::idle_reason_key, -1 ) != static_cast<int>( why ) ) {
+            set_value( aut::idle_reason_key, static_cast<int>( why ) );
+        }
+    };
+    const bool enabled = get_option<bool>( "IMM_NPC_AUTONOMY" );
+    const bool eligible = aut::safe_identity( *this ) && !is_crouching() && !is_prone() &&
+                          !has_flag( json_flag_CANNOT_MOVE );
+    const bool ordered_work = has_destination() || activity || fetching_item ||
+                              !backlog.empty() || has_stashed_activity();
+    const bool tired = get_sleepiness() >= static_cast<int>( sleepiness_levels::TIRED );
+    const bool needs_supplies = get_hunger() >= 100 || get_thirst() >= 80;
+    if( !aut::resident_travel_safe( enabled, is_safe(), eligible, ordered_work,
+                                   in_sleep_state(), tired ) || ( needs_supplies && !resident ) ) {
+        idle( !enabled ? aut::idle_reason::disabled : !eligible ? aut::idle_reason::ineligible :
+              !is_safe() ? aut::idle_reason::unsafe : ordered_work ? aut::idle_reason::order :
+              aut::idle_reason::needs );
         return false;
     }
     const bool independent = overmap_buffer.immersion_local_routines_allowed( *this );
     const bool companion = aut::companion_allowed( *this );
     if( !independent && !assigned_camp && !companion ) {
+        idle( aut::idle_reason::ineligible );
         return false;
     }
     if( assigned_camp && immersion_camp::may_start_local_work( *this, calendar::turn ) &&
@@ -3915,26 +3936,39 @@ bool npc::immersion_autonomy_step()
     map &here = get_map();
     const int now = aut::now();
     const auto home = independent ? overmap_buffer.immersion_local_home( *this ) : std::nullopt;
+    if( resident && !home ) {
+        idle( aut::idle_reason::ineligible );
+        return false;
+    }
     const bool at_home = home && pos_abs_omt() == *home && !here.is_outside( pos_bub() );
     const auto safe_tile = [&]( const tripoint_bub_ms &p ) {
         return here.inbounds( p ) && p.z() == posz() && here.has_floor( p ) &&
                here.passable( p ) && !here.veh_at( p ) &&
                !here.has_flag( ter_furn_flag::TFLAG_SWIMMABLE, p ) &&
                !here.can_see_trap_at( p, *this ) && !sees_dangerous_field( p ) &&
-               !g->is_dangerous_tile( p ) && ( p == pos_bub() || g->is_empty( p ) );
+               !here.has_flag( ter_furn_flag::TFLAG_SHARP, p ) &&
+               !here.has_flag( ter_furn_flag::TFLAG_ROUGH, p ) &&
+               ( p == pos_bub() || g->is_empty( p ) );
     };
     const auto safe_step = [&]( const tripoint_bub_ms &p ) {
+        if( resident && home && pos_abs_omt() == *home &&
+            project_to<coords::omt>( here.get_abs( p ) ) != *home ) {
+            return false;
+        }
         return safe_tile( p ) || ( here.inbounds( p ) && p.z() == posz() &&
             here.has_floor( p ) && !here.veh_at( p ) &&
             !here.can_see_trap_at( p, *this ) && !sees_dangerous_field( p ) &&
-            !g->is_dangerous_tile( p ) && get_creature_tracker().creature_at( p ) == nullptr &&
+            !here.has_flag( ter_furn_flag::TFLAG_SHARP, p ) &&
+            !here.has_flag( ter_furn_flag::TFLAG_ROUGH, p ) &&
+            !here.has_flag( ter_furn_flag::TFLAG_SWIMMABLE, p ) &&
+            get_creature_tracker().creature_at( p ) == nullptr &&
             can_open_door( p, !here.is_outside( pos_bub() ) ) );
     };
     const auto visible_vehicle = [&]( const tripoint_bub_ms &p ) {
-        for( const tripoint_bub_ms &near : closest_points_first( p, 1 ) ) {
-            if( here.inbounds( near ) ) {
-                if( const optional_vpart_position vp = here.veh_at( near ) ) {
-                    if( !vp->vehicle().is_moving() && sees( here, near ) ) {
+        for( const tripoint_bub_ms &nearby_tile : closest_points_first( p, 1 ) ) {
+            if( here.inbounds( nearby_tile ) ) {
+                if( const optional_vpart_position vp = here.veh_at( nearby_tile ) ) {
+                    if( !vp->vehicle().is_moving() && sees( here, nearby_tile ) ) {
                         return true;
                     }
                 }
@@ -3943,6 +3977,10 @@ bool npc::immersion_autonomy_step()
         return false;
     };
     const goal active = aut::current( *this );
+    if( needs_supplies && active != goal::none && !aut::travel_goal( active ) ) {
+        aut::finish( *this, false );
+        return false;
+    }
     if( active == goal::rest ) {
         if( !aut::expired( now, aut::number( *this, aut::deadline_key ) ) &&
             safe_tile( pos_bub() ) ) {
@@ -4017,10 +4055,15 @@ bool npc::immersion_autonomy_step()
         aut::finish( *this, true );
     }
     if( !aut::due( now, aut::number( *this, aut::next_key ) ) ||
-        !calendar::once_every( 1_minutes ) ||
-        ( minute_of_hour<int>( calendar::turn ) + getID().get_value() ) % 3 != 0 ) {
+        ( !resident && ( !calendar::once_every( 1_minutes ) ||
+          ( minute_of_hour<int>( calendar::turn ) + getID().get_value() ) % 3 != 0 ) ) ) {
+        if( aut::number( *this, aut::idle_reason_key, -1 ) !=
+            static_cast<int>( aut::idle_reason::no_task ) ) {
+            idle( aut::idle_reason::cooldown );
+        }
         return false;
     }
+    idle( aut::idle_reason::none );
     if( independent ) {
         const diag_value *pending = maybe_get_value( immersion_life::return_key );
         if( pending && pending->is_tripoint() ) {
@@ -4079,6 +4122,13 @@ bool npc::immersion_autonomy_step()
     if( independent ) {
         const auto wanted = immersion_life::shortages( *this );
         immersion_life::note_shortage( *this, wanted );
+    }
+    if( resident ) {
+        const auto explore = std::find( ordered.begin(), ordered.end(), goal::explore );
+        const auto rest = std::find( ordered.begin(), ordered.end(), goal::rest );
+        if( rest < explore ) {
+            std::iter_swap( rest, explore );
+        }
     }
     const bool sheltered_work = at_home || ( assigned_camp && !here.is_outside( pos_bub() ) );
     const auto approach_facility = [&]( goal task ) {
@@ -4153,6 +4203,10 @@ bool npc::immersion_autonomy_step()
         return "imm_auto_task_" + std::to_string( static_cast<int>( task ) );
     };
     for( goal task : ordered ) {
+        if( needs_supplies && task != goal::water && task != goal::meal &&
+            task != goal::explore && task != goal::storage ) {
+            continue;
+        }
         const std::string key = task_key( task );
         if( !aut::due( now, aut::number( *this, key.c_str() ) ) ) {
             continue;
@@ -4313,7 +4367,8 @@ bool npc::immersion_autonomy_step()
             const int hour = hour_of_day<int>( calendar::turn );
             std::vector<std::pair<int, tripoint_bub_ms>> candidates;
             for( const tripoint_bub_ms &p : closest_points_first( pos_bub(), 6 ) ) {
-                if( rl_dist( pos_bub(), p ) < 3 || !safe_tile( p ) || !sees( here, p ) ||
+                if( rl_dist( pos_bub(), p ) < ( resident ? 1 : 3 ) || !safe_tile( p ) ||
+                    ( !sees( here, p ) && !( resident && rl_dist( pos_bub(), p ) == 1 ) ) ||
                     ( home && project_to<coords::omt>( here.get_abs( p ) ) != *home ) ||
                     ( last && last->is_tripoint() && last->tripoint() == here.get_abs( p ) ) ||
                     ( recent_danger && rl_dist( here.get_bub( danger->tripoint() ), p ) <= 2 ) ||
@@ -4353,7 +4408,7 @@ bool npc::immersion_autonomy_step()
             } );
             int tried = 0;
             for( const auto &candidate : candidates ) {
-                if( ++tried > 3 ) {
+                if( ++tried > ( resident ? 8 : 3 ) ) {
                     break;
                 }
                 const tripoint_bub_ms &p = candidate.second;
@@ -4374,6 +4429,26 @@ bool npc::immersion_autonomy_step()
                 move_to( path.front(), true );
                 started = true;
                 break;
+            }
+            // Narrow rooms and obstructed sightlines must not pin an idle resident.
+            // An adjacent, passable tile still has to satisfy every destination check.
+            if( resident && !started ) {
+                for( const auto &candidate : candidates ) {
+                    const tripoint_bub_ms &p = candidate.second;
+                    if( rl_dist( pos_bub(), p ) != 1 || !safe_tile( p ) ) {
+                        continue;
+                    }
+                    aut::begin( *this, task, aut::travel_seconds );
+                    if( at_home ) {
+                        set_value( immersion_life::return_key, pos_abs() );
+                    }
+                    set_value( aut::anchor_key, pos_abs() );
+                    set_value( aut::target_key, here.get_abs( p ) );
+                    path.clear();
+                    move_to( p, true );
+                    started = true;
+                    break;
+                }
             }
         } else if( task == goal::rest && ( at_home || companion || assigned_camp ) &&
                    safe_tile( pos_bub() ) ) {
@@ -4398,6 +4473,7 @@ bool npc::immersion_autonomy_step()
         }
     }
     aut::finish( *this, false );
+    idle( aut::idle_reason::no_task );
     return false;
 }
 
