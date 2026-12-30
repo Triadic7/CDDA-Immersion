@@ -71,7 +71,7 @@
     "monsters": [
       {
         "monster": "mon_ec_artifact_zombie",
-        "weight": 2
+        "weight": 5
       }
     ]
   }

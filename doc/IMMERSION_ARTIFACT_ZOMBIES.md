@@ -2,7 +2,7 @@
 
 Development base: 8d45e9e14da35d2a36f59d3c72b0ee1beb927aab.
 
-The Zombie Diversity Expanded mod adds an extremely rare roaming zombie (weight 2
+The Zombie Diversity Expanded mod adds an extremely rare roaming zombie (weight 5
 in the ordinary zombie group, whose base weights total roughly ten thousand).
 The native evolution system uses half-lives of 90 and 135 days, subject to
 world evolution settings. All three IDs have native monster descriptions and

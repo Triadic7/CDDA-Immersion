@@ -122,27 +122,27 @@
         "tiles": [
           {
             "id": "mon_ec_artifact_zombie",
-            "fg": 0
+            "fg": 24
           },
           {
             "id": "mon_ec_strange_zombie",
-            "fg": 1
+            "fg": 25
           },
           {
             "id": "mon_ec_bizarre_zombie",
-            "fg": 2
+            "fg": 26
           },
           {
             "id": "mon_ec_artifact_zombie_female",
-            "fg": 3
+            "fg": 27
           },
           {
             "id": "mon_ec_strange_zombie_female",
-            "fg": 4
+            "fg": 28
           },
           {
             "id": "mon_ec_bizarre_zombie_female",
-            "fg": 5
+            "fg": 29
           }
         ]
       }

@@ -1273,7 +1273,7 @@ void repair_item_finish( player_activity *act, Character *you, bool no_menu )
         const int old_level = you->get_skill_level( actor->used_skill );
         const repair_item_actor::attempt_hint attempt = actor->repair( *you, *used_tool,
                 fix_location, repeat == repeat_type::REFIT_ONCE || repeat == repeat_type::REFIT_FULL );
-        if( personal && attempt == repair_item_actor::AS_SUCCESS && you->as_npc() ) {
+        if( no_menu && attempt == repair_item_actor::AS_SUCCESS && you->as_npc() ) {
             immersion_life::record( *you->as_npc(), immersion_life::event_kind::repaired,
                                     you->pos_abs_omt() );
         }
