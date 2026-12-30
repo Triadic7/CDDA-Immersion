@@ -183,6 +183,11 @@ class overmapbuffer
         // Active-home lookup never generates or loads an overmap.
         std::optional<tripoint_abs_omt> immersion_local_home( npc &who );
         bool immersion_local_routines_allowed( const npc &who ) const;
+        bool immersion_observer( const npc &who ) const;
+        immersion_life::need immersion_community_need( const npc &who ) const;
+        std::optional<tripoint_abs_omt> immersion_evacuation( const npc &who ) const;
+        bool immersion_safe_shelter( const tripoint_abs_omt &pos ) const;
+        bool immersion_near_siege( const tripoint_abs_omt &pos ) const;
         // Called only by a powered, carried receiver on a scheduled minute.
         void receive_survivor_radio( time_point now, const tripoint_abs_omt &player );
         bool survivor_radio_holding( const npc &who, time_point now ) const;
@@ -648,6 +653,7 @@ class overmapbuffer
             int defenses = 0;
             int activity = 0; // smoothed 0..200
             int pressure = 0; // smoothed 0..100, not physical inventory
+            immersion_life::need communal_need = immersion_life::need::none;
             int desired = 0;
             int dispatched = 0; // actual members sent, not current living count
             int sieges = 0;
@@ -679,7 +685,7 @@ class overmapbuffer
                 const tripoint_abs_omt &from, const tripoint_abs_omt &player ) const;
         std::vector<tripoint_abs_omt> immersion_find_route( const tripoint_abs_omt &from,
                 const tripoint_abs_omt &player, const std::optional<tripoint_abs_omt> &destination,
-                immersion_life::need wanted = immersion_life::need::none );
+                immersion_life::need wanted = immersion_life::need::none, const npc *observer = nullptr );
         shared_ptr_fast<npc> immersion_find_actor( character_id id, const tripoint_abs_omt &pos );
         void immersion_count( const tripoint_abs_omt &site, bool loot );
 

@@ -1107,6 +1107,8 @@ class npc : public Character
         void assess_danger();
         void act_on_danger_assessment();
         bool is_safe() const;
+        // Stricter discretionary safety, without changing native combat engagement.
+        bool immersion_safe() const;
         // Functions which choose an action for a particular goal
         npc_action method_of_fleeing();
         npc_action method_of_attack();
@@ -1215,6 +1217,7 @@ class npc : public Character
         bool immersion_local_routine( bool deliberate_storage = false );
         bool immersion_repair_owned();
         bool immersion_autonomy_step();
+        bool immersion_evacuate();
         void immersion_stop_music();
         void immersion_cancel_autonomy();
         bool immersion_socialize();

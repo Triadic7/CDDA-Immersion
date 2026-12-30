@@ -10,7 +10,7 @@
 namespace r=immersion_survivor_radio;
 namespace l=immersion_life;
 using K=l::event_kind;
-std::string key(const l::event &e){return r::location_key("event:"+std::to_string(static_cast<int>(e.kind)),e.x,e.y,e.z);}
+std::string key(const l::event &e,int id){auto k=r::location_key("event:"+std::to_string(static_cast<int>(e.kind)),e.x,e.y,e.z);return e.kind==K::evacuated||e.kind==K::resettled?r::personal_key(k,id):k;}
 struct C {int id=0,x=0;std::vector<l::event> events;};
 struct Stats{int slots=0,reports=0,quiet=0,critical=0,evac=0,arrived=0,repeat=0,rotated=0;};
 // Deterministic 90-day model. Activities, route outcome, range and danger are
@@ -49,14 +49,14 @@ Stats simulate(int seed,bool busy){
        size_t j=rng()%candidates.size();roster.push_back(candidates[j]);candidates.erase(candidates.begin()+j);
      }
      assert(roster.size()<=static_cast<size_t>(cap));
-     auto pending_for=[&](const C &c){return l::next_report(c.events,now,[&](const l::event &e){return !r::already_covered(recent,key(e),e.when)&&r::available(recent,key(e),now,l::report_delay(e.kind));});};
+     auto pending_for=[&](const C &c){return l::next_report(c.events,now,[&](const l::event &e){return !r::already_covered(recent,key(e,c.id),e.when,now)&&r::available(recent,key(e,c.id),now,l::report_delay(e.kind));});};
      int highest=0,chosen=-1,pending=-1;
      for(int i:roster){assert(r::in_contact_range(people[i].x,0));int p=pending_for(people[i]);if(p>=0&&l::priority(people[i].events[p].kind)>highest){highest=l::priority(people[i].events[p].kind);chosen=i;pending=p;}}
-     std::string k;int delay=r::recent_lifetime;
-     if(chosen>=0){auto &e=people[chosen].events[pending];k=key(e);delay=l::report_delay(e.kind);e.reported=true;
+     std::string k;int delay=12*3600;
+     if(chosen>=0){auto &e=people[chosen].events[pending];k=key(e,chosen);delay=l::report_delay(e.kind);e.reported=true;
        out.critical+=highest>=4;out.evac+=e.kind==K::evacuated;out.arrived+=e.kind==K::resettled;
      }else{
-       for(int i:roster){auto candidate=r::location_key("landmark",people[i].x,0,0);if(r::available(recent,candidate,now)){k=candidate;break;}}
+       for(int i:roster){auto candidate=r::location_key("landmark",people[i].x,0,0);if(r::available(recent,candidate,now,delay)){k=candidate;break;}}
      }
      if(k.empty()){++out.quiet;continue;}
      assert(r::available(recent,k,now,delay));r::record(recent,k,now);++out.reports;
@@ -93,11 +93,11 @@ int main(){
    assert(dispatch<=static_cast<size_t>(budget)&&dispatch<=static_cast<size_t>(n));
    assert(dispatch+(n-dispatch)==static_cast<size_t>(n));
    auto concrete=r::dispatchable_population(n,budget,false);
-   assert(concrete==0||concrete==static_cast<size_t>(n));
+   assert(concrete==dispatch);
    if(dispatch&&dispatch<static_cast<size_t>(n))++splits;
  }
  assert(r::dispatchable_population(20,8,true)==8);
- assert(r::dispatchable_population(20,8,false)==0);
+ assert(r::dispatchable_population(20,8,false)==8);
  std::cout<<"PASS priority protection, evacuation supersession, save encoding, semantic cooldown, "<<701*601<<" population/budget combinations ("<<splits<<" splits)\n";
  for(bool busy:{false,true}){Stats all;
    for(int i=0;i<64;++i){auto x=simulate(i,busy);all.slots+=x.slots;all.reports+=x.reports;all.quiet+=x.quiet;all.critical+=x.critical;all.evac+=x.evac;all.arrived+=x.arrived;all.rotated+=x.rotated;}

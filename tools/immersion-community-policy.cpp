@@ -12,7 +12,7 @@ int main(){
     assert(!w::shared_stock_access(home,""));
     assert(!w::shared_stock_access("123",home));
     assert(a::personal_task_allowed(a::goal::storage,false,true));
-    assert(!a::personal_task_allowed(a::goal::study,false,true));
+    assert(a::personal_task_allowed(a::goal::study,false,true)); assert(!a::personal_task_allowed(a::goal::study,true,true));
     assert(a::personal_task_allowed(a::goal::water,true,false));
     assert(l::resource_need({0,3,1,1,0},l::profession::general,150,120)==l::need::water);
     int checks=0;

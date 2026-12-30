@@ -11,7 +11,7 @@
 namespace immersion_life
 {
 enum class event_kind : int { visited, scavenged, danger, returned, shared, community, arrived, stored, supplies_shared, vehicle_seen,
-                              request_food, request_medicine, request_tools, request_materials, request_water, siege_near, settlement_shortage, evacuated, resettled };
+                              request_food, request_medicine, request_tools, request_materials, request_water, siege_near, settlement_shortage, evacuated, resettled, read_book, repaired, prepared_food, secured, water_source, settlement_water };
 struct event {
     event_kind kind;
     int when;
@@ -20,7 +20,7 @@ struct event {
     int z;
     bool reported = false;
 };
-inline constexpr int capacity = 4;
+inline constexpr int capacity = 12;
 inline constexpr int lifetime = 24 * 60 * 60;
 inline constexpr int repeat_delay = 60 * 60;
 inline bool fresh( const event &e, int now )
@@ -34,14 +34,14 @@ inline bool same( const event &a, const event &b )
 inline std::vector<event> decode( const std::string &s )
 {
     std::vector<event> out;
-    if( s.size() > 512 ) {
+    if( s.size() > 2048 ) {
         return out;
     }
     std::istringstream in( s );
     int kind, sent;
     event e{};
     while( out.size() < capacity && in >> kind >> e.when >> e.x >> e.y >> e.z >> sent ) {
-        if( kind < 0 || kind > static_cast<int>( event_kind::resettled ) ||
+        if( kind < 0 || kind > static_cast<int>( event_kind::settlement_water ) ||
             e.when < 0 || e.z < -20 || e.z > 20 || ( sent != 0 && sent != 1 ) ) {
             return {};
         }
@@ -66,6 +66,7 @@ inline int priority( event_kind kind )
         case event_kind::evacuated: case event_kind::siege_near: return 6;
         case event_kind::danger: return 5;
         case event_kind::settlement_shortage: case event_kind::resettled: return 4;
+        case event_kind::request_water: case event_kind::request_food: case event_kind::settlement_water: return 4;
         case event_kind::scavenged: case event_kind::supplies_shared: return 3;
         case event_kind::community: case event_kind::arrived: return 2;
         default: return 1;
@@ -73,7 +74,13 @@ inline int priority( event_kind kind )
 }
 inline int report_delay( event_kind kind )
 {
-    return priority( kind ) >= 4 ? 12 * repeat_delay : 24 * repeat_delay;
+    switch( kind ) {
+        case event_kind::evacuated: case event_kind::resettled: return 0;
+        case event_kind::danger: case event_kind::siege_near: return 3 * repeat_delay;
+        case event_kind::settlement_shortage: case event_kind::request_water:
+        case event_kind::request_food: case event_kind::settlement_water: return 6 * repeat_delay;
+        default: return 12 * repeat_delay;
+    }
 }
 inline bool remember( std::vector<event> &events, const event &e )
 {
@@ -83,11 +90,11 @@ inline bool remember( std::vector<event> &events, const event &e )
     if( e.kind == event_kind::evacuated ) {
         events.erase( std::remove_if( events.begin(), events.end(), [&]( const event &old ) {
             return old.x == e.x && old.y == e.y && old.z == e.z &&
-                   ( old.kind == event_kind::siege_near || old.kind == event_kind::settlement_shortage );
+                   ( old.kind == event_kind::siege_near || old.kind == event_kind::settlement_shortage || old.kind == event_kind::settlement_water );
         } ), events.end() );
     }
     if( std::any_of( events.begin(), events.end(), [&]( const event &old ) {
-        return same( old, e ) && e.when - old.when < report_delay( e.kind );
+        return same( old, e ) && ( old.when == e.when || e.when - old.when < std::max( repeat_delay, report_delay( e.kind ) ) );
     } ) ) {
         return false;
     }
@@ -226,6 +233,34 @@ inline event_kind request_event( need wanted )
         default: return event_kind::request_materials;
     }
 }
+// Charge counts are a bounded portion estimate, not an arbitrary conversion to calories.
+inline int portions( bool by_charges, int charges )
+{
+    return by_charges ? std::clamp( charges, 0, 100 ) : 1;
+}
+inline need community_shortage( const reserves &r, int residents )
+{
+    if( residents < 2 ) { return need::none; }
+    if( r.water < residents * 2 ) { return need::water; }
+    if( r.food < residents * 2 ) { return need::food; }
+    if( r.medicine < residents ) { return need::medicine; }
+    if( r.tools < ( residents + 1 ) / 2 ) { return need::tools; }
+    if( r.materials < residents ) { return need::materials; }
+    return need::none;
+}
+inline need community_objective( need personal, need communal, const reserves &r, int hunger, int thirst )
+{
+    if( hunger >= 100 || thirst >= 80 || personal == need::food || personal == need::water ) {
+        return personal;
+    }
+    if( communal == need::water && r.water < 5 ) { return communal; }
+    if( communal == need::food && r.food < 5 ) { return communal; }
+    if( personal != need::none ) { return personal; }
+    if( communal == need::medicine && r.medicine < 4 ) { return communal; }
+    if( communal == need::tools && r.tools < 3 ) { return communal; }
+    if( communal == need::materials && r.materials < 5 ) { return communal; }
+    return personal;
+}
 inline bool surplus( const reserves &r, need wanted )
 {
     switch( wanted ) {
@@ -258,7 +293,7 @@ inline bool relocation_allowed( need wanted, int shortage_age, int since_move,
 {
     return ( wanted == need::food || wanted == need::water ) &&
            shortage_age >= 12 * 60 * 60 && since_move >= 24 * 60 * 60 &&
-           !has_stockpile && preferred && safe_site;
+           (!has_stockpile || shortage_age >= 48 * 60 * 60) && preferred && safe_site;
 }
 enum class ambition : int { keeper, scholar, maker, explorer, neighbor, provider };
 inline ambition choose_ambition( bool organized, bool reader, bool hardworking,

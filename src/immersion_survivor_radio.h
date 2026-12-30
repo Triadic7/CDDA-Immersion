@@ -3,6 +3,7 @@
 #define CATA_SRC_IMMERSION_SURVIVOR_RADIO_H
 
 #include <cstdint>
+#include <limits>
 #include <algorithm>
 #include <string>
 #include <utility>
@@ -16,7 +17,7 @@ constexpr int minutes_per_day = 1440;
 constexpr int contact_range = 60;
 constexpr bool in_contact_range( int distance, int vertical_difference )
 {
-    return distance <= contact_range && vertical_difference >= -2 && vertical_difference <= 2;
+    return distance >= 0 && distance <= contact_range && vertical_difference >= -2 && vertical_difference <= 2;
 }
 
 // Stable daily schedule, independent of reception, region, reload and number of radios.
@@ -81,10 +82,11 @@ inline bool available( const recent_reports &recent, const std::string &key, int
                now - entry.second < delay;
     } );
 }
-inline bool already_covered( const recent_reports &recent, const std::string &key, int observed )
+inline bool already_covered( const recent_reports &recent, const std::string &key, int observed,
+                             int now = std::numeric_limits<int>::max() )
 {
     return std::any_of( recent.begin(), recent.end(), [&]( const auto &entry ) {
-        return entry.first == key && entry.second >= observed;
+        return entry.first == key && entry.second >= observed && entry.second <= now;
     } );
 }
 inline void record( recent_reports &recent, const std::string &key, int now )
@@ -97,13 +99,16 @@ inline void record( recent_reports &recent, const std::string &key, int now )
     }
     recent.emplace_back( key, now );
 }
-inline size_t dispatchable_population( size_t members, int remaining, bool abstract_group )
+inline std::string personal_key( const std::string &location, int id )
+{
+    return location + ":npc:" + std::to_string( id );
+}
+inline size_t dispatchable_population( size_t members, int remaining, bool /*abstract_group*/ )
 {
     if( remaining <= 0 || members == 0 ) {
         return 0;
     }
-    return members <= static_cast<size_t>( remaining ) ? members :
-           abstract_group ? static_cast<size_t>( remaining ) : 0;
+    return std::min( members, static_cast<size_t>( remaining ) );
 }
 } // namespace immersion_survivor_radio
 #endif // CATA_SRC_IMMERSION_SURVIVOR_RADIO_H

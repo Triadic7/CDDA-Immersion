@@ -20,6 +20,8 @@
 
 #include "action.h"
 #include "activity_actor_definitions.h"
+#include "immersion_life.h"
+#include "overmapbuffer.h"
 #include "activity_handlers.h"
 #include "advanced_inv.h"
 #include "avatar.h"
@@ -2015,6 +2017,9 @@ bool read_activity_actor::npc_read( npc &learner )
     }
 
     book->mark_chapter_as_read( learner );
+    if( overmap_buffer.immersion_observer( learner ) ) {
+        immersion_life::record( learner, immersion_life::event_kind::read_book, learner.pos_abs_omt() );
+    }
     if( get_option<bool>( "IMM_NPC_ACTION_LOG" ) && !learner.is_hallucination() &&
         get_player_character().sees( here, learner ) ) {
         add_msg( m_info, _( "%1$s finishes reading a chapter of %2$s." ),
@@ -4342,6 +4347,10 @@ void craft_activity_actor::do_turn( player_activity &act, Character &crafter )
         const bool will_continue = is_long;
         crafter.cancel_activity();
         crafter.complete_craft( craft_copy, location );
+        if( npc *worker = crafter.as_npc(); worker && overmap_buffer.immersion_observer( *worker ) &&
+            item( rec.result() ).is_food() ) {
+            immersion_life::record( *worker, immersion_life::event_kind::prepared_food, worker->pos_abs_omt() );
+        }
         if( will_continue ) {
             if( crafter.making_would_work( crafter.lastrecipe, craft_copy.get_making_batch_size() ) ) {
                 crafter.last_craft->execute( location );

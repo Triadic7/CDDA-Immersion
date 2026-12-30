@@ -1079,7 +1079,7 @@ TEST_CASE( "immersion_connected_radio_observations", "[immersion][integration]" 
     CHECK( remember( events, { event_kind::supplies_shared, 103, 3, 4, 0 } ) );
     CHECK( remember( events, { event_kind::vehicle_seen, 104, 3, 5, 0 } ) );
     const auto decoded = decode( encode( events ) );
-    REQUIRE( decoded.size() == capacity );
+    REQUIRE( decoded.size() == 4 );
     CHECK( decoded[0].kind == event_kind::request_materials );
     CHECK( decoded[3].kind == event_kind::vehicle_seen );
     CHECK( next_report( decoded, 105 ) == 2 );
@@ -1094,7 +1094,7 @@ TEST_CASE( "immersion_reliability_policy", "[immersion][autonomy]" )
     CHECK( personal_task_allowed( goal::water, true, false ) );
     CHECK_FALSE( personal_task_allowed( goal::study, true, false ) );
     CHECK( personal_task_allowed( goal::explore, false, true ) );
-    CHECK_FALSE( personal_task_allowed( goal::study, false, true ) );
+    CHECK( personal_task_allowed( goal::study, false, true ) );
     CHECK( independent_attitude( true, true ) );
     CHECK_FALSE( independent_attitude( true, false ) );
     CHECK( excursion_allowed( false, true, 8, 12 ) );
@@ -1163,9 +1163,14 @@ TEST_CASE( "immersion_social_pair_independent_of_player_sleep", "[immersion][npc
     a->immersion_socialize();
     CHECK( a->maybe_get_value( "imm_humanity_last_chat" ) != nullptr );
     CHECK( b->maybe_get_value( "imm_humanity_last_chat" ) != nullptr );
-    spawn_test_monster( "mon_zombie", a_pos + point( 0, 2 ), false );
+    monster &threat = spawn_test_monster( "mon_zombie", a_pos + point( 0, 2 ), false );
+    threat.anger = 100;
+    threat.morale = 100;
+    here.build_map_cache( 0, true );
+    CHECK( threat.attitude_to( *a ) == Creature::Attitude::HOSTILE );
+    CHECK( a->sees( here, threat ) );
     a->regen_ai_cache();
-    CHECK_FALSE( a->is_safe() );
+    CHECK_FALSE( a->immersion_safe() );
     const int elapsed = immersion_autonomy::now();
     a->set_value( "imm_humanity_last_chat", elapsed - 2 * 60 * 60 );
     b->set_value( "imm_humanity_last_chat", elapsed - 2 * 60 * 60 );
@@ -1187,7 +1192,7 @@ TEST_CASE( "immersion_shared_stockpile_scope", "[immersion]" )
     CHECK_FALSE( shared_stock_access( home, "" ) );
     CHECK_FALSE( shared_stock_access( "17", home ) );
     CHECK( immersion_autonomy::personal_task_allowed( immersion_autonomy::goal::storage, false, true ) );
-    CHECK_FALSE( immersion_autonomy::personal_task_allowed( immersion_autonomy::goal::study, false, true ) );
+    CHECK( immersion_autonomy::personal_task_allowed( immersion_autonomy::goal::study, false, true ) );
     CHECK( immersion_life::resource_need( { 0, 3, 1, 1, 0 },
            immersion_life::profession::general, 150, 120 ) == immersion_life::need::water );
 }
@@ -1220,7 +1225,7 @@ TEST_CASE( "immersion_radio_critical_evidence_and_semantic_cooldowns", "[immersi
     CHECK( radio::already_covered( recent, key, 99 ) );
     CHECK_FALSE( radio::already_covered( recent, key, 101 ) );
     CHECK( radio::dispatchable_population( 20, 8, true ) == 8 );
-    CHECK( radio::dispatchable_population( 20, 8, false ) == 0 );
+    CHECK( radio::dispatchable_population( 20, 8, false ) == 8 );
     CHECK( radio::dispatchable_population( 0, 8, true ) == 0 );
 }
 
@@ -1239,4 +1244,30 @@ TEST_CASE( "immersion_radio_cooldown_save_roundtrip", "[immersion][radio]" )
     JsonOut json2( saved );
     restored.serialize_immersion_world( json2 );
     CHECK( saved.str() == out.str() );
+}
+
+TEST_CASE( "immersion_connected_reliability_2_policy", "[immersion][integration]" )
+{
+    namespace life = immersion_life;
+    namespace radio = immersion_survivor_radio;
+    using life::need;
+    using life::event_kind;
+    CHECK( life::portions( true, 50 ) == 50 );
+    CHECK( life::portions( true, -2 ) == 0 );
+    CHECK( life::portions( false, 0 ) == 1 );
+    CHECK( life::community_shortage( { 20, 5, 5, 5, 1 }, 5 ) == need::water );
+    CHECK( life::community_objective( need::medicine, need::water, { 3, 0, 1, 1, 2 }, 0, 0 ) == need::water );
+    CHECK( life::community_objective( need::food, need::water, { 0, 0, 1, 1, 2 }, 150, 0 ) == need::food );
+    CHECK( life::relocation_allowed( need::water, 48 * 3600, 86400, true, true, true ) );
+    CHECK( life::report_delay( event_kind::evacuated ) == 0 );
+    CHECK( life::priority( event_kind::request_water ) >= 4 );
+    CHECK( radio::personal_key( "event:17:1:1:0", 1 ) != radio::personal_key( "event:17:1:1:0", 2 ) );
+    CHECK_FALSE( radio::already_covered( { { "future", 2000 } }, "future", 1000, 1000 ) );
+    std::vector<life::event> events;
+    for( int i = 0; i < 8; ++i ) {
+        CHECK( life::remember( events, { event_kind::siege_near, 100 + i, i, 0, 0 } ) );
+    }
+    CHECK( life::remember( events, { event_kind::request_water, 109, 0, 0, 0 } ) );
+    CHECK( life::decode( life::encode( events ) ).size() == 9 );
+    CHECK( radio::dispatchable_population( 100, 50, false ) == 50 );
 }

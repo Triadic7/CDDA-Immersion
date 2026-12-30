@@ -75,7 +75,10 @@ inline bool personal_task_allowed( goal task, bool urgent, bool hostile )
     // Safe hostile actors may do immediate inventory storage without changing
     // their combat attitude. Native activity missions remain excluded.
     return ( !urgent || survival_task( task ) ) &&
-           ( !hostile || travel_goal( task ) || task == goal::storage );
+           ( !hostile || travel_goal( task ) || task == goal::storage ||
+             task == goal::meal || task == goal::water || task == goal::repair ||
+             task == goal::security || task == goal::study || task == goal::leisure ||
+             task == goal::rest );
 }
 inline bool excursion_allowed( bool in_home, bool anchored, int distance, int hour )
 {
