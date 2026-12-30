@@ -629,6 +629,7 @@ class overmapbuffer
         // Real NPC IDs, not synthetic contacts. Keep a bounded regional roster and
         // one world-wide consumed broadcast instant, not a message history.
         std::map<point_abs_om, std::vector<character_id>> survivor_radio_rosters;
+        std::vector<std::pair<std::string, int>> survivor_radio_recent;
         time_point survivor_radio_last = calendar::before_time_starts;
         struct survivor_radio_meeting {
             tripoint_abs_omt position;
@@ -655,6 +656,7 @@ class overmapbuffer
             time_point next_siege = calendar::turn_zero;
             time_point mobilize_until = calendar::turn_zero;
             time_point evacuate_until = calendar::turn_zero;
+            time_point siege_near_until = calendar::turn_zero;
             tripoint_abs_omt evacuation_target;
         };
         static constexpr size_t immersion_settlement_cap = 512;

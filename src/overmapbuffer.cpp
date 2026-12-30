@@ -271,6 +271,7 @@ void overmapbuffer::reset()
 void overmapbuffer::clear()
 {
     survivor_radio_rosters.clear();
+    survivor_radio_recent.clear();
     survivor_radio_meetings.clear();
     survivor_radio_last = calendar::before_time_starts;
     immersion_actors.clear();
@@ -2167,11 +2168,15 @@ void overmapbuffer::receive_survivor_radio( time_point now, const tripoint_abs_o
     auto &roster = survivor_radio_rosters[region];
     const size_t limit = roster_limit( region.x(), region.y() );
     roster.erase( std::remove_if( roster.begin(), roster.end(), [&]( character_id id ) {
-        return candidates.count( id ) == 0;
+        const auto found = candidates.find( id );
+        return found == candidates.end() ||
+               !in_contact_range( rl_dist( found->second->pos_abs_omt().xy(), player.xy() ),
+                                  found->second->pos_abs_omt().z() - player.z() );
     } ), roster.end() );
     std::vector<character_id> nearby;
     for( const auto &entry : candidates ) {
-        if( rl_dist( entry.second->pos_abs_omt().xy(), player.xy() ) <= contact_range &&
+        if( in_contact_range( rl_dist( entry.second->pos_abs_omt().xy(), player.xy() ),
+                              entry.second->pos_abs_omt().z() - player.z() ) &&
             std::find( roster.begin(), roster.end(), entry.first ) == roster.end() ) {
             nearby.push_back( entry.first );
         }
@@ -2184,8 +2189,8 @@ void overmapbuffer::receive_survivor_radio( time_point now, const tripoint_abs_o
     std::vector<shared_ptr_fast<npc>> reachable;
     for( character_id id : roster ) {
         const auto &who = candidates.at( id );
-        if( rl_dist( who->pos_abs_omt().xy(), player.xy() ) <= contact_range &&
-            std::abs( who->pos_abs_omt().z() - player.z() ) <= 2 &&
+        if( in_contact_range( rl_dist( who->pos_abs_omt().xy(), player.xy() ),
+                              who->pos_abs_omt().z() - player.z() ) &&
             ( !who->is_active() || !who->in_sleep_state() ) ) {
             reachable.push_back( who );
         }
@@ -2193,234 +2198,308 @@ void overmapbuffer::receive_survivor_radio( time_point now, const tripoint_abs_o
     if( reachable.empty() ) {
         return;
     }
-    std::vector<shared_ptr_fast<npc>> with_events;
-    for( const auto &candidate : reachable ) {
-        if( immersion_life::next_report( immersion_life::observations( *candidate ),
-                                        immersion_autonomy::now() ) >= 0 ) {
-            with_events.push_back( candidate );
-        }
-    }
-    npc &who = *random_entry( with_events.empty() ? reachable : with_events );
-    tripoint_abs_omt location = who.pos_abs_omt();
-    std::string report;
-    const auto actor = immersion_actors.find( who.getID() );
-    // A real NPC can intend to remain at its current position, never teleport.
-    // Both native overmap movement and the living-world scheduler honor this
-    // bounded pause, but active NPC AI, evacuation and missions take priority.
-    if( one_in( 20 ) && !who.is_active() && !survivor_radio_holding( who, now ) &&
-        survivor_radio_meetings.size() < immersion_actor_cap ) {
-        const auto threat = immersion_settlements.find(
-                                actor == immersion_actors.end() ? location : actor->second.home );
-        if( threat == immersion_settlements.end() || threat->second.evacuate_until <= now ) {
-            const int hours = rng( 6, 48 );
-            survivor_radio_meetings[who.getID()] = { location, now + hours * 1_hours };
-            report = string_format( _( "I'll try to stay here for %d hours. If you come by, announce yourself." ),
-                                    hours );
-        }
-    }
-    if( report.empty() ) {
-        auto events = immersion_life::observations( who );
-        const int pending = immersion_life::next_report( events, immersion_autonomy::now() );
-        if( pending >= 0 ) {
-            auto &event = events[pending];
-            location = tripoint_abs_omt( event.x, event.y, event.z );
-            using immersion_life::event_kind;
-            switch( event.kind ) {
-                case event_kind::visited:
-                    report = _( "Reached this area earlier. Haven't confirmed what's inside." ); break;
-                case event_kind::scavenged:
-                    report = _( "Picked up supplies here earlier. No promises about what's left." ); break;
-                case event_kind::danger:
-                    report = _( "Ran into trouble around here earlier. Stay alert." ); break;
-                case event_kind::returned:
-                    report = _( "Made it back indoors after checking the surroundings." ); break;
-                case event_kind::shared:
-                    report = _( "Shared some food with another survivor here." ); break;
-                case event_kind::community:
-                    report = _( "I've been sheltering with another survivor around here." ); break;
-                case event_kind::arrived:
-                    report = _( "Made it to shelter around here." ); break;
-                case event_kind::stored:
-                    report = _( "Dropped off some of my carried supplies around here." ); break;
-                case event_kind::supplies_shared:
-                    report = _( "Passed some spare supplies to another survivor here." ); break;
-                case event_kind::vehicle_seen:
-                    report = _( "Checked a stationary vehicle around here. Can't promise it runs." ); break;
-                case event_kind::request_food:
-                    report = _( "Running low on food I'm carrying. Keeping an eye out for more." ); break;
-                case event_kind::request_medicine:
-                    report = _( "Short on medical supplies. Anyone have spares?" ); break;
-                case event_kind::request_tools:
-                    report = _( "I could use some basic tools." ); break;
-                case event_kind::request_materials:
-                    report = _( "Low on repair materials. Looking for more." ); break;
-                case event_kind::request_water:
-                    report = _( "Running low on drinking water. Looking for a place to refill." ); break;
+    const int seconds = to_turn<int>( now );
+    const auto event_key = []( const immersion_life::event &e ) {
+        return location_key( "event:" + std::to_string( static_cast<int>( e.kind ) ),
+                             e.x, e.y, e.z );
+    };
+    const auto pending_for = [&]( const std::vector<immersion_life::event> &events ) {
+        return immersion_life::next_report( events, seconds, [&]( const immersion_life::event &e ) {
+            return !already_covered( survivor_radio_recent, event_key( e ), e.when ) &&
+                   available( survivor_radio_recent, event_key( e ), seconds,
+                              immersion_life::report_delay( e.kind ) );
+        } );
+    };
+    // Try another real contact if a fallback observation would repeat. Give
+    // critical memories global priority rather than randomly choosing a speaker.
+    bool first_contact = true;
+    while( !reachable.empty() ) {
+        const bool may_invite = first_contact;
+        first_contact = false;
+        std::vector<shared_ptr_fast<npc>> best;
+        int highest = 0;
+        for( const auto &candidate : reachable ) {
+            const auto events = immersion_life::observations( *candidate );
+            const int pending = pending_for( events );
+            const int rank = pending < 0 ? 0 : immersion_life::priority( events[pending].kind );
+            if( rank > highest ) {
+                best.clear();
+                highest = rank;
             }
-            event.reported = true;
-            who.set_value( immersion_life::events_key, immersion_life::encode( events ) );
+            if( rank == highest ) {
+                best.push_back( candidate );
+            }
         }
-    }
-    // Only use actual visible entities from the active broadcaster's own view.
-    // Never inspect unloaded interiors, inventories, or sealed containers.
-    map &here = get_map();
-    if( report.empty() && here.inbounds( location ) && who.is_active() ) {
-        struct observation {
-            tripoint_abs_omt where;
-            std::string description;
+        const auto chosen = random_entry( best );
+        reachable.erase( std::remove_if( reachable.begin(), reachable.end(), [&]( const auto &candidate ) {
+            return candidate->getID() == chosen->getID();
+        } ), reachable.end() );
+        npc &who = *chosen;
+        tripoint_abs_omt location = who.pos_abs_omt();
+        std::string report;
+        std::string signature;
+        const auto at = []( const std::string &kind, const tripoint_abs_omt &where ) {
+            return location_key( kind, where.x(), where.y(), where.z() );
         };
-        std::vector<observation> observations;
-        for( const monster &mon : g->all_monsters() ) {
-            if( !mon.is_hallucination() && !mon.is_dead_state() && mon.attitude_to( who ) == Creature::Attitude::HOSTILE &&
-                who.sees( here, mon ) && rl_dist( who.pos_bub(), mon.pos_bub() ) <= 12 ) {
-                observations.push_back( { mon.pos_abs_omt(), string_format(
-                        _( "Spotted %s nearby. Be careful." ), mon.get_name() ) } );
+        const auto novel = [&]( const std::string &key, int delay = recent_lifetime ) {
+            return available( survivor_radio_recent, key, seconds, delay );
+        };
+        const auto actor = immersion_actors.find( who.getID() );
+        // A real NPC can intend to remain at its current position, never teleport.
+        // Both native overmap movement and the living-world scheduler honor this
+        // bounded pause, but active NPC AI, evacuation and missions take priority.
+        if( may_invite && highest < 4 && novel( "meet:" + std::to_string( who.getID().get_value() ) ) &&
+            one_in( 20 ) && !who.is_active() &&
+            !who.maybe_get_value( "imm_evac_departure" ) && !who.maybe_get_value( "imm_evac_destination" ) &&
+            !survivor_radio_holding( who, now ) &&
+            survivor_radio_meetings.size() < immersion_actor_cap ) {
+            const auto threat = immersion_settlements.find(
+                                    actor == immersion_actors.end() ? location : actor->second.home );
+            if( threat == immersion_settlements.end() || threat->second.evacuate_until <= now ) {
+                const int hours = rng( 6, 48 );
+                survivor_radio_meetings[who.getID()] = { location, now + hours * 1_hours };
+                signature = "meet:" + std::to_string( who.getID().get_value() );
+                report = string_format( _( "I'll try to stay here for %d hours. If you come by, announce yourself." ),
+                                        hours );
             }
         }
-        for( const tripoint_bub_ms &p : here.points_in_radius( who.pos_bub(), 5 ) ) {
-            if( !here.inbounds( p ) || !who.sees( here, p ) ) {
+        if( report.empty() ) {
+            auto events = immersion_life::observations( who );
+            const int pending = pending_for( events );
+            if( pending >= 0 ) {
+                auto &event = events[pending];
+                location = tripoint_abs_omt( event.x, event.y, event.z );
+                signature = event_key( event );
+                using immersion_life::event_kind;
+                switch( event.kind ) {
+                    case event_kind::visited:
+                        report = _( "Reached this area earlier. Haven't confirmed what's inside." ); break;
+                    case event_kind::scavenged:
+                        report = _( "Picked up supplies here earlier. No promises about what's left." ); break;
+                    case event_kind::danger:
+                        report = _( "Ran into trouble around here earlier. Stay alert." ); break;
+                    case event_kind::returned:
+                        report = _( "Made it back indoors after checking the surroundings." ); break;
+                    case event_kind::shared:
+                        report = _( "Shared some food with another survivor here." ); break;
+                    case event_kind::community:
+                        report = _( "I've been sheltering with another survivor around here." ); break;
+                    case event_kind::arrived:
+                        report = _( "Made it to shelter around here." ); break;
+                    case event_kind::stored:
+                        report = _( "Dropped off some of my carried supplies around here." ); break;
+                    case event_kind::supplies_shared:
+                        report = _( "Passed some spare supplies to another survivor here." ); break;
+                    case event_kind::vehicle_seen:
+                        report = _( "Checked a stationary vehicle around here. Can't promise it runs." ); break;
+                    case event_kind::request_food:
+                        report = _( "Running low on food I'm carrying. Keeping an eye out for more." ); break;
+                    case event_kind::request_medicine:
+                        report = _( "Short on medical supplies. Anyone have spares?" ); break;
+                    case event_kind::request_tools:
+                        report = _( "I could use some basic tools." ); break;
+                    case event_kind::request_materials:
+                        report = _( "Low on repair materials. Looking for more." ); break;
+                    case event_kind::request_water:
+                        report = _( "Running low on drinking water. Looking for a place to refill." ); break;
+                    case event_kind::siege_near:
+                        report = _( "Infected have been gathering near our shelter. Stay alert if you're coming this way." ); break;
+                    case event_kind::settlement_shortage:
+                        report = _( "We're running low on food at our shelter. Might have to leave if things don't improve." ); break;
+                    case event_kind::evacuated:
+                        report = _( "I've left the shelter because of the infected. Don't come looking for me there." ); break;
+                    case event_kind::resettled:
+                        report = _( "Reached another place to shelter. We'll see how long it lasts." ); break;
+                }
+                event.reported = true;
+                who.set_value( immersion_life::events_key, immersion_life::encode( events ) );
+            }
+        }
+        // Only use actual visible entities from the active broadcaster's own view.
+        // Never inspect unloaded interiors, inventories, or sealed containers.
+        map &here = get_map();
+        if( report.empty() && here.inbounds( location ) && who.is_active() ) {
+            struct observation {
+                tripoint_abs_omt where;
+                std::string description;
+                std::string key;
+            };
+            std::vector<observation> observations;
+            for( const monster &mon : g->all_monsters() ) {
+                if( !mon.is_hallucination() && !mon.is_dead_state() && mon.attitude_to( who ) == Creature::Attitude::HOSTILE &&
+                    who.sees( here, mon ) && rl_dist( who.pos_bub(), mon.pos_bub() ) <= 12 ) {
+                    const auto where = mon.pos_abs_omt();
+                    const auto key = at( "creature", where );
+                    if( novel( key, 12 * 60 * 60 ) ) {
+                        observations.push_back( { where, _( "Spotted a dangerous creature nearby. Be careful." ), key } );
+                    }
+                }
+            }
+            for( const tripoint_bub_ms &p : here.points_in_radius( who.pos_bub(), 5 ) ) {
+                if( !here.inbounds( p ) || !who.sees( here, p ) ) {
+                    continue;
+                }
+                const tripoint_abs_omt pos = project_to<coords::omt>( here.get_abs( p ) );
+                if( here.veh_at( p ) ) {
+                    const auto key = at( "vehicle", pos );
+                    if( novel( key ) ) {
+                        observations.push_back( { pos, _( "Saw a vehicle here. No idea if it runs." ), key } );
+                    }
+                }
+                if( !here.has_flag( ter_furn_flag::TFLAG_SEALED, p ) && here.sees_some_items( p, who ) ) {
+                    for( const item &it : here.i_at( p ) ) {
+                        if( it.mission_id < 0 && it.get_owner().is_null() &&
+                            ( it.is_food() || it.is_ammo() || it.is_tool() ) ) {
+                            const auto key = at( "supplies", pos );
+                            if( novel( key ) ) {
+                                observations.push_back( { pos, _( "Saw some loose supplies here. Might not be there for long." ), key } );
+                            }
+                            break;
+                        }
+                    }
+                }
+            }
+            if( who.maybe_get_value( immersion_living_world::study_key ) &&
+                who.activity.id() == activity_id( "ACT_READ" ) &&
+                immersion_living_world::marked_study( who.activity.str_values ) && one_in( 8 ) &&
+                novel( at( "study", location ) ) ) {
+                signature = at( "study", location );
+                report = _( "Taking a little time to study while things are quiet." );
+            }
+            if( report.empty() && !observations.empty() && x_in_y( 2, 3 ) ) {
+                const observation &seen = random_entry( observations );
+                location = seen.where;
+                report = seen.description;
+                signature = seen.key;
+            }
+        }
+        // Off-screen horde reports use actual group presence at the NPC's position,
+        // not a randomized enemy, a guessed count or the contents of a distant map.
+        if( report.empty() && !here.inbounds( location ) && novel( at( "horde", location ), 12 * 60 * 60 ) ) {
+            for( const mongroup *group : monsters_at( location ) ) {
+                if( group->horde && group->immersion_member_count() > 0 ) {
+                    signature = at( "horde", location );
+                    report = _( "Watch out for infected movement around here. I can't tell how many." );
+                    break;
+                }
+            }
+        }
+        if( report.empty() ) {
+            const auto om = overmaps.find( project_to<coords::om>( location.xy() ) );
+            if( om == overmaps.end() ) {
                 continue;
             }
-            const tripoint_abs_omt pos = project_to<coords::omt>( here.get_abs( p ) );
-            if( const optional_vpart_position vp = here.veh_at( p ) ) {
-                observations.push_back( { pos, string_format(
-                        _( "Saw a vehicle here: %s. No idea if it runs." ), vp->vehicle().disp_name() ) } );
-            }
-            if( !here.has_flag( ter_furn_flag::TFLAG_SEALED, p ) && here.sees_some_items( p, who ) ) {
-                for( const item &it : here.i_at( p ) ) {
-                    if( it.mission_id < 0 && it.get_owner().is_null() &&
-                        ( it.is_food() || it.is_ammo() || it.is_tool() ) ) {
-                        observations.push_back( { pos, string_format(
-                                _( "Saw %s here. Might not be there for long." ), it.tname() ) } );
-                        break;
-                    }
-                }
-            }
-        }
-        if( who.maybe_get_value( immersion_living_world::study_key ) &&
-            who.activity.id() == activity_id( "ACT_READ" ) &&
-            immersion_living_world::marked_study( who.activity.str_values ) && one_in( 8 ) ) {
-            report = _( "Taking a little time to study while things are quiet." );
-        }
-        if( report.empty() && !observations.empty() && x_in_y( 2, 3 ) ) {
-            const observation &seen = random_entry( observations );
-            location = seen.where;
-            report = seen.description;
-        }
-    }
-    // Off-screen horde reports use actual group presence at the NPC's position,
-    // not a randomized enemy, a guessed count or the contents of a distant map.
-    if( report.empty() && !here.inbounds( location ) ) {
-        for( const mongroup *group : monsters_at( location ) ) {
-            if( group->horde && group->immersion_member_count() > 0 ) {
-                report = _( "Watch out for infected movement around here. I can't tell how many." );
-                break;
-            }
-        }
-    }
-    if( report.empty() ) {
-        const auto om = overmaps.find( project_to<coords::om>( location.xy() ) );
-        if( om == overmaps.end() ) {
-            return;
-        }
-        const auto terrain_at = [&]( const tripoint_abs_omt &p ) {
-            const point_om_omt local = project_remain<coords::om>( p.xy() ).remainder;
-            return om->second->ter( { local, p.z() } );
-        };
-        const auto landmark = []( const oter_id &terrain ) {
-            return terrain->get_travel_cost_type() == oter_travel_cost_type::other &&
-                   !terrain->is_water() && !terrain->is_wooded();
-        };
-        const tripoint_abs_omt speaker = location;
-        oter_id terrain = terrain_at( speaker );
-        // When a survivor is traveling on a road or through fields, prefer a
-        // nearby real surface landmark over a report about another road tile.
-        // Use the native overmap sight-cost rule without any calls that can
-        // load or generate an overmap. No below-ground landmarks are inferred.
-        if( speaker.z() == 0 && !landmark( terrain ) ) {
-            std::vector<tripoint_abs_omt> visible;
-            for( int dy = -3; dy <= 3; ++dy ) {
-                for( int dx = -3; dx <= 3; ++dx ) {
-                    const tripoint_abs_omt target = speaker + point( dx, dy );
-                    if( target == speaker || project_to<coords::om>( target.xy() ) != om->first ||
-                        !landmark( terrain_at( target ) ) ) {
-                        continue;
-                    }
-                    int sight_points = 3;
-                    for( const tripoint_abs_omt &p : line_to( speaker, target ) ) {
-                        sight_points -= static_cast<int>( terrain_at( p )->get_see_cost() );
-                    }
-                    if( sight_points >= 0 ) {
-                        visible.push_back( target );
-                    }
-                }
-            }
-            if( !visible.empty() ) {
-                location = random_entry( visible );
-                terrain = terrain_at( location );
-            }
-        }
-        const std::string name = terrain->get_name( om_vision_level::full );
-        // Report only the real landmark, not an unobserved interior or loot.
-        const std::vector<std::string> places = {
-            _( "I'm near %s. Might be worth a look." ),
-            _( "Passing %s. Haven't checked inside." ),
-            _( "My current landmark is %s." ),
-            _( "If you're scouting, I can confirm there's %s here." ),
-            _( "I'm in the vicinity of %s. No promises about supplies." ),
-            _( "For anyone mapping the area: %s is here." ),
-            _( "My position is around %s. Keep your eyes open." ),
-            _( "Made it as far as %s. Can't tell what is inside." ),
-            _( "Checking the area near %s. Take care if you're coming this way." ),
-            _( "There's %s at my position. That's all I've got for now." ),
-            _( "I'm calling from around %s. Use your own judgment." ),
-            _( "For reference, I'm at %s." )
-        };
-        const std::vector<std::string> chatter = {
-            _( "Anyone else still listening?" ), _( "Keep your batteries dry." ),
-            _( "Stay safe out there." ), _( "Don't take unnecessary chances." ),
-            _( "Checking in. Hope someone's still on this frequency." ),
-            _( "Hard to know who to trust these days." ),
-            _( "If you're traveling, keep an eye on your surroundings." ),
-            _( "Sometimes the quiet is worse than the noise." ),
-            _( "I'm keeping this short to save power." ), _( "Good luck, whoever hears this." ),
-            _( "No idea what tomorrow brings." ), _( "Take care of your gear." ),
-            _( "Remember to leave yourself a way out." ), _( "Hope you've found somewhere safe." ),
-            _( "Still here. That's something." ), _( "Over and out." )
-        };
-        if( one_in( 6 ) ) {
-            location = speaker;
-            report = random_entry( chatter );
-        } else {
-            const std::vector<std::string> nearby_places = {
-                _( "There's %s near my route. Might be worth checking." ),
-                _( "For anyone scouting the area, there's %s near here." ),
-                _( "Noticed %s in the vicinity. Haven't checked inside." ),
-                _( "My route passes close to %s. Use your own judgment." )
+            const auto terrain_at = [&]( const tripoint_abs_omt &p ) {
+                const point_om_omt local = project_remain<coords::om>( p.xy() ).remainder;
+                return om->second->ter( { local, p.z() } );
             };
-            const auto kind = immersion_life::classify_site( terrain->get_type_id().str() );
-            using immersion_life::site_kind;
-            if( kind == site_kind::medical ) {
-                report = string_format( _( "Noticed %s. Might be worth scouting for medical supplies, but I haven't checked inside." ), name );
-            } else if( kind == site_kind::industrial || kind == site_kind::transport ) {
-                report = string_format( _( "There is %s around here. Might be of interest to someone looking for tools; no promises." ), name );
-            } else if( kind == site_kind::relief ) {
-                report = string_format( _( "Saw %s around here. Don't know whether any supplies remain." ), name );
-            } else if( kind == site_kind::research ) {
-                report = string_format( _( "Spotted %s. Haven't checked inside and wouldn't assume it's safe." ), name );
-            } else {
-                report = string_format( random_entry( location == speaker ? places : nearby_places ), name );
+            const auto landmark = []( const oter_id &terrain ) {
+                return terrain->get_travel_cost_type() == oter_travel_cost_type::other &&
+                       !terrain->is_water() && !terrain->is_wooded();
+            };
+            const tripoint_abs_omt speaker = location;
+            oter_id terrain = terrain_at( speaker );
+            // When a survivor is traveling on a road or through fields, prefer a
+            // nearby real surface landmark over a report about another road tile.
+            // Use the native overmap sight-cost rule without any calls that can
+            // load or generate an overmap. No below-ground landmarks are inferred.
+            if( speaker.z() == 0 && !landmark( terrain ) ) {
+                std::vector<tripoint_abs_omt> visible;
+                for( int dy = -3; dy <= 3; ++dy ) {
+                    for( int dx = -3; dx <= 3; ++dx ) {
+                        const tripoint_abs_omt target = speaker + point( dx, dy );
+                        if( target == speaker || project_to<coords::om>( target.xy() ) != om->first ||
+                            !landmark( terrain_at( target ) ) ||
+                            !novel( at( "landmark", target ) ) ) {
+                            continue;
+                        }
+                        int sight_points = 3;
+                        for( const tripoint_abs_omt &p : line_to( speaker, target ) ) {
+                            sight_points -= static_cast<int>( terrain_at( p )->get_see_cost() );
+                        }
+                        if( sight_points >= 0 ) {
+                            visible.push_back( target );
+                        }
+                    }
+                }
+                if( !visible.empty() ) {
+                    location = random_entry( visible );
+                    terrain = terrain_at( location );
+                }
             }
-            // Composable, translation-safe variation without inventing facts.
-            if( one_in( 4 ) ) {
-                report += " " + random_entry( chatter );
+            const std::string name = terrain->get_name( om_vision_level::full );
+            // Report only the real landmark, not an unobserved interior or loot.
+            const std::vector<std::string> places = {
+                _( "I'm near %s. Might be worth a look." ),
+                _( "Passing %s. Haven't checked inside." ),
+                _( "My current landmark is %s." ),
+                _( "If you're scouting, I can confirm there's %s here." ),
+                _( "I'm in the vicinity of %s. No promises about supplies." ),
+                _( "For anyone mapping the area: %s is here." ),
+                _( "My position is around %s. Keep your eyes open." ),
+                _( "Made it as far as %s. Can't tell what is inside." ),
+                _( "Checking the area near %s. Take care if you're coming this way." ),
+                _( "There's %s at my position. That's all I've got for now." ),
+                _( "I'm calling from around %s. Use your own judgment." ),
+                _( "For reference, I'm at %s." )
+            };
+            const std::vector<std::string> chatter = {
+                _( "Anyone else still listening?" ), _( "Keep your batteries dry." ),
+                _( "Stay safe out there." ), _( "Don't take unnecessary chances." ),
+                _( "Checking in. Hope someone's still on this frequency." ),
+                _( "Hard to know who to trust these days." ),
+                _( "If you're traveling, keep an eye on your surroundings." ),
+                _( "Sometimes the quiet is worse than the noise." ),
+                _( "I'm keeping this short to save power." ), _( "Good luck, whoever hears this." ),
+                _( "No idea what tomorrow brings." ), _( "Take care of your gear." ),
+                _( "Remember to leave yourself a way out." ), _( "Hope you've found somewhere safe." ),
+                _( "Still here. That's something." ), _( "Over and out." )
+            };
+            if( one_in( 6 ) ) {
+                // Do not replace duplicate useful intelligence with filler.
+                const size_t index = static_cast<size_t>( rng( 0, chatter.size() - 1 ) );
+                signature = "chatter:" + std::to_string( index );
+                if( !novel( signature ) ) {
+                    continue;
+                }
+                location = speaker;
+                report = chatter[index];
+            } else {
+                signature = at( "landmark", location );
+                if( !novel( signature ) ) {
+                    continue;
+                }
+                const std::vector<std::string> nearby_places = {
+                    _( "There's %s near my route. Might be worth checking." ),
+                    _( "For anyone scouting the area, there's %s near here." ),
+                    _( "Noticed %s in the vicinity. Haven't checked inside." ),
+                    _( "My route passes close to %s. Use your own judgment." )
+                };
+                const auto kind = immersion_life::classify_site( terrain->get_type_id().str() );
+                using immersion_life::site_kind;
+                if( kind == site_kind::medical ) {
+                    report = string_format( _( "Noticed %s. Might be worth scouting for medical supplies, but I haven't checked inside." ), name );
+                } else if( kind == site_kind::industrial || kind == site_kind::transport ) {
+                    report = string_format( _( "There is %s around here. Might be of interest to someone looking for tools; no promises." ), name );
+                } else if( kind == site_kind::relief ) {
+                    report = string_format( _( "Saw %s around here. Don't know whether any supplies remain." ), name );
+                } else if( kind == site_kind::research ) {
+                    report = string_format( _( "Spotted %s. Haven't checked inside and wouldn't assume it's safe." ), name );
+                } else {
+                    report = string_format( random_entry( location == speaker ? places : nearby_places ), name );
+                }
             }
         }
+        if( report.empty() || signature.empty() ) {
+            continue;
+        }
+        immersion_survivor_radio::record( survivor_radio_recent, signature, seconds );
+        // Coordinates use the exact same representation as the native overmap footer.
+        add_msg( m_info, _( "Radio | %s: %s [%s]" ), who.get_name(), report,
+                 display::overmap_position_text( location ) );
+        sfx::play_variant_sound( "radio", "static", 100 );
+        return; // at most one message per scheduled slot
     }
-    // Coordinates use the exact same representation as the native overmap footer.
-    add_msg( m_info, _( "Radio | %s: %s [%s]" ), who.get_name(), report,
-             display::overmap_position_text( location ) );
-    sfx::play_variant_sound( "radio", "static", 100 );
 }
 
 bool overmapbuffer::register_immersion_scavenger( npc &who )
@@ -2690,6 +2769,8 @@ void overmapbuffer::advance_immersion_world( time_point now, const tripoint_abs_
                 rec.home = rec.position;
             }
             rec.route.clear();
+            who->remove_value( "imm_evac_departure" );
+            who->remove_value( "imm_evac_destination" );
             rec.phase = 0;
             rec.due = now + 30_minutes;
         } else {
@@ -2705,16 +2786,25 @@ void overmapbuffer::advance_immersion_world( time_point now, const tripoint_abs_
                 }
                 rec.phase = 0;
                 rec.route.clear();
+                who->remove_value( "imm_evac_departure" );
+                who->remove_value( "imm_evac_destination" );
             }
             who->mission = NPC_MISSION_TRAVELLING;
             who->omt_path.clear();
             const auto shelter_threat = immersion_settlements.find( rec.home );
+            if( immersion_siege_enabled() &&
+                shelter_threat != immersion_settlements.end() && shelter_threat->second.kind == 1 &&
+                shelter_threat->second.siege_near_until > now ) {
+                immersion_life::record( *who, immersion_life::event_kind::siege_near, rec.home );
+            }
             if( get_option<bool>( "IMM_DYNAMIC_SETTLEMENTS" ) &&
                 shelter_threat != immersion_settlements.end() && shelter_threat->second.kind == 1 &&
-                shelter_threat->second.evacuate_until > now ) {
+                shelter_threat->second.evacuate_until > now &&
+                !who->maybe_get_value( "imm_evac_departure" ) ) {
                 auto escape = immersion_find_route( rec.position, player, shelter_threat->second.evacuation_target );
-                if( !escape.empty() ) {
-                    rec.home = escape.front();
+                if( !escape.empty() && escape.front() == shelter_threat->second.evacuation_target ) {
+                    who->set_value( "imm_evac_departure", project_to<coords::ms>( rec.home ) );
+                    survivor_radio_meetings.erase( id );
                     rec.route = std::move( escape );
                     rec.phase = 3;
                     rec.due = now + 30_minutes;
@@ -2723,7 +2813,9 @@ void overmapbuffer::advance_immersion_world( time_point now, const tripoint_abs_
                     continue;
                 }
             }
-            if( survivor_radio_holding( *who, now ) ) {
+            if( !who->maybe_get_value( "imm_evac_departure" ) &&
+                !who->maybe_get_value( "imm_evac_destination" ) &&
+                survivor_radio_holding( *who, now ) ) {
                 who->goal = npc::no_goal_point;
                 rec.due = std::min( survivor_radio_meetings.at( id ).until, now + 30_minutes );
                 immersion_due.emplace( rec.due, id );
@@ -2811,7 +2903,7 @@ void overmapbuffer::advance_immersion_world( time_point now, const tripoint_abs_
                                 who->set_value( immersion_life::relocation_key, seconds );
                                 who->remove_value( immersion_life::return_key );
                                 who->remove_value( immersion_life::community_key );
-                                immersion_life::record( *who, immersion_life::event_kind::arrived, rec.home );
+                                immersion_life::record( *who, immersion_life::event_kind::resettled, rec.home );
                             }
                         }
                     }
@@ -2831,6 +2923,8 @@ void overmapbuffer::advance_immersion_world( time_point now, const tripoint_abs_
                     immersion_near_player( next, player ) ||
                     !immersion_walkable( om_it->second->ter( { local, 0 } ) ) ) {
                     rec.route.clear();
+                    who->remove_value( "imm_evac_departure" );
+                    who->remove_value( "imm_evac_destination" );
                     rec.phase = 0;
                     rec.due = now + 2_hours;
                 } else {
@@ -2838,11 +2932,57 @@ void overmapbuffer::advance_immersion_world( time_point now, const tripoint_abs_
                     const int offset = id.get_value() % 8;
                     who->spawn_at_precise( project_to<coords::ms>( next ) +
                                            point_rel_ms( SEEX - 4 + offset, SEEY - 4 + offset ) );
-                    rec.position = next;
+                    rec.position = who->pos_abs_omt();
+                    if( rec.position != next ) {
+                        rec.route.clear();
+                        rec.phase = 0;
+                        who->remove_value( "imm_evac_departure" );
+                        who->remove_value( "imm_evac_destination" );
+                        rec.due = now + 2_hours;
+                        immersion_due.emplace( rec.due, id );
+                        continue;
+                    }
+                    if( const diag_value *departure = who->maybe_get_value( "imm_evac_departure" ) ) {
+                        if( departure->is_tripoint() ) {
+                            const tripoint_abs_omt former = project_to<coords::omt>( departure->tripoint() );
+                            rec.home = rec.route.front();
+                            who->remove_value( immersion_autonomy::home_key );
+                            who->remove_value( immersion_living_world::stockpile_key );
+                            who->remove_value( immersion_living_world::return_key );
+                            who->remove_value( immersion_life::return_key );
+                            who->remove_value( immersion_life::community_key );
+                            who->set_value( "imm_evac_destination", project_to<coords::ms>( rec.home ) );
+                            immersion_life::record( *who, immersion_life::event_kind::evacuated, former );
+                        }
+                        who->remove_value( "imm_evac_departure" );
+                    }
                     rec.route.pop_back();
                     if( rec.route.empty() ) {
                         if( rec.phase == 3 && rec.position == rec.home ) {
-                            immersion_life::record( *who, immersion_life::event_kind::arrived, rec.position );
+                            const diag_value *destination = who->maybe_get_value( "imm_evac_destination" );
+                            const bool evac_arrival = destination && destination->is_tripoint() &&
+                                                      project_to<coords::omt>( destination->tripoint() ) == rec.position;
+                            const bool shelter_site = immersion_ordinary_site( om_it->second->ter( { local, 0 } ) ) &&
+                                                      !om_it->second->find_camp( rec.position.xy() );
+                            const auto known_threat = immersion_settlements.find( rec.position );
+                            const bool safe_site = known_threat == immersion_settlements.end() ||
+                                                   ( known_threat->second.evacuate_until <= now &&
+                                                     known_threat->second.siege_near_until <= now );
+                            if( evac_arrival && shelter_site && safe_site ) {
+                                who->set_value( immersion_autonomy::home_key, who->pos_abs() );
+                                // A real arrival establishes a site, without consuming or
+                                // inventing any items; reconciliation is not requested.
+                                if( immersion_sites.size() < immersion_site_cap ) {
+                                    immersion_sites.emplace( rec.position, immersion_site{ id, now, true } );
+                                }
+                                immersion_life::record( *who, immersion_life::event_kind::resettled, rec.position );
+                            } else {
+                                immersion_life::record( *who, shelter_site && safe_site ? immersion_life::event_kind::arrived :
+                                                       immersion_life::event_kind::visited, rec.position );
+                            }
+                            if( evac_arrival ) {
+                                who->remove_value( "imm_evac_destination" );
+                            }
                         }
                         rec.phase = rec.phase == 1 ? 2 : 0;
                         rec.due += rec.phase == 2 ? 3_hours : 6_hours;
@@ -2929,6 +3069,15 @@ void overmapbuffer::serialize_immersion_world( JsonOut &json ) const
     json.start_object();
     json.member( "version", 2 );
     json.member( "radio_last", survivor_radio_last );
+    json.member( "radio_recent" );
+    json.start_array();
+    for( const auto &entry : survivor_radio_recent ) {
+        json.start_object();
+        json.member( "key", entry.first );
+        json.member( "when", entry.second );
+        json.end_object();
+    }
+    json.end_array();
     json.member( "radio_rosters" );
     json.start_array();
     for( const auto &entry : survivor_radio_rosters ) {
@@ -3009,6 +3158,7 @@ void overmapbuffer::serialize_immersion_world( JsonOut &json ) const
         json.member( "next_siege", r.next_siege );
         json.member( "mobilize_until", r.mobilize_until );
         json.member( "evacuate_until", r.evacuate_until );
+        json.member( "siege_near_until", r.siege_near_until );
         json.member( "evacuation_target", r.evacuation_target );
         json.end_object();
     }
@@ -3019,6 +3169,7 @@ void overmapbuffer::serialize_immersion_world( JsonOut &json ) const
 void overmapbuffer::deserialize_immersion_world( const JsonValue &value )
 {
     survivor_radio_rosters.clear();
+    survivor_radio_recent.clear();
     survivor_radio_meetings.clear();
     survivor_radio_last = calendar::before_time_starts;
     immersion_actors.clear();
@@ -3033,6 +3184,18 @@ void overmapbuffer::deserialize_immersion_world( const JsonValue &value )
         data.throw_error( "Unsupported Immersion world simulation save version" );
     }
     data.read( "radio_last", survivor_radio_last );
+    if( data.has_member( "radio_recent" ) ) {
+        for( JsonObject row : data.get_array( "radio_recent" ) ) {
+            if( survivor_radio_recent.size() >= immersion_survivor_radio::recent_cap ) {
+                break;
+            }
+            const std::string key = row.get_string( "key" );
+            const int when = row.get_int( "when" );
+            if( !key.empty() && key.size() <= 128 && when >= 0 ) {
+                survivor_radio_recent.emplace_back( key, when );
+            }
+        }
+    }
     if( data.has_member( "radio_rosters" ) ) {
         for( JsonObject row : data.get_array( "radio_rosters" ) ) {
             if( survivor_radio_rosters.size() >= immersion_region_cap ) {
@@ -3133,6 +3296,7 @@ void overmapbuffer::deserialize_immersion_world( const JsonValue &value )
             row.read( "next_siege", r.next_siege );
             row.read( "mobilize_until", r.mobilize_until );
             row.read( "evacuate_until", r.evacuate_until );
+            row.read( "siege_near_until", r.siege_near_until );
             row.read( "evacuation_target", r.evacuation_target );
             if( pos.z() == 0 && r.kind >= 0 && r.kind <= 2 ) {
                 immersion_settlements.emplace( pos, r );
@@ -3278,7 +3442,10 @@ void overmapbuffer::immersion_census( overmap &om, time_point now )
         }
     }
 
-    const auto actual_food = []( npc &who, const tripoint_abs_omt &home ) {
+    std::set<tripoint_abs_ms> counted_shared_tiles;
+    std::map<tripoint_abs_omt, npc *> reporters;
+    const auto actual_food = [&]( npc &who, const tripoint_abs_omt &home ) {
+        int shared_food = 0;
         int food = immersion_life::carried( who ).food;
         const diag_value *stock = who.maybe_get_value( immersion_living_world::stockpile_key );
         map &here = get_map();
@@ -3286,16 +3453,26 @@ void overmapbuffer::immersion_census( overmap &om, time_point now )
             project_to<coords::omt>( stock->tripoint() ) == home ) {
             const auto tile = here.get_bub( stock->tripoint() );
             const std::string owner = std::to_string( who.getID().get_value() );
+            const diag_value *community = who.maybe_get_value( immersion_life::community_key );
+            const bool shared = community && community->is_tripoint() &&
+                                project_to<coords::omt>( community->tripoint() ) == home &&
+                                counted_shared_tiles.insert( stock->tripoint() ).second;
+            const std::string community_tag = immersion_living_world::community_stockpile( home.x(), home.y(), home.z() );
             for( const item &it : here.i_at( tile ) ) {
-                if( food >= 10 ) { break; }
-                if( it.get_owner() == who.get_fac_id() &&
-                    it.get_var( immersion_living_world::stockpile_key ) == owner &&
-                    it.is_food() && !it.is_medication() ) {
+                if( !immersion_life::matches( immersion_life::need::food, it ) ||
+                    it.mission_id >= 0 || it.active || !it.get_old_owner().is_null() ||
+                    it.get_owner().is_null() || ( who.is_active() && !who.will_eat( it ).success() ) ) {
+                    continue;
+                }
+                const std::string tag = it.get_var( immersion_living_world::stockpile_key );
+                if( it.get_owner() == who.get_fac_id() && tag == owner && food < 10 ) {
                     ++food;
+                } else if( shared && tag == community_tag && shared_food < 512 ) {
+                    ++shared_food;
                 }
             }
         }
-        return std::min( 10, food );
+        return std::min( 10, food ) + shared_food;
     };
     std::set<character_id> counted;
     // Only actual enrolled NPCs may establish an independent shelter. Their
@@ -3320,6 +3497,9 @@ void overmapbuffer::immersion_census( overmap &om, time_point now )
         s.kind = 1;
         ++s.residents;
         s.supplies += actual_food( *who, r.home );
+        if( who->pos_abs_omt() == r.home && survivor_radio_eligible( *who ) ) {
+            reporters.emplace( r.home, &*who );
+        }
         counted.insert( who->getID() );
     }
     size_t npcs_checked = 0;
@@ -3355,6 +3535,9 @@ void overmapbuffer::immersion_census( overmap &om, time_point now )
                         s.kind = 1;
                         ++s.residents;
                         s.supplies += actual_food( *who, place );
+                        if( survivor_radio_eligible( *who ) ) {
+                            reporters.emplace( place, &*who );
+                        }
                         counted.insert( who->getID() );
                     }
                 }
@@ -3406,6 +3589,17 @@ void overmapbuffer::immersion_census( overmap &om, time_point now )
         r.activity = ( r.activity * 2 + raw_activity ) / 3;
         r.pressure = ( r.pressure * 2 + raw_pressure ) / 3;
         r.census = now;
+        const auto reporter = reporters.find( pos );
+        if( r.kind == 1 && r.residents >= 2 && reporter != reporters.end() ) {
+            // No claim about hidden stockpiles outside the loaded map.
+            if( reporter->second->is_active() && get_map().inbounds( pos ) &&
+                s.supplies < r.residents * 2 ) {
+                immersion_life::record( *reporter->second, immersion_life::event_kind::settlement_shortage, pos );
+            }
+            if( immersion_siege_enabled() && r.siege_near_until > now ) {
+                immersion_life::record( *reporter->second, immersion_life::event_kind::siege_near, pos );
+            }
+        }
         // Never target empty camps or solitary shelters. Hubs represent real
         // infrastructure, even if not all their scripted NPCs have materialized.
         const bool eligible = r.kind == 2 || r.residents >= 2;
@@ -3442,7 +3636,7 @@ void overmapbuffer::immersion_route_horde( mongroup &group, time_point now )
         return;
     }
     const size_t members = group.immersion_member_count();
-    if( members == 0 || members > 600 ) {
+    if( members == 0 ) {
         return;
     }
     // Choose one reachable nearby settlement. Never reserve the same group twice;
@@ -3452,7 +3646,8 @@ void overmapbuffer::immersion_route_horde( mongroup &group, time_point now )
     for( auto it = immersion_settlements.begin(); it != immersion_settlements.end(); ++it ) {
         const immersion_settlement &r = it->second;
         if( r.mobilize_until <= now || r.desired <= r.dispatched ||
-            members > static_cast<size_t>( r.desired - r.dispatched ) ||
+            immersion_survivor_radio::dispatchable_population( members, r.desired - r.dispatched,
+                    group.monsters.empty() ) == 0 ||
             now - r.census > 1_days ) {
             continue;
         }
@@ -3487,6 +3682,12 @@ void overmapbuffer::immersion_route_horde( mongroup &group, time_point now )
     if( is_water_body( om->second->ter( { local, 0 } ) ) ) {
         return;
     }
+    const size_t dispatched = immersion_survivor_radio::dispatchable_population(
+                                  members, r.desired - r.dispatched, group.monsters.empty() );
+    if( dispatched == 0 || ( dispatched < members &&
+        !immersion_split_population( group, static_cast<unsigned int>( dispatched ) ) ) ) {
+        return;
+    }
     group.immersion_siege_target = destination;
     group.immersion_siege_until = to_turn<int>( r.mobilize_until + 2_days );
     group.set_target( destination );
@@ -3497,7 +3698,7 @@ void overmapbuffer::immersion_route_horde( mongroup &group, time_point now )
         }
         r.next_siege = now + ( r.kind == 2 ? 21_days : r.desired >= 100 ? 18_days : 10_days );
     }
-    r.dispatched += static_cast<int>( members );
+    r.dispatched += static_cast<int>( dispatched );
 }
 
 void overmapbuffer::advance_immersion_regions( time_point now, const tripoint_abs_omt &player )
@@ -3647,6 +3848,10 @@ void overmapbuffer::advance_immersion_regions( time_point now, const tripoint_ab
             rl_dist( group.abs_pos.xy(), player_sm ) > MAPSIZE * 2 ) {
             const tripoint_abs_omt center( project_to<coords::omt>( group.target ), 0 );
             auto shelter = immersion_settlements.find( center );
+            if( shelter != immersion_settlements.end() && shelter->second.kind == 1 &&
+                group.immersion_member_count() > 0 ) {
+                shelter->second.siege_near_until = now + 6_hours;
+            }
             if( shelter != immersion_settlements.end() && shelter->second.kind == 1 &&
                 group.immersion_member_count() >= static_cast<size_t>(
                     std::max( 3, shelter->second.residents * 2 + shelter->second.defenses ) ) ) {

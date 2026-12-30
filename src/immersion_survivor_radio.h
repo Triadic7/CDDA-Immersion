@@ -3,6 +3,10 @@
 #define CATA_SRC_IMMERSION_SURVIVOR_RADIO_H
 
 #include <cstdint>
+#include <algorithm>
+#include <string>
+#include <utility>
+#include <vector>
 
 namespace immersion_survivor_radio
 {
@@ -10,6 +14,10 @@ namespace immersion_survivor_radio
 constexpr int frequency = -1;
 constexpr int minutes_per_day = 1440;
 constexpr int contact_range = 60;
+constexpr bool in_contact_range( int distance, int vertical_difference )
+{
+    return distance <= contact_range && vertical_difference >= -2 && vertical_difference <= 2;
+}
 
 // Stable daily schedule, independent of reception, region, reload and number of radios.
 // One randomized minute in each disjoint daily window; never a catch-up queue.
@@ -55,6 +63,47 @@ constexpr bool is_scheduled( int day, int minute )
 constexpr int roster_limit( int x, int y )
 {
     return 6 + mix( static_cast<uint32_t>( x ) ^ mix( static_cast<uint32_t>( y ) ) ) % 5;
+}
+// Internal semantic cooldowns only: no transcript or player-facing history.
+using recent_reports = std::vector<std::pair<std::string, int>>;
+constexpr size_t recent_cap = 128;
+constexpr int recent_lifetime = 48 * 60 * 60;
+inline std::string location_key( const std::string &kind, int x, int y, int z )
+{
+    return kind + ":" + std::to_string( x ) + ":" + std::to_string( y ) + ":" +
+           std::to_string( z );
+}
+inline bool available( const recent_reports &recent, const std::string &key, int now,
+                       int delay = recent_lifetime )
+{
+    return std::none_of( recent.begin(), recent.end(), [&]( const auto &entry ) {
+        return entry.first == key && entry.second <= now &&
+               now - entry.second < delay;
+    } );
+}
+inline bool already_covered( const recent_reports &recent, const std::string &key, int observed )
+{
+    return std::any_of( recent.begin(), recent.end(), [&]( const auto &entry ) {
+        return entry.first == key && entry.second >= observed;
+    } );
+}
+inline void record( recent_reports &recent, const std::string &key, int now )
+{
+    recent.erase( std::remove_if( recent.begin(), recent.end(), [&]( const auto &entry ) {
+        return entry.first == key || entry.second > now || now - entry.second >= recent_lifetime;
+    } ), recent.end() );
+    if( recent.size() >= recent_cap ) {
+        recent.erase( recent.begin() );
+    }
+    recent.emplace_back( key, now );
+}
+inline size_t dispatchable_population( size_t members, int remaining, bool abstract_group )
+{
+    if( remaining <= 0 || members == 0 ) {
+        return 0;
+    }
+    return members <= static_cast<size_t>( remaining ) ? members :
+           abstract_group ? static_cast<size_t>( remaining ) : 0;
 }
 } // namespace immersion_survivor_radio
 #endif // CATA_SRC_IMMERSION_SURVIVOR_RADIO_H

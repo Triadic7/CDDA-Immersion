@@ -1191,3 +1191,52 @@ TEST_CASE( "immersion_shared_stockpile_scope", "[immersion]" )
     CHECK( immersion_life::resource_need( { 0, 3, 1, 1, 0 },
            immersion_life::profession::general, 150, 120 ) == immersion_life::need::water );
 }
+
+TEST_CASE( "immersion_radio_critical_evidence_and_semantic_cooldowns", "[immersion][radio]" )
+{
+    namespace life = immersion_life;
+    namespace radio = immersion_survivor_radio;
+    std::vector<life::event> events;
+    REQUIRE( life::remember( events, { life::event_kind::siege_near, 10, 4, 5, 0 } ) );
+    for( int i = 0; i < 10; ++i ) {
+        life::remember( events, { life::event_kind::stored, 20 + i, 20 + i, 5, 0 } );
+    }
+    REQUIRE( life::next_report( events, 40 ) >= 0 );
+    CHECK( events[life::next_report( events, 40 )].kind == life::event_kind::siege_near );
+    REQUIRE( life::remember( events, { life::event_kind::evacuated, 41, 4, 5, 0 } ) );
+    const auto restored = life::decode( life::encode( events ) );
+    REQUIRE( life::next_report( restored, 42 ) >= 0 );
+    CHECK( restored[life::next_report( restored, 42 )].kind == life::event_kind::evacuated );
+    CHECK( life::next_report( restored, 41 + life::lifetime ) == -1 );
+
+    CHECK( radio::in_contact_range( 60, 2 ) );
+    CHECK_FALSE( radio::in_contact_range( 61, 0 ) );
+    CHECK_FALSE( radio::in_contact_range( 19, -3 ) );
+    radio::recent_reports recent;
+    const auto key = radio::location_key( "landmark", 4, 5, 0 );
+    radio::record( recent, key, 100 );
+    CHECK_FALSE( radio::available( recent, key, 100 + 24 * 60 * 60 ) );
+    CHECK( radio::available( recent, key, 100 + 48 * 60 * 60 ) );
+    CHECK( radio::already_covered( recent, key, 99 ) );
+    CHECK_FALSE( radio::already_covered( recent, key, 101 ) );
+    CHECK( radio::dispatchable_population( 20, 8, true ) == 8 );
+    CHECK( radio::dispatchable_population( 20, 8, false ) == 0 );
+    CHECK( radio::dispatchable_population( 0, 8, true ) == 0 );
+}
+
+TEST_CASE( "immersion_radio_cooldown_save_roundtrip", "[immersion][radio]" )
+{
+    overmapbuffer state;
+    state.deserialize_immersion_world( json_loader::from_string(
+        R"({"version":2,"actors":[],"sites":[],"regions":[],"settlements":[],"radio_recent":[{"key":"landmark:4:5:0","when":100}]})" ) );
+    std::ostringstream out;
+    JsonOut json( out );
+    state.serialize_immersion_world( json );
+    CHECK( out.str().find( "landmark:4:5:0" ) != std::string::npos );
+    overmapbuffer restored;
+    restored.deserialize_immersion_world( json_loader::from_string( out.str() ) );
+    std::ostringstream saved;
+    JsonOut json2( saved );
+    restored.serialize_immersion_world( json2 );
+    CHECK( saved.str() == out.str() );
+}

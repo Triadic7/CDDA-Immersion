@@ -11,7 +11,7 @@
 namespace immersion_life
 {
 enum class event_kind : int { visited, scavenged, danger, returned, shared, community, arrived, stored, supplies_shared, vehicle_seen,
-                              request_food, request_medicine, request_tools, request_materials, request_water };
+                              request_food, request_medicine, request_tools, request_materials, request_water, siege_near, settlement_shortage, evacuated, resettled };
 struct event {
     event_kind kind;
     int when;
@@ -41,7 +41,7 @@ inline std::vector<event> decode( const std::string &s )
     int kind, sent;
     event e{};
     while( out.size() < capacity && in >> kind >> e.when >> e.x >> e.y >> e.z >> sent ) {
-        if( kind < 0 || kind > static_cast<int>( event_kind::request_water ) ||
+        if( kind < 0 || kind > static_cast<int>( event_kind::resettled ) ||
             e.when < 0 || e.z < -20 || e.z > 20 || ( sent != 0 && sent != 1 ) ) {
             return {};
         }
@@ -60,36 +60,56 @@ inline std::string encode( const std::vector<event> &events )
     }
     return out.str();
 }
-inline bool remember( std::vector<event> &events, const event &e )
-{
-    events.erase( std::remove_if( events.begin(), events.end(), [&]( const event &old ) {
-        return !fresh( old, e.when );
-    } ), events.end() );
-    if( std::any_of( events.begin(), events.end(), [&]( const event &old ) {
-        return same( old, e ) && e.when - old.when < repeat_delay;
-    } ) ) {
-        return false;
-    }
-    if( events.size() >= capacity ) {
-        events.erase( events.begin() );
-    }
-    events.push_back( e );
-    return true;
-}
 inline int priority( event_kind kind )
 {
     switch( kind ) {
-        case event_kind::danger: return 4;
+        case event_kind::evacuated: case event_kind::siege_near: return 6;
+        case event_kind::danger: return 5;
+        case event_kind::settlement_shortage: case event_kind::resettled: return 4;
         case event_kind::scavenged: case event_kind::supplies_shared: return 3;
         case event_kind::community: case event_kind::arrived: return 2;
         default: return 1;
     }
 }
-inline int next_report( const std::vector<event> &events, int now )
+inline int report_delay( event_kind kind )
+{
+    return priority( kind ) >= 4 ? 12 * repeat_delay : 24 * repeat_delay;
+}
+inline bool remember( std::vector<event> &events, const event &e )
+{
+    events.erase( std::remove_if( events.begin(), events.end(), [&]( const event &old ) {
+        return !fresh( old, e.when );
+    } ), events.end() );
+    if( e.kind == event_kind::evacuated ) {
+        events.erase( std::remove_if( events.begin(), events.end(), [&]( const event &old ) {
+            return old.x == e.x && old.y == e.y && old.z == e.z &&
+                   ( old.kind == event_kind::siege_near || old.kind == event_kind::settlement_shortage );
+        } ), events.end() );
+    }
+    if( std::any_of( events.begin(), events.end(), [&]( const event &old ) {
+        return same( old, e ) && e.when - old.when < report_delay( e.kind );
+    } ) ) {
+        return false;
+    }
+    if( events.size() >= capacity ) {
+        // Prefer evicting already reported or low-priority older observations.
+        const auto rank = []( const event &v ) { return v.reported ? 0 : priority( v.kind ); };
+        const auto weakest = std::min_element( events.begin(), events.end(),
+        [&]( const event &a, const event &b ) { return rank( a ) < rank( b ); } );
+        if( rank( *weakest ) > priority( e.kind ) ) {
+            return false;
+        }
+        events.erase( weakest );
+    }
+    events.push_back( e );
+    return true;
+}
+template<typename Accept>
+inline int next_report( const std::vector<event> &events, int now, Accept accept )
 {
     int best = -1;
     for( int i = 0; i < static_cast<int>( events.size() ); ++i ) {
-        if( !events[i].reported && fresh( events[i], now ) &&
+        if( !events[i].reported && fresh( events[i], now ) && accept( events[i] ) &&
             ( best < 0 || priority( events[i].kind ) >= priority( events[best].kind ) ) ) {
             best = i;
         }
@@ -97,6 +117,10 @@ inline int next_report( const std::vector<event> &events, int now )
     return best;
 }
 
+inline int next_report( const std::vector<event> &events, int now )
+{
+    return next_report( events, now, []( const event & ) { return true; } );
+}
 enum class need : int { none, food, medicine, tools, materials, water };
 enum class profession : int { general, medic, mechanic, electrician, carpenter, scout, farmer, cook, tailor };
 inline profession profession_for( const std::string &id )
