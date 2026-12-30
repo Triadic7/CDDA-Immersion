@@ -662,9 +662,18 @@ TEST_CASE( "immersion_survivor_radio_daily_schedule", "[immersion][radio]" )
                 ++count;
             }
         }
+        for( int slot = 0; slot < daily_count( day ); ++slot ) {
+            const int minute = scheduled_minute( day, slot );
+            const int absolute = day * minutes_per_day + minute;
+            CHECK( open_slot( day, minute ) == absolute );
+            CHECK( regular_poll( absolute, -1 ) );
+            CHECK( regular_poll( absolute + poll_minutes, -1 ) );
+            CHECK_FALSE( regular_poll( absolute + poll_minutes, absolute ) );
+            CHECK_FALSE( regular_poll( absolute + retry_window + 1, -1 ) );
+        }
         CHECK( count == daily_count( day ) );
-        CHECK( count >= 4 );
-        CHECK( count <= 8 );
+        CHECK( count >= 12 );
+        CHECK( count <= 20 );
         CHECK_FALSE( is_scheduled( day, -1 ) );
         CHECK_FALSE( is_scheduled( day, minutes_per_day ) );
         CHECK( roster_limit( -day, day ) >= 6 );
@@ -708,6 +717,87 @@ TEST_CASE( "immersion_survivor_radio_save_and_no_catchup", "[immersion][radio]" 
     restored.receive_survivor_radio( scheduled, tripoint_abs_omt( 20, 20, -3 ) );
     CHECK( Messages::size() == messages );
     CHECK( snapshot( restored ) == consumed );
+}
+
+// A stationary resident with autonomy disabled can be a real broadcaster.
+TEST_CASE( "immersion_radio_powered_receiver_live_day", "[immersion][radio][npc]" )
+{
+    using namespace immersion_survivor_radio;
+    override_option enabled( "IMM_SURVIVOR_NETWORK", "true" );
+    override_option no_chores( "IMM_NPC_AUTONOMY", "false" );
+    clear_map();
+    avatar &u = get_avatar();
+    clear_character( u, true );
+    map &here = get_map();
+    const tripoint_bub_ms origin{ 60, 60, 0 };
+    u.setpos( here, origin + point( 0, 3 ) );
+    here.build_map_cache( 0, true );
+    shared_ptr_fast<npc> resident = make_shared_fast<npc>();
+    resident->normalize();
+    resident->randomize( npc_class_id::NULL_ID() );
+    resident->spawn_at_precise( here.get_abs( origin ) );
+    overmap_buffer.insert_npc( resident );
+    g->load_npcs();
+    clear_character( *resident );
+    resident->set_attitude( NPCATT_NULL );
+    resident->mission = NPC_MISSION_SHELTER;
+    resident->set_fac( faction_id( "no_faction" ) );
+    resident->set_sleepiness( 0 );
+    const time_point original_time = calendar::turn;
+    std::ostringstream prior;
+    JsonOut previous( prior );
+    overmap_buffer.serialize_immersion_world( previous );
+    overmap_buffer.deserialize_immersion_world( json_loader::from_string(
+                R"({"version":2,"actors":[],"sites":[],"regions":[],"settlements":[]})" ) );
+    const time_point start = calendar::turn_zero + 30_days;
+    calendar::turn = start;
+    item receiver( itype_id( "radio_on" ), calendar::turn );
+    receiver.ammo_set( itype_id( "battery" ), 100 );
+    receiver.frequency = frequency;
+    receiver.active = true;
+    CHECK( receiver.ammo_remaining() > 0 );
+    CHECK( overmap_buffer.survivor_radio_diagnostics( calendar::turn, u.pos_abs_omt() ).find(
+               resident->get_name() ) != std::string::npos );
+    immersion_life::record( *resident, immersion_life::event_kind::danger, resident->pos_abs_omt() );
+    // Ground radios cannot consume a live slot or pending observation.
+    receiver.process( here, nullptr, u.pos_bub() );
+    CHECK_FALSE( immersion_life::observations( *resident ).empty() );
+    if( !immersion_life::observations( *resident ).empty() ) {
+        CHECK_FALSE( immersion_life::observations( *resident ).front().reported );
+    }
+    // Test the powered tool path, including native tick action, for a full day.
+    Messages::clear_messages();
+    for( int second = 0; second < 24 * 60 * 60; ++second ) {
+        calendar::turn = start + second * 1_seconds;
+        receiver.process( here, &u, u.pos_bub() );
+    }
+    CHECK( receiver.active );
+    const auto messages = Messages::recent_messages( 100 );
+    const int received = std::count_if( messages.begin(), messages.end(), []( const auto &message ) {
+        return message.second.find( "Radio | " ) != std::string::npos;
+    } );
+    CHECK( received >= 4 );
+    const auto events = immersion_life::observations( *resident );
+    CHECK( std::any_of( events.begin(), events.end(), []( const immersion_life::event &e ) {
+        return e.kind == immersion_life::event_kind::danger && e.reported;
+    } ) );
+    std::ostringstream result;
+    JsonOut json( result );
+    overmap_buffer.serialize_immersion_world( json );
+    // A successful regular slot, beyond the danger observation alone.
+    CHECK( result.str().find( "landmark:" ) != std::string::npos ||
+           result.str().find( "chatter:" ) != std::string::npos );
+    const JsonObject delivered = json_loader::from_string( result.str() );
+    CHECK( delivered.get_int( "radio_last_slot" ) >= 30 * minutes_per_day );
+    overmap_buffer.deserialize_immersion_world( json_loader::from_string( result.str() ) );
+    std::ostringstream roundtrip;
+    JsonOut roundtrip_json( roundtrip );
+    overmap_buffer.serialize_immersion_world( roundtrip_json );
+    CHECK( roundtrip.str() == result.str() );
+    CHECK( resident->mission == NPC_MISSION_SHELTER );
+    clear_npcs();
+    overmap_buffer.deserialize_immersion_world( json_loader::from_string( prior.str() ) );
+    calendar::turn = original_time;
 }
 
 TEST_CASE( "immersion_modern_controls_policy", "[immersion][smoke][controls]" )
@@ -1216,13 +1306,22 @@ TEST_CASE( "immersion_radio_critical_evidence_and_semantic_cooldowns", "[immersi
     REQUIRE( life::next_report( restored, 42 ) >= 0 );
     CHECK( restored[life::next_report( restored, 42 )].kind == life::event_kind::evacuated );
     CHECK( life::next_report( restored, 41 + life::lifetime ) == -1 );
+    CHECK( life::urgent_report( life::event_kind::danger ) );
+    CHECK( life::urgent_report( life::event_kind::evacuated ) );
+    CHECK_FALSE( life::urgent_report( life::event_kind::stored ) );
+    CHECK( life::report_delay( life::event_kind::danger ) == 3600 );
+    CHECK( life::report_delay( life::event_kind::request_food ) == 7200 );
+    CHECK( life::report_delay( life::event_kind::visited ) == 14400 );
 
     CHECK( radio::in_contact_range( 60, 2 ) );
-    CHECK_FALSE( radio::in_contact_range( 61, 0 ) );
+    CHECK( radio::in_contact_range( 180, 2 ) );
+    CHECK_FALSE( radio::in_contact_range( 181, 0 ) );
     CHECK_FALSE( radio::in_contact_range( 19, -3 ) );
     radio::recent_reports recent;
     const auto key = radio::location_key( "landmark", 4, 5, 0 );
     radio::record( recent, key, 100 );
+    CHECK_FALSE( radio::urgent_ready( recent, 100 + radio::urgent_spacing - 1 ) );
+    CHECK( radio::urgent_ready( recent, 100 + radio::urgent_spacing ) );
     CHECK_FALSE( radio::available( recent, key, 100 + 24 * 60 * 60 ) );
     CHECK( radio::available( recent, key, 100 + 48 * 60 * 60 ) );
     CHECK( radio::already_covered( recent, key, 99 ) );

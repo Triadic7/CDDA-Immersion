@@ -2657,7 +2657,7 @@ std::optional<int> iuse::radio_tick( Character *carrier, item *it, const tripoin
         get_option<bool>( "IMM_SURVIVOR_NETWORK" ) ) {
         // Native process_tool has already checked and consumed power.
         // Only the avatar's carried receiver hears the network; ground and NPC
-        // radios must not consume the avatar's one daily broadcast opportunity.
+        // radios must not consume the avatar's live broadcast opportunity.
         if( carrier == &get_avatar() && calendar::once_every( 1_minutes ) &&
             !carrier->has_effect( effect_sleep ) && !carrier->is_deaf() ) {
             overmap_buffer.receive_survivor_radio( calendar::turn, carrier->pos_abs_omt() );
@@ -2765,8 +2765,22 @@ std::optional<int> iuse::radio_on( Character *, item *it, const tripoint_bub_ms 
                                 string_format( _( "Survivor network%s" ), selected ),
                                 _( "Occasional transmissions from regional survivors. No fixed tower." ) );
     }
+    const int debug_entry = static_cast<int>( options.size() ) + 1;
+    if( survivor_enabled && debug_mode ) {
+        scanlist.addentry_desc( debug_entry, true, MENU_AUTOASSIGN,
+                                _( "Survivor network diagnostics (debug)" ),
+                                _( "Inspect loaded contacts and last transmission attempt without sending anything." ) );
+    }
     scanlist.query();
     const int sel = scanlist.ret;
+    if( survivor_enabled && debug_mode && sel == debug_entry ) {
+        const std::string receiver = string_format( "Receiver: %s; charges: %d; hearing: %s\n",
+                                     it->active ? "on" : "off", it->ammo_remaining( p ),
+                                     p->is_deaf() ? "deaf" : "able to hear" );
+        popup( "%s", receiver + overmap_buffer.survivor_radio_diagnostics( calendar::turn,
+               p->pos_abs_omt() ) );
+        return 0;
+    }
     if( sel >= 0 && static_cast<size_t>( sel ) < options.size() ) {
         it->frequency = options[sel].tower->frequency;
         it->set_var( "imm_survivor_tuned", "1" );

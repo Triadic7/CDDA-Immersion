@@ -188,8 +188,9 @@ class overmapbuffer
         std::optional<tripoint_abs_omt> immersion_evacuation( const npc &who ) const;
         bool immersion_safe_shelter( const tripoint_abs_omt &pos ) const;
         bool immersion_near_siege( const tripoint_abs_omt &pos ) const;
-        // Called only by a powered, carried receiver on a scheduled minute.
+        // Called only by a powered, carried receiver; regular and urgent polls are bounded.
         void receive_survivor_radio( time_point now, const tripoint_abs_omt &player );
+        std::string survivor_radio_diagnostics( time_point now, const tripoint_abs_omt &player ) const;
         bool survivor_radio_holding( const npc &who, time_point now ) const;
         void advance_immersion_world( time_point now, const tripoint_abs_omt &player );
         bool immersion_siege_enabled() const;
@@ -636,6 +637,8 @@ class overmapbuffer
         std::map<point_abs_om, std::vector<character_id>> survivor_radio_rosters;
         std::vector<std::pair<std::string, int>> survivor_radio_recent;
         time_point survivor_radio_last = calendar::before_time_starts;
+        int survivor_radio_last_slot = -1;
+        std::string survivor_radio_status; // Debug only, never serialized.
         struct survivor_radio_meeting {
             tripoint_abs_omt position;
             time_point until;

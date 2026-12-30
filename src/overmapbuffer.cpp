@@ -9,6 +9,7 @@
 #include <limits>
 #include <map>
 #include <optional>
+#include <set>
 #include <string>
 #include <tuple>
 
@@ -275,6 +276,8 @@ void overmapbuffer::clear()
     survivor_radio_recent.clear();
     survivor_radio_meetings.clear();
     survivor_radio_last = calendar::before_time_starts;
+    survivor_radio_last_slot = -1;
+    survivor_radio_status.clear();
     immersion_actors.clear();
     immersion_due.clear();
     immersion_sites.clear();
@@ -2110,6 +2113,81 @@ static bool survivor_radio_eligible( const npc &who )
                  who.get_previous_mission() == NPC_MISSION_TRAVELLING ) ) );
 }
 
+// Broadcasting does not authorize travel, chores, recruitment or mission changes.
+static const char *survivor_broadcast_rejection( const npc &who, const tripoint_abs_omt &player )
+{
+    if( !who.getID().is_valid() || who.marked_for_death || who.is_dead_state() ||
+        who.is_hallucination() || who.is_fake() ) {
+        return "invalid/dead";
+    }
+    if( who.has_companion_mission() ) {
+        return "away on companion mission";
+    }
+    if( who.get_attitude() == NPCATT_FOLLOW ) {
+        return "following player";
+    }
+    if( who.pos_abs_omt().z() < -1 ||
+        !immersion_survivor_radio::in_contact_range(
+            rl_dist( who.pos_abs_omt().xy(), player.xy() ), who.pos_abs_omt().z() - player.z() ) ) {
+        return "out of reception range";
+    }
+    if( who.is_active() && who.in_sleep_state() ) {
+        return "asleep";
+    }
+    return nullptr;
+}
+
+std::string overmapbuffer::survivor_radio_diagnostics( time_point now,
+        const tripoint_abs_omt &player ) const
+{
+    using namespace immersion_survivor_radio;
+    const point_abs_om region = project_to<coords::om>( player.xy() );
+    std::map<std::string, int> rejected;
+    std::set<character_id> seen;
+    std::string names;
+    int eligible = 0;
+    int loaded = 0;
+    for( int dy = -1; dy <= 1; ++dy ) {
+        for( int dx = -1; dx <= 1; ++dx ) {
+            const auto om = overmaps.find( region + point( dx, dy ) );
+            if( om == overmaps.end() ) {
+                continue;
+            }
+            ++loaded;
+            for( const auto &who : om->second->get_npcs() ) {
+                if( !who || !seen.insert( who->getID() ).second ) {
+                    continue;
+                }
+                if( const char *reason = survivor_broadcast_rejection( *who, player ) ) {
+                    ++rejected[reason];
+                } else {
+                    ++eligible;
+                    if( eligible <= 10 ) {
+                        names += "\n  " + who->get_name();
+                    }
+                }
+            }
+        }
+    }
+    const int elapsed = to_minutes<int>( now - calendar::turn_zero );
+    const int slot = elapsed < 0 ? -1 : open_slot( elapsed / minutes_per_day,
+                     elapsed % minutes_per_day );
+    std::string result = string_format( "Survivor network: %s\nLoaded overmaps: %d/9\n"
+                         "Reachable contacts: %d (range %d OMT)\n"
+                         "Live slot: %s; urgent poll every %d minutes\nLast attempt: %s",
+                         get_option<bool>( "IMM_SURVIVOR_NETWORK" ) && player.z() >= -1 ?
+                         "enabled" : "disabled or underground", loaded, eligible, contact_range,
+                         slot >= 0 && slot > survivor_radio_last_slot ? "open" : "closed",
+                         poll_minutes, survivor_radio_status.empty() ? "none" : survivor_radio_status );
+    for( const auto &entry : rejected ) {
+        result += string_format( "\nRejected (%s): %d", entry.first, entry.second );
+    }
+    if( !names.empty() ) {
+        result += "\nContacts (first 10):" + names;
+    }
+    return result;
+}
+
 bool overmapbuffer::survivor_radio_holding( const npc &who, time_point now ) const
 {
     const auto found = survivor_radio_meetings.find( who.getID() );
@@ -2121,15 +2199,21 @@ bool overmapbuffer::survivor_radio_holding( const npc &who, time_point now ) con
 void overmapbuffer::receive_survivor_radio( time_point now, const tripoint_abs_omt &player )
 {
     using namespace immersion_survivor_radio;
-    // Exactly one scheduled instant across all receivers and regions. No replay
-    // on startup, waking, retuning, power restoration or after a time skip.
+    // One successful regular message per slot, with bounded live retries. Urgent
+    // polls never send routine chatter, and are rate-limited across all receivers.
     const int elapsed = to_minutes<int>( now - calendar::turn_zero );
     if( !get_option<bool>( "IMM_SURVIVOR_NETWORK" ) || elapsed < 0 ||
-        !is_scheduled( elapsed / minutes_per_day, elapsed % minutes_per_day ) ||
         ( now - calendar::turn_zero ) % 1_minutes != 0_turns || now <= survivor_radio_last ) {
         return;
     }
+    const bool regular = regular_poll( elapsed, survivor_radio_last_slot );
+    const int seconds = to_turn<int>( now );
+    if( !regular && ( !urgent_poll( elapsed ) ||
+                     !urgent_ready( survivor_radio_recent, seconds ) ) ) {
+        return;
+    }
     survivor_radio_last = now;
+    survivor_radio_status = "No novel eligible report";
     for( auto it = survivor_radio_meetings.begin(); it != survivor_radio_meetings.end(); ) {
         if( it->second.until <= now ) {
             it = survivor_radio_meetings.erase( it );
@@ -2139,6 +2223,7 @@ void overmapbuffer::receive_survivor_radio( time_point now, const tripoint_abs_o
     }
     // Handheld terrestrial reception does not penetrate deep underground.
     if( player.z() < -1 ) {
+        survivor_radio_status = "Receiver too far underground";
         return;
     }
     const point_abs_om region = project_to<coords::om>( player.xy() );
@@ -2151,56 +2236,51 @@ void overmapbuffer::receive_survivor_radio( time_point now, const tripoint_abs_o
                 continue;
             }
             for( const auto &who : found->second->get_npcs() ) {
-                if( who && survivor_radio_eligible( *who ) && who->getID().is_valid() &&
-                    who->pos_abs_omt().z() >= -1 ) {
+                if( who && !survivor_broadcast_rejection( *who, player ) ) {
                     candidates.emplace( who->getID(), who );
                 }
             }
         }
     }
     if( candidates.empty() ) {
+        survivor_radio_status = "No reachable eligible NPC in loaded overmaps";
         return;
-    }
-    // Keep existing identities if still eligible; refill vacancies from actual
-    // NPCs, favoring the receiving region. No replacement actor is fabricated.
-    if( survivor_radio_rosters.size() >= immersion_region_cap &&
-        survivor_radio_rosters.count( region ) == 0 ) {
-        return;
-    }
-    auto &roster = survivor_radio_rosters[region];
-    const size_t limit = roster_limit( region.x(), region.y() );
-    roster.erase( std::remove_if( roster.begin(), roster.end(), [&]( character_id id ) {
-        const auto found = candidates.find( id );
-        return found == candidates.end() ||
-               !in_contact_range( rl_dist( found->second->pos_abs_omt().xy(), player.xy() ),
-                                  found->second->pos_abs_omt().z() - player.z() );
-    } ), roster.end() );
-    std::vector<character_id> nearby;
-    for( const auto &entry : candidates ) {
-        if( in_contact_range( rl_dist( entry.second->pos_abs_omt().xy(), player.xy() ),
-                              entry.second->pos_abs_omt().z() - player.z() ) &&
-            std::find( roster.begin(), roster.end(), entry.first ) == roster.end() ) {
-            nearby.push_back( entry.first );
-        }
-    }
-    while( roster.size() < limit && !nearby.empty() ) {
-        const size_t index = rng( 0, nearby.size() - 1 );
-        roster.push_back( nearby[index] );
-        nearby.erase( nearby.begin() + index );
     }
     std::vector<shared_ptr_fast<npc>> reachable;
-    for( character_id id : roster ) {
-        const auto &who = candidates.at( id );
-        if( in_contact_range( rl_dist( who->pos_abs_omt().xy(), player.xy() ),
-                              who->pos_abs_omt().z() - player.z() ) &&
-            ( !who->is_active() || !who->in_sleep_state() ) ) {
-            reachable.push_back( who );
+    if( regular ) {
+        // Keep ordinary contacts stable, refilling vacancies from actual survivors.
+        if( survivor_radio_rosters.size() >= immersion_region_cap &&
+            survivor_radio_rosters.count( region ) == 0 ) {
+            survivor_radio_rosters.erase( survivor_radio_rosters.begin() );
+        }
+        auto &roster = survivor_radio_rosters[region];
+        const size_t limit = roster_limit( region.x(), region.y() );
+        roster.erase( std::remove_if( roster.begin(), roster.end(), [&]( character_id id ) {
+            return candidates.count( id ) == 0;
+        } ), roster.end() );
+        std::vector<character_id> nearby;
+        for( const auto &entry : candidates ) {
+            if( std::find( roster.begin(), roster.end(), entry.first ) == roster.end() ) {
+                nearby.push_back( entry.first );
+            }
+        }
+        while( roster.size() < limit && !nearby.empty() ) {
+            const size_t index = rng( 0, nearby.size() - 1 );
+            roster.push_back( nearby[index] );
+            nearby.erase( nearby.begin() + index );
+        }
+        for( character_id id : roster ) {
+            reachable.push_back( candidates.at( id ) );
+        }
+    } else {
+        // Urgent evidence can come from any reachable existing NPC.
+        for( const auto &entry : candidates ) {
+            reachable.push_back( entry.second );
         }
     }
     if( reachable.empty() ) {
         return;
     }
-    const int seconds = to_turn<int>( now );
     const auto event_key = []( const immersion_life::event &e, int id ) {
         auto key = location_key( "event:" + std::to_string( static_cast<int>( e.kind ) ), e.x, e.y, e.z );
         if( e.kind == immersion_life::event_kind::evacuated || e.kind == immersion_life::event_kind::resettled ) {
@@ -2210,7 +2290,8 @@ void overmapbuffer::receive_survivor_radio( time_point now, const tripoint_abs_o
     };
     const auto pending_for = [&]( const std::vector<immersion_life::event> &events, int id ) {
         return immersion_life::next_report( events, seconds, [&]( const immersion_life::event &e ) {
-            return !already_covered( survivor_radio_recent, event_key( e, id ), e.when, seconds ) &&
+            return ( regular || immersion_life::urgent_report( e.kind ) ) &&
+                   !already_covered( survivor_radio_recent, event_key( e, id ), e.when, seconds ) &&
                    available( survivor_radio_recent, event_key( e, id ), seconds,
                               immersion_life::report_delay( e.kind ) );
         } );
@@ -2235,6 +2316,10 @@ void overmapbuffer::receive_survivor_radio( time_point now, const tripoint_abs_o
                 best.push_back( candidate );
             }
         }
+        if( !regular && highest == 0 ) {
+            survivor_radio_status = "No new critical observation";
+            return;
+        }
         const auto chosen = random_entry( best );
         reachable.erase( std::remove_if( reachable.begin(), reachable.end(), [&]( const auto &candidate ) {
             return candidate->getID() == chosen->getID();
@@ -2246,14 +2331,15 @@ void overmapbuffer::receive_survivor_radio( time_point now, const tripoint_abs_o
         const auto at = []( const std::string &kind, const tripoint_abs_omt &where ) {
             return location_key( kind, where.x(), where.y(), where.z() );
         };
-        const auto novel = [&]( const std::string &key, int delay = 12 * 60 * 60 ) {
+        const auto novel = [&]( const std::string &key, int delay = landmark_delay ) {
             return available( survivor_radio_recent, key, seconds, delay );
         };
         const auto actor = immersion_actors.find( who.getID() );
         // A real NPC can intend to remain at its current position, never teleport.
         // Both native overmap movement and the living-world scheduler honor this
         // bounded pause, but active NPC AI, evacuation and missions take priority.
-        if( may_invite && highest < 4 && novel( "meet:" + std::to_string( who.getID().get_value() ), recent_lifetime ) &&
+        if( regular && may_invite && highest < 4 && survivor_radio_eligible( who ) &&
+            novel( "meet:" + std::to_string( who.getID().get_value() ), recent_lifetime ) &&
             one_in( 20 ) && !who.is_active() &&
             !who.maybe_get_value( "imm_evac_departure" ) && !who.maybe_get_value( "imm_evac_destination" ) &&
             !survivor_radio_holding( who, now ) &&
@@ -2334,6 +2420,9 @@ void overmapbuffer::receive_survivor_radio( time_point now, const tripoint_abs_o
                 who.set_value( immersion_life::events_key, immersion_life::encode( events ) );
             }
         }
+        if( !regular && report.empty() ) {
+            continue;
+        }
         // Only use actual visible entities from the active broadcaster's own view.
         // Never inspect unloaded interiors, inventories, or sealed containers.
         map &here = get_map();
@@ -2349,7 +2438,7 @@ void overmapbuffer::receive_survivor_radio( time_point now, const tripoint_abs_o
                     who.sees( here, mon ) && rl_dist( who.pos_bub(), mon.pos_bub() ) <= 12 ) {
                     const auto where = mon.pos_abs_omt();
                     const auto key = at( "creature", where );
-                    if( novel( key, 3 * 60 * 60 ) ) {
+                    if( novel( key, danger_delay ) ) {
                         observations.push_back( { where, mon.artifact_stage() ?
                                                   _( "Spotted a distorted infected with strange growths. Be careful." ) :
                                                   _( "Spotted a dangerous creature nearby. Be careful." ), key } );
@@ -2396,7 +2485,7 @@ void overmapbuffer::receive_survivor_radio( time_point now, const tripoint_abs_o
         }
         // Off-screen horde reports use actual group presence at the NPC's position,
         // not a randomized enemy, a guessed count or the contents of a distant map.
-        if( report.empty() && !here.inbounds( location ) && novel( at( "horde", location ), 3 * 60 * 60 ) ) {
+        if( report.empty() && !here.inbounds( location ) && novel( at( "horde", location ), danger_delay ) ) {
             for( const mongroup *group : monsters_at( location ) ) {
                 if( group->horde && group->immersion_member_count() > 0 ) {
                     signature = at( "horde", location );
@@ -2476,17 +2565,34 @@ void overmapbuffer::receive_survivor_radio( time_point now, const tripoint_abs_o
                 _( "Remember to leave yourself a way out." ), _( "Hope you've found somewhere safe." ),
                 _( "Still here. That's something." ), _( "Over and out." )
             };
-            if( one_in( 6 ) ) {
-                // Do not replace duplicate useful intelligence with filler.
-                const size_t index = static_cast<size_t>( rng( 0, chatter.size() - 1 ) );
-                signature = "chatter:" + std::to_string( index );
-                if( !novel( signature, 2 * 60 * 60 ) ) {
-                    continue;
+            const auto landmark_key = at( "landmark", location );
+            if( one_in( 6 ) || !novel( landmark_key ) ) {
+                // A quiet contact can check in, but never repeat a recently
+                // sent line or fabricate a discovery to fill an empty slot.
+                std::vector<size_t> fresh_lines;
+                if( novel( personal_key( "chatter", who.getID().get_value() ), chatter_delay ) ) {
+                    for( size_t i = 0; i < chatter.size(); ++i ) {
+                        if( novel( "chatter:" + std::to_string( i ), chatter_delay ) ) {
+                            fresh_lines.push_back( i );
+                        }
+                    }
                 }
-                location = speaker;
-                report = chatter[index];
-            } else {
-                signature = at( "landmark", location );
+                if( !fresh_lines.empty() ) {
+                    // Prefer a line not heard at all in the recent memory window.
+                    std::vector<size_t> unused;
+                    for( size_t index : fresh_lines ) {
+                        if( novel( "chatter:" + std::to_string( index ), recent_lifetime ) ) {
+                            unused.push_back( index );
+                        }
+                    }
+                    const size_t index = random_entry( unused.empty() ? fresh_lines : unused );
+                    signature = "chatter:" + std::to_string( index );
+                    location = speaker;
+                    report = chatter[index];
+                }
+            }
+            if( report.empty() ) {
+                signature = landmark_key;
                 if( !novel( signature ) ) {
                     continue;
                 }
@@ -2514,12 +2620,21 @@ void overmapbuffer::receive_survivor_radio( time_point now, const tripoint_abs_o
         if( report.empty() || signature.empty() ) {
             continue;
         }
+        if( signature.rfind( "chatter:", 0 ) == 0 ) {
+            immersion_survivor_radio::record( survivor_radio_recent,
+                                             personal_key( "chatter", who.getID().get_value() ), seconds );
+        }
         immersion_survivor_radio::record( survivor_radio_recent, signature, seconds );
+        if( regular ) {
+            survivor_radio_last_slot = open_slot( elapsed / minutes_per_day,
+                                                   elapsed % minutes_per_day );
+        }
+        survivor_radio_status = "Delivered report from " + who.get_name();
         // Coordinates use the exact same representation as the native overmap footer.
         add_msg( m_info, _( "Radio | %s: %s [%s]" ), who.get_name(), report,
                  display::overmap_position_text( location ) );
         sfx::play_variant_sound( "radio", "static", 100 );
-        return; // at most one message per scheduled slot
+        return; // one message per live poll; at most one regular message per slot
     }
 }
 
@@ -3194,6 +3309,7 @@ void overmapbuffer::serialize_immersion_world( JsonOut &json ) const
     json.start_object();
     json.member( "version", 2 );
     json.member( "radio_last", survivor_radio_last );
+    json.member( "radio_last_slot", survivor_radio_last_slot );
     json.member( "radio_recent" );
     json.start_array();
     for( const auto &entry : survivor_radio_recent ) {
@@ -3297,6 +3413,8 @@ void overmapbuffer::deserialize_immersion_world( const JsonValue &value )
     survivor_radio_recent.clear();
     survivor_radio_meetings.clear();
     survivor_radio_last = calendar::before_time_starts;
+    survivor_radio_last_slot = -1;
+    survivor_radio_status.clear();
     immersion_actors.clear();
     immersion_due.clear();
     immersion_sites.clear();
@@ -3309,6 +3427,7 @@ void overmapbuffer::deserialize_immersion_world( const JsonValue &value )
         data.throw_error( "Unsupported Immersion world simulation save version" );
     }
     data.read( "radio_last", survivor_radio_last );
+    data.read( "radio_last_slot", survivor_radio_last_slot );
     if( data.has_member( "radio_recent" ) ) {
         for( JsonObject row : data.get_array( "radio_recent" ) ) {
             if( survivor_radio_recent.size() >= immersion_survivor_radio::recent_cap ) {

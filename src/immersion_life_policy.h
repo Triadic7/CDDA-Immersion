@@ -72,14 +72,19 @@ inline int priority( event_kind kind )
         default: return 1;
     }
 }
+// Only genuine critical observations may interrupt the regular schedule.
+inline bool urgent_report( event_kind kind )
+{
+    return priority( kind ) >= 5;
+}
 inline int report_delay( event_kind kind )
 {
     switch( kind ) {
         case event_kind::evacuated: case event_kind::resettled: return 0;
-        case event_kind::danger: case event_kind::artifact_seen: case event_kind::siege_near: return 3 * repeat_delay;
+        case event_kind::danger: case event_kind::artifact_seen: case event_kind::siege_near: return repeat_delay;
         case event_kind::settlement_shortage: case event_kind::request_water:
-        case event_kind::request_food: case event_kind::settlement_water: return 6 * repeat_delay;
-        default: return 12 * repeat_delay;
+        case event_kind::request_food: case event_kind::settlement_water: return 2 * repeat_delay;
+        default: return 4 * repeat_delay;
     }
 }
 inline bool remember( std::vector<event> &events, const event &e )
