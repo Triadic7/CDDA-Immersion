@@ -853,8 +853,8 @@ TEST_CASE( "immersion_radio_powered_receiver_live_day", "[immersion][radio][npc]
     JsonOut json( result );
     overmap_buffer.serialize_immersion_world( json );
     // A successful regular slot, beyond the danger observation alone.
-    CHECK( result.str().find( "landmark:" ) != std::string::npos ||
-           result.str().find( "chatter:" ) != std::string::npos );
+    CHECK( ( result.str().find( "landmark:" ) != std::string::npos ||
+             result.str().find( "chatter:" ) != std::string::npos ) );
     const JsonObject delivered = json_loader::from_string( result.str() );
     CHECK( delivered.get_int( "radio_last_slot" ) >= 30 * minutes_per_day );
     overmap_buffer.deserialize_immersion_world( json_loader::from_string( result.str() ) );
