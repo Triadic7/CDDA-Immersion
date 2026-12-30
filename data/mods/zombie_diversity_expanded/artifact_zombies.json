@@ -6,7 +6,7 @@
     "name": {
       "str": "Artifact Zombie"
     },
-    "description": "A walking corpse with blackened veins and an unnatural purple shimmer in its flesh. Something anomalous seems to have become embedded in it. Its movements may be dangerously unpredictable.",
+    "description": "A walking corpse with blackened veins and an unnatural purple shimmer in its flesh.  Something anomalous seems to have become embedded in it.  Its movements may be dangerously unpredictable.",
     "looks_like": "mon_zombie",
     "color": "magenta",
     "hp": 120,
@@ -29,7 +29,7 @@
     "name": {
       "str": "Strange Zombie"
     },
-    "description": "Angular growths have pierced its ribs and limbs. Its ruined face is distorted by the force within; no two specimens seem to behave quite alike.",
+    "description": "Angular growths have pierced its ribs and limbs.  Its ruined face is distorted by the force within; no two specimens seem to behave quite alike.",
     "looks_like": "mon_zombie",
     "color": "magenta",
     "hp": 210,
@@ -52,7 +52,7 @@
     "name": {
       "str": "Bizarre Zombie"
     },
-    "description": "Its skull, torso and elongated limbs have erupted into twisted bony protrusions. An impossible energy animates this ruined body, and the changes appear to intensify the longer it survives.",
+    "description": "Its skull, torso and elongated limbs have erupted into twisted bony protrusions.  An impossible energy animates this ruined body, and the changes appear to intensify the longer it survives.",
     "looks_like": "mon_zombie",
     "color": "magenta",
     "hp": 360,
