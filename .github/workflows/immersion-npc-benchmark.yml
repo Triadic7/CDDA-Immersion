@@ -17,11 +17,6 @@ jobs:
   native-upstream-comparison:
     runs-on: ubuntu-24.04
     timeout-minutes: 360
-    env:
-      # The pinned upstream Steam achievement switch is incomplete under Clang 18.
-      # Keep the diagnostic visible, but do not treat it as fatal. Apply equally
-      # to both builds; the Makefile appends its normal flags to CXXFLAGS.
-      CXXFLAGS: "-Wno-error=switch"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,27 +33,64 @@ jobs:
           sudo apt-get install -y libncursesw5-dev ccache gettext parallel clang-18
           ccache --max-size=4G
       - name: Restore comparative compiler cache
-        uses: actions/cache@v4
+        id: compiler-cache
+        uses: actions/cache/restore@v4
         with:
           path: ~/.cache/ccache
-          key: npc-compare-linux-clang18-24.04-${{ github.sha }}
+          key: npc-compare-linux-clang18-24.04-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: npc-compare-linux-clang18-24.04-
-      - name: Verify the exact upstream game source and copy only the benchmark test
+      - name: Prepare and audit equivalent standalone native builds
+        shell: bash
         run: |
           test "$(git -C vanilla rev-parse HEAD)" = 588986c1f8542ca74b7efd8ffd84594ff065b6de
           git -C vanilla diff --exit-code
+          mkdir -p benchmark-logs
+          # The upstream checkout requires a proprietary Steam API library which
+          # is absent from the repository. Use the fork's pinned standalone
+          # adapters ONLY, with no changes to upstream NPC/gameplay code.
+          while read -r expected file; do
+            test "$(git hash-object "immersion/$file")" = "$expected"
+            cp "immersion/$file" "vanilla/$file"
+          done <<'ADAPTERS'
+          5aa3f997eddc22674a34b9dfd8f9432bd4bdf66c src/achievement_steam.cpp
+          cc00a6f3e31950557c419a0d8e814de8cc4583f8 src/achievement_steam.h
+          1bb8f3c6c4e48b824ed05120bb0f39ab419747fe src/steam_workshop.cpp
+          edcdf8d2192fe334a3ce6f4f6ddd21666e8c17fd src/steam_workshop.h
+          01c7b687a79688fc181f97e6a648b7b263b496cc src/main.cpp
+          ADAPTERS
+          # main.cpp differs only in Steam startup/shutdown and is excluded
+          # from the native test archive. Keep warnings visible but nonfatal
+          # for this benchmark only; the Windows regression workflow is unchanged.
+          for checkout in vanilla immersion; do
+            grep -Fq 'LDFLAGS += -lz -lsteam_api' "$checkout/Makefile"
+            grep -Fq -- '-Werror -Wall' "$checkout/Makefile"
+            sed -i -e 's/LDFLAGS += -lz -lsteam_api/LDFLAGS += -lz/' -e 's/-Werror -Wall/-Wall/' "$checkout/Makefile"
+          done
+          cmp vanilla/Makefile immersion/Makefile
+          git -C vanilla diff --exit-code -- . ':!Makefile' ':!src/achievement_steam.cpp' ':!src/achievement_steam.h' ':!src/steam_workshop.cpp' ':!src/steam_workshop.h' ':!src/main.cpp'
           cp immersion/tests/immersion_upstream_benchmark_test.cpp vanilla/tests/
           cmp immersion/tests/immersion_upstream_benchmark_test.cpp vanilla/tests/immersion_upstream_benchmark_test.cpp
+          {
+            echo 'Baseline: pinned upstream 588986c with standalone Steam adapters and identical benchmark build flags.'
+            echo 'Vanilla NPC/gameplay source is unchanged; Steam integration is disabled for both runs.'
+            git -C vanilla diff --stat
+          } | tee benchmark-logs/build-provenance.txt
       - name: Restore exact upstream benchmark binary
         id: vanilla-cache
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: vanilla/tests/cata_test
-          key: npc-upstream-benchmark-ubuntu24-clang18-v2-588986c-${{ hashFiles('immersion/tests/immersion_upstream_benchmark_test.cpp') }}
+          key: npc-upstream-standalone-ubuntu24-clang18-v3-588986c-${{ hashFiles('immersion/tests/immersion_upstream_benchmark_test.cpp', 'immersion/.github/workflows/immersion-npc-benchmark.yml') }}
       - name: Build vanilla headless native tests
         if: steps.vanilla-cache.outputs.cache-hit != 'true'
         working-directory: vanilla
         run: make -j2 RELEASE=1 LOCALIZE=0 TILES=0 SOUND=0 BACKTRACE=0 CXX="ccache clang++-18" CC="ccache clang-18" tests
+      - name: Save successful upstream binary before running the benchmark
+        if: steps.vanilla-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: vanilla/tests/cata_test
+          key: ${{ steps.vanilla-cache.outputs.cache-primary-key }}
       - name: Run vanilla benchmark on the same runner
         working-directory: vanilla
         shell: bash
@@ -83,6 +115,12 @@ jobs:
           set -o pipefail
           python immersion/build-scripts/compare_npc_benchmarks.py benchmark-logs/vanilla.txt benchmark-logs/immersion.txt | tee benchmark-logs/comparison.md
           cat benchmark-logs/comparison.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Save compiler cache even when a later step fails
+        if: always() && steps.compiler-cache.outputs.cache-primary-key != ''
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.cache/ccache
+          key: ${{ steps.compiler-cache.outputs.cache-primary-key }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
