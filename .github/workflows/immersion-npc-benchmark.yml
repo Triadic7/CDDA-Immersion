@@ -17,6 +17,11 @@ jobs:
   native-upstream-comparison:
     runs-on: ubuntu-24.04
     timeout-minutes: 360
+    env:
+      # The pinned upstream Steam achievement switch is incomplete under Clang 18.
+      # Keep the diagnostic visible, but do not treat it as fatal. Apply equally
+      # to both builds; the Makefile appends its normal flags to CXXFLAGS.
+      CXXFLAGS: "-Wno-error=switch"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -49,7 +54,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: vanilla/tests/cata_test
-          key: npc-upstream-benchmark-ubuntu24-clang18-v1-588986c-${{ hashFiles('immersion/tests/immersion_upstream_benchmark_test.cpp') }}
+          key: npc-upstream-benchmark-ubuntu24-clang18-v2-588986c-${{ hashFiles('immersion/tests/immersion_upstream_benchmark_test.cpp') }}
       - name: Build vanilla headless native tests
         if: steps.vanilla-cache.outputs.cache-hit != 'true'
         working-directory: vanilla
