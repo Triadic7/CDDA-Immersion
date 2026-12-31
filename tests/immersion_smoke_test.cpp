@@ -1305,6 +1305,54 @@ TEST_CASE( "immersion_npc_brain_native_completion_evidence", "[immersion][npc][b
            brain::retry_at( aut::now(), aut::goal::repair, brain::outcome::completed ) );
 }
 
+// A route, arrived intent or marked activity must actually own its lease.
+TEST_CASE( "immersion_facility_claim_expiry_and_handoff", "[immersion][npc][brain]" )
+{
+    namespace aut = immersion_autonomy;
+    namespace brain = immersion_npc_brain;
+    brain::facility_context c;
+    c.stage = brain::facility_stage::approach;
+    c.now = 100;
+    c.expires = 160;
+    c.intent_until = 160;
+    c.eligible = c.coordinates_valid = c.target_matches = true;
+    CHECK( brain::facility_live( c ) );
+    c.target_matches = false;
+    CHECK_FALSE( brain::facility_live( c ) );
+    c.stage = brain::facility_stage::pending;
+    CHECK_FALSE( brain::facility_live( c ) );
+    c.at_stand = true;
+    CHECK( brain::facility_live( c ) );
+    c.stage = brain::facility_stage::activity;
+    CHECK_FALSE( brain::facility_live( c ) );
+    c.activity_matches = true;
+    CHECK( brain::facility_live( c ) );
+    c.eligible = false;
+    CHECK_FALSE( brain::facility_live( c ) );
+    c.eligible = true;
+    c.expires = c.now + brain::facility_lease_seconds + 1;
+    CHECK_FALSE( brain::facility_live( c ) );
+    c.expires = 160;
+    c.intent_until = c.now;
+    CHECK_FALSE( brain::facility_live( c ) );
+
+    npc actor;
+    actor.spawn_at_precise( project_to<coords::ms>( tripoint_abs_omt( 2, 3, 0 ) ) );
+    aut::set_facility_claim( actor, actor.pos_abs(), 999, actor.pos_abs() );
+    CHECK( aut::number( actor, "imm_facility_expiry" ) == aut::now() + 600 );
+    REQUIRE( actor.maybe_get_value( "imm_facility_resource" ) );
+    aut::set_facility_claim( actor, actor.pos_abs(), 60 );
+    CHECK_FALSE( actor.maybe_get_value( "imm_facility_resource" ) );
+    CHECK( aut::number( actor, "imm_facility_expiry" ) == aut::now() + 60 );
+    actor.set_value( "imm_facility_pending", static_cast<int>( aut::goal::repair ) );
+    actor.set_value( "imm_facility_pending_until", aut::now() );
+    aut::finish( actor, brain::outcome::interrupted );
+    CHECK( aut::number( actor, brain::last_goal_key ) == static_cast<int>( aut::goal::repair ) );
+    CHECK( aut::number( actor, brain::last_outcome_key ) ==
+           static_cast<int>( brain::outcome::interrupted ) );
+    CHECK_FALSE( actor.maybe_get_value( "imm_facility_claim" ) );
+}
+
 // Leave and re-enter authority without a stale physical lease or invented
 // activity completion. A same-site ticket is eligible to be ranked again,
 // but an expired or displaced ticket cannot resume the old job.

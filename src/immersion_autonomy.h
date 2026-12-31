@@ -4,6 +4,7 @@
 
 #include <cmath>
 #include <limits>
+#include <optional>
 #include <string>
 #include "calendar.h"
 #include "math_parser_diag_value.h"
@@ -47,6 +48,17 @@ inline void release_facility( npc &who )
         who.remove_value( key );
     }
 }
+// Publish a new stand/resource pair together and never inherit a fixture
+// from a different task. All values remain compatible with native saves.
+inline void set_facility_claim( npc &who, const tripoint_abs_ms &stand, int seconds,
+                               const std::optional<tripoint_abs_ms> &resource = std::nullopt )
+{
+    who.set_value( "imm_facility_claim", stand );
+    if( resource ) { who.set_value( "imm_facility_resource", *resource ); }
+    else { who.remove_value( "imm_facility_resource" ); }
+    who.set_value( "imm_facility_expiry", immersion_npc_brain::deadline_after( now(),
+                   std::clamp( seconds, 1, immersion_npc_brain::facility_lease_seconds ) ) );
+}
 inline void clear_resume( npc &who )
 {
     who.remove_value( immersion_npc_brain::resume_key );
@@ -82,7 +94,13 @@ inline goal intended_goal( const npc &who )
 inline void finish( npc &who, immersion_npc_brain::outcome result )
 {
     using namespace immersion_npc_brain;
-    const goal finished = intended_goal( who );
+    goal finished = intended_goal( who );
+    if( finished == goal::none && result != outcome::completed && result != outcome::arrived ) {
+        const int abandoned = number( who, "imm_facility_pending", -1 );
+        if( valid_goal( abandoned ) && abandoned != 0 ) {
+            finished = static_cast<goal>( abandoned );
+        }
+    }
     result = resolve_outcome( result, finished != goal::none &&
                               number( who, confirmed_key, -1 ) == static_cast<int>( finished ) );
     who.remove_value( confirmed_key );
@@ -153,12 +171,56 @@ inline bool marked_activity( const npc &who )
     const diag_value *v = who.maybe_get_value( activity_key );
     return v && v->is_str() && who.activity && who.activity.id().str() == v->str();
 }
+inline bool facility_claim_live( const npc &who, int at )
+{
+    using namespace immersion_npc_brain;
+    const auto *claim = who.maybe_get_value( "imm_facility_claim" );
+    if( !claim || !claim->is_tripoint() ) { return false; }
+    const auto stand = claim->tripoint();
+    const auto *resource = who.maybe_get_value( "imm_facility_resource" );
+    const auto adjacent = []( const tripoint_abs_ms &a, const tripoint_abs_ms &b ) {
+        return a.z() == b.z() && std::abs( static_cast<long long>( a.x() ) - b.x() ) <= 1 &&
+               std::abs( static_cast<long long>( a.y() ) - b.y() ) <= 1;
+    };
+    const auto *target = who.maybe_get_value( target_key );
+    facility_context c;
+    c.now = at;
+    c.expires = number( who, "imm_facility_expiry" );
+    c.intent_until = number( who, deadline_key );
+    c.eligible = who.is_active() && !who.is_dead_state() && !who.is_fake() &&
+                 !who.is_hallucination() && !who.in_sleep_state() && !who.in_vehicle &&
+                 !who.has_companion_mission() && !who.maybe_get_value( "imm_brain_wait_safe" );
+    c.coordinates_valid = stand.z() == who.posz() &&
+        ( !resource || ( resource->is_tripoint() && adjacent( stand, resource->tripoint() ) ) );
+    c.at_stand = stand == who.pos_abs();
+    c.target_matches = target && target->is_tripoint() && target->tripoint() == stand;
+    const goal active = current( who );
+    const int pending = number( who, "imm_facility_pending", -1 );
+    const int approach = number( who, "imm_auto_facility", -1 );
+    if( active == goal::explore && valid_goal( approach ) && approach != 0 && !who.activity ) {
+        c.stage = facility_stage::approach;
+    } else if( active == goal::rest && !who.activity ) {
+        c.stage = facility_stage::rest;
+    } else if( active == goal::none && valid_goal( pending ) && pending != 0 && !who.activity ) {
+        c.stage = facility_stage::pending;
+        c.intent_until = number( who, "imm_facility_pending_until" );
+    } else if( active != goal::none && marked_activity( who ) ) {
+        c.stage = facility_stage::activity;
+        c.activity_matches = true;
+    }
+    return facility_live( c );
+}
+inline void renew_facility_activity( npc &who )
+{
+    if( marked_activity( who ) && facility_claim_live( who, now() ) ) {
+        who.set_value( "imm_facility_expiry", immersion_npc_brain::deadline_after( now(),
+                       immersion_npc_brain::facility_lease_seconds ) );
+    }
+}
 inline void mark_activity( npc &who )
 {
     who.set_value( activity_key, who.activity.id().str() );
-    if( who.maybe_get_value( "imm_facility_claim" ) ) {
-        who.set_value( "imm_facility_expiry", now() + 600 );
-    }
+    renew_facility_activity( who );
 }
 // Native action adapters call this only after an observable successful result.
 inline void confirm( npc &who, goal expected )

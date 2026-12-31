@@ -2,6 +2,7 @@
 #ifndef CATA_SRC_IMMERSION_LIFE_H
 #define CATA_SRC_IMMERSION_LIFE_H
 
+#include <set>
 #include "immersion_life_policy.h"
 #include "immersion_community_policy.h"
 #include "immersion_autonomy.h"
@@ -108,6 +109,33 @@ inline void clear_rebuild_supply( npc &who )
 {
     who.remove_value( rebuild_supply_site_key );
     who.remove_value( rebuild_supply_until_key );
+}
+// Shared physical conflict view for facility, storage, sleep and construction
+// adapters. The caller excludes itself; no additional map or actor is loaded.
+inline void append_physical_claims( const npc &who, int at, std::set<tripoint_abs_ms> &out )
+{
+    namespace aut = immersion_autonomy;
+    if( !who.is_active() || who.is_dead_state() || who.is_fake() || who.is_hallucination() ||
+        who.in_vehicle || who.maybe_get_value( "imm_brain_wait_safe" ) ) { return; }
+    const auto append = [&]( const char *key ) {
+        const auto *claim = who.maybe_get_value( key );
+        if( claim && claim->is_tripoint() && claim->tripoint().z() == who.posz() ) {
+            out.insert( claim->tripoint() );
+        }
+    };
+    if( aut::facility_claim_live( who, at ) ) {
+        append( "imm_facility_claim" );
+        append( "imm_facility_resource" );
+    }
+    if( rebuild_supply_live( who ) ) { append( rebuild_supply_site_key ); }
+    if( immersion_community::lease_live( at, aut::number( who, "imm_stock_claim_until" ),
+        who.maybe_get_value( immersion_living_world::return_key ) ||
+        who.maybe_get_value( immersion_living_world::retrieve_key ) ) ) {
+        append( "imm_stock_claim" );
+    }
+    if( immersion_community::lease_live( at, aut::number( who, "imm_sleep_claim_until" ), true ) ) {
+        append( "imm_sleep_claim" );
+    }
 }
 inline bool mutually_nonhostile( const npc &a, const npc &b )
 {

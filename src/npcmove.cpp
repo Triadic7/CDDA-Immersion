@@ -1597,11 +1597,14 @@ void npc::move()
             if( !maybe_get_value( "imm_brain_wait_safe" ) ) {
                 set_value( "imm_brain_wait_safe", 1 );
                 community_changed();
-                remove_value( "imm_facility_claim" );
-                remove_value( "imm_facility_resource" );
-                remove_value( "imm_facility_expiry" );
-                remove_value( "imm_facility_pending" );
-                remove_value( "imm_facility_pending_until" );
+                // Preserve the intent until the normal cancellation records it.
+                if( aut::current( *this ) == aut::goal::none ) {
+                    if( maybe_get_value( "imm_facility_pending" ) ) {
+                        aut::finish( *this, brain::outcome::interrupted );
+                    } else {
+                        aut::release_facility( *this );
+                    }
+                }
             }
             remove_value( "imm_stock_claim" );
             remove_value( "imm_stock_claim_until" );
@@ -1634,6 +1637,8 @@ void npc::move()
                    action != npc_undecided || !immersion_safe() || in_sleep_state() ||
                    overmap_buffer.immersion_evacuation_pending( *this ) ||
                    mission != NPC_MISSION_ACTIVITY || attitude != NPCATT_ACTIVITY ||
+                   ( maybe_get_value( "imm_facility_claim" ) &&
+                     !immersion_autonomy::facility_claim_live( *this, immersion_autonomy::now() ) ) ||
                    ( ( get_thirst() >= 80 || get_hunger() >= 100 ) &&
                      !immersion_autonomy::survival_task( immersion_autonomy::current( *this ) ) ) ||
                    get_sleepiness() >= static_cast<int>( sleepiness_levels::TIRED ) ||
@@ -1647,9 +1652,7 @@ void npc::move()
             immersion_cancel_autonomy();
         } else if( calendar::once_every( 1_minutes ) ) {
             // Long native activities renew their physical lease only while safe.
-            if( maybe_get_value( "imm_facility_claim" ) ) {
-                set_value( "imm_facility_expiry", immersion_autonomy::now() + 600 );
-            }
+            immersion_autonomy::renew_facility_activity( *this );
             if( immersion_autonomy::current( *this ) == immersion_autonomy::goal::care ) {
                 set_value( "imm_care_until", immersion_autonomy::now() + 600 );
             }
@@ -1673,8 +1676,7 @@ void npc::move()
           ( ( get_thirst() >= 80 || get_hunger() >= 100 ) &&
             !immersion_autonomy::survival_task( immersion_autonomy::intended_goal( *this ) ) ) ||
           overmap_buffer.immersion_evacuation_pending( *this ) ||
-          immersion_autonomy::expired( immersion_autonomy::now(),
-                  immersion_autonomy::number( *this, "imm_facility_pending_until" ) ) ) ) {
+          !immersion_autonomy::facility_claim_live( *this, immersion_autonomy::now() ) ) ) {
         immersion_autonomy::finish( *this, immersion_npc_brain::outcome::interrupted );
     }
     if( maybe_get_value( immersion_autonomy::music_key ) &&
@@ -1897,12 +1899,8 @@ void npc::execute_action( npc_action action )
             std::set<tripoint_abs_ms> reserved_beds;
             if( personal_sleep ) {
                 for( const npc &other : g->all_npcs() ) {
-                    const diag_value *claim = other.maybe_get_value( "imm_sleep_claim" );
-                    if( &other != this && other.is_active() && !other.is_dead_state() &&
-                        claim && claim->is_tripoint() && immersion_community::lease_live(
-                            immersion_autonomy::now(), immersion_autonomy::number( other,
-                                "imm_sleep_claim_until" ), true ) ) {
-                        reserved_beds.insert( claim->tripoint() );
+                    if( &other != this ) {
+                        immersion_life::append_physical_claims( other, immersion_autonomy::now(), reserved_beds );
                     }
                 }
             }
@@ -4549,6 +4547,14 @@ bool npc::immersion_autonomy_step( bool &stock_checked )
     };
     const goal active = aut::current( *this );
     const goal purposeful = aut::intended_goal( *this );
+    if( ( ( active == goal::explore && maybe_get_value( "imm_auto_facility" ) ) ||
+          ( active == goal::rest && maybe_get_value( "imm_facility_claim" ) &&
+            !aut::expired( now, aut::number( *this, aut::deadline_key ) ) ) ) &&
+        !aut::facility_claim_live( *this, now ) ) {
+        path.clear();
+        aut::finish( *this, false );
+        return false;
+    }
     if( needs_supplies && active != goal::none && !aut::survival_task( purposeful ) ) {
         path.clear();
         aut::finish( *this, false );
@@ -4599,6 +4605,10 @@ bool npc::immersion_autonomy_step( bool &stock_checked )
                 set_value( aut::last_visit_key, pos_abs() );
                 immersion_life::record( *this, immersion_life::event_kind::visited, pos_abs_omt() );
                 if( maybe_get_value( "imm_auto_facility" ) ) {
+                    if( !safe_tile( pos_bub() ) ) {
+                        aut::finish( *this, false );
+                        return false;
+                    }
                     const int intended = aut::number( *this, "imm_auto_facility", -1 );
                     const diag_value *resource = maybe_get_value( "imm_facility_resource" );
                     const std::optional<tripoint_abs_ms> fixture = resource && resource->is_tripoint() ?
@@ -4606,12 +4616,10 @@ bool npc::immersion_autonomy_step( bool &stock_checked )
                     aut::finish( *this, immersion_npc_brain::outcome::arrived );
                     // Finishing the walk is not completing the underlying job.
                     // Prefer the intended adapter on the next safe decision.
-                    if( aut::valid_goal( intended ) ) {
+                    if( aut::valid_goal( intended ) && intended != 0 ) {
                         set_value( "imm_facility_pending", intended );
-                        set_value( "imm_facility_pending_until", now + 60 );
-                        set_value( "imm_facility_claim", pos_abs() );
-                        set_value( "imm_facility_expiry", now + 60 );
-                        if( fixture ) { set_value( "imm_facility_resource", *fixture ); }
+                        set_value( "imm_facility_pending_until", immersion_npc_brain::deadline_after( now, 60 ) );
+                        aut::set_facility_claim( *this, pos_abs(), 60, fixture );
                     }
                     set_value( aut::next_key, now );
                     return false;
@@ -4796,8 +4804,12 @@ bool npc::immersion_autonomy_step( bool &stock_checked )
     // not a serialized item pointer or copied activity backlog.
     decision.resume = aut::resume_intent( *this );
     auto ordered = brain::rank( decision );
-    const int pending = aut::number( *this, "imm_facility_pending", -1 );
-    if( aut::valid_goal( pending ) &&
+    int pending = aut::number( *this, "imm_facility_pending", -1 );
+    if( !aut::facility_claim_live( *this, now ) ) {
+        aut::release_facility( *this );
+        pending = -1;
+    }
+    if( aut::valid_goal( pending ) && pending != 0 &&
         aut::number( *this, "imm_facility_pending_until" ) > now ) {
         const auto next = std::find_if( ordered.begin(), ordered.end(), [&]( const brain::candidate &c ) {
             return c.task == static_cast<goal>( pending ) && c.reason == brain::rejection::none;
@@ -4807,8 +4819,9 @@ bool npc::immersion_autonomy_step( bool &stock_checked )
             std::rotate( ordered.begin(), next, next + 1 );
         }
     }
-    remove_value( "imm_facility_pending" );
-    remove_value( "imm_facility_pending_until" );
+    // The arrived intent only affects ranking. Revalidate and reclaim the
+    // physical fixture in this dispatch rather than inheriting a stale target.
+    aut::release_facility( *this );
     set_value( brain::blocked_count_key, 0 );
     remove_value( brain::selected_key );
     remove_value( brain::blocked_key );
@@ -4817,27 +4830,23 @@ bool npc::immersion_autonomy_step( bool &stock_checked )
     // No global object pointer survives map shifts, saves, death or interruption.
     std::set<tripoint_abs_ms> occupied_facilities;
     for( const npc &other : g->all_npcs() ) {
-        if( &other != this && immersion_life::rebuild_supply_live( other ) ) {
-            const diag_value *site = other.maybe_get_value( immersion_life::rebuild_supply_site_key );
-            if( site && site->is_tripoint() ) { occupied_facilities.insert( site->tripoint() ); }
-        }
-        if( &other == this || other.is_dead_state() || !other.is_active() ||
-            !immersion_community::lease_live( now, aut::number( other, "imm_facility_expiry" ),
-                aut::current( other ) != goal::none ||
-                aut::number( other, "imm_facility_pending_until" ) > now ) ) {
-            continue;
-        }
-        for( const char *key : { "imm_facility_claim", "imm_facility_resource" } ) {
-            const diag_value *claim = other.maybe_get_value( key );
-            if( claim && claim->is_tripoint() ) { occupied_facilities.insert( claim->tripoint() ); }
+        if( &other != this ) {
+            immersion_life::append_physical_claims( other, now, occupied_facilities );
         }
     }
     const auto facility_available = [&]( const tripoint_bub_ms &p ) {
         return occupied_facilities.count( here.get_abs( p ) ) == 0;
     };
-    const auto claim_facility = [&]( const tripoint_bub_ms &p, int duration ) {
-        set_value( "imm_facility_claim", here.get_abs( p ) );
-        set_value( "imm_facility_expiry", now + std::min( 600, duration ) );
+    const auto claim_facility = [&]( const tripoint_bub_ms &p, int duration,
+                                    const std::optional<tripoint_abs_ms> &fixture = std::nullopt ) {
+        aut::set_facility_claim( *this, here.get_abs( p ), duration, fixture );
+    };
+    const auto claim_own_stand = [&]() {
+        if( !facility_available( pos_bub() ) ) { return false; }
+        if( !maybe_get_value( "imm_facility_claim" ) ) {
+            claim_facility( pos_bub(), 60 );
+        }
+        return true;
     };
     // Native infinite liquid sources are the only fixtures which can supply
     // water without removing a physical item. A sink by name is not a source.
@@ -4902,7 +4911,10 @@ bool npc::immersion_autonomy_step( bool &stock_checked )
             for( const auto &source : closest_points_first( pos_bub(), 4 ) ) {
                 const item liquid = available_water( source );
                 if( liquid.is_null() || !empty_bottle( liquid ) || !facility_available( source ) ) { continue; }
-                if( rl_dist( pos_bub(), source ) <= 1 ) { return false; }
+                if( rl_dist( pos_bub(), source ) <= 1 && facility_available( pos_bub() ) ) {
+                    claim_facility( pos_bub(), 60, here.get_abs( source ) );
+                    return false;
+                }
                 for( const auto &stand : closest_points_first( source, 1 ) ) {
                     if( safe_tile( stand ) && facility_available( stand ) &&
                         project_to<coords::omt>( here.get_abs( stand ) ) == *home ) {
@@ -4915,6 +4927,12 @@ bool npc::immersion_autonomy_step( bool &stock_checked )
             }
         } else if( task == goal::repair || task == goal::meal ) {
             const auto matches_facility = [&]( const tripoint_bub_ms &p ) {
+                if( !here.inbounds( p ) || p.z() != posz() || !home ||
+                    project_to<coords::omt>( here.get_abs( p ) ) != *home || here.is_outside( p ) ||
+                    !sees( here, p ) || here.veh_at( p ) || sees_dangerous_field( p ) ||
+                    here.can_see_trap_at( p, *this ) || g->check_zone( zone_type_NO_NPC_PICKUP, p ) ) {
+                    return false;
+                }
                 namespace community = immersion_community;
                 const auto kind = community::classify( here.furn( p ).id().str(),
                     static_cast<bool>( here.furn( p ).obj().workbench ),
@@ -4927,8 +4945,7 @@ bool npc::immersion_autonomy_step( bool &stock_checked )
             for( const auto &p : closest_points_first( pos_bub(), 1 ) ) {
                 if( here.inbounds( p ) && matches_facility( p ) && facility_available( p ) &&
                     facility_available( pos_bub() ) ) {
-                    claim_facility( pos_bub(), 60 );
-                    set_value( "imm_facility_resource", here.get_abs( p ) );
+                    claim_facility( pos_bub(), 60, here.get_abs( p ) );
                     return false;
                 }
             }
@@ -4966,8 +4983,8 @@ bool npc::immersion_autonomy_step( bool &stock_checked )
             return false;
         }
         aut::begin( *this, goal::explore, aut::travel_seconds );
-        claim_facility( *target, aut::travel_seconds );
-        if( fixture ) { set_value( "imm_facility_resource", here.get_abs( *fixture ) ); }
+        claim_facility( *target, aut::travel_seconds, fixture ?
+                        std::optional<tripoint_abs_ms>( here.get_abs( *fixture ) ) : std::nullopt );
         set_value( "imm_auto_facility", static_cast<int>( task ) );
         set_value( aut::anchor_key, pos_abs() );
         set_value( aut::target_key, here.get_abs( *target ) );
@@ -5054,8 +5071,7 @@ bool npc::immersion_autonomy_step( bool &stock_checked )
                         !update_path( stand, true, true ) || path.empty() || path.size() > 8 ||
                         !std::all_of( path.begin(), path.end(), safe_step ) ) { continue; }
                     aut::begin( *this, goal::explore, aut::travel_seconds );
-                    claim_facility( stand, aut::travel_seconds );
-                    set_value( "imm_facility_resource", entry.first );
+                    claim_facility( stand, aut::travel_seconds, entry.first );
                     set_value( "imm_auto_facility", static_cast<int>( goal::rebuild ) );
                     set_value( aut::anchor_key, pos_abs() );
                     set_value( aut::target_key, here.get_abs( stand ) );
@@ -5097,8 +5113,7 @@ bool npc::immersion_autonomy_step( bool &stock_checked )
             assign_activity( activity_id( "ACT_BUILD" ) );
             activity.placement = entry.first;
             aut::begin( *this, goal::rebuild, 4 * 60 * 60 );
-            claim_facility( pos_bub(), 600 );
-            set_value( "imm_facility_resource", entry.first );
+            claim_facility( pos_bub(), 600, entry.first );
             aut::mark_activity( *this );
             mod_moves( -1 );
             return true;
@@ -5110,12 +5125,6 @@ bool npc::immersion_autonomy_step( bool &stock_checked )
             continue;
         }
         const goal task = candidate.task;
-        if( pending != static_cast<int>( task ) &&
-            aut::current( *this ) == goal::none ) {
-            remove_value( "imm_facility_claim" );
-            remove_value( "imm_facility_resource" );
-            remove_value( "imm_facility_expiry" );
-        }
         const std::string key = task_key( task );
         const auto selected = [&]() {
             set_value( brain::selected_key, static_cast<int>( task ) );
@@ -5132,9 +5141,10 @@ bool npc::immersion_autonomy_step( bool &stock_checked )
             started = immersion_local_routine( true );
         } else if( task == goal::rebuild ) {
             started = rebuild_fixture();
-        } else if( task == goal::repair && sheltered_work ) {
+        } else if( task == goal::repair && sheltered_work && ( !independent || claim_own_stand() ) ) {
             started = immersion_repair_owned();
-        } else if( task == goal::study || task == goal::leisure ) {
+        } else if( ( task == goal::study || task == goal::leisure ) &&
+                   ( !independent || claim_own_stand() ) ) {
             if( task == goal::study ? immersion_camp::start_owned_book_study( *this, true ) :
                 immersion_camp::start_owned_book_leisure( *this ) ) {
                 aut::begin( *this, task, 60 * 60 );
@@ -5147,6 +5157,7 @@ bool npc::immersion_autonomy_step( bool &stock_checked )
             // Do not turn finite/map-owned liquids or arbitrary fixtures into
             // free inventory. Actual drinking is left to native needs handling.
             for( const auto &source : closest_points_first( pos_bub(), 1 ) ) {
+                if( !facility_available( source ) || !facility_available( pos_bub() ) ) { continue; }
                 item liquid = available_water( source );
                 if( liquid.is_null() ) { continue; }
                 item_location bottle = empty_bottle( liquid );
@@ -5154,6 +5165,7 @@ bool npc::immersion_autonomy_step( bool &stock_checked )
                 const int amount = std::min( 4, bottle->get_remaining_capacity_for_liquid( liquid, *this ) );
                 liquid.charges = amount;
                 liquid.set_owner( *this );
+                claim_facility( pos_bub(), 60, here.get_abs( source ) );
                 if( amount > 0 && bottle->fill_with( liquid, amount, false, false,
                         false, false, false, this ) > 0 ) {
                     aut::begin( *this, task, 60 );
@@ -5172,6 +5184,7 @@ bool npc::immersion_autonomy_step( bool &stock_checked )
                 set_value( aut::next_key, now + aut::successful_pause );
                 return true;
             }
+            aut::release_facility( *this );
             item_location tablets;
             item_location water;
             bool safe_tablets = true;
@@ -5205,7 +5218,8 @@ bool npc::immersion_autonomy_step( bool &stock_checked )
                     add_msg_if_player_sees( pos_bub(), _( "%s treats their drinking water." ), disp_name() );
                 }
             }
-        } else if( task == goal::meal && sheltered_work && here.can_put_items( pos_bub() ) &&
+        } else if( task == goal::meal && sheltered_work &&
+                   ( !independent || claim_own_stand() ) && here.can_put_items( pos_bub() ) &&
                    here.i_at( pos_bub() ).empty() && !here.veh_at( pos_bub() ) ) {
             // All tools and ingredients must come from carried possessions.
             bool private_inventory = true;
@@ -5237,7 +5251,7 @@ bool npc::immersion_autonomy_step( bool &stock_checked )
                     }
                 }
             }
-        } else if( task == goal::security && at_home &&
+        } else if( task == goal::security && at_home && facility_available( pos_bub() ) &&
                    get_player_character().pos_abs_omt() != *home &&
                    rl_dist( get_player_character().pos_bub(), pos_bub() ) > 12 &&
                    !overmap_buffer.immersion_evacuation_pending( *this ) ) {
@@ -5333,8 +5347,7 @@ bool npc::immersion_autonomy_step( bool &stock_checked )
                             !update_path( stand, true, true ) || path.empty() || path.size() > 12 ||
                             !std::all_of( path.begin(), path.end(), safe_step ) ) { continue; }
                         aut::begin( *this, goal::explore, aut::travel_seconds );
-                        claim_facility( stand, aut::travel_seconds );
-                        set_value( "imm_facility_resource", here.get_abs( door ) );
+                        claim_facility( stand, aut::travel_seconds, here.get_abs( door ) );
                         set_value( "imm_auto_facility", static_cast<int>( task ) );
                         set_value( aut::anchor_key, pos_abs() );
                         set_value( aut::target_key, here.get_abs( stand ) );
@@ -5514,9 +5527,7 @@ bool npc::immersion_autonomy_step( bool &stock_checked )
         }
         // Do not retry an infeasible task every turn. Release the provisional
         // fixture claim immediately so another resident may attempt the job.
-        remove_value( "imm_facility_claim" );
-        remove_value( "imm_facility_resource" );
-        remove_value( "imm_facility_expiry" );
+        aut::release_facility( *this );
         set_value( key, brain::blocked_until( now ) );
         set_value( brain::blocked_key, static_cast<int>( task ) );
         set_value( brain::blocked_count_key, aut::number( *this, brain::blocked_count_key ) + 1 );
@@ -5788,16 +5799,7 @@ bool npc::immersion_local_routine( bool deliberate_storage )
         if( !candidates.empty() ) {
             std::set<tripoint_abs_ms> claims;
             for( const npc &other : g->all_npcs() ) {
-                if( &other == this ) { continue; }
-                if( immersion_life::rebuild_supply_live( other ) ) {
-                    const auto *site = other.maybe_get_value( immersion_life::rebuild_supply_site_key );
-                    if( site && site->is_tripoint() ) { claims.insert( site->tripoint() ); }
-                }
-                if( c::lease_live( aut::now(), aut::number( other, "imm_facility_expiry" ),
-                        other.is_active() && !other.is_dead_state() ) ) {
-                    const auto *site = other.maybe_get_value( "imm_facility_resource" );
-                    if( site && site->is_tripoint() ) { claims.insert( site->tripoint() ); }
-                }
+                if( &other != this ) { immersion_life::append_physical_claims( other, aut::now(), claims ); }
             }
             const diag_value *old_site = maybe_get_value( immersion_life::rebuild_supply_site_key );
             const std::optional<tripoint_abs_ms> previous =
@@ -6034,13 +6036,7 @@ bool npc::immersion_local_routine( bool deliberate_storage )
     if( !community.empty() ) {
         const int now = immersion_autonomy::now();
         for( const npc &other : g->all_npcs() ) {
-            if( &other == this || !other.is_active() || other.is_dead_state() ) { continue; }
-            const diag_value *claim = other.maybe_get_value( "imm_stock_claim" );
-            if( claim && claim->is_tripoint() &&
-                immersion_community::lease_live( now, immersion_autonomy::number( other,
-                    "imm_stock_claim_until" ), true ) ) {
-                occupied_stock.insert( claim->tripoint() );
-            }
+            if( &other != this ) { immersion_life::append_physical_claims( other, now, occupied_stock ); }
         }
     }
     const auto stock_available = [&]( const tripoint_bub_ms &p ) {
@@ -7658,6 +7654,7 @@ void npc::heal_player( Character &patient )
             immersion_autonomy::number( *this, "imm_care_patient", -1 ) == patient.getID().get_value() ) {
             if( activity.id() == ACT_FIRSTAID ) {
                 immersion_autonomy::begin( *this, immersion_autonomy::goal::care, 30 * 60 );
+                immersion_autonomy::set_facility_claim( *this, pos_abs(), 600 );
                 immersion_autonomy::mark_activity( *this );
                 set_value( "imm_care_until", immersion_autonomy::now() + 600 );
                 patient.set_value( "imm_care_received_from", getID().get_value() );

@@ -105,6 +105,33 @@ inline int deadline_after( int now, int seconds )
 {
     return std::min( now, std::numeric_limits<int>::max() - seconds ) + seconds;
 }
+// The physical lease covers a stand and optional adjacent fixture. Only a
+// real travel target, arrived intent or marked native activity can own it.
+enum class facility_stage : int { none, approach, pending, activity, rest };
+struct facility_context {
+    facility_stage stage = facility_stage::none;
+    int now = 0;
+    int expires = 0;
+    int intent_until = 0;
+    bool eligible = false;
+    bool coordinates_valid = false;
+    bool at_stand = false;
+    bool target_matches = false;
+    bool activity_matches = false;
+};
+inline constexpr int facility_lease_seconds = 600;
+inline bool facility_live( const facility_context &c )
+{
+    if( !c.eligible || !c.coordinates_valid || c.expires <= c.now ||
+        static_cast<long long>( c.expires ) - c.now > facility_lease_seconds ||
+        c.intent_until <= c.now ) { return false; }
+    switch( c.stage ) {
+        case facility_stage::approach: case facility_stage::rest: return c.target_matches;
+        case facility_stage::pending: return c.at_stand;
+        case facility_stage::activity: return c.at_stand && c.activity_matches;
+        default: return false;
+    }
+}
 inline int retry_at( int now, goal task, outcome result )
 {
     return deadline_after( now, result == outcome::completed ?

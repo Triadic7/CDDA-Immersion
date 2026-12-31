@@ -248,6 +248,38 @@ int main()
     assert( !brain::resumable( goal::return_home, brain::outcome::interrupted ) );
     assert( brain::deadline_after( std::numeric_limits<int>::max() - 1, 120 ) ==
             std::numeric_limits<int>::max() );
+    // Exhaustive lease transitions across 30 synthetic days, including clock
+    // rollback/oversized expiry, a lost target and a vanished native activity.
+    int lease_cases = 0;
+    for( int day = 0; day < 30; ++day ) {
+        for( int stage = 0; stage <= 4; ++stage ) {
+            for( int flags = 0; flags < 32; ++flags ) {
+                for( int duration : { 0, 1, 60, 600, 601 } ) {
+                    for( int intent : { 0, 1, 60 } ) {
+                        brain::facility_context c;
+                        c.stage = static_cast<brain::facility_stage>( stage );
+                        c.now = day * 86400;
+                        c.expires = c.now + duration;
+                        c.intent_until = c.now + intent;
+                        c.eligible = flags & 1;
+                        c.coordinates_valid = flags & 2;
+                        c.at_stand = flags & 4;
+                        c.target_matches = flags & 8;
+                        c.activity_matches = flags & 16;
+                        const bool stage_valid = stage == 1 || stage == 4 ? ( flags & 8 ) != 0 :
+                                                 stage == 2 ? ( flags & 4 ) != 0 :
+                                                 stage == 3 && ( flags & 20 ) == 20;
+                        const bool expected = ( flags & 3 ) == 3 && duration >= 1 &&
+                                              duration <= 600 && intent > 0 && stage_valid;
+                        assert( brain::facility_live( c ) == expected );
+                        ++lease_cases;
+                    }
+                }
+            }
+        }
+    }
+    assert( lease_cases == 72000 );
+    std::cout << "Facility lease policy: " << lease_cases << " lifecycle cases passed.\n";
     assert( evaluations == 1440000 );
     assert( successes > 0 && blocked > 0 && urgent > 0 );
     const auto elapsed = std::chrono::duration<double>( std::chrono::steady_clock::now() - start ).count();

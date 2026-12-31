@@ -632,3 +632,29 @@ conservation assertions. Full Windows validation remains required.
   item and successful unowned source insertion/conservation. Native Windows
   compile and execution, multi-NPC route conflicts, actual typed zone access
   and long-term in-game logistics remain validation gates.
+
+### Critical infrastructure: shared physical facility scheduling
+
+- Use one local conflict view for work stands, fixtures, stockpile access,
+  sleep destinations and construction supply reservations. An adjacent
+  clean-water refill now honors another worker's reservation as well as
+  the worker's intended stand; workshop/kitchen approaches recheck the
+  actual visible furniture, access and hazard conditions.
+- Publish stand and optional adjacent fixture together. A bounded physical
+  lease requires a matching route, arrived intent, rest target or marked
+  native activity; inactive, interrupted and expired owners cannot keep it.
+  Arrived intents may influence ranking but must validate and reclaim the
+  actual fixture before beginning work. Native activity leases renew only
+  while still valid. Expired pending work records interruption, not success.
+- Native portable cooking, owned-book reading, repair and medical treatment
+  remain native actions with their original prerequisites. Their physical
+  work stands participate in local scheduling; no distant map is loaded and
+  no additional offscreen simulation is performed.
+- Added Catch2 lease and expired-intent handoff coverage. Local compiled
+  policy replay passed 72,000 facility state/expiry combinations across
+  30 synthetic days, 3,628,192 lifecycle checks and 1,440,000 decision
+  evaluations. The separate community policy replay also passed.
+- Outstanding: native Windows compilation/execution, actual multi-resident
+  fixture contention and interruption tests, persistent typed facilities
+  and complete shared resource/loan workflows. The policy replay is not a
+  native in-game multi-day simulation.
