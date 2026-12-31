@@ -2910,7 +2910,22 @@ bool overmapbuffer::immersion_register_storage( const npc &who, const tripoint_a
 // Player suggestion for an EMPTY, observed storage location. Never retag
 // somebody else's items or silently delete a stockpile. The actor's native
 // ownership, trust and physical access still decide whether it can be used.
-bool overmapbuffer::immersion_toggle_storage_site( const npc &who, const tripoint_abs_ms &absolute )
+immersion_community::storage_kind overmapbuffer::immersion_storage_kind( const npc &who,
+        const tripoint_abs_ms &tile ) const
+{
+    using immersion_community::storage_kind;
+    const diag_value *member = who.maybe_get_value( immersion_life::community_key );
+    if( !member || !member->is_tripoint() || who.is_enemy() ) { return storage_kind::general; }
+    const auto s = immersion_settlements.find( project_to<coords::omt>( member->tripoint() ) );
+    if( s == immersion_settlements.end() || !s->second.storage_sites.count( tile ) ) {
+        return storage_kind::general;
+    }
+    const auto kind = s->second.storage_kinds.find( tile );
+    return kind == s->second.storage_kinds.end() ? storage_kind::general : kind->second;
+}
+
+bool overmapbuffer::immersion_toggle_storage_site( const npc &who, const tripoint_abs_ms &absolute,
+        immersion_community::storage_kind kind, bool remove )
 {
     if( !immersion_life::may_suggest_work( who ) || !get_map().inbounds( absolute ) ) { return false; }
     const diag_value *member = who.maybe_get_value( immersion_life::community_key );
@@ -2931,14 +2946,21 @@ bool overmapbuffer::immersion_toggle_storage_site( const npc &who, const tripoin
         here.dangerous_field_at( tile ) || here.can_see_trap_at( tile, who ) ||
         g->check_zone( zone_type_id( "NO_NPC_PICKUP" ), tile ) ) { return false; }
     auto &zones = site->second.storage_sites;
-    if( zones.count( absolute ) ) {
-        if( site->second.storage_avoid.size() >= 12 ) { return false; }
+    if( remove ) {
+        if( !zones.count( absolute ) || site->second.storage_avoid.size() >= 12 ) { return false; }
         zones.erase( absolute );
+        site->second.storage_kinds.erase( absolute );
         site->second.storage_avoid.insert( absolute );
     } else {
-        if( zones.size() >= 12 ) { return false; }
+        if( !immersion_community::valid_storage_kind( static_cast<int>( kind ) ) ||
+            ( !zones.count( absolute ) && zones.size() >= 12 ) ) { return false; }
         site->second.storage_avoid.erase( absolute );
         zones.insert( absolute );
+        if( kind == immersion_community::storage_kind::general ) {
+            site->second.storage_kinds.erase( absolute );
+        } else {
+            site->second.storage_kinds[absolute] = kind;
+        }
     }
     immersion_note_community_change( home );
     return true;
@@ -3861,6 +3883,15 @@ void overmapbuffer::serialize_immersion_world( JsonOut &json ) const
         json.start_array();
         for( const auto &tile : r.storage_avoid ) { json.write( tile ); }
         json.end_array();
+        json.member( "storage_kinds" );
+        json.start_array();
+        for( const auto &entry : r.storage_kinds ) {
+            json.start_object();
+            json.member( "tile", entry.first );
+            json.member( "kind", static_cast<int>( entry.second ) );
+            json.end_object();
+        }
+        json.end_array();
         json.end_object();
     }
     json.end_array();
@@ -4085,6 +4116,18 @@ void overmapbuffer::deserialize_immersion_world( const JsonValue &value )
                     }
                 }
             }
+            if( row.has_member( "storage_kinds" ) ) {
+                for( JsonObject entry : row.get_array( "storage_kinds" ) ) {
+                    if( r.storage_kinds.size() >= 12 ) { break; }
+                    tripoint_abs_ms tile;
+                    entry.read( "tile", tile );
+                    const int kind = entry.get_int( "kind", 0 );
+                    if( r.storage_sites.count( tile ) && kind != 0 &&
+                        immersion_community::valid_storage_kind( kind ) ) {
+                        r.storage_kinds.emplace( tile, static_cast<immersion_community::storage_kind>( kind ) );
+                    }
+                }
+            }
             if( pos.z() == 0 && r.kind >= 0 && r.kind <= 2 ) {
                 immersion_settlements.emplace( pos, r );
             }
@@ -4194,6 +4237,9 @@ void overmapbuffer::immersion_census( overmap &om, time_point now )
         bool dangerous = false;
         int observed_residents = 0;
         std::vector<immersion_community::member> members;
+        // Ephemeral pointers from this census only; never serialized or kept
+        // after the observed roster is published.
+        std::map<int, npc *> active_members;
     };
     std::map<tripoint_abs_omt, snapshot> observed;
     size_t camps_checked = 0;
@@ -4272,6 +4318,13 @@ void overmapbuffer::immersion_census( overmap &om, time_point now )
         for( const need resource : { need::water, need::food, need::medicine, need::tools, need::materials } ) {
             candidate.priority[static_cast<std::size_t>( resource )] =
                 immersion_life::work_priority( who, resource );
+        }
+        if( member && who.is_active() ) {
+            const int previous = immersion_autonomy::number( who, "imm_brain_community_job" );
+            if( previous >= 0 && previous <= static_cast<int>( need::water ) ) {
+                candidate.previous_job = static_cast<need>( previous );
+            }
+            s.active_members.emplace( who.getID().get_value(), &who );
         }
         s.members.push_back( candidate );
         map &here = get_map();
@@ -4492,9 +4545,29 @@ void overmapbuffer::immersion_census( overmap &om, time_point now )
                 updated.water_forecast = immersion_community::forecast( updated.supplies.water,
                     r.community->supplies.water, elapsed );
             }
+            // Publish assignment changes, not a periodic full planner wakeup.
+            // Do not cancel native activity or erase a task-specific retry.
+            for( const auto &job : updated.jobs ) {
+                const auto resident = s.active_members.find( job.id );
+                if( resident == s.active_members.end() ) { continue; }
+                npc &actor = *resident->second;
+                const int previous = immersion_autonomy::number( actor, "imm_brain_community_job", 0 );
+                if( previous < 0 || previous > static_cast<int>( immersion_life::need::water ) ||
+                    immersion_community::assignment_changed( static_cast<immersion_life::need>( previous ), job.job ) ) {
+                    actor.set_value( "imm_brain_community_job", static_cast<int>( job.job ) );
+                    actor.set_value( immersion_autonomy::next_key, immersion_autonomy::now() );
+                    actor.set_value( "imm_stock_work_changed", 1 );
+                }
+            }
             r.community = std::move( updated );
-        } else if( r.community && ( r.community->observed > now ||
-                   now - r.community->observed > 6_hours || s.kind != 1 ) ) {
+        } else if( r.community ) {
+            // A partial census may not continue issuing work based on a
+            // missing/departed resident or stale inventory.
+            for( const auto &resident : s.active_members ) {
+                npc &actor = *resident.second;
+                actor.remove_value( "imm_brain_community_job" );
+                actor.remove_value( "imm_stock_work_changed" );
+            }
             r.community.reset();
         }
         int noise = 0;

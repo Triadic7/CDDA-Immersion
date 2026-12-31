@@ -3,6 +3,7 @@
 #define CATA_SRC_IMMERSION_LIFE_H
 
 #include "immersion_life_policy.h"
+#include "immersion_community_policy.h"
 #include "immersion_autonomy.h"
 #include "immersion_humanity.h"
 #include "immersion_living_world.h"
@@ -145,6 +146,23 @@ inline bool matches( need wanted, const item &it )
            ( wanted == need::medicine && it.is_medication() ) ||
            ( wanted == need::tools && it.is_tool() ) ||
            ( wanted == need::materials && material( it.typeId().str() ) );
+}
+// Categorized community storage is a routing preference, not an item or
+// ownership conversion. Mixed or protected cargo is checked by native callers.
+inline bool storage_accepts( immersion_community::storage_kind kind, const item &it )
+{
+    using immersion_community::storage_kind;
+    switch( kind ) {
+        case storage_kind::general: return true;
+        case storage_kind::food: return matches( need::food, it );
+        case storage_kind::water: return drink_candidate( it ) ||
+                    transferable_drink( it, it.get_owner() );
+        case storage_kind::medicine: return matches( need::medicine, it );
+        case storage_kind::tools: return matches( need::tools, it );
+        case storage_kind::materials: return matches( need::materials, it );
+        case storage_kind::books: return it.is_book();
+    }
+    return false;
 }
 inline bool wanted_resource( const npc &who, const item &it )
 {

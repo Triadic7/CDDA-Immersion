@@ -142,6 +142,19 @@ int main()
             assert( entry.reason == brain::rejection::cooling_down );
         }
     }
+    // A real completed task and a failed approach have different deadlines.
+    for( const auto task : brain::task_ids ) {
+        assert( brain::retry_at( 1000, task, brain::outcome::completed ) ==
+                1000 + immersion_autonomy::task_cooldown( task ) );
+        assert( brain::retry_at( 1000, task, brain::outcome::interrupted ) ==
+                1000 + immersion_autonomy::retry_seconds );
+        assert( brain::retry_at( 1000, task, brain::outcome::arrived ) == 1000 );
+    }
+    assert( brain::resumable( goal::repair, brain::outcome::interrupted ) );
+    assert( !brain::resumable( goal::repair, brain::outcome::completed ) );
+    assert( !brain::resumable( goal::return_home, brain::outcome::interrupted ) );
+    assert( brain::deadline_after( std::numeric_limits<int>::max() - 1, 120 ) ==
+            std::numeric_limits<int>::max() );
     assert( evaluations == 1440000 );
     assert( successes > 0 && blocked > 0 && urgent > 0 );
     const auto elapsed = std::chrono::duration<double>( std::chrono::steady_clock::now() - start ).count();

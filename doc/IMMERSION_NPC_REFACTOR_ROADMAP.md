@@ -269,3 +269,37 @@ numbers must not be represented as NPC gameplay outcomes.
   approximately 0.137 seconds for the 100 boards, NOT native frame time.
 - Outstanding native gates remain unchecked. No new validation run has
   been pushed for this follow-up while an existing run is still queued.
+
+### Recovery and categorized logistics follow-up (next validation checkpoint)
+
+- Task cooldowns now start on confirmed completion, not activity start. Short
+  retry deadlines apply to interrupted/unconfirmed jobs, and a separate bounded
+  saved resume intent survives unrelated completed actions. Reaching a
+  facility records arrival rather than falsely recording work completion.
+- Community work assignment changes wake the local planner and stock search
+  once without erasing native activity or retry gates. A small continuity bonus
+  avoids pointless reassignment when scores are similar; explicit priorities
+  override it. Partial census invalidates the actionable roster.
+- Facility and storage claims are indexed once per decision instead of
+  rescanning every NPC for every candidate square. Removed the unconditional
+  128-actor cutoff that made valid storage unusable in crowded bubbles.
+- Storage tiles support general, kitchen, water, medical, workshop, materials
+  and library categories. Existing saves without categories remain general.
+  Category changes/removals use an explicit native menu and reject nonempty,
+  unsafe or unauthorized tiles. Deposits prefer compatible designated storage
+  and fall back to an eligible general pile; all existing item protections and
+  native placement/handling checks remain.
+- An optional bounded sorting job lets organized or assigned survivors
+  retrieve shared food, water, medicine or materials from general storage
+  for a compatible observed facility storage tile. It requires real personal
+  reserves, respects existing work priority, does not fabricate inventory,
+  and uses physical pickup and deposit separately. If conditions change,
+  cargo remains in the actor's actual inventory. Book and tool returns
+  are evaluated per item rather than from any finished loan in the pack.
+- Extended standalone policy tests for retry/completion/arrival deadlines,
+  resume precedence, reassignment, category preferences, and invalid categories.
+  Drafted native lifecycle, categorized save migration, and two-consumer
+  charge conservation through actual delivery to a kitchen storage tile.
+- Native build and test gates remain open for this follow-up. Full colony
+  logistics, functional facility rebuilding, population stress, UI usability,
+  and integrated siege/radio testing must not be marked complete yet.

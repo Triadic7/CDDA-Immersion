@@ -2,6 +2,7 @@
 #ifndef CATA_SRC_IMMERSION_NPC_UI_H
 #define CATA_SRC_IMMERSION_NPC_UI_H
 
+#include <algorithm>
 #include <array>
 #include <optional>
 #include "game.h"
@@ -121,6 +122,20 @@ inline const char *shortage_name( immersion_life::need value )
     }
     return _( "Not assessed" );
 }
+inline const char *storage_name( immersion_community::storage_kind kind )
+{
+    using immersion_community::storage_kind;
+    switch( kind ) {
+        case storage_kind::general: return _( "General storage" );
+        case storage_kind::food: return _( "Kitchen supplies" );
+        case storage_kind::water: return _( "Drinking water" );
+        case storage_kind::medicine: return _( "Medical supplies" );
+        case storage_kind::tools: return _( "Workshop tools" );
+        case storage_kind::materials: return _( "Materials" );
+        case storage_kind::books: return _( "Library" );
+    }
+    return _( "General storage" );
+}
 inline constexpr int classic_menu = -2;
 inline constexpr int closed_menu = -1;
 inline constexpr int storage_menu = -3;
@@ -211,7 +226,7 @@ class profile_window : public immersion_studio::window
             if( ImGui::Button( _( "Manage camp zones" ) ) ) { result = zones_menu; done = true; }
         }
         if( immersion_life::may_suggest_work( who ) && who.maybe_get_value( immersion_life::community_key ) ) {
-            if( ImGui::Button( _( "Designate or remove storage tile" ) ) ) {
+            if( ImGui::Button( _( "Manage shared storage" ) ) ) {
                 result = storage_menu;
                 done = true;
             }
@@ -220,8 +235,19 @@ class profile_window : public immersion_studio::window
         if( who.maybe_get_value( immersion_life::community_key ) ) {
             if( const auto *view = overmap_buffer.immersion_community_view( who ) ) {
                 ImGui::Text( _( "Observed residents: %d" ), view->residents );
+                const auto zones = overmap_buffer.immersion_storage_sites( who );
                 ImGui::Text( _( "Registered shared storage locations: %d" ),
-                    static_cast<int>( overmap_buffer.immersion_storage_sites( who ).size() ) );
+                    static_cast<int>( zones.size() ) );
+                if( ImGui::CollapsingHeader( _( "Storage by category" ) ) ) {
+                    using immersion_community::storage_kind;
+                    std::array<int, 7> counts{};
+                    for( const auto &tile : zones ) {
+                        ++counts[static_cast<std::size_t>( overmap_buffer.immersion_storage_kind( who, tile ) )];
+                    }
+                    for( std::size_t i = 0; i < counts.size(); ++i ) {
+                        ImGui::Text( "%s: %d", storage_name( static_cast<storage_kind>( i ) ), counts[i] );
+                    }
+                }
                 ImGui::TextWrapped( "%s", _( "Last observed carried supplies and shelter storage. Not a live remote inventory." ) );
                 ImGui::Text( _( "Observation age: %d minutes" ),
                     to_minutes<int>( calendar::turn - view->observed ) );
@@ -413,6 +439,7 @@ class profile_window : public immersion_studio::window
                 case brain::outcome::completed: message = _( "Completed" ); break;
                 case brain::outcome::interrupted: message = _( "Interrupted" ); break;
                 case brain::outcome::blocked: message = _( "Blocked" ); break;
+                case brain::outcome::arrived: message = _( "Reached facility; work pending" ); break;
                 case brain::outcome::unconfirmed: message = _( "Unconfirmed native outcome" ); break;
                 default: break;
             }
@@ -638,7 +665,23 @@ inline int show_profile( const npc &who, const std::vector<uilist_entry> &action
     }
     if( result == storage_menu ) {
         if( const auto tile = g->look_around(); tile && who.is_active() ) {
-            if( overmap_buffer.immersion_toggle_storage_site( who, get_map().get_abs( *tile ) ) ) {
+            using immersion_community::storage_kind;
+            const auto absolute = get_map().get_abs( *tile );
+            const auto zones = overmap_buffer.immersion_storage_sites( who );
+            const bool existing = std::find( zones.begin(), zones.end(), absolute ) != zones.end();
+            uilist choices;
+            choices.text = _( "Set storage category" );
+            for( int i = 0; i <= static_cast<int>( storage_kind::books ); ++i ) {
+                choices.addentry( i, true, -1, storage_name( static_cast<storage_kind>( i ) ) );
+            }
+            constexpr int remove_storage = 7;
+            choices.addentry( remove_storage, existing, -1, _( "Remove designation" ) );
+            choices.query();
+            if( choices.ret < 0 ) { return closed_menu; }
+            const bool remove = choices.ret == remove_storage;
+            if( ( remove || immersion_community::valid_storage_kind( choices.ret ) ) &&
+                overmap_buffer.immersion_toggle_storage_site( who, absolute,
+                    remove ? storage_kind::general : static_cast<storage_kind>( choices.ret ), remove ) ) {
                 add_msg( m_info, _( "Shared storage designation updated." ) );
             } else {
                 add_msg( m_info, _( "That tile is not eligible for shared storage." ) );

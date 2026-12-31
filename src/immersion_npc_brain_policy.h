@@ -16,7 +16,7 @@ using immersion_autonomy::goal;
 // Native emergency actions and explicit orders are evaluated before this planner.
 // A priority tier cannot be overridden by any amount of personality preference.
 enum class tier : int { leisure, personal, community, survival };
-enum class outcome : int { none, completed, interrupted, blocked, unconfirmed };
+enum class outcome : int { none, completed, interrupted, blocked, unconfirmed, arrived };
 enum class rejection : int { none, disallowed, cooling_down, unavailable };
 
 inline constexpr const char *last_goal_key = "imm_brain_last_goal";
@@ -29,6 +29,25 @@ inline constexpr const char *blocked_key = "imm_brain_blocked";
 inline constexpr const char *blocked_count_key = "imm_brain_blocked_count";
 inline constexpr const char *started_key = "imm_brain_started";
 inline constexpr const char *confirmed_key = "imm_brain_confirmed";
+inline constexpr const char *resume_key = "imm_brain_resume";
+inline constexpr const char *resume_until_key = "imm_brain_resume_until";
+inline constexpr int resume_seconds = 15 * 60;
+inline int deadline_after( int now, int seconds )
+{
+    return std::min( now, std::numeric_limits<int>::max() - seconds ) + seconds;
+}
+inline int retry_at( int now, goal task, outcome result )
+{
+    return deadline_after( now, result == outcome::completed ?
+                           immersion_autonomy::task_cooldown( task ) :
+                           result == outcome::arrived ? 0 : immersion_autonomy::retry_seconds );
+}
+inline bool resumable( goal task, outcome result )
+{
+    return result == outcome::interrupted && task != goal::none &&
+           task != goal::return_home && task != goal::sleep && task != goal::social &&
+           task != goal::music;
+}
 
 constexpr std::array<goal, 10> task_ids = {
     goal::storage, goal::repair, goal::meal, goal::water, goal::security,

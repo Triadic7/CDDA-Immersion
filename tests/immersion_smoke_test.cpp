@@ -175,6 +175,12 @@ TEST_CASE( "immersion_shared_storage_save_and_priority", "[immersion][npc][commu
     CHECK( c::transfer_quantity( 20, 20, 2, 4 ) == 4 );
     CHECK( c::transfer_quantity( 20, 3, 2, 4 ) == 1 );
     CHECK( c::transfer_quantity( 1, 2, 2, 4 ) == 0 );
+    const item ration( itype_id( "crackers" ) );
+    CHECK( immersion_life::storage_accepts( c::storage_kind::food, ration ) );
+    CHECK_FALSE( immersion_life::storage_accepts( c::storage_kind::books, ration ) );
+    CHECK( immersion_life::storage_accepts( c::storage_kind::general, ration ) );
+    CHECK( c::storage_preference( c::storage_kind::food, true ) >
+           c::storage_preference( c::storage_kind::general, true ) );
 
     overmapbuffer state;
     const tripoint_abs_omt home( 1, 2, 0 );
@@ -198,6 +204,15 @@ TEST_CASE( "immersion_shared_storage_save_and_priority", "[immersion][npc][commu
     const auto removed = zone + point_rel_ms( 1, 0 );
     input.member( "storage_avoid", std::vector<tripoint_abs_ms>{ removed, removed,
                  project_to<coords::ms>( tripoint_abs_omt( 5, 6, 0 ) ) } );
+    input.member( "storage_kinds" );
+    input.start_array();
+    for( const auto &tile : { zone, removed } ) {
+        input.start_object();
+        input.member( "tile", tile );
+        input.member( "kind", static_cast<int>( c::storage_kind::books ) );
+        input.end_object();
+    }
+    input.end_array();
     input.end_object();
     input.end_array();
     input.end_object();
@@ -213,6 +228,12 @@ TEST_CASE( "immersion_shared_storage_save_and_priority", "[immersion][npc][commu
         row.allow_omitted_members();
         CHECK( row.get_array( "storage_sites" ).size() == 1 );
         CHECK( row.get_array( "storage_avoid" ).size() == 1 );
+        const JsonArray kinds = row.get_array( "storage_kinds" );
+        REQUIRE( kinds.size() == 1 );
+        for( JsonObject entry : kinds ) {
+            entry.allow_omitted_members();
+            CHECK( entry.get_int( "kind" ) == static_cast<int>( c::storage_kind::books ) );
+        }
     }
 }
 
@@ -1061,6 +1082,25 @@ TEST_CASE( "immersion_npc_brain_native_completion_evidence", "[immersion][npc][b
     CHECK( aut::number( actor, brain::last_outcome_key ) ==
            static_cast<int>( brain::outcome::interrupted ) );
     CHECK( aut::current( actor ) == aut::goal::none );
+    CHECK( aut::number( actor, brain::resume_key ) == static_cast<int>( aut::goal::repair ) );
+    CHECK( aut::number( actor, aut::task_key( aut::goal::repair ).c_str() ) ==
+           brain::retry_at( aut::now(), aut::goal::repair, brain::outcome::interrupted ) );
+    // Successful unrelated chores must not erase an interrupted long job.
+    aut::begin( actor, aut::goal::water, 60 );
+    aut::finish( actor, true );
+    CHECK( aut::number( actor, brain::resume_key ) == static_cast<int>( aut::goal::repair ) );
+    aut::begin( actor, aut::goal::explore, 60 );
+    actor.set_value( "imm_auto_facility", static_cast<int>( aut::goal::repair ) );
+    aut::finish( actor, brain::outcome::arrived );
+    CHECK( aut::number( actor, brain::last_goal_key ) == static_cast<int>( aut::goal::repair ) );
+    CHECK( aut::number( actor, brain::last_outcome_key ) == static_cast<int>( brain::outcome::arrived ) );
+    CHECK( aut::number( actor, aut::task_key( aut::goal::repair ).c_str() ) == aut::now() );
+    aut::begin( actor, aut::goal::repair, 600 );
+    aut::confirm( actor, aut::goal::repair );
+    aut::finish( actor, brain::outcome::unconfirmed );
+    CHECK_FALSE( actor.maybe_get_value( brain::resume_key ) );
+    CHECK( aut::number( actor, aut::task_key( aut::goal::repair ).c_str() ) ==
+           brain::retry_at( aut::now(), aut::goal::repair, brain::outcome::completed ) );
 }
 
 // A stationary resident with autonomy disabled can be a real broadcaster.
@@ -1614,6 +1654,55 @@ TEST_CASE( "immersion_native_shared_stock_two_consumers", "[immersion][npc][comm
         }
         CHECK( remaining == 12 );
         CHECK( remaining + actors[0]->charges_of( food_id ) + actors[1]->charges_of( food_id ) == 20 );
+
+        // The survivor now has a surplus and two physical destinations.
+        // Prefer the designated kitchen even though the generic pile is saved.
+        const tripoint_bub_ms pantry = origin + point( 1, 1 );
+        std::ostringstream old_world;
+        JsonOut old_json( old_world );
+        overmap_buffer.serialize_immersion_world( old_json );
+        std::ostringstream defined;
+        JsonOut fixture( defined );
+        fixture.start_object();
+        fixture.member( "version", 2 );
+        for( const char *key : { "actors", "sites", "regions" } ) {
+            fixture.member( key );
+            fixture.start_array();
+            fixture.end_array();
+        }
+        fixture.member( "settlements" );
+        fixture.start_array();
+        fixture.start_object();
+        fixture.member( "position", home );
+        fixture.member( "kind", 1 );
+        fixture.member( "storage_sites", std::vector<tripoint_abs_ms>{ here.get_abs( stock ),
+                        here.get_abs( pantry ) } );
+        fixture.member( "storage_kinds" );
+        fixture.start_array();
+        fixture.start_object();
+        fixture.member( "tile", here.get_abs( pantry ) );
+        fixture.member( "kind", static_cast<int>( immersion_community::storage_kind::food ) );
+        fixture.end_object();
+        fixture.end_array();
+        fixture.end_object();
+        fixture.end_array();
+        fixture.end_object();
+        overmap_buffer.deserialize_immersion_world( json_loader::from_string( defined.str() ) );
+        npc &carrier = *actors.back();
+        carrier.set_hunger( 0 );
+        carrier.set_thirst( 0 );
+        carrier.set_moves( 100 );
+        CHECK( carrier.immersion_local_routine( true ) );
+        int delivered = 0;
+        for( const item &it : here.i_at( pantry ) ) {
+            if( it.typeId() == food_id ) { delivered += it.charges; }
+        }
+        CHECK( delivered == 2 );
+        CHECK( carrier.charges_of( food_id ) == 2 );
+        CHECK( remaining + delivered + actors[0]->charges_of( food_id ) +
+               carrier.charges_of( food_id ) == 20 );
+        here.i_clear( pantry );
+        overmap_buffer.deserialize_immersion_world( json_loader::from_string( old_world.str() ) );
     }
     clear_npcs();
     for( const faction_id &id : factions ) {

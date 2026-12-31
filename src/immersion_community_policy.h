@@ -23,7 +23,12 @@ struct member {
     std::array<int, 6> skill{};
     // 0 disables voluntary work in this category; 1 normal, 2 preferred, 3 high.
     std::array<int, 6> priority{{ 1, 1, 1, 1, 1, 1 }};
+    need previous_job = need::none;
 };
+inline bool assignment_changed( need old_job, need new_job )
+{
+    return old_job != new_job;
+}
 struct demand {
     need resource = need::none;
     int available = 0;
@@ -74,7 +79,8 @@ inline int work_priority( const member &resident, need resource )
 }
 inline int work_score( const member &resident, need resource )
 {
-    return aptitude( resident, resource ) + ( work_priority( resident, resource ) - 1 ) * 16;
+    return aptitude( resident, resource ) + ( work_priority( resident, resource ) - 1 ) * 20 +
+           ( resident.previous_job == resource ? 3 : 0 );
 }
 // A shortage generates finite work slots instead of sending every resident
 // after the same item. These are requests, not fabricated delivered supplies.
@@ -153,6 +159,17 @@ inline facility classify( const std::string &id, bool workbench, bool seat )
     return facility::none;
 }
 inline constexpr std::size_t facility_count = static_cast<std::size_t>( facility::count );
+// Appended categories are save-compatible; legacy registered tiles are general.
+enum class storage_kind : int { general, food, water, medicine, tools, materials, books };
+inline bool valid_storage_kind( int value )
+{
+    return value >= 0 && value <= static_cast<int>( storage_kind::books );
+}
+inline int storage_preference( storage_kind kind, bool compatible )
+{
+    return kind == storage_kind::general ? 1 : compatible ? 2 : 0;
+}
+
 inline int observed_stock( const reserves &r, need value )
 {
     switch( value ) {

@@ -178,6 +178,26 @@ int main()
     assert( !immersion_life::relocation_allowed( need::water, 12*3600-1, 24*3600, false, true, true ) );
     assert( !immersion_life::relocation_allowed( need::water, 12*3600, 24*3600, true, true, true ) );
     assert( !immersion_life::relocation_allowed( need::water, 48*3600, 24*3600, false, true, false ) );
+    // Keep a capable worker on their previous resource when scores are otherwise
+    // similar; an explicit priority or disabled work still overrides continuity.
+    std::vector<c::member> stable = { { 1, profession::general }, { 2, profession::general } };
+    stable[1].previous_job = need::water;
+    immersion_life::reserves only_water;
+    only_water.food = 4;
+    only_water.medicine = 2;
+    only_water.tools = 1;
+    only_water.materials = 2;
+    assert( c::assign( only_water, stable )[1].job == need::water );
+    stable[1].priority[static_cast<std::size_t>( need::water )] = 0;
+    assert( c::assign( only_water, stable )[0].job == need::water );
+    assert( !c::assignment_changed( need::water, need::water ) );
+    assert( c::assignment_changed( need::water, need::none ) );
+    assert( c::valid_storage_kind( static_cast<int>( c::storage_kind::books ) ) );
+    assert( !c::valid_storage_kind( -1 ) && !c::valid_storage_kind( 7 ) );
+    assert( c::storage_preference( c::storage_kind::food, true ) >
+            c::storage_preference( c::storage_kind::general, true ) );
+    assert( c::storage_preference( c::storage_kind::food, false ) == 0 );
+
     std::cout << "Policy replay: " << cities << " cities, " << population
               << " initial resident allocations; " << evaluations
               << " resident decisions, " << assigned << " assigned jobs, "

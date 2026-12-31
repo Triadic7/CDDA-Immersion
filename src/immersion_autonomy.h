@@ -4,6 +4,7 @@
 
 #include <cmath>
 #include <limits>
+#include <string>
 #include "calendar.h"
 #include "math_parser_diag_value.h"
 #include "item.h"
@@ -31,10 +32,20 @@ inline int now()
 {
     return to_turn<int>( calendar::turn );
 }
+inline std::string task_key( goal task )
+{
+    return "imm_auto_task_" + std::to_string( static_cast<int>( task ) );
+}
 inline void finish( npc &who, immersion_npc_brain::outcome result )
 {
     using namespace immersion_npc_brain;
-    const goal finished = current( who );
+    const goal active = current( who );
+    goal finished = active;
+    // Travel to a workbench, kitchen or seat is only preparation for the task.
+    const int intended = number( who, "imm_auto_facility", -1 );
+    if( active == goal::explore && valid_goal( intended ) && intended != 0 ) {
+        finished = static_cast<goal>( intended );
+    }
     if( result == outcome::unconfirmed && finished != goal::none &&
         number( who, confirmed_key, -1 ) == static_cast<int>( finished ) ) {
         result = outcome::completed;
@@ -44,6 +55,15 @@ inline void finish( npc &who, immersion_npc_brain::outcome result )
         who.set_value( last_goal_key, static_cast<int>( finished ) );
         who.set_value( last_outcome_key, static_cast<int>( result ) );
         who.set_value( last_result_time_key, now() );
+        who.set_value( task_key( finished ), retry_at( now(), finished, result ) );
+        if( resumable( finished, result ) ) {
+            who.set_value( resume_key, static_cast<int>( finished ) );
+            who.set_value( resume_until_key, deadline_after( now(), resume_seconds ) );
+        } else if( result == outcome::completed &&
+                   number( who, resume_key, -1 ) == static_cast<int>( finished ) ) {
+            who.remove_value( resume_key );
+            who.remove_value( resume_until_key );
+        }
     }
     who.remove_value( started_key );
     who.remove_value( goal_key );
@@ -57,8 +77,8 @@ inline void finish( npc &who, immersion_npc_brain::outcome result )
     who.remove_value( "imm_facility_expiry" );
     who.remove_value( "imm_facility_pending" );
     who.remove_value( "imm_facility_pending_until" );
-    who.set_value( next_key, now() + ( result == outcome::completed ?
-                                     successful_pause : retry_seconds ) );
+    who.set_value( next_key, deadline_after( now(), result == outcome::completed ?
+                                     successful_pause : result == outcome::arrived ? 0 : retry_seconds ) );
 }
 inline void finish( npc &who, bool success )
 {
@@ -70,7 +90,7 @@ inline void begin( npc &who, goal kind, int seconds )
     who.remove_value( immersion_npc_brain::confirmed_key );
     who.set_value( goal_key, static_cast<int>( kind ) );
     who.set_value( immersion_npc_brain::started_key, now() );
-    who.set_value( deadline_key, now() + seconds );
+    who.set_value( deadline_key, immersion_npc_brain::deadline_after( now(), seconds ) );
 }
 inline bool marked_activity( const npc &who )
 {
