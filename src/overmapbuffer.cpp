@@ -2846,6 +2846,8 @@ void overmapbuffer::immersion_note_community_change( const tripoint_abs_omt &hom
 // Do not move the actor or load a map from this notification.
 void overmapbuffer::immersion_npc_handoff( npc &who, bool entering )
 {
+    // A reality-bubble handoff cannot retain a live physical supply claim.
+    immersion_life::clear_rebuild_supply( who );
     const auto found = immersion_actors.find( who.getID() );
     if( found == immersion_actors.end() ) { return; }
     immersion_scavenger &r = found->second;

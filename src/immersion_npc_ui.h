@@ -341,6 +341,9 @@ class profile_window : public immersion_studio::window
                                 ImGui::TextWrapped( "  %s | %s",
                                     shortage_name( job.job ),
                                     objective_name( immersion_autonomy::current( member ) ) );
+                                if( immersion_life::rebuild_supply_live( member ) ) {
+                                    ImGui::TextDisabled( "%s", _( "Collecting construction supplies" ) );
+                                }
                                 if( !job.available ) {
                                     ImGui::TextDisabled( "%s", _( "Unavailable at last assessment" ) );
                                 }
@@ -367,6 +370,9 @@ class profile_window : public immersion_studio::window
             return;
         }
         ImGui::TextWrapped( "%s", who.describe_mission().c_str() );
+        if( immersion_life::rebuild_supply_live( who ) ) {
+            ImGui::TextUnformatted( _( "Collecting supplies for shelter reconstruction" ) );
+        }
         if( who.in_sleep_state() ) {
             ImGui::TextUnformatted( _( "Sleeping" ) );
         } else if( who.maybe_get_value( "imm_auto_facility" ) ) {

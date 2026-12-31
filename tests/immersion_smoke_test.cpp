@@ -244,6 +244,9 @@ TEST_CASE( "immersion_shared_storage_save_and_priority", "[immersion][npc][commu
         CHECK( c::triage_score( true, false, false, false, false, 90, 4 ) >
                c::triage_score( false, false, false, true, true, 50, 1 ) );
         CHECK_FALSE( c::rebuildable_floor( true, true, true, true ) );
+        CHECK( c::project_shortfall( 5, 3 ) == 2 );
+        CHECK( c::project_pickup( 5, 3, 10, 4 ) == 2 );
+        CHECK( c::project_pickup( 5, 5, 10, 4 ) == 0 );
         const JsonArray kinds = row.get_array( "storage_kinds" );
         REQUIRE( kinds.size() == 1 );
         for( JsonObject entry : kinds ) {
@@ -1566,7 +1569,21 @@ TEST_CASE( "immersion_five_resident_native_dispatch", "[immersion][npc][communit
     const auto address = here.get_abs( origin );
     actors[0]->set_value( immersion_life::community_key, address );
     actors[1]->set_value( immersion_life::community_key, address );
+    CHECK( immersion_life::mutually_nonhostile( *actors[0], *actors[1] ) );
     CHECK( immersion_life::community_care_allowed( *actors[0], *actors[1] ) );
+    const int saved_thirst = actors[0]->get_thirst();
+    const int saved_hunger = actors[0]->get_hunger();
+    actors[0]->set_thirst( 0 );
+    actors[0]->set_hunger( 0 );
+    actors[0]->set_value( immersion_life::rebuild_supply_site_key, address );
+    actors[0]->set_value( immersion_life::rebuild_supply_until_key, immersion_autonomy::now() + 600 );
+    CHECK( immersion_life::rebuild_supply_live( *actors[0] ) );
+    actors[0]->set_thirst( 80 );
+    CHECK_FALSE( immersion_life::rebuild_supply_live( *actors[0] ) );
+    immersion_life::clear_rebuild_supply( *actors[0] );
+    CHECK_FALSE( immersion_life::rebuild_supply_live( *actors[0] ) );
+    actors[0]->set_thirst( saved_thirst );
+    actors[0]->set_hunger( saved_hunger );
     actors[1]->set_value( immersion_life::care_permission_key, 0 );
     CHECK_FALSE( immersion_life::community_care_allowed( *actors[0], *actors[1] ) );
     actors[0]->remove_value( immersion_life::community_key );

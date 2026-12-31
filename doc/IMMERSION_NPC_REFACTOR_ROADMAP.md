@@ -333,3 +333,34 @@ numbers must not be represented as NPC gameplay outcomes.
 - Native compilation and integrated tests remain pending for this checkpoint,
   as do hands-on UI testing, actual reconstruction and treatment outcomes,
   generated city profiling and end-to-end siege/evacuation/radio validation.
+
+### Follow-up: construction supply and community coordination
+
+- Residents with food/water reserves and reasonable carried loads evaluate up
+  to four actionable observed damaged fixtures per local storage decision. They
+  choose a supported native furniture recipe only when skills, carried tools,
+  qualities, and combined owned/visible shared supplies can satisfy its
+  deduplicated requirements. At most 128 shared-stock items are examined; no
+  additional maps are loaded.
+- The resident retrieves physical missing components through the same
+  capacity-checked, ownership-aware shared storage adapter. Charge stacks
+  are limited to four and the exact outstanding deficit. Duplicate
+  requirements are counted cumulatively. Nothing is created by the request.
+  A real pickup wakes the decision planner. Native construction performs the
+  final recipe validation, payment, timing, partial progress, and result.
+- A bounded ten-minute per-fixture supply claim prevents competing builders
+  selecting the same site; real collection renews it. A finished/invalid
+  project, inaccessible stock, danger, urgent personal need, changed
+  affiliation, opt-out, or bubble handoff releases or invalidates the claim.
+  The roster shows this work. Stock quantities are not locked remotely;
+  competing projects recompute visible availability and native pickup decides
+  actual ownership and conservation. No additional background simulation.
+- Mutual native hostility now disallows voluntary medical aid and triggers
+  local shared-community affiliation reassessment when the hostile member is
+  actually observed. Existing individual permissions/native follower rules
+  remain intact.
+- Standalone tests include 100,000 competing-builder demand/quantity cases.
+  Native permission/lease lifecycle checks are added to the existing
+  five-resident scenario. Full native construction material collection and
+  end-to-end rebuild outcomes remain unverified; the actual-game gates,
+  population profiling, legacy parity and siege/radio integration remain open.

@@ -207,6 +207,25 @@ int main()
     assert( c::rebuildable_floor( true, true, true, false ) );
     assert( !c::rebuildable_floor( true, true, true, true ) );
     assert( immersion_life::material( "2x4" ) );
+    // Two builders can request different amounts; physical transfers never
+    // exceed the stock or either builder's exact deficit.
+    for( int trial = 0; trial < 100000; ++trial ) {
+        int stock = rng() % 40;
+        const int original = stock;
+        std::array<int, 2> required{ static_cast<int>( rng() % 20 ), static_cast<int>( rng() % 20 ) };
+        std::array<int, 2> carried{};
+        for( int round = 0; round < 20; ++round ) {
+            for( int actor = 0; actor < 2; ++actor ) {
+                const int moved = c::project_pickup( required[actor], carried[actor], stock, 4 );
+                stock -= moved;
+                carried[actor] += moved;
+                assert( stock >= 0 && carried[actor] <= required[actor] );
+                assert( original == stock + carried[0] + carried[1] );
+            }
+        }
+        assert( stock == 0 || ( carried[0] == required[0] && carried[1] == required[1] ) );
+    }
+    std::cout << "Construction demand replay: 100000 competing-builder cases.\n";
     const auto rebuilt = immersion_life::decode( immersion_life::encode(
         { { event_kind::rebuilt, 123, 1, 2, 0 } } ) );
     assert( rebuilt.size() == 1 && rebuilt.front().kind == event_kind::rebuilt );

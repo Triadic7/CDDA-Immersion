@@ -220,6 +220,17 @@ inline reserve_forecast forecast( int current, int previous, int elapsed_minutes
         static_cast<long long>( change ) * 360 / elapsed_minutes );
     return { true, change, static_cast<int>( std::max( 0LL, projected ) ) };
 }
+// A project may reserve only its missing quantity. Adjacent claims expire
+// unless physical work or collection renews them.
+inline int project_shortfall( int required, int carried )
+{
+    return std::max( 0, std::clamp( required, 0, 1000 ) -
+                     std::clamp( carried, 0, 1000 ) );
+}
+inline int project_pickup( int required, int carried, int available, int cap )
+{
+    return std::max( 0, std::min( { project_shortfall( required, carried ), available, cap } ) );
+}
 // Limit a partial transfer to real surplus and keep a personal reserve.
 inline int transfer_quantity( int stack, int reserve, int keep, int cap )
 {

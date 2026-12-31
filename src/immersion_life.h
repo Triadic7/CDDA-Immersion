@@ -47,6 +47,31 @@ inline bool set_work_priority( npc &who, need resource, int priority )
     return true;
 }
 inline constexpr const char *community_key = "imm_life_community";
+inline constexpr const char *rebuild_supply_site_key = "imm_build_supply_site";
+inline constexpr const char *rebuild_supply_until_key = "imm_build_supply_until";
+inline bool rebuild_supply_live( const npc &who )
+{
+    const auto *site = who.maybe_get_value( rebuild_supply_site_key );
+    const auto *home = who.maybe_get_value( community_key );
+    return who.is_active() && !who.is_dead_state() && !who.is_enemy() &&
+           site && site->is_tripoint() && home && home->is_tripoint() &&
+           project_to<coords::omt>( site->tripoint() ) == who.pos_abs_omt() &&
+           project_to<coords::omt>( home->tripoint() ) == who.pos_abs_omt() &&
+           who.get_hunger() < 100 && who.get_thirst() < 80 &&
+           work_priority( who, need::materials ) > 0 &&
+           immersion_community::lease_live( immersion_autonomy::now(),
+               immersion_autonomy::number( who, rebuild_supply_until_key ), true );
+}
+inline void clear_rebuild_supply( npc &who )
+{
+    who.remove_value( rebuild_supply_site_key );
+    who.remove_value( rebuild_supply_until_key );
+}
+inline bool mutually_nonhostile( const npc &a, const npc &b )
+{
+    return a.attitude_to( b ) != Creature::Attitude::HOSTILE &&
+           b.attitude_to( a ) != Creature::Attitude::HOSTILE;
+}
 inline constexpr const char *need_key = "imm_life_need";
 inline constexpr const char *request_key = "imm_life_request_time";
 inline constexpr const char *shortage_since_key = "imm_life_shortage_since";
@@ -272,6 +297,7 @@ inline bool community_care_enabled( const npc &who )
 inline bool community_care_allowed( const npc &medic, const npc &patient )
 {
     if( &medic == &patient || medic.is_enemy() || patient.is_enemy() ||
+        !mutually_nonhostile( medic, patient ) ||
         !medic.is_active() || !patient.is_active() || medic.is_dead_state() || patient.is_dead_state() ||
         medic.is_fake() || patient.is_fake() || medic.is_hallucination() || patient.is_hallucination() ||
         medic.has_companion_mission() || patient.has_companion_mission() ||

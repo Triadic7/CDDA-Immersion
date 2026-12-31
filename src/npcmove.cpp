@@ -1570,6 +1570,7 @@ void npc::move()
             if( brain::newly_urgent( old_mask, mask ) ) {
                 set_value( aut::next_key, now );
                 set_value( "imm_stock_urgent", 1 );
+                immersion_life::clear_rebuild_supply( *this );
                 for( const aut::goal task : { aut::goal::water, aut::goal::meal, aut::goal::explore } ) {
                     remove_value( "imm_auto_task_" + std::to_string( static_cast<int>( task ) ) );
                 }
@@ -1587,6 +1588,7 @@ void npc::move()
             }
             remove_value( "imm_stock_claim" );
             remove_value( "imm_stock_claim_until" );
+            immersion_life::clear_rebuild_supply( *this );
             remove_value( "imm_sleep_claim" );
             remove_value( "imm_sleep_claim_until" );
             if( now - aut::number( *this, immersion_life::danger_time_key, -300 ) >= 300 ) {
@@ -4647,6 +4649,10 @@ bool npc::immersion_autonomy_step()
     // No global object pointer survives map shifts, saves, death or interruption.
     std::set<tripoint_abs_ms> occupied_facilities;
     for( const npc &other : g->all_npcs() ) {
+        if( &other != this && immersion_life::rebuild_supply_live( other ) ) {
+            const diag_value *site = other.maybe_get_value( immersion_life::rebuild_supply_site_key );
+            if( site && site->is_tripoint() ) { occupied_facilities.insert( site->tripoint() ); }
+        }
         if( &other == this || other.is_dead_state() || !other.is_active() ||
             !immersion_community::lease_live( now, aut::number( other, "imm_facility_expiry" ),
                 aut::current( other ) != goal::none ||
@@ -4813,7 +4819,12 @@ bool npc::immersion_autonomy_step()
             return is_crafting_component( it ) && aut::owned_leaf( *this, it ) &&
                    immersion_life::material( it.typeId().str() );
         };
+        const diag_value *supply = maybe_get_value( immersion_life::rebuild_supply_site_key );
+        const std::optional<tripoint_abs_ms> reserved_site =
+            immersion_life::rebuild_supply_live( *this ) && supply && supply->is_tripoint() ?
+            std::optional<tripoint_abs_ms>( supply->tripoint() ) : std::nullopt;
         for( const auto &entry : rebuild_sites ) {
+            if( reserved_site && entry.first != *reserved_site ) { continue; }
             const tripoint_bub_ms p = here.get_bub( entry.first );
             const auto &remembered = entry.second;
             if( rl_dist( pos_bub(), p ) > 6 || p.z() != posz() ||
@@ -4914,6 +4925,7 @@ bool npc::immersion_autonomy_step()
                 invalidate_crafting_inventory();
                 invalidate_weight_carried_cache();
             }
+            immersion_life::clear_rebuild_supply( *this );
             assign_activity( activity_id( "ACT_BUILD" ) );
             activity.placement = entry.first;
             aut::begin( *this, goal::rebuild, 4 * 60 * 60 );
@@ -5441,10 +5453,13 @@ bool npc::immersion_local_routine( bool deliberate_storage )
             if( &other != this && other.is_active() && their && their->is_tripoint() &&
                 their->tripoint() == location && sees( here, other ) ) {
                 const auto *contact = immersion_humanity::find( relationships, other.getID().get_value() );
-                if( attitude_to( other ) == Attitude::HOSTILE || ( contact && contact->affinity <= -15 ) ) {
+                if( !immersion_life::mutually_nonhostile( *this, other ) ||
+                    ( contact && contact->affinity <= -15 ) ) {
                     remove_value( immersion_life::community_key );
                     remove_value( living::stockpile_key );
                     remove_value( living::return_key );
+                    immersion_life::clear_rebuild_supply( *this );
+                    overmap_buffer.immersion_note_community_change( *home );
                     break;
                 }
             }
@@ -5529,7 +5544,145 @@ bool npc::immersion_local_routine( bool deliberate_storage )
         return true;
     };
 
-    const bool study = !is_enemy() && ( due || retrieving || extra_study ) && !returning && pos_abs_omt() == *home &&
+    const auto registered = community.empty() ? std::vector<tripoint_abs_ms>{} :
+                            overmap_buffer.immersion_storage_sites( *this );
+    std::optional<tripoint_abs_ms> supply_site;
+    std::map<itype_id, int> project_missing;
+    if( get_option<bool>( "IMM_NPC_AUTONOMY" ) && !community.empty() &&
+        pos_abs_omt() == *home && !here.is_outside( pos_bub() ) && !urgent_stock &&
+        get_hunger() < 100 && get_thirst() < 80 && load < 0.65 &&
+        !deliberate_storage && reserves.food >= 2 && reserves.water >= 2 &&
+        immersion_life::work_priority( *this, immersion_life::need::materials ) > 0 ) {
+        namespace c = immersion_community;
+        namespace aut = immersion_autonomy;
+        auto candidates = overmap_buffer.immersion_rebuild_candidates( *this );
+        if( !candidates.empty() ) {
+            std::set<tripoint_abs_ms> claims;
+            for( const npc &other : g->all_npcs() ) {
+                if( &other == this ) { continue; }
+                if( immersion_life::rebuild_supply_live( other ) ) {
+                    const auto *site = other.maybe_get_value( immersion_life::rebuild_supply_site_key );
+                    if( site && site->is_tripoint() ) { claims.insert( site->tripoint() ); }
+                }
+                if( c::lease_live( aut::now(), aut::number( other, "imm_facility_expiry" ),
+                        other.is_active() && !other.is_dead_state() ) ) {
+                    const auto *site = other.maybe_get_value( "imm_facility_resource" );
+                    if( site && site->is_tripoint() ) { claims.insert( site->tripoint() ); }
+                }
+            }
+            const diag_value *old_site = maybe_get_value( immersion_life::rebuild_supply_site_key );
+            const std::optional<tripoint_abs_ms> previous =
+                immersion_life::rebuild_supply_live( *this ) && old_site && old_site->is_tripoint() ?
+                std::optional<tripoint_abs_ms>( old_site->tripoint() ) : std::nullopt;
+            // Keep a feasible project stable instead of alternating among fixtures.
+            std::stable_sort( candidates.begin(), candidates.end(), [&]( const auto &a, const auto &b ) {
+                const bool ap = previous && a.first == *previous;
+                const bool bp = previous && b.first == *previous;
+                return ap != bp ? ap : rl_dist( pos_bub(), here.get_bub( a.first ) ) <
+                       rl_dist( pos_bub(), here.get_bub( b.first ) );
+            } );
+            std::map<itype_id, int> visible_supply;
+            int examined = 0;
+            for( const auto &absolute : registered ) {
+                if( examined >= 128 ) { break; }
+                if( !here.inbounds( absolute ) ) { continue; }
+                const auto p = here.get_bub( absolute );
+                if( rl_dist( p, pos_bub() ) > SEEX * 2 || !valid( p ) || !sees( here, p ) ) { continue; }
+                for( const item &it : here.i_at( p ) ) {
+                    if( ++examined > 128 ) { break; }
+                    if( !shares( it ) || !is_crafting_component( it ) || it.active || it.is_favorite ||
+                        it.mission_id >= 0 || it.has_flag( flag_id( "MISSION_ITEM" ) ) ||
+                        !it.all_items_top().empty() || !immersion_life::material( it.typeId().str() ) ) { continue; }
+                    int &qty = visible_supply[it.typeId()];
+                    qty = std::min( 1000, qty + std::clamp( it.count_by_charges() ? it.charges : 1, 0, 1000 ) );
+                }
+            }
+            const inventory &carried = crafting_inventory( pos_bub(), -1 );
+            const auto component_filter = [&]( const item &it ) {
+                return is_crafting_component( it ) && aut::owned_leaf( *this, it ) &&
+                       immersion_life::material( it.typeId().str() );
+            };
+            const auto count_owned = [&]( const itype_id &id ) {
+                return item::count_by_charges( id ) ? carried.charges_of( id, 1000, component_filter ) :
+                    carried.amount_of( id, false, 1000, component_filter );
+            };
+            int inspected = 0;
+            for( const auto &entry : candidates ) {
+                if( claims.count( entry.first ) ) { continue; }
+                const tripoint_bub_ms p = here.get_bub( entry.first );
+                if( rl_dist( pos_bub(), p ) > 6 || p.z() != posz() || !sees( here, p ) ||
+                    here.is_outside( p ) || !here.has_floor( p ) || here.has_furn( p ) ||
+                    here.ter( p ).id().str() != entry.second.floor || here.partial_con_at( p ) ||
+                    !entry.second.project.empty() || !here.i_at( p ).empty() || here.veh_at( p ) ||
+                    get_creature_tracker().creature_at( p ) || sees_dangerous_field( p ) ||
+                    here.can_see_trap_at( p, *this ) || g->check_zone( zone_type_NO_NPC_PICKUP, p ) ) { continue; }
+                if( ++inspected > 4 ) { break; }
+                for( const construction &con : get_constructions() ) {
+                    if( con.post_terrain != entry.second.furniture ||
+                        !immersion_simple_furniture_construction( con ) || !can_construct( con, p ) ||
+                        !meets_skill_requirements( con ) ||
+                        ( !con.dark_craftable && fine_detail_vision_mod() >= 4 ) ) { continue; }
+                    const deduped_requirement_data dedup( con.requirements.obj(), recipe_id::NULL_ID() );
+                    for( const requirement_data &req : dedup.alternatives() ) {
+                        bool valid_plan = true;
+                        for( const auto &group : req.get_tools() ) {
+                            if( std::none_of( group.begin(), group.end(), [&]( const tool_comp &tool ) {
+                                return tool.count <= 0 && carried.has_tools( tool.type, 1 );
+                            } ) ) { valid_plan = false; break; }
+                        }
+                        for( const auto &group : req.get_qualities() ) {
+                            if( std::none_of( group.begin(), group.end(), [&]( const quality_requirement &quality ) {
+                                return carried.has_quality( quality.type, quality.level, quality.count );
+                            } ) ) { valid_plan = false; break; }
+                        }
+                        if( !valid_plan ) { continue; }
+                        std::map<itype_id, int> selected;
+                        for( const auto &group : req.get_components() ) {
+                            const item_comp *best = nullptr;
+                            int best_missing = 1001;
+                            for( const item_comp &comp : group ) {
+                                if( comp.count <= 0 || comp.count > 1000 ||
+                                    !immersion_life::material( comp.type.str() ) ) { continue; }
+                                const int total = selected[comp.type] + comp.count;
+                                if( total > 1000 ) { continue; }
+                                const int missing = c::project_shortfall( total, count_owned( comp.type ) );
+                                if( missing <= visible_supply[comp.type] && missing < best_missing ) {
+                                    best = &comp;
+                                    best_missing = missing;
+                                }
+                            }
+                            if( !best ) { valid_plan = false; break; }
+                            selected[best->type] += best->count;
+                        }
+                        if( !valid_plan || selected.empty() ) { continue; }
+                        for( const auto &part : selected ) {
+                            if( part.second <= 0 ) { continue; }
+                            const int missing = c::project_shortfall( part.second, count_owned( part.first ) );
+                            if( missing > 0 ) { project_missing[part.first] = missing; }
+                        }
+                        supply_site = entry.first;
+                        break;
+                    }
+                    if( supply_site ) { break; }
+                }
+                if( supply_site ) { break; }
+            }
+            if( supply_site ) {
+                // Building supplies are not surplus while this bounded objective is
+                // actionable. Native urgent needs and excessive load still win.
+                returning = false;
+                remove_value( living::return_key );
+                if( previous && *previous != *supply_site ) { immersion_life::clear_rebuild_supply( *this ); }
+                if( project_missing.empty() ) {
+                    set_value( aut::next_key, aut::now() );
+                    remove_value( aut::task_key( aut::goal::rebuild ) );
+                }
+            }
+        }
+    }
+    if( !supply_site ) { immersion_life::clear_rebuild_supply( *this ); }
+
+    const bool study = !is_enemy() && ( due || retrieving || extra_study ) && !returning && !supply_site && pos_abs_omt() == *home &&
                        !here.is_outside( pos_bub() ) && get_thirst() < 80 && get_hunger() < 100;
     // Stockpile retrieval is driven by real needs, never by the generic loot
     // value heuristic. Readable books count only during a safe study interval.
@@ -5616,6 +5769,12 @@ bool npc::immersion_local_routine( bool deliberate_storage )
                           ( medical_shortfall.disinfect && actor->disinfectant_power > 0 ) );
     };
     const auto wants_supply = [&]( const item &it ) {
+        if( supply_site ) {
+            // No generic loot run while assigned to a specific recipe.
+            return shares( it ) && project_missing.count( it.typeId() ) &&
+                   is_crafting_component( it ) && !it.type->drop_action &&
+                   ( !it.count_by_charges() || it.charges > 0 ) && it.all_items_top().empty();
+        }
         const item_location weapon = get_wielded_item();
         return ( resource_need == immersion_life::need::water &&
                  ( ( immersion_life::drink_candidate( it ) && will_eat( it ).success() ) ||
@@ -5662,6 +5821,11 @@ bool npc::immersion_local_routine( bool deliberate_storage )
     // Native capacity, visibility, ownership and physical access remain
     // mandatory; a reservation cannot make an inaccessible item retrievable.
     const auto shared_quantity = [&]( const item &it ) {
+        if( supply_site && it.count_by_charges() ) {
+            const auto missing = project_missing.find( it.typeId() );
+            return missing == project_missing.end() ? 0 :
+                   immersion_community::project_pickup( missing->second, 0, it.charges, 4 );
+        }
         return shares( it ) && it.count_by_charges() && it.all_items_top().empty() &&
                ( it.is_food() || immersion_life::matches( immersion_life::need::medicine, it ) ||
                  immersion_life::material( it.typeId().str() ) )
@@ -5800,9 +5964,7 @@ bool npc::immersion_local_routine( bool deliberate_storage )
                    overmap_buffer.immersion_storage_kind( *this, here.get_abs( p ) ), true ) : 0;
     };
 
-    const auto registered = community.empty() ? std::vector<tripoint_abs_ms>{} :
-                            overmap_buffer.immersion_storage_sites( *this );
-    const bool can_sort = !community.empty() && !returning && ( due || retrieving ) &&
+    const bool can_sort = !supply_site && !community.empty() && !returning && ( due || retrieving ) &&
                           !urgent_stock && get_hunger() < 100 && get_thirst() < 80 &&
                           reserves.food >= 2 && reserves.water >= 2 &&
                           immersion_life::work_priority( *this, immersion_life::need::materials ) > 0 &&
@@ -5951,6 +6113,7 @@ bool npc::immersion_local_routine( bool deliberate_storage )
     }
     if( !stock ) {
         release_stock();
+        if( !supply_site || !project_missing.empty() ) { immersion_life::clear_rebuild_supply( *this ); }
         remove_value( living::retrieve_key );
         if( pos_abs_omt() == *home ) {
             remove_value( living::return_key );
@@ -5969,12 +6132,17 @@ bool npc::immersion_local_routine( bool deliberate_storage )
         }
     }
     if( needed ) {
+        if( supply_site && !immersion_life::rebuild_supply_live( *this ) ) {
+            set_value( immersion_life::rebuild_supply_site_key, *supply_site );
+            set_value( immersion_life::rebuild_supply_until_key, immersion_autonomy::now() + 600 );
+        }
         set_value( living::retrieve_key, 1 );
     } else {
         remove_value( living::retrieve_key );
     }
     if( !returning && !needed ) {
         release_stock();
+        if( supply_site && !project_missing.empty() ) { immersion_life::clear_rebuild_supply( *this ); }
         return false;
     }
     if( !community.empty() ) {
@@ -5991,12 +6159,14 @@ bool npc::immersion_local_routine( bool deliberate_storage )
         // overmap destination search is triggered by this feature.
         if( rl_dist( *stock, pos_bub() ) > SEEX * 2 ) {
             release_stock();
+            if( supply_site ) { immersion_life::clear_rebuild_supply( *this ); }
             remove_value( living::retrieve_key );
             return false;
         }
         const std::optional<tripoint_bub_ms> dest = nearest_passable( *stock, pos_bub() );
         if( !dest ) {
             release_stock();
+            if( supply_site ) { immersion_life::clear_rebuild_supply( *this ); }
             set_value( living::stock_retry_key, immersion_autonomy::now() + 5 * 60 );
             remove_value( living::retrieve_key );
             remove_value( living::return_key );
@@ -6016,6 +6186,7 @@ bool npc::immersion_local_routine( bool deliberate_storage )
         }
         path.clear();
         release_stock();
+        if( supply_site ) { immersion_life::clear_rebuild_supply( *this ); }
         set_value( living::stock_retry_key, immersion_autonomy::now() + 5 * 60 );
         remove_value( living::retrieve_key );
         remove_value( living::return_key );
@@ -6023,6 +6194,7 @@ bool npc::immersion_local_routine( bool deliberate_storage )
     }
     if( !sees( here, *stock ) || ( *stock != pos_bub() && !here.accessible_items( *stock ) ) ) {
         release_stock();
+        if( supply_site ) { immersion_life::clear_rebuild_supply( *this ); }
         remove_value( living::retrieve_key );
         remove_value( living::return_key );
         return false;
@@ -6070,6 +6242,14 @@ bool npc::immersion_local_routine( bool deliberate_storage )
             } else if( !study ) {
                 remove_value( living::retrieve_key );
             }
+            if( supply_site ) {
+                set_value( immersion_life::rebuild_supply_site_key, *supply_site );
+                set_value( immersion_life::rebuild_supply_until_key, immersion_autonomy::now() + 600 );
+                set_value( immersion_autonomy::next_key, immersion_autonomy::now() );
+                remove_value( immersion_autonomy::task_key( immersion_autonomy::goal::rebuild ) );
+                // Re-evaluate the real inventory on the next dispatch.
+                set_value( "imm_stock_work_changed", 1 );
+            }
             mod_moves( -std::max( 1, cost ) );
             has_new_items = true;
             release_stock();
@@ -6079,6 +6259,7 @@ bool npc::immersion_local_routine( bool deliberate_storage )
             return true;
         }
         release_stock();
+        if( supply_site ) { immersion_life::clear_rebuild_supply( *this ); }
         remove_value( living::retrieve_key );
         return false;
     }
