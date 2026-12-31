@@ -3,6 +3,7 @@
 #define CATA_SRC_IMMERSION_NPC_UI_H
 
 #include <array>
+#include <optional>
 #include "game.h"
 #include "output.h"
 #include "debug.h"
@@ -140,14 +141,43 @@ class profile_window : public immersion_studio::window
     inline static bool community_available_only = false;
     inline static std::array<char, 128> community_search{};
     bool community_dashboard = false;
+    struct priority_edit {
+        int resident;
+        immersion_life::need resource;
+        int value;
+    };
+    std::optional<priority_edit> pending_priority;
+    void work_controls( const npc &resident ) {
+        using immersion_life::need;
+        if( !immersion_life::may_suggest_work( resident ) ) {
+            return;
+        }
+        ImGui::PushID( resident.getID().get_value() );
+        if( ImGui::CollapsingHeader( _( "Voluntary work priorities" ) ) ) {
+            ImGui::TextWrapped( "%s", _( "Personal needs and direct orders take precedence." ) );
+            for( const need resource : { need::food, need::water, need::medicine, need::tools, need::materials } ) {
+                ImGui::PushID( static_cast<int>( resource ) );
+                int value = immersion_life::work_priority( resident, resource );
+                const char *choices[] = { _( "Off" ), _( "Normal" ), _( "Preferred" ), _( "High" ) };
+                if( ImGui::Combo( shortage_name( resource ), &value, choices, 4 ) ) {
+                    pending_priority = priority_edit{ resident.getID().get_value(), resource, value };
+                }
+                ImGui::PopID();
+            }
+        }
+        ImGui::PopID();
+    }
     void community_panel() {
         if( !trusted && !debug_mode ) {
             ImGui::TextUnformatted( _( "Get to know this survivor first." ) );
             return;
         }
+        work_controls( who );
         if( who.maybe_get_value( immersion_life::community_key ) ) {
             if( const auto *view = overmap_buffer.immersion_community_view( who ) ) {
                 ImGui::Text( _( "Observed residents: %d" ), view->residents );
+                ImGui::Text( _( "Registered shared storage locations: %d" ),
+                    static_cast<int>( overmap_buffer.immersion_storage_sites( who ).size() ) );
                 ImGui::TextWrapped( "%s", _( "Last observed carried supplies and shelter storage. Not a live remote inventory." ) );
                 ImGui::Text( _( "Observation age: %d minutes" ),
                     to_minutes<int>( calendar::turn - view->observed ) );
@@ -221,14 +251,21 @@ class profile_window : public immersion_studio::window
                                 ( !community_assigned_only || job.job != immersion_life::need::none ) &&
                                 ( !community_available_only || job.available ) ) {
                                 ++known;
+                                ImGui::PushID( member.getID().get_value() );
                                 ImGui::TextWrapped( "%s — %s", member.get_name().c_str(),
                                     profession_name( job.role ) );
+                                if( immersion_life::may_suggest_work( member ) &&
+                                    ImGui::BeginPopupContextItem( "resident_work" ) ) {
+                                    work_controls( member );
+                                    ImGui::EndPopup();
+                                }
                                 ImGui::TextWrapped( "  %s | %s",
                                     shortage_name( job.job ),
                                     objective_name( immersion_autonomy::current( member ) ) );
                                 if( !job.available ) {
                                     ImGui::TextDisabled( "%s", _( "Unavailable at last assessment" ) );
                                 }
+                                ImGui::PopID();
                                 break;
                             }
                         }
@@ -478,6 +515,24 @@ class profile_window : public immersion_studio::window
     }
 
     public:
+        // Apply after rendering; never mutate the world from an ImGui draw call.
+        void apply_pending_priority() {
+            if( !pending_priority ) { return; }
+            for( npc &actor : g->all_npcs() ) {
+                if( actor.getID().get_value() == pending_priority->resident &&
+                    immersion_life::set_work_priority( actor, pending_priority->resource,
+                            pending_priority->value ) ) {
+                    actor.set_value( immersion_autonomy::next_key, immersion_autonomy::now() );
+                    if( const diag_value *membership = actor.maybe_get_value( immersion_life::community_key );
+                        membership && membership->is_tripoint() ) {
+                        overmap_buffer.immersion_note_community_change(
+                            project_to<coords::omt>( membership->tripoint() ) );
+                    }
+                    break;
+                }
+            }
+            pending_priority.reset();
+        }
         profile_window( const npc &n, const std::vector<uilist_entry> &actions,
                         int &selected, int &choice, bool &finished, bool access ) :
             immersion_studio::window( "npc", "##ImmersionNPC", ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoMove |
@@ -502,6 +557,7 @@ inline int show_profile( const npc &who, const std::vector<uilist_entry> &action
     profile_window window( who, actions, last_tab, result, done, trusted );
     while( window.get_is_open() && !done ) {
         ui_manager::redraw();
+        window.apply_pending_priority();
         if( done ) { break; }
         const std::string key = ctxt.handle_input();
         if( !ImGui::GetIO().WantTextInput && ctxt.get_raw_input().type != input_event_t::mouse ) {

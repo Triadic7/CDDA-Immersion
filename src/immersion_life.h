@@ -16,6 +16,35 @@ inline constexpr const char *ambition_key = "imm_life_ambition";
 inline constexpr const char *return_key = "imm_life_excursion_return";
 inline constexpr const char *danger_key = "imm_life_danger_tile";
 inline constexpr const char *danger_time_key = "imm_life_danger_time";
+// Saved through native character variables. Voluntary work preferences never
+// override native hunger, thirst, combat, direct orders or mission duties.
+inline std::string priority_key( need resource )
+{
+    return "imm_work_priority_" + std::to_string( static_cast<int>( resource ) );
+}
+inline int work_priority( const npc &who, need resource )
+{
+    const auto key = priority_key( resource );
+    return std::clamp( immersion_autonomy::number( who, key.c_str(), 1 ), 0, 3 );
+}
+inline bool may_suggest_work( const npc &who )
+{
+    return who.is_active() && !who.is_enemy() && !who.is_dead_state() &&
+           !who.is_hallucination() && !who.is_fake() && !who.has_companion_mission() &&
+           ( who.is_player_ally() || ( who.get_known_to_u() && who.op_of_u.trust >= 5 &&
+             !who.is_shopkeeper() && !who.is_guarding() && who.get_unique_id().empty() &&
+             who.chatbin.missions_assigned.empty() && who.mission == NPC_MISSION_NULL ) );
+}
+inline bool set_work_priority( npc &who, need resource, int priority )
+{
+    if( !may_suggest_work( who ) || resource == need::none ||
+        static_cast<int>( resource ) < 0 ||
+        static_cast<int>( resource ) > static_cast<int>( need::water ) ) {
+        return false;
+    }
+    who.set_value( priority_key( resource ), std::clamp( priority, 0, 3 ) );
+    return true;
+}
 inline constexpr const char *community_key = "imm_life_community";
 inline constexpr const char *need_key = "imm_life_need";
 inline constexpr const char *request_key = "imm_life_request_time";

@@ -93,6 +93,29 @@ int main()
     assert( std::any_of( joint.begin(), joint.end(), []( const c::member &m ) {
         return m.job == need::food;
     } ) );
+    // Stress transfer conservation and personal reserves, including failed inserts.
+    int transfers = 0;
+    for( int trial = 0; trial < 100000; ++trial ) {
+        int carried = rng() % 101;
+        int shared = rng() % 101;
+        const int total = carried + shared;
+        const int keep = rng() % 10;
+        const int quantity = c::transfer_quantity( carried, carried, keep, 4 );
+        assert( quantity >= 0 && quantity <= 4 && quantity <= carried );
+        if( rng() % 5 != 0 ) {
+            carried -= quantity;
+            shared += quantity;
+            ++transfers;
+        }
+        assert( carried + shared == total );
+        assert( carried >= keep || quantity == 0 );
+    }
+    competing[1].priority[static_cast<std::size_t>( need::water )] = 0;
+    competing[0].priority[static_cast<std::size_t>( need::water )] = 3;
+    const auto priorities = c::assign( {}, competing );
+    assert( priorities[0].job == need::water );
+    assert( priorities[1].job != need::water );
+    std::cout << "Bounded quantity transfer replay: " << transfers << " successful simulated inserts of 100000.\n";
     assert( c::forecast( 16, 20, 60 ).projected_six_hours == 0 );
     assert( c::forecast( 20, 16, 60 ).projected_six_hours == 20 );
     assert( !c::forecast( 16, 20, 0 ).known );

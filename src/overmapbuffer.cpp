@@ -2041,6 +2041,17 @@ bool immersion_ordinary_site( const oter_id &terrain )
            id == "cabin" || id == "cabin_1" || id == "cabin_2";
 }
 
+// Population seeding is more restrictive than picking a scavenging target.
+// Unique mod locations, laboratories, stores and military/authored sites are
+// never converted into a starting survivor home by this system.
+bool immersion_initial_home_site( const oter_id &terrain )
+{
+    const std::string id = terrain->get_type_id().str();
+    return ( id.size() == 8 && id.compare( 0, 6, "house_" ) == 0 &&
+             id[6] >= '0' && id[6] <= '9' && id[7] >= '0' && id[7] <= '9' ) ||
+           id == "cabin" || id == "cabin_1" || id == "cabin_2";
+}
+
 bool immersion_walkable( const oter_id &terrain )
 {
     switch( terrain->get_travel_cost_type() ) {
@@ -2421,6 +2432,8 @@ void overmapbuffer::receive_survivor_radio( time_point now, const tripoint_abs_o
                         report = _( "Found drinking water around here earlier. No promises about what's left." ); break;
                     case event_kind::settlement_water:
                         report = _( "Our shelter is running low on drinking water." ); break;
+                    case event_kind::treated_survivor:
+                        report = _( "Finished treating another survivor here. We're making do with what we have." ); break;
                 }
                 event.reported = true;
                 who.set_value( immersion_life::events_key, immersion_life::encode( events ) );
@@ -2725,6 +2738,15 @@ std::vector<tripoint_abs_omt> overmapbuffer::immersion_initial_population(
         progress.credited = std::min( progress.target, existing );
     }
     const int count = pop::remaining( progress.target, progress.credited, pop::initial_batch );
+    // Exclude existing camp footprints, even if no residents are present.
+    for( const basecamp &camp : om.camps ) {
+        const auto pos = camp.camp_omt_pos();
+        for( int x = -1; x <= 1; ++x ) {
+            for( int y = -1; y <= 1; ++y ) {
+                occupied.insert( pos + point_rel_omt( x, y ) );
+            }
+        }
+    }
     progress.retry = calendar::turn + 6_hours;
     std::vector<tripoint_abs_omt> sites;
     const int radius = std::clamp( chosen->size, 2, 16 );
@@ -2737,7 +2759,7 @@ std::vector<tripoint_abs_omt> overmapbuffer::immersion_initial_population(
             const tripoint_abs_omt pos = project_combine( om.pos(), local );
             if( square_dist( player.xy(), pos.xy() ) < pop::safe_distance ||
                 occupied.count( pos ) || progress.shelters.count( pos ) ||
-                !immersion_ordinary_site( om.ter( local ) ) ) {
+                !immersion_initial_home_site( om.ter( local ) ) ) {
                 continue;
             }
             sites.push_back( pos );
@@ -2815,6 +2837,64 @@ void overmapbuffer::immersion_note_community_change( const tripoint_abs_omt &hom
     }
 }
 
+// Switching simulation authority invalidates regional routes/claims immediately.
+// Do not move the actor or load a map from this notification.
+void overmapbuffer::immersion_npc_handoff( npc &who, bool entering )
+{
+    const auto found = immersion_actors.find( who.getID() );
+    if( found == immersion_actors.end() ) { return; }
+    immersion_scavenger &r = found->second;
+    immersion_due.erase( { r.due, who.getID() } );
+    immersion_release_expedition( who.getID() );
+    r.position = who.pos_abs_omt();
+    if( const diag_value *home = who.maybe_get_value( immersion_autonomy::home_key );
+        home && home->is_tripoint() ) {
+        r.home = project_to<coords::omt>( home->tripoint() );
+    }
+    r.route.clear();
+    r.phase = 0;
+    who.remove_value( "imm_offscreen_storage_wait" );
+    r.due = calendar::turn + ( entering ? 30_minutes : 1_minutes );
+    immersion_due.emplace( r.due, who.getID() );
+    immersion_note_community_change( r.home );
+}
+
+std::vector<tripoint_abs_ms> overmapbuffer::immersion_storage_sites( const npc &who ) const
+{
+    const diag_value *member = who.maybe_get_value( immersion_life::community_key );
+    if( !member || !member->is_tripoint() || who.is_enemy() ) { return {}; }
+    const auto site = immersion_settlements.find( project_to<coords::omt>( member->tripoint() ) );
+    if( site == immersion_settlements.end() || site->second.kind != 1 ||
+        site->second.evacuate_until > calendar::turn ) { return {}; }
+    return { site->second.storage_sites.begin(), site->second.storage_sites.end() };
+}
+
+bool overmapbuffer::immersion_register_storage( const npc &who, const tripoint_abs_ms &tile )
+{
+    const diag_value *member = who.maybe_get_value( immersion_life::community_key );
+    if( !member || !member->is_tripoint() || !who.is_active() || who.is_enemy() ||
+        !get_map().inbounds( tile ) ) { return false; }
+    const auto home = project_to<coords::omt>( member->tripoint() );
+    auto site = immersion_settlements.find( home );
+    if( project_to<coords::omt>( tile ) != home || site == immersion_settlements.end() ||
+        site->second.kind != 1 || site->second.evacuate_until > calendar::turn ) { return false; }
+    auto &zones = site->second.storage_sites;
+    if( zones.count( tile ) ) { return true; }
+    if( zones.size() >= 12 ) { return false; }
+    // Physical goods must already exist and have the correct shared tag.
+    const tripoint_bub_ms local = get_map().get_bub( tile );
+    const std::string tag = immersion_living_world::community_stockpile( home.x(), home.y(), home.z() );
+    for( const item &it : get_map().i_at( local ) ) {
+        if( it.get_var( immersion_living_world::stockpile_key ) == tag &&
+            !it.get_owner().is_null() && it.get_old_owner().is_null() ) {
+            zones.insert( tile );
+            immersion_note_community_change( home );
+            return true;
+        }
+    }
+    return false;
+}
+
 const overmapbuffer::community_view *overmapbuffer::immersion_community_view(
     const npc &who ) const
 {
@@ -2848,7 +2928,8 @@ immersion_life::need overmapbuffer::immersion_community_need( const npc &who ) c
     if( const auto view = immersion_community_view( who ) ) {
         for( const auto &job : view->jobs ) {
             if( job.id == who.getID().get_value() ) {
-                return job.job;
+                return immersion_life::work_priority( who, job.job ) > 0 ?
+                       job.job : immersion_life::need::none;
             }
         }
         // A fresh work board has deliberately left this member without a job.
@@ -3284,14 +3365,25 @@ void overmapbuffer::advance_immersion_world( time_point now, const tripoint_abs_
                                          project_to<coords::omt>( stock->tripoint() ) == rec.home;
             if( known_stockpile && who->maybe_get_value( immersion_living_world::return_key ) &&
                 rec.position == rec.home ) {
-                // Wait for physical access; never unload or read offscreen.
-                immersion_release_expedition( id );
-                rec.route.clear();
-                rec.phase = 0;
-                rec.due = now + 30_minutes;
-                who->goal = npc::no_goal_point;
-                immersion_due.emplace( rec.due, id );
-                continue;
+                // Wait briefly for physical storage access, not forever. Keep
+                // all carried supplies and resume regional objectives after the
+                // bounded wait. No imaginary delivery or inventory mutation.
+                const int seconds = to_turn<int>( now );
+                const int since = immersion_autonomy::number( *who, "imm_offscreen_storage_wait", -1 );
+                if( since < 0 || since > seconds ) {
+                    who->set_value( "imm_offscreen_storage_wait", seconds );
+                }
+                if( since < 0 || since > seconds || seconds - since < 60 * 60 ) {
+                    immersion_release_expedition( id );
+                    rec.route.clear();
+                    rec.phase = 0;
+                    rec.due = now + 30_minutes;
+                    who->goal = npc::no_goal_point;
+                    immersion_due.emplace( rec.due, id );
+                    continue;
+                }
+                who->remove_value( immersion_living_world::return_key );
+                who->remove_value( "imm_offscreen_storage_wait" );
             }
             if( known_stockpile && who->maybe_get_value( immersion_living_world::return_key ) &&
                 rec.position != rec.home && rec.phase != 3 ) {
@@ -3671,6 +3763,10 @@ void overmapbuffer::serialize_immersion_world( JsonOut &json ) const
         json.member( "evacuate_until", r.evacuate_until );
         json.member( "siege_near_until", r.siege_near_until );
         json.member( "evacuation_target", r.evacuation_target );
+        json.member( "storage_sites" );
+        json.start_array();
+        for( const auto &tile : r.storage_sites ) { json.write( tile ); }
+        json.end_array();
         json.end_object();
     }
     json.end_array();
@@ -3874,6 +3970,16 @@ void overmapbuffer::deserialize_immersion_world( const JsonValue &value )
             row.read( "evacuate_until", r.evacuate_until );
             row.read( "siege_near_until", r.siege_near_until );
             row.read( "evacuation_target", r.evacuation_target );
+            if( row.has_member( "storage_sites" ) ) {
+                for( JsonValue tile : row.get_array( "storage_sites" ) ) {
+                    if( r.storage_sites.size() >= 12 ) { break; }
+                    tripoint_abs_ms coordinate;
+                    tile.read( coordinate );
+                    if( r.kind == 1 && project_to<coords::omt>( coordinate ) == pos ) {
+                        r.storage_sites.insert( coordinate );
+                    }
+                }
+            }
             if( pos.z() == 0 && r.kind >= 0 && r.kind <= 2 ) {
                 immersion_settlements.emplace( pos, r );
             }
@@ -4058,6 +4164,10 @@ void overmapbuffer::immersion_census( overmap &om, time_point now )
         candidate.skill[static_cast<std::size_t>( need::tools )] =
             std::max( measured( "mechanics" ), measured( "fabrication" ) );
         candidate.skill[static_cast<std::size_t>( need::materials )] = measured( "fabrication" );
+        for( const need resource : { need::water, need::food, need::medicine, need::tools, need::materials } ) {
+            candidate.priority[static_cast<std::size_t>( resource )] =
+                immersion_life::work_priority( who, resource );
+        }
         s.members.push_back( candidate );
         map &here = get_map();
         const diag_value *stock = who.maybe_get_value( immersion_living_world::stockpile_key );
@@ -4113,6 +4223,12 @@ void overmapbuffer::immersion_census( overmap &om, time_point now )
             count_storage( here.get_bub( stock->tripoint() ) );
         }
         if( who.is_active() && who.pos_abs_omt() == home && member ) {
+            for( const tripoint_abs_ms &absolute : immersion_storage_sites( who ) ) {
+                if( here.inbounds( absolute ) ) {
+                    const auto tile = here.get_bub( absolute );
+                    if( who.sees( here, tile ) ) { count_storage( tile ); }
+                }
+            }
             for( const tripoint_bub_ms &tile : here.points_in_radius( who.pos_bub(), 6 ) ) {
                 if( here.inbounds( tile ) && who.sees( here, tile ) && !here.i_at( tile ).empty() ) {
                     count_storage( tile );

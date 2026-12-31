@@ -134,3 +134,110 @@ The follow-up validation run 52864569540 has compiled the game and is compiling 
   policy cases. Native tests still require compilation and execution.
 - Radio test fixture repaired in development c0fe049 and validation 28912ec;
   both independent builds were running when this work was carried out.
+
+## Current validation and continued local work
+
+- Phase-1 native validation run 52871749874 succeeded.
+- Windows development radio-repair run 52871851558 succeeded; it does not
+  include the roadmap overhaul.
+- Roadmap validation commit 6a741fb3853a3b567fa1c166aced9c56d830ab49
+  includes the population, logistics, facilities and dashboard work.
+  Validation run 52876344392 is compiling the engine. Its native regression
+  results are not yet known.
+- Follow-up local changes record urgent/recovery transitions before native
+  dispatch, exclude other camps and authored special sites from initial housing,
+  and release storage claims immediately when access, insertion or routing
+  fails. The continuous local NPC scenario now covers 24 hours with a six-hour
+  movement checkpoint. These follow-up changes are not yet compiled.
+- Updated standalone replay: 5,000 city cases, 30,410 allocations, 245,986
+  resident decisions, 130,588 assigned jobs. Assertions passed. Standalone
+  outcomes are not native gameplay evidence.
+- Still required: native regression of the new draft, multi-day multi-resident
+  competition/bubble transitions, facility destruction and evacuation, remaining
+  broader native work types and direct management UI playtesting. Development
+  integration remains gated on acceptance, not just compilation.
+
+## Outstanding acceptance checklist — continuing implementation
+
+Legend: draft = code is present but not native-verified; open = additional
+implementation or verification required. Subsystem-wide completion is not
+inferred from a standalone replay.
+
+### Phase 1 — NPC decision reliability
+- [ ] Event-driven scheduling: urgent/recovery wakeups and community refresh
+  coalescing are drafted; evaluate remaining periodic polling and full game cost.
+- [ ] Recovery: bounded interrupted-goal preference and fresh native
+  feasibility checks drafted; test interruptions during actual activities.
+- [ ] Reality-bubble handoff: release regional claims and reschedule both
+  edges with actual NPC position; test persisted expedition handoff.
+- [ ] Legacy decision retirement: compare native combat, mission, follower,
+  hostile and routine behavior; no deletion before measured parity.
+- [ ] Real companion / mission / friendly / hostile test matrix.
+- [ ] 24-hour physiology and multi-day native simulations. A local native
+  scenario is not a complete game-loop simulation.
+
+### Phase 1B — Regional population
+- [ ] Native generated-city allocation test drafted. Verify actual spawning
+  and encounter density across several seeds; current source fixture tests quotas.
+- [ ] Existing-world migration and retry/duplicate prevention native validation.
+- [ ] Crowded/dense stress: policy tested; game-world stress still needed.
+- [ ] Measure large-population native turn time and memory.
+- [ ] Initial group shelters now persist home and shared membership for
+  actual co-spawned residents; no relationship affinity is granted by this.
+
+### Phase 2 — Community logistics
+- [ ] Stable shared storage persisted by absolute tile, capped to twelve sites
+  per independent shelter. Register only actual tagged storage after a native
+  deposit; validate physical access each use. Explicit area/zone editing remains.
+- [ ] Voluntary per-resident resource priorities saved in character variables.
+  Permission: player ally or trusted, unassigned independent survivor, never
+  a hostile/protected NPC. Native orders and survival remain authoritative.
+- [ ] Native shared ingredient retrieval, bounded stack transfers and observed
+  treatment reports drafted. Additional hauling jobs and complete work board
+  coverage remain open.
+- [ ] Transport between facilities: current stock transfers and local recipes
+  are physical; explicit multi-facility hauling requests remain open.
+- [ ] Competition and resource conservation: 100,000 standalone quantity
+  transfer cases passed; native contention, save and bubble transitions unverified.
+
+### Phase 3 — Functional facilities
+- [ ] Shared kitchen: learned recipes may request real missing components
+  from accessible community storage, then use native crafting. Verify native
+  recipe costs, ownership and output allocation.
+- [ ] Library: shared skill and leisure book borrowing, completed-book return.
+  Test multiple borrowers and interrupted reading.
+- [ ] Workshop and medical: existing repair and treatment adapters, physical
+  shared reserves, completed-treatment radio event and adjacent patient guard.
+  Bounded simple repair-tool loans/return are now drafted; medical staging and full treatment tests remain open.
+- [ ] Facility destruction, depletion, rebuilding: physical validity checked
+  at use; no complete native scenarios yet.
+- [ ] Security: use actual observed all-inside roster before shared locking;
+  native unlockability still required. Siege evacuation coordination remains
+  to be verified under threat and bubble transitions.
+- [ ] Native multi-user facility contention and evacuation scenarios.
+
+### Phase 4 — Management UI
+- [ ] Resident priority editor and right-click work popup implemented; native
+  visual and permission testing open.
+- [ ] Relationship and permission management: read-only relationship history,
+  native trust-gated work suggestions. More management tools remain open.
+- [ ] Persistent storage count and observed facilities in dashboard; direct
+  zone/facility editor remains open.
+- [ ] Existing native keyboard actions and shared inventory/crafting accent
+  scope retained. Full keyboard navigation, UI Studio layout and visual QA open.
+- [ ] In-game usability test, including empty states and input conflicts.
+
+### Integration
+- [ ] Multi-day survival, shortages, hostility, siege, evacuation scenarios.
+- [ ] Real Survivor Network reports: completed native medical treatment added
+  to previous cooking, reading, repair, security and shortage observations.
+  Verify delivery and deduplication in the real powered receiver.
+- [ ] Native regressions and performance benchmark for exact final commit.
+- [ ] Fix any failures; merge only after all gates pass.
+- [ ] Development Windows x64 release build and artifact verification.
+
+The follow-up source draft is deliberately separated from the earlier
+validation run 52876344392. At the time of this checkpoint the earlier run
+was still compiling game/companion tools. The new code has not passed native
+compilation or tests. No development ref was changed. Standalone replay
+numbers must not be represented as NPC gameplay outcomes.

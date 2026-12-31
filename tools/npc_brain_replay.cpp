@@ -124,6 +124,24 @@ int main()
             ++evaluations;
         }
     }
+    // An interrupted voluntary goal and high work preference cannot outrank
+    // emergency physiology or bypass retry cooldown.
+    brain::context recovery;
+    recovery.independent = true;
+    recovery.thirst = 120;
+    recovery.resume = goal::repair;
+    recovery.preference.fill( 32 );
+    assert( brain::rank( recovery ).front().task == goal::water );
+    recovery.thirst = 0;
+    recovery.now = 100;
+    for( std::size_t j = 0; j < brain::task_ids.size(); ++j ) {
+        if( brain::task_ids[j] == goal::repair ) { recovery.next_allowed[j] = 200; }
+    }
+    for( const auto &entry : brain::rank( recovery ) ) {
+        if( entry.task == goal::repair ) {
+            assert( entry.reason == brain::rejection::cooling_down );
+        }
+    }
     assert( evaluations == 1440000 );
     assert( successes > 0 && blocked > 0 && urgent > 0 );
     const auto elapsed = std::chrono::duration<double>( std::chrono::steady_clock::now() - start ).count();

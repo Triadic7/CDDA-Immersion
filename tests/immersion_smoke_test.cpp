@@ -4,6 +4,7 @@
 #include <string>
 #include <sstream>
 #include <set>
+#include <map>
 
 #include "avatar.h"
 #include "activity_actor_definitions.h"
@@ -12,6 +13,7 @@
 #include "cata_catch.h"
 #include "coordinates.h"
 #include "map.h"
+#include "line.h"
 #include "memory_fast.h"
 #include "game_inventory.h"
 #include "game.h"
@@ -157,6 +159,57 @@ TEST_CASE( "immersion_competing_shortages_and_forecast", "[immersion][npc][commu
     CHECK_FALSE( c::forecast( 16, 20, 361 ).known );
 }
 
+TEST_CASE( "immersion_shared_storage_save_and_priority", "[immersion][npc][community]" )
+{
+    namespace c = immersion_community;
+    using immersion_life::need;
+    using immersion_life::profession;
+    std::vector<c::member> people = {{ 1, profession::cook }, { 2, profession::general }};
+    people[0].priority[static_cast<std::size_t>( need::water )] = 0;
+    people[1].priority[static_cast<std::size_t>( need::water )] = 3;
+    const auto assigned = c::assign( {}, people );
+    CHECK( assigned[0].job == need::food );
+    CHECK( assigned[1].job == need::water );
+    CHECK( c::transfer_quantity( 20, 20, 2, 4 ) == 4 );
+    CHECK( c::transfer_quantity( 20, 3, 2, 4 ) == 1 );
+    CHECK( c::transfer_quantity( 1, 2, 2, 4 ) == 0 );
+
+    overmapbuffer state;
+    const tripoint_abs_omt home( 1, 2, 0 );
+    const tripoint_abs_ms zone = project_to<coords::ms>( home );
+    std::ostringstream fixture;
+    JsonOut input( fixture );
+    input.start_object();
+    input.member( "version", 2 );
+    for( const char *key : { "actors", "sites", "regions" } ) {
+        input.member( key );
+        input.start_array();
+        input.end_array();
+    }
+    input.member( "settlements" );
+    input.start_array();
+    input.start_object();
+    input.member( "position", home );
+    input.member( "kind", 1 );
+    input.member( "storage_sites", std::vector<tripoint_abs_ms>{ zone, zone,
+                 project_to<coords::ms>( tripoint_abs_omt( 5, 6, 0 ) ) } );
+    input.end_object();
+    input.end_array();
+    input.end_object();
+    state.deserialize_immersion_world( json_loader::from_string( fixture.str() ) );
+    std::ostringstream output;
+    JsonOut json( output );
+    state.serialize_immersion_world( json );
+    const JsonObject restored = json_loader::from_string( output.str() );
+    restored.allow_omitted_members();
+    const auto settlements = restored.get_array( "settlements" );
+    REQUIRE( settlements.size() == 1 );
+    for( JsonObject row : settlements ) {
+        row.allow_omitted_members();
+        CHECK( row.get_array( "storage_sites" ).size() == 1 );
+    }
+}
+
 TEST_CASE( "immersion_expedition_save_exclusive_claims", "[immersion][npc][community]" )
 {
     overmapbuffer state;
@@ -203,6 +256,23 @@ TEST_CASE( "immersion_expedition_save_exclusive_claims", "[immersion][npc][commu
     const JsonObject restored = json_loader::from_string( out.str() );
     CHECK( restored.get_array( "expedition_claims" ).size() == 2 );
     restored.allow_omitted_members();
+    npc actor;
+    actor.setID( character_id( 101 ), true );
+    actor.spawn_at_precise( project_to<coords::ms>( tripoint_abs_omt( 1, 2, 0 ) ) );
+    state.immersion_npc_handoff( actor, true );
+    std::ostringstream after;
+    JsonOut after_json( after );
+    state.serialize_immersion_world( after_json );
+    const JsonObject handed = json_loader::from_string( after.str() );
+    handed.allow_omitted_members();
+    CHECK( handed.get_array( "expedition_claims" ).size() == 1 );
+    for( JsonObject row : handed.get_array( "actors" ) ) {
+        row.allow_omitted_members();
+        if( row.get_int( "id" ) == 101 ) {
+            CHECK( row.get_int( "phase" ) == 0 );
+            CHECK( row.get_array( "route" ).size() == 0 );
+        }
+    }
 }
 
 TEST_CASE( "immersion_feature_gates_and_empty_scheduler", "[immersion][smoke]" )
@@ -241,6 +311,52 @@ TEST_CASE( "immersion_enabled_world_boot_and_scheduler", "[.][immersion_enabled]
     CHECK_FALSE( group.immersion_siege_active( calendar::turn + 2_hours ) );
     CHECK_NOTHROW( overmap_buffer.advance_immersion_world( calendar::turn,
                    get_avatar().pos_abs_omt() ) );
+}
+
+// This exercises generated native overmap cities, not the synthetic quota policy.
+// Preserve the scheduler state so the scenario cannot seed the playtest world.
+TEST_CASE( "immersion_generated_city_population_candidates", "[.][immersion_enabled][population]" )
+{
+    override_option density( "IMM_POPULATION_PRESET", "dense" );
+    const auto player = get_avatar().pos_abs_omt();
+    overmap_buffer.get( project_to<coords::om>( player.xy() ) );
+    const auto cities = overmap_buffer.get_cities_near(
+        project_to<coords::sm>( player ), 2 * OMAPX );
+    std::ostringstream old;
+    JsonOut previous( old );
+    overmap_buffer.serialize_immersion_world( previous );
+    overmap_buffer.deserialize_immersion_world( json_loader::from_string(
+        R"({"version":2,"actors":[],"sites":[],"regions":[],"settlements":[]})" ) );
+    int generated = 0;
+    std::set<tripoint_abs_omt> used;
+    const std::size_t limit = std::min<std::size_t>( cities.size(), 8 );
+    for( std::size_t i = 0; i < limit; ++i ) {
+        const auto center = project_to<coords::omt>( cities[i].abs_sm_pos );
+        const auto allocation = overmap_buffer.immersion_initial_population( center );
+        std::map<tripoint_abs_omt, int> households;
+        for( const auto &home : allocation ) {
+            CHECK( overmap_buffer.immersion_loaded_terrain( home ) );
+            CHECK( square_dist( center.xy(), home.xy() ) >= immersion_population::safe_distance );
+            ++households[home];
+        }
+        for( const auto &entry : households ) {
+            CHECK( used.insert( entry.first ).second );
+            CHECK( entry.second <= 4 );
+        }
+        generated += static_cast<int>( allocation.size() );
+    }
+    std::ostringstream newer;
+    JsonOut saved( newer );
+    overmap_buffer.serialize_immersion_world( saved );
+    overmap_buffer.deserialize_immersion_world( json_loader::from_string( newer.str() ) );
+    if( !cities.empty() ) {
+        const auto center = project_to<coords::omt>( cities.front().abs_sm_pos );
+        for( const auto &home : overmap_buffer.immersion_initial_population( center ) ) {
+            CHECK( used.count( home ) == 0 );
+        }
+    }
+    overmap_buffer.deserialize_immersion_world( json_loader::from_string( old.str() ) );
+    CHECK( generated > 0 );
 }
 
 // Generate two adjacent slices with the exact same special-scoped argument.
@@ -1364,9 +1480,9 @@ TEST_CASE( "immersion_five_resident_native_dispatch", "[immersion][npc][communit
 }
 
 // Exercise native body updates, turn processing and NPC dispatch with a
-// real resident for six hours. This is a local NPC scenario, not the entire
+// real resident for a full in-game day. This is a local NPC scenario, not the entire
 // game loop (weather, player actions and regional combat are not simulated).
-TEST_CASE( "immersion_resident_six_hour_body_and_dispatch", "[immersion][npc][simulation]" )
+TEST_CASE( "immersion_resident_day_body_and_dispatch", "[immersion][npc][simulation]" )
 {
     override_option enabled( "IMM_NPC_AUTONOMY", "true" );
     clear_map();
@@ -1401,7 +1517,7 @@ TEST_CASE( "immersion_resident_six_hour_body_and_dispatch", "[immersion][npc][si
     actor->set_sleepiness( 0 );
     actor->set_value( immersion_autonomy::home_key, actor->pos_abs() );
     std::set<tripoint_abs_ms> visited;
-    for( int second = 0; second < 6 * 60 * 60 && !actor->is_dead_state(); ++second ) {
+    for( int second = 0; second < 24 * 60 * 60 && !actor->is_dead_state(); ++second ) {
         actor->npc_update_body();
         actor->process_turn();
         // Native turn processing grants moves. Bound each actor's inner loop
@@ -1413,6 +1529,9 @@ TEST_CASE( "immersion_resident_six_hour_body_and_dispatch", "[immersion][npc][si
         }
         visited.insert( actor->pos_abs() );
         calendar::turn += 1_seconds;
+        if( second == 6 * 60 * 60 - 1 ) {
+            CHECK( visited.size() > 1 );
+        }
     }
     CHECK_FALSE( actor->is_dead_state() );
     CHECK( visited.size() > 1 );

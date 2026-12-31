@@ -21,6 +21,8 @@ struct member {
     int motivation = 0;
     // By need enum; measured native skill, not assumed profession skill.
     std::array<int, 6> skill{};
+    // 0 disables voluntary work in this category; 1 normal, 2 preferred, 3 high.
+    std::array<int, 6> priority{{ 1, 1, 1, 1, 1, 1 }};
 };
 struct demand {
     need resource = need::none;
@@ -65,6 +67,15 @@ inline int aptitude( const member &resident, need resource )
     return aptitude( resident.role, resource ) +
            ( index < resident.skill.size() ? std::clamp( resident.skill[index], 0, 10 ) : 0 );
 }
+inline int work_priority( const member &resident, need resource )
+{
+    const auto index = static_cast<std::size_t>( resource );
+    return index < resident.priority.size() ? std::clamp( resident.priority[index], 0, 3 ) : 0;
+}
+inline int work_score( const member &resident, need resource )
+{
+    return aptitude( resident, resource ) + ( work_priority( resident, resource ) - 1 ) * 16;
+}
 // A shortage generates finite work slots instead of sending every resident
 // after the same item. These are requests, not fabricated delivered supplies.
 inline std::vector<member> assign( const reserves &r, std::vector<member> residents )
@@ -82,17 +93,19 @@ inline std::vector<member> assign( const reserves &r, std::vector<member> reside
         const auto alternative = [&]( const member &resident ) {
             int best = 0;
             for( const demand &later : shortages ) {
-                if( later.resource != d.resource && later.deficit() > 0 ) {
-                    best = std::max( best, aptitude( resident, later.resource ) );
+                if( later.resource != d.resource && later.deficit() > 0 &&
+                    work_priority( resident, later.resource ) > 0 ) {
+                    best = std::max( best, work_score( resident, later.resource ) );
                 }
             }
             return best;
         };
         auto best = residents.end();
         for( auto it = residents.begin(); it != residents.end(); ++it ) {
-            if( it->available && it->job == need::none && ( best == residents.end() ||
-                aptitude( *it, d.resource ) > aptitude( *best, d.resource ) ||
-                ( aptitude( *it, d.resource ) == aptitude( *best, d.resource ) &&
+            if( it->available && it->job == need::none && work_priority( *it, d.resource ) > 0 &&
+                ( best == residents.end() ||
+                work_score( *it, d.resource ) > work_score( *best, d.resource ) ||
+                ( work_score( *it, d.resource ) == work_score( *best, d.resource ) &&
                   ( alternative( *it ) < alternative( *best ) ||
                     ( alternative( *it ) == alternative( *best ) &&
                       it->motivation > best->motivation ) ) ) ) ) {
@@ -170,6 +183,11 @@ inline reserve_forecast forecast( int current, int previous, int elapsed_minutes
     const long long projected = current + std::min( 0LL,
         static_cast<long long>( change ) * 360 / elapsed_minutes );
     return { true, change, static_cast<int>( std::max( 0LL, projected ) ) };
+}
+// Limit a partial transfer to real surplus and keep a personal reserve.
+inline int transfer_quantity( int stack, int reserve, int keep, int cap )
+{
+    return std::max( 0, std::min( { stack, std::max( 0, reserve - keep ), cap } ) );
 }
 inline bool lease_live( int now, int until, bool valid_owner )
 {

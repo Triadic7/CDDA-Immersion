@@ -7750,6 +7750,16 @@ void firstaid_activity_actor::finish( player_activity &act, Character &who )
         act.values.clear();
         return;
     }
+    // The native actor may outlive a moving patient. A survivor cannot
+    // complete another NPC's treatment remotely or consume bandages offscreen.
+    if( who.is_npc() && patient != &who && patient->is_npc() &&
+        get_option<bool>( "IMM_NPC_AUTONOMY" ) &&
+        ( !patient->as_npc()->is_active() || patient->posz() != who.posz() ||
+          rl_dist( who.pos_abs(), patient->pos_abs() ) > 1 ) ) {
+        act.set_to_null();
+        act.values.clear();
+        return;
+    }
     const bodypart_id healed = bodypart_id( act.str_values[0] );
     int charges_consumed = actor->finish_using( who, *patient,
                            *used_tool, healed );
@@ -7758,6 +7768,16 @@ void firstaid_activity_actor::finish( player_activity &act, Character &who )
         if( npc *medic = who.as_npc(); medic && immersion_humanity::real_active( *medic ) ) {
             immersion_humanity::record( *recipient, *medic,
                                         immersion_humanity::event_kind::treatment, 8, 60 * 60 );
+            if( recipient != medic && recipient->is_active() &&
+                overmap_buffer.immersion_observer( *medic ) ) {
+                immersion_life::record( *medic, immersion_life::event_kind::treated_survivor,
+                                        medic->pos_abs_omt() );
+                if( const diag_value *member = medic->maybe_get_value( immersion_life::community_key );
+                    member && member->is_tripoint() ) {
+                    overmap_buffer.immersion_note_community_change(
+                        project_to<coords::omt>( member->tripoint() ) );
+                }
+            }
         }
     }
     std::list<item>used;

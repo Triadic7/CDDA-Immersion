@@ -53,6 +53,8 @@ struct context {
     goal community_need = goal::none;
     // Native task adapters are authoritative for physical feasibility.
     std::array<int, task_ids.size()> next_allowed{};
+    std::array<int, task_ids.size()> preference{}; // signed voluntary score adjustment
+    goal resume = goal::none;
 };
 struct candidate {
     goal task = goal::none;
@@ -181,6 +183,11 @@ inline candidate evaluate( const context &ctx, std::size_t index )
     if( result.priority == tier::leisure && ( ctx.laid_back || ctx.reader ) &&
         task == goal::leisure ) {
         result.priority = tier::personal;
+    }
+    // Preferences and interrupted-task bias never change priority tiers.
+    if( result.priority != tier::survival ) {
+        result.score += std::clamp( ctx.preference[index], -32, 32 );
+        if( task == ctx.resume ) { result.score += 20; }
     }
     return result;
 }

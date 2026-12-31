@@ -1,5 +1,6 @@
 #include "game.h"
 #include "immersion_population_policy.h"
+#include "immersion_life.h"
 
 #include <algorithm>
 #include <bitset>
@@ -13381,7 +13382,8 @@ void game::perhaps_add_random_npc( bool ignore_spawn_timers_and_rates )
     if( !ignore_spawn_timers_and_rates && !calendar::once_every( 1_hours ) ) {
         return;
     }
-    const auto spawn_survivor = [&]( const tripoint_abs_omt &spawn_point, bool initial ) {
+    const auto spawn_survivor = [&]( const tripoint_abs_omt &spawn_point, bool initial,
+                                  bool household = false ) {
         shared_ptr_fast<npc> tmp = make_shared_fast<npc>();
         tmp->normalize();
         tmp->randomize();
@@ -13406,6 +13408,10 @@ void game::perhaps_add_random_npc( bool ignore_spawn_timers_and_rates )
         tmp->spawn_at_omt( spawn_point );
         if( initial ) {
             tmp->set_value( "imm_initial_city_resident", 1 );
+            tmp->set_value( immersion_autonomy::home_key, project_to<coords::ms>( spawn_point ) );
+            if( household ) {
+                tmp->set_value( immersion_life::community_key, project_to<coords::ms>( spawn_point ) );
+            }
         }
         overmap_buffer.insert_npc( tmp );
         tmp->form_opinion( u );
@@ -13419,7 +13425,7 @@ void game::perhaps_add_random_npc( bool ignore_spawn_timers_and_rates )
     if( !ignore_spawn_timers_and_rates ) {
         const auto initial = overmap_buffer.immersion_initial_population( u.pos_abs_omt() );
         for( const auto &position : initial ) {
-            spawn_survivor( position, true );
+            spawn_survivor( position, true, std::count( initial.begin(), initial.end(), position ) > 1 );
         }
         if( !initial.empty() ) {
             load_npcs();

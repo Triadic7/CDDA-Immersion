@@ -198,6 +198,9 @@ class overmapbuffer
         };
         const community_view *immersion_community_view( const npc &who ) const;
         void immersion_note_community_change( const tripoint_abs_omt &home );
+        void immersion_npc_handoff( npc &who, bool entering );
+        std::vector<tripoint_abs_ms> immersion_storage_sites( const npc &who ) const;
+        bool immersion_register_storage( const npc &who, const tripoint_abs_ms &tile );
         bool immersion_controls_npc( const npc &who ) const;
         // Active-home lookup never generates or loads an overmap.
         std::optional<tripoint_abs_omt> immersion_local_home( npc &who );
@@ -699,6 +702,8 @@ class overmapbuffer
             immersion_life::need communal_need = immersion_life::need::none;
             // Rebuilt from direct observations; never claim stale offscreen supplies.
             std::optional<community_view> community;
+            // Stable absolute map coordinates; only observed real storage, never inventory copies.
+            std::set<tripoint_abs_ms> storage_sites;
             int desired = 0;
             int dispatched = 0; // actual members sent, not current living count
             int sieges = 0;

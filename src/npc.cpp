@@ -3312,6 +3312,7 @@ void npc::immersion_cancel_autonomy()
 
 void npc::on_unload()
 {
+    overmap_buffer.immersion_npc_handoff( *this, false );
     // Native on_load grants activity moves for elapsed time. Autonomous study
     // is deliberately local-only, so do not let it gain offscreen knowledge.
     immersion_cancel_study();
@@ -3334,9 +3335,13 @@ void npc::npc_update_body()
 
 void npc::on_load( map *here )
 {
+    if( here == &get_map() ) { overmap_buffer.immersion_npc_handoff( *this, true ); }
     // Also handles a save made mid-chapter; restart normally when next eligible.
     immersion_cancel_study();
     immersion_cancel_autonomy();
+    if( get_option<bool>( "IMM_NPC_AUTONOMY" ) ) {
+        set_value( immersion_autonomy::next_key, immersion_autonomy::now() );
+    }
     immersion_stop_music();
     remove_value( "imm_stock_claim" );
     remove_value( "imm_stock_claim_until" );
