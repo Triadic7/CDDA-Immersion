@@ -3068,6 +3068,78 @@ immersion_life::need overmapbuffer::immersion_community_need( const npc &who ) c
     return site->second.communal_need;
 }
 
+bool overmapbuffer::immersion_valid_escape( const tripoint_abs_omt &pos ) const
+{
+    const auto om = overmaps.find( project_to<coords::om>( pos.xy() ) );
+    const auto site = immersion_settlements.find( pos );
+    if( pos.z() != 0 || om == overmaps.end() || om->second->find_camp( pos.xy() ) ||
+        ( site != immersion_settlements.end() && ( site->second.kind != 1 ||
+          site->second.evacuate_until > calendar::turn ||
+          site->second.siege_near_until > calendar::turn ) ) ) { return false; }
+    const auto local = project_remain<coords::om>( pos.xy() ).remainder;
+    return immersion_walkable( om->second->ter( { local, 0 } ) );
+}
+
+std::optional<tripoint_abs_omt> overmapbuffer::immersion_choose_escape(
+    const tripoint_abs_omt &origin, const tripoint_abs_omt &threat,
+    const tripoint_abs_omt &player ) const
+{
+    const auto region = project_to<coords::om>( origin.xy() );
+    if( origin.z() != 0 || !overmaps.count( region ) ) { return std::nullopt; }
+    std::set<tripoint_abs_omt> visited{ origin };
+    std::deque<tripoint_abs_omt> frontier{ origin };
+    std::optional<tripoint_abs_omt> best;
+    int best_score = -1;
+    const int starting_distance = rl_dist( origin.xy(), threat.xy() );
+    const bool active_area = immersion_near_player( origin, player );
+    // Search the already-loaded overmap only. Cardinal steps, radius six,
+    // same region, no unknowable interiors or extra map generation.
+    while( !frontier.empty() ) {
+        const auto current = frontier.front();
+        frontier.pop_front();
+        if( current != origin ) {
+            const int score = immersion_community::evacuation_score(
+                rl_dist( origin.xy(), current.xy() ), rl_dist( threat.xy(), current.xy() ),
+                starting_distance, immersion_safe_shelter( current ) );
+            if( score > best_score ) { best = current; best_score = score; }
+        }
+        for( const auto &delta : { point_rel_omt( 1, 0 ), point_rel_omt( 0, 1 ),
+                                  point_rel_omt( -1, 0 ), point_rel_omt( 0, -1 ) } ) {
+            const auto next = current + delta;
+            if( visited.size() >= 169 || visited.count( next ) ||
+                project_to<coords::om>( next.xy() ) != region ||
+                rl_dist( origin.xy(), next.xy() ) > 6 ||
+                rl_dist( threat.xy(), next.xy() ) < starting_distance ||
+                ( !active_area && immersion_near_player( next, player ) ) ||
+                !immersion_valid_escape( next ) ) { continue; }
+            visited.insert( next );
+            frontier.push_back( next );
+        }
+    }
+    return best;
+}
+
+bool overmapbuffer::immersion_shelter_alert( const tripoint_abs_omt &home ) const
+{
+    const auto site = immersion_settlements.find( home );
+    return immersion_siege_enabled() && site != immersion_settlements.end() &&
+           site->second.kind == 1 && site->second.siege_near_until > calendar::turn;
+}
+
+bool overmapbuffer::immersion_evacuation_pending( const npc &who ) const
+{
+    if( !get_option<bool>( "IMM_DYNAMIC_SETTLEMENTS" ) ) { return false; }
+    if( const auto *pending = who.maybe_get_value( "imm_evac_destination" );
+        pending && pending->is_tripoint() ) { return true; }
+    auto home = who.pos_abs_omt();
+    const auto *saved = who.maybe_get_value( immersion_autonomy::home_key );
+    if( !saved ) { saved = who.maybe_get_value( immersion_life::community_key ); }
+    if( saved && saved->is_tripoint() ) { home = project_to<coords::omt>( saved->tripoint() ); }
+    const auto site = immersion_settlements.find( home );
+    return site != immersion_settlements.end() && site->second.kind == 1 &&
+           site->second.evacuate_until > calendar::turn;
+}
+
 std::optional<tripoint_abs_omt> overmapbuffer::immersion_evacuation( const npc &who ) const
 {
     if( !get_option<bool>( "IMM_DYNAMIC_SETTLEMENTS" ) ) {
@@ -3075,19 +3147,23 @@ std::optional<tripoint_abs_omt> overmapbuffer::immersion_evacuation( const npc &
     }
     if( const diag_value *pending = who.maybe_get_value( "imm_evac_destination" ) ) {
         if( pending->is_tripoint() ) {
-            return project_to<coords::omt>( pending->tripoint() );
+            const auto target = project_to<coords::omt>( pending->tripoint() );
+            if( immersion_valid_escape( target ) ) { return target; }
+            // Never send a survivor into a newly threatened/invalid destination.
+            return immersion_choose_escape( who.pos_abs_omt(), target,
+                                            get_avatar().pos_abs_omt() );
         }
     }
     auto home = who.pos_abs_omt();
-    if( const diag_value *saved = who.maybe_get_value( immersion_autonomy::home_key ) ) {
-        if( saved->is_tripoint() ) {
-            home = project_to<coords::omt>( saved->tripoint() );
-        }
-    }
+    const auto *saved = who.maybe_get_value( immersion_autonomy::home_key );
+    if( !saved ) { saved = who.maybe_get_value( immersion_life::community_key ); }
+    if( saved && saved->is_tripoint() ) { home = project_to<coords::omt>( saved->tripoint() ); }
     const auto site = immersion_settlements.find( home );
     if( site != immersion_settlements.end() && site->second.kind == 1 &&
         site->second.evacuate_until > calendar::turn ) {
-        return site->second.evacuation_target;
+        const auto target = site->second.evacuation_target;
+        if( target != home && immersion_valid_escape( target ) ) { return target; }
+        return immersion_choose_escape( who.pos_abs_omt(), home, get_avatar().pos_abs_omt() );
     }
     return std::nullopt;
 }
@@ -3473,15 +3549,48 @@ void overmapbuffer::advance_immersion_world( time_point now, const tripoint_abs_
             who->mission = NPC_MISSION_TRAVELLING;
             who->omt_path.clear();
             const auto shelter_threat = immersion_settlements.find( rec.home );
-            if( rec.route.empty() ) {
-                if( const auto target = immersion_evacuation( *who ); target && *target != rec.position &&
-                    who->maybe_get_value( "imm_evac_destination" ) ) {
-                    auto route = immersion_find_route( rec.position, player, *target );
-                    if( !route.empty() && route.front() == *target ) {
-                        immersion_release_expedition( id );
-                        rec.home = *target;
-                        rec.route = std::move( route );
-                        rec.phase = 3;
+            if( const auto *pending = who->maybe_get_value( "imm_evac_destination" );
+                pending && pending->is_tripoint() ) {
+                const auto target = immersion_evacuation( *who );
+                if( !target || ( !rec.route.empty() && rec.route.front() != *target ) ) {
+                    immersion_release_expedition( id );
+                    rec.route.clear();
+                }
+                if( !target ) {
+                    // A blocked escape is retried at the bounded regional cadence.
+                    who->goal = npc::no_goal_point;
+                    rec.due = now + 30_minutes;
+                    immersion_due.emplace( rec.due, id );
+                    continue;
+                }
+                if( rec.route.empty() ) {
+                    if( *target == rec.position ) {
+                        if( immersion_safe_shelter( rec.position ) &&
+                            !who->maybe_get_value( "imm_evac_departure" ) ) {
+                            rec.home = rec.position;
+                            who->set_value( immersion_autonomy::home_key, who->pos_abs() );
+                            if( immersion_sites.size() < immersion_site_cap ) {
+                                immersion_sites.emplace( rec.position, immersion_site{ id, now, true } );
+                            }
+                            immersion_life::record( *who, immersion_life::event_kind::resettled, rec.position );
+                        }
+                        who->remove_value( "imm_evac_departure" );
+                        who->remove_value( "imm_evac_destination" );
+                        who->remove_value( "imm_relocation_requested" );
+                        who->remove_value( "imm_evac_started" );
+                        rec.phase = 0;
+                    } else {
+                        auto route = immersion_find_route( rec.position, player, *target );
+                        if( !route.empty() && route.front() == *target ) {
+                            immersion_release_expedition( id );
+                            if( !who->maybe_get_value( "imm_evac_departure" ) ) {
+                                rec.home = *target; // already left the former shelter
+                            }
+                            who->set_value( "imm_evac_destination", project_to<coords::ms>( *target ) );
+                            rec.route = std::move( route );
+                            rec.phase = 3;
+                        }
+                        who->goal = rec.route.empty() ? npc::no_goal_point : rec.route.front();
                         rec.due = now + 30_minutes;
                         immersion_due.emplace( rec.due, id );
                         continue;
@@ -3497,10 +3606,15 @@ void overmapbuffer::advance_immersion_world( time_point now, const tripoint_abs_
                 shelter_threat != immersion_settlements.end() && shelter_threat->second.kind == 1 &&
                 shelter_threat->second.evacuate_until > now &&
                 !who->maybe_get_value( "imm_evac_departure" ) ) {
-                auto escape = immersion_find_route( rec.position, player, shelter_threat->second.evacuation_target );
-                if( !escape.empty() && escape.front() == shelter_threat->second.evacuation_target ) {
+                const auto target = immersion_evacuation( *who );
+                auto escape = target ? immersion_find_route( rec.position, player, *target ) :
+                              std::vector<tripoint_abs_omt>{};
+                if( target && !escape.empty() && escape.front() == *target ) {
                     immersion_release_expedition( id );
                     who->set_value( "imm_evac_departure", project_to<coords::ms>( rec.home ) );
+                    who->set_value( "imm_evac_destination",
+                                    project_to<coords::ms>( *target ) );
+                    who->set_value( "imm_evac_started", to_turn<int>( now ) );
                     survivor_radio_meetings.erase( id );
                     rec.route = std::move( escape );
                     rec.phase = 3;
@@ -3651,10 +3765,9 @@ void overmapbuffer::advance_immersion_world( time_point now, const tripoint_abs_
                     !immersion_walkable( om_it->second->ter( { local, 0 } ) ) ) {
                     immersion_release_expedition( id );
                     rec.route.clear();
-                    who->remove_value( "imm_evac_departure" );
-                    who->remove_value( "imm_evac_destination" );
-                    who->remove_value( "imm_relocation_requested" );
-                    who->remove_value( "imm_evac_started" );
+                    // Keep a real evacuation/relocation intent when a route
+                    // reaches the bubble or becomes invalid. The next owner
+                    // revalidates it from the actual NPC position.
                     rec.phase = 0;
                     rec.due = now + 2_hours;
                 } else {
@@ -3667,11 +3780,8 @@ void overmapbuffer::advance_immersion_world( time_point now, const tripoint_abs_
                         immersion_release_expedition( id );
                         rec.route.clear();
                         rec.phase = 0;
-                        who->remove_value( "imm_evac_departure" );
-                        who->remove_value( "imm_evac_destination" );
-                        who->remove_value( "imm_relocation_requested" );
-                        who->remove_value( "imm_evac_started" );
-                        rec.due = now + 2_hours;
+                        // Preserve evacuation intent across failed position changes.
+                        rec.due = now + 30_minutes;
                         immersion_due.emplace( rec.due, id );
                         continue;
                     }
@@ -3684,6 +3794,7 @@ void overmapbuffer::advance_immersion_world( time_point now, const tripoint_abs_
                             who->remove_value( immersion_living_world::return_key );
                             who->remove_value( immersion_life::return_key );
                             who->remove_value( immersion_life::community_key );
+                            immersion_note_community_change( former );
                             who->set_value( "imm_evac_destination", project_to<coords::ms>( rec.home ) );
                             const bool shortage = who->maybe_get_value( "imm_relocation_requested" ) != nullptr;
                             immersion_life::record( *who, shortage ? immersion_life::event_kind::left_shortage :
@@ -4520,9 +4631,19 @@ void overmapbuffer::immersion_census( overmap &om, time_point now )
                         }
                     }
                     const auto change = immersion_doors::change_for( here.ter( door ).id() );
-                    if( change && !change->locking && here.get_map_damage( door ) == 0 &&
-                        counted_doors.insert( here.get_abs( door ) ).second ) {
-                        s.defenses = std::min( 100, s.defenses + 5 );
+                    bool exterior = false;
+                    if( change ) {
+                        for( const auto &stand : closest_points_first( door, 1 ) ) {
+                            if( immersion_doors::correct_side( here, stand, door ) ) {
+                                exterior = true;
+                                break;
+                            }
+                        }
+                    }
+                    if( change && exterior && counted_doors.insert( here.get_abs( door ) ).second ) {
+                        s.defenses = std::min( 100, s.defenses +
+                            immersion_community::entrance_defense( true, !change->locking,
+                                here.get_map_damage( door ) ) );
                     }
                 }
             }
@@ -4541,7 +4662,9 @@ void overmapbuffer::immersion_census( overmap &om, time_point now )
         if( !who || !immersion_independent( *who, true ) ) {
             continue;
         }
-        if( r.trips == 0 && r.phase == 3 && r.home != r.position ) {
+        if( r.home != r.position && ( ( r.trips == 0 && r.phase == 3 ) ||
+            ( who->maybe_get_value( "imm_evac_destination" ) &&
+              !who->maybe_get_value( "imm_evac_departure" ) ) ) ) {
             continue; // travelling to a new home, not there yet
         }
         if( observed.count( r.home ) && observed.at( r.home ).kind != 1 ) {
@@ -4987,12 +5110,21 @@ void overmapbuffer::advance_immersion_regions( time_point now, const tripoint_ab
                 group.immersion_member_count() >= static_cast<size_t>(
                     std::max( 3, shelter->second.residents * 2 + shelter->second.defenses ) ) ) {
                 immersion_settlement &r = shelter->second;
-                const point_rel_sm away = group.target - group.abs_pos.xy();
-                const point_rel_omt escape = std::abs( away.x() ) >= std::abs( away.y() ) ?
-                                             point_rel_omt( away.x() >= 0 ? 4 : -4, 0 ) :
-                                             point_rel_omt( 0, away.y() >= 0 ? 4 : -4 );
-                r.evacuate_until = now + 3_days;
-                r.evacuation_target = center + escape;
+                const bool valid = r.evacuate_until > now && r.evacuation_target != center &&
+                    immersion_valid_escape( r.evacuation_target );
+                if( !valid ) {
+                    const auto escape = immersion_choose_escape( center,
+                        project_to<coords::omt>( group.abs_pos ), player );
+                    if( escape ) {
+                        r.evacuation_target = *escape;
+                        r.evacuate_until = now + 3_days;
+                        immersion_note_community_change( center );
+                    } else {
+                        // There is a real threat, but no proven escape route.
+                        // Never manufacture a destination across water/map edges.
+                        r.evacuate_until = calendar::turn_zero;
+                    }
+                }
                 r.pressure = 100;
             }
         }

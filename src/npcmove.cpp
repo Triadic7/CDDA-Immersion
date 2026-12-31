@@ -1560,6 +1560,17 @@ void npc::move()
                     project_to<coords::omt>( membership->tripoint() ) );
             }
         };
+        const auto *home = maybe_get_value( aut::home_key );
+        if( !home ) { home = maybe_get_value( immersion_life::community_key ); }
+        const bool alert = overmap_buffer.immersion_shelter_alert(
+            home && home->is_tripoint() ? project_to<coords::omt>( home->tripoint() ) : pos_abs_omt() );
+        if( alert && !maybe_get_value( "imm_brain_shelter_alert" ) ) {
+            set_value( "imm_brain_shelter_alert", 1 );
+            set_value( aut::next_key, now );
+            remove_value( aut::task_key( aut::goal::security ) );
+        } else if( !alert ) {
+            remove_value( "imm_brain_shelter_alert" );
+        }
         // Observe need transitions even when native combat, eating, or sleep
         // has already decided this turn; a planner-only wakeup misses them.
         const int mask = brain::need_mask( get_hunger(), get_thirst() );
@@ -1614,6 +1625,7 @@ void npc::move()
             immersion_autonomy::finish( *this, immersion_npc_brain::outcome::unconfirmed );
         } else if( !get_option<bool>( "IMM_NPC_AUTONOMY" ) ||
                    action != npc_undecided || !immersion_safe() || in_sleep_state() ||
+                   overmap_buffer.immersion_evacuation_pending( *this ) ||
                    mission != NPC_MISSION_ACTIVITY || attitude != NPCATT_ACTIVITY ||
                    ( ( get_thirst() >= 80 || get_hunger() >= 100 ) &&
                      !immersion_autonomy::survival_task( immersion_autonomy::current( *this ) ) ) ||
@@ -4136,9 +4148,12 @@ bool npc::immersion_evacuate()
         ( is_enemy() && sees( get_map(), get_player_character() ) ) ) {
         return false;
     }
+    const int now = immersion_autonomy::now();
+    if( !immersion_autonomy::due( now, immersion_autonomy::number( *this, "imm_evac_retry" ) ) ) {
+        return false;
+    }
     auto destination = overmap_buffer.immersion_evacuation( *this );
     map &here = get_map();
-    const int now = immersion_autonomy::now();
     if( !destination && immersion_autonomy::due( now,
             immersion_autonomy::number( *this, "imm_relocation_check" ) ) &&
         immersion_autonomy::due( now, immersion_autonomy::number( *this, "imm_evac_retry" ) ) ) {
@@ -4181,7 +4196,12 @@ bool npc::immersion_evacuate()
             }
         }
     }
-    if( !destination ) { return false; }
+    if( !destination ) {
+        if( overmap_buffer.immersion_evacuation_pending( *this ) ) {
+            set_value( "imm_evac_retry", now + 120 );
+        }
+        return false;
+    }
 
     if( !immersion_autonomy::due( immersion_autonomy::now(), immersion_autonomy::number( *this, "imm_evac_retry" ) ) ) { return false; }
     const auto current = pos_abs_omt();
@@ -4197,6 +4217,13 @@ bool npc::immersion_evacuate()
         set_value( "imm_evac_destination", project_to<coords::ms>( *destination ) );
         set_value( "imm_evac_departure", pos_abs() );
         set_value( "imm_evac_started", now );
+    } else {
+        set_value( "imm_evac_destination", project_to<coords::ms>( *destination ) );
+    }
+    immersion_life::clear_rebuild_supply( *this );
+    if( immersion_autonomy::current( *this ) != immersion_autonomy::goal::none ) {
+        path.clear();
+        immersion_autonomy::finish( *this, false );
     }
     if( const diag_value *old = maybe_get_value( "imm_evac_departure" ) ) {
         if( old->is_tripoint() && project_to<coords::omt>( old->tripoint() ) != current ) {
@@ -4211,6 +4238,7 @@ bool npc::immersion_evacuate()
             remove_value( immersion_living_world::return_key );
             remove_value( immersion_life::return_key );
             remove_value( immersion_life::community_key );
+            overmap_buffer.immersion_note_community_change( former );
         }
     }
     if( current == *destination ) {
@@ -4254,9 +4282,55 @@ bool npc::immersion_evacuate()
         if( ++tried > 6 ) { break; }
         if( update_path( choice.second, true, true ) && !path.empty() && path.size() <= 16 &&
             std::all_of( path.begin(), path.end(), [&]( const tripoint_bub_ms &p ) {
-                return here.inbounds( p ) && !sees_dangerous_field( p ) &&
-                       !here.can_see_trap_at( p, *this ) && ( here.passable( p ) || can_open_door( p, !here.is_outside( pos_bub() ) ) );
+                return here.inbounds( p ) && p.z() == posz() && here.has_floor( p ) &&
+                       !here.veh_at( p ) && !sees_dangerous_field( p ) &&
+                       !here.can_see_trap_at( p, *this ) &&
+                       !here.has_flag( ter_furn_flag::TFLAG_SWIMMABLE, p ) &&
+                       !here.has_flag( ter_furn_flag::TFLAG_SHARP, p ) &&
+                       !here.has_flag( ter_furn_flag::TFLAG_ROUGH, p ) &&
+                       !get_creature_tracker().creature_at( p ) &&
+                       ( here.passable( p ) || can_open_door( p, !here.is_outside( pos_bub() ) ) );
             } ) ) {
+            move_to( path.front(), true );
+            return true;
+        }
+    }
+    path.clear();
+    // A locked mechanical exit must never trap a resident during evacuation.
+    // Native pathfinding may not provide a route until the lock is undone.
+    for( const auto &door : closest_points_first( pos_bub(), 1 ) ) {
+        if( !here.inbounds( door ) || get_creature_tracker().creature_at( door ) ) { continue; }
+        const auto change = immersion_doors::available_change( here, pos_bub(), door );
+        if( change && !change->locking && doors::can_unlock_door( here, *this, door ) ) {
+            const int before = get_moves();
+            const auto old = here.ter( door ).id();
+            doors::unlock_door( here, *this, door );
+            if( here.ter( door ).id() != old ) {
+                if( get_moves() >= before ) { mod_moves( -get_speed() ); }
+                overmap_buffer.immersion_note_community_change( current );
+                return true;
+            }
+        }
+    }
+    for( const auto &door : closest_points_first( pos_bub(), 6 ) ) {
+        if( !here.inbounds( door ) || !sees( here, door ) ) { continue; }
+        const auto change = immersion_doors::change_for( here.ter( door ).id() );
+        if( !change || change->locking ) { continue; }
+        for( const auto &stand : closest_points_first( door, 1 ) ) {
+            if( stand == pos_bub() || !here.inbounds( stand ) || !here.passable( stand ) ||
+                !here.has_floor( stand ) || !sees( here, stand ) ||
+                !immersion_doors::correct_side( here, stand, door ) ||
+                !update_path( stand, true, true ) || path.empty() || path.size() > 12 ||
+                !std::all_of( path.begin(), path.end(), [&]( const tripoint_bub_ms &p ) {
+                    return here.inbounds( p ) && p.z() == posz() && here.has_floor( p ) &&
+                           !here.veh_at( p ) && !sees_dangerous_field( p ) &&
+                           !here.can_see_trap_at( p, *this ) &&
+                           !here.has_flag( ter_furn_flag::TFLAG_SWIMMABLE, p ) &&
+                           !here.has_flag( ter_furn_flag::TFLAG_SHARP, p ) &&
+                           !here.has_flag( ter_furn_flag::TFLAG_ROUGH, p ) &&
+                           !get_creature_tracker().creature_at( p ) &&
+                           ( here.passable( p ) || can_open_door( p, !here.is_outside( pos_bub() ) ) );
+                } ) ) { continue; }
             move_to( path.front(), true );
             return true;
         }
@@ -4283,6 +4357,7 @@ bool npc::immersion_autonomy_step()
     };
     const bool enabled = get_option<bool>( "IMM_NPC_AUTONOMY" );
     const int now = aut::now();
+    if( enabled && overmap_buffer.immersion_evacuation_pending( *this ) ) { return false; }
     if( enabled && aut::current( *this ) == goal::none &&
         !aut::due( now, aut::number( *this, aut::next_key ) ) &&
         !maybe_get_value( "imm_brain_wait_safe" ) &&
@@ -4550,6 +4625,7 @@ bool npc::immersion_autonomy_step()
     decision.hunger = get_hunger();
     decision.thirst = get_thirst();
     decision.independent = independent;
+    decision.shelter_alert = at_home && independent && overmap_buffer.immersion_shelter_alert( *home );
     const auto rebuild_sites = at_home && independent ?
         overmap_buffer.immersion_rebuild_candidates( *this ) :
         decltype( overmap_buffer.immersion_rebuild_candidates( *this ) ){};
@@ -5070,71 +5146,111 @@ bool npc::immersion_autonomy_step()
             }
         } else if( task == goal::security && at_home &&
                    get_player_character().pos_abs_omt() != *home &&
-                   rl_dist( get_player_character().pos_bub(), pos_bub() ) > 12 ) {
-            bool alone = true;
-            for( npc &other : g->all_npcs() ) {
-                if( &other != this && other.is_active() &&
+                   rl_dist( get_player_character().pos_bub(), pos_bub() ) > 12 &&
+                   !overmap_buffer.immersion_evacuation_pending( *this ) ) {
+            bool everyone_inside = true;
+            for( const npc &other : g->all_npcs() ) {
+                if( &other != this && other.is_active() && !other.is_dead_state() &&
                     ( other.pos_abs_omt() == *home || rl_dist( other.pos_bub(), pos_bub() ) <= 12 ) &&
                     ( here.is_outside( other.pos_bub() ) || other.pos_abs_omt() != *home ) ) {
-                    alone = false;
+                    everyone_inside = false;
                     break;
                 }
             }
-            if( alone ) {
-                for( const tripoint_bub_ms &door : closest_points_first( pos_bub(), 1 ) ) {
-                    if( !here.inbounds( door ) || !g->is_empty( door ) ||
-                        !immersion_doors::correct_side( here, pos_bub(), door ) ) {
-                        continue;
+            bool complete_roster = !maybe_get_value( immersion_life::community_key );
+            if( const auto *view = overmap_buffer.immersion_community_view( *this );
+                view && calendar::turn - view->observed <= 5_minutes ) {
+                int inside = 0;
+                for( const npc &other : g->all_npcs() ) {
+                    if( !other.is_active() || other.is_dead_state() || other.is_enemy() ||
+                        other.pos_abs_omt() != *home || here.is_outside( other.pos_bub() ) ) { continue; }
+                    if( std::any_of( view->jobs.begin(), view->jobs.end(),
+                        [&]( const immersion_community::member &member ) {
+                            return member.id == other.getID().get_value();
+                        } ) ) { ++inside; }
+                }
+                complete_roster = !view->jobs.empty() && inside == view->residents;
+            }
+            const auto door_action = [&]( const tripoint_bub_ms &door, const tripoint_bub_ms &stand ) {
+                if( !here.inbounds( door ) || !sees( here, door ) ||
+                    project_to<coords::omt>( here.get_abs( door ) ) != *home ||
+                    !facility_available( door ) || !here.i_at( door ).empty() ||
+                    get_creature_tracker().creature_at( door ) ||
+                    here.can_see_trap_at( door, *this ) || sees_dangerous_field( door ) ||
+                    here.get_map_damage( door ) != 0 ||
+                    !immersion_doors::correct_side( here, stand, door ) ) { return 0; }
+                const auto closed = immersion_doors::change_for( here.ter( door ).obj().close );
+                if( closed && closed->locking ) {
+                    // Closing an unlocked door still permits normal entry.
+                    // Do not close it in the face of an approaching survivor.
+                    for( const npc &other : g->all_npcs() ) {
+                        if( &other != this && other.is_active() && !other.is_dead_state() &&
+                            here.is_outside( other.pos_bub() ) &&
+                            rl_dist( door, other.pos_bub() ) <= 2 ) { return 0; }
                     }
+                    return 1;
+                }
+                const auto change = immersion_doors::available_change( here, stand, door );
+                return immersion_community::security_lock_allowed( false,
+                    change && change->locking, false, false, complete_roster, everyone_inside ) ? 2 : 0;
+            };
+            for( const auto &door : closest_points_first( pos_bub(), 1 ) ) {
+                const int operation = door_action( door, pos_bub() );
+                if( operation == 1 ) {
                     const ter_str_id closing = here.ter( door ).obj().close;
-                    const auto close_lock = immersion_doors::change_for( closing );
-                    if( close_lock && close_lock->locking && here.i_at( door ).empty() ) {
-                        doors::close_door( here, *this, door );
-                        if( here.ter( door ).id() == closing ) {
-                            aut::begin( *this, task, 60 );
-                            aut::finish( *this, true );
-                            started = true;
-                            break; // One action; a later security pass may lock it.
-                        }
-                    }
-                    const auto change = immersion_doors::available_change( here, pos_bub(), door );
-                    if( !change || !change->locking ) {
-                        continue;
-                    }
-                    bool can_secure = !maybe_get_value( immersion_life::community_key );
-                    if( const auto *community_view = overmap_buffer.immersion_community_view( *this );
-                        community_view && calendar::turn - community_view->observed <= 5_minutes ) {
-                        int inside = 0;
-                        for( const npc &other : g->all_npcs() ) {
-                            if( !other.is_active() || other.is_dead_state() || other.is_enemy() ||
-                                other.pos_abs_omt() != *home || here.is_outside( other.pos_bub() ) ) {
-                                continue;
-                            }
-                            if( std::any_of( community_view->jobs.begin(), community_view->jobs.end(),
-                                [&]( const immersion_community::member &member ) {
-                                    return member.id == other.getID().get_value();
-                                } ) ) {
-                                ++inside;
-                            }
-                        }
-                        can_secure = inside == community_view->residents &&
-                                     !community_view->jobs.empty();
-                    }
-                    if( can_secure && immersion_doors::toggle( here, pos_bub(), door ) ) {
-                        // Never create a lock this NPC cannot natively unlock.
-                        if( !doors::can_unlock_door( here, *this, door ) ) {
-                            immersion_doors::toggle( here, pos_bub(), door );
-                            continue;
-                        }
-                        mod_moves( -get_speed() );
-                        sounds::sound( door, 3, sounds::sound_t::activity, _( "click" ) );
-                        immersion_life::record( *this, immersion_life::event_kind::secured, pos_abs_omt() );
+                    doors::close_door( here, *this, door );
+                    if( here.ter( door ).id() == closing ) {
                         aut::begin( *this, task, 60 );
                         aut::finish( *this, true );
+                        overmap_buffer.immersion_note_community_change( *home );
+                        // Check the now-closed entrance again soon rather than
+                        // waiting out a normal successful chore cooldown.
+                        set_value( aut::task_key( task ), now + 10 );
+                        set_value( aut::next_key, now + 10 );
                         started = true;
                         break;
                     }
+                } else if( operation == 2 && immersion_doors::toggle( here, pos_bub(), door ) ) {
+                    if( !doors::can_unlock_door( here, *this, door ) ) {
+                        immersion_doors::toggle( here, pos_bub(), door );
+                        continue;
+                    }
+                    mod_moves( -get_speed() );
+                    sounds::sound( door, 3, sounds::sound_t::activity, _( "click" ) );
+                    immersion_life::record( *this, immersion_life::event_kind::secured, pos_abs_omt() );
+                    aut::begin( *this, task, 60 );
+                    aut::finish( *this, true );
+                    overmap_buffer.immersion_note_community_change( *home );
+                    started = true;
+                    break;
                 }
+            }
+            if( !started ) {
+                // Seek an actual visible exterior entrance from its correct
+                // inside stand. A physical lease prevents duplicate inspections.
+                for( const auto &door : closest_points_first( pos_bub(), 6 ) ) {
+                    if( !here.inbounds( door ) || !sees( here, door ) ) { continue; }
+                    const auto change = immersion_doors::change_for( here.ter( door ).id() );
+                    const auto closing = immersion_doors::change_for( here.ter( door ).obj().close );
+                    if( !( change && change->locking ) && !( closing && closing->locking ) ) { continue; }
+                    for( const auto &stand : closest_points_first( door, 1 ) ) {
+                        if( stand == pos_bub() || !safe_tile( stand ) ||
+                            !facility_available( stand ) || !door_action( door, stand ) ||
+                            project_to<coords::omt>( here.get_abs( stand ) ) != *home ||
+                            !update_path( stand, true, true ) || path.empty() || path.size() > 12 ||
+                            !std::all_of( path.begin(), path.end(), safe_step ) ) { continue; }
+                        aut::begin( *this, goal::explore, aut::travel_seconds );
+                        claim_facility( stand, aut::travel_seconds );
+                        set_value( "imm_facility_resource", here.get_abs( door ) );
+                        set_value( "imm_auto_facility", static_cast<int>( task ) );
+                        set_value( aut::anchor_key, pos_abs() );
+                        set_value( aut::target_key, here.get_abs( stand ) );
+                        move_to( path.front(), true );
+                        selected();
+                        return true;
+                    }
+                }
+                path.clear();
             }
         } else if( task == goal::music && !companion && !maybe_get_value( aut::music_key ) ) {
             for( item_location device : all_items_loc() ) {
@@ -5412,6 +5528,7 @@ bool npc::immersion_local_routine( bool deliberate_storage )
     if( !due && !was_returning && !retrieving && !extra_study ) { return false; }
 
     if( !overmap_buffer.immersion_local_routines_allowed( *this ) || !immersion_safe() ||
+        ( get_option<bool>( "IMM_NPC_AUTONOMY" ) && overmap_buffer.immersion_evacuation_pending( *this ) ) ||
         ( is_enemy() && sees( get_map(), get_player_character() ) ) ||
         !immersion_autonomy::due( immersion_autonomy::now(),
             immersion_autonomy::number( *this, living::stock_retry_key ) ) ||

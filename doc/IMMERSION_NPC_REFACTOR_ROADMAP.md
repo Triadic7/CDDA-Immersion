@@ -379,3 +379,35 @@ numbers must not be represented as NPC gameplay outcomes.
   independently, preserve the original saved scheduler state, and collect wall
   time. The test exercises the real generated overmap allocation function,
   not the full spawn/turn loop or a native memory benchmark.
+
+### Follow-up: physical security and evacuation handoff
+
+- Closed mechanical thresholds are impassable by design, not occupied. NPC
+  security uses actual creature occupancy, native close/unlock actions and the
+  existing correct-side lock helper. Residents can seek and approach visible
+  exterior entrances using the existing facility lease and safe path adapter.
+  A lock is skipped when damaged, obstructed, occupied, not reversibly
+  unlockable, or the resident roster cannot be accounted for indoors. Closing
+  will not deliberately shut the door on an observed approaching survivor.
+- A newly observed regional shelter alert wakes the personal decision planner
+  and prioritizes security without overriding native emergencies or urgent
+  needs. The census counts only observed compatible exterior thresholds:
+  closed and intact contributes two, locked and intact five, damage reduces
+  the contribution. No inferred offscreen door construction.
+- Overwhelming concrete hordes select a stable escape target through a bounded
+  cardinal search of already-loaded overmap terrain, preferring a plausible
+  shelter and rejecting water, threatened sites, additional overmap loading,
+  and destinations closer to the observed threat. If no viable escape is
+  known, no destination is fabricated. A rally location is not a new shelter.
+- Local and regional arrivals revalidate the destination; physical departure,
+  not intention, removes the former affiliation and records the radio event.
+  Interrupted routes preserve pending destinations; in-transit survivors are
+  not counted as residents of a new home. Local survivors try to reach and
+  unlock visible compatible exits via native movement when blocked.
+- Standalone replay passed 64 lock-predicate combinations, 100,000 randomized
+  evacuation/defense cases, and the existing 1,440,000 synthetic brain
+  decisions and community policy checks. Added native closed-door and saved
+  evacuation-intent assertions. The current checkpoint has not been compiled
+  in the native engine locally. Full actual-game multi-NPC security, horde
+  evacuation, rally-to-shelter behavior, bubble handoff, radio delivery,
+  long-run performance, and player-facing UI remain acceptance gates.

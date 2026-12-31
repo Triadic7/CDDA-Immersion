@@ -203,6 +203,8 @@ TEST_CASE( "immersion_shared_storage_save_and_priority", "[immersion][npc][commu
     input.start_object();
     input.member( "position", home );
     input.member( "kind", 1 );
+    input.member( "evacuate_until", calendar::turn + 1_hours );
+    input.member( "evacuation_target", home + point_rel_omt( 4, 0 ) );
     input.member( "storage_sites", std::vector<tripoint_abs_ms>{ zone, zone,
                  project_to<coords::ms>( tripoint_abs_omt( 5, 6, 0 ) ) } );
     const auto removed = zone + point_rel_ms( 1, 0 );
@@ -233,6 +235,16 @@ TEST_CASE( "immersion_shared_storage_save_and_priority", "[immersion][npc][commu
     input.end_array();
     input.end_object();
     state.deserialize_immersion_world( json_loader::from_string( fixture.str() ) );
+    {
+        override_option evacuations( "IMM_DYNAMIC_SETTLEMENTS", "true" );
+        npc resident;
+        resident.set_value( immersion_autonomy::home_key, zone );
+        CHECK( state.immersion_evacuation_pending( resident ) );
+        resident.set_value( immersion_autonomy::home_key, zone + point_rel_ms( 240, 0 ) );
+        CHECK_FALSE( state.immersion_evacuation_pending( resident ) );
+        resident.set_value( "imm_evac_destination", zone );
+        CHECK( state.immersion_evacuation_pending( resident ) );
+    }
     std::ostringstream output;
     JsonOut json( output );
     state.serialize_immersion_world( json );
@@ -958,6 +970,14 @@ TEST_CASE( "immersion_door_security_native_lock_cycle", "[immersion][doors]" )
         here.ter_set( door, ter_str_id( pair.first ) );
         here.build_map_cache( 0, true );
         REQUIRE( immersion_doors::correct_side( here, inside, door ) );
+        // Closed compatible entrances are physically impassable, not occupied.
+        CHECK_FALSE( g->is_empty( door ) );
+        CHECK( immersion_community::security_lock_allowed( false, true, false, false, true, true ) );
+        CHECK_FALSE( immersion_community::security_lock_allowed( false, true, false, false, false, true ) );
+        CHECK_FALSE( immersion_community::security_lock_allowed( false, true, false, false, true, false ) );
+        CHECK( immersion_community::entrance_defense( true, false, 0 ) == 2 );
+        CHECK( immersion_community::entrance_defense( true, true, 0 ) == 5 );
+        CHECK( immersion_community::entrance_defense( true, true, 5 ) == 0 );
         CHECK_FALSE( immersion_doors::toggle( here, outside, door ) );
         CHECK_FALSE( immersion_doors::toggle( here, { 59, 59, 0 }, door ) );
         CHECK_FALSE( immersion_doors::toggle( here, { 60, 59, 1 }, door ) );

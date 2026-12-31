@@ -242,6 +242,29 @@ int main()
         }
         assert( stock == 0 || ( carried[0] == required[0] && carried[1] == required[1] ) );
     }
+    // Exhaust every lock predicate combination; also probe bounded destination
+    // scores against extreme randomized distance and damage observations.
+    for( unsigned flags = 0; flags < 64; ++flags ) {
+        assert( c::security_lock_allowed( flags & 1, flags & 2, flags & 4,
+                    flags & 8, flags & 16, flags & 32 ) == ( flags == 50 ) );
+    }
+    for( int trial = 0; trial < 100000; ++trial ) {
+        const int distance = rng() % 12;
+        const int threat = rng() % 20;
+        const int initial = rng() % 20;
+        const int damage = rng() % 20;
+        const bool safe = distance >= 2 && distance <= 6 && threat > initial;
+        assert( ( c::evacuation_score( distance, threat, initial, false ) >= 0 ) == safe );
+        if( safe ) {
+            assert( c::evacuation_score( distance, threat, initial, true ) >
+                    c::evacuation_score( distance, threat, initial, false ) );
+        }
+        assert( c::entrance_defense( false, false, damage ) == 0 );
+        assert( c::entrance_defense( true, false, damage ) <=
+                c::entrance_defense( true, true, damage ) );
+        assert( c::entrance_defense( true, true, damage ) >= 0 );
+    }
+    std::cout << "Security replay: 64 lock states, 100000 evacuation/defense cases.\n";
     std::cout << "Construction demand replay: 100000 competing-builder cases.\n";
     const auto rebuilt = immersion_life::decode( immersion_life::encode(
         { { event_kind::rebuilt, 123, 1, 2, 0 } } ) );

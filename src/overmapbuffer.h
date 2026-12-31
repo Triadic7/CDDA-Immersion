@@ -224,11 +224,13 @@ class overmapbuffer
         bool immersion_local_routines_allowed( const npc &who ) const;
         bool immersion_observer( const npc &who ) const;
         immersion_life::need immersion_community_need( const npc &who ) const;
+        bool immersion_evacuation_pending( const npc &who ) const;
         std::optional<tripoint_abs_omt> immersion_evacuation( const npc &who ) const;
         std::optional<tripoint_abs_omt> immersion_local_relocation( const npc &who,
                 immersion_life::need shortage ) const;
         bool immersion_safe_shelter( const tripoint_abs_omt &pos ) const;
         bool immersion_near_siege( const tripoint_abs_omt &pos ) const;
+        bool immersion_shelter_alert( const tripoint_abs_omt &home ) const;
         // Called only by a powered, carried receiver; regular and urgent polls are bounded.
         void receive_survivor_radio( time_point now, const tripoint_abs_omt &player );
         std::string survivor_radio_diagnostics( time_point now, const tripoint_abs_omt &player ) const;
@@ -753,6 +755,10 @@ class overmapbuffer
         void advance_immersion_regions( time_point now, const tripoint_abs_omt &player );
         void immersion_census( overmap &om, time_point now );
         void immersion_route_horde( mongroup &group, time_point now );
+        bool immersion_valid_escape( const tripoint_abs_omt &pos ) const;
+        std::optional<tripoint_abs_omt> immersion_choose_escape(
+            const tripoint_abs_omt &origin, const tripoint_abs_omt &threat,
+            const tripoint_abs_omt &player ) const;
         std::optional<tripoint_abs_omt> immersion_shelter_near( character_id id,
                 const tripoint_abs_omt &from, const tripoint_abs_omt &player ) const;
         std::vector<tripoint_abs_omt> immersion_find_route( const tripoint_abs_omt &from,

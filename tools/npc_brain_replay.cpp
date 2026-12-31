@@ -36,6 +36,11 @@ static void test_priority()
     c.thirst = 0;
     c.personal_need = goal::none;
     assert( brain::rank( c ).front().task == goal::meal );
+    c.shelter_alert = true;
+    assert( brain::rank( c ).front().task == goal::security );
+    c.thirst = 120;
+    c.personal_need = goal::water;
+    assert( brain::rank( c ).front().task == goal::water );
     brain::candidate a{ goal::study, brain::tier::personal, 30 };
     brain::candidate b{ goal::repair, brain::tier::personal, 80 };
     assert( !brain::should_preempt( a, b, false, true ) );

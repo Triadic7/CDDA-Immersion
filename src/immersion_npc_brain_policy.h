@@ -60,6 +60,7 @@ struct context {
     int now = 0;
     bool independent = false;
     bool rebuild_available = false;
+    bool shelter_alert = false;
     bool hostile = false;
     bool organized = false;
     bool reader = false;
@@ -140,8 +141,8 @@ inline candidate evaluate( const context &ctx, std::size_t index )
             result.score = 30 + ( ctx.hardworking ? 20 : 0 );
             break;
         case goal::security:
-            result.priority = tier::personal;
-            result.score = 25 + ( ctx.organized ? 15 : 0 );
+            result.priority = ctx.shelter_alert ? tier::community : tier::personal;
+            result.score = ( ctx.shelter_alert ? 100 : 25 ) + ( ctx.organized ? 15 : 0 );
             break;
         case goal::study:
             result.priority = tier::personal;

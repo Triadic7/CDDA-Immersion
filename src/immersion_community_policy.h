@@ -150,6 +150,30 @@ inline int triage_score( bool bleed, bool infect, bool bite, bool bandage,
            ( bandage ? 20 : 0 ) + ( disinfect ? 10 : 0 ) +
            ( 100 - std::clamp( hp, 0, 100 ) ) - std::clamp( distance, 0, 20 );
 }
+// Only observed barriers count; a damaged lock is not an intact defense.
+inline int entrance_defense( bool closed, bool locked, int damage )
+{
+    if( !closed ) { return 0; }
+    return std::max( 0, ( locked ? 5 : 2 ) - std::clamp( damage, 0, 5 ) );
+}
+inline bool security_lock_allowed( bool threatened_evacuation, bool compatible, bool occupied,
+                                   bool damaged, bool complete_roster, bool everyone_inside )
+{
+    return !threatened_evacuation && compatible && !occupied && !damaged &&
+           complete_roster && everyone_inside;
+}
+// Favor real shelters over an open rally location, and never deliberately
+// direct survivors closer to the observed threat than their current shelter.
+inline int evacuation_score( int home_distance, int threat_distance, int initial_threat_distance,
+                             bool shelter )
+{
+    if( home_distance < 2 || home_distance > 6 || threat_distance <= initial_threat_distance ) {
+        return -1;
+    }
+    const int travel_penalty = home_distance >= 4 ? home_distance - 4 : 4 - home_distance;
+    return ( shelter ? 1000 : 0 ) + 10 * std::clamp( threat_distance, 0, 100 ) -
+           5 * travel_penalty;
+}
 // These identifiers only describe observed furnishings. They do not grant
 // heat, fuel, ingredients, recipes, tools or permission to take items.
 enum class facility { none, kitchen, workshop, library, rest, water, medical, sleeping, storage, count };
