@@ -202,7 +202,12 @@ class overmapbuffer
             std::string floor;
             bool missing = false;
             std::string project; // Native construction id, set only by this system.
+            immersion_community::facility kind = immersion_community::facility::none;
+            time_point observed = calendar::before_time_starts;
         };
+        // Read-only remembered identities; callers must revalidate actual loaded tiles.
+        std::vector<std::pair<tripoint_abs_ms, remembered_fixture>> immersion_facility_memory(
+            const npc &who ) const;
         std::vector<std::pair<tripoint_abs_ms, remembered_fixture>> immersion_rebuild_candidates(
             const npc &who ) const;
         bool immersion_rebuild_started( const npc &who, const tripoint_abs_ms &tile,

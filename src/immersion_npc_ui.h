@@ -293,9 +293,23 @@ class profile_window : public immersion_studio::window
                         { facility::sleeping, _( "Beds" ) },
                         { facility::storage, _( "Storage furniture" ) }
                     };
+                    std::array<int, immersion_community::facility_count> missing{}, stale{};
+                    for( const auto &record : overmap_buffer.immersion_facility_memory( who ) ) {
+                        const auto index = static_cast<std::size_t>( record.second.kind );
+                        if( index == 0 || index >= missing.size() ) { continue; }
+                        const auto state = immersion_community::memory_state( immersion_autonomy::now(),
+                            to_turn<int>( record.second.observed ), record.second.missing );
+                        if( state == immersion_community::facility_state::missing ) { ++missing[index]; }
+                        if( state == immersion_community::facility_state::stale ||
+                            state == immersion_community::facility_state::unknown ) { ++stale[index]; }
+                    }
                     for( const auto &row : rows ) {
-                        ImGui::Text( "%s: %d", row.second,
-                            view->facilities[static_cast<std::size_t>( row.first )] );
+                        const auto index = static_cast<std::size_t>( row.first );
+                        ImGui::Text( "%s: %d", row.second, view->facilities[index] );
+                        if( missing[index] || stale[index] ) {
+                            ImGui::SameLine();
+                            ImGui::TextDisabled( _( "%d missing, %d unverified" ), missing[index], stale[index] );
+                        }
                     }
                     ImGui::Text( _( "Observed security rating: %d" ), view->observed_defenses );
                     ImGui::TextWrapped( "%s", _( "Fixtures alone do not establish running water, working appliances, or available tools." ) );
@@ -303,6 +317,10 @@ class profile_window : public immersion_studio::window
                 for( const auto &job : view->jobs ) {
                     if( job.id == who.getID().get_value() ) {
                         ImGui::TextWrapped( _( "Assigned supply objective: %s" ), shortage_name( job.job ) );
+                        if( job.job != immersion_life::need::none ) {
+                            ImGui::TextDisabled( "%s", overmap_buffer.immersion_community_need( who ) == job.job ?
+                                _( "Authorized by observed work board" ) : _( "Awaiting revalidation" ) );
+                        }
                     }
                 }
                 if( ImGui::CollapsingHeader( _( "Known community members" ), ImGuiTreeNodeFlags_DefaultOpen ) ) {
@@ -358,6 +376,11 @@ class profile_window : public immersion_studio::window
                 }
             } else {
                 ImGui::TextWrapped( "%s", _( "No recent verified community census. Supplies unknown." ) );
+                const auto remembered = overmap_buffer.immersion_facility_memory( who );
+                if( !remembered.empty() ) {
+                    ImGui::TextDisabled( _( "Remembered facilities and fixtures: %d (not a current inspection)" ),
+                                         static_cast<int>( remembered.size() ) );
+                }
             }
          } else {
             ImGui::TextWrapped( "%s", _( "This survivor has no known shared shelter affiliation." ) );

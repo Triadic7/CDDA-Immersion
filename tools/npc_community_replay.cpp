@@ -341,6 +341,149 @@ int main()
     }
     std::cout << "Security replay: 64 lock states, 100000 evacuation/defense cases.\n";
     std::cout << "Construction demand replay: 100000 competing-builder cases.\n";
+    // Integrated synthetic 30-day ledger replay: actual scheduling policies,
+    // simulated finite physical stock, explicit trips, sleep and interruptions.
+    // No native map, inventory or body AI is present in this executable.
+    for( int n = 0; n <= static_cast<int>( need::water ); ++n ) {
+        for( bool repair : { false, true } ) {
+            const auto resource = static_cast<need>( n );
+            assert( c::prefer_local_production( resource, repair ) ==
+                    ( resource == need::food || resource == need::water ||
+                      ( resource == need::materials && repair ) ) );
+        }
+    }
+    int authority_cases = 0;
+    for( int flags = 0; flags < 32; ++flags ) {
+        const bool valid = flags & 1, active = flags & 2, regional = flags & 4;
+        const bool board = flags & 8, pending = flags & 16;
+        const auto actual = c::authority( valid, active, regional, board, pending );
+        assert( ( actual == c::work_authority::local ) == ( valid && active && board && !pending ) );
+        assert( ( actual == c::work_authority::regional ) == ( valid && !active && regional ) );
+        ++authority_cases;
+    }
+    for( int flags = 0; flags < 16; ++flags ) {
+        const bool recognized = flags & 1, empty = flags & 2, same = flags & 4, known = flags & 8;
+        const auto state = c::observe_fixture( recognized, empty, same, known );
+        assert( ( state == c::fixture_change::remember ) == recognized );
+        assert( ( state == c::fixture_change::missing ) == ( !recognized && empty && same && known ) );
+    }
+    int cycles = 0, moves = 0, suspended = 0, regional_routes = 0, repaired = 0;
+    int shortage_ticks = 0;
+    for( int size : { 5, 20, 64 } ) {
+        for( int run = 0; run < 20; ++run ) {
+            struct worker {
+                c::member member;
+                int food = 0, water = 0;
+                need ticket = need::none;
+                int expires = 0;
+            };
+            std::vector<worker> workers( size );
+            int food_world = size * 36, water_world = size * 36;
+            int food_stock = size * 2, water_stock = size * 2;
+            const int initial_food = food_world + food_stock, initial_water = water_world + water_stock;
+            int eaten = 0, drank = 0, materials = 8, repairs_paid = 0;
+            bool fixture_missing = false;
+            int last_seen = 0;
+            for( int n = 0; n < size; ++n ) {
+                workers[n].member.id = n + 1;
+                workers[n].member.role = n % 3 == 0 ? profession::cook :
+                                        n % 3 == 1 ? profession::scout : profession::mechanic;
+            }
+            for( int tick = 0; tick < 30 * 8; ++tick ) {
+                const int now = tick * ( c::work_ticket_seconds / 2 );
+                const bool siege = tick >= 64 && tick < 76;
+                const bool complete = !siege && tick % 9 != 4;
+                if( tick == 64 ) {
+                    fixture_missing = c::observe_fixture( false, true, true, true ) == c::fixture_change::missing;
+                    last_seen = now;
+                }
+                if( fixture_missing && complete && materials >= 2 ) {
+                    last_seen = now; // direct simulated observation
+                    assert( c::memory_state( now, last_seen, true ) == c::facility_state::missing );
+                    materials -= 2;
+                    repairs_paid += 2;
+                    fixture_missing = false;
+                    ++repaired;
+                }
+                c::reserves reserves;
+                reserves.food = food_stock;
+                reserves.water = water_stock;
+                reserves.materials = materials;
+                std::vector<c::member> members;
+                for( auto &w : workers ) {
+                    c::reserves held;
+                    held.food = w.food;
+                    held.water = w.water;
+                    c::add_reserves( reserves, c::private_credit( held ) );
+                    w.member.available = ( rng() % 5 != 0 ) && !siege;
+                    w.member.previous_job = w.ticket;
+                    w.member.committed_job = need::none;
+                    members.push_back( w.member );
+                }
+                if( complete ) {
+                    const auto board = c::assign( reserves, members );
+                    assert( board.size() == workers.size() );
+                    for( const auto &job : board ) {
+                        auto &w = workers[job.id - 1];
+                        w.ticket = job.job;
+                        w.expires = now + c::work_ticket_seconds;
+                    }
+                }
+                for( auto &w : workers ) {
+                    const bool active = rng() % 4 != 0;
+                    const bool live = !siege && c::work_ticket_live( static_cast<int>( w.ticket ),
+                        now, w.expires, true, w.member.available, c::work_priority( w.member, w.ticket ) );
+                    const auto authority = c::authority( live, active, !active, complete, !complete );
+                    if( authority == c::work_authority::regional ) { ++regional_routes; }
+                    if( authority == c::work_authority::awaiting_observation ) { ++suspended; }
+                    // A regional route may not remove or add physical goods.
+                    if( authority == c::work_authority::local ) {
+                        if( w.ticket == need::food ) {
+                            const int take = std::min( food_world, 4 );
+                            food_world -= take;
+                            w.food += take;
+                        } else if( w.ticket == need::water ) {
+                            const int take = std::min( water_world, 4 );
+                            water_world -= take;
+                            w.water += take;
+                        }
+                    }
+                    if( active && !siege ) {
+                        const int food = c::transfer_quantity( w.food, w.food, 2, 4 );
+                        const int water = c::transfer_quantity( w.water, w.water, 2, 4 );
+                        w.food -= food;
+                        w.water -= water;
+                        food_stock += food;
+                        water_stock += water;
+                        moves += food + water;
+                        if( w.food == 0 && food_stock > 0 ) { --food_stock; ++w.food; }
+                        if( w.water == 0 && water_stock > 0 ) { --water_stock; ++w.water; }
+                    }
+                    if( w.food > 0 ) { --w.food; ++eaten; }
+                    if( w.water > 0 ) { --w.water; ++drank; }
+                }
+                int carried_food = 0, carried_water = 0;
+                for( const auto &w : workers ) {
+                    carried_food += w.food;
+                    carried_water += w.water;
+                }
+                assert( initial_food == food_world + food_stock + carried_food + eaten );
+                assert( initial_water == water_world + water_stock + carried_water + drank );
+                assert( food_stock >= 0 && water_stock >= 0 && food_world >= 0 && water_world >= 0 );
+                assert( materials + repairs_paid == 8 );
+                if( food_stock == 0 || water_stock == 0 ) { ++shortage_ticks; }
+                ++cycles;
+            }
+            assert( !fixture_missing && repairs_paid == 2 );
+        }
+    }
+    assert( cycles == 14400 && repaired == 60 && moves > 0 && shortage_ticks > 0 &&
+            regional_routes > 0 && suspended > 0 );
+    std::cout << "Integrated facility/logistics policy replay: " << authority_cases
+              << " authority states, " << cycles << " three-hour community cycles, "
+              << moves << " transferred portions, " << regional_routes << " regional route requests, "
+              << suspended << " suspended work contexts, " << repaired << " simulated paid repairs, "
+              << shortage_ticks << " shortage cycles; conservation passed.\n";
     const auto rebuilt = immersion_life::decode( immersion_life::encode(
         { { event_kind::rebuilt, 123, 1, 2, 0 } } ) );
     assert( rebuilt.size() == 1 && rebuilt.front().kind == event_kind::rebuilt );

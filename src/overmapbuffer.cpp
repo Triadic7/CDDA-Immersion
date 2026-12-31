@@ -2933,7 +2933,17 @@ bool overmapbuffer::immersion_register_storage( const npc &who, const tripoint_a
     for( const item &it : get_map().i_at( local ) ) {
         if( it.get_var( immersion_living_world::stockpile_key ) == tag &&
             !it.get_owner().is_null() && it.get_old_owner().is_null() ) {
+            const auto suggested = immersion_storage_kind( who, tile );
+            auto stack = get_map().i_at( local );
             zones.insert( tile );
+            if( suggested != immersion_community::storage_kind::general &&
+                std::all_of( stack.begin(), stack.end(),
+                    [&]( const item &stored ) {
+                        return stored.get_var( immersion_living_world::stockpile_key ) == tag &&
+                               immersion_life::storage_accepts( suggested, stored );
+                    } ) ) {
+                site->second.storage_kinds[tile] = suggested;
+            }
             immersion_note_community_change( home );
             return true;
         }
@@ -2951,11 +2961,26 @@ immersion_community::storage_kind overmapbuffer::immersion_storage_kind( const n
     const diag_value *member = who.maybe_get_value( immersion_life::community_key );
     if( !member || !member->is_tripoint() || who.is_enemy() ) { return storage_kind::general; }
     const auto s = immersion_settlements.find( project_to<coords::omt>( member->tripoint() ) );
-    if( s == immersion_settlements.end() || !s->second.storage_sites.count( tile ) ) {
+    if( s == immersion_settlements.end() ) { return storage_kind::general; }
+    if( s->second.storage_sites.count( tile ) ) {
+        const auto kind = s->second.storage_kinds.find( tile );
+        return kind == s->second.storage_kinds.end() ? storage_kind::general : kind->second;
+    }
+    // An unregistered physical bookcase/cabinet/workshop container may suggest
+    // a category; nothing is registered or moved by this lookup.
+    map &here = get_map();
+    if( !who.is_active() || !here.inbounds( tile ) ||
+        project_to<coords::omt>( tile ) != project_to<coords::omt>( member->tripoint() ) ) {
         return storage_kind::general;
     }
-    const auto kind = s->second.storage_kinds.find( tile );
-    return kind == s->second.storage_kinds.end() ? storage_kind::general : kind->second;
+    const auto p = here.get_bub( tile );
+    if( p.z() != who.posz() || !who.sees( here, p ) || !here.has_furn( p ) ||
+        here.is_outside( p ) || !here.can_put_items( p ) ) { return storage_kind::general; }
+    const auto kind = immersion_community::classify( here.furn( p ).id().str(),
+        static_cast<bool>( here.furn( p ).obj().workbench ),
+        here.has_flag_furn( ter_furn_flag::TFLAG_CAN_SIT, p ) );
+    return immersion_community::fixture_storage( kind,
+        here.has_flag_furn( ter_furn_flag::TFLAG_CONTAINER, p ) );
 }
 
 bool overmapbuffer::immersion_toggle_storage_site( const npc &who, const tripoint_abs_ms &absolute,
@@ -3001,6 +3026,18 @@ bool overmapbuffer::immersion_toggle_storage_site( const npc &who, const tripoin
 }
 
 std::vector<std::pair<tripoint_abs_ms, overmapbuffer::remembered_fixture>>
+overmapbuffer::immersion_facility_memory( const npc &who ) const
+{
+    const auto *member = who.maybe_get_value( immersion_life::community_key );
+    if( !get_option<bool>( "IMM_DYNAMIC_SETTLEMENTS" ) || !member ||
+        !member->is_tripoint() || who.is_enemy() ) { return {}; }
+    const auto site = immersion_settlements.find( project_to<coords::omt>( member->tripoint() ) );
+    if( site == immersion_settlements.end() || site->second.kind != 1 ||
+        site->second.evacuate_until > calendar::turn ) { return {}; }
+    return { site->second.fixtures.begin(), site->second.fixtures.end() };
+}
+
+std::vector<std::pair<tripoint_abs_ms, overmapbuffer::remembered_fixture>>
 overmapbuffer::immersion_rebuild_candidates( const npc &who ) const
 {
     std::vector<std::pair<tripoint_abs_ms, remembered_fixture>> out;
@@ -3012,7 +3049,11 @@ overmapbuffer::immersion_rebuild_candidates( const npc &who ) const
     if( site == immersion_settlements.end() || site->second.kind != 1 ||
         site->second.evacuate_until > calendar::turn || who.pos_abs_omt() != home ) { return out; }
     for( const auto &entry : site->second.fixtures ) {
-        if( entry.second.missing && get_map().inbounds( entry.first ) ) { out.push_back( entry ); }
+        if( immersion_community::rebuildable_furniture( entry.second.furniture ) &&
+            entry.second.missing && get_map().inbounds( entry.first ) &&
+            immersion_community::memory_state( immersion_autonomy::now(),
+                to_turn<int>( entry.second.observed ), true ) ==
+                immersion_community::facility_state::missing ) { out.push_back( entry ); }
     }
     return out;
 }
@@ -3027,7 +3068,12 @@ bool overmapbuffer::immersion_rebuild_started( const npc &who, const tripoint_ab
     if( site == immersion_settlements.end() || site->second.kind != 1 ||
         site->second.evacuate_until > calendar::turn ) { return false; }
     auto f = site->second.fixtures.find( tile );
-    if( f == site->second.fixtures.end() || !f->second.missing ) { return false; }
+    if( f == site->second.fixtures.end() || !f->second.missing ||
+        !immersion_community::rebuildable_furniture( f->second.furniture ) ||
+        !get_map().inbounds( tile ) ||
+        immersion_community::memory_state( immersion_autonomy::now(),
+            to_turn<int>( f->second.observed ), true ) !=
+            immersion_community::facility_state::missing ) { return false; }
     f->second.project = project;
     return true;
 }
@@ -3044,6 +3090,7 @@ bool overmapbuffer::immersion_rebuild_finished( npc &who, const tripoint_abs_ms 
         get_map().furn( get_map().get_bub( tile ) ).id().str() != f->second.furniture ) { return false; }
     f->second.missing = false;
     f->second.project.clear();
+    f->second.observed = calendar::turn;
     immersion_note_community_change( home );
     return true;
 }
@@ -3081,21 +3128,20 @@ immersion_life::need overmapbuffer::immersion_community_need( const npc &who ) c
     }
     const auto ticket = immersion_life::work_ticket( who, immersion_autonomy::now(), true );
     if( ticket == need::none ) { return need::none; }
-    // Regional authority may use a finite observed request to choose a route.
-    // It cannot use local work claims or manufacture a resource delivery.
-    if( !who.is_active() ) {
-        return immersion_controls_npc( who ) ? ticket : need::none;
-    }
-    // Local actions require a matching current physical board, including after
-    // save/load or bubble reentry. A saved ticket alone is not permission.
-    if( who.maybe_get_value( immersion_life::work_local_pending_key ) ) { return need::none; }
-    if( const auto view = immersion_community_view( who ) ) {
-        for( const auto &job : view->jobs ) {
-            if( job.id == who.getID().get_value() ) {
-                return job.job == ticket ? ticket : need::none;
-            }
+    bool matching = false;
+    if( who.is_active() ) {
+        if( const auto view = immersion_community_view( who ) ) {
+            matching = std::any_of( view->jobs.begin(), view->jobs.end(),
+                [&]( const immersion_community::member &job ) {
+                    return job.id == who.getID().get_value() && job.job == ticket;
+                } );
         }
     }
+    const auto authority = immersion_community::authority( true, who.is_active(),
+        immersion_controls_npc( who ), matching,
+        who.maybe_get_value( immersion_life::work_local_pending_key ) != nullptr );
+    if( authority == immersion_community::work_authority::local ||
+        authority == immersion_community::work_authority::regional ) { return ticket; }
     return need::none;
 }
 
@@ -4117,6 +4163,8 @@ void overmapbuffer::serialize_immersion_world( JsonOut &json ) const
             json.member( "floor", entry.second.floor );
             json.member( "missing", entry.second.missing );
             json.member( "project", entry.second.project );
+            json.member( "kind", static_cast<int>( entry.second.kind ) );
+            json.member( "observed", entry.second.observed );
             json.end_object();
         }
         json.end_array();
@@ -4355,7 +4403,7 @@ void overmapbuffer::deserialize_immersion_world( const JsonValue &value )
             }
             if( row.has_member( "fixtures" ) ) {
                 for( JsonObject entry : row.get_array( "fixtures" ) ) {
-                    if( r.fixtures.size() >= 32 ) { break; }
+                    if( r.fixtures.size() >= immersion_community::facility_memory_cap ) { break; }
                     tripoint_abs_ms tile;
                     entry.read( "tile", tile );
                     remembered_fixture f;
@@ -4363,10 +4411,23 @@ void overmapbuffer::deserialize_immersion_world( const JsonValue &value )
                     f.floor = entry.get_string( "floor", "" );
                     f.missing = entry.get_bool( "missing", false );
                     f.project = entry.get_string( "project", "" );
+                    const int kind = entry.get_int( "kind", 0 );
+                    if( immersion_community::valid_facility( kind ) ) {
+                        f.kind = static_cast<immersion_community::facility>( kind );
+                    }
+                    entry.read( "observed", f.observed );
                     if( r.kind == 1 && project_to<coords::omt>( tile ) == pos &&
-                        immersion_community::rebuildable_furniture( f.furniture ) &&
+                        ( f.kind != immersion_community::facility::none ||
+                          immersion_community::rebuildable_furniture( f.furniture ) ) &&
                         furn_str_id( f.furniture ).is_valid() && ter_str_id( f.floor ).is_valid() &&
-                        f.project.size() <= 128 ) { r.fixtures.emplace( tile, f ); }
+                        f.project.size() <= 128 ) {
+                        // Older records lack a category and observation time.
+                        // Retain their rebuild identity, never claim fresh evidence.
+                        if( !immersion_community::rebuildable_furniture( f.furniture ) ) {
+                            f.project.clear();
+                        }
+                        r.fixtures.emplace( tile, f );
+                    }
                 }
             }
             if( row.has_member( "storage_kinds" ) ) {
@@ -4495,7 +4556,7 @@ void overmapbuffer::immersion_census( overmap &om, time_point now )
         // Ephemeral pointers from this census only; never serialized or kept
         // after the observed roster is published.
         std::map<int, npc *> active_members;
-        std::map<tripoint_abs_ms, std::pair<std::string, std::string>> observed_fixtures;
+        std::map<tripoint_abs_ms, remembered_fixture> observed_fixtures;
     };
     std::map<tripoint_abs_omt, snapshot> observed;
     size_t camps_checked = 0;
@@ -4585,6 +4646,14 @@ void overmapbuffer::immersion_census( overmap &om, time_point now )
                 if( previous != board->jobs.end() ) {
                     candidate.previous_job = previous->job;
                 }
+            }
+            if( candidate.previous_job == need::none ) {
+                candidate.previous_job = immersion_life::work_ticket( who, to_turn<int>( now ), eligible );
+            }
+            if( eligible && candidate.previous_job != need::none &&
+                who.maybe_get_value( immersion_living_world::return_key ) &&
+                immersion_life::surplus( reserves, candidate.previous_job ) ) {
+                candidate.committed_job = candidate.previous_job;
             }
             const int selected = immersion_autonomy::number( who, immersion_life::need_key );
             if( eligible && ( who.activity ||
@@ -4683,29 +4752,33 @@ void overmapbuffer::immersion_census( overmap &om, time_point now )
             for( const tripoint_bub_ms &door : here.points_in_radius( who.pos_bub(), 6 ) ) {
                 if( here.inbounds( door ) && project_to<coords::omt>( here.get_abs( door ) ) == home &&
                     who.sees( here, door ) ) {
-                    if( member && !here.is_outside( door ) ) {
+                    if( !here.is_outside( door ) ) {
                         const auto tile = here.get_abs( door );
-                        const std::string fid = here.furn( door ).id().str();
+                        const std::string fid = here.has_furn( door ) ?
+                            here.furn( door ).id().str() : std::string();
+                        auto kind = immersion_community::facility::none;
+                        if( here.has_furn( door ) ) {
+                            kind = immersion_community::classify( fid,
+                                static_cast<bool>( here.furn( door ).obj().workbench ),
+                                here.has_flag_furn( ter_furn_flag::TFLAG_CAN_SIT, door ) );
+                            if( kind == immersion_community::facility::none &&
+                                here.has_flag_furn( ter_furn_flag::TFLAG_CONTAINER, door ) ) {
+                                kind = immersion_community::facility::storage;
+                            }
+                            if( kind != immersion_community::facility::none &&
+                                counted_facilities.insert( tile ).second ) {
+                                ++s.facilities[static_cast<std::size_t>( kind )];
+                            }
+                        }
                         const auto settlement = immersion_settlements.find( home );
                         const bool previously_seen = settlement != immersion_settlements.end() &&
                                                      settlement->second.fixtures.count( tile );
-                        if( ( previously_seen || immersion_community::rebuildable_furniture( fid ) ) &&
-                            s.observed_fixtures.size() < 128 ) {
-                            s.observed_fixtures.emplace( tile, std::make_pair(
-                                here.has_furn( door ) ? fid : std::string(), here.ter( door ).id().str() ) );
-                        }
-                    }
-                    if( here.has_furn( door ) && !here.is_outside( door ) &&
-                        counted_facilities.insert( here.get_abs( door ) ).second ) {
-                        auto facility = immersion_community::classify( here.furn( door ).id().str(),
-                            static_cast<bool>( here.furn( door ).obj().workbench ),
-                            here.has_flag_furn( ter_furn_flag::TFLAG_CAN_SIT, door ) );
-                        if( facility == immersion_community::facility::none &&
-                            here.has_flag_furn( ter_furn_flag::TFLAG_CONTAINER, door ) ) {
-                            facility = immersion_community::facility::storage;
-                        }
-                        if( facility != immersion_community::facility::none ) {
-                            ++s.facilities[static_cast<std::size_t>( facility )];
+                        if( member && ( previously_seen ||
+                            kind != immersion_community::facility::none ||
+                            immersion_community::rebuildable_furniture( fid ) ) &&
+                            s.observed_fixtures.size() < 2 * immersion_community::facility_memory_cap ) {
+                            s.observed_fixtures.emplace( tile, remembered_fixture{
+                                fid, here.ter( door ).id().str(), false, "", kind, now } );
                         }
                     }
                     const auto change = immersion_doors::change_for( here.ter( door ).id() );
@@ -4780,7 +4853,7 @@ void overmapbuffer::immersion_census( overmap &om, time_point now )
             const diag_value *home = who->maybe_get_value( immersion_autonomy::home_key );
             if( community && community->is_tripoint() && home && home->is_tripoint() ) {
                 const auto place = project_to<coords::omt>( community->tripoint() );
-                if( place == who->pos_abs_omt() && place == project_to<coords::omt>( home->tripoint() ) &&
+                if( place == project_to<coords::omt>( home->tripoint() ) &&
                     place.z() == 0 && project_to<coords::om>( place.xy() ) == om.pos() &&
                     !om.find_camp( place.xy() ) &&
                     ( !observed.count( place ) || observed.at( place ).kind == 1 ) ) {
@@ -4811,7 +4884,19 @@ void overmapbuffer::immersion_census( overmap &om, time_point now )
     for( auto it = immersion_settlements.begin(); it != immersion_settlements.end(); ) {
         if( project_to<coords::om>( it->first.xy() ) == om.pos() &&
             !observed.count( it->first ) && camps_checked <= 64 && npcs_checked <= 512 ) {
-            it = immersion_settlements.erase( it );
+            // A local-only resident may cross the regional boundary on an
+            // excursion. Keep stored identities temporarily without publishing
+            // stale residents, inventory, work or siege targets.
+            if( it->second.kind == 1 && now >= it->second.census &&
+                now - it->second.census <= 1_days &&
+                ( !it->second.fixtures.empty() || !it->second.storage_sites.empty() ) ) {
+                it->second.community.reset();
+                it->second.communal_need = immersion_life::need::none;
+                it->second.residents = 0;
+                ++it;
+            } else {
+                it = immersion_settlements.erase( it );
+            }
         } else {
             ++it;
         }
@@ -4834,27 +4919,47 @@ void overmapbuffer::immersion_census( overmap &om, time_point now )
         if( s.kind == 1 ) {
             for( const auto &entry : s.observed_fixtures ) {
                 const auto &tile = entry.first;
-                const auto &furn = entry.second.first;
-                const auto &floor = entry.second.second;
+                const auto &current = entry.second;
                 auto previous = r.fixtures.find( tile );
-                if( immersion_community::rebuildable_furniture( furn ) ) {
-                    if( previous != r.fixtures.end() ) {
-                        previous->second = remembered_fixture{ furn, floor, false, "" };
-                    } else if( r.fixtures.size() < 32 ) {
-                        r.fixtures.emplace( tile, remembered_fixture{ furn, floor, false, "" } );
-                    }
-                } else if( previous != r.fixtures.end() ) {
-                    if( furn.empty() && previous->second.floor == floor ) {
+                const bool recognized = current.kind != immersion_community::facility::none ||
+                    immersion_community::rebuildable_furniture( current.furniture );
+                const auto change = immersion_community::observe_fixture( recognized,
+                    current.furniture.empty(), previous != r.fixtures.end() &&
+                    previous->second.floor == current.floor, previous != r.fixtures.end() );
+                switch( change ) {
+                    case immersion_community::fixture_change::remember:
+                        if( previous != r.fixtures.end() ) {
+                            previous->second = current;
+                        } else {
+                            if( r.fixtures.size() >= immersion_community::facility_memory_cap ) {
+                                const auto stale = std::find_if( r.fixtures.begin(), r.fixtures.end(),
+                                    [&]( const auto &known ) {
+                                        const auto status = immersion_community::memory_state( to_turn<int>( now ),
+                                            to_turn<int>( known.second.observed ), known.second.missing );
+                                        return known.second.project.empty() &&
+                                            !( known.second.missing && immersion_community::rebuildable_furniture(
+                                                known.second.furniture ) ) &&
+                                            ( status == immersion_community::facility_state::stale ||
+                                              status == immersion_community::facility_state::unknown );
+                                    } );
+                                if( stale != r.fixtures.end() ) { r.fixtures.erase( stale ); }
+                            }
+                            if( r.fixtures.size() < immersion_community::facility_memory_cap ) {
+                                r.fixtures.emplace( tile, current );
+                            }
+                        }
+                        break;
+                    case immersion_community::fixture_change::missing:
                         previous->second.missing = true;
+                        previous->second.observed = current.observed;
                         if( get_map().inbounds( tile ) &&
                             !get_map().partial_con_at( get_map().get_bub( tile ) ) ) {
                             previous->second.project.clear();
                         }
-                    } else {
-                        // Another object or terrain has replaced the fixture.
-                        // Do not demolish or rebuild over that changed site.
-                        r.fixtures.erase( previous );
-                    }
+                        break;
+                    case immersion_community::fixture_change::forget:
+                        if( previous != r.fixtures.end() ) { r.fixtures.erase( previous ); }
+                        break;
                 }
             }
         } else {
@@ -4869,7 +4974,7 @@ void overmapbuffer::immersion_census( overmap &om, time_point now )
                           immersion_life::community_shortage( s.resident_credit, s.residents ) : immersion_life::need::none;
         const int members = static_cast<int>( s.members.size() );
         if( s.kind == 1 && s.observed_residents == s.residents && members >= 2 &&
-            r.evacuate_until <= now ) {
+            r.evacuate_until <= now && r.siege_near_until <= now ) {
             community_view updated{ members, s.member_private,
                           immersion_community::assign( s.member_credit, s.members ), now,
                           s.shared_storage, s.facilities, s.defenses, s.dangerous, {}, {}, s.member_credit };
@@ -4910,7 +5015,16 @@ void overmapbuffer::immersion_census( overmap &om, time_point now )
             // missing/departed resident or stale inventory.
             for( const auto &resident : s.active_members ) {
                 npc &actor = *resident.second;
-                if( actor.maybe_get_value( immersion_npc_brain::community_job_key ) ) {
+                if( immersion_life::work_ticket( actor, to_turn<int>( now ), true ) !=
+                    immersion_life::need::none && r.evacuate_until <= now && r.siege_near_until <= now ) {
+                    // Preserve the finite request for a later regional route,
+                    // but suspend local authorization until a complete census.
+                    if( !actor.maybe_get_value( immersion_life::work_local_pending_key ) ) {
+                        actor.set_value( immersion_life::work_local_pending_key, 1 );
+                        actor.set_value( immersion_autonomy::next_key, immersion_autonomy::now() );
+                        actor.set_value( "imm_stock_work_changed", 1 );
+                    }
+                } else if( actor.maybe_get_value( immersion_npc_brain::community_job_key ) ) {
                     immersion_life::clear_work_ticket( actor );
                     actor.set_value( immersion_autonomy::next_key, immersion_autonomy::now() );
                     actor.set_value( "imm_stock_work_changed", 1 );

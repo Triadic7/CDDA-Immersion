@@ -39,6 +39,25 @@ inline bool work_ticket_live( int resource, int now, int until, bool same_home,
     return valid_work_resource( resource ) && same_home && eligible && priority > 0 &&
            until > now && static_cast<long long>( until ) - now <= work_ticket_seconds;
 }
+// One authority gate for the local planner and regional route scheduler.
+enum class work_authority { none, awaiting_observation, local, regional };
+inline work_authority authority( bool valid_ticket, bool active, bool regional_control,
+                                 bool matching_board, bool revalidation_pending )
+{
+    if( !valid_ticket ) { return work_authority::none; }
+    if( active ) {
+        return matching_board && !revalidation_pending ? work_authority::local :
+               work_authority::awaiting_observation;
+    }
+    return regional_control ? work_authority::regional : work_authority::none;
+}
+// Try actual local production before a generic acquisition trip. Native
+// adapters still determine feasibility; the request is not a promised yield.
+inline bool prefer_local_production( need resource, bool rebuild_available )
+{
+    return resource == need::food || resource == need::water ||
+           ( resource == need::materials && rebuild_available );
+}
 inline bool assignment_changed( need old_job, need new_job )
 {
     return old_job != new_job;
@@ -256,6 +275,32 @@ inline bool rebuildable_furniture( const std::string &id )
            id == "f_bookcase" || id == "f_bookshelf" || id == "f_bed" ||
            id == "f_makeshift_bed" || id == "f_counter" || id == "f_workbench";
 }
+// Persistent location identity is independent of observation freshness.
+inline constexpr std::size_t facility_memory_cap = 96;
+inline constexpr int facility_memory_seconds = 6 * 60 * 60;
+enum class facility_state { unknown, observed, missing, stale };
+inline bool valid_facility( int value )
+{
+    return value > static_cast<int>( facility::none ) && value < static_cast<int>( facility::count );
+}
+inline facility_state memory_state( int now, int observed, bool missing )
+{
+    if( observed < 0 || observed > now ) { return facility_state::unknown; }
+    if( static_cast<long long>( now ) - observed > facility_memory_seconds ) {
+        return facility_state::stale;
+    }
+    return missing ? facility_state::missing : facility_state::observed;
+}
+// Only a directly observed unchanged floor with an empty furniture slot
+// preserves the old identity as missing. Replacement never authorizes demolition.
+enum class fixture_change { remember, missing, forget };
+inline fixture_change observe_fixture( bool recognized, bool empty, bool same_floor,
+                                       bool previously_known )
+{
+    if( recognized ) { return fixture_change::remember; }
+    if( previously_known && empty && same_floor ) { return fixture_change::missing; }
+    return fixture_change::forget;
+}
 inline bool rebuildable_floor( bool same_floor, bool empty_furniture, bool safe, bool occupied )
 {
     return same_floor && empty_furniture && safe && !occupied;
@@ -263,6 +308,17 @@ inline bool rebuildable_floor( bool same_floor, bool empty_furniture, bool safe,
 inline constexpr std::size_t facility_count = static_cast<std::size_t>( facility::count );
 // Appended categories are save-compatible; legacy registered tiles are general.
 enum class storage_kind : int { general, food, water, medicine, tools, materials, books };
+// A physical container can suggest a default category when first used.
+inline storage_kind fixture_storage( facility kind, bool container )
+{
+    if( !container ) { return storage_kind::general; }
+    switch( kind ) {
+        case facility::library: return storage_kind::books;
+        case facility::medical: return storage_kind::medicine;
+        case facility::workshop: return storage_kind::tools;
+        default: return storage_kind::general;
+    }
+}
 inline bool valid_storage_kind( int value )
 {
     return value >= 0 && value <= static_cast<int>( storage_kind::books );

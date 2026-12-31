@@ -367,6 +367,87 @@ TEST_CASE( "immersion_shared_storage_save_and_priority", "[immersion][npc][commu
     }
 }
 
+TEST_CASE( "immersion_persistent_facility_authority", "[immersion][npc][community]" )
+{
+    namespace c = immersion_community;
+    override_option settlements( "IMM_DYNAMIC_SETTLEMENTS", "true" );
+    CHECK( c::authority( true, true, false, true, false ) == c::work_authority::local );
+    CHECK( c::authority( true, true, true, true, true ) == c::work_authority::awaiting_observation );
+    CHECK( c::authority( true, false, true, false, true ) == c::work_authority::regional );
+    CHECK( c::authority( false, false, true, true, false ) == c::work_authority::none );
+    CHECK( c::prefer_local_production( immersion_life::need::food, false ) );
+    CHECK( c::prefer_local_production( immersion_life::need::materials, true ) );
+    CHECK_FALSE( c::prefer_local_production( immersion_life::need::materials, false ) );
+    CHECK_FALSE( c::prefer_local_production( immersion_life::need::medicine, true ) );
+    CHECK( c::fixture_storage( c::facility::library, true ) == c::storage_kind::books );
+    CHECK( c::fixture_storage( c::facility::medical, false ) == c::storage_kind::general );
+    CHECK( c::observe_fixture( false, true, true, true ) == c::fixture_change::missing );
+    CHECK( c::observe_fixture( false, true, false, true ) == c::fixture_change::forget );
+    CHECK( c::memory_state( 100, 101, false ) == c::facility_state::unknown );
+    CHECK( c::memory_state( 100, 100, true ) == c::facility_state::missing );
+    CHECK( c::memory_state( 100 + c::facility_memory_seconds + 1, 100, true ) ==
+           c::facility_state::stale );
+
+    overmapbuffer state;
+    const tripoint_abs_omt home( 1, 2, 0 );
+    const auto tile = project_to<coords::ms>( home );
+    const auto second = tile + point_rel_ms( 1, 0 );
+    std::ostringstream fixture;
+    JsonOut out( fixture );
+    out.start_object();
+    out.member( "version", 2 );
+    for( const char *key : { "actors", "sites", "regions" } ) {
+        out.member( key );
+        out.start_array();
+        out.end_array();
+    }
+    out.member( "settlements" );
+    out.start_array();
+    out.start_object();
+    out.member( "position", home );
+    out.member( "kind", 1 );
+    out.member( "fixtures" );
+    out.start_array();
+    out.start_object();
+    out.member( "tile", tile );
+    out.member( "furniture", "f_oven" );
+    out.member( "floor", "t_floor" );
+    out.member( "kind", static_cast<int>( c::facility::kitchen ) );
+    out.member( "observed", calendar::turn );
+    out.end_object();
+    out.start_object();
+    out.member( "tile", second );
+    out.member( "furniture", "f_chair" );
+    out.member( "floor", "t_floor" );
+    out.member( "missing", true ); // legacy record: no category or observation
+    out.end_object();
+    out.end_array();
+    out.end_object();
+    out.end_array();
+    out.end_object();
+    state.deserialize_immersion_world( json_loader::from_string( fixture.str() ) );
+    npc resident;
+    resident.set_value( immersion_life::community_key, tile );
+    const auto memory = state.immersion_facility_memory( resident );
+    REQUIRE( memory.size() == 2 );
+    CHECK( memory.front().first == tile );
+    CHECK( memory.front().second.kind == c::facility::kitchen );
+    CHECK( memory.front().second.observed == calendar::turn );
+    CHECK( memory.back().second.missing );
+    CHECK( memory.back().second.kind == c::facility::none );
+    std::ostringstream saved;
+    JsonOut saved_out( saved );
+    state.serialize_immersion_world( saved_out );
+    state.deserialize_immersion_world( json_loader::from_string( saved.str() ) );
+    const auto restored = state.immersion_facility_memory( resident );
+    REQUIRE( restored.size() == memory.size() );
+    CHECK( restored.front().second.kind == c::facility::kitchen );
+    CHECK( restored.front().second.observed == calendar::turn );
+    resident.set_value( immersion_life::community_key,
+                        project_to<coords::ms>( tripoint_abs_omt( 9, 9, 0 ) ) );
+    CHECK( state.immersion_facility_memory( resident ).empty() );
+}
+
 TEST_CASE( "immersion_expedition_save_exclusive_claims", "[immersion][npc][community]" )
 {
     overmapbuffer state;
@@ -2217,6 +2298,10 @@ TEST_CASE( "immersion_resident_day_body_and_dispatch", "[immersion][npc][simulat
 TEST_CASE( "immersion_five_resident_two_day_native_simulation", "[.][immersion_long_sim]" )
 {
     override_option enabled( "IMM_NPC_AUTONOMY", "true" );
+    override_option living( "IMM_LIVING_WORLD", "true" );
+    override_option settlements( "IMM_DYNAMIC_SETTLEMENTS", "true" );
+    override_option migration( "IMM_HORDE_MIGRATION", "false" );
+    override_option siege( "IMM_LONG_SIEGE", "false" );
     clear_map();
     clear_avatar();
     map &here = get_map();
@@ -2226,11 +2311,21 @@ TEST_CASE( "immersion_five_resident_two_day_native_simulation", "[.][immersion_l
     set_time_to_day();
     const tripoint_bub_ms origin{ 60, 60, 0 };
     const auto home = project_to<coords::omt>( here.get_abs( origin ) );
+    const oter_id former_terrain = overmap_buffer.ter( home );
+    const oter_id shelter_terrain( "house_01_north" );
+    overmap_buffer.ter_set( home, shelter_terrain );
+    std::ostringstream old_world;
+    JsonOut old_json( old_world );
+    overmap_buffer.serialize_immersion_world( old_json );
     for( int x = -5; x <= 8; ++x ) {
         for( int y = -5; y <= 8; ++y ) {
             here.ter_set( origin + point( x, y ), ter_str_id( "t_floor" ) );
         }
     }
+    const auto chair = origin + point( 1, 2 );
+    const auto stove = origin + point( 3, 2 );
+    here.furn_set( chair, furn_str_id( "f_chair" ) );
+    here.furn_set( stove, furn_str_id( "f_oven" ) );
     here.build_map_cache( 0, true );
     u.setpos( here, origin + point( 8, 8 ) );
     const tripoint_bub_ms stock = origin + point( 0, 2 );
@@ -2258,9 +2353,8 @@ TEST_CASE( "immersion_five_resident_two_day_native_simulation", "[.][immersion_l
             actor->set_fac( id );
             factions.push_back( id );
         }
-        actor->mission = NPC_MISSION_SHELTER;
+        actor->mission = NPC_MISSION_NULL;
         actor->set_attitude( NPCATT_NULL );
-        actor->toggle_trait( trait_id( "NPC_STARTING_NPC" ) );
         actor->set_hunger( i % 2 == 0 ? 50 : 100 );
         actor->set_thirst( i % 2 == 0 ? 80 : 20 );
         actor->set_sleepiness( 0 );
@@ -2287,10 +2381,35 @@ TEST_CASE( "immersion_five_resident_two_day_native_simulation", "[.][immersion_l
             here.add_item_or_charges( stock, bottle, false );
         }
     }
+    // Exercise the actual loaded-region census, not a fabricated job board.
+    // The current region may not be first in the native round-robin.
+    for( int attempt = 0; attempt < 32; ++attempt ) {
+        overmap_buffer.advance_immersion_world( calendar::turn, u.pos_abs_omt() );
+        if( overmap_buffer.immersion_community_view( *actors.front() ) ) { break; }
+    }
+    const auto *initial_board = overmap_buffer.immersion_community_view( *actors.front() );
+    CHECK( initial_board != nullptr );
+    if( initial_board ) { CHECK( initial_board->residents == 5 ); }
+    const auto first_memory = overmap_buffer.immersion_facility_memory( *actors.front() );
+    CHECK( std::any_of( first_memory.begin(), first_memory.end(), [&]( const auto &entry ) {
+        return entry.first == here.get_abs( stove ) &&
+               entry.second.kind == immersion_community::facility::kitchen && !entry.second.missing;
+    } ) );
+    // Destroy a real fixture and ask the normal bounded census to update.
+    here.furn_set( chair, furn_str_id( "f_null" ) );
+    overmap_buffer.immersion_note_community_change( home );
+    bool missing_observed = false;
     std::map<int, std::set<tripoint_abs_ms>> visited;
     int collisions = 0, died = 0;
     const auto begin = std::chrono::steady_clock::now();
     for( int second = 0; second < 48 * 60 * 60; ++second ) {
+        if( second % ( 5 * 60 ) == 0 ) {
+            overmap_buffer.advance_immersion_world( calendar::turn, u.pos_abs_omt() );
+            const auto memory = overmap_buffer.immersion_facility_memory( *actors.front() );
+            missing_observed |= std::any_of( memory.begin(), memory.end(), [&]( const auto &entry ) {
+                return entry.first == here.get_abs( chair ) && entry.second.missing;
+            } );
+        }
         std::set<tripoint_abs_ms> occupied;
         for( const auto &actor : actors ) {
             if( actor->is_dead_state() || !actor->is_active() ) { continue; }
@@ -2317,6 +2436,7 @@ TEST_CASE( "immersion_five_resident_two_day_native_simulation", "[.][immersion_l
           std::chrono::duration<double>( std::chrono::steady_clock::now() - begin ).count() );
     INFO( "Survivors dead following finite-provision scenario: " << died );
     CHECK( movers == 5 );
+    CHECK( missing_observed );
     CHECK( collisions == 0 );
     // A shortage may be fatal. Survival is an observed outcome, not faked by
     // replenishing the group or resetting hunger to make the test pass.
@@ -2325,6 +2445,10 @@ TEST_CASE( "immersion_five_resident_two_day_native_simulation", "[.][immersion_l
         g->faction_manager_ptr->remove_faction( id );
     }
     here.i_clear( stock );
+    here.furn_set( chair, furn_str_id( "f_null" ) );
+    here.furn_set( stove, furn_str_id( "f_null" ) );
+    overmap_buffer.ter_set( home, former_terrain );
+    overmap_buffer.deserialize_immersion_world( json_loader::from_string( old_world.str() ) );
     u.setpos( here, original_player );
     calendar::turn = original_time;
 }

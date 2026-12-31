@@ -658,3 +658,60 @@ conservation assertions. Full Windows validation remains required.
   fixture contention and interruption tests, persistent typed facilities
   and complete shared resource/loan workflows. The policy replay is not a
   native in-game multi-day simulation.
+
+### Integrated infrastructure sweep: persistent facilities, work and logistics
+
+- **Identity and function:** the existing settlement fixture ledger now retains
+  observed typed kitchen, workshop, library, seating, water, medical, sleep
+  and storage furniture, with last observation time and stable absolute
+  coordinates. The 96-entry cap is per settlement; stale non-project records
+  can be replaced. Legacy rebuild records remain readable, but unknown
+  observations never authorize work. Fresh memories only add bounded,
+  visible, loaded route hints; native feasibility remains authoritative.
+- **Destruction and rebuilding:** observed empty slots on unchanged floors
+  retain missing identities; replacement terrain/furniture is never
+  demolished automatically. Only the existing simple native rebuildable
+  whitelist is actionable, with fresh evidence, private components, native
+  construction progress and physical reservations. Non-rebuildable fixtures
+  can be remembered as missing without inventing a construction recipe.
+- **Resource and facility scheduling:** a live food/water request tries native
+  local production before a generic scavenging attempt; a materials request
+  can favor a real known rebuild. Failed local work may fall back to bounded
+  native pickup, without reporting the work complete. Real surplus delivery
+  retains precedence. A physical bookcase, medicine or workshop container
+  may suggest a default typed storage category on initial registration;
+  explicit general/typed zones are unchanged. New shared-book loans become
+  eligible for return after six hours, not only after exhausting all chapters.
+- **Authority:** one gate distinguishes current local authorization, an
+  unverified local request, a regional route-only request and no request.
+  Partial observation suspends rather than renews a live ticket; regional
+  actors never manufacture local goods. A returning resident carrying real
+  assigned surplus can retain a bounded work slot. A same-region temporary
+  excursion no longer deletes the community roster/ledger; absent communities
+  with remembered infrastructure can retain identities for one day without
+  publishing stale population, supplies or work.
+- **UI:** existing trusted community dashboard reports missing/unverified
+  typed fixtures and work-board authorization, including remembered records
+  when there is no current census. Existing theme, control and permission
+  paths are unchanged.
+- **Legacy cleanup:** dispatch and fallback use the same live facility lease
+  predicate instead of interpreting a pending timestamp independently.
+  Preserve disabled-autonomy and vanilla/native mission paths until actual
+  parity is verified; neither a new independent scheduler nor new offscreen
+  simulation is introduced.
+- **Local regression evidence:** compiled 30-day synthetic integrated replay
+  (60 scenarios, 5/20/64 residents, 14,400 three-hour community cycles):
+  79,538 simulated transferred portions, 79,051 regional route requests,
+  21,423 suspended work contexts, 60 simulated paid fixture repairs and
+  11,714 shortage cycles. All finite food, water and construction material
+  conservation assertions passed. Existing 1,440,000 decision, 3,628,192
+  lifecycle, 72,000 lease and community stress replays also passed.
+- **Native coverage:** new Catch2 save/restore and authority assertions;
+  upgraded existing five-resident two-day native dispatch scenario to use
+  actual independent residents, a real shelter OMT, a loaded-region census,
+  typed fixture observations and observed destruction. No forced inventory
+  replenishment or artificial survival. The native test and Windows engine
+  compile are unverified locally; this checkout contains only selected source
+  files. Actual facility operation, resource transport, regional travel,
+  construction, save/load transitions and UI usability still require native
+  validation. Do not declare the entire overhaul complete on policy tests.
