@@ -11,7 +11,7 @@
 namespace immersion_life
 {
 enum class event_kind : int { visited, scavenged, danger, returned, shared, community, arrived, stored, supplies_shared, vehicle_seen,
-                              request_food, request_medicine, request_tools, request_materials, request_water, siege_near, settlement_shortage, evacuated, resettled, read_book, repaired, prepared_food, secured, water_source, settlement_water, artifact_seen, treated_survivor };
+                              request_food, request_medicine, request_tools, request_materials, request_water, siege_near, settlement_shortage, evacuated, resettled, read_book, repaired, prepared_food, secured, water_source, settlement_water, artifact_seen, treated_survivor, left_shortage };
 struct event {
     event_kind kind;
     int when;
@@ -41,7 +41,7 @@ inline std::vector<event> decode( const std::string &s )
     int kind, sent;
     event e{};
     while( out.size() < capacity && in >> kind >> e.when >> e.x >> e.y >> e.z >> sent ) {
-        if( kind < 0 || kind > static_cast<int>( event_kind::treated_survivor ) ||
+        if( kind < 0 || kind > static_cast<int>( event_kind::left_shortage ) ||
             e.when < 0 || e.z < -20 || e.z > 20 || ( sent != 0 && sent != 1 ) ) {
             return {};
         }
@@ -65,7 +65,7 @@ inline int priority( event_kind kind )
     switch( kind ) {
         case event_kind::evacuated: case event_kind::siege_near: return 6;
         case event_kind::danger: case event_kind::artifact_seen: return 5;
-        case event_kind::settlement_shortage: case event_kind::resettled: return 4;
+        case event_kind::settlement_shortage: case event_kind::resettled: case event_kind::left_shortage: return 4;
         case event_kind::request_water: case event_kind::request_food: case event_kind::settlement_water: return 4;
         case event_kind::scavenged: case event_kind::supplies_shared: return 3;
         case event_kind::community: case event_kind::arrived: return 2;
@@ -80,7 +80,7 @@ inline bool urgent_report( event_kind kind )
 inline int report_delay( event_kind kind )
 {
     switch( kind ) {
-        case event_kind::evacuated: case event_kind::resettled: return 0;
+        case event_kind::evacuated: case event_kind::resettled: case event_kind::left_shortage: return 0;
         case event_kind::danger: case event_kind::artifact_seen: case event_kind::siege_near: return repeat_delay;
         case event_kind::settlement_shortage: case event_kind::request_water:
         case event_kind::request_food: case event_kind::settlement_water: return 2 * repeat_delay;
@@ -92,7 +92,7 @@ inline bool remember( std::vector<event> &events, const event &e )
     events.erase( std::remove_if( events.begin(), events.end(), [&]( const event &old ) {
         return !fresh( old, e.when );
     } ), events.end() );
-    if( e.kind == event_kind::evacuated ) {
+    if( e.kind == event_kind::evacuated || e.kind == event_kind::left_shortage ) {
         events.erase( std::remove_if( events.begin(), events.end(), [&]( const event &old ) {
             return old.x == e.x && old.y == e.y && old.z == e.z &&
                    ( old.kind == event_kind::siege_near || old.kind == event_kind::settlement_shortage || old.kind == event_kind::settlement_water );

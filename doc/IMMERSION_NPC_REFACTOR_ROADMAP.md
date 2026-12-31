@@ -241,3 +241,31 @@ validation run 52876344392. At the time of this checkpoint the earlier run
 was still compiling game/companion tools. The new code has not passed native
 compilation or tests. No development ref was changed. Standalone replay
 numbers must not be represented as NPC gameplay outcomes.
+
+### Follow-up source work (local, awaiting next validation slot)
+
+- Added native companion rule toggles using the existing permission system;
+  work suggestions remain restricted to allies and trusted eligible residents.
+  Independent storage sites can be designated/removed on empty, visible,
+  safe indoor tiles; native camp zones open through native management.
+  Removed storage locations are persisted as exclusions to prevent immediate
+  automatic re-registration.
+- Avoid repeated planner attempts and expensive inventory scans on idle turns.
+  An urgent water/food threshold can wake a resident before normal scheduling.
+- Local shortage relocation uses independent personal-shortage age, a bounded
+  search over loaded overmap terrain and actual movement; protected authored
+  identities are excluded. A departure is recorded only after movement away
+  from the previous location. Persistent destinations survive bubble handoff.
+- Added native identity/permission coverage, real stock contention fixture
+  (two actors sharing a finite physical stack), and an opt-in two-day
+  five-resident body/turn/movement dispatch test. A validation-only CI step
+  explicitly runs the long test with a bounded timeout; no claims of full
+  game-loop, siege or reality-bubble simulation from these fixtures.
+- Local replay passed: 1,440,000 synthetic decisions; 5,000 synthetic city
+  quota allocations; 245,986 ordinary work-board decisions; 100 dense
+  512-member work boards (38,198 assignments); 100,000 simulated transfer
+  trials. New shortage-departure event save, duplicate suppression and
+  relocation policy boundary assertions passed. Dense policy timing was
+  approximately 0.137 seconds for the 100 boards, NOT native frame time.
+- Outstanding native gates remain unchecked. No new validation run has
+  been pushed for this follow-up while an existing run is still queued.

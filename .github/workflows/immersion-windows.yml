@@ -247,6 +247,18 @@ jobs:
             Tee-Object -FilePath immersion-test-logs/all-mods.txt
           $full = $LASTEXITCODE
           if ($core -ne 0 -or $full -ne 0) { throw "Regression tests failed: core=$core all-mods=$full" }
+      - name: Run opt-in native multi-day NPC simulation
+        timeout-minutes: 60
+        shell: pwsh
+        run: |
+          $test = Get-ChildItem -Path . -File -Filter 'Cataclysm-test-vcpkg-static*.exe' | Select-Object -First 1
+          if (-not $test) { throw 'Cataclysm test executable missing' }
+          $mods = (python build-scripts/validate_immersion_data.py --mods-only).Trim()
+          if ($LASTEXITCODE -ne 0 -or -not $mods) { throw 'Could not discover Immersion mods' }
+          $options = 'IMM_NPC_AUTONOMY:true,IMM_LIVING_WORLD:true,IMM_DYNAMIC_SETTLEMENTS:true,IMM_HORDE_MIGRATION:true,IMM_LONG_SIEGE:true,WANDER_SPAWNS:true'
+          & $test.FullName '[immersion_long_sim]' --success --mods $mods --option_overrides $options --rng-seed 12345 --order lex --drop-world --user-dir immersion-test-long 2>&1 |
+            Tee-Object -FilePath immersion-test-logs/native-long.txt
+          if ($LASTEXITCODE -ne 0) { throw 'Native long simulation failed' }
       - name: Upload regression logs
         if: always()
         uses: actions/upload-artifact@v4

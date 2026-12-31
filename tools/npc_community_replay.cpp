@@ -93,6 +93,43 @@ int main()
     assert( std::any_of( joint.begin(), joint.end(), []( const c::member &m ) {
         return m.job == need::food;
     } ) );
+    // Extreme census workloads: use the maximum supported community count,
+    // verify unique assignments, disabled category handling, finite demand
+    // and stable replay. Profiling here measures policy only, not game turns.
+    const auto dense_start = std::chrono::steady_clock::now();
+    int dense_assignments = 0;
+    for( int trial = 0; trial < 100; ++trial ) {
+        std::vector<c::member> dense;
+        for( int i = 1; i <= 512; ++i ) {
+            c::member m{ i, static_cast<profession>( rng() % 9 ) };
+            m.available = rng() % 4 != 0;
+            for( std::size_t k = 1; k < m.priority.size(); ++k ) {
+                m.priority[k] = rng() % 4;
+                m.skill[k] = rng() % 11;
+            }
+            dense.push_back( m );
+        }
+        const immersion_life::reserves low{};
+        const auto jobs = c::assign( low, dense );
+        std::set<int> unique;
+        std::array<int, 6> totals{};
+        for( const auto &job : jobs ) {
+            assert( unique.insert( job.id ).second );
+            if( job.job != need::none ) {
+                assert( job.available );
+                assert( c::work_priority( job, job.job ) > 0 );
+                ++totals[static_cast<std::size_t>( job.job )];
+                ++dense_assignments;
+            }
+        }
+        for( const auto &demand : c::demands( low, 512 ) ) {
+            assert( totals[static_cast<std::size_t>( demand.resource )] <= demand.slots() );
+        }
+    }
+    const double dense_elapsed = std::chrono::duration<double>(
+        std::chrono::steady_clock::now() - dense_start ).count();
+    std::cout << "Dense census policy stress: 100 groups of 512, "
+              << dense_assignments << " assignments, " << dense_elapsed << " seconds.\n";
     // Stress transfer conservation and personal reserves, including failed inserts.
     int transfers = 0;
     for( int trial = 0; trial < 100000; ++trial ) {
@@ -127,6 +164,20 @@ int main()
     assert( c::lease_live( 50, 100, true ) );
     assert( !c::lease_live( 100, 100, true ) );
     assert( !c::lease_live( 50, 100, false ) );
+    // New shortage-departure event stays compatible with older saved events.
+    using immersion_life::event;
+    using immersion_life::event_kind;
+    std::vector<event> observed = { { event_kind::settlement_water, 100, 1, 2, 0 },
+                                    { event_kind::danger, 101, 2, 2, 0 } };
+    assert( immersion_life::remember( observed, { event_kind::left_shortage, 102, 1, 2, 0 } ) );
+    assert( observed.size() == 2 );
+    assert( !immersion_life::remember( observed, { event_kind::left_shortage, 103, 1, 2, 0 } ) );
+    const auto restored = immersion_life::decode( immersion_life::encode( observed ) );
+    assert( restored.size() == 2 && restored.back().kind == event_kind::left_shortage );
+    assert( immersion_life::relocation_allowed( need::water, 12*3600, 24*3600, false, true, true ) );
+    assert( !immersion_life::relocation_allowed( need::water, 12*3600-1, 24*3600, false, true, true ) );
+    assert( !immersion_life::relocation_allowed( need::water, 12*3600, 24*3600, true, true, true ) );
+    assert( !immersion_life::relocation_allowed( need::water, 48*3600, 24*3600, false, true, false ) );
     std::cout << "Policy replay: " << cities << " cities, " << population
               << " initial resident allocations; " << evaluations
               << " resident decisions, " << assigned << " assigned jobs, "

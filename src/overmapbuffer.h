@@ -201,6 +201,8 @@ class overmapbuffer
         void immersion_npc_handoff( npc &who, bool entering );
         std::vector<tripoint_abs_ms> immersion_storage_sites( const npc &who ) const;
         bool immersion_register_storage( const npc &who, const tripoint_abs_ms &tile );
+        bool immersion_toggle_storage_site( const npc &who, const tripoint_abs_ms &tile );
+        bool immersion_storage_allowed( const npc &who, const tripoint_abs_ms &tile ) const;
         bool immersion_controls_npc( const npc &who ) const;
         // Active-home lookup never generates or loads an overmap.
         std::optional<tripoint_abs_omt> immersion_local_home( npc &who );
@@ -208,6 +210,8 @@ class overmapbuffer
         bool immersion_observer( const npc &who ) const;
         immersion_life::need immersion_community_need( const npc &who ) const;
         std::optional<tripoint_abs_omt> immersion_evacuation( const npc &who ) const;
+        std::optional<tripoint_abs_omt> immersion_local_relocation( const npc &who,
+                immersion_life::need shortage ) const;
         bool immersion_safe_shelter( const tripoint_abs_omt &pos ) const;
         bool immersion_near_siege( const tripoint_abs_omt &pos ) const;
         // Called only by a powered, carried receiver; regular and urgent polls are bounded.
@@ -704,6 +708,7 @@ class overmapbuffer
             std::optional<community_view> community;
             // Stable absolute map coordinates; only observed real storage, never inventory copies.
             std::set<tripoint_abs_ms> storage_sites;
+            std::set<tripoint_abs_ms> storage_avoid;
             int desired = 0;
             int dispatched = 0; // actual members sent, not current living count
             int sieges = 0;

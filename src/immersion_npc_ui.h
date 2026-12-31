@@ -15,6 +15,8 @@
 #include "input_context.h"
 #include "item_location.h"
 #include "mutation.h"
+#include "map.h"
+#include "messages.h"
 #include "npc.h"
 #include "overmapbuffer.h"
 #include "uilist.h"
@@ -121,6 +123,8 @@ inline const char *shortage_name( immersion_life::need value )
 }
 inline constexpr int classic_menu = -2;
 inline constexpr int closed_menu = -1;
+inline constexpr int storage_menu = -3;
+inline constexpr int zones_menu = -4;
 
 // Read-only information; all commands return the already validated native
 // uilist entry identifier. No world actions execute inside drawing code.
@@ -147,6 +151,35 @@ class profile_window : public immersion_studio::window
         int value;
     };
     std::optional<priority_edit> pending_priority;
+    struct permission_edit {
+        ally_rule rule;
+        bool enabled;
+    };
+    std::optional<permission_edit> pending_permission;
+    void permission_controls() {
+        if( !who.is_player_ally() || who.is_enemy() || !who.is_active() ) { return; }
+        if( !ImGui::CollapsingHeader( _( "Companion permissions" ) ) ) { return; }
+        const std::pair<ally_rule, const char *> rules[] = {
+            { ally_rule::allow_pick_up, _( "Collect items" ) },
+            { ally_rule::allow_sleep, _( "Sleep when needed" ) },
+            { ally_rule::close_doors, _( "Close doors" ) },
+            { ally_rule::lock_doors, _( "Lock doors" ) },
+            { ally_rule::allow_pulp, _( "Pulp corpses" ) }
+        };
+        for( const auto &entry : rules ) {
+            bool enabled = who.rules.has_flag( entry.first, false );
+            const bool override_enabled = who.rules.has_override_enable( entry.first );
+            ImGui::BeginDisabled( override_enabled );
+            if( ImGui::Checkbox( entry.second, &enabled ) ) {
+                pending_permission = permission_edit{ entry.first, enabled };
+            }
+            ImGui::EndDisabled();
+            if( override_enabled ) {
+                ImGui::SameLine();
+                ImGui::TextDisabled( "%s", _( "Temporary override active" ) );
+            }
+        }
+    }
     void work_controls( const npc &resident ) {
         using immersion_life::need;
         if( !immersion_life::may_suggest_work( resident ) ) {
@@ -173,6 +206,17 @@ class profile_window : public immersion_studio::window
             return;
         }
         work_controls( who );
+        permission_controls();
+        if( who.is_player_ally() && who.assigned_camp ) {
+            if( ImGui::Button( _( "Manage camp zones" ) ) ) { result = zones_menu; done = true; }
+        }
+        if( immersion_life::may_suggest_work( who ) && who.maybe_get_value( immersion_life::community_key ) ) {
+            if( ImGui::Button( _( "Designate or remove storage tile" ) ) ) {
+                result = storage_menu;
+                done = true;
+            }
+            ImGui::TextDisabled( "%s", _( "Choose an empty nearby indoor tile." ) );
+        }
         if( who.maybe_get_value( immersion_life::community_key ) ) {
             if( const auto *view = overmap_buffer.immersion_community_view( who ) ) {
                 ImGui::Text( _( "Observed residents: %d" ), view->residents );
@@ -517,6 +561,17 @@ class profile_window : public immersion_studio::window
     public:
         // Apply after rendering; never mutate the world from an ImGui draw call.
         void apply_pending_priority() {
+            if( pending_permission ) {
+                for( npc &actor : g->all_npcs() ) {
+                    if( actor.getID() == who.getID() && actor.is_player_ally() && actor.is_active() &&
+                        !actor.is_enemy() && !actor.rules.has_override_enable( pending_permission->rule ) ) {
+                        if( pending_permission->enabled ) { actor.rules.set_flag( pending_permission->rule ); }
+                        else { actor.rules.clear_flag( pending_permission->rule ); }
+                        break;
+                    }
+                }
+                pending_permission.reset();
+            }
             if( !pending_priority ) { return; }
             for( npc &actor : g->all_npcs() ) {
                 if( actor.getID().get_value() == pending_priority->resident &&
@@ -554,25 +609,42 @@ inline int show_profile( const npc &who, const std::vector<uilist_entry> &action
         ctxt.register_action( a );
     }
     ctxt.set_timeout( 16 );
-    profile_window window( who, actions, last_tab, result, done, trusted );
-    while( window.get_is_open() && !done ) {
-        ui_manager::redraw();
-        window.apply_pending_priority();
-        if( done ) { break; }
-        const std::string key = ctxt.handle_input();
-        if( !ImGui::GetIO().WantTextInput && ctxt.get_raw_input().type != input_event_t::mouse ) {
-            if( key == "QUIT" ) { done = true; }
-            if( key == "IMM_VANILLA_MENU" ) { result = classic_menu; done = true; }
-            // Native hotkeys remain usable on all tabs.
-            for( const uilist_entry &action : actions ) {
-                if( action.enabled && action.hotkey &&
-                    *action.hotkey == ctxt.get_raw_input() ) {
-                    result = action.retval;
-                    done = true;
-                    break;
+    {
+        profile_window window( who, actions, last_tab, result, done, trusted );
+        while( window.get_is_open() && !done ) {
+            ui_manager::redraw();
+            window.apply_pending_priority();
+            if( done ) { break; }
+            const std::string key = ctxt.handle_input();
+            if( !ImGui::GetIO().WantTextInput && ctxt.get_raw_input().type != input_event_t::mouse ) {
+                if( key == "QUIT" ) { done = true; }
+                if( key == "IMM_VANILLA_MENU" ) { result = classic_menu; done = true; }
+                // Native hotkeys remain usable on all tabs.
+                for( const uilist_entry &action : actions ) {
+                    if( action.enabled && action.hotkey &&
+                        *action.hotkey == ctxt.get_raw_input() ) {
+                        result = action.retval;
+                        done = true;
+                        break;
+                    }
                 }
             }
         }
+    }
+    // The ImGui window must be gone before opening native tile/zone UI.
+    if( result == zones_menu ) {
+        if( who.is_active() && who.is_player_ally() && who.assigned_camp ) { g->zones_manager(); }
+        return closed_menu;
+    }
+    if( result == storage_menu ) {
+        if( const auto tile = g->look_around(); tile && who.is_active() ) {
+            if( overmap_buffer.immersion_toggle_storage_site( who, get_map().get_abs( *tile ) ) ) {
+                add_msg( m_info, _( "Shared storage designation updated." ) );
+            } else {
+                add_msg( m_info, _( "That tile is not eligible for shared storage." ) );
+            }
+        }
+        return closed_menu;
     }
     return result;
 }

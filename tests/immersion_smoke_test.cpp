@@ -5,6 +5,7 @@
 #include <sstream>
 #include <set>
 #include <map>
+#include <chrono>
 
 #include "avatar.h"
 #include "activity_actor_definitions.h"
@@ -17,6 +18,7 @@
 #include "memory_fast.h"
 #include "game_inventory.h"
 #include "game.h"
+#include "faction.h"
 #include "immersion_life.h"
 #include "immersion_artifact_policy.h"
 #include "monster.h"
@@ -193,6 +195,9 @@ TEST_CASE( "immersion_shared_storage_save_and_priority", "[immersion][npc][commu
     input.member( "kind", 1 );
     input.member( "storage_sites", std::vector<tripoint_abs_ms>{ zone, zone,
                  project_to<coords::ms>( tripoint_abs_omt( 5, 6, 0 ) ) } );
+    const auto removed = zone + point_rel_ms( 1, 0 );
+    input.member( "storage_avoid", std::vector<tripoint_abs_ms>{ removed, removed,
+                 project_to<coords::ms>( tripoint_abs_omt( 5, 6, 0 ) ) } );
     input.end_object();
     input.end_array();
     input.end_object();
@@ -207,6 +212,7 @@ TEST_CASE( "immersion_shared_storage_save_and_priority", "[immersion][npc][commu
     for( JsonObject row : settlements ) {
         row.allow_omitted_members();
         CHECK( row.get_array( "storage_sites" ).size() == 1 );
+        CHECK( row.get_array( "storage_avoid" ).size() == 1 );
     }
 }
 
@@ -1415,6 +1421,47 @@ TEST_CASE( "immersion_starting_resident_moves_when_hungry", "[immersion][autonom
     calendar::turn = old_time;
 }
 
+// Identity and permissions exercise real loaded NPCs. Native mission and
+// follower orders must not be mistaken for an independent work assignment.
+TEST_CASE( "immersion_native_identity_and_work_permissions", "[immersion][npc][brain]" )
+{
+    override_option companion( "IMM_NPC_COMPANION_AUTONOMY", "true" );
+    clear_map();
+    const tripoint_bub_ms origin{ 60, 60, 0 };
+    auto actor = make_shared_fast<npc>();
+    actor->normalize();
+    actor->randomize( npc_class_id::NULL_ID() );
+    actor->spawn_at_precise( get_map().get_abs( origin ) );
+    overmap_buffer.insert_npc( actor );
+    g->load_npcs();
+    clear_character( *actor );
+    actor->set_fac( faction_id( "no_faction" ) );
+    actor->mission = NPC_MISSION_NULL;
+    actor->set_attitude( NPCATT_NULL );
+    actor->set_known_to_u( true );
+    actor->op_of_u.trust = 6;
+    CHECK( actor->is_active() );
+    CHECK( immersion_autonomy::safe_identity( *actor ) );
+    CHECK( immersion_life::set_work_priority( *actor, immersion_life::need::water, 3 ) );
+    actor->mission = NPC_MISSION_GUARD;
+    CHECK_FALSE( immersion_autonomy::safe_identity( *actor ) );
+    CHECK_FALSE( immersion_life::set_work_priority( *actor, immersion_life::need::water, 0 ) );
+    actor->mission = NPC_MISSION_NULL;
+    actor->set_attitude( NPCATT_KILL );
+    CHECK_FALSE( immersion_autonomy::safe_identity( *actor ) );
+    CHECK( immersion_autonomy::safe_identity( *actor, true ) );
+    CHECK_FALSE( immersion_life::may_suggest_work( *actor ) );
+    actor->set_attitude( NPCATT_NULL );
+    actor->set_fac( faction_id( "your_followers" ) );
+    actor->set_attitude( NPCATT_FOLLOW );
+    CHECK( actor->is_player_ally() );
+    CHECK_FALSE( immersion_autonomy::companion_allowed( *actor ) );
+    actor->set_attitude( NPCATT_WAIT );
+    CHECK( immersion_autonomy::companion_allowed( *actor ) );
+    CHECK( immersion_life::work_priority( *actor, immersion_life::need::water ) == 3 );
+    clear_npcs();
+}
+
 // Sample the actual move dispatcher with five simultaneously loaded residents.
 // This is not a full continuous six-hour game simulation: physiology and the
 // ordinary game turn loop are covered separately by the integration gate.
@@ -1479,6 +1526,104 @@ TEST_CASE( "immersion_five_resident_native_dispatch", "[immersion][npc][communit
     calendar::turn = original_time;
 }
 
+// Direct native storage adapter regression: two hungry actors draw from one
+// physical stack. Neither a simulated item count nor the score policy counts
+// as a successful transfer here.
+TEST_CASE( "immersion_native_shared_stock_two_consumers", "[immersion][npc][community]" )
+{
+    override_option enabled( "IMM_NPC_AUTONOMY", "true" );
+    clear_map();
+    clear_avatar();
+    map &here = get_map();
+    avatar &u = get_avatar();
+    const tripoint_bub_ms original_player = u.pos_bub();
+    const time_point original_time = calendar::turn;
+    set_time_to_day();
+    const tripoint_bub_ms origin{ 60, 60, 0 };
+    for( int x = -3; x <= 8; ++x ) {
+        for( int y = -3; y <= 8; ++y ) {
+            here.ter_set( origin + point( x, y ), ter_str_id( "t_floor" ) );
+        }
+    }
+    here.build_map_cache( 0, true );
+    u.setpos( here, origin + point( 8, 8 ) );
+    const auto home = project_to<coords::omt>( here.get_abs( origin ) );
+    const tripoint_bub_ms stock = origin + point( 0, 1 );
+    const std::string tag = immersion_living_world::community_stockpile( home.x(), home.y(), home.z() );
+    std::vector<shared_ptr_fast<npc>> actors;
+    std::vector<faction_id> factions;
+    for( int i = 1; i >= 0; --i ) {
+        auto actor = make_shared_fast<npc>();
+        actor->normalize();
+        actor->randomize( npc_class_id::NULL_ID() );
+        const auto position = origin + point( i, 0 );
+        actor->spawn_at_precise( here.get_abs( position ) );
+        overmap_buffer.insert_npc( actor );
+        g->load_npcs();
+        clear_character( *actor );
+        actor->setpos( here, position );
+        const faction_id id( "solo_immersion_stock_test_" + std::to_string( actor->getID().get_value() ) );
+        faction *created = g->faction_manager_ptr->add_new_faction( actor->get_name(), id,
+                           faction_id( "no_faction" ) );
+        CHECK( created != nullptr );
+        if( created ) {
+            actor->set_fac( id );
+            factions.push_back( id );
+        }
+        actor->mission = NPC_MISSION_SHELTER;
+        actor->set_attitude( NPCATT_NULL );
+        actor->toggle_trait( trait_id( "NPC_STARTING_NPC" ) );
+        actor->set_hunger( 120 );
+        actor->set_thirst( 0 );
+        actor->set_sleepiness( 0 );
+        actor->set_value( immersion_autonomy::home_key, project_to<coords::ms>( home ) );
+        actor->set_value( immersion_life::community_key, project_to<coords::ms>( home ) );
+        actor->set_value( immersion_living_world::stockpile_key, here.get_abs( stock ) );
+        item pack( itype_id( "backpack" ) );
+        pack.set_owner( *actor );
+        actor->wear_item( pack, false );
+        actors.push_back( actor );
+    }
+    itype_id food_id;
+    for( const char *candidate : { "crackers", "granola", "bread" } ) {
+        const itype_id id( candidate );
+        if( id.is_valid() ) {
+            item sample( id );
+            if( sample.count_by_charges() && sample.is_food() &&
+                actors[0]->will_eat( sample ).success() && actors[1]->will_eat( sample ).success() ) {
+                food_id = id;
+                break;
+            }
+        }
+    }
+    CHECK_FALSE( food_id.is_null() );
+    if( !food_id.is_null() ) {
+        item food( food_id );
+        food.charges = 20;
+        food.set_owner( *actors.front() );
+        food.set_var( immersion_living_world::stockpile_key, tag );
+        here.add_item_or_charges( stock, food, false );
+        for( const auto &actor : actors ) {
+            actor->set_moves( 100 );
+            CHECK( actor->immersion_local_routine( true ) );
+            CHECK( actor->charges_of( food_id ) == 4 );
+        }
+        int remaining = 0;
+        for( const item &it : here.i_at( stock ) ) {
+            if( it.typeId() == food_id ) { remaining += it.charges; }
+        }
+        CHECK( remaining == 12 );
+        CHECK( remaining + actors[0]->charges_of( food_id ) + actors[1]->charges_of( food_id ) == 20 );
+    }
+    clear_npcs();
+    for( const faction_id &id : factions ) {
+        g->faction_manager_ptr->remove_faction( id );
+    }
+    here.i_clear( stock );
+    u.setpos( here, original_player );
+    calendar::turn = original_time;
+}
+
 // Exercise native body updates, turn processing and NPC dispatch with a
 // real resident for a full in-game day. This is a local NPC scenario, not the entire
 // game loop (weather, player actions and regional combat are not simulated).
@@ -1538,6 +1683,125 @@ TEST_CASE( "immersion_resident_day_body_and_dispatch", "[immersion][npc][simulat
     CHECK( actor->mission == NPC_MISSION_SHELTER );
     clear_npcs();
     u.setpos( here, player_start );
+    calendar::turn = original_time;
+}
+
+// Opt-in expensive native simulator. Five real actors share a physical
+// shelter and finite provisions for two continuous in-game days, with the
+// actual NPC body, turn and move dispatch called every second. This is NOT
+// an entire game loop and excludes unloaded combat/world map generation.
+TEST_CASE( "immersion_five_resident_two_day_native_simulation", "[.][immersion_long_sim]" )
+{
+    override_option enabled( "IMM_NPC_AUTONOMY", "true" );
+    clear_map();
+    clear_avatar();
+    map &here = get_map();
+    avatar &u = get_avatar();
+    const tripoint_bub_ms original_player = u.pos_bub();
+    const time_point original_time = calendar::turn;
+    set_time_to_day();
+    const tripoint_bub_ms origin{ 60, 60, 0 };
+    const auto home = project_to<coords::omt>( here.get_abs( origin ) );
+    for( int x = -5; x <= 8; ++x ) {
+        for( int y = -5; y <= 8; ++y ) {
+            here.ter_set( origin + point( x, y ), ter_str_id( "t_floor" ) );
+        }
+    }
+    here.build_map_cache( 0, true );
+    u.setpos( here, origin + point( 8, 8 ) );
+    const tripoint_bub_ms stock = origin + point( 0, 2 );
+    const std::string tag = immersion_living_world::community_stockpile( home.x(), home.y(), home.z() );
+    std::vector<shared_ptr_fast<npc>> actors;
+    std::vector<faction_id> factions;
+    const char *classes[] = { "NC_EC_SS_COOK", "NC_EC_SS_MEDIC", "NC_EC_SS_SCOUT",
+                              "NC_EC_SS_MECHANIC", "NC_EC_SS_TAILOR" };
+    for( int i = 4; i >= 0; --i ) {
+        const auto position = origin + point( i, 0 );
+        auto actor = make_shared_fast<npc>();
+        actor->normalize();
+        const npc_class_id type( classes[i] );
+        actor->randomize( type.is_valid() ? type : npc_class_id::NULL_ID() );
+        actor->spawn_at_precise( here.get_abs( position ) );
+        overmap_buffer.insert_npc( actor );
+        g->load_npcs();
+        clear_character( *actor );
+        actor->setpos( here, position );
+        const faction_id id( "solo_immersion_long_test_" + std::to_string( actor->getID().get_value() ) );
+        faction *created = g->faction_manager_ptr->add_new_faction( actor->get_name(), id,
+                           faction_id( "no_faction" ) );
+        CHECK( created != nullptr );
+        if( created ) {
+            actor->set_fac( id );
+            factions.push_back( id );
+        }
+        actor->mission = NPC_MISSION_SHELTER;
+        actor->set_attitude( NPCATT_NULL );
+        actor->toggle_trait( trait_id( "NPC_STARTING_NPC" ) );
+        actor->set_hunger( i % 2 == 0 ? 50 : 100 );
+        actor->set_thirst( i % 2 == 0 ? 80 : 20 );
+        actor->set_sleepiness( 0 );
+        actor->set_value( immersion_autonomy::home_key, project_to<coords::ms>( home ) );
+        actor->set_value( immersion_life::community_key, project_to<coords::ms>( home ) );
+        actor->set_value( immersion_living_world::stockpile_key, here.get_abs( stock ) );
+        item pack( itype_id( "backpack" ) );
+        pack.set_owner( *actor );
+        actor->wear_item( pack, false );
+        actors.push_back( actor );
+    }
+    const auto &owner = *actors.front();
+    // Deliberately finite real supplies: not regenerated when the group is hungry.
+    for( int i = 0; i < 12; ++i ) {
+        item food( itype_id( "crackers" ) );
+        food.set_owner( owner );
+        food.set_var( immersion_living_world::stockpile_key, tag );
+        here.add_item_or_charges( stock, food, false );
+        item water( itype_id( "water_clean" ), calendar::turn, 2 );
+        item bottle( itype_id( "bottle_plastic" ) );
+        if( bottle.put_in( water, pocket_type::CONTAINER ).success() ) {
+            bottle.set_owner( owner );
+            bottle.set_var( immersion_living_world::stockpile_key, tag );
+            here.add_item_or_charges( stock, bottle, false );
+        }
+    }
+    std::map<int, std::set<tripoint_abs_ms>> visited;
+    int collisions = 0, died = 0;
+    const auto begin = std::chrono::steady_clock::now();
+    for( int second = 0; second < 48 * 60 * 60; ++second ) {
+        std::set<tripoint_abs_ms> occupied;
+        for( const auto &actor : actors ) {
+            if( actor->is_dead_state() || !actor->is_active() ) { continue; }
+            actor->npc_update_body();
+            actor->process_turn();
+            for( int action = 0; action < 10 && actor->get_moves() > 0; ++action ) {
+                const int before = actor->get_moves();
+                actor->move();
+                if( actor->get_moves() >= before ) { break; }
+            }
+            if( !actor->is_dead_state() ) {
+                visited[actor->getID().get_value()].insert( actor->pos_abs() );
+                if( !occupied.insert( actor->pos_abs() ).second ) { ++collisions; }
+            }
+        }
+        calendar::turn += 1_seconds;
+    }
+    int movers = 0;
+    for( const auto &actor : actors ) {
+        if( visited[actor->getID().get_value()].size() > 1 ) { ++movers; }
+        if( actor->is_dead_state() ) { ++died; }
+    }
+    INFO( "Two-day native dispatch wall seconds: " <<
+          std::chrono::duration<double>( std::chrono::steady_clock::now() - begin ).count() );
+    INFO( "Survivors dead following finite-provision scenario: " << died );
+    CHECK( movers == 5 );
+    CHECK( collisions == 0 );
+    // A shortage may be fatal. Survival is an observed outcome, not faked by
+    // replenishing the group or resetting hunger to make the test pass.
+    clear_npcs();
+    for( const faction_id &id : factions ) {
+        g->faction_manager_ptr->remove_faction( id );
+    }
+    here.i_clear( stock );
+    u.setpos( here, original_player );
     calendar::turn = original_time;
 }
 

@@ -2300,7 +2300,8 @@ void overmapbuffer::receive_survivor_radio( time_point now, const tripoint_abs_o
     }
     const auto event_key = []( const immersion_life::event &e, int id ) {
         auto key = location_key( "event:" + std::to_string( static_cast<int>( e.kind ) ), e.x, e.y, e.z );
-        if( e.kind == immersion_life::event_kind::evacuated || e.kind == immersion_life::event_kind::resettled ) {
+        if( e.kind == immersion_life::event_kind::evacuated || e.kind == immersion_life::event_kind::resettled ||
+            e.kind == immersion_life::event_kind::left_shortage ) {
             return personal_key( key, id );
         }
         return key;
@@ -2434,6 +2435,8 @@ void overmapbuffer::receive_survivor_radio( time_point now, const tripoint_abs_o
                         report = _( "Our shelter is running low on drinking water." ); break;
                     case event_kind::treated_survivor:
                         report = _( "Finished treating another survivor here. We're making do with what we have." ); break;
+                    case event_kind::left_shortage:
+                        report = _( "I left our shelter after supplies ran low. Don't count on finding me there." ); break;
                 }
                 event.reported = true;
                 who.set_value( immersion_life::events_key, immersion_life::encode( events ) );
@@ -2869,6 +2872,14 @@ std::vector<tripoint_abs_ms> overmapbuffer::immersion_storage_sites( const npc &
     return { site->second.storage_sites.begin(), site->second.storage_sites.end() };
 }
 
+bool overmapbuffer::immersion_storage_allowed( const npc &who, const tripoint_abs_ms &tile ) const
+{
+    const diag_value *member = who.maybe_get_value( immersion_life::community_key );
+    if( !member || !member->is_tripoint() ) { return true; }
+    const auto site = immersion_settlements.find( project_to<coords::omt>( member->tripoint() ) );
+    return site == immersion_settlements.end() || !site->second.storage_avoid.count( tile );
+}
+
 bool overmapbuffer::immersion_register_storage( const npc &who, const tripoint_abs_ms &tile )
 {
     const diag_value *member = who.maybe_get_value( immersion_life::community_key );
@@ -2879,6 +2890,7 @@ bool overmapbuffer::immersion_register_storage( const npc &who, const tripoint_a
     if( project_to<coords::omt>( tile ) != home || site == immersion_settlements.end() ||
         site->second.kind != 1 || site->second.evacuate_until > calendar::turn ) { return false; }
     auto &zones = site->second.storage_sites;
+    if( !immersion_storage_allowed( who, tile ) ) { return false; }
     if( zones.count( tile ) ) { return true; }
     if( zones.size() >= 12 ) { return false; }
     // Physical goods must already exist and have the correct shared tag.
@@ -2893,6 +2905,43 @@ bool overmapbuffer::immersion_register_storage( const npc &who, const tripoint_a
         }
     }
     return false;
+}
+
+// Player suggestion for an EMPTY, observed storage location. Never retag
+// somebody else's items or silently delete a stockpile. The actor's native
+// ownership, trust and physical access still decide whether it can be used.
+bool overmapbuffer::immersion_toggle_storage_site( const npc &who, const tripoint_abs_ms &absolute )
+{
+    if( !immersion_life::may_suggest_work( who ) || !get_map().inbounds( absolute ) ) { return false; }
+    const diag_value *member = who.maybe_get_value( immersion_life::community_key );
+    if( !member || !member->is_tripoint() ) { return false; }
+    const auto home = project_to<coords::omt>( member->tripoint() );
+    auto site = immersion_settlements.find( home );
+    if( project_to<coords::omt>( absolute ) != home || site == immersion_settlements.end() ||
+        site->second.kind != 1 || site->second.evacuate_until > calendar::turn ) { return false; }
+    map &here = get_map();
+    const tripoint_bub_ms tile = here.get_bub( absolute );
+    if( tile.z() != who.posz() || rl_dist( tile, who.pos_bub() ) > SEEX * 2 ||
+        !who.sees( here, tile ) || !get_player_character().sees( here, tile ) ||
+        !here.i_at( tile ).empty() || here.veh_at( tile ) ||
+        here.has_flag( ter_furn_flag::TFLAG_SEALED, tile ) ||
+        here.has_flag( ter_furn_flag::TFLAG_DESTROY_ITEM, tile ) ||
+        here.has_flag( ter_furn_flag::TFLAG_SWIMMABLE, tile ) ||
+        !here.has_floor( tile ) || !here.can_put_items( tile ) || here.is_outside( tile ) ||
+        here.dangerous_field_at( tile ) || here.can_see_trap_at( tile, who ) ||
+        g->check_zone( zone_type_id( "NO_NPC_PICKUP" ), tile ) ) { return false; }
+    auto &zones = site->second.storage_sites;
+    if( zones.count( absolute ) ) {
+        if( site->second.storage_avoid.size() >= 12 ) { return false; }
+        zones.erase( absolute );
+        site->second.storage_avoid.insert( absolute );
+    } else {
+        if( zones.size() >= 12 ) { return false; }
+        site->second.storage_avoid.erase( absolute );
+        zones.insert( absolute );
+    }
+    immersion_note_community_change( home );
+    return true;
 }
 
 const overmapbuffer::community_view *overmapbuffer::immersion_community_view(
@@ -2960,6 +3009,36 @@ std::optional<tripoint_abs_omt> overmapbuffer::immersion_evacuation( const npc &
         return site->second.evacuation_target;
     }
     return std::nullopt;
+}
+
+std::optional<tripoint_abs_omt> overmapbuffer::immersion_local_relocation(
+    const npc &who, immersion_life::need shortage ) const
+{
+    if( !get_option<bool>( "IMM_DYNAMIC_SETTLEMENTS" ) || !who.is_active() ||
+        ( shortage != immersion_life::need::food && shortage != immersion_life::need::water ) ) {
+        return std::nullopt;
+    }
+    // A plausible nearby landmark is a destination, not an inventory promise.
+    // Only already loaded overmap terrain and reality-bubble tiles are queried.
+    const auto origin = who.pos_abs_omt();
+    std::optional<tripoint_abs_omt> best;
+    int best_dist = 4;
+    for( int x = -3; x <= 3; ++x ) {
+        for( int y = -3; y <= 3; ++y ) {
+            const auto candidate = origin + point_rel_omt( x, y );
+            const int distance = square_dist( origin.xy(), candidate.xy() );
+            if( distance == 0 || distance >= best_dist || !get_map().inbounds( candidate ) ||
+                !immersion_safe_shelter( candidate ) ) { continue; }
+            const auto om = overmaps.find( project_to<coords::om>( candidate.xy() ) );
+            if( om == overmaps.end() ) { continue; }
+            const auto local = project_remain<coords::om>( candidate.xy() ).remainder;
+            if( !immersion_life::preferred_site( shortage,
+                    om->second->ter( { local, 0 } )->get_type_id().str() ) ) { continue; }
+            best = candidate;
+            best_dist = distance;
+        }
+    }
+    return best;
 }
 
 bool overmapbuffer::immersion_near_siege( const tripoint_abs_omt &pos ) const
@@ -3493,6 +3572,8 @@ void overmapbuffer::advance_immersion_world( time_point now, const tripoint_abs_
                     rec.route.clear();
                     who->remove_value( "imm_evac_departure" );
                     who->remove_value( "imm_evac_destination" );
+                    who->remove_value( "imm_relocation_requested" );
+                    who->remove_value( "imm_evac_started" );
                     rec.phase = 0;
                     rec.due = now + 2_hours;
                 } else {
@@ -3507,6 +3588,8 @@ void overmapbuffer::advance_immersion_world( time_point now, const tripoint_abs_
                         rec.phase = 0;
                         who->remove_value( "imm_evac_departure" );
                         who->remove_value( "imm_evac_destination" );
+                        who->remove_value( "imm_relocation_requested" );
+                        who->remove_value( "imm_evac_started" );
                         rec.due = now + 2_hours;
                         immersion_due.emplace( rec.due, id );
                         continue;
@@ -3521,7 +3604,12 @@ void overmapbuffer::advance_immersion_world( time_point now, const tripoint_abs_
                             who->remove_value( immersion_life::return_key );
                             who->remove_value( immersion_life::community_key );
                             who->set_value( "imm_evac_destination", project_to<coords::ms>( rec.home ) );
-                            immersion_life::record( *who, immersion_life::event_kind::evacuated, former );
+                            const bool shortage = who->maybe_get_value( "imm_relocation_requested" ) != nullptr;
+                            immersion_life::record( *who, shortage ? immersion_life::event_kind::left_shortage :
+                                                    immersion_life::event_kind::evacuated, former );
+                            if( shortage ) {
+                                who->set_value( immersion_life::relocation_key, to_turn<int>( now ) );
+                            }
                         }
                         who->remove_value( "imm_evac_departure" );
                     }
@@ -3551,6 +3639,8 @@ void overmapbuffer::advance_immersion_world( time_point now, const tripoint_abs_
                             }
                             if( evac_arrival ) {
                                 who->remove_value( "imm_evac_destination" );
+                                who->remove_value( "imm_relocation_requested" );
+                                who->remove_value( "imm_evac_started" );
                             }
                         }
                         rec.phase = rec.phase == 1 ? 2 : 0;
@@ -3767,6 +3857,10 @@ void overmapbuffer::serialize_immersion_world( JsonOut &json ) const
         json.start_array();
         for( const auto &tile : r.storage_sites ) { json.write( tile ); }
         json.end_array();
+        json.member( "storage_avoid" );
+        json.start_array();
+        for( const auto &tile : r.storage_avoid ) { json.write( tile ); }
+        json.end_array();
         json.end_object();
     }
     json.end_array();
@@ -3977,6 +4071,17 @@ void overmapbuffer::deserialize_immersion_world( const JsonValue &value )
                     tile.read( coordinate );
                     if( r.kind == 1 && project_to<coords::omt>( coordinate ) == pos ) {
                         r.storage_sites.insert( coordinate );
+                    }
+                }
+            }
+            if( row.has_member( "storage_avoid" ) ) {
+                for( JsonValue tile : row.get_array( "storage_avoid" ) ) {
+                    if( r.storage_avoid.size() >= 12 ) { break; }
+                    tripoint_abs_ms coordinate;
+                    tile.read( coordinate );
+                    if( r.kind == 1 && project_to<coords::omt>( coordinate ) == pos ) {
+                        r.storage_avoid.insert( coordinate );
+                        r.storage_sites.erase( coordinate );
                     }
                 }
             }
