@@ -544,15 +544,19 @@ class monster : public Creature
         character_id dragged_foe_id; // id of character being dragged by the monster
         // The host owns one actual relic. Its seed determines persistent traits and appearance.
         int artifact_seed = 0;
+        int artifact_generation = 1;
         bool artifact_spent = false;
         immersion_artifact::profile artifact_profile;
         cata::value_ptr<item> artifact_relic;
         int artifact_stage() const;
-        int artifact_power( immersion_artifact::trait id ) const;
+        int artifact_power( const std::string &id ) const;
+        int artifact_modifier( std::string_view id ) const;
         bool artifact_female() const;
         void initialize_artifact( bool evolve = false );
         void refresh_artifact_enchantments();
         void process_artifact_pulse();
+        void process_artifact_trail( map &here, const tripoint_bub_ms &previous );
+        bool artifact_attack_enabled( std::string_view id ) const;
         void artifact_hit( Creature &target );
 
         cata::value_ptr<item> tied_item; // item used to tie the monster

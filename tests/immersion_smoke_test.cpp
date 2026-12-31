@@ -1,6 +1,7 @@
 #include <algorithm>
 #include <array>
 #include <cstdlib>
+#include <set>
 #include <string>
 #include <sstream>
 
@@ -10,13 +11,16 @@
 #include "cata_variant.h"
 #include "cata_catch.h"
 #include "coordinates.h"
+#include "damage.h"
 #include "map.h"
 #include "memory_fast.h"
 #include "game_inventory.h"
 #include "game.h"
+#include "field_type.h"
 #include "immersion_life.h"
 #include "immersion_artifact_policy.h"
 #include "monster.h"
+#include "mtype.h"
 #include "item.h"
 #include "immersion_ui.h"
 #include "immersion_controls.h"
@@ -697,24 +701,23 @@ TEST_CASE( "immersion_survivor_radio_save_and_no_catchup", "[immersion][radio]" 
     };
     const std::string initial = snapshot( empty );
     const size_t messages = Messages::size();
+    // A live poll must work even if the tool is processed off the exact second.
     empty.receive_survivor_radio( scheduled + 1_turns, pos );
-    CHECK( snapshot( empty ) == initial );
-    empty.receive_survivor_radio( scheduled, pos );
     CHECK( Messages::size() == messages ); // no NPCs, no invented report
     const std::string consumed = snapshot( empty );
     CHECK( consumed != initial );
-    empty.receive_survivor_radio( scheduled, pos + point::east );
+    empty.receive_survivor_radio( scheduled + 2_turns, pos + point::east );
     CHECK( snapshot( empty ) == consumed ); // same instant, new region/receiver
     overmapbuffer restored;
     restored.deserialize_immersion_world( json_loader::from_string( consumed ) );
     CHECK( snapshot( restored ) == consumed );
-    restored.receive_survivor_radio( scheduled, pos );
+    restored.receive_survivor_radio( scheduled + 2_turns, pos );
     CHECK( snapshot( restored ) == consumed );
     // Old saves have no radio fields; loading one initializes an empty network.
     restored.deserialize_immersion_world( json_loader::from_string(
             R"({"version":2,"actors":[],"sites":[],"regions":[],"settlements":[]})" ) );
     CHECK( snapshot( restored ) == initial );
-    restored.receive_survivor_radio( scheduled, tripoint_abs_omt( 20, 20, -3 ) );
+    restored.receive_survivor_radio( scheduled + 1_turns, tripoint_abs_omt( 20, 20, -3 ) );
     CHECK( Messages::size() == messages );
     CHECK( snapshot( restored ) == consumed );
 }
@@ -781,6 +784,26 @@ TEST_CASE( "immersion_radio_powered_receiver_live_day", "[immersion][radio][npc]
     if( !immersion_life::observations( *resident ).empty() ) {
         CHECK_FALSE( immersion_life::observations( *resident ).front().reported );
     }
+    // Test the real worn/wielded inventory loop before seeding a report in the
+    // full-day exercise below. Ordinary receiver power and a live resident
+    // must be enough for an initial contact, even off the exact second.
+    resident->remove_value( immersion_life::events_key );
+    u.set_wielded_item( receiver );
+    item_location carried = u.get_wielded_item();
+    REQUIRE( carried );
+    calendar::turn = start + 17_seconds;
+    Messages::clear_messages();
+    u.process_items( &here );
+    const auto first_messages = Messages::recent_messages( 100 );
+    CHECK( std::any_of( first_messages.begin(), first_messages.end(), []( const auto &message ) {
+        return message.second.find( "Radio | " ) != std::string::npos;
+    } ) );
+    CHECK( carried->active );
+    u.remove_weapon();
+    overmap_buffer.deserialize_immersion_world( json_loader::from_string(
+                R"({"version":2,"actors":[],"sites":[],"regions":[],"settlements":[]})" ) );
+    calendar::turn = start;
+    immersion_life::record( *resident, immersion_life::event_kind::danger, resident->pos_abs_omt() );
     // Test the powered tool path, including native tick action, for a full day.
     Messages::clear_messages();
     for( int second = 0; second < 24 * 60 * 60; ++second ) {
@@ -1044,7 +1067,7 @@ TEST_CASE( "immersion_starting_resident_moves_when_hungry", "[immersion][autonom
     get_avatar().setpos( here, origin + point( 0, 3 ) );
     shared_ptr_fast<npc> resident = make_shared_fast<npc>();
     resident->normalize();
-    resident->randomize( npc_class_id::NULL_ID() );
+    resident->randomize( npc_class_id( "NC_DOCTOR" ) );
     resident->spawn_at_precise( here.get_abs( origin ) );
     overmap_buffer.insert_npc( resident );
     g->load_npcs();
@@ -1053,17 +1076,28 @@ TEST_CASE( "immersion_starting_resident_moves_when_hungry", "[immersion][autonom
     resident->mission = NPC_MISSION_SHELTER;
     resident->set_fac( faction_id( "no_faction" ) );
     resident->toggle_trait( trait_id( "NPC_STARTING_NPC" ) );
-    resident->set_hunger( 100 );
-    resident->set_thirst( 80 );
+    SECTION( "hungry resident" ) {
+        resident->set_hunger( 100 );
+        resident->set_thirst( 80 );
+    }
+    SECTION( "well-fed resident like a no-NPC-food world" ) {
+        resident->set_hunger( 0 );
+        resident->set_thirst( 0 );
+    }
     resident->set_sleepiness( 0 );
     resident->set_value( immersion_autonomy::home_key, resident->pos_abs() );
     const time_point old_time = calendar::turn;
     set_time_to_day();
     REQUIRE( resident->is_active() );
+    // This is the class from the reported save, not a generic synthetic NPC.
+    REQUIRE( resident->is_shopkeeper() );
+    resident->mission = NPC_MISSION_SHOPKEEP;
+    CHECK_FALSE( immersion_autonomy::safe_identity( *resident ) );
+    resident->mission = NPC_MISSION_SHELTER;
     REQUIRE( immersion_life::shelter_resident( *resident ) );
     REQUIRE( overmap_buffer.immersion_local_routines_allowed( *resident ) );
     const tripoint_abs_ms start = resident->pos_abs();
-    for( int i = 0; i < 30 && resident->pos_abs() == start; ++i ) {
+    for( int i = 0; i < 720 && resident->pos_abs() == start; ++i ) {
         resident->set_moves( 100 );
         resident->move();
         calendar::turn += 10_seconds;
@@ -1402,28 +1436,66 @@ TEST_CASE( "immersion_connected_reliability_2_policy", "[immersion][integration]
 TEST_CASE( "immersion_artifact_profile_evolution", "[immersion][artifact]" )
 {
     namespace art = immersion_artifact;
+    art::configuration config;
+    for( int i = 0; i < 20; ++i ) {
+        art::ability def;
+        def.id = "arbitrary_boon_" + std::to_string( i );
+        config.abilities.push_back( def );
+    }
+    for( int i = 0; i < 10; ++i ) {
+        art::ability def;
+        def.id = "arbitrary_curse_" + std::to_string( i );
+        def.positive = false;
+        config.abilities.push_back( def );
+    }
+    config.abilities.front().modifiers["test_stat"] = 3;
+    const art::stage_rules first{ 1, 1, 0, { 0 }, { 2 }, { 80, 98, 100 }, 5, "native", 500, 1500, 5, -1500 };
+    const art::stage_rules second{ 2, 2, 1, { 0 }, { 3 }, { 45, 85, 99 }, 12, "native", 1500, 3000, 8, -3000 };
+    const art::stage_rules third{ 3, 3, 1, { 0, 1 }, { 3, 4 }, { 15, 55, 95 }, 25, "native", 3000, 6000, 12, -6000 };
     for( unsigned seed = 1; seed <= 1024; ++seed ) {
-        const auto a = art::generate( seed, 1 );
-        const auto b = art::generate( seed, 2 );
-        const auto c = art::generate( seed, 3 );
+        config.rules = first;
+        const auto a = art::generate( seed, config );
+        CHECK( art::resonance_target( seed, first ) >= 500 );
+        CHECK( art::resonance_target( seed, first ) <= 1500 );
+        CHECK( art::resonance_target( seed, second ) >= 1500 );
+        CHECK( art::resonance_target( seed, second ) <= 3000 );
+        CHECK( art::resonance_target( seed, third ) >= 3000 );
+        CHECK( art::resonance_target( seed, third ) <= 6000 );
+        config.rules = second;
+        const auto b = art::generate( seed, config );
+        config.rules = third;
+        const auto c = art::generate( seed, config );
         CHECK( a.female == b.female );
         CHECK( b.female == c.female );
         CHECK( a.drop_roll == c.drop_roll );
         CHECK( a.quality <= b.quality );
         CHECK( b.quality <= c.quality );
+        CHECK( a.positive_count >= 1 );
+        CHECK( a.positive_count <= 2 );
+        CHECK( b.positive_count >= 2 );
+        CHECK( b.positive_count <= 3 );
+        CHECK( c.positive_count >= 3 );
+        CHECK( c.positive_count <= 5 );
+        CHECK( a.negative_count <= 1 );
+        CHECK( b.negative_count >= 1 );
+        CHECK( b.negative_count <= 2 );
+        CHECK( c.negative_count >= 1 );
+        CHECK( c.negative_count <= 3 );
         CHECK( c.positive_count > b.positive_count );
-        for( unsigned i = 0; i < static_cast<unsigned>( art::trait::count ); ++i ) {
-            CHECK( a.powers[i] <= b.powers[i] );
-            CHECK( b.powers[i] <= c.powers[i] );
+        for( const auto &def : config.abilities ) {
+            CHECK( a.power( def.id ) <= b.power( def.id ) );
+            CHECK( b.power( def.id ) <= c.power( def.id ) );
         }
-        CHECK( art::generate( seed, 3 ).powers == c.powers );
+        CHECK( art::generate( seed, config ).powers == c.powers );
+        CHECK( art::modifier( config, c, "test_stat" ) ==
+               3 * c.power( "arbitrary_boon_0" ) );
     }
-    CHECK( art::drops( 1, 5 ) );
-    CHECK_FALSE( art::drops( 1, 6 ) );
-    CHECK( art::drops( 2, 12 ) );
-    CHECK_FALSE( art::drops( 2, 13 ) );
-    CHECK( art::drops( 3, 25 ) );
-    CHECK_FALSE( art::drops( 3, 26 ) );
+    CHECK( art::drops( first, 5 ) );
+    CHECK_FALSE( art::drops( first, 6 ) );
+    CHECK( art::drops( second, 12 ) );
+    CHECK_FALSE( art::drops( second, 13 ) );
+    CHECK( art::drops( third, 25 ) );
+    CHECK_FALSE( art::drops( third, 26 ) );
     const immersion_life::event sighting{ immersion_life::event_kind::artifact_seen, 100, 5, 6, 0 };
     const auto restored = immersion_life::decode( immersion_life::encode( { sighting } ) );
     REQUIRE( restored.size() == 1 );
@@ -1440,12 +1512,61 @@ TEST_CASE( "immersion_artifact_native_relic_save_and_evolution", "[.][immersion_
     REQUIRE( first.is_valid() );
     REQUIRE( second.is_valid() );
     REQUIRE( third.is_valid() );
+    CHECK( first.obj().artifact_config.abilities.size() == 53 );
+    CHECK( first.obj().artifact_config.generation == 2 );
+    CHECK( first.obj().artifact_config.rules.relic_ruleset == "netherum_tunnels" );
+    CHECK( first.obj().has_special_attack( "ACID" ) );
+    CHECK( first.obj().has_special_attack( "SHOCKSTORM" ) );
+    CHECK( first.obj().artifact_config.rules.drop_chance == 5 );
+    CHECK( second.obj().artifact_config.rules.drop_chance == 12 );
+    CHECK( third.obj().artifact_config.rules.drop_chance == 25 );
     monster original( first );
     original.initialize_artifact();
     REQUIRE( original.artifact_seed > 0 );
     REQUIRE( original.artifact_relic );
     CHECK( original.artifact_relic->is_relic() );
+    CHECK( original.artifact_relic->get_var( "imm_native_relic", 0.0 ) == 1.0 );
+    CHECK( original.artifact_generation == 2 );
+    const auto initial_profile = original.artifact_profile;
+    // Host attack damage follows JSON modifiers rather than a hardcoded trait enum.
+    const damage_type_id bash( "bash" );
+    const damage_instance hit( bash, 10.0f );
+    original.artifact_profile.powers.clear();
+    const float baseline = original.modify_damage_dealt_with_enchantments( hit ).type_damage( bash );
+    REQUIRE( baseline > 0.0f );
+    original.artifact_profile.powers["strength"] = 1;
+    CHECK( original.artifact_modifier( "BASH" ) == 6 );
+    CHECK( original.modify_damage_dealt_with_enchantments( hit ).type_damage( bash ) > baseline );
+    original.artifact_profile.powers.clear();
+    original.artifact_profile.powers["weak"] = 1;
+    CHECK( original.artifact_modifier( "BASH" ) == -4 );
+    CHECK( original.modify_damage_dealt_with_enchantments( hit ).type_damage( bash ) < baseline );
+    original.artifact_profile = initial_profile;
+    original.artifact_profile.powers.erase( "acid_projectile" );
+    CHECK_FALSE( original.artifact_attack_enabled( "ACID" ) );
+    original.artifact_profile.powers["acid_projectile"] = 1;
+    CHECK( original.artifact_attack_enabled( "ACID" ) );
+    original.artifact_profile.powers.clear();
+    original.artifact_profile.powers["water_trail"] = 1;
+    original.artifact_profile.powers["exhaustion"] = 2;
+    const tripoint_bub_ms previous( 65, 65, 0 );
+    original.spawn( previous + point( 1, 0 ) );
+    original.process_artifact_trail( get_map(), previous );
+    CHECK( get_map().get_field_intensity( previous,
+           field_type_str_id( "fd_ec_artifact_water" ).id() ) == 1 );
+    avatar &target = get_avatar();
+    const int old_sleepiness = target.get_sleepiness();
+    const int old_stamina = target.get_stamina();
+    target.set_sleepiness( 0 );
+    target.set_stamina( target.get_stamina_max() );
+    original.artifact_hit( target );
+    CHECK( target.get_sleepiness() > 0 );
+    CHECK( target.get_stamina() < target.get_stamina_max() );
+    target.set_sleepiness( old_sleepiness );
+    target.set_stamina( old_stamina );
+    original.artifact_profile = initial_profile;
     const int seed = original.artifact_seed;
+    const itype_id form = original.artifact_relic->typeId();
     const bool female = original.artifact_female();
     const int roll = original.artifact_profile.drop_roll;
     original.set_hp( original.get_hp_max() / 2 );
@@ -1457,6 +1578,7 @@ TEST_CASE( "immersion_artifact_native_relic_save_and_evolution", "[.][immersion_
     restored.deserialize( json_loader::from_string( out.str() ) );
     REQUIRE( restored.artifact_relic );
     CHECK( restored.artifact_seed == seed );
+    CHECK( restored.artifact_generation == 2 );
     CHECK( restored.artifact_female() == female );
     CHECK( restored.artifact_profile.powers == original.artifact_profile.powers );
     CHECK( restored.artifact_relic->is_same_relic( *original.artifact_relic ) );
@@ -1465,12 +1587,14 @@ TEST_CASE( "immersion_artifact_native_relic_save_and_evolution", "[.][immersion_
     restored.poly( second );
     REQUIRE( restored.artifact_relic );
     CHECK( restored.artifact_stage() == 2 );
+    CHECK( restored.artifact_relic->typeId() == form );
     CHECK( restored.artifact_seed == seed );
     CHECK( restored.artifact_female() == female );
     CHECK( restored.artifact_profile.drop_roll == roll );
     restored.poly( third );
     REQUIRE( restored.artifact_relic );
     CHECK( restored.artifact_stage() == 3 );
+    CHECK( restored.artifact_relic->typeId() == form );
     CHECK( restored.artifact_seed == seed );
     CHECK( restored.artifact_profile.drop_roll == roll );
 
@@ -1478,7 +1602,7 @@ TEST_CASE( "immersion_artifact_native_relic_save_and_evolution", "[.][immersion_
     restored.artifact_relic.reset();
     restored.initialize_artifact();
     CHECK_FALSE( restored.artifact_relic );
-    CHECK( restored.artifact_power( immersion_artifact::trait::speed ) == 0 );
+    CHECK( restored.artifact_power( "speed" ) == 0 );
     CHECK( restored.artifact_female() == female );
     monster ordinary( mtype_id( "mon_zombie" ) );
     ordinary.initialize_artifact();

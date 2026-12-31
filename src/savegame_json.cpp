@@ -2604,6 +2604,8 @@ void monster::load( const JsonObject &data )
 
     data.read( "inv", inv );
     data.read( "imm_artifact_seed", artifact_seed );
+    artifact_generation = 1;
+    data.read( "imm_artifact_generation", artifact_generation );
     data.read( "imm_artifact_spent", artifact_spent );
     if( data.has_object( "imm_artifact_relic" ) ) {
         item saved_relic;
@@ -2614,6 +2616,7 @@ void monster::load( const JsonObject &data )
         initialize_artifact();
     } else if( !artifact_stage() ) {
         artifact_seed = 0;
+        artifact_generation = 1;
         artifact_spent = false;
         artifact_profile = {};
         artifact_relic.reset();
@@ -2708,6 +2711,7 @@ void monster::store( JsonOut &json ) const
     json.member( "inv", inv );
     if( artifact_seed > 0 ) {
         json.member( "imm_artifact_seed", artifact_seed );
+        json.member( "imm_artifact_generation", artifact_generation );
         json.member( "imm_artifact_spent", artifact_spent );
         if( artifact_relic ) {
             json.member( "imm_artifact_relic", *artifact_relic );

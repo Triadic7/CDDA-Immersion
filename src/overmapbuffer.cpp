@@ -2202,11 +2202,18 @@ void overmapbuffer::receive_survivor_radio( time_point now, const tripoint_abs_o
     // One successful regular message per slot, with bounded live retries. Urgent
     // polls never send routine chatter, and are rate-limited across all receivers.
     const int elapsed = to_minutes<int>( now - calendar::turn_zero );
-    if( !get_option<bool>( "IMM_SURVIVOR_NETWORK" ) || elapsed < 0 ||
-        ( now - calendar::turn_zero ) % 1_minutes != 0_turns || now <= survivor_radio_last ) {
+    if( !get_option<bool>( "IMM_SURVIVOR_NETWORK" ) || now < calendar::turn_zero ||
+        now <= survivor_radio_last ||
+        ( survivor_radio_last >= calendar::turn_zero &&
+          elapsed == to_minutes<int>( survivor_radio_last - calendar::turn_zero ) ) ) {
         return;
     }
-    const bool regular = regular_poll( elapsed, survivor_radio_last_slot );
+    // A fresh receiver gets an initial live contact opportunity, then retries
+    // at the ordinary poll cadence until a real survivor has been heard.
+    // No synthetic contacts or missed transmissions are created.
+    const bool initial_contact = survivor_radio_last_slot < 0 && survivor_radio_recent.empty() &&
+                                 ( survivor_radio_last < calendar::turn_zero || urgent_poll( elapsed ) );
+    const bool regular = initial_contact || regular_poll( elapsed, survivor_radio_last_slot );
     const int seconds = to_turn<int>( now );
     if( !regular && ( !urgent_poll( elapsed ) ||
                      !urgent_ready( survivor_radio_recent, seconds ) ) ) {
@@ -2626,8 +2633,10 @@ void overmapbuffer::receive_survivor_radio( time_point now, const tripoint_abs_o
         }
         immersion_survivor_radio::record( survivor_radio_recent, signature, seconds );
         if( regular ) {
-            survivor_radio_last_slot = open_slot( elapsed / minutes_per_day,
-                                                   elapsed % minutes_per_day );
+            const int slot = open_slot( elapsed / minutes_per_day, elapsed % minutes_per_day );
+            if( slot >= 0 ) {
+                survivor_radio_last_slot = slot;
+            }
         }
         survivor_radio_status = "Delivered report from " + who.get_name();
         // Coordinates use the exact same representation as the native overmap footer.

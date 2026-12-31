@@ -853,7 +853,8 @@ void monster::move()
     // TODO: Create a special attacks whitelist unordered map instead of an if chain.
     std::map<std::string, mtype_special_attack>::const_iterator attack =
         type->special_attacks.find( action );
-    if( attack != type->special_attacks.end() && attack->second->call( *this ) ) {
+    if( attack != type->special_attacks.end() && artifact_attack_enabled( action ) &&
+        attack->second->call( *this ) ) {
         if( special_attacks.count( action ) != 0 ) {
             reset_special( action );
         }
@@ -876,7 +877,7 @@ void monster::move()
                 continue;
             }
             mon_special_attack &local_attack_data = local_iter->second;
-            if( !local_attack_data.enabled ) {
+            if( !local_attack_data.enabled || !artifact_attack_enabled( special_name ) ) {
                 continue;
             }
 
@@ -1432,8 +1433,7 @@ void monster::footsteps( const tripoint_bub_ms &p )
     } else if( has_flag( mon_flag_QUIETMOVES ) ) {
         volume -= 3;
     }
-    volume += 4 * artifact_power( immersion_artifact::trait::noise ) -
-              3 * artifact_power( immersion_artifact::trait::quiet );
+    volume += artifact_modifier( "FOOTSTEP" );
     if( volume <= 0 ) {
         return;
     }
@@ -1797,8 +1797,7 @@ int monster::bash_skill() const
     if( !artifact_seed ) {
         return type->bash_skill;
     }
-    return std::max( 0, type->bash_skill + 6 * artifact_power( immersion_artifact::trait::strength ) -
-                     4 * artifact_power( immersion_artifact::trait::weak ) );
+    return std::max( 0, type->bash_skill + artifact_modifier( "BASH" ) );
 }
 
 int monster::group_bash_skill( const tripoint_bub_ms &target )
@@ -2029,6 +2028,8 @@ bool monster::move_to( const tripoint_bub_ms &p, bool force, bool step_on_critte
         //Hallucinations don't do any of the stuff after this point
         return true;
     }
+
+    process_artifact_trail( here, pos );
 
     if( here.has_flag( ter_furn_flag::TFLAG_UNSTABLE, destination ) &&
         on_ground && !here.has_vehicle_floor( destination ) ) {
