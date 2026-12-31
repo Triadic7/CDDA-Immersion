@@ -31,6 +31,7 @@ inline constexpr const char *started_key = "imm_brain_started";
 inline constexpr const char *confirmed_key = "imm_brain_confirmed";
 inline constexpr const char *resume_key = "imm_brain_resume";
 inline constexpr const char *resume_until_key = "imm_brain_resume_until";
+inline constexpr const char *resume_origin_key = "imm_brain_resume_origin";
 inline constexpr int resume_seconds = 15 * 60;
 
 // Local voluntary actions share one arbitration sequence. Native emergencies,
@@ -110,9 +111,24 @@ inline int retry_at( int now, goal task, outcome result )
 }
 inline bool resumable( goal task, outcome result )
 {
-    return result == outcome::interrupted && task != goal::none &&
+    return ( result == outcome::interrupted || result == outcome::unconfirmed ) &&
+           task != goal::none &&
            task != goal::return_home && task != goal::sleep && task != goal::social &&
            task != goal::music && task != goal::care;
+}
+
+// A native activity disappearing is not proof of work. A real adapter's
+// confirmation wins even when cancellation and completion occur in one turn.
+inline outcome resolve_outcome( outcome reported, bool confirmed )
+{
+    return confirmed && ( reported == outcome::interrupted || reported == outcome::unconfirmed ) ?
+           outcome::completed : reported;
+}
+
+inline bool resume_live( int now, int until, bool same_site )
+{
+    return same_site && now < until &&
+           static_cast<long long>( until ) - now <= resume_seconds;
 }
 
 constexpr std::array<goal, 11> task_ids = {

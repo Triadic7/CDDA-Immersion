@@ -2865,6 +2865,13 @@ void overmapbuffer::immersion_npc_handoff( npc &who, bool entering )
         home && home->is_tripoint() ) {
         r.home = project_to<coords::omt>( home->tripoint() );
     }
+    // Remove only a destination owned by the departing regional route;
+    // preserve player/native destinations that have replaced it.
+    if( entering && immersion_independent( who, true ) && !r.route.empty() &&
+        who.goal == r.route.front() ) {
+        who.goal = npc::no_goal_point;
+        who.omt_path.clear();
+    }
     r.route.clear();
     r.phase = 0;
     who.remove_value( "imm_offscreen_storage_wait" );
@@ -3785,6 +3792,9 @@ void overmapbuffer::advance_immersion_world( time_point now, const tripoint_abs_
                         immersion_due.emplace( rec.due, id );
                         continue;
                     }
+                    // Actual regional movement invalidates a local job ticket,
+                    // even if the survivor later returns to the same shelter.
+                    immersion_autonomy::clear_resume( *who );
                     if( const diag_value *departure = who->maybe_get_value( "imm_evac_departure" ) ) {
                         if( departure->is_tripoint() ) {
                             const tripoint_abs_omt former = project_to<coords::omt>( departure->tripoint() );

@@ -1663,6 +1663,17 @@ void npc::move()
         if( action == npc_undecided && !has_destination() && !fetching_item ) { path.clear(); }
         immersion_autonomy::finish( *this, false );
     }
+    if( immersion_autonomy::current( *this ) == immersion_autonomy::goal::none &&
+        maybe_get_value( "imm_facility_pending" ) &&
+        ( action != npc_undecided || !immersion_safe() || activity || has_destination() ||
+          fetching_item || in_sleep_state() || !get_option<bool>( "IMM_NPC_AUTONOMY" ) ||
+          ( ( get_thirst() >= 80 || get_hunger() >= 100 ) &&
+            !immersion_autonomy::survival_task( immersion_autonomy::intended_goal( *this ) ) ) ||
+          overmap_buffer.immersion_evacuation_pending( *this ) ||
+          immersion_autonomy::expired( immersion_autonomy::now(),
+                  immersion_autonomy::number( *this, "imm_facility_pending_until" ) ) ) ) {
+        immersion_autonomy::finish( *this, immersion_npc_brain::outcome::interrupted );
+    }
     if( maybe_get_value( immersion_autonomy::music_key ) &&
         ( action != npc_undecided || !immersion_safe() || in_sleep_state() ||
           !immersion_autonomy::safe_identity( *this ) ||
@@ -3036,6 +3047,18 @@ npc_action npc::long_term_goal_action()
         return npc_pause;    // Shopkeepers just stay put.
     }
 
+    // A settled autonomous survivor waiting for the next local decision
+    // must not start an unrelated vanilla migration just because a chore
+    // was unavailable. Homeless travelers and explicit destinations retain
+    // native navigation.
+    if( get_option<bool>( "IMM_NPC_AUTONOMY" ) && !has_omt_destination() &&
+        !has_destination() && overmap_buffer.immersion_local_routines_allowed( *this ) ) {
+        const diag_value *home = maybe_get_value( immersion_autonomy::home_key );
+        if( home && home->is_tripoint() &&
+            project_to<coords::omt>( home->tripoint() ) == pos_abs_omt() ) {
+            return npc_pause;
+        }
+    }
     if( !has_omt_destination() ) {
         set_omt_destination();
     }
@@ -4521,9 +4544,7 @@ bool npc::immersion_autonomy_step( bool &stock_checked )
         return false;
     };
     const goal active = aut::current( *this );
-    const int travel_intent = aut::number( *this, "imm_auto_facility", -1 );
-    const goal purposeful = active == goal::explore && aut::valid_goal( travel_intent ) &&
-                            travel_intent != 0 ? static_cast<goal>( travel_intent ) : active;
+    const goal purposeful = aut::intended_goal( *this );
     if( needs_supplies && active != goal::none && !aut::survival_task( purposeful ) ) {
         path.clear();
         aut::finish( *this, false );
@@ -4547,7 +4568,8 @@ bool npc::immersion_autonomy_step( bool &stock_checked )
             move_pause();
             return true;
         }
-        aut::finish( *this, aut::expired( now, aut::number( *this, aut::deadline_key ) ) );
+        aut::finish( *this, safe_tile( pos_bub() ) &&
+                     aut::expired( now, aut::number( *this, aut::deadline_key ) ) );
     } else if( active == goal::explore || active == goal::return_home ) {
         const diag_value *target = maybe_get_value( aut::target_key );
         const diag_value *anchor = maybe_get_value( aut::anchor_key );
@@ -4745,15 +4767,7 @@ bool npc::immersion_autonomy_step( bool &stock_checked )
     }
     // Retry a recently interrupted intent with fresh native feasibility checks,
     // not a serialized item pointer or copied activity backlog.
-    const int last = aut::number( *this, brain::resume_key, -1 );
-    const int resume_until = aut::number( *this, brain::resume_until_key );
-    if( aut::valid_goal( last ) && now < resume_until &&
-        static_cast<long long>( resume_until ) - now <= brain::resume_seconds ) {
-        decision.resume = static_cast<goal>( last );
-    } else {
-        remove_value( brain::resume_key );
-        remove_value( brain::resume_until_key );
-    }
+    decision.resume = aut::resume_intent( *this );
     auto ordered = brain::rank( decision );
     const int pending = aut::number( *this, "imm_facility_pending", -1 );
     if( aut::valid_goal( pending ) &&
@@ -7168,7 +7182,7 @@ bool npc::do_player_activity()
     if( !has_destination() && !activity ) {
         if( personal_activity ) {
             revert_after_activity();
-            immersion_autonomy::finish( *this, true );
+            immersion_autonomy::finish( *this, immersion_npc_brain::outcome::unconfirmed );
             set_moves( 0 );
             return true;
         }
@@ -7984,6 +7998,19 @@ void npc::reach_omt_destination()
                 }
             }
         } else {
+            if( get_option<bool>( "IMM_NPC_AUTONOMY" ) &&
+                !here.is_outside( pos_bub() ) ) {
+                const auto home = overmap_buffer.immersion_local_home( *this );
+                if( home && *home == pos_abs_omt() ) {
+                    // Native travel has reached a valid local home. Become
+                    // a resident rather than acquiring a permanent guard
+                    // mission which excludes the autonomy planner.
+                    set_mission( NPC_MISSION_NULL );
+                    guard_pos.reset();
+                    set_value( immersion_autonomy::next_key, immersion_autonomy::now() );
+                    return;
+                }
+            }
             // for now - they just travel to a nearby place they want as a base
             // and chill there indefinitely, the plan is to add systems for them to build
             // up their base, then go out on looting missions,

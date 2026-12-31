@@ -3305,18 +3305,22 @@ void npc::immersion_cancel_autonomy()
         backlog.clear();
     }
     if( immersion_autonomy::current( *this ) != immersion_autonomy::goal::none ||
-        maybe_get_value( immersion_autonomy::activity_key ) ) {
+        maybe_get_value( immersion_autonomy::activity_key ) ||
+        maybe_get_value( "imm_facility_pending" ) ) {
         immersion_autonomy::finish( *this, false );
+    } else {
+        immersion_autonomy::release_facility( *this );
     }
 }
 
 void npc::on_unload()
 {
-    overmap_buffer.immersion_npc_handoff( *this, false );
     // Native on_load grants activity moves for elapsed time. Autonomous study
     // is deliberately local-only, so do not let it gain offscreen knowledge.
     immersion_cancel_study();
     immersion_cancel_autonomy();
+    // Transfer authority only after releasing local activities and claims.
+    overmap_buffer.immersion_npc_handoff( *this, false );
     immersion_stop_music();
     remove_value( "imm_stock_claim" );
     remove_value( "imm_stock_claim_until" );
@@ -3335,15 +3339,20 @@ void npc::npc_update_body()
 
 void npc::on_load( map *here )
 {
-    if( here == &get_map() ) { overmap_buffer.immersion_npc_handoff( *this, true ); }
     // Also handles a save made mid-chapter; restart normally when next eligible.
     immersion_cancel_study();
     immersion_cancel_autonomy();
+    if( here == &get_map() ) { overmap_buffer.immersion_npc_handoff( *this, true ); }
     if( get_option<bool>( "IMM_NPC_AUTONOMY" ) ) {
+        // Retain only a still-live intent at the same location, not its old
+        // activity pointer or furniture reservation.
+        immersion_autonomy::resume_intent( *this );
         set_value( immersion_autonomy::next_key, immersion_autonomy::now() );
         remove_value( immersion_npc_brain::scavenge_next_key );
         remove_value( immersion_npc_brain::dispatch_key );
         ai_cache.searched_tiles.clear();
+    } else {
+        immersion_autonomy::clear_resume( *this );
     }
     immersion_stop_music();
     remove_value( "imm_stock_claim" );

@@ -479,3 +479,42 @@ native scavenging could scan the same failed search twice in one dispatch.
   simulations, profiling and final retirement of legacy fallback paths are
   still acceptance gates. Do not mark the entire refactor complete on policy
   tests alone.
+
+### Consolidation checkpoint: objective lifecycle and authority handoff
+
+- Native activity disappearance used to report success from the activity loop
+  even without a real action result. The loop now reports unconfirmed; only
+  the existing native adapters' completion evidence converts interrupted or
+  unconfirmed work into success. Immediate successful transfers clear a
+  matching interrupted ticket without overriding a committed facility job.
+- One helper resolves the underlying objective of a facility approach or
+  recently arrived worker, rather than treating travel as task completion.
+  Interrupted facility arrivals release their physical claims and become
+  eligible for normal ranked retry. Pending leases also clear on emergency,
+  orders, disabling autonomy, and expiry.
+- Interrupted/unconfirmed objectives retain a short, same-OMT resume ticket
+  (15 minutes), not the mutable native activity or an item/fixture pointer.
+  Each retry must pass the normal priority, cooldown, safety and native
+  feasibility checks. Repeated unload/load without a new task does not
+  extend the ticket. Expired, displaced or malformed tickets are discarded.
+- Unload releases local activity state before notifying the regional scheduler.
+  Entering the bubble releases only a matching regional destination still
+  owned by that route, never a replacement native/player destination.
+  Actual regional movement invalidates local work tickets; regional expeditions
+  and evacuation remain the existing scheduler's responsibility.
+- Eligible settled independent NPCs no longer start unrelated vanilla
+  migrations from a saved home merely because the local planner is cooling
+  down. When native independent travel reaches a valid local home indoors,
+  it returns to ordinary resident autonomy instead of silently assigning a
+  permanent guard mission. Homeless travel, player-directed navigation,
+  guards, camps and authored NPCs retain native logic.
+- Added native regression assertions for pending facility interruption,
+  lease release, unconfirmed versus confirmed completion, nonrenewing
+  retry tickets, site displacement and expiry, and immediate completion.
+  Standalone lifecycle replay exercised 3,628,192 evidence/deadline/site
+  checks; the 512 dispatch combinations, 1,440,000-decision replay and
+  community policy regressions also passed.
+- Native Windows compile, native lifecycle scenario execution, full
+  multi-day game-loop simulation, save/load behavior in a running world and
+  performance profiling remain required. No additional offscreen ticks or
+  map loading, no wholesale removal of vanilla actions, no new features.

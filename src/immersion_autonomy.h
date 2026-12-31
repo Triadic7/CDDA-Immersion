@@ -36,20 +36,54 @@ inline std::string task_key( goal task )
 {
     return "imm_auto_task_" + std::to_string( static_cast<int>( task ) );
 }
+// A facility lease is local physical state. An expired or abandoned lease
+// must never survive an authority change or reserve a tile for a nonexistent job.
+inline void release_facility( npc &who )
+{
+    for( const char *key : { "imm_auto_facility", "imm_facility_claim",
+                           "imm_facility_resource", "imm_facility_expiry",
+                           "imm_facility_pending", "imm_facility_pending_until" } ) {
+        who.remove_value( key );
+    }
+}
+inline void clear_resume( npc &who )
+{
+    who.remove_value( immersion_npc_brain::resume_key );
+    who.remove_value( immersion_npc_brain::resume_until_key );
+    who.remove_value( immersion_npc_brain::resume_origin_key );
+}
+inline goal resume_intent( npc &who )
+{
+    using namespace immersion_npc_brain;
+    const int task = number( who, resume_key, -1 );
+    const diag_value *origin = who.maybe_get_value( resume_origin_key );
+    const bool same_site = origin && origin->is_tripoint() &&
+                           project_to<coords::omt>( origin->tripoint() ) == who.pos_abs_omt();
+    if( valid_goal( task ) && resumable( static_cast<goal>( task ), outcome::interrupted ) &&
+        resume_live( now(), number( who, resume_until_key ), same_site ) ) {
+        return static_cast<goal>( task );
+    }
+    clear_resume( who );
+    return goal::none;
+}
+inline goal intended_goal( const npc &who )
+{
+    const goal active = current( who );
+    const int intended = number( who, active == goal::explore ?
+                                 "imm_auto_facility" : "imm_facility_pending", -1 );
+    if( ( active == goal::explore || ( active == goal::none &&
+          number( who, "imm_facility_pending_until" ) > now() ) ) &&
+        valid_goal( intended ) && intended != 0 ) {
+        return static_cast<goal>( intended );
+    }
+    return active;
+}
 inline void finish( npc &who, immersion_npc_brain::outcome result )
 {
     using namespace immersion_npc_brain;
-    const goal active = current( who );
-    goal finished = active;
-    // Travel to a workbench, kitchen or seat is only preparation for the task.
-    const int intended = number( who, "imm_auto_facility", -1 );
-    if( active == goal::explore && valid_goal( intended ) && intended != 0 ) {
-        finished = static_cast<goal>( intended );
-    }
-    if( result == outcome::unconfirmed && finished != goal::none &&
-        number( who, confirmed_key, -1 ) == static_cast<int>( finished ) ) {
-        result = outcome::completed;
-    }
+    const goal finished = intended_goal( who );
+    result = resolve_outcome( result, finished != goal::none &&
+                              number( who, confirmed_key, -1 ) == static_cast<int>( finished ) );
     who.remove_value( confirmed_key );
     if( finished != goal::none ) {
         who.set_value( last_goal_key, static_cast<int>( finished ) );
@@ -59,10 +93,10 @@ inline void finish( npc &who, immersion_npc_brain::outcome result )
         if( resumable( finished, result ) ) {
             who.set_value( resume_key, static_cast<int>( finished ) );
             who.set_value( resume_until_key, deadline_after( now(), resume_seconds ) );
+            who.set_value( resume_origin_key, who.pos_abs() );
         } else if( result == outcome::completed &&
                    number( who, resume_key, -1 ) == static_cast<int>( finished ) ) {
-            who.remove_value( resume_key );
-            who.remove_value( resume_until_key );
+            clear_resume( who );
         }
     }
     if( finished == goal::care ) {
@@ -75,13 +109,9 @@ inline void finish( npc &who, immersion_npc_brain::outcome result )
     who.remove_value( anchor_key );
     who.remove_value( deadline_key );
     who.remove_value( activity_key );
-    who.remove_value( "imm_auto_facility" );
-    who.remove_value( "imm_facility_claim" );
-    who.remove_value( "imm_facility_resource" );
-    who.remove_value( "imm_facility_expiry" );
-    who.remove_value( "imm_facility_pending" );
-    who.remove_value( "imm_facility_pending_until" );
-    const bool urgent_wake = result == outcome::interrupted && who.maybe_get_value( "imm_stock_urgent" );
+    release_facility( who );
+    const bool urgent_wake = ( result == outcome::interrupted || result == outcome::unconfirmed ) &&
+                             who.maybe_get_value( "imm_stock_urgent" );
     who.set_value( next_key, deadline_after( now(), urgent_wake || result == outcome::arrived ?
                                      0 : result == outcome::completed ? successful_pause : retry_seconds ) );
 }
@@ -92,7 +122,10 @@ inline void finish( npc &who, bool success )
 }
 inline void record_immediate( npc &who, goal kind )
 {
-    if( kind == goal::none || current( who ) != goal::none || who.activity ) { return; }
+    if( kind == goal::none || intended_goal( who ) != goal::none || who.activity ) { return; }
+    if( number( who, immersion_npc_brain::resume_key, -1 ) == static_cast<int>( kind ) ) {
+        clear_resume( who );
+    }
     who.set_value( immersion_npc_brain::last_goal_key, static_cast<int>( kind ) );
     who.set_value( immersion_npc_brain::last_outcome_key,
                    static_cast<int>( immersion_npc_brain::outcome::completed ) );

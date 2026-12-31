@@ -1211,6 +1211,56 @@ TEST_CASE( "immersion_npc_brain_native_completion_evidence", "[immersion][npc][b
            brain::retry_at( aut::now(), aut::goal::repair, brain::outcome::completed ) );
 }
 
+// Leave and re-enter authority without a stale physical lease or invented
+// activity completion. A same-site ticket is eligible to be ranked again,
+// but an expired or displaced ticket cannot resume the old job.
+TEST_CASE( "immersion_npc_lifecycle_handoff_and_lease", "[immersion][npc][brain]" )
+{
+    namespace aut = immersion_autonomy;
+    namespace brain = immersion_npc_brain;
+    override_option enabled( "IMM_NPC_AUTONOMY", "true" );
+    npc actor;
+    actor.spawn_at_precise( project_to<coords::ms>( tripoint_abs_omt( 2, 3, 0 ) ) );
+    actor.set_value( "imm_facility_pending", static_cast<int>( aut::goal::repair ) );
+    actor.set_value( "imm_facility_pending_until", aut::now() + 60 );
+    actor.set_value( "imm_facility_claim", actor.pos_abs() );
+    actor.set_value( "imm_facility_resource", actor.pos_abs() );
+    actor.set_value( "imm_facility_expiry", aut::now() + 60 );
+    actor.immersion_cancel_autonomy();
+    CHECK( aut::number( actor, brain::last_goal_key ) == static_cast<int>( aut::goal::repair ) );
+    CHECK( aut::number( actor, brain::last_outcome_key ) ==
+           static_cast<int>( brain::outcome::interrupted ) );
+    CHECK_FALSE( actor.maybe_get_value( "imm_facility_pending" ) );
+    CHECK_FALSE( actor.maybe_get_value( "imm_facility_claim" ) );
+    CHECK_FALSE( actor.maybe_get_value( "imm_facility_resource" ) );
+    CHECK( aut::resume_intent( actor ) == aut::goal::repair );
+    const int deadline = aut::number( actor, brain::resume_until_key );
+    actor.immersion_cancel_autonomy();
+    CHECK( aut::number( actor, brain::resume_until_key ) == deadline );
+    actor.spawn_at_precise( project_to<coords::ms>( tripoint_abs_omt( 3, 3, 0 ) ) );
+    CHECK( aut::resume_intent( actor ) == aut::goal::none );
+    CHECK_FALSE( actor.maybe_get_value( brain::resume_origin_key ) );
+
+    aut::begin( actor, aut::goal::meal, 600 );
+    aut::confirm( actor, aut::goal::meal );
+    actor.immersion_cancel_autonomy();
+    CHECK( aut::number( actor, brain::last_outcome_key ) ==
+           static_cast<int>( brain::outcome::completed ) );
+    aut::begin( actor, aut::goal::study, 600 );
+    aut::finish( actor, brain::outcome::unconfirmed );
+    CHECK( aut::resume_intent( actor ) == aut::goal::study );
+    actor.set_value( brain::resume_until_key, aut::now() );
+    CHECK( aut::resume_intent( actor ) == aut::goal::none );
+    CHECK_FALSE( actor.maybe_get_value( brain::resume_key ) );
+    aut::begin( actor, aut::goal::storage, 60 );
+    aut::finish( actor, false );
+    CHECK( aut::resume_intent( actor ) == aut::goal::storage );
+    aut::record_immediate( actor, aut::goal::storage );
+    CHECK( aut::resume_intent( actor ) == aut::goal::none );
+    CHECK( aut::number( actor, brain::last_outcome_key ) ==
+           static_cast<int>( brain::outcome::completed ) );
+}
+
 // A stationary resident with autonomy disabled can be a real broadcaster.
 TEST_CASE( "immersion_radio_powered_receiver_live_day", "[immersion][radio][npc]" )
 {

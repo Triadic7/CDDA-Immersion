@@ -100,8 +100,45 @@ static void test_dispatch()
     std::cout << "Unified dispatch: 512 flag combinations; no duplicate adapters.\n";
 }
 
+static void test_lifecycle()
+{
+    using brain::outcome;
+    unsigned checked = 0;
+    for( int r = 0; r <= static_cast<int>( outcome::arrived ); ++r ) {
+        for( int evidence = 0; evidence < 2; ++evidence ) {
+            const auto reported = static_cast<outcome>( r );
+            const auto resolved = brain::resolve_outcome( reported, evidence );
+            if( reported == outcome::unconfirmed || reported == outcome::interrupted ) {
+                assert( resolved == ( evidence ? outcome::completed : reported ) );
+            } else {
+                assert( resolved == reported );
+            }
+            for( int g = 0; g <= static_cast<int>( goal::rebuild ); ++g ) {
+                const auto task = static_cast<goal>( g );
+                if( resolved == outcome::completed ) {
+                    assert( !brain::resumable( task, resolved ) );
+                }
+                ++checked;
+            }
+        }
+    }
+    for( int n = -1000; n < 1000; ++n ) {
+        for( int dt = -3; dt <= brain::resume_seconds + 3; ++dt ) {
+            assert( !brain::resume_live( n, n + dt, false ) );
+            assert( brain::resume_live( n, n + dt, true ) ==
+                    ( dt > 0 && dt <= brain::resume_seconds ) );
+            checked += 2;
+        }
+    }
+    assert( !brain::resume_live( std::numeric_limits<int>::min(),
+                                 std::numeric_limits<int>::max(), true ) );
+    std::cout << "Lifecycle evidence and bounded same-site resume: " << checked
+              << " checks.\n";
+}
+
 int main()
 {
+    test_lifecycle();
     test_priority();
     test_dispatch();
     std::mt19937 rng( 12345 );
