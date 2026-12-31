@@ -732,6 +732,24 @@ TEST_CASE( "immersion_radio_powered_receiver_live_day", "[immersion][radio][npc]
     const tripoint_bub_ms origin{ 60, 60, 0 };
     u.setpos( here, origin + point( 0, 3 ) );
     here.build_map_cache( 0, true );
+    // Use the receiver's real compatible power supply, as in native tool tests.
+    // A raw battery ammo ID is not necessarily accepted by the tool itself.
+    item receiver( itype_id( "radio_on" ), calendar::turn );
+    if( !receiver.magazine_current() && !receiver.magazine_default().is_null() ) {
+        receiver.put_in( item( receiver.magazine_default() ), pocket_type::MAGAZINE_WELL );
+        REQUIRE( receiver.magazine_current() != nullptr );
+    }
+    item *power_source = receiver.magazine_current();
+    if( power_source == nullptr ) {
+        power_source = &receiver;
+    }
+    const itype_id power_ammo = power_source->ammo_default();
+    REQUIRE_FALSE( power_ammo.is_null() );
+    power_source->ammo_set( power_ammo, -1 );
+    REQUIRE( receiver.ammo_remaining() > 0 );
+    const int full_charge = power_source->ammo_remaining();
+    // Preserve native energy use while testing reception over an entire day.
+    const int recharge_threshold = std::max( 1, full_charge / 4 );
     shared_ptr_fast<npc> resident = make_shared_fast<npc>();
     resident->normalize();
     resident->randomize( npc_class_id::NULL_ID() );
@@ -751,8 +769,6 @@ TEST_CASE( "immersion_radio_powered_receiver_live_day", "[immersion][radio][npc]
                 R"({"version":2,"actors":[],"sites":[],"regions":[],"settlements":[]})" ) );
     const time_point start = calendar::turn_zero + 30_days;
     calendar::turn = start;
-    item receiver( itype_id( "radio_on" ), calendar::turn );
-    receiver.ammo_set( itype_id( "battery" ), 100 );
     receiver.frequency = frequency;
     receiver.active = true;
     CHECK( receiver.ammo_remaining() > 0 );
@@ -769,7 +785,14 @@ TEST_CASE( "immersion_radio_powered_receiver_live_day", "[immersion][radio][npc]
     Messages::clear_messages();
     for( int second = 0; second < 24 * 60 * 60; ++second ) {
         calendar::turn = start + second * 1_seconds;
+        if( power_source->ammo_remaining() <= recharge_threshold ) {
+            // Model the player replenishing the compatible battery before it dies.
+            power_source->ammo_set( power_ammo, -1 );
+        }
         receiver.process( here, &u, u.pos_bub() );
+        if( !receiver.active ) {
+            break;
+        }
     }
     CHECK( receiver.active );
     const auto messages = Messages::recent_messages( 100 );
@@ -785,10 +808,12 @@ TEST_CASE( "immersion_radio_powered_receiver_live_day", "[immersion][radio][npc]
     JsonOut json( result );
     overmap_buffer.serialize_immersion_world( json );
     // A successful regular slot, beyond the danger observation alone.
-    CHECK( result.str().find( "landmark:" ) != std::string::npos ||
-           result.str().find( "chatter:" ) != std::string::npos );
+    CHECK( ( result.str().find( "landmark:" ) != std::string::npos ||
+             result.str().find( "chatter:" ) != std::string::npos ) );
     const JsonObject delivered = json_loader::from_string( result.str() );
     CHECK( delivered.get_int( "radio_last_slot" ) >= 30 * minutes_per_day );
+    // This is a targeted inspection; the full snapshot is parsed below.
+    delivered.allow_omitted_members();
     overmap_buffer.deserialize_immersion_world( json_loader::from_string( result.str() ) );
     std::ostringstream roundtrip;
     JsonOut roundtrip_json( roundtrip );
