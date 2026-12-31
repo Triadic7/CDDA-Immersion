@@ -32,6 +32,23 @@ int main()
             ++cities;
         }
     }
+    // Reconcile existing-world migrants with persistent credits across
+    // repeated allocation attempts, including departures and deaths.
+    for( int trial = 0; trial < 100000; ++trial ) {
+        const int target = 1 + rng() % 32;
+        int credited = 0;
+        for( int step = 0; step < 10; ++step ) {
+            const int observed = rng() % 48;
+            const int previous = credited;
+            credited = p::reconcile_credit( target, credited, observed );
+            assert( credited >= previous && credited <= target );
+            assert( credited >= std::min( observed, target ) );
+            const int allocated = p::remaining( target, credited, 4 );
+            assert( allocated >= 0 && credited + allocated <= target );
+            credited += allocated;
+        }
+    }
+    std::cout << "Population migration replay: 100000 repeated-allocation cases.\n";
     // Recompute community jobs from changing observed supplies and ensure a
     // deterministic order, finite demand coverage and one job per survivor.
     for( int day = 0; day < 30; ++day ) {

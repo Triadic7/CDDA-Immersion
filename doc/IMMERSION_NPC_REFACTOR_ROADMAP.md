@@ -364,3 +364,18 @@ numbers must not be represented as NPC gameplay outcomes.
   five-resident scenario. Full native construction material collection and
   end-to-end rebuild outcomes remain unverified; the actual-game gates,
   population profiling, legacy parity and siege/radio integration remain open.
+
+### Follow-up: regional population retry accounting
+
+- Reconcile a partially seeded city's historical credit with the actual live
+  regional count on every eligible retry. Immigration can satisfy remaining
+  demand; deaths/departures cannot erase historical seed credit. A saturated
+  city completes without scanning candidate shelters. This remains a bounded
+  conservative count rather than maintaining an identity ledger for every
+  person who ever lived in a city.
+- Added 100,000 deterministic synthetic migration/retry cases (ten passes each)
+  testing monotonic credit and allocation caps. Expanded the opt-in native
+  generated-city candidate scenario to assess crowded and dense presets
+  independently, preserve the original saved scheduler state, and collect wall
+  time. The test exercises the real generated overmap allocation function,
+  not the full spawn/turn loop or a native memory benchmark.

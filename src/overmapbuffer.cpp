@@ -2740,9 +2740,16 @@ std::vector<tripoint_abs_omt> overmapbuffer::immersion_initial_population(
     population_progress &progress = inserted.first->second;
     if( inserted.second ) {
         progress.target = pop::city_target( chosen->size, density );
-        progress.credited = std::min( progress.target, existing );
     }
+    // On retry, existing residents may have moved in since the last allocation.
+    // Never spawn a duplicate batch just because the prior residents departed.
+    progress.credited = pop::reconcile_credit( progress.target, progress.credited, existing );
     const int count = pop::remaining( progress.target, progress.credited, pop::initial_batch );
+    if( count == 0 ) {
+        immersion_seeded_cities.insert( center );
+        immersion_city_progress.erase( center );
+        return {};
+    }
     // Exclude existing camp footprints, even if no residents are present.
     for( const basecamp &camp : om.camps ) {
         const auto pos = camp.camp_omt_pos();

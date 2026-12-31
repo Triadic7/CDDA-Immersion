@@ -66,6 +66,10 @@ TEST_CASE( "immersion_population_seed_and_save", "[immersion][npc][population]" 
     CHECK( city_target( 1000, 4 ) == initial_batch );
     CHECK( remaining( 16, 10, 4 ) == 4 );
     CHECK( remaining( 16, 20, 4 ) == 0 );
+    CHECK( reconcile_credit( 16, 8, 4 ) == 8 );
+    CHECK( reconcile_credit( 16, 8, 12 ) == 12 );
+    CHECK( reconcile_credit( 16, 8, 20 ) == 16 );
+    CHECK( remaining( 16, reconcile_credit( 16, 8, 20 ), 32 ) == 0 );
     CHECK( shelter_count( 7, 2 ) == 4 );
     CHECK( submap_radius( 90 ) == 180 );
     overmapbuffer state;
@@ -375,10 +379,12 @@ TEST_CASE( "immersion_generated_city_population_candidates", "[.][immersion_enab
         R"({"version":2,"actors":[],"sites":[],"regions":[],"settlements":[]})" ) );
     int generated = 0;
     std::set<tripoint_abs_omt> used;
+    const auto start = std::chrono::steady_clock::now();
     const std::size_t limit = std::min<std::size_t>( cities.size(), 8 );
     for( std::size_t i = 0; i < limit; ++i ) {
         const auto center = project_to<coords::omt>( cities[i].abs_sm_pos );
         const auto allocation = overmap_buffer.immersion_initial_population( center );
+        CHECK( allocation.size() <= static_cast<std::size_t>( immersion_population::initial_batch ) );
         std::map<tripoint_abs_omt, int> households;
         for( const auto &home : allocation ) {
             CHECK( overmap_buffer.immersion_loaded_terrain( home ) );
@@ -401,8 +407,32 @@ TEST_CASE( "immersion_generated_city_population_candidates", "[.][immersion_enab
             CHECK( used.count( home ) == 0 );
         }
     }
+    // Repeat with a separate scheduler snapshot to exercise the crowded
+    // preset without borrowing the dense preset's seed credits or households.
+    overmap_buffer.deserialize_immersion_world( json_loader::from_string(
+        R"({"version":2,"actors":[],"sites":[],"regions":[],"settlements":[]})" ) );
+    int crowded_total = 0;
+    {
+        override_option crowded( "IMM_POPULATION_PRESET", "crowded" );
+        for( std::size_t i = 0; i < limit; ++i ) {
+            const auto center = project_to<coords::omt>( cities[i].abs_sm_pos );
+            const auto allocation = overmap_buffer.immersion_initial_population( center );
+            std::map<tripoint_abs_omt, int> households;
+            for( const auto &home : allocation ) {
+                CHECK( overmap_buffer.immersion_loaded_terrain( home ) );
+                ++households[home];
+            }
+            for( const auto &entry : households ) { CHECK( entry.second <= 3 ); }
+            CHECK( allocation.size() <= static_cast<std::size_t>( immersion_population::initial_batch ) );
+            crowded_total += static_cast<int>( allocation.size() );
+        }
+    }
+    INFO( "Generated-city candidate benchmark (seconds): " <<
+        std::chrono::duration<double>( std::chrono::steady_clock::now() - start ).count() );
+    INFO( "Dense allocation: " << generated << ", crowded allocation: " << crowded_total );
     overmap_buffer.deserialize_immersion_world( json_loader::from_string( old.str() ) );
     CHECK( generated > 0 );
+    CHECK( crowded_total <= static_cast<int>( limit ) * immersion_population::initial_batch );
 }
 
 // Generate two adjacent slices with the exact same special-scoped argument.

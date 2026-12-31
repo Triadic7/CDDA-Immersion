@@ -34,6 +34,14 @@ inline int city_target( int city_size, int density )
     const int size = std::clamp( city_size, 2, 16 );
     return std::clamp( ( size * std::clamp( density, 1, 4 ) + 1 ) / 2, 1, 32 );
 }
+// Historical seed credit never falls when people migrate or die. On a retry,
+// account for the real current resident count without counting seeded actors
+// twice. This is conservative: it is not an identity-level lifetime census.
+inline int reconcile_credit( int target, int credited, int observed )
+{
+    const int limit = std::clamp( target, 0, 32 );
+    return std::clamp( std::max( credited, observed ), 0, limit );
+}
 inline int remaining( int target, int existing, int budget )
 {
     return std::clamp( target - std::max( 0, existing ), 0, std::max( 0, budget ) );
