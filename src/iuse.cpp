@@ -2658,7 +2658,9 @@ std::optional<int> iuse::radio_tick( Character *carrier, item *it, const tripoin
         // Native process_tool has already checked and consumed power.
         // Only the avatar's carried receiver hears the network; ground and NPC
         // radios must not consume the avatar's live broadcast opportunity.
-        if( carrier == &get_avatar() && calendar::once_every( 1_minutes ) &&
+        // The dispatcher deduplicates by minute. Do not require the powered
+        // item tick to land on an exact calendar-second boundary.
+        if( carrier && carrier->is_avatar() &&
             !carrier->has_effect( effect_sleep ) && !carrier->is_deaf() ) {
             overmap_buffer.receive_survivor_radio( calendar::turn, carrier->pos_abs_omt() );
         }

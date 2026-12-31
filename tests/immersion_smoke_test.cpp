@@ -700,24 +700,23 @@ TEST_CASE( "immersion_survivor_radio_save_and_no_catchup", "[immersion][radio]" 
     };
     const std::string initial = snapshot( empty );
     const size_t messages = Messages::size();
+    // A live poll must work even if the tool is processed off the exact second.
     empty.receive_survivor_radio( scheduled + 1_turns, pos );
-    CHECK( snapshot( empty ) == initial );
-    empty.receive_survivor_radio( scheduled, pos );
     CHECK( Messages::size() == messages ); // no NPCs, no invented report
     const std::string consumed = snapshot( empty );
     CHECK( consumed != initial );
-    empty.receive_survivor_radio( scheduled, pos + point::east );
+    empty.receive_survivor_radio( scheduled + 2_turns, pos + point::east );
     CHECK( snapshot( empty ) == consumed ); // same instant, new region/receiver
     overmapbuffer restored;
     restored.deserialize_immersion_world( json_loader::from_string( consumed ) );
     CHECK( snapshot( restored ) == consumed );
-    restored.receive_survivor_radio( scheduled, pos );
+    restored.receive_survivor_radio( scheduled + 2_turns, pos );
     CHECK( snapshot( restored ) == consumed );
     // Old saves have no radio fields; loading one initializes an empty network.
     restored.deserialize_immersion_world( json_loader::from_string(
             R"({"version":2,"actors":[],"sites":[],"regions":[],"settlements":[]})" ) );
     CHECK( snapshot( restored ) == initial );
-    restored.receive_survivor_radio( scheduled, tripoint_abs_omt( 20, 20, -3 ) );
+    restored.receive_survivor_radio( scheduled + 1_turns, tripoint_abs_omt( 20, 20, -3 ) );
     CHECK( Messages::size() == messages );
     CHECK( snapshot( restored ) == consumed );
 }
@@ -784,6 +783,26 @@ TEST_CASE( "immersion_radio_powered_receiver_live_day", "[immersion][radio][npc]
     if( !immersion_life::observations( *resident ).empty() ) {
         CHECK_FALSE( immersion_life::observations( *resident ).front().reported );
     }
+    // Test the real worn/wielded inventory loop before seeding a report in the
+    // full-day exercise below. Ordinary receiver power and a live resident
+    // must be enough for an initial contact, even off the exact second.
+    resident->remove_value( immersion_life::events_key );
+    u.set_wielded_item( receiver );
+    item_location carried = u.get_wielded_item();
+    REQUIRE( carried );
+    calendar::turn = start + 17_seconds;
+    Messages::clear_messages();
+    u.process_items( &here );
+    const auto first_messages = Messages::recent_messages( 100 );
+    CHECK( std::any_of( first_messages.begin(), first_messages.end(), []( const auto &message ) {
+        return message.second.find( "Radio | " ) != std::string::npos;
+    } ) );
+    CHECK( carried->active );
+    u.remove_weapon();
+    overmap_buffer.deserialize_immersion_world( json_loader::from_string(
+                R"({"version":2,"actors":[],"sites":[],"regions":[],"settlements":[]})" ) );
+    calendar::turn = start;
+    immersion_life::record( *resident, immersion_life::event_kind::danger, resident->pos_abs_omt() );
     // Test the powered tool path, including native tick action, for a full day.
     Messages::clear_messages();
     for( int second = 0; second < 24 * 60 * 60; ++second ) {
@@ -1047,7 +1066,7 @@ TEST_CASE( "immersion_starting_resident_moves_when_hungry", "[immersion][autonom
     get_avatar().setpos( here, origin + point( 0, 3 ) );
     shared_ptr_fast<npc> resident = make_shared_fast<npc>();
     resident->normalize();
-    resident->randomize( npc_class_id::NULL_ID() );
+    resident->randomize( npc_class_id( "NC_DOCTOR" ) );
     resident->spawn_at_precise( here.get_abs( origin ) );
     overmap_buffer.insert_npc( resident );
     g->load_npcs();
@@ -1056,17 +1075,28 @@ TEST_CASE( "immersion_starting_resident_moves_when_hungry", "[immersion][autonom
     resident->mission = NPC_MISSION_SHELTER;
     resident->set_fac( faction_id( "no_faction" ) );
     resident->toggle_trait( trait_id( "NPC_STARTING_NPC" ) );
-    resident->set_hunger( 100 );
-    resident->set_thirst( 80 );
+    SECTION( "hungry resident" ) {
+        resident->set_hunger( 100 );
+        resident->set_thirst( 80 );
+    }
+    SECTION( "well-fed resident like a no-NPC-food world" ) {
+        resident->set_hunger( 0 );
+        resident->set_thirst( 0 );
+    }
     resident->set_sleepiness( 0 );
     resident->set_value( immersion_autonomy::home_key, resident->pos_abs() );
     const time_point old_time = calendar::turn;
     set_time_to_day();
     REQUIRE( resident->is_active() );
+    // This is the class from the reported save, not a generic synthetic NPC.
+    REQUIRE( resident->is_shopkeeper() );
+    resident->mission = NPC_MISSION_SHOPKEEP;
+    CHECK_FALSE( immersion_autonomy::safe_identity( *resident ) );
+    resident->mission = NPC_MISSION_SHELTER;
     REQUIRE( immersion_life::shelter_resident( *resident ) );
     REQUIRE( overmap_buffer.immersion_local_routines_allowed( *resident ) );
     const tripoint_abs_ms start = resident->pos_abs();
-    for( int i = 0; i < 30 && resident->pos_abs() == start; ++i ) {
+    for( int i = 0; i < 720 && resident->pos_abs() == start; ++i ) {
         resident->set_moves( 100 );
         resident->move();
         calendar::turn += 10_seconds;

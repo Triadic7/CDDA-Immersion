@@ -62,10 +62,17 @@ inline bool owned_leaf( const Character &who, const item &it )
 }
 inline bool safe_identity( const npc &who, bool hostile_travel = false )
 {
+    // A randomly generated starting resident can have a merchant-capable class
+    // (doctor, trader, etc.) without being assigned a shopkeeper mission.
+    const bool starting_resident = who.has_trait( trait_id( "NPC_STARTING_NPC" ) ) &&
+                                   who.get_unique_id().empty() &&
+                                   ( who.mission == NPC_MISSION_SHELTER ||
+                                     ( who.mission == NPC_MISSION_ACTIVITY &&
+                                       who.get_previous_mission() == NPC_MISSION_SHELTER ) );
     return who.is_active() && who.getID().is_valid() && !who.is_dead() &&
            !who.is_hallucination() && !who.is_fake() &&
            ( !who.is_enemy() || ( hostile_travel && who.get_attitude() == NPCATT_KILL ) ) &&
-           !who.has_companion_mission() && !who.is_shopkeeper() &&
+           !who.has_companion_mission() && ( !who.is_shopkeeper() || starting_resident ) &&
            !who.is_guarding() && !who.is_mounted() && !who.in_vehicle;
 }
 // Explicit waiting companions only; never silently replace a guard or following order.
