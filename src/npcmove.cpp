@@ -269,8 +269,7 @@ bool good_for_pickup( const item &it, npc &who, const tripoint_bub_ms &there )
     return ( ( !get_option<bool>( "IMM_LIVING_WORLD" ) && !get_option<bool>( "IMM_NPC_AUTONOMY" ) ) ||
              !it.has_var( immersion_living_world::stockpile_key ) ) &&
            ( !overmap_buffer.immersion_local_routines_allowed( who ) ||
-             ( it.get_owner().is_null() && it.get_old_owner().is_null() &&
-               it.mission_id < 0 && !it.has_flag( flag_id( "MISSION_ITEM" ) ) &&
+             ( immersion_life::collectable_unowned( it ) &&
                !g->check_zone( zone_type_NO_NPC_PICKUP, there ) ) ) &&
            who.can_take_that( it ) &&
            ( who.wants_take_that( it ) ||
@@ -4695,6 +4694,29 @@ bool npc::immersion_autonomy_step( bool &stock_checked )
             }
         }
     }
+    // A live supply assignment gets a bounded physical collection attempt
+    // before unrelated discretionary work. Never override a reserved facility,
+    // urgent native need, return continuation or evacuation.
+    if( independent && !needs_supplies && !maybe_get_value( immersion_life::return_key ) &&
+        aut::number( *this, "imm_facility_pending_until" ) <= now ) {
+        const auto assigned = overmap_buffer.immersion_community_need( *this );
+        if( assigned != immersion_life::need::none ) {
+            const auto carried = immersion_life::carried( *this );
+            if( immersion_life::surplus( carried, assigned ) ) {
+                if( immersion_npc_brain::claim_attempt( stock_checked ) ) {
+                    set_value( "imm_stock_work_changed", 1 );
+                    if( immersion_local_routine() ) { return true; }
+                }
+            } else if( immersion_life::shortages( *this, assigned ) == assigned ) {
+                find_item( true );
+                if( fetching_item ) {
+                    pick_up_item();
+                    set_value( aut::next_key, now + aut::successful_pause );
+                    return true;
+                }
+            }
+        }
+    }
     const int id = getID().get_value();
     const auto has = [id]( habit h ) { return immersion_humanity::has_habit( id, h ); };
     namespace brain = immersion_npc_brain;
@@ -5893,9 +5915,10 @@ bool npc::immersion_local_routine( bool deliberate_storage )
                        !here.is_outside( pos_bub() ) && get_thirst() < 80 && get_hunger() < 100;
     // Stockpile retrieval is driven by real needs, never by the generic loot
     // value heuristic. Readable books count only during a safe study interval.
-    const auto resource_need = immersion_life::shortages( *this,
-        get_option<bool>( "IMM_NPC_AUTONOMY" ) ? overmap_buffer.immersion_community_need( *this ) :
-        immersion_life::need::none );
+    const auto resource_need = immersion_life::withdrawal_need( reserves, immersion_life::role( *this ),
+                               get_hunger(), get_thirst() );
+    const auto assigned_supply = get_option<bool>( "IMM_NPC_AUTONOMY" ) ?
+        overmap_buffer.immersion_community_need( *this ) : immersion_life::need::none;
     std::set<itype_id> kitchen_ingredients;
     if( !community.empty() && !returning && get_hunger() < 100 && get_thirst() < 80 &&
         overmap_buffer.immersion_community_need( *this ) == immersion_life::need::food &&
@@ -5989,8 +6012,8 @@ bool npc::immersion_local_routine( bool deliberate_storage )
                  ( ( immersion_life::drink_candidate( it ) && will_eat( it ).success() ) ||
                    ( immersion_life::transferable_drink( it, it.get_owner() ) &&
                      will_eat( *it.all_items_top().front() ).success() ) ) ) ||
-               ( resource_need == immersion_life::need::food && it.is_food() &&
-                 will_eat( it ).success() ) ||
+               ( resource_need == immersion_life::need::food &&
+                 immersion_life::matches( immersion_life::need::food, it ) && will_eat( it ).success() ) ||
                ( it.is_medication() && hp_percentage() < 75 ) || compatible_treatment( it ) ||
                ( it.is_ammo() && weapon && weapon->is_gun() &&
                  weapon->ammo_types().count( it.ammo_type() ) && weapon->ammo_remaining() == 0 ) ||
@@ -6069,17 +6092,12 @@ bool npc::immersion_local_routine( bool deliberate_storage )
     // working weapons/tools, containers with contents, essential supplies,
     // stolen goods, active items or quest items.
     const auto &inventory = possessions;
-    int food_stacks = 0;
-    for( const item_location &loc : inventory ) {
-        if( loc && !loc->is_null() ) {
-            food_stacks += loc->is_food() ? 1 : 0;
-        }
-    }
     struct deposit_choice {
         item_location loc;
         int quantity;
         bool partial;
         bool bottled;
+        int priority;
     };
     std::vector<deposit_choice> deposit_choices;
     if( returning ) {
@@ -6128,7 +6146,7 @@ bool npc::immersion_local_routine( bool deliberate_storage )
                 ( !bottled && !loc->all_items_top().empty() ) || !can_drop( *loc ).success() ||
                 ( loc->is_book() && ( immersion_camp::can_study_book( *this, *loc ) ||
                   ( loc->get_remaining_chapters( *this ) > 0 && book_fun_for( *loc, *this ) > 0 ) ) ) ||
-                ( food && ( ( food_stacks <= 2 && !partial && !sorting_cargo ) || reserves.food - portions < 2 || get_hunger() >= 100 || get_thirst() >= 80 ) ) ||
+                ( food && ( reserves.food - portions < 2 || get_hunger() >= 100 || get_thirst() >= 80 ) ) ||
                 ( medicine && ( reserves.medicine - portions < 3 || hp_percentage() < 75 ) ) ||
                 ( immersion_life::material( loc->typeId().str() ) && reserves.materials - portions < 3 ) ||
                 immersion_life::prototype( loc->typeId().str() ) ) {
@@ -6146,9 +6164,15 @@ bool npc::immersion_local_routine( bool deliberate_storage )
             if( equipment_internal ) {
                 continue;
             }
-            deposit_choices.push_back( { loc, quantity, partial, bottled } );
+            const bool matches_assignment = immersion_life::matches( assigned_supply, *loc ) ||
+                ( bottled && assigned_supply == immersion_life::need::water );
+            const int priority = immersion_community::delivery_rank( assigned_supply, matches_assignment,
+                                 communal_book || due_loan( *loc ) || sorting_cargo );
+            deposit_choices.push_back( { loc, quantity, partial, bottled, priority } );
         }
     }
+    std::stable_sort( deposit_choices.begin(), deposit_choices.end(), []( const deposit_choice &a,
+        const deposit_choice &b ) { return a.priority > b.priority; } );
     if( returning && deposit_choices.empty() ) {
         release_stock();
         remove_value( living::return_key );
@@ -6167,10 +6191,15 @@ bool npc::immersion_local_routine( bool deliberate_storage )
         return sample.volume() <= here.free_volume( p );
     };
     const auto destination_rank = [&]( const tripoint_bub_ms &p ) {
-        const bool compatible = std::any_of( deposit_choices.begin(), deposit_choices.end(),
-            [&]( const deposit_choice &choice ) { return cargo_fits( choice, p ); } );
-        return compatible ? facilities::storage_preference(
-                   overmap_buffer.immersion_storage_kind( *this, here.get_abs( p ) ), true ) : 0;
+        int rank = 0;
+        for( const deposit_choice &choice : deposit_choices ) {
+            if( cargo_fits( choice, p ) ) {
+                rank = std::max( rank, facilities::delivery_destination_rank( choice.priority,
+                    facilities::storage_preference(
+                        overmap_buffer.immersion_storage_kind( *this, here.get_abs( p ) ), true ) ) );
+            }
+        }
+        return rank;
     };
 
     const bool can_sort = !supply_site && !community.empty() && !returning && ( due || retrieving ) &&
@@ -6509,6 +6538,9 @@ bool npc::immersion_local_routine( bool deliberate_storage )
             cargo.erase_var( "imm_tool_loan_at" );
             cargo.erase_var( "imm_sort_from" );
         }
+        const bool assigned_delivery = !community.empty() && !personal_pile &&
+            ( immersion_life::matches( assigned_supply, cargo ) ||
+              ( bottled && assigned_supply == immersion_life::need::water ) );
         const std::string cargo_name = cargo.tname();
         const int cost = item_handling_cost( cargo );
         // Native exact placement, no overflow; failure leaves the original untouched.
@@ -6536,6 +6568,10 @@ bool npc::immersion_local_routine( bool deliberate_storage )
             invalidate_inventory_validity_cache();
             invalidate_weight_carried_cache();
             invalidate_crafting_inventory();
+            if( assigned_delivery && immersion_life::surplus( immersion_life::carried( *this ),
+                assigned_supply ) ) {
+                set_value( "imm_stock_work_changed", 1 );
+            }
             mod_moves( -std::max( 1, cost ) );
             fetching_item = false;
             wanted_item = {};
@@ -6549,7 +6585,17 @@ bool npc::immersion_local_routine( bool deliberate_storage )
     return false;
 }
 
-void npc::find_item()
+bool npc::immersion_fetching() const
+{
+    return fetching_item;
+}
+
+bool npc::immersion_fetching_supply() const
+{
+    return fetching_item && wanted_item && immersion_life::wanted_resource( *this, *wanted_item );
+}
+
+void npc::find_item( bool supplies_only )
 {
     if( is_hallucination() ) {
         see_item_say_smth( itype_thorazine, chat_snippets().snip_no_to_thorazine.translated() );
@@ -6616,9 +6662,9 @@ void npc::find_item()
     }
 
     const auto consider_item =
-        [&best_value, this, prioritize, independent, urgent]
+        [&best_value, this, prioritize, independent, urgent, supplies_only]
     ( const item & it, const tripoint_bub_ms & p ) {
-        if( ( !urgent || immersion_life::wanted_resource( *this, it ) ) &&
+        if( ( ( !urgent && !supplies_only ) || immersion_life::wanted_resource( *this, it ) ) &&
             ( !prioritize || immersion_supply( it ) ) && ::good_for_pickup( it, *this, p ) ) {
             const int score = has_item_whitelist() ? 1000 : value( it ) +
                               ( immersion_life::wanted_resource( *this, it ) ? 100 : 0 );
@@ -6637,9 +6683,9 @@ void npc::find_item()
     // Harvest item doesn't exist, so we'll be checking by its name
     std::string wanted_name;
     const auto consider_terrain =
-    [ this, volume_allowed, &wanted_name, &here ]( const tripoint_bub_ms & p ) {
+    [ this, volume_allowed, &wanted_name, &here, supplies_only ]( const tripoint_bub_ms & p ) {
         // We only want to pick plants when there are no items to pick
-        if( !has_item_whitelist() || wanted_item.get_item() != nullptr || !wanted_name.empty() ||
+        if( supplies_only || !has_item_whitelist() || wanted_item.get_item() != nullptr || !wanted_name.empty() ||
             volume_allowed < 250_ml ) {
             return;
         }
@@ -6684,8 +6730,10 @@ void npc::find_item()
         if( prev_num_items == num_items && !urgent ) {
             continue;
         }
-        auto cache_tile = [this, &abs_p, num_items]() {
-            if( wanted_item.get_item() == nullptr ) {
+        auto cache_tile = [this, &abs_p, num_items, supplies_only]() {
+            // A resource-only search must not hide other ordinary loot from
+            // a subsequent native search of the same tile.
+            if( !supplies_only && wanted_item.get_item() == nullptr ) {
                 ai_cache.searched_tiles.insert( 1000, abs_p, num_items );
             }
         };
@@ -6859,6 +6907,68 @@ void npc::pick_up_item()
         fetching_item = false;
         wanted_item = {};
         move_pause();
+        return;
+    }
+
+    // Independent survivors acquire the exact observed item transactionally.
+    // The vanilla pickup path below remains unchanged for native actors/orders.
+    if( independent && wanted_item ) {
+        const bool ground = wanted_item.where() == item_location::type::map;
+        const bool vehicle = wanted_item.where() == item_location::type::vehicle;
+        const bool accessible = ( ground && here.sees_some_items( wanted_item_pos, *this ) &&
+                                  ( wanted_item_pos == pos_bub() || here.accessible_items( wanted_item_pos ) ) ) ||
+            ( vehicle && has_cargo && !vp->vehicle().is_moving() &&
+              !here.veh_at( wanted_item_pos ).part_with_feature( "CARGO_LOCKING", true ) );
+        const auto assigned = overmap_buffer.immersion_community_need( *this );
+        const auto wanted = immersion_life::shortages( *this, assigned );
+        const bool urgent = ( get_hunger() >= 100 || get_thirst() >= 80 ) &&
+                            ( wanted == immersion_life::need::food || wanted == immersion_life::need::water );
+        if( wanted_item.pos_bub( here ) == wanted_item_pos && accessible &&
+            sees( here, wanted_item_pos ) && immersion_safe() &&
+            ( !urgent || immersion_life::wanted_resource( *this, *wanted_item ) ) &&
+            ::good_for_pickup( *wanted_item, *this, wanted_item_pos ) ) {
+            const bool matches_assignment = immersion_life::matches( assigned, *wanted_item );
+            const bool water = immersion_life::matches( immersion_life::need::water, *wanted_item );
+            const std::string cargo_name = wanted_item->tname();
+            const int cost = item_handling_cost( *wanted_item );
+            if( immersion_life::collect_unowned( *this, wanted_item ) ) {
+                add_msg_if_player_sees( pos_bub(), _( "%1$s picks up a %2$s." ), get_name(), cargo_name );
+                const auto source = project_to<coords::omt>( here.get_abs( wanted_item_pos ) );
+                immersion_life::record( *this, immersion_life::event_kind::scavenged, source );
+                if( water ) { immersion_life::record( *this, immersion_life::event_kind::water_source, source ); }
+                if( matches_assignment && immersion_life::surplus( immersion_life::carried( *this ), assigned ) ) {
+                    set_value( "imm_stock_work_changed", 1 );
+                    if( const auto *home = maybe_get_value( immersion_life::community_key );
+                        home && home->is_tripoint() ) {
+                        overmap_buffer.immersion_note_community_change( project_to<coords::omt>( home->tripoint() ) );
+                    }
+                }
+                has_new_items = true;
+                mod_moves( -std::max( 1, cost ) );
+                fetching_item = false;
+                wanted_item = {};
+                return;
+            }
+        }
+        // Failed capacity, movement, access or insertion leaves the source intact.
+        fetching_item = false;
+        wanted_item = {};
+        move_pause();
+        return;
+    }
+
+    if( independent ) {
+        // Selected harvests use the native examine path; no bulk pickup fallback
+        // for a stale item pointer.
+        if( has_item_whitelist() && here.is_harvestable( wanted_item_pos ) &&
+            !here.has_items( wanted_item_pos ) && !has_cargo &&
+            !g->check_zone( zone_type_NO_NPC_PICKUP, wanted_item_pos ) ) {
+            here.examine( *this, wanted_item_pos );
+        } else {
+            move_pause();
+        }
+        fetching_item = false;
+        wanted_item = {};
         return;
     }
 

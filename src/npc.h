@@ -1212,7 +1212,9 @@ class npc : public Character
         // Consider a life of crime
         bool would_take_that( const item &it, const tripoint_bub_ms &p );
         // Look around and pick an item
-        void find_item();
+        void find_item( bool supplies_only = false );
+        bool immersion_fetching() const;
+        bool immersion_fetching_supply() const;
         // Optional active-only stockpile errands and timed study.
         bool immersion_local_routine( bool deliberate_storage = false );
         bool immersion_repair_owned();

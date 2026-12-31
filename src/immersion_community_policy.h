@@ -314,6 +314,17 @@ inline int project_pickup( int required, int carried, int available, int cap )
 {
     return std::max( 0, std::min( { project_shortfall( required, carried ), available, cap } ) );
 }
+// Route a real deliverable before unrelated cargo; finished loans and sorting
+// retain precedence so a facility is not deprived of its borrowed property.
+inline int delivery_rank( need assigned, bool matches_assignment, bool returning_loan )
+{
+    return returning_loan ? 3 : assigned != need::none && matches_assignment ? 2 : 1;
+}
+inline int delivery_destination_rank( int cargo_rank, int storage_rank )
+{
+    return storage_rank == 0 ? 0 : 3 * std::clamp( cargo_rank, 1, 3 ) +
+           std::clamp( storage_rank, 1, 2 );
+}
 // Limit a partial transfer to real surplus and keep a personal reserve.
 inline int transfer_quantity( int stack, int reserve, int keep, int cap )
 {

@@ -240,6 +240,26 @@ TEST_CASE( "immersion_community_work_ticket_lifecycle", "[immersion][npc][commun
     CHECK( life::work_ticket( actor, now, true ) == life::need::none );
 }
 
+TEST_CASE( "immersion_community_procurement_and_delivery_policy", "[immersion][npc][community]" )
+{
+    namespace life = immersion_life;
+    namespace c = immersion_community;
+    using life::need;
+    using life::profession;
+    const life::reserves r{ 2, 0, 1, 0, 2 };
+    CHECK( life::withdrawal_need( r, profession::general, 0, 0 ) == need::medicine );
+    CHECK( life::community_objective( need::medicine, need::water, r, 0, 0 ) == need::water );
+    CHECK( life::community_objective( need::medicine, need::materials, r, 0, 0 ) == need::materials );
+    CHECK( life::community_objective( need::food, need::materials, r, 120, 0 ) == need::food );
+    CHECK( c::delivery_rank( need::materials, true, false ) >
+           c::delivery_rank( need::materials, false, false ) );
+    CHECK( c::delivery_rank( need::materials, false, true ) >
+           c::delivery_rank( need::materials, true, false ) );
+    CHECK( c::delivery_destination_rank( 2, 1 ) > c::delivery_destination_rank( 1, 2 ) );
+    CHECK( c::delivery_destination_rank( 2, 2 ) > c::delivery_destination_rank( 2, 1 ) );
+    CHECK( c::delivery_destination_rank( 3, 0 ) == 0 );
+}
+
 TEST_CASE( "immersion_shared_storage_save_and_priority", "[immersion][npc][community]" )
 {
     namespace c = immersion_community;
@@ -1835,6 +1855,8 @@ TEST_CASE( "immersion_passive_food_processing_is_not_active_equipment", "[immers
     REQUIRE( drink.has_temperature() );
     REQUIRE( drink.active );
     CHECK( safe_supply_activity( drink ) );
+    drink.item_counter = 123; // elapsed native DECAYS_IN_AIR exposure
+    CHECK( safe_supply_activity( drink ) );
     // An armed countdown must still be excluded, even on a food type.
     drink.countdown_point = calendar::turn + 1_minutes;
     CHECK_FALSE( safe_supply_activity( drink ) );
@@ -2040,6 +2062,32 @@ TEST_CASE( "immersion_native_shared_stock_two_consumers", "[immersion][npc][comm
         CHECK( on_ground( stock ) == remaining );
         CHECK( remaining + delivered + held( *actors[0] ) +
                held( carrier ) == initial + fixture_added );
+        // A real unowned source is removed only after successful inventory
+        // insertion. An owned source cannot be acquired by the new adapter.
+        const tripoint_bub_ms source_tile = origin + point( 2, 0 );
+        item protected_food( *food_id );
+        protected_food.set_owner( *actors[0] );
+        item_location protected_source = here.add_item_or_charges_ret_loc( source_tile,
+                                        protected_food, false );
+        CHECK( protected_source );
+        const int protected_count = on_ground( source_tile );
+        const int held_before = held( carrier );
+        CHECK_FALSE( immersion_life::collect_unowned( carrier, protected_source ) );
+        CHECK( on_ground( source_tile ) == protected_count );
+        CHECK( held( carrier ) == held_before );
+        here.i_clear( source_tile );
+        item unowned_food( *food_id );
+        item_location unowned_source = here.add_item_or_charges_ret_loc( source_tile,
+                                       unowned_food, false );
+        CHECK( unowned_source );
+        if( unowned_source ) {
+            const int acquired = on_ground( source_tile );
+            CHECK( immersion_life::collectable_unowned( *unowned_source ) );
+            CHECK( immersion_life::collect_unowned( carrier, unowned_source ) );
+            CHECK( on_ground( source_tile ) == 0 );
+            CHECK( held( carrier ) == held_before + acquired );
+        }
+        here.i_clear( source_tile );
         here.i_clear( pantry );
         overmap_buffer.deserialize_immersion_world( json_loader::from_string( old_world.str() ) );
     }

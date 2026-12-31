@@ -597,3 +597,38 @@ conservation assertions. Full Windows validation remains required.
   scenarios with several competing NPCs, route selection from a real
   generated city and real stockpile access. Regional requests are not a
   full offscreen logistics simulator; this is a conservative foundation.
+
+### Critical infrastructure: physical procurement and delivery
+
+- Personal withdrawal and community procurement are separate decisions. An
+  assigned resource shortage cannot be fulfilled by withdrawing the same
+  community's existing stock simply to deposit it again. Personal essentials,
+  native medical care, recipe ingredients, construction materials and loans
+  retain independent eligibility checks.
+- A valid supply assignment gives an eligible independent NPC a restricted,
+  bounded native search for the requested resource before discretionary work.
+  Native fetch continuation reserves the prior work slot only if the selected
+  item still matches that job. Real surplus prompts the existing local
+  delivery adapter; no new regional ticks or unloaded-map searches.
+- Independent NPCs acquire the exact selected map/vehicle item by inserting
+  it into native inventory before removing the original. Revalidate ownership,
+  activity, access, capacity, visibility, safety and urgent needs; a failure
+  leaves the original in place. Native non-independent pickup is unchanged.
+  Successful real collection and storage are distinct events.
+- Prioritize assigned deliverable cargo and completed loans in storage
+  selection; compatible specialized storage outranks general storage for
+  equal cargo priority. Preserve personal usable portions rather than an
+  arbitrary number of food stacks.
+- Windows run 52998587244 compiled and passed the original shared-stock
+  regression, but failed one new clean-water assertion in each test suite
+  (61/62 core, 65/66 all-mod). Native water_clean has DECAYS_IN_AIR and
+  revert_to water; item_counter tracks exposure, not an armed timer.
+  Allow that passive decay state while retaining all countdown, active
+  device, radio activation and executable tick/drop-action exclusions.
+  Native test now also covers nonzero air exposure.
+- Local policy replay passed 100,000 procurement/quantity/routing cases
+  alongside preceding 696,960 ticket and 1,440,000 decision checks. Catch2
+  coverage extends the physical shared-stock fixture to a rejected owned
+  item and successful unowned source insertion/conservation. Native Windows
+  compile and execution, multi-NPC route conflicts, actual typed zone access
+  and long-term in-game logistics remain validation gates.

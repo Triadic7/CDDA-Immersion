@@ -243,6 +243,33 @@ inline bool wanted_resource( const npc &who, const item &it )
              ( drink_candidate( it ) && who.will_eat( it ).success() ) ||
              ( packaged_drink( it ) && who.will_eat( *it.all_items_top().front() ).success() ) );
 }
+// Only the exact unowned physical source is collected. Capacity and ownership
+// are revalidated after walking to it; source removal happens after insertion.
+inline bool collectable_unowned( const item &it )
+{
+    return !it.is_null() && immersion_autonomy::safe_supply_activity( it ) &&
+           !it.is_favorite && it.mission_id < 0 && !it.type->drop_action &&
+           !it.has_flag( flag_id( "MISSION_ITEM" ) ) && it.get_owner().is_null() &&
+           it.get_old_owner().is_null() && !it.has_var( immersion_living_world::stockpile_key ) &&
+           !prototype( it.typeId().str() );
+}
+inline bool collect_unowned( npc &who, item_location &source )
+{
+    if( !source || ( source.where() != item_location::type::map &&
+         source.where() != item_location::type::vehicle ) ||
+        !collectable_unowned( *source ) || !who.can_take_that( *source ) ) {
+        return false;
+    }
+    item cargo = *source;
+    const bool bottle = packaged_drink( cargo );
+    cargo.set_owner( who );
+    if( bottle ) { cargo.all_items_top().front()->set_owner( who ); }
+    return immersion_living_world::transfer_after_insert( [&]() {
+        return static_cast<bool>( who.i_add( std::move( cargo ), false, nullptr, nullptr, false, false ) );
+    }, [&]() {
+        source.remove_item();
+    } );
+}
 inline int item_portions( const item &it )
 {
     return portions( it.count_by_charges(), it.charges );

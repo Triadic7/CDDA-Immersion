@@ -4557,7 +4557,8 @@ void overmapbuffer::immersion_census( overmap &om, time_point now )
                               who.immersion_safe() && !who.has_companion_mission() &&
                               who.get_hunger() < 100 && who.get_thirst() < 80;
         const auto intent = immersion_autonomy::intended_goal( who );
-        const bool available = eligible && !who.activity && intent == immersion_autonomy::goal::none;
+        const bool available = eligible && !who.activity && !who.immersion_fetching() &&
+                               intent == immersion_autonomy::goal::none;
         const int motivation = immersion_humanity::has_habit( who.getID().get_value(),
                                immersion_humanity::habit::hardworking ) ? 1 : 0;
         immersion_community::member candidate{ who.getID().get_value(), immersion_life::role( who ),
@@ -4592,6 +4593,12 @@ void overmapbuffer::immersion_census( overmap &om, time_point now )
                 selected <= static_cast<int>( need::water ) &&
                 immersion_community::matches_commitment( candidate.previous_job, intent,
                     static_cast<need>( selected ) ) ) {
+                candidate.committed_job = candidate.previous_job;
+            }
+            // Native pickup continuation has no autonomy goal or activity id.
+            // Count it only when the real selected item matches the earlier job.
+            if( eligible && candidate.previous_job != need::none &&
+                selected == static_cast<int>( candidate.previous_job ) && who.immersion_fetching_supply() ) {
                 candidate.committed_job = candidate.previous_job;
             }
             s.active_members.emplace( who.getID().get_value(), &who );

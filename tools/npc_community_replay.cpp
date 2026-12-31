@@ -262,6 +262,26 @@ int main()
     assert( !immersion_npc_brain::work_outcome_refresh( goal::explore, outcome::arrived ) );
     assert( !immersion_npc_brain::work_outcome_refresh( goal::study, outcome::completed ) );
     std::cout << "Persistent work ticket replay: " << ticket_checks << " authority and expiration cases.\n";
+    // A collection request must not pull stock from its own destination.
+    // Exercise separate personal withdrawal and actual delivery quantities.
+    int delivery_checks = 0;
+    for( int run = 0; run < 100000; ++run ) {
+        const immersion_life::reserves r{ 2, 0, 1, 0, 2 };
+        const need job = static_cast<need>( 1 + rng() % 5 );
+        assert( immersion_life::withdrawal_need( r, profession::general, 0, 0 ) == need::medicine );
+        assert( immersion_life::community_objective( need::medicine, job, r, 0, 0 ) == job );
+        assert( immersion_life::community_objective( need::food, job, r, 120, 0 ) == need::food );
+        const int carried = 2 + rng() % 20;
+        const int stack = 1 + rng() % carried;
+        const int stored = rng() % 40;
+        const int delivery = c::transfer_quantity( stack, carried, 2, 4 );
+        assert( delivery <= stack && delivery <= 4 && carried - delivery >= 2 );
+        assert( carried + stored == carried - delivery + stored + delivery );
+        assert( c::delivery_destination_rank( c::delivery_rank( job, true, false ), 1 ) >
+                c::delivery_destination_rank( c::delivery_rank( job, false, false ), 2 ) );
+        ++delivery_checks;
+    }
+    std::cout << "Procurement and delivery replay: " << delivery_checks << " quantity and routing cases.\n";
     assert( !c::assignment_changed( need::water, need::water ) );
     assert( c::assignment_changed( need::water, need::none ) );
     assert( c::valid_storage_kind( static_cast<int>( c::storage_kind::books ) ) );

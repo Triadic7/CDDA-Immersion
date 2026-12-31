@@ -254,6 +254,8 @@ inline need community_shortage( const reserves &r, int residents )
     if( r.materials < residents ) { return need::materials; }
     return need::none;
 }
+// An assigned collection job can override nonurgent personal discretionary
+// shortages, but never the survivor's basic food or water needs.
 inline need community_objective( need personal, need communal, const reserves &r, int hunger, int thirst )
 {
     if( hunger >= 100 || thirst >= 80 || personal == need::food || personal == need::water ) {
@@ -261,11 +263,17 @@ inline need community_objective( need personal, need communal, const reserves &r
     }
     if( communal == need::water && r.water < 5 ) { return communal; }
     if( communal == need::food && r.food < 5 ) { return communal; }
-    if( personal != need::none ) { return personal; }
     if( communal == need::medicine && r.medicine < 4 ) { return communal; }
     if( communal == need::tools && r.tools < 3 ) { return communal; }
     if( communal == need::materials && r.materials < 5 ) { return communal; }
     return personal;
+}
+// Withdrawal is for personal consumption/equipment; a communal collection
+// request must never be satisfied by withdrawing the same community's stock.
+// Recipe inputs, care supplies and loans are separate physical adapters.
+inline need withdrawal_need( const reserves &r, profession role, int hunger, int thirst )
+{
+    return resource_need( r, role, hunger, thirst );
 }
 inline bool surplus( const reserves &r, need wanted )
 {

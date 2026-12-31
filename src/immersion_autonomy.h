@@ -172,12 +172,17 @@ inline void confirm( npc &who, goal expected )
 // do not deactivate a transferred food item or bypass native edibility.
 inline bool safe_supply_activity( const item &it )
 {
-    return !it.ethereal && ( !it.active ||
-           ( it.is_food() && it.has_temperature() && !it.is_tool() && !it.is_relic() &&
-             it.item_counter == 0 && it.countdown_point == calendar::turn_max &&
-             !it.type->countdown_action && it.type->tick_action.empty() &&
-             !it.type->drop_action && !it.type->revert_to &&
-             !it.has_flag( flag_id( "RADIO_ACTIVATION" ) ) ) );
+    if( it.ethereal ) { return false; }
+    if( !it.active ) { return true; }
+    // Native DECAYS_IN_AIR uses item_counter for elapsed exposure and revert_to
+    // for passive spoilage (e.g. clean water becomes untreated water).
+    const bool air_decay = it.has_flag( flag_id( "DECAYS_IN_AIR" ) ) &&
+                           it.type->revert_to && it.item_counter >= 0;
+    return it.is_food() && it.has_temperature() && !it.is_tool() && !it.is_relic() &&
+           ( air_decay || ( it.item_counter == 0 && !it.type->revert_to ) ) &&
+           it.countdown_point == calendar::turn_max && !it.type->countdown_action &&
+           it.type->tick_action.empty() && !it.type->drop_action &&
+           !it.has_flag( flag_id( "RADIO_ACTIVATION" ) );
 }
 inline bool owned_leaf( const Character &who, const item &it )
 {
