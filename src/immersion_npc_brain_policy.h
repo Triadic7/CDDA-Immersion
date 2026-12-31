@@ -32,6 +32,72 @@ inline constexpr const char *confirmed_key = "imm_brain_confirmed";
 inline constexpr const char *resume_key = "imm_brain_resume";
 inline constexpr const char *resume_until_key = "imm_brain_resume_until";
 inline constexpr int resume_seconds = 15 * 60;
+
+// Local voluntary actions share one arbitration sequence. Native emergencies,
+// activities, orders and the regional scheduler own their respective turns.
+enum class dispatch_stage : int { none, evacuation, continuation, logistics, social, decision };
+inline constexpr const char *dispatch_key = "imm_brain_dispatch";
+inline constexpr const char *scavenge_next_key = "imm_brain_scavenge_next";
+inline constexpr const char *scavenge_need_key = "imm_brain_scavenge_need";
+struct dispatch_context {
+    bool enabled = false;
+    bool legacy = false;
+    bool native_blocked = false;
+    bool camp = false;
+    bool evacuation = false;
+    bool committed = false;
+    bool stock_due = false;
+    bool urgent = false;
+    bool alert = false;
+};
+inline std::array<dispatch_stage, 5> dispatch_order( const dispatch_context &c )
+{
+    using stage = dispatch_stage;
+    std::array<stage, 5> result{};
+    if( c.native_blocked ) { return result; }
+    if( !c.enabled ) {
+        if( c.legacy && !c.camp ) {
+            result[0] = stage::social;
+            if( c.stock_due ) { result[1] = stage::logistics; }
+        }
+        return result;
+    }
+    if( c.camp ) {
+        result[0] = stage::decision;
+        return result;
+    }
+    if( c.evacuation ) {
+        result[0] = stage::evacuation;
+        return result;
+    }
+    if( c.committed ) {
+        result[0] = stage::continuation;
+        return result;
+    }
+    std::size_t n = 0;
+    result[n++] = stage::evacuation; // also evaluates bounded shortage relocation
+    if( c.alert && !c.urgent ) {
+        result[n++] = stage::decision;
+        if( c.stock_due ) { result[n++] = stage::logistics; }
+        return result;
+    }
+    if( c.stock_due ) { result[n++] = stage::logistics; }
+    if( !c.urgent ) { result[n++] = stage::social; }
+    result[n++] = stage::decision;
+    return result;
+}
+// Both the dispatcher and the ranked storage adapter use the same attempt
+// budget. A failed or successful attempt cannot be repeated this dispatch.
+inline bool claim_attempt( bool &attempted )
+{
+    if( attempted ) { return false; }
+    attempted = true;
+    return true;
+}
+inline int scavenge_retry_seconds( bool urgent_need )
+{
+    return urgent_need ? 10 : 30;
+}
 inline int deadline_after( int now, int seconds )
 {
     return std::min( now, std::numeric_limits<int>::max() - seconds ) + seconds;

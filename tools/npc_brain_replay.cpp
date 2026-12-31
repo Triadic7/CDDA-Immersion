@@ -50,9 +50,60 @@ static void test_priority()
     assert( brain::should_preempt( a, b, false, true ) );
 }
 
+static void test_dispatch()
+{
+    using stage = brain::dispatch_stage;
+    // Every combination of the nine independent scheduling inputs.
+    for( unsigned flags = 0; flags < 512; ++flags ) {
+        brain::dispatch_context c;
+        c.enabled = flags & 1;
+        c.legacy = flags & 2;
+        c.native_blocked = flags & 4;
+        c.camp = flags & 8;
+        c.evacuation = flags & 16;
+        c.committed = flags & 32;
+        c.stock_due = flags & 64;
+        c.urgent = flags & 128;
+        c.alert = flags & 256;
+        const auto order = brain::dispatch_order( c );
+        std::set<stage> distinct;
+        bool terminated = false;
+        bool checked = false;
+        for( const auto step : order ) {
+            if( step == stage::none ) { terminated = true; continue; }
+            assert( !terminated );
+            assert( distinct.insert( step ).second );
+            if( step == stage::logistics ) {
+                assert( brain::claim_attempt( checked ) );
+                assert( !brain::claim_attempt( checked ) );
+            }
+        }
+        if( c.native_blocked ) { assert( distinct.empty() ); }
+        else if( !c.enabled ) {
+            assert( !distinct.count( stage::decision ) && !distinct.count( stage::evacuation ) );
+            if( !c.legacy || c.camp ) { assert( distinct.empty() ); }
+        } else if( c.camp ) {
+            assert( distinct.size() == 1 && order[0] == stage::decision );
+        } else if( c.evacuation || c.committed ) {
+            assert( distinct.size() == 1 );
+            assert( order[0] == ( c.evacuation ? stage::evacuation : stage::continuation ) );
+        } else {
+            assert( order[0] == stage::evacuation );
+            assert( distinct.count( stage::decision ) == 1 );
+            if( c.urgent || c.alert ) { assert( !distinct.count( stage::social ) ); }
+        }
+    }
+    bool checked = false;
+    assert( brain::claim_attempt( checked ) );
+    assert( !brain::claim_attempt( checked ) );
+    assert( brain::scavenge_retry_seconds( true ) < brain::scavenge_retry_seconds( false ) );
+    std::cout << "Unified dispatch: 512 flag combinations; no duplicate adapters.\n";
+}
+
 int main()
 {
     test_priority();
+    test_dispatch();
     std::mt19937 rng( 12345 );
     constexpr int residents = 100;
     constexpr int days = 30;

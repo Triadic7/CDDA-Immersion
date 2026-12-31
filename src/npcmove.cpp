@@ -1581,6 +1581,9 @@ void npc::move()
             if( brain::newly_urgent( old_mask, mask ) ) {
                 set_value( aut::next_key, now );
                 set_value( "imm_stock_urgent", 1 );
+                remove_value( immersion_living_world::stock_retry_key );
+                remove_value( brain::scavenge_next_key );
+                ai_cache.searched_tiles.clear();
                 immersion_life::clear_rebuild_supply( *this );
                 for( const aut::goal task : { aut::goal::water, aut::goal::meal, aut::goal::explore } ) {
                     remove_value( "imm_auto_task_" + std::to_string( static_cast<int>( task ) ) );
@@ -1610,6 +1613,7 @@ void npc::move()
         } else if( maybe_get_value( "imm_brain_wait_safe" ) ) {
             remove_value( "imm_brain_wait_safe" );
             set_value( aut::next_key, now );
+            remove_value( brain::scavenge_next_key );
             community_changed();
         }
     }
@@ -1731,52 +1735,14 @@ void npc::move()
                             ( has_job() && find_job_to_perform() ) ) ) ||
                          immersion_camp::start_idle_study( *this ) ) ) {
                 action = npc_player_activity;
-            } else if( immersion_autonomy_step() ) {
+            } else if( immersion_dispatch() ) {
                 return;
             } else {
                 action = npc_worker_downtime;
                 goal = pos_abs_omt();
             }
         }
-        if( action == npc_undecided && !activity && !fetching_item && immersion_evacuate() ) {
-            return;
-        }
-        if( action == npc_undecided && !activity && !fetching_item && !has_destination() &&
-            !is_walking_with() && immersion_safe() && get_hunger() < 100 && get_thirst() < 80 &&
-            get_option<bool>( "IMM_NPC_AUTONOMY" ) && maybe_get_value( "imm_care_received_from" ) ) {
-            const int id = immersion_autonomy::number( *this, "imm_care_received_from", -1 );
-            const npc *medic = id > 0 ? g->find_npc( character_id( id ) ) : nullptr;
-            if( medic && medic->activity.id() == ACT_FIRSTAID &&
-                rl_dist( pos_bub(), medic->pos_bub() ) <= 1 &&
-                immersion_autonomy::number( *medic, "imm_care_patient", -1 ) == getID().get_value() &&
-                immersion_life::community_care_allowed( *medic, *this ) ) {
-                move_pause();
-                return;
-            }
-            remove_value( "imm_care_received_from" );
-        }
-        // Optional speech is not a competing activity and never replaces native work.
-        if( action == npc_undecided && !activity && !assigned_camp &&
-            !is_walking_with() && !fetching_item && immersion_socialize() ) {
-            return;
-        }
-        bool planner_checked = false;
-        if( action == npc_undecided && !assigned_camp && !activity &&
-            ( immersion_autonomy::current( *this ) == immersion_autonomy::goal::explore ||
-              immersion_autonomy::current( *this ) == immersion_autonomy::goal::return_home ||
-              immersion_autonomy::current( *this ) == immersion_autonomy::goal::rest ||
-              maybe_get_value( immersion_life::return_key ) ) ) {
-            planner_checked = true;
-            if( immersion_autonomy_step() ) { return; }
-        }
-        if( action == npc_undecided && !assigned_camp && !activity &&
-            immersion_local_routine() ) {
-            return;
-        }
-        // A completed/blocked travel step can wake the next decision, but
-        // evaluate the planner at most once per native action dispatch.
-        if( action == npc_undecided && !assigned_camp && !activity && !fetching_item &&
-            !planner_checked && immersion_autonomy_step() ) {
+        if( action == npc_undecided && !assigned_camp && immersion_dispatch() ) {
             return;
         }
         if( is_stationary( true ) && !assigned_camp && !has_flag( json_flag_CANNOT_MOVE ) ) {
@@ -1790,7 +1756,12 @@ void npc::move()
         } else if( has_new_items && scan_new_items() ) {
             return;
         } else if( !fetching_item ) {
-            find_item();
+            const bool committed = get_option<bool>( "IMM_NPC_AUTONOMY" ) &&
+                ( immersion_autonomy::current( *this ) != immersion_autonomy::goal::none ||
+                  immersion_autonomy::number( *this, "imm_facility_pending_until" ) > immersion_autonomy::now() ||
+                  ( overmap_buffer.immersion_observer( *this ) &&
+                    overmap_buffer.immersion_evacuation_pending( *this ) ) );
+            if( !committed ) { find_item(); }
             print_action( "find_item %s", action );
         } else if( assigned_camp ) {
             // this should be covered above, but justincase to stop them zooming away.
@@ -4076,6 +4047,9 @@ bool npc::immersion_socialize()
                             add_msg( m_info, _( "%1$s gives %2$s to %3$s." ), disp_name(),
                                      gifted_name, other->disp_name() );
                         }
+                        if( get_option<bool>( "IMM_NPC_AUTONOMY" ) ) {
+                            immersion_autonomy::record_immediate( *this, immersion_autonomy::goal::social );
+                        }
                         set_value( "imm_humanity_last_chat", now );
                         other->set_value( "imm_humanity_last_chat", now );
                         say( recipient_need == immersion_life::need::food ? _( "Here, have something to eat." ) :
@@ -4342,7 +4316,100 @@ bool npc::immersion_evacuate()
 
 // A low-frequency personal objective is selected only after native needs,
 // directions, assigned tasks and existing local stockpile work have run.
-bool npc::immersion_autonomy_step()
+// Do not turn independent periodic subsystems into competing AI schedulers.
+// A native dispatch selects at most one voluntary action; each adapter is
+// attempted at most once. Native orders/emergencies have already run.
+bool npc::immersion_dispatch()
+{
+    namespace aut = immersion_autonomy;
+    namespace brain = immersion_npc_brain;
+    const bool enabled = get_option<bool>( "IMM_NPC_AUTONOMY" );
+    const bool legacy = get_option<bool>( "IMM_LIVING_WORLD" );
+    if( !enabled && !legacy ) { return false; }
+    if( activity || fetching_item || has_destination() || !backlog.empty() ||
+        has_stashed_activity() || !immersion_safe() || in_sleep_state() ||
+        has_flag( json_flag_CANNOT_MOVE ) || in_vehicle ) { return false; }
+    const bool independent = overmap_buffer.immersion_local_routines_allowed( *this );
+    const bool observer = enabled && overmap_buffer.immersion_observer( *this );
+    if( !independent && !observer && !assigned_camp &&
+        !aut::companion_allowed( *this ) && !( is_player_ally() && is_stationary() ) ) {
+        return false;
+    }
+    const int now = aut::now();
+    brain::dispatch_context ctx;
+    ctx.enabled = enabled;
+    ctx.legacy = legacy;
+    ctx.camp = static_cast<bool>( assigned_camp );
+    ctx.evacuation = observer && overmap_buffer.immersion_evacuation_pending( *this );
+    ctx.committed = aut::current( *this ) != aut::goal::none ||
+                    maybe_get_value( immersion_life::return_key ) ||
+                    aut::number( *this, "imm_facility_pending_until" ) > now;
+    ctx.urgent = brain::need_mask( get_hunger(), get_thirst() ) != 0;
+    ctx.alert = maybe_get_value( "imm_brain_shelter_alert" ) != nullptr;
+    ctx.stock_due = independent && immersion_stock_due();
+    bool stock_checked = false;
+    bool planner_checked = false;
+    const auto mark = [&]( brain::dispatch_stage stage ) {
+        if( aut::number( *this, brain::dispatch_key, -1 ) != static_cast<int>( stage ) ) {
+            set_value( brain::dispatch_key, static_cast<int>( stage ) );
+        }
+    };
+    // Patient waiting is a native treatment continuation, not a voluntary chore.
+    if( !ctx.evacuation && !ctx.committed && !ctx.camp && !ctx.urgent &&
+        !is_walking_with() && enabled && maybe_get_value( "imm_care_received_from" ) ) {
+        const int id = aut::number( *this, "imm_care_received_from", -1 );
+        const npc *medic = id > 0 ? g->find_npc( character_id( id ) ) : nullptr;
+        if( medic && medic->activity.id() == ACT_FIRSTAID &&
+            rl_dist( pos_bub(), medic->pos_bub() ) <= 1 &&
+            aut::number( *medic, "imm_care_patient", -1 ) == getID().get_value() &&
+            immersion_life::community_care_allowed( *medic, *this ) ) {
+            mark( brain::dispatch_stage::continuation );
+            move_pause();
+            return true;
+        }
+        remove_value( "imm_care_received_from" );
+    }
+    for( const auto stage : brain::dispatch_order( ctx ) ) {
+        using step = brain::dispatch_stage;
+        if( stage == step::none ) { break; }
+        bool acted = false;
+        switch( stage ) {
+            case step::evacuation:
+                acted = observer && immersion_evacuate();
+                // An established evacuation is exclusive; never let a failed
+                // route turn into an unrelated personal objective.
+                break;
+            case step::continuation:
+            case step::decision:
+                if( brain::claim_attempt( planner_checked ) ) {
+                    acted = immersion_autonomy_step( stock_checked );
+                }
+                break;
+            case step::logistics:
+                if( !ctx.camp && brain::claim_attempt( stock_checked ) ) {
+                    acted = immersion_local_routine();
+                }
+                break;
+            case step::social:
+                if( !is_walking_with() ) { acted = immersion_socialize(); }
+                break;
+            default: break;
+        }
+        if( acted ) {
+            mark( stage );
+            return true;
+        }
+        if( stage == step::evacuation && observer && overmap_buffer.immersion_evacuation_pending( *this ) ) {
+            mark( stage );
+            return false;
+        }
+        if( activity || fetching_item || has_destination() ) { return false; }
+    }
+    mark( brain::dispatch_stage::none );
+    return false;
+}
+
+bool npc::immersion_autonomy_step( bool &stock_checked )
 {
     namespace aut = immersion_autonomy;
     using aut::goal;
@@ -4394,23 +4461,6 @@ bool npc::immersion_autonomy_step()
         return false;
     }
     map &here = get_map();
-    namespace brain_wake = immersion_npc_brain;
-    const int need_mask = brain_wake::need_mask( get_hunger(), get_thirst() );
-    const int previous_need = aut::number( *this, "imm_brain_need_mask" );
-    if( brain_wake::newly_urgent( previous_need, need_mask ) ) {
-        set_value( "imm_stock_urgent", 1 );
-        set_value( aut::next_key, now );
-        for( const goal task : { goal::water, goal::meal, goal::explore } ) {
-            remove_value( "imm_auto_task_" + std::to_string( static_cast<int>( task ) ) );
-        }
-    }
-    if( previous_need != need_mask ) {
-        set_value( "imm_brain_need_mask", need_mask );
-    }
-    if( maybe_get_value( "imm_brain_wait_safe" ) ) {
-        remove_value( "imm_brain_wait_safe" );
-        set_value( aut::next_key, now );
-    }
     const auto home = independent ? overmap_buffer.immersion_local_home( *this ) : std::nullopt;
     if( resident && !home ) {
         idle( aut::idle_reason::ineligible );
@@ -4546,6 +4596,7 @@ bool npc::immersion_autonomy_step()
                     immersion_life::record( *this, immersion_life::event_kind::vehicle_seen, pos_abs_omt() );
                 }
                 // Native pickup remains limited to the shelter's local home.
+                remove_value( immersion_npc_brain::scavenge_next_key );
                 find_item();
                 aut::finish( *this, true );
             } else {
@@ -5035,7 +5086,8 @@ bool npc::immersion_autonomy_step()
             return true;
         }
         bool started = false;
-        if( task == goal::storage && independent && immersion_load_pressure() >= 0.55 ) {
+        if( task == goal::storage && independent && immersion_load_pressure() >= 0.55 &&
+            brain::claim_attempt( stock_checked ) ) {
             started = immersion_local_routine( true );
         } else if( task == goal::rebuild ) {
             started = rebuild_fixture();
@@ -5507,6 +5559,22 @@ double npc::immersion_load_pressure() const
             units::to_milliliter( volume_capacity() ) );
 }
 
+bool npc::immersion_stock_due() const
+{
+    namespace living = immersion_living_world;
+    const int minute = immersion_autonomy::now() / 60;
+    const bool minute_tick = calendar::once_every( 1_minutes ) &&
+        immersion_autonomy::number( *this, "imm_stock_last_minute", -1 ) != minute;
+    const bool scheduled = minute_tick &&
+        ( living::routine_due( getID().get_value(), minute_of_hour<int>( calendar::turn ) ) ||
+          ( ( has_trait( trait_id( "LOVES_BOOKS" ) ) ||
+              immersion_humanity::has_habit( getID().get_value(), immersion_humanity::habit::curious ) ) &&
+            living::routine_due( getID().get_value() + 5, minute_of_hour<int>( calendar::turn ) ) ) );
+    return scheduled || maybe_get_value( "imm_stock_urgent" ) ||
+           maybe_get_value( "imm_stock_work_changed" ) || maybe_get_value( living::return_key ) ||
+           maybe_get_value( living::retrieve_key );
+}
+
 bool npc::immersion_local_routine( bool deliberate_storage )
 {
     namespace living = immersion_living_world;
@@ -5525,7 +5593,7 @@ bool npc::immersion_local_routine( bool deliberate_storage )
                                  immersion_humanity::habit::curious ) );
     const bool extra_study = keen_reader && living::routine_due( getID().get_value() + 5,
                                  minute_of_hour<int>( calendar::turn ) );
-    if( !due && !was_returning && !retrieving && !extra_study ) { return false; }
+    if( !deliberate_storage && !immersion_stock_due() ) { return false; }
 
     if( !overmap_buffer.immersion_local_routines_allowed( *this ) || !immersion_safe() ||
         ( get_option<bool>( "IMM_NPC_AUTONOMY" ) && overmap_buffer.immersion_evacuation_pending( *this ) ) ||
@@ -5804,7 +5872,9 @@ bool npc::immersion_local_routine( bool deliberate_storage )
                        !here.is_outside( pos_bub() ) && get_thirst() < 80 && get_hunger() < 100;
     // Stockpile retrieval is driven by real needs, never by the generic loot
     // value heuristic. Readable books count only during a safe study interval.
-    const auto resource_need = immersion_life::shortages( *this );
+    const auto resource_need = immersion_life::shortages( *this,
+        get_option<bool>( "IMM_NPC_AUTONOMY" ) ? overmap_buffer.immersion_community_need( *this ) :
+        immersion_life::need::none );
     std::set<itype_id> kitchen_ingredients;
     if( !community.empty() && !returning && get_hunger() < 100 && get_thirst() < 80 &&
         overmap_buffer.immersion_community_need( *this ) == immersion_life::need::food &&
@@ -6217,7 +6287,7 @@ bool npc::immersion_local_routine( bool deliberate_storage )
     // A real possessed book is usable even if an appropriate storage tile has
     // not yet been found. Start one chapter, then yield to the native AI.
     // Native literacy and book eligibility remain authoritative.
-    if( !sorting && study && ( retrieving || !get_option<bool>( "IMM_NPC_AUTONOMY" ) ) ) {
+    if( !sorting && study && !get_option<bool>( "IMM_NPC_AUTONOMY" ) ) {
         set_value( living::study_key, 1 );
         if( immersion_camp::start_owned_book_study( *this ) ||
             immersion_camp::start_owned_book_leisure( *this ) ) {
@@ -6357,8 +6427,14 @@ bool npc::immersion_local_routine( bool deliberate_storage )
                 remove_value( living::retrieve_key );
                 set_value( living::return_key, 1 );
                 set_value( "imm_sort_next", immersion_autonomy::now() + 10 * 60 );
-            } else if( !study ) {
+            } else if( !study || get_option<bool>( "IMM_NPC_AUTONOMY" ) ) {
                 remove_value( living::retrieve_key );
+            }
+            if( study && get_option<bool>( "IMM_NPC_AUTONOMY" ) ) {
+                // Book retrieval feeds the unified native reading adapter.
+                set_value( immersion_autonomy::next_key, immersion_autonomy::now() );
+                remove_value( immersion_autonomy::task_key( immersion_autonomy::goal::study ) );
+                remove_value( immersion_autonomy::task_key( immersion_autonomy::goal::leisure ) );
             }
             if( supply_site ) {
                 set_value( immersion_life::rebuild_supply_site_key, *supply_site );
@@ -6369,6 +6445,9 @@ bool npc::immersion_local_routine( bool deliberate_storage )
                 set_value( "imm_stock_work_changed", 1 );
             }
             mod_moves( -std::max( 1, cost ) );
+            if( get_option<bool>( "IMM_NPC_AUTONOMY" ) ) {
+                immersion_autonomy::record_immediate( *this, immersion_autonomy::goal::storage );
+            }
             has_new_items = true;
             release_stock();
             overmap_buffer.immersion_note_community_change( *home );
@@ -6422,6 +6501,9 @@ bool npc::immersion_local_routine( bool deliberate_storage )
                 add_msg_if_player_sees( pos_bub(), _( "%1$s stores %2$s." ), disp_name(), cargo_name );
             }
             immersion_life::record( *this, immersion_life::event_kind::stored, pos_abs_omt() );
+            if( get_option<bool>( "IMM_NPC_AUTONOMY" ) ) {
+                immersion_autonomy::record_immediate( *this, immersion_autonomy::goal::storage );
+            }
             if( !community.empty() && !personal_pile ) {
                 overmap_buffer.immersion_register_storage( *this, here.get_abs( *stock ) );
             }
@@ -6464,6 +6546,15 @@ void npc::find_item()
     fetching_item = false;
     wanted_item = {};
     const bool independent = overmap_buffer.immersion_local_routines_allowed( *this );
+    const bool unified = independent && get_option<bool>( "IMM_NPC_AUTONOMY" );
+    const int now = immersion_autonomy::now();
+    if( unified ) {
+        const int next = immersion_autonomy::number( *this, immersion_npc_brain::scavenge_next_key );
+        if( !immersion_autonomy::due( now, next ) ) { return; }
+        set_value( immersion_npc_brain::scavenge_next_key, immersion_npc_brain::deadline_after(
+                   now, immersion_npc_brain::scavenge_retry_seconds(
+                       immersion_npc_brain::need_mask( get_hunger(), get_thirst() ) != 0 ) ) );
+    }
     const double load = independent ? immersion_load_pressure() : 0.0;
     if( independent && immersion_living_world::suspend_scavenging( load ) ) {
         return;
@@ -6472,6 +6563,11 @@ void npc::find_item()
     const auto wanted = independent ? immersion_life::shortages( *this, overmap_buffer.immersion_community_need( *this ) ) : immersion_life::need::none;
     const bool urgent = independent && ( get_hunger() >= 100 || get_thirst() >= 80 ) &&
                         ( wanted == immersion_life::need::food || wanted == immersion_life::need::water );
+    if( unified && immersion_autonomy::number( *this, immersion_npc_brain::scavenge_need_key, -1 ) !=
+        static_cast<int>( wanted ) ) {
+        ai_cache.searched_tiles.clear();
+        set_value( immersion_npc_brain::scavenge_need_key, static_cast<int>( wanted ) );
+    }
     if( independent ) {
         immersion_life::note_shortage( *this, immersion_life::resource_need(
             immersion_life::carried( *this ), immersion_life::role( *this ), get_hunger(), get_thirst() ) );

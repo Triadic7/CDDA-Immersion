@@ -1216,7 +1216,9 @@ class npc : public Character
         // Optional active-only stockpile errands and timed study.
         bool immersion_local_routine( bool deliberate_storage = false );
         bool immersion_repair_owned();
-        bool immersion_autonomy_step();
+        bool immersion_autonomy_step( bool &stock_checked );
+        bool immersion_dispatch();
+        bool immersion_stock_due() const;
         bool immersion_evacuate();
         void immersion_stop_music();
         void immersion_cancel_autonomy();

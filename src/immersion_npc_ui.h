@@ -434,6 +434,17 @@ class profile_window : public immersion_studio::window
             using immersion_autonomy::number;
             ImGui::Separator();
             ImGui::TextUnformatted( _( "Decision engine (debug)" ) );
+            const auto stage = static_cast<brain::dispatch_stage>( number( who, brain::dispatch_key ) );
+            const char *dispatch = _( "Native fallback / no voluntary action" );
+            switch( stage ) {
+                case brain::dispatch_stage::evacuation: dispatch = _( "Evacuation" ); break;
+                case brain::dispatch_stage::continuation: dispatch = _( "Continue current objective" ); break;
+                case brain::dispatch_stage::logistics: dispatch = _( "Community logistics" ); break;
+                case brain::dispatch_stage::social: dispatch = _( "Social activity" ); break;
+                case brain::dispatch_stage::decision: dispatch = _( "Ranked objective" ); break;
+                default: break;
+            }
+            ImGui::Text( "%s: %s", _( "Last voluntary dispatch" ), dispatch );
             const int selected = number( who, brain::selected_key, -1 );
             if( immersion_autonomy::valid_goal( selected ) && selected != 0 ) {
                 ImGui::Text( "%s: %s", _( "Last selected objective" ),

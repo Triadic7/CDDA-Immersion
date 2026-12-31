@@ -430,3 +430,52 @@ numbers must not be represented as NPC gameplay outcomes.
   checks are retained.
 - The corrected native scenario requires CI verification; standalone policy
   replays alone cannot certify the physical inventory transfers.
+
+### Consolidation checkpoint: one local voluntary dispatcher
+
+Source audit: native `npc::move` previously invoked evacuation, patient waiting,
+social interaction, the planner, periodic stockpile routines, and then native
+scavenging in overlapping branches. The ranked storage adapter could invoke the
+same routine a second time. The planner and turn observer both tracked urgent
+thresholds. Stock retrieval could start a second autonomous reading activity;
+a changed community need could rewrite the shared shortage independently;
+native scavenging could scan the same failed search twice in one dispatch.
+
+- Local discretionary entry points now converge on `npc::immersion_dispatch`.
+  Its pure arbitration policy protects native orders, existing activities,
+  immediate safety, evacuation and ongoing objective/facility commitments.
+  Camp orders and explicitly configured camp study remain native managed work.
+  With autonomy disabled, the existing Living World-only mode retains its
+  legacy stock and social adapters.
+- Urgent logistics and shelter alerts have priority over socializing or fresh
+  leisure. Each voluntary dispatch attempts the ranked planner and the physical
+  stockpile adapter at most once; the same budget is passed into ranked storage.
+  Patient waiting remains a real treatment continuation. No raw activity or
+  item pointer is serialized. Native movement/action outcomes remain decisive.
+- The turn observer is the single source of urgency transitions for independent
+  survivors; it wakes the planner and eligible stock retrieval, clears stale
+  failed search cache, and retains task-specific cooldowns. Interrupted
+  objectives cannot overwrite a real urgent wake with a global cooldown.
+- Native independent scavenging uses a bounded 10-second urgent / 30-second
+  ordinary retry gate, refreshed by actual need/assignment changes, exploration
+  arrival and bubble load. A changed requested resource invalidates the native
+  searched-tile cache. Neither vanilla actors nor the autonomy-disabled mode
+  are throttled by this gate.
+- Shared stock retrieval and objective ranking use the same shortage policy,
+  including community demand; loaned books feed ranked study instead of
+  starting an overlapping legacy reading activity. Real storage and gift
+  transfers publish immediate objective outcomes without overwriting a live
+  commitment. Debug UI identifies the last voluntary dispatch stage.
+- Tests: exhaustive 512 dispatch-context combinations, duplicate attempt
+  budget, urgent interruption wake and native immediate outcome assertions.
+  The native shared-stock contention and categorized delivery scenario now
+  enters the actual unified dispatcher and checks the selected logistics
+  stage, ownership and quantity conservation. Standalone 1,440,000-decision
+  replay and all existing community policy replays passed.
+- No new NPC features, regional map loading, global offscreen ticking, or
+  blanket deletion of native combat, treatment, needs, camp, follower, mission,
+  pickup or long-term travel code. Regional scheduling remains authoritative
+  outside the bubble; full native decision parity, all-world multi-day
+  simulations, profiling and final retirement of legacy fallback paths are
+  still acceptance gates. Do not mark the entire refactor complete on policy
+  tests alone.

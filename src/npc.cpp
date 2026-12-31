@@ -3341,6 +3341,9 @@ void npc::on_load( map *here )
     immersion_cancel_autonomy();
     if( get_option<bool>( "IMM_NPC_AUTONOMY" ) ) {
         set_value( immersion_autonomy::next_key, immersion_autonomy::now() );
+        remove_value( immersion_npc_brain::scavenge_next_key );
+        remove_value( immersion_npc_brain::dispatch_key );
+        ai_cache.searched_tiles.clear();
     }
     immersion_stop_music();
     remove_value( "imm_stock_claim" );

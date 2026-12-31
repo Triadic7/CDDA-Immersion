@@ -1127,6 +1127,43 @@ TEST_CASE( "immersion_npc_brain_priority_and_fallback", "[immersion][npc][brain]
     CHECK( brain::should_preempt( active, incoming, false, true ) );
 }
 
+TEST_CASE( "immersion_unified_dispatch_priority", "[immersion][npc][brain]" )
+{
+    namespace brain = immersion_npc_brain;
+    using stage = brain::dispatch_stage;
+    brain::dispatch_context c;
+    c.enabled = true;
+    c.stock_due = true;
+    CHECK( brain::dispatch_order( c )[1] == stage::logistics );
+    c.committed = true;
+    CHECK( brain::dispatch_order( c )[0] == stage::continuation );
+    CHECK( brain::dispatch_order( c )[1] == stage::none );
+    c.evacuation = true;
+    CHECK( brain::dispatch_order( c )[0] == stage::evacuation );
+    CHECK( brain::dispatch_order( c )[1] == stage::none );
+    c.native_blocked = true;
+    CHECK( brain::dispatch_order( c )[0] == stage::none );
+    c.native_blocked = c.evacuation = c.committed = false;
+    c.alert = true;
+    CHECK( brain::dispatch_order( c )[1] == stage::decision );
+    c.urgent = true;
+    CHECK( brain::dispatch_order( c )[1] == stage::logistics );
+    bool checked = false;
+    CHECK( brain::claim_attempt( checked ) );
+    CHECK_FALSE( brain::claim_attempt( checked ) );
+    npc actor;
+    immersion_autonomy::begin( actor, immersion_autonomy::goal::study, 60 );
+    actor.set_value( "imm_stock_urgent", 1 );
+    immersion_autonomy::finish( actor, brain::outcome::interrupted );
+    CHECK( immersion_autonomy::number( actor, immersion_autonomy::next_key ) ==
+           immersion_autonomy::now() );
+    immersion_autonomy::record_immediate( actor, immersion_autonomy::goal::storage );
+    CHECK( immersion_autonomy::number( actor, brain::last_goal_key ) ==
+           static_cast<int>( immersion_autonomy::goal::storage ) );
+    CHECK( immersion_autonomy::number( actor, brain::last_outcome_key ) ==
+           static_cast<int>( brain::outcome::completed ) );
+}
+
 // Native saved NPC variables preserve the lifecycle outcome; loss of an activity
 // marker alone is not evidence that a task completed.
 TEST_CASE( "immersion_npc_brain_native_completion_evidence", "[immersion][npc][brain]" )
@@ -1769,8 +1806,11 @@ TEST_CASE( "immersion_native_shared_stock_two_consumers", "[immersion][npc][comm
             CHECK( actor->immersion_safe() );
             CHECK( overmap_buffer.immersion_local_routines_allowed( *actor ) );
             CHECK( immersion_life::shortages( *actor ) == immersion_life::need::food );
+            actor->set_value( "imm_stock_urgent", 1 );
             actor->set_moves( 100 );
-            CHECK( actor->immersion_local_routine( true ) );
+            CHECK( actor->immersion_dispatch() );
+            CHECK( immersion_autonomy::number( *actor, immersion_npc_brain::dispatch_key ) ==
+                   static_cast<int>( immersion_npc_brain::dispatch_stage::logistics ) );
             CHECK( held( *actor ) == ( stacked ? 4 : 1 ) );
         }
         const int withdrawn = stacked ? 4 : 1;
@@ -1830,8 +1870,11 @@ TEST_CASE( "immersion_native_shared_stock_two_consumers", "[immersion][npc][comm
             CHECK( fixture_added == 3 );
         }
         CHECK( held( carrier ) == 4 );
+        carrier.set_value( "imm_stock_work_changed", 1 );
         carrier.set_moves( 100 );
-        CHECK( carrier.immersion_local_routine( true ) );
+        CHECK( carrier.immersion_dispatch() );
+        CHECK( immersion_autonomy::number( carrier, immersion_npc_brain::dispatch_key ) ==
+               static_cast<int>( immersion_npc_brain::dispatch_stage::logistics ) );
         const int delivered = on_ground( pantry );
         CHECK( delivered == ( stacked ? 2 : 1 ) );
         CHECK( held( carrier ) == 4 - delivered );

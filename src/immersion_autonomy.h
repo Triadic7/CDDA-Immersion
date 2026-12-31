@@ -81,13 +81,22 @@ inline void finish( npc &who, immersion_npc_brain::outcome result )
     who.remove_value( "imm_facility_expiry" );
     who.remove_value( "imm_facility_pending" );
     who.remove_value( "imm_facility_pending_until" );
-    who.set_value( next_key, deadline_after( now(), result == outcome::completed ?
-                                     successful_pause : result == outcome::arrived ? 0 : retry_seconds ) );
+    const bool urgent_wake = result == outcome::interrupted && who.maybe_get_value( "imm_stock_urgent" );
+    who.set_value( next_key, deadline_after( now(), urgent_wake || result == outcome::arrived ?
+                                     0 : result == outcome::completed ? successful_pause : retry_seconds ) );
 }
 inline void finish( npc &who, bool success )
 {
     finish( who, success ? immersion_npc_brain::outcome::completed :
             immersion_npc_brain::outcome::interrupted );
+}
+inline void record_immediate( npc &who, goal kind )
+{
+    if( kind == goal::none || current( who ) != goal::none || who.activity ) { return; }
+    who.set_value( immersion_npc_brain::last_goal_key, static_cast<int>( kind ) );
+    who.set_value( immersion_npc_brain::last_outcome_key,
+                   static_cast<int>( immersion_npc_brain::outcome::completed ) );
+    who.set_value( immersion_npc_brain::last_result_time_key, now() );
 }
 inline void begin( npc &who, goal kind, int seconds )
 {

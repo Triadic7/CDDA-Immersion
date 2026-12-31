@@ -4809,6 +4809,7 @@ void overmapbuffer::immersion_census( overmap &om, time_point now )
                     actor.set_value( "imm_brain_community_job", static_cast<int>( job.job ) );
                     actor.set_value( immersion_autonomy::next_key, immersion_autonomy::now() );
                     actor.set_value( "imm_stock_work_changed", 1 );
+                    actor.remove_value( immersion_npc_brain::scavenge_next_key );
                 }
             }
             r.community = std::move( updated );
