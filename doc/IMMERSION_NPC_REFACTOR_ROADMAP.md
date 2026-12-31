@@ -518,3 +518,12 @@ native scavenging could scan the same failed search twice in one dispatch.
   multi-day game-loop simulation, save/load behavior in a running world and
   performance profiling remain required. No additional offscreen ticks or
   map loading, no wholesale removal of vanilla actions, no new features.
+
+### Windows validation repair: read-only relationship lookup
+
+Run 52891092830 stopped during compilation with MSVC C2664 in community care:
+const relationship ledgers were passed to a mutable-only contact lookup. Added
+a const overload preserving the same ID matching and missing-contact behavior;
+mutable lookup and relationship updates are unchanged. The native Humanity
+regression now checks const and mutable lookup identity, affinity and missing
+contacts. Windows compilation and regression execution remain validation gates.

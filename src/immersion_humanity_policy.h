@@ -49,6 +49,13 @@ inline contact *find( ledger &entries, int id )
     [id]( const contact &c ) { return c.id == id; } );
     return it == entries.end() ? nullptr : &*it;
 }
+// Read-only relationship queries must not mutate the saved ledger.
+inline const contact *find( const ledger &entries, int id )
+{
+    const auto it = std::find_if( entries.begin(), entries.end(),
+    [id]( const contact &c ) { return c.id == id; } );
+    return it == entries.end() ? nullptr : &*it;
+}
 inline contact &touch( ledger &entries, int id, int now, int delta )
 {
     contact *c = find( entries, id );

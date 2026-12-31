@@ -1521,6 +1521,12 @@ TEST_CASE( "immersion_humanity_stable_habits_and_directed_memories", "[immersion
     }
     CHECK( one.size() == max_contacts );
     REQUIRE( find( one, 2 ) != nullptr );
+    const ledger &readonly = one;
+    const contact *known = find( readonly, 2 );
+    REQUIRE( known != nullptr );
+    CHECK( known == find( one, 2 ) );
+    CHECK( known->affinity == 100 );
+    CHECK( find( readonly, -1 ) == nullptr );
     CHECK( encode( decode( encode( one ) ) ) == encode( one ) );
     CHECK( decode( "" ).empty() );
     CHECK( decode( std::string( 8193, 'x' ) ).empty() );
