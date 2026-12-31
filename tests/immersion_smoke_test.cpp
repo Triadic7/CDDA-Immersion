@@ -11,6 +11,7 @@
 #include "cata_variant.h"
 #include "cata_catch.h"
 #include "coordinates.h"
+#include "damage.h"
 #include "map.h"
 #include "memory_fast.h"
 #include "game_inventory.h"
@@ -1527,6 +1528,20 @@ TEST_CASE( "immersion_artifact_native_relic_save_and_evolution", "[.][immersion_
     CHECK( original.artifact_relic->get_var( "imm_native_relic", 0.0 ) == 1.0 );
     CHECK( original.artifact_generation == 2 );
     const auto initial_profile = original.artifact_profile;
+    // Host attack damage follows JSON modifiers rather than a hardcoded trait enum.
+    const damage_type_id bash( "bash" );
+    const damage_instance hit( bash, 10.0f );
+    original.artifact_profile.powers.clear();
+    const float baseline = original.modify_damage_dealt_with_enchantments( hit ).type_damage( bash );
+    REQUIRE( baseline > 0.0f );
+    original.artifact_profile.powers["strength"] = 1;
+    CHECK( original.artifact_modifier( "BASH" ) == 6 );
+    CHECK( original.modify_damage_dealt_with_enchantments( hit ).type_damage( bash ) > baseline );
+    original.artifact_profile.powers.clear();
+    original.artifact_profile.powers["weak"] = 1;
+    CHECK( original.artifact_modifier( "BASH" ) == -4 );
+    CHECK( original.modify_damage_dealt_with_enchantments( hit ).type_damage( bash ) < baseline );
+    original.artifact_profile = initial_profile;
     original.artifact_profile.powers.erase( "acid_projectile" );
     CHECK_FALSE( original.artifact_attack_enabled( "ACID" ) );
     original.artifact_profile.powers["acid_projectile"] = 1;

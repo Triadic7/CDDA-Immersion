@@ -524,9 +524,9 @@ damage_instance Creature::modify_damage_dealt_with_enchantments( const damage_in
     for( damage_unit du : dam ) {
         du.amount = enchantment_cache->modify_melee_damage( du.type, du.amount );
         if( const monster *mon = as_monster() ) {
-            using immersion_artifact::trait;
-            du.amount *= std::max( 0.0f, 1.0f + 0.30f * mon->artifact_power( trait::strength ) -
-                                   0.20f * mon->artifact_power( trait::weak ) );
+            // The JSON BASH modifier controls the host's melee damage multiplier.
+            // The legacy +30%/-20% per power corresponds to +6/-4 modifier units.
+            du.amount *= std::max( 0.0f, 1.0f + 0.05f * mon->artifact_modifier( "BASH" ) );
         }
         modified.add( du );
         types_used.emplace_back( du.type );
