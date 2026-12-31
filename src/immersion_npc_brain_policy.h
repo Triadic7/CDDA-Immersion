@@ -188,6 +188,9 @@ struct context {
     bool laid_back = false;
     bool sociable = false;
     bool wanderer = false;
+    bool homebody = false;
+    int altruism = 0;
+    int bravery = 0;
     goal profession = goal::none;
     goal ambition = goal::none;
     goal personal_need = goal::none;
@@ -270,7 +273,7 @@ inline candidate evaluate( const context &ctx, std::size_t index )
             break;
         case goal::explore:
             result.priority = tier::personal;
-            result.score = 32 + ( ctx.wanderer ? 35 : 0 );
+            result.score = 32 + ( ctx.wanderer ? 35 : 0 ) - ( ctx.homebody ? 15 : 0 ) + std::clamp( ctx.bravery, -10, 10 );
             break;
         case goal::leisure:
             result.score = 35 + ( ctx.reader ? 20 : 0 ) + ( ctx.laid_back ? 25 : 0 ) +
@@ -280,7 +283,7 @@ inline candidate evaluate( const context &ctx, std::size_t index )
             result.score = 28 + ( ctx.laid_back ? 25 : 0 );
             break;
         case goal::rest:
-            result.score = 20 + ( ctx.laid_back ? 25 : 0 );
+            result.score = 20 + ( ctx.laid_back ? 25 : 0 ) + ( ctx.homebody ? 10 : 0 );
             break;
         default:
             result.reason = rejection::unavailable;
@@ -294,7 +297,7 @@ inline candidate evaluate( const context &ctx, std::size_t index )
     }
     if( ctx.independent && task == ctx.community_need ) {
         result.priority = tier::community;
-        result.score += 30;
+        result.score += 30 + std::clamp( ctx.altruism, -10, 10 );
     }
     if( ctx.independent && task == ctx.personal_need ) {
         if( task == goal::meal || task == goal::water ) {

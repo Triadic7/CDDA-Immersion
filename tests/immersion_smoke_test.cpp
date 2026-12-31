@@ -52,6 +52,7 @@
 #include "map_helpers.h"
 #include "player_helpers.h"
 #include "player_activity.h"
+#include "rng.h"
 #include "mapgen_functions.h"
 #include "mapgendata.h"
 #include "mongroup.h"
@@ -238,6 +239,55 @@ TEST_CASE( "immersion_community_work_ticket_lifecycle", "[immersion][npc][commun
     CHECK_FALSE( actor.maybe_get_value( life::work_home_key ) );
     CHECK_FALSE( actor.maybe_get_value( life::work_until_key ) );
     CHECK( life::work_ticket( actor, now, true ) == life::need::none );
+}
+
+TEST_CASE( "immersion_work_order_evidence_and_renewal", "[immersion][npc][community]" )
+{
+    namespace life = immersion_life;
+    namespace c = immersion_community;
+    npc actor;
+    const tripoint_abs_omt home( 2, 3, 0 );
+    actor.spawn_at_precise( project_to<coords::ms>( home ) );
+    actor.set_value( life::community_key, actor.pos_abs() );
+    const int now = immersion_autonomy::now();
+    life::publish_work_ticket( actor, life::need::water, home, now, 3 );
+    auto progress = life::work_progress( actor );
+    CHECK( progress.requested == 3 );
+    progress = c::progress( progress, c::work_evidence::collected, 8, true );
+    CHECK( progress.delivered == 0 );
+    progress = c::progress( progress, c::work_evidence::produced, 1, true );
+    CHECK( progress.delivered == 0 );
+    progress = c::progress( progress, c::work_evidence::delivered, 3, false );
+    CHECK( progress.delivered == 0 );
+    progress = c::progress( progress, c::work_evidence::delivered, 1, true );
+    life::save_work_progress( actor, progress );
+    life::publish_work_ticket( actor, life::need::water, home, now + 1, 2 );
+    CHECK( life::work_progress( actor ).delivered == 1 );
+    CHECK( life::work_progress( actor ).collected == 8 );
+    progress = c::progress( life::work_progress( actor ), c::work_evidence::delivered, 20, true );
+    life::save_work_progress( actor, progress );
+    CHECK( life::work_ticket( actor, now + 1, true ) == life::need::none );
+    CHECK( progress.delivered == progress.requested );
+    life::publish_work_ticket( actor, life::need::food, home, now + 2, 1 );
+    CHECK( life::work_progress( actor ).delivered == 0 );
+    CHECK( life::work_progress( actor ).requested == 1 );
+    CHECK( c::community_conflict( true, 100, 100 ) );
+    CHECK_FALSE( c::community_conflict( false, -15, 10 ) );
+    CHECK( c::community_conflict( false, -15, -15 ) );
+    CHECK( c::community_conflict( false, -35, 10 ) );
+    const auto events = life::decode( life::encode( {
+        { life::event_kind::expedition_departed, 123, 1, 2, 0 },
+        { life::event_kind::expedition_surveyed, 124, 2, 2, 0 },
+        { life::event_kind::community_delivery, 125, 1, 2, 0 } } ) );
+    REQUIRE( events.size() == 3 );
+    CHECK( events.back().kind == life::event_kind::community_delivery );
+    immersion_humanity::ledger contacts;
+    CHECK( immersion_humanity::remember( contacts, 2, 123,
+            immersion_humanity::event_kind::shared_supplies, 4, 0 ) );
+    const auto restored = immersion_humanity::decode( immersion_humanity::encode( contacts ) );
+    REQUIRE( restored.size() == 1 );
+    REQUIRE( restored.front().memories.size() == 1 );
+    CHECK( restored.front().memories.front().event == immersion_humanity::event_kind::shared_supplies );
 }
 
 TEST_CASE( "immersion_community_procurement_and_delivery_policy", "[immersion][npc][community]" )
@@ -2289,6 +2339,80 @@ TEST_CASE( "immersion_resident_day_body_and_dispatch", "[immersion][npc][simulat
     clear_npcs();
     u.setpos( here, player_start );
     calendar::turn = original_time;
+}
+
+// A/B compares native dispatch of the same fork with added NPC systems
+// disabled/enabled. It is not a separately compiled upstream binary.
+TEST_CASE( "immersion_native_dispatch_ab", "[.][immersion_long_sim]" )
+{
+    const time_point original_time = calendar::turn;
+    const auto previous_seed = rng_get_first_seed();
+    std::array<std::size_t, 2> unique_tiles{};
+    std::array<double, 2> elapsed{};
+    for( int mode = 0; mode < 2; ++mode ) {
+        const std::string enabled = mode ? "true" : "false";
+        override_option autonomy( "IMM_NPC_AUTONOMY", enabled );
+        override_option living( "IMM_LIVING_WORLD", enabled );
+        override_option settlements( "IMM_DYNAMIC_SETTLEMENTS", enabled );
+        override_option migration( "IMM_HORDE_MIGRATION", "false" );
+        override_option siege( "IMM_LONG_SIEGE", "false" );
+        clear_map();
+        clear_avatar();
+        set_time_to_day();
+        map &here = get_map();
+        avatar &u = get_avatar();
+        const tripoint_bub_ms original_player = u.pos_bub();
+        const tripoint_bub_ms origin{ 60, 60, 0 };
+        for( int x = -5; x <= 8; ++x ) {
+            for( int y = -5; y <= 8; ++y ) {
+                here.ter_set( origin + point( x, y ), ter_str_id( "t_floor" ) );
+            }
+        }
+        here.build_map_cache( 0, true );
+        u.setpos( here, origin + point( 8, 8 ) );
+        auto actor = make_shared_fast<npc>();
+        actor->normalize();
+        rng_set_engine_seed( 12345 );
+        actor->randomize( npc_class_id::NULL_ID() );
+        actor->spawn_at_precise( here.get_abs( origin ) );
+        overmap_buffer.insert_npc( actor );
+        g->load_npcs();
+        clear_character( *actor );
+        actor->setpos( here, origin );
+        actor->mission = NPC_MISSION_SHELTER;
+        actor->set_attitude( NPCATT_NULL );
+        actor->set_fac( faction_id( "no_faction" ) );
+        actor->toggle_trait( trait_id( "NPC_STARTING_NPC" ) );
+        actor->set_hunger( 0 );
+        actor->set_thirst( 0 );
+        actor->set_sleepiness( 0 );
+        actor->set_value( immersion_autonomy::home_key, actor->pos_abs() );
+        std::set<tripoint_abs_ms> visited;
+        rng_set_engine_seed( 12345 );
+        const auto start = std::chrono::steady_clock::now();
+        for( int second = 0; second < 6 * 60 * 60 && !actor->is_dead_state(); ++second ) {
+            actor->npc_update_body();
+            actor->process_turn();
+            for( int action = 0; action < 10 && actor->get_moves() > 0; ++action ) {
+                const int before = actor->get_moves();
+                actor->move();
+                if( actor->get_moves() >= before ) { break; }
+            }
+            visited.insert( actor->pos_abs() );
+            calendar::turn += 1_seconds;
+        }
+        unique_tiles[mode] = visited.size();
+        elapsed[mode] = std::chrono::duration<double>( std::chrono::steady_clock::now() - start ).count();
+        CHECK_FALSE( actor->is_dead_state() );
+        CHECK( actor->mission == NPC_MISSION_SHELTER );
+        clear_npcs();
+        u.setpos( here, original_player );
+    }
+    calendar::turn = original_time;
+    rng_set_engine_seed( previous_seed );
+    WARN( "Native dispatch A/B (disabled/enabled) unique tiles: " << unique_tiles[0] << "/" <<
+          unique_tiles[1] << "; wall seconds: " << elapsed[0] << "/" << elapsed[1] );
+    CHECK( unique_tiles[1] > 1 );
 }
 
 // Opt-in expensive native simulator. Five real actors share a physical

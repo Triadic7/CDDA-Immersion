@@ -484,6 +484,52 @@ int main()
               << moves << " transferred portions, " << regional_routes << " regional route requests, "
               << suspended << " suspended work contexts, " << repaired << " simulated paid repairs, "
               << shortage_ticks << " shortage cycles; conservation passed.\n";
+    // Work orders: physical delivery alone credits outstanding quotas;
+    // regional observations and personal production cannot create communal stock.
+    int order_checks = 0;
+    for( int trial = 0; trial < 100000; ++trial ) {
+        c::work_progress order;
+        order.requested = 1 + rng() % 4;
+        const int quota = order.requested;
+        int physically_delivered = 0;
+        for( int step = 0; step < 12; ++step ) {
+            const auto evidence = static_cast<c::work_evidence>( rng() % 3 );
+            const bool local = rng() % 2;
+            const int amount = 1 + rng() % 12;
+            if( local && evidence == c::work_evidence::delivered ) {
+                physically_delivered += amount;
+            }
+            order = c::progress( order, evidence, amount, local );
+            assert( order.delivered == std::min( quota, physically_delivered ) );
+            assert( order.complete() == ( physically_delivered >= quota ) );
+            assert( order.collected <= 100 );
+            ++order_checks;
+        }
+    }
+    for( int trial = 0; trial < 10000; ++trial ) {
+        immersion_life::reserves reserves{ static_cast<int>( rng() % 25 ),
+            static_cast<int>( rng() % 25 ), static_cast<int>( rng() % 25 ),
+            static_cast<int>( rng() % 25 ), static_cast<int>( rng() % 25 ) };
+        std::vector<c::member> people;
+        const int n = 2 + rng() % 30;
+        for( int i = 0; i < n; ++i ) { people.push_back( { i + 1 } ); }
+        const auto jobs = c::assign( reserves, people );
+        for( const auto &d : c::demands( reserves, n ) ) {
+            int total = 0;
+            for( const auto &m : jobs ) {
+                if( m.job == d.resource ) {
+                    assert( m.requested > 0 && m.requested <= 4 );
+                    total += m.requested;
+                }
+            }
+            assert( total <= d.deficit() );
+        }
+    }
+    assert( !c::community_conflict( false, -15, 10 ) );
+    assert( c::community_conflict( false, -15, -15 ) );
+    assert( c::community_conflict( true, 100, 100 ) );
+    std::cout << "Unified work order: " << order_checks <<
+        " evidence transitions and 10000 quota-conservation scenarios passed.\n";
     const auto rebuilt = immersion_life::decode( immersion_life::encode(
         { { event_kind::rebuilt, 123, 1, 2, 0 } } ) );
     assert( rebuilt.size() == 1 && rebuilt.front().kind == event_kind::rebuilt );

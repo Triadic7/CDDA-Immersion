@@ -715,3 +715,66 @@ conservation assertions. Full Windows validation remains required.
   files. Actual facility operation, resource transport, regional travel,
   construction, save/load transitions and UI usability still require native
   validation. Do not declare the entire overhaul complete on policy tests.
+
+### Final overhaul integration checkpoint: authoritative work-order lifecycle
+
+This checkpoint extends the existing planner, census, native transactions and
+regional scheduler together. It does not create a second jobs/AI loop.
+
+1. **Work orders:** the native character-variable ticket persists resource,
+   home identity, expiry, bounded quantity, collected/delivered units and
+   stage. Complete censuses assign at most four units per worker and never
+   allocate more than observed deficit. Matching renewals preserve partial
+   progress; revocation clears all associated fields. Existing tickets without
+   progress fields default to four units. Local revalidation is still required
+   after reality-bubble handoff, and only actual delivery can fulfil a ticket.
+2. **Production and consumption:** successful native cooking and clean-water
+   filling supply production evidence; actual unowned pickup supplies
+   collection evidence. Successful physical deposit to shared stock supplies
+   delivery credit, capped to the remaining request. Personal storage, internal
+   sorting and returned loans/withdrawals do not count as new supply. Native
+   eating, drinking, ingredients, inventory capacity and census reserves remain
+   authoritative; no abstract resources or yields are generated. More workshop
+   recipes and per-facility production/consumption statistics remain open.
+3. **Regional continuity:** an existing regional route can retain the ticket
+   and destination, mark travel after a confirmed step and mark a survey or
+   blockage without pretending resources were collected. Revalidation/expiry,
+   settlement danger, mission and ownership rules remain authoritative.
+   Offscreen work cannot credit physical delivery, and no map loading or new
+   regional simulation was added.
+4. **Personality:** homebody habit influences rest vs voluntary exploration;
+   native bravery and altruism alter voluntary exploration and community
+   scores, without changing native combat or survival priority tiers.
+5. **Relationships:** confirmed non-food gifts now build remembered affinity.
+   Immediate hostility still breaks membership; a persistently severe
+   one-sided or mutually negative relationship can also do so. Normal moderate
+   one-sided dislike alone no longer ejects a resident. New membership wakes
+   the existing census.
+6. **Survivor Network:** actual regional departure/survey and successful new
+   community deliveries can provide bounded, deduplicated observations.
+   A visit does not imply supplies exist; no schedule or global cooldown is
+   bypassed. New event codes are appended for old-save compatibility.
+7. **Community UI:** the existing permission-filtered resident list shows
+   current requested/delivered/collected units, stage and revalidation status;
+   preferences and native theme/navigation remain unchanged. Live UI testing
+   and broader management controls are not yet accepted.
+8. **Legacy and optimization:** the existing ticket lifetime, dispatch and
+   native item transfers remain the only authority. No second scheduler; no
+   redundant writes when work evidence is unchanged. Native fallback paths
+   remain until comparative parity can be established. Full legacy removal and
+   native frame-time/memory profiling are not complete.
+9. **Comparative test:** added a six-hour-per-mode native dispatch A/B scenario
+   (same fork with Immersion systems disabled vs enabled, same shelter layout
+   and initial needs, with a fixed native RNG seed per mode), reporting
+   movement coverage and wall time. This is not an independently compiled
+   upstream vanilla benchmark. Existing 24-hour and 48-hour native tests
+   remain. The Windows workflow must execute these tests; local partial-source
+   checkout cannot compile or execute the engine.
+
+Local compiled policy replay: 1,200,000 work evidence transitions and 10,000
+quota-conservation scenarios passed, as did the existing 30-day synthetic
+integrated community replay and brain replay. These are policy checks, not
+observed native gameplay. Native compilation, save/load, actual multi-day
+behavior, regional route handoff, UI and genuine upstream performance
+comparison remain acceptance gates. Do not promote to development based on
+these synthetic results alone.

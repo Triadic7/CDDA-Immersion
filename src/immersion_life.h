@@ -41,21 +41,62 @@ inline constexpr const char *community_key = "imm_life_community";
 inline constexpr const char *work_home_key = "imm_community_work_home";
 inline constexpr const char *work_until_key = "imm_community_work_until";
 inline constexpr const char *work_local_pending_key = "imm_community_work_revalidate";
+inline constexpr const char *work_requested_key = "imm_work_requested";
+inline constexpr const char *work_collected_key = "imm_work_collected";
+inline constexpr const char *work_delivered_key = "imm_work_delivered";
+inline constexpr const char *work_stage_key = "imm_work_stage";
+inline constexpr const char *work_target_key = "imm_work_target";
+inline immersion_community::work_progress work_progress( const npc &who )
+{
+    using immersion_community::work_stage;
+    const int quota = std::clamp( immersion_autonomy::number( who, work_requested_key, 4 ), 1, 4 );
+    const int delivered = std::clamp( immersion_autonomy::number( who, work_delivered_key ), 0, quota );
+    return { quota, std::clamp( immersion_autonomy::number( who, work_collected_key ), 0, 100 ),
+        delivered, delivered == quota ? work_stage::complete :
+        static_cast<work_stage>( std::clamp( immersion_autonomy::number( who, work_stage_key ),
+                                    0, static_cast<int>( work_stage::blocked ) ) ) };
+}
+inline void save_work_progress( npc &who, const immersion_community::work_progress &p )
+{
+    who.set_value( work_requested_key, p.requested );
+    who.set_value( work_collected_key, p.collected );
+    who.set_value( work_delivered_key, p.delivered );
+    who.set_value( work_stage_key, static_cast<int>( p.stage ) );
+}
 inline void clear_work_ticket( npc &who )
 {
     who.remove_value( immersion_npc_brain::community_job_key );
     who.remove_value( work_home_key );
     who.remove_value( work_until_key );
     who.remove_value( work_local_pending_key );
+    for( const char *key : { work_requested_key, work_collected_key, work_delivered_key,
+                            work_stage_key, work_target_key } ) { who.remove_value( key ); }
 }
 // Only a complete physical census issues or renews a ticket. Native saves
 // retain the identity and expiry, never a map pointer or a physical claim.
-inline void publish_work_ticket( npc &who, need resource, const tripoint_abs_omt &home, int observed )
+inline void publish_work_ticket( npc &who, need resource, const tripoint_abs_omt &home, int observed, int requested = 4 )
 {
     if( !immersion_community::valid_work_resource( static_cast<int>( resource ) ) ) {
         clear_work_ticket( who );
         return;
     }
+    using immersion_community::work_stage;
+    const auto *old_home = who.maybe_get_value( work_home_key );
+    const auto old = work_progress( who );
+    const bool same = old_home && old_home->is_tripoint() &&
+        project_to<coords::omt>( old_home->tripoint() ) == home &&
+        immersion_community::work_ticket_live( immersion_autonomy::number( who, immersion_npc_brain::community_job_key ),
+            observed, immersion_autonomy::number( who, work_until_key ), true, true, work_priority( who, resource ) ) &&
+        immersion_autonomy::number( who, immersion_npc_brain::community_job_key ) == static_cast<int>( resource ) && !old.complete();
+    immersion_community::work_progress updated;
+    if( same ) {
+        updated = old;
+        updated.requested = old.delivered + std::min( old.requested - old.delivered, std::clamp( requested, 1, 4 ) );
+        if( updated.stage == work_stage::regional_planned || updated.stage == work_stage::regional_travelling ||
+            immersion_community::regional_finished( updated.stage ) ) { updated.stage = work_stage::requested; }
+    } else { updated.requested = std::clamp( requested, 1, 4 ); }
+    save_work_progress( who, updated );
+    who.remove_value( work_target_key );
     who.remove_value( work_local_pending_key );
     who.set_value( immersion_npc_brain::community_job_key, static_cast<int>( resource ) );
     who.set_value( work_home_key, project_to<coords::ms>( home ) );
@@ -70,11 +111,44 @@ inline need work_ticket( const npc &who, int now, bool eligible )
                            project_to<coords::omt>( membership->tripoint() ) ==
                            project_to<coords::omt>( home->tripoint() );
     const int resource = immersion_autonomy::number( who, immersion_npc_brain::community_job_key );
-    if( !immersion_community::valid_work_resource( resource ) ) { return need::none; }
+    if( !immersion_community::valid_work_resource( resource ) || work_progress( who ).complete() ) { return need::none; }
     const auto job = static_cast<need>( resource );
     return immersion_community::work_ticket_live( resource, now,
         immersion_autonomy::number( who, work_until_key ), same_home,
         eligible, work_priority( who, job ) ) ? job : need::none;
+}
+inline bool note_work( npc &who, need resource, immersion_community::work_evidence evidence, int portions )
+{
+    if( resource == need::none || !who.is_active() || who.is_enemy() ||
+        who.maybe_get_value( work_local_pending_key ) ||
+        work_ticket( who, immersion_autonomy::now(), true ) != resource || portions <= 0 ) { return false; }
+    const auto prior = work_progress( who );
+    const auto p = immersion_community::progress( prior, evidence, portions, true );
+    if( p.stage != prior.stage || p.delivered != prior.delivered || p.collected != prior.collected ) {
+        save_work_progress( who, p );
+    }
+    return true;
+}
+inline bool regional_work( npc &who, immersion_community::work_stage stage,
+                           const tripoint_abs_omt &target )
+{
+    using immersion_community::work_stage;
+    if( who.is_active() || work_ticket( who, immersion_autonomy::now(), true ) == need::none ) {
+        return false;
+    }
+    auto p = work_progress( who );
+    const auto *old = who.maybe_get_value( work_target_key );
+    if( stage == work_stage::regional_planned ) {
+        if( immersion_community::regional_finished( p.stage ) ) { return false; }
+        who.set_value( work_target_key, project_to<coords::ms>( target ) );
+    } else if( !old || !old->is_tripoint() || project_to<coords::omt>( old->tripoint() ) != target ||
+               ( p.stage != work_stage::regional_planned && p.stage != work_stage::regional_travelling ) ) {
+        return false;
+    }
+    if( p.stage == stage ) { return false; }
+    p.stage = stage;
+    save_work_progress( who, p );
+    return true;
 }
 inline bool set_work_priority( npc &who, need resource, int priority )
 {
@@ -192,6 +266,9 @@ inline void record( npc &who, event_kind kind, const tripoint_abs_omt &where )
         who.is_fake() || who.is_hallucination() || who.is_dead_state() ) {
         return;
     }
+    if( get_option<bool>( "IMM_NPC_AUTONOMY" ) && kind == event_kind::prepared_food ) {
+        note_work( who, need::food, immersion_community::work_evidence::produced, 1 );
+    }
     auto events = observations( who );
     if( remember( events, { kind, immersion_autonomy::now(), where.x(), where.y(), where.z() } ) ) {
         who.set_value( events_key, encode( events ) );
@@ -301,6 +378,14 @@ inline bool collect_unowned( npc &who, item_location &source )
 inline int item_portions( const item &it )
 {
     return portions( it.count_by_charges(), it.charges );
+}
+inline int work_portions( need resource, const item &it )
+{
+    if( resource == need::water && it.is_watertight_container() &&
+        it.all_items_top().size() == 1 && drink_candidate( *it.all_items_top().front() ) ) {
+        return item_portions( *it.all_items_top().front() );
+    }
+    return matches( resource, it ) ? ( resource == need::tools ? 1 : item_portions( it ) ) : 0;
 }
 inline reserves carried( npc &who )
 {

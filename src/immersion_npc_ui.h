@@ -48,6 +48,7 @@ inline const char *memory_name( event_kind kind )
         case event_kind::attack: return _( "Was attacked" );
         case event_kind::death: return _( "Witnessed death" );
         case event_kind::shared_food: return _( "Received food" );
+        case event_kind::shared_supplies: return _( "Received supplies" );
     }
     return "";
 }
@@ -359,6 +360,27 @@ class profile_window : public immersion_studio::window
                                 ImGui::TextWrapped( "  %s | %s",
                                     shortage_name( job.job ),
                                     objective_name( immersion_autonomy::current( member ) ) );
+                                if( job.job != immersion_life::need::none ) {
+                                    const auto order = immersion_life::work_progress( member );
+                                    ImGui::TextDisabled( _( "Delivered %d/%d units; collected %d" ),
+                                        order.delivered, order.requested, order.collected );
+                                    using immersion_community::work_stage;
+                                    const char *stage = "";
+                                    switch( order.stage ) {
+                                        case work_stage::requested: stage = _( "Requested" ); break;
+                                        case work_stage::collecting: stage = _( "Collecting" ); break;
+                                        case work_stage::produced: stage = _( "Produced locally" ); break;
+                                        case work_stage::regional_planned: stage = _( "Expedition planned" ); break;
+                                        case work_stage::regional_travelling: stage = _( "Travelling" ); break;
+                                        case work_stage::surveyed: stage = _( "Surveyed; supplies unverified" ); break;
+                                        case work_stage::blocked: stage = _( "Route blocked" ); break;
+                                        case work_stage::complete: stage = _( "Delivered" ); break;
+                                    }
+                                    ImGui::TextDisabled( "%s", stage );
+                                    if( member.maybe_get_value( immersion_life::work_local_pending_key ) ) {
+                                        ImGui::TextDisabled( "%s", _( "Awaiting local verification" ) );
+                                    }
+                                }
                                 if( immersion_life::rebuild_supply_live( member ) ) {
                                     ImGui::TextDisabled( "%s", _( "Collecting construction supplies" ) );
                                 }

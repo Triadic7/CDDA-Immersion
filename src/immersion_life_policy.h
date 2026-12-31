@@ -11,7 +11,7 @@
 namespace immersion_life
 {
 enum class event_kind : int { visited, scavenged, danger, returned, shared, community, arrived, stored, supplies_shared, vehicle_seen,
-                              request_food, request_medicine, request_tools, request_materials, request_water, siege_near, settlement_shortage, evacuated, resettled, read_book, repaired, prepared_food, secured, water_source, settlement_water, artifact_seen, treated_survivor, left_shortage, rebuilt };
+                              request_food, request_medicine, request_tools, request_materials, request_water, siege_near, settlement_shortage, evacuated, resettled, read_book, repaired, prepared_food, secured, water_source, settlement_water, artifact_seen, treated_survivor, left_shortage, rebuilt, expedition_departed, expedition_surveyed, community_delivery };
 struct event {
     event_kind kind;
     int when;
@@ -41,7 +41,7 @@ inline std::vector<event> decode( const std::string &s )
     int kind, sent;
     event e{};
     while( out.size() < capacity && in >> kind >> e.when >> e.x >> e.y >> e.z >> sent ) {
-        if( kind < 0 || kind > static_cast<int>( event_kind::rebuilt ) ||
+        if( kind < 0 || kind > static_cast<int>( event_kind::community_delivery ) ||
             e.when < 0 || e.z < -20 || e.z > 20 || ( sent != 0 && sent != 1 ) ) {
             return {};
         }
@@ -67,7 +67,7 @@ inline int priority( event_kind kind )
         case event_kind::danger: case event_kind::artifact_seen: return 5;
         case event_kind::settlement_shortage: case event_kind::resettled: case event_kind::left_shortage: return 4;
         case event_kind::request_water: case event_kind::request_food: case event_kind::settlement_water: return 4;
-        case event_kind::scavenged: case event_kind::supplies_shared: return 3;
+        case event_kind::scavenged: case event_kind::supplies_shared: case event_kind::community_delivery: return 3;
         case event_kind::community: case event_kind::arrived: return 2;
         default: return 1;
     }

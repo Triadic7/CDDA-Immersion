@@ -26,7 +26,41 @@ struct member {
     need previous_job = need::none;
     // The adapter confirms live matching intent; a saved job alone is not a claim.
     need committed_job = need::none;
+    int requested = 0;
 };
+// One persisted order; only confirmed physical delivery credits the quota.
+enum class work_stage { requested, collecting, produced, regional_planned, regional_travelling,
+                        surveyed, blocked, complete };
+enum class work_evidence { collected, produced, delivered };
+struct work_progress {
+    int requested = 4;
+    int collected = 0;
+    int delivered = 0;
+    work_stage stage = work_stage::requested;
+    bool complete() const { return delivered >= requested; }
+};
+inline work_progress progress( work_progress p, work_evidence evidence, int portions, bool local )
+{
+    if( !local || portions <= 0 || p.complete() ) { return p; }
+    if( evidence == work_evidence::collected ) {
+        p.collected = std::min( 100, p.collected + std::min( portions, 100 ) );
+        p.stage = work_stage::collecting;
+    } else if( evidence == work_evidence::produced ) {
+        p.stage = work_stage::produced;
+    } else {
+        p.delivered += std::min( portions, p.requested - p.delivered );
+        p.stage = p.complete() ? work_stage::complete : work_stage::collecting;
+    }
+    return p;
+}
+inline bool regional_finished( work_stage s )
+{
+    return s == work_stage::surveyed || s == work_stage::blocked;
+}
+inline bool community_conflict( bool hostile, int own, int other )
+{
+    return hostile || own <= -35 || ( own <= -15 && other <= -15 );
+}
 // A work ticket is an observed shortage request, not a physical item claim.
 inline constexpr int work_ticket_seconds = 6 * 60 * 60;
 inline bool valid_work_resource( int resource )
@@ -124,7 +158,7 @@ inline std::vector<member> assign( const reserves &r, std::vector<member> reside
     } );
     residents.erase( std::unique( residents.begin(), residents.end(),
     []( const member &a, const member &b ) { return a.id == b.id; } ), residents.end() );
-    for( member &m : residents ) { m.job = need::none; }
+    for( member &m : residents ) { m.job = need::none; m.requested = 0; }
     if( residents.size() < 2 ) { return residents; }
     const int count = static_cast<int>( residents.size() );
     const auto shortages = demands( r, count );
@@ -182,6 +216,15 @@ inline std::vector<member> assign( const reserves &r, std::vector<member> reside
     for( std::size_t i = 2; i < shortages.size(); ++i ) {
         for( int j = 0; j < remaining[i]; ++j ) {
             if( !assign_one( shortages[i] ) ) { break; }
+        }
+    }
+    for( const demand &d : shortages ) {
+        int outstanding = d.deficit();
+        for( member &m : residents ) {
+            if( m.job == d.resource ) {
+                m.requested = std::min( 4, outstanding );
+                outstanding -= m.requested;
+            }
         }
     }
     return residents;

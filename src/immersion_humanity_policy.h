@@ -30,7 +30,7 @@ inline bool has_habit( int id, habit h )
 }
 // Directed, bounded records; IDs are native character IDs, never names.
 inline constexpr size_t max_contacts = 24;
-enum class event_kind { chat = 1, treatment, attack, death, shared_food };
+enum class event_kind { chat = 1, treatment, attack, death, shared_food, shared_supplies };
 struct memory {
     event_kind event;
     int when;
@@ -126,7 +126,7 @@ inline ledger decode( const std::string &saved )
         int kind;
         int when;
         while( c.memories.size() < max_memories && row >> kind >> when ) {
-            if( kind >= 1 && kind <= 5 ) {
+            if( kind >= 1 && kind <= static_cast<int>( event_kind::shared_supplies ) ) {
                 c.memories.push_back( { static_cast<event_kind>( kind ), when } );
             }
         }

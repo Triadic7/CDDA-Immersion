@@ -2423,6 +2423,12 @@ void overmapbuffer::receive_survivor_radio( time_point now, const tripoint_abs_o
                         report = _( "Reached another place to shelter. We'll see how long it lasts." ); break;
                     case event_kind::read_book:
                         report = _( "Managed to finish some reading while things were quiet." ); break;
+                    case event_kind::expedition_departed:
+                        report = _( "Heading out to look for supplies." ); break;
+                    case event_kind::expedition_surveyed:
+                        report = _( "Reached another area to look for supplies. Can't confirm what's available yet." ); break;
+                    case event_kind::community_delivery:
+                        report = _( "Brought some supplies back to our shared storage." ); break;
                     case event_kind::rebuilt:
                         report = _( "Managed to rebuild some damaged furniture at our shelter." ); break;
                     case event_kind::repaired:
@@ -3127,7 +3133,10 @@ immersion_life::need overmapbuffer::immersion_community_need( const npc &who ) c
         return need::none;
     }
     const auto ticket = immersion_life::work_ticket( who, immersion_autonomy::now(), true );
-    if( ticket == need::none ) { return need::none; }
+    if( ticket == need::none || ( !who.is_active() &&
+        immersion_community::regional_finished( immersion_life::work_progress( who ).stage ) ) ) {
+        return need::none;
+    }
     bool matching = false;
     if( who.is_active() ) {
         if( const auto view = immersion_community_view( who ) ) {
@@ -3763,7 +3772,8 @@ void overmapbuffer::advance_immersion_world( time_point now, const tripoint_abs_
                     }
                 }
                 if( rec.phase == 0 ) {
-                    const auto wanted = immersion_life::shortages( *who, immersion_community_need( *who ) );
+                    const auto assigned = immersion_community_need( *who );
+                    const auto wanted = immersion_life::shortages( *who, assigned );
                     immersion_life::note_shortage( *who, immersion_life::resource_need(
                         immersion_life::carried( *who ), immersion_life::role( *who ),
                         who->get_hunger(), who->get_thirst() ) );
@@ -3779,10 +3789,9 @@ void overmapbuffer::advance_immersion_world( time_point now, const tripoint_abs_
                             rec.route.clear();
                         }
                     }
-                    if( rec.route.empty() && immersion_life::work_ticket( *who, to_turn<int>( now ),
-                        true ) != immersion_life::need::none ) {
-                        immersion_life::clear_work_ticket( *who );
-                        immersion_note_community_change( rec.home );
+                    if( !rec.route.empty() && assigned != immersion_life::need::none && assigned == wanted ) {
+                        immersion_life::regional_work( *who, immersion_community::work_stage::regional_planned,
+                                                       rec.route.front() );
                     }
                     rec.phase = rec.route.empty() ? 0 : 1;
                     rec.due += rec.route.empty() ? 6_hours : 30_minutes;
@@ -3833,9 +3842,11 @@ void overmapbuffer::advance_immersion_world( time_point now, const tripoint_abs_
                         }
                     }
                 }
-                // A real regional visit may inform future planning but is not
-                // proof of physical resource collection. Consume the request.
-                immersion_life::clear_work_ticket( *who );
+                // A regional visit is evidence of travel, never physical delivery.
+                if( immersion_life::regional_work( *who, immersion_community::work_stage::surveyed,
+                                                   rec.position ) ) {
+                    immersion_life::record( *who, immersion_life::event_kind::expedition_surveyed, rec.position );
+                }
                 immersion_note_community_change( rec.home );
                 immersion_release_expedition( id );
                 rec.route = immersion_find_route( rec.position, player, rec.home );
@@ -3854,7 +3865,8 @@ void overmapbuffer::advance_immersion_world( time_point now, const tripoint_abs_
                     !immersion_walkable( om_it->second->ter( { local, 0 } ) ) ) {
                     immersion_release_expedition( id );
                     if( rec.phase == 1 ) {
-                        immersion_life::clear_work_ticket( *who );
+                        immersion_life::regional_work( *who, immersion_community::work_stage::blocked,
+                                                       rec.route.front() );
                         immersion_note_community_change( rec.home );
                     }
                     rec.route.clear();
@@ -3872,7 +3884,8 @@ void overmapbuffer::advance_immersion_world( time_point now, const tripoint_abs_
                     if( rec.position != next ) {
                         immersion_release_expedition( id );
                         if( rec.phase == 1 ) {
-                            immersion_life::clear_work_ticket( *who );
+                            immersion_life::regional_work( *who, immersion_community::work_stage::blocked,
+                                                           rec.route.front() );
                             immersion_note_community_change( rec.home );
                         }
                         rec.route.clear();
@@ -3882,8 +3895,11 @@ void overmapbuffer::advance_immersion_world( time_point now, const tripoint_abs_
                         immersion_due.emplace( rec.due, id );
                         continue;
                     }
-                    // Actual regional movement invalidates a local job ticket,
-                    // even if the survivor later returns to the same shelter.
+                    // Actual steps, not proposed routes, generate departure evidence.
+                    if( rec.phase == 1 && immersion_life::regional_work( *who,
+                        immersion_community::work_stage::regional_travelling, rec.route.front() ) ) {
+                        immersion_life::record( *who, immersion_life::event_kind::expedition_departed, rec.position );
+                    }
                     immersion_autonomy::clear_resume( *who );
                     if( const diag_value *departure = who->maybe_get_value( "imm_evac_departure" ) ) {
                         if( departure->is_tripoint() ) {
@@ -5000,7 +5016,7 @@ void overmapbuffer::immersion_census( overmap &om, time_point now )
                 const int previous = immersion_autonomy::number( actor, immersion_npc_brain::community_job_key, 0 );
                 const auto prior_ticket = immersion_life::work_ticket( actor, to_turn<int>( now ), true );
                 const bool revalidate = actor.maybe_get_value( immersion_life::work_local_pending_key ) != nullptr;
-                immersion_life::publish_work_ticket( actor, job.job, pos, to_turn<int>( now ) );
+                immersion_life::publish_work_ticket( actor, job.job, pos, to_turn<int>( now ), job.requested );
                 if( ( job.job != immersion_life::need::none && ( prior_ticket != job.job || revalidate ) ) ||
                     previous < 0 || previous > static_cast<int>( immersion_life::need::water ) ||
                     immersion_community::assignment_changed( static_cast<immersion_life::need>( previous ), job.job ) ) {

@@ -4063,6 +4063,7 @@ bool npc::immersion_socialize()
                             human::record( *other, *this, human::event_kind::shared_food, 6, 30 * 60 );
                             immersion_life::record( *this, immersion_life::event_kind::shared, pos_abs_omt() );
                         } else {
+                            human::record( *other, *this, human::event_kind::shared_supplies, 4, 30 * 60 );
                             immersion_life::record( *this, immersion_life::event_kind::supplies_shared, pos_abs_omt() );
                         }
                         if( get_option<bool>( "IMM_NPC_ACTION_LOG" ) &&
@@ -4126,6 +4127,7 @@ bool npc::immersion_socialize()
                     other->set_value( immersion_life::community_key, shared_home );
                     immersion_life::record( *this, immersion_life::event_kind::community, *own_home );
                     immersion_life::record( *other, immersion_life::event_kind::community, *own_home );
+                    overmap_buffer.immersion_note_community_change( *own_home );
                 }
             }
         }
@@ -4748,6 +4750,9 @@ bool npc::immersion_autonomy_step( bool &stock_checked )
     decision.laid_back = has( habit::laid_back );
     decision.sociable = has( habit::sociable );
     decision.wanderer = has( habit::wanderer );
+    decision.homebody = has( habit::homebody );
+    decision.altruism = personality.altruism;
+    decision.bravery = personality.bravery;
     const auto profession = immersion_life::role( *this );
     const auto professional = immersion_life::professional_task( profession );
     decision.profession = professional;
@@ -5193,8 +5198,14 @@ bool npc::immersion_autonomy_step( bool &stock_checked )
                 claim_facility( pos_bub(), 60, here.get_abs( source ) );
                 if( amount > 0 && bottle->fill_with( liquid, amount, false, false,
                         false, false, false, this ) > 0 ) {
+                    // The container was empty; these are newly collected contents.
+                    bottle->erase_var( "imm_work_withdrawn" );
                     aut::begin( *this, task, 60 );
                     aut::finish( *this, true );
+                    if( overmap_buffer.immersion_community_need( *this ) == immersion_life::need::water ) {
+                        immersion_life::note_work( *this, immersion_life::need::water,
+                            immersion_community::work_evidence::produced, 1 );
+                    }
                     immersion_life::record( *this, immersion_life::event_kind::water_source, *home );
                     overmap_buffer.immersion_note_community_change( *home );
                     mod_moves( -100 );
@@ -5735,8 +5746,15 @@ bool npc::immersion_local_routine( bool deliberate_storage )
             if( &other != this && other.is_active() && their && their->is_tripoint() &&
                 their->tripoint() == location && sees( here, other ) ) {
                 const auto *contact = immersion_humanity::find( relationships, other.getID().get_value() );
-                if( !immersion_life::mutually_nonhostile( *this, other ) ||
-                    ( contact && contact->affinity <= -15 ) ) {
+                const int own_affinity = contact ? contact->affinity : 0;
+                int other_affinity = 0;
+                if( own_affinity <= -15 ) {
+                    auto theirs = immersion_humanity::load( other );
+                    const auto *reverse = immersion_humanity::find( theirs, getID().get_value() );
+                    if( reverse ) { other_affinity = reverse->affinity; }
+                }
+                if( immersion_community::community_conflict(
+                    !immersion_life::mutually_nonhostile( *this, other ), own_affinity, other_affinity ) ) {
                     remove_value( immersion_life::community_key );
                     immersion_life::clear_work_ticket( *this );
                     remove_value( living::stockpile_key );
@@ -6491,6 +6509,8 @@ bool npc::immersion_local_routine( bool deliberate_storage )
         if( partial ) { cargo.charges = quantity; }
         cargo.erase_var( living::stockpile_key );
         if( shares( *needed ) ) {
+            // Internal transport and returned loans are not new community supply.
+            cargo.set_var( "imm_work_withdrawn", community );
             if( sorting ) { cargo.set_var( "imm_sort_from", community ); }
             if( cargo.is_book() ) {
                 cargo.set_var( "imm_borrowed_from", community );
@@ -6579,16 +6599,23 @@ bool npc::immersion_local_routine( bool deliberate_storage )
             continue;
         }
         cargo.set_var( living::stockpile_key, community.empty() || personal_pile ? owner : community );
+        const bool returning_shared = !community.empty() &&
+            ( cargo.get_var( "imm_work_withdrawn" ) == community ||
+              cargo.get_var( "imm_sort_from" ) == community ||
+              cargo.get_var( "imm_borrowed_from" ) == community ||
+              cargo.get_var( "imm_tool_loan" ) == community );
         if( !community.empty() && !personal_pile ) {
+            cargo.erase_var( "imm_work_withdrawn" );
             cargo.erase_var( "imm_borrowed_from" );
             cargo.erase_var( "imm_book_loan_at" );
             cargo.erase_var( "imm_tool_loan" );
             cargo.erase_var( "imm_tool_loan_at" );
             cargo.erase_var( "imm_sort_from" );
         }
-        const bool assigned_delivery = !community.empty() && !personal_pile &&
+        const bool assigned_delivery = !community.empty() && !personal_pile && !returning_shared &&
             ( immersion_life::matches( assigned_supply, cargo ) ||
               ( bottled && assigned_supply == immersion_life::need::water ) );
+        const int delivered = assigned_delivery ? immersion_life::work_portions( assigned_supply, cargo ) : 0;
         const std::string cargo_name = cargo.tname();
         const int cost = item_handling_cost( cargo );
         // Native exact placement, no overflow; failure leaves the original untouched.
@@ -6602,6 +6629,10 @@ bool npc::immersion_local_routine( bool deliberate_storage )
                 add_msg_if_player_sees( pos_bub(), _( "%1$s stores %2$s." ), disp_name(), cargo_name );
             }
             immersion_life::record( *this, immersion_life::event_kind::stored, pos_abs_omt() );
+            if( assigned_delivery && immersion_life::note_work( *this, assigned_supply,
+                    immersion_community::work_evidence::delivered, delivered ) ) {
+                immersion_life::record( *this, immersion_life::event_kind::community_delivery, pos_abs_omt() );
+            }
             if( get_option<bool>( "IMM_NPC_AUTONOMY" ) ) {
                 immersion_autonomy::record_immediate( *this, immersion_autonomy::goal::storage );
             }
@@ -6976,6 +7007,7 @@ void npc::pick_up_item()
             ( !urgent || immersion_life::wanted_resource( *this, *wanted_item ) ) &&
             ::good_for_pickup( *wanted_item, *this, wanted_item_pos ) ) {
             const bool matches_assignment = immersion_life::matches( assigned, *wanted_item );
+            const int acquired = immersion_life::work_portions( assigned, *wanted_item );
             const bool water = immersion_life::matches( immersion_life::need::water, *wanted_item );
             const std::string cargo_name = wanted_item->tname();
             const int cost = item_handling_cost( *wanted_item );
@@ -6984,6 +7016,9 @@ void npc::pick_up_item()
                 const auto source = project_to<coords::omt>( here.get_abs( wanted_item_pos ) );
                 immersion_life::record( *this, immersion_life::event_kind::scavenged, source );
                 if( water ) { immersion_life::record( *this, immersion_life::event_kind::water_source, source ); }
+                if( matches_assignment ) {
+                    immersion_life::note_work( *this, assigned, immersion_community::work_evidence::collected, acquired );
+                }
                 if( matches_assignment && immersion_life::surplus( immersion_life::carried( *this ), assigned ) ) {
                     set_value( "imm_stock_work_changed", 1 );
                     if( const auto *home = maybe_get_value( immersion_life::community_key );
