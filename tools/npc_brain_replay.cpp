@@ -12,6 +12,9 @@ using brain::goal;
 
 static void test_priority()
 {
+    assert( brain::newly_urgent( brain::need_mask( 0, 0 ), brain::need_mask( 0, 120 ) ) );
+    assert( !brain::newly_urgent( brain::need_mask( 0, 120 ), brain::need_mask( 0, 125 ) ) );
+    assert( brain::newly_urgent( brain::need_mask( 0, 120 ), brain::need_mask( 110, 125 ) ) );
     brain::context c;
     c.independent = true;
     c.reader = true;

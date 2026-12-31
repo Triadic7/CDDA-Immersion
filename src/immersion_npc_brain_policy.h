@@ -61,6 +61,16 @@ struct candidate {
     rejection reason = rejection::none;
 };
 
+// Only a threshold transition wakes a cooled planner. Persistent hunger is
+// not a reason to rescan every turn, and ordinary retries remain bounded.
+inline int need_mask( int hunger, int thirst )
+{
+    return ( hunger >= 100 ? 1 : 0 ) | ( thirst >= 80 ? 2 : 0 );
+}
+inline bool newly_urgent( int previous, int current )
+{
+    return ( current & ~previous ) != 0;
+}
 inline bool urgent( const context &ctx )
 {
     return ctx.hunger >= 100 || ctx.thirst >= 80;

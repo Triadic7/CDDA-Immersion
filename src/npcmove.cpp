@@ -1546,6 +1546,16 @@ void npc::move()
     }
 
     if( !immersion_safe() && get_option<bool>( "IMM_NPC_AUTONOMY" ) &&
+        overmap_buffer.immersion_observer( *this ) ) {
+        if( !maybe_get_value( "imm_brain_wait_safe" ) ) {
+            set_value( "imm_brain_wait_safe", 1 );
+        }
+        remove_value( "imm_stock_claim" );
+        remove_value( "imm_stock_claim_until" );
+        remove_value( "imm_sleep_claim" );
+        remove_value( "imm_sleep_claim_until" );
+    }
+    if( !immersion_safe() && get_option<bool>( "IMM_NPC_AUTONOMY" ) &&
         overmap_buffer.immersion_observer( *this ) &&
         immersion_autonomy::now() - immersion_autonomy::number( *this, immersion_life::danger_time_key, -300 ) >= 300 ) {
         set_value( immersion_life::danger_key, pos_abs() );
@@ -1576,6 +1586,9 @@ void npc::move()
                    ( !assigned_camp && !immersion_autonomy::companion_allowed( *this ) &&
                      !overmap_buffer.immersion_local_routines_allowed( *this ) ) ) {
             immersion_cancel_autonomy();
+        } else if( calendar::once_every( 1_minutes ) && maybe_get_value( "imm_facility_claim" ) ) {
+            // Long native activities renew their physical lease only while safe.
+            set_value( "imm_facility_expiry", immersion_autonomy::now() + 600 );
         }
     }
     if( !maybe_get_value( immersion_autonomy::activity_key ) &&
@@ -1821,12 +1834,25 @@ void npc::execute_action( npc_action action )
             int best_sleepy = evaluate_sleep_spot( best_spot );
             const bool personal_sleep = !is_player_ally() && get_option<bool>( "IMM_NPC_AUTONOMY" ) &&
                                         overmap_buffer.immersion_local_routines_allowed( *this );
+            std::set<tripoint_abs_ms> reserved_beds;
+            if( personal_sleep ) {
+                for( const npc &other : g->all_npcs() ) {
+                    const diag_value *claim = other.maybe_get_value( "imm_sleep_claim" );
+                    if( &other != this && other.is_active() && !other.is_dead_state() &&
+                        claim && claim->is_tripoint() && immersion_community::lease_live(
+                            immersion_autonomy::now(), immersion_autonomy::number( other,
+                                "imm_sleep_claim_until" ), true ) ) {
+                        reserved_beds.insert( claim->tripoint() );
+                    }
+                }
+            }
             for( const tripoint_bub_ms &p : closest_points_first( pos_bub(),
                     personal_sleep ? 6 : MAX_VIEW_DISTANCE ) ) {
                 if( personal_sleep && ( !here.inbounds( p ) || p.z() != posz() ||
                     here.is_outside( p ) || project_to<coords::omt>( here.get_abs( p ) ) != pos_abs_omt() ||
                     !here.has_floor( p ) || !here.passable( p ) || here.veh_at( p ) ||
-                    here.can_see_trap_at( p, *this ) || sees_dangerous_field( p ) ) ) {
+                    here.can_see_trap_at( p, *this ) || sees_dangerous_field( p ) ||
+                    reserved_beds.count( here.get_abs( p ) ) ) ) {
                     continue;
                 }
                 if( !could_move_onto( p ) || !g->is_empty( p ) ) {
@@ -1853,6 +1879,13 @@ void npc::execute_action( npc_action action )
                            !here.can_see_trap_at( p, *this ) && !g->is_dangerous_tile( p );
                 } ) ) {
                 path.clear();
+            }
+            if( personal_sleep && best_spot != pos_bub() && !path.empty() ) {
+                set_value( "imm_sleep_claim", here.get_abs( best_spot ) );
+                set_value( "imm_sleep_claim_until", immersion_autonomy::now() + 120 );
+            } else {
+                remove_value( "imm_sleep_claim" );
+                remove_value( "imm_sleep_claim_until" );
             }
             // TODO: Handle empty path better
             if( best_spot == pos_bub() || path.empty() ) {
@@ -4075,6 +4108,22 @@ bool npc::immersion_autonomy_step()
     }
     map &here = get_map();
     const int now = aut::now();
+    namespace brain_wake = immersion_npc_brain;
+    const int need_mask = brain_wake::need_mask( get_hunger(), get_thirst() );
+    const int previous_need = aut::number( *this, "imm_brain_need_mask" );
+    if( brain_wake::newly_urgent( previous_need, need_mask ) ) {
+        set_value( aut::next_key, now );
+        for( const goal task : { goal::water, goal::meal, goal::explore } ) {
+            remove_value( "imm_auto_task_" + std::to_string( static_cast<int>( task ) ) );
+        }
+    }
+    if( previous_need != need_mask ) {
+        set_value( "imm_brain_need_mask", need_mask );
+    }
+    if( maybe_get_value( "imm_brain_wait_safe" ) ) {
+        remove_value( "imm_brain_wait_safe" );
+        set_value( aut::next_key, now );
+    }
     const auto home = independent ? overmap_buffer.immersion_local_home( *this ) : std::nullopt;
     if( resident && !home ) {
         idle( aut::idle_reason::ineligible );
@@ -4183,7 +4232,20 @@ bool npc::immersion_autonomy_step()
                 set_value( aut::last_visit_key, pos_abs() );
                 immersion_life::record( *this, immersion_life::event_kind::visited, pos_abs_omt() );
                 if( maybe_get_value( "imm_auto_facility" ) ) {
+                    const int intended = aut::number( *this, "imm_auto_facility", -1 );
+                    const diag_value *resource = maybe_get_value( "imm_facility_resource" );
+                    const std::optional<tripoint_abs_ms> fixture = resource && resource->is_tripoint() ?
+                        std::optional<tripoint_abs_ms>( resource->tripoint() ) : std::nullopt;
                     aut::finish( *this, true );
+                    // Finishing the walk is not completing the underlying job.
+                    // Prefer the intended adapter on the next safe decision.
+                    if( aut::valid_goal( intended ) ) {
+                        set_value( "imm_facility_pending", intended );
+                        set_value( "imm_facility_pending_until", now + 60 );
+                        set_value( "imm_facility_claim", pos_abs() );
+                        set_value( "imm_facility_expiry", now + 60 );
+                        if( fixture ) { set_value( "imm_facility_resource", *fixture ); }
+                    }
                     set_value( aut::next_key, now );
                     return false;
                 }
@@ -4323,49 +4385,156 @@ bool npc::immersion_autonomy_step()
         const std::string key = task_key( brain::task_ids[i] );
         decision.next_allowed[i] = aut::number( *this, key.c_str() );
     }
-    const auto ordered = brain::rank( decision );
+    auto ordered = brain::rank( decision );
+    const int pending = aut::number( *this, "imm_facility_pending", -1 );
+    if( aut::valid_goal( pending ) &&
+        aut::number( *this, "imm_facility_pending_until" ) > now ) {
+        const auto next = std::find_if( ordered.begin(), ordered.end(), [&]( const brain::candidate &c ) {
+            return c.task == static_cast<goal>( pending ) && c.reason == brain::rejection::none;
+        } );
+        // Commitment cannot displace a higher-priority need.
+        if( next != ordered.end() && next->priority >= ordered.front().priority ) {
+            std::rotate( ordered.begin(), next, next + 1 );
+        }
+    }
+    remove_value( "imm_facility_pending" );
+    remove_value( "imm_facility_pending_until" );
     set_value( brain::blocked_count_key, 0 );
     remove_value( brain::selected_key );
     remove_value( brain::blocked_key );
     const bool sheltered_work = at_home || ( assigned_camp && !here.is_outside( pos_bub() ) );
+    // Claim actual stand/seat coordinates using existing persistent NPC values.
+    // No global object pointer survives map shifts, saves, death or interruption.
+    const auto facility_available = [&]( const tripoint_bub_ms &p ) {
+        const tripoint_abs_ms absolute = here.get_abs( p );
+        int checked = 0;
+        for( const npc &other : g->all_npcs() ) {
+            if( ++checked > 128 ) {
+                return false; // fail closed rather than miss a competing claim
+            }
+            if( &other == this || other.is_dead_state() || !other.is_active() ) {
+                continue;
+            }
+            const diag_value *claim = other.maybe_get_value( "imm_facility_claim" );
+            const diag_value *resource = other.maybe_get_value( "imm_facility_resource" );
+            const bool same_stand = claim && claim->is_tripoint() && claim->tripoint() == absolute;
+            const bool same_fixture = resource && resource->is_tripoint() && resource->tripoint() == absolute;
+            if( ( same_stand || same_fixture ) &&
+                immersion_community::lease_live( now, aut::number( other, "imm_facility_expiry" ),
+                        aut::current( other ) != goal::none ||
+                        aut::number( other, "imm_facility_pending_until" ) > now ) ) {
+                return false;
+            }
+        }
+        return true;
+    };
+    const auto claim_facility = [&]( const tripoint_bub_ms &p, int duration ) {
+        set_value( "imm_facility_claim", here.get_abs( p ) );
+        set_value( "imm_facility_expiry", now + std::min( 600, duration ) );
+    };
+    // Native infinite liquid sources are the only fixtures which can supply
+    // water without removing a physical item. A sink by name is not a source.
+    const auto available_water = [&]( const tripoint_bub_ms &source ) {
+        if( !home || !here.inbounds( source ) || source.z() != posz() ||
+            project_to<coords::omt>( here.get_abs( source ) ) != *home ||
+            !sees( here, source ) || sees_dangerous_field( source ) ||
+            here.can_see_trap_at( source, *this ) ||
+            g->check_zone( zone_type_NO_NPC_PICKUP, source ) ) {
+            return item();
+        }
+        item liquid = here.liquid_from( source );
+        // Raw water requires the existing native purification adapter.
+        if( liquid.typeId() == itype_id( "water_clean" ) ) {
+            liquid.charges = 1; // capacity and edibility checks use a finite sample
+            if( will_eat( liquid ).success() ) { return liquid; }
+        }
+        return item();
+    };
+    const auto empty_bottle = [&]( const item &liquid ) -> item_location {
+        for( item_location loc : all_items_loc() ) {
+            if( loc && loc->is_owned_by( *this, true ) && loc->mission_id < 0 &&
+                !loc->is_favorite && loc->is_watertight_container() && loc->is_container_empty() &&
+                loc->get_remaining_capacity_for_liquid( liquid, *this ) > 0 ) {
+                item_location pocket_owner;
+                if( loc->best_pocket( liquid, pocket_owner, nullptr, false, false,
+                                      false, false, false ).second != nullptr ) {
+                    return loc;
+                }
+            }
+        }
+        return item_location();
+    };
     const auto approach_facility = [&]( goal task ) {
-        if( !independent || !at_home || ( task != goal::repair && task != goal::study &&
-            task != goal::leisure ) ) {
+        const bool local_water = task == goal::water && home && pos_abs_omt() == *home;
+        if( !independent || ( !at_home && !local_water ) || ( task != goal::repair &&
+            task != goal::study && task != goal::leisure && task != goal::meal && !local_water ) ) {
             return false;
         }
         bool book = false;
         bool damaged = false;
         bool tool = false;
+        bool ingredients = false;
         for( const item_location &loc : all_items_loc() ) {
             if( !loc || !loc->is_owned_by( *this, true ) || loc->mission_id >= 0 ) {
                 continue;
             }
             book |= loc->is_book();
+            ingredients |= loc->is_food();
             damaged |= loc->is_armor() && loc->damage() > loc->degradation();
             for( const auto &use : loc->type->use_methods ) {
                 tool |= dynamic_cast<const repair_item_actor *>( use.second.get_actor_ptr() ) != nullptr;
             }
         }
-        if( task == goal::repair ? !( damaged && tool ) : !book ) {
+        if( task != goal::water &&
+            ( task == goal::repair ? !( damaged && tool ) : task == goal::meal ? !ingredients : !book ) ) {
             return false;
         }
         std::optional<tripoint_bub_ms> target;
-        if( task == goal::repair ) {
-            // Already adjacent to a native workbench: no needless walking.
+        std::optional<tripoint_bub_ms> fixture;
+        if( task == goal::water ) {
+            for( const auto &source : closest_points_first( pos_bub(), 4 ) ) {
+                const item liquid = available_water( source );
+                if( liquid.is_null() || !empty_bottle( liquid ) || !facility_available( source ) ) { continue; }
+                if( rl_dist( pos_bub(), source ) <= 1 ) { return false; }
+                for( const auto &stand : closest_points_first( source, 1 ) ) {
+                    if( safe_tile( stand ) && facility_available( stand ) &&
+                        project_to<coords::omt>( here.get_abs( stand ) ) == *home ) {
+                        target = stand;
+                        fixture = source;
+                        break;
+                    }
+                }
+                if( target ) { break; }
+            }
+        } else if( task == goal::repair || task == goal::meal ) {
+            const auto matches_facility = [&]( const tripoint_bub_ms &p ) {
+                namespace community = immersion_community;
+                const auto kind = community::classify( here.furn( p ).id().str(),
+                    static_cast<bool>( here.furn( p ).obj().workbench ),
+                    here.has_flag_furn( ter_furn_flag::TFLAG_CAN_SIT, p ) );
+                return kind == ( task == goal::repair ? community::facility::workshop :
+                                  community::facility::kitchen );
+            };
+            // Already adjacent to the relevant furniture: no needless walking.
+            // Native task validation still checks recipes, ingredients and tools.
             for( const auto &p : closest_points_first( pos_bub(), 1 ) ) {
-                if( here.inbounds( p ) && here.furn( p ).obj().workbench ) {
+                if( here.inbounds( p ) && matches_facility( p ) && facility_available( p ) &&
+                    facility_available( pos_bub() ) ) {
+                    claim_facility( pos_bub(), 60 );
+                    set_value( "imm_facility_resource", here.get_abs( p ) );
                     return false;
                 }
             }
             for( const auto &bench : closest_points_first( pos_bub(), 4 ) ) {
                 if( !here.inbounds( bench ) || !sees( here, bench ) ||
-                    !here.furn( bench ).obj().workbench ) {
+                    !matches_facility( bench ) || !facility_available( bench ) ) {
                     continue;
                 }
                 for( const auto &p : closest_points_first( bench, 1 ) ) {
-                    if( safe_tile( p ) && !here.is_outside( p ) &&
+                    if( safe_tile( p ) && facility_available( p ) && !here.is_outside( p ) &&
                         project_to<coords::omt>( here.get_abs( p ) ) == *home ) {
                         target = p;
+                        fixture = bench;
                         break;
                     }
                 }
@@ -4374,7 +4543,7 @@ bool npc::immersion_autonomy_step()
         } else {
             float best = here.ambient_light_at( pos_bub() ) + 1.0f;
             for( const auto &p : closest_points_first( pos_bub(), 4 ) ) {
-                if( safe_tile( p ) && sees( here, p ) && !here.is_outside( p ) &&
+                if( safe_tile( p ) && facility_available( p ) && sees( here, p ) && !here.is_outside( p ) &&
                     project_to<coords::omt>( here.get_abs( p ) ) == *home &&
                     here.has_flag_furn( ter_furn_flag::TFLAG_CAN_SIT, p ) &&
                     here.ambient_light_at( p ) > best ) {
@@ -4390,6 +4559,8 @@ bool npc::immersion_autonomy_step()
             return false;
         }
         aut::begin( *this, goal::explore, aut::travel_seconds );
+        claim_facility( *target, aut::travel_seconds );
+        if( fixture ) { set_value( "imm_facility_resource", here.get_abs( *fixture ) ); }
         set_value( "imm_auto_facility", static_cast<int>( task ) );
         set_value( aut::anchor_key, pos_abs() );
         set_value( aut::target_key, here.get_abs( *target ) );
@@ -4401,6 +4572,12 @@ bool npc::immersion_autonomy_step()
             continue;
         }
         const goal task = candidate.task;
+        if( pending != static_cast<int>( task ) &&
+            aut::current( *this ) == goal::none ) {
+            remove_value( "imm_facility_claim" );
+            remove_value( "imm_facility_resource" );
+            remove_value( "imm_facility_expiry" );
+        }
         const std::string key = task_key( task );
         const auto selected = [&]() {
             set_value( brain::selected_key, static_cast<int>( task ) );
@@ -4424,7 +4601,36 @@ bool npc::immersion_autonomy_step()
                 mod_moves( -1 );
                 started = true;
             }
-        } else if( task == goal::water && at_home ) {
+        } else if( task == goal::water && independent && home && pos_abs_omt() == *home ) {
+            // Only draw from a real native source into owned, empty containers.
+            // Do not turn finite/map-owned liquids or arbitrary fixtures into
+            // free inventory. Actual drinking is left to native needs handling.
+            for( const auto &source : closest_points_first( pos_bub(), 1 ) ) {
+                item liquid = available_water( source );
+                if( liquid.is_null() ) { continue; }
+                item_location bottle = empty_bottle( liquid );
+                if( !bottle ) { continue; }
+                const int amount = std::min( 4, bottle->get_remaining_capacity_for_liquid( liquid, *this ) );
+                liquid.charges = amount;
+                liquid.set_owner( *this );
+                if( amount > 0 && bottle->fill_with( liquid, amount, false, false,
+                        false, false, false, this ) > 0 ) {
+                    aut::begin( *this, task, 60 );
+                    aut::finish( *this, true );
+                    immersion_life::record( *this, immersion_life::event_kind::water_source, *home );
+                    overmap_buffer.immersion_note_community_change( *home );
+                    mod_moves( -100 );
+                    add_msg_if_player_sees( pos_bub(), _( "%s fills a container with water." ), disp_name() );
+                    started = true;
+                    break;
+                }
+            }
+            if( started ) {
+                selected();
+                set_value( key, now + aut::task_cooldown( task ) );
+                set_value( aut::next_key, now + aut::successful_pause );
+                return true;
+            }
             item_location tablets;
             item_location water;
             bool safe_tablets = true;
@@ -4681,8 +4887,9 @@ bool npc::immersion_autonomy_step()
             aut::begin( *this, task, 90 );
             if( independent && at_home ) {
                 for( const tripoint_bub_ms &p : closest_points_first( pos_bub(), 4 ) ) {
-                    if( safe_tile( p ) && sees( here, p ) &&
+                    if( safe_tile( p ) && facility_available( p ) && sees( here, p ) &&
                         here.has_flag_furn( ter_furn_flag::TFLAG_CAN_SIT, p ) ) {
+                        claim_facility( p, 90 );
                         set_value( aut::target_key, here.get_abs( p ) );
                         break;
                     }
@@ -4698,8 +4905,11 @@ bool npc::immersion_autonomy_step()
             set_value( aut::next_key, now + aut::successful_pause );
             return true;
         }
-        // Do not retry an infeasible task every turn. This does not reserve
-        // resources or claim that a native action succeeded.
+        // Do not retry an infeasible task every turn. Release the provisional
+        // fixture claim immediately so another resident may attempt the job.
+        remove_value( "imm_facility_claim" );
+        remove_value( "imm_facility_resource" );
+        remove_value( "imm_facility_expiry" );
         set_value( key, brain::blocked_until( now ) );
         set_value( brain::blocked_key, static_cast<int>( task ) );
         set_value( brain::blocked_count_key, aut::number( *this, brain::blocked_count_key ) + 1 );
@@ -4901,81 +5111,8 @@ bool npc::immersion_local_routine( bool deliberate_storage )
         return true;
     };
 
-    std::optional<tripoint_bub_ms> stock;
-    if( const diag_value *saved = maybe_get_value( living::stockpile_key ) ) {
-        if( saved->is_tripoint() && here.inbounds( saved->tripoint() ) ) {
-            const tripoint_bub_ms p = here.get_bub( saved->tripoint() );
-            if( valid( p ) && ( !returning || here.free_volume( p ) > 0_ml ) &&
-                ( community.empty() || !here.i_at( p ).empty() ) ) {
-                stock = p;
-            }
-        }
-    }
-    // Prefer an existing shared pile to claiming another empty tile. A saved
-    // private pile remains usable so older saves do not lose access.
-    if( !stock && !community.empty() && ( due || returning || retrieving ) ) {
-        for( const tripoint_bub_ms &p : closest_points_first( pos_bub(), 4 ) ) {
-            if( !valid( p ) || !sees( here, p ) ) {
-                continue;
-            }
-            for( const item &it : here.i_at( p ) ) {
-                if( shares( it ) ) {
-                    stock = p;
-                    break;
-                }
-            }
-            if( stock ) {
-                set_value( living::stockpile_key, here.get_abs( *stock ) );
-                break;
-            }
-        }
-    }
-    // Consider at most a radius-four local search, prefer real furniture.
-    // Do not search an entire OMT or generate a dwelling on behalf of an NPC.
-    if( !stock && due && pos_abs_omt() == *home ) {
-        for( const tripoint_bub_ms &p : closest_points_first( pos_bub(), 4 ) ) {
-            if( !valid( p ) || !sees( here, p ) || here.free_volume( p ) <= 0_ml ) {
-                continue;
-            }
-            if( here.has_furn( p ) &&
-                here.has_flag( ter_furn_flag::TFLAG_CONTAINER, p ) ) {
-                stock = p;
-                break;
-            }
-            if( !stock && here.passable( p ) && !here.has_furn( p ) ) {
-                stock = p;
-            }
-        }
-        if( stock ) {
-            set_value( living::stockpile_key, here.get_abs( *stock ) );
-        }
-    }
-
-    // A real possessed book is usable even if an appropriate storage tile has
-    // not yet been found. Start one chapter, then yield to the native AI.
-    // Native literacy and book eligibility remain authoritative.
     const bool study = !is_enemy() && ( due || retrieving || extra_study ) && !returning && pos_abs_omt() == *home &&
                        !here.is_outside( pos_bub() ) && get_thirst() < 80 && get_hunger() < 100;
-    if( study && ( retrieving || !get_option<bool>( "IMM_NPC_AUTONOMY" ) ) ) {
-        set_value( living::study_key, 1 );
-        if( immersion_camp::start_owned_book_study( *this ) ) {
-            activity.str_values = { living::study_key };
-            remove_value( living::retrieve_key );
-            add_msg_if_player_sees( pos_bub(), _( "%s starts reading." ), disp_name() );
-            mod_moves( -1 );
-            return true;
-        }
-        remove_value( living::study_key );
-    }
-    if( !stock ) {
-        remove_value( living::retrieve_key );
-        if( pos_abs_omt() == *home ) {
-            remove_value( living::return_key );
-            set_value( living::stock_retry_key, immersion_autonomy::now() + 5 * 60 );
-        }
-        return false;
-    }
-
     // Stockpile retrieval is driven by real needs, never by the generic loot
     // value heuristic. Readable books count only during a safe study interval.
     const auto resource_need = immersion_life::shortages( *this );
@@ -4996,12 +5133,129 @@ bool npc::immersion_local_routine( bool deliberate_storage )
                  resource_need != immersion_life::need::food &&
                  immersion_life::matches( resource_need, it ) );
     };
+    const auto stock_available = [&]( const tripoint_bub_ms &p ) {
+        if( community.empty() ) { return true; }
+        int checked = 0;
+        const tripoint_abs_ms absolute = here.get_abs( p );
+        const int now = immersion_autonomy::now();
+        for( const npc &other : g->all_npcs() ) {
+            if( ++checked > 128 ) { return false; }
+            if( &other == this || !other.is_active() || other.is_dead_state() ) { continue; }
+            const diag_value *claim = other.maybe_get_value( "imm_stock_claim" );
+            if( claim && claim->is_tripoint() && claim->tripoint() == absolute &&
+                immersion_community::lease_live( now, immersion_autonomy::number( other,
+                    "imm_stock_claim_until" ), true ) ) {
+                return false;
+            }
+        }
+        return true;
+    };
+    const auto release_stock = [&]() {
+        remove_value( "imm_stock_claim" );
+        remove_value( "imm_stock_claim_until" );
+    };
+    // Native capacity, visibility, ownership and physical access remain
+    // mandatory; a reservation cannot make an inaccessible item retrievable.
+    const auto eligible_stock_item = [&]( const item &it ) {
+        return ours( it ) && !it.active && it.mission_id < 0 && !it.is_favorite &&
+               !it.has_flag( flag_id( "MISSION_ITEM" ) ) && it.get_old_owner().is_null() &&
+               wants_supply( it ) && can_take_that( it );
+    };
+    const auto private_pile = [&]( const tripoint_bub_ms &p ) {
+        for( const item &it : here.i_at( p ) ) {
+            if( it.get_var( living::stockpile_key ) == owner ) { return true; }
+        }
+        return false;
+    };
+    const auto has_needed = [&]( const tripoint_bub_ms &p ) {
+        for( const item &it : here.i_at( p ) ) {
+            if( eligible_stock_item( it ) ) { return true; }
+        }
+        return false;
+    };
+
+    std::optional<tripoint_bub_ms> stock;
+    if( const diag_value *saved = maybe_get_value( living::stockpile_key ) ) {
+        if( saved->is_tripoint() && here.inbounds( saved->tripoint() ) ) {
+            const tripoint_bub_ms p = here.get_bub( saved->tripoint() );
+            if( valid( p ) && stock_available( p ) &&
+                ( returning ? here.free_volume( p ) > 0_ml : has_needed( p ) ) &&
+                ( community.empty() || !communal_provision ||
+                  !private_pile( p ) ) ) {
+                stock = p;
+            }
+        }
+    }
+    // Prefer an existing shared pile to claiming another empty tile. A saved
+    // private pile remains usable so older saves do not lose access.
+    if( !stock && !community.empty() && ( due || returning || retrieving ) ) {
+        for( const tripoint_bub_ms &p : closest_points_first( pos_bub(), 4 ) ) {
+            if( !valid( p ) || !sees( here, p ) || !stock_available( p ) ||
+                ( returning ? here.free_volume( p ) <= 0_ml || private_pile( p ) : !has_needed( p ) ) ) {
+                continue;
+            }
+            for( const item &it : here.i_at( p ) ) {
+                if( shares( it ) ) {
+                    stock = p;
+                    break;
+                }
+            }
+            if( stock ) {
+                set_value( living::stockpile_key, here.get_abs( *stock ) );
+                break;
+            }
+        }
+    }
+    // Consider at most a radius-four local search, prefer real furniture.
+    // Do not search an entire OMT or generate a dwelling on behalf of an NPC.
+    if( !stock && due && returning && pos_abs_omt() == *home ) {
+        for( const tripoint_bub_ms &p : closest_points_first( pos_bub(), 4 ) ) {
+            if( !valid( p ) || !sees( here, p ) || !stock_available( p ) ||
+                here.free_volume( p ) <= 0_ml || ( communal_provision && private_pile( p ) ) ) {
+                continue;
+            }
+            if( here.has_furn( p ) &&
+                here.has_flag( ter_furn_flag::TFLAG_CONTAINER, p ) ) {
+                stock = p;
+                break;
+            }
+            if( !stock && here.passable( p ) && !here.has_furn( p ) ) {
+                stock = p;
+            }
+        }
+        if( stock ) {
+            set_value( living::stockpile_key, here.get_abs( *stock ) );
+        }
+    }
+
+    // A real possessed book is usable even if an appropriate storage tile has
+    // not yet been found. Start one chapter, then yield to the native AI.
+    // Native literacy and book eligibility remain authoritative.
+    if( study && ( retrieving || !get_option<bool>( "IMM_NPC_AUTONOMY" ) ) ) {
+        set_value( living::study_key, 1 );
+        if( immersion_camp::start_owned_book_study( *this ) ) {
+            activity.str_values = { living::study_key };
+            remove_value( living::retrieve_key );
+            add_msg_if_player_sees( pos_bub(), _( "%s starts reading." ), disp_name() );
+            mod_moves( -1 );
+            return true;
+        }
+        remove_value( living::study_key );
+    }
+    if( !stock ) {
+        release_stock();
+        remove_value( living::retrieve_key );
+        if( pos_abs_omt() == *home ) {
+            remove_value( living::return_key );
+            set_value( living::stock_retry_key, immersion_autonomy::now() + 5 * 60 );
+        }
+        return false;
+    }
+
     item *needed = nullptr;
     if( ( due || retrieving ) && !returning ) {
         for( item &it : here.i_at( *stock ) ) {
-            if( ours( it ) && !it.active && it.mission_id < 0 && !it.is_favorite &&
-                !it.has_flag( flag_id( "MISSION_ITEM" ) ) && it.get_old_owner().is_null() &&
-                wants_supply( it ) && can_take_that( it ) ) {
+            if( eligible_stock_item( it ) ) {
                 needed = &it;
                 break;
             }
@@ -5013,7 +5267,13 @@ bool npc::immersion_local_routine( bool deliberate_storage )
         remove_value( living::retrieve_key );
     }
     if( !returning && !needed ) {
+        release_stock();
         return false;
+    }
+    if( !community.empty() ) {
+        if( !stock_available( *stock ) ) { return false; }
+        set_value( "imm_stock_claim", here.get_abs( *stock ) );
+        set_value( "imm_stock_claim_until", immersion_autonomy::now() + 120 );
     }
 
     if( square_dist( *stock, pos_bub() ) > 1 ) {
@@ -5084,6 +5344,8 @@ bool npc::immersion_local_routine( bool deliberate_storage )
             }
             mod_moves( -std::max( 1, cost ) );
             has_new_items = true;
+            release_stock();
+            overmap_buffer.immersion_note_community_change( *home );
             fetching_item = false;
             wanted_item = {};
             return true;
@@ -5180,6 +5442,8 @@ bool npc::immersion_local_routine( bool deliberate_storage )
                 add_msg_if_player_sees( pos_bub(), _( "%1$s stores %2$s." ), disp_name(), cargo_name );
             }
             immersion_life::record( *this, immersion_life::event_kind::stored, pos_abs_omt() );
+            release_stock();
+            overmap_buffer.immersion_note_community_change( *home );
             if( communal_provision ) {
                 remove_value( living::return_key );
             }

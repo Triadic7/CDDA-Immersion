@@ -18,6 +18,7 @@
 
 #include "calendar.h"
 #include "immersion_life_policy.h"
+#include "immersion_community_policy.h"
 #include "character_id.h"
 #include "cata_path.h"
 #include "coordinates.h"
@@ -179,6 +180,24 @@ class overmapbuffer
 
         // Immersion: only naturally spawned, independent survivors are enrolled.
         bool register_immersion_scavenger( npc &who );
+        // Claim one eligible city per hourly call, never opening additional overmaps.
+        std::vector<tripoint_abs_omt> immersion_initial_population( const tripoint_abs_omt &player );
+        bool immersion_loaded_terrain( const tripoint_abs_omt &p ) const;
+        int immersion_roaming_count( const tripoint_abs_omt &player, int radius ) const;
+        struct community_view {
+            int residents = 0;
+            immersion_life::reserves supplies;
+            std::vector<immersion_community::member> jobs;
+            time_point observed = calendar::before_time_starts;
+            immersion_life::reserves shared_storage;
+            std::array<int, immersion_community::facility_count> facilities{};
+            int observed_defenses = 0;
+            bool dangerous = false;
+            immersion_community::reserve_forecast food_forecast;
+            immersion_community::reserve_forecast water_forecast;
+        };
+        const community_view *immersion_community_view( const npc &who ) const;
+        void immersion_note_community_change( const tripoint_abs_omt &home );
         bool immersion_controls_npc( const npc &who ) const;
         // Active-home lookup never generates or loads an overmap.
         std::optional<tripoint_abs_omt> immersion_local_home( npc &who );
@@ -647,7 +666,28 @@ class overmapbuffer
         std::map<character_id, immersion_scavenger> immersion_actors;
         std::set<std::pair<time_point, character_id>> immersion_due;
         std::map<tripoint_abs_omt, immersion_site> immersion_sites;
+        struct immersion_expedition {
+            character_id owner;
+            time_point until = calendar::before_time_starts;
+        };
+        // One bounded, persistent expedition destination per actor and site.
+        std::map<tripoint_abs_omt, immersion_expedition> immersion_expeditions;
+        std::map<character_id, tripoint_abs_omt> immersion_expedition_owner;
+        bool immersion_expedition_available( const tripoint_abs_omt &site, character_id id,
+                                             time_point now ) const;
+        bool immersion_claim_expedition( character_id id, const tripoint_abs_omt &site, time_point now );
+        void immersion_release_expedition( character_id id );
         std::map<point_abs_om, immersion_region> immersion_regions;
+        std::set<tripoint_abs_omt> immersion_seeded_cities;
+        // Partial city initialization is immutable: departures cannot cause
+        // a new initial allocation, and previously used shelters stay reserved.
+        struct population_progress {
+            int target = 0;
+            int credited = 0;
+            time_point retry = calendar::before_time_starts;
+            std::set<tripoint_abs_omt> shelters;
+        };
+        std::map<tripoint_abs_omt, population_progress> immersion_city_progress;
 
         struct immersion_settlement {
             int kind = 0; // 0: camp, 1: independent shelter, 2: refugee center
@@ -657,6 +697,8 @@ class overmapbuffer
             int activity = 0; // smoothed 0..200
             int pressure = 0; // smoothed 0..100, not physical inventory
             immersion_life::need communal_need = immersion_life::need::none;
+            // Rebuilt from direct observations; never claim stale offscreen supplies.
+            std::optional<community_view> community;
             int desired = 0;
             int dispatched = 0; // actual members sent, not current living count
             int sieges = 0;

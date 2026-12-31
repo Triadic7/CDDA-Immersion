@@ -3317,6 +3317,10 @@ void npc::on_unload()
     immersion_cancel_study();
     immersion_cancel_autonomy();
     immersion_stop_music();
+    remove_value( "imm_stock_claim" );
+    remove_value( "imm_stock_claim_until" );
+    remove_value( "imm_sleep_claim" );
+    remove_value( "imm_sleep_claim_until" );
 }
 
 // A throtled version of player::update_body since npc's don't need to-the-turn updates.
@@ -3334,6 +3338,10 @@ void npc::on_load( map *here )
     immersion_cancel_study();
     immersion_cancel_autonomy();
     immersion_stop_music();
+    remove_value( "imm_stock_claim" );
+    remove_value( "imm_stock_claim_until" );
+    remove_value( "imm_sleep_claim" );
+    remove_value( "imm_sleep_claim_until" );
     const auto advance_effects = [&]( const time_duration & elapsed_dur ) {
         for( auto &elem : *effects ) {
             for( auto &_effect_it : elem.second ) {

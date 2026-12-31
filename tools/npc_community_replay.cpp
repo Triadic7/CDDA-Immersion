@@ -1,0 +1,112 @@
+#include <cassert>
+#include <iostream>
+#include <random>
+#include <set>
+#include <chrono>
+#include "../src/immersion_population_policy.h"
+#include "../src/immersion_community_policy.h"
+
+int main()
+{
+    namespace p = immersion_population;
+    namespace c = immersion_community;
+    using immersion_life::need;
+    using immersion_life::profession;
+    std::mt19937 rng( 12345 );
+    const auto start = std::chrono::steady_clock::now();
+    int cities = 0, population = 0, evaluations = 0, assigned = 0;
+    assert( p::effective_settings( "barren", {} ).roaming_limit == 0 );
+    assert( p::effective_settings( "dense", {} ).shelter_group == 4 );
+    assert( p::effective_settings( "custom", { 1, 3, 5 } ).roaming_limit == 5 );
+    assert( p::effective_settings( "custom", { -1, 9, 500 } ).city_density == 0 );
+    for( int density = 0; density <= 4; ++density ) {
+        for( int city = 0; city < 1000; ++city ) {
+            const int size = 2 + rng() % 15;
+            const int target = p::city_target( size, density );
+            const int existing = rng() % 10;
+            const int count = p::remaining( target, existing, p::initial_batch );
+            assert( count >= 0 && count <= 32 );
+            if( density == 0 ) { assert( count == 0 ); }
+            assert( p::shelter_count( count, 2 ) * 2 >= count );
+            population += count;
+            ++cities;
+        }
+    }
+    // Recompute community jobs from changing observed supplies and ensure a
+    // deterministic order, finite demand coverage and one job per survivor.
+    for( int day = 0; day < 30; ++day ) {
+        for( int group = 0; group < 500; ++group ) {
+            const int n = 2 + rng() % 30;
+            std::vector<c::member> members;
+            for( int i = 0; i < n; ++i ) {
+                c::member m{ i+1, static_cast<profession>( rng() % 9 ), need::none,
+                             rng() % 5 != 0, static_cast<int>( rng() % 3 ), {} };
+                for( int &skill : m.skill ) { skill = static_cast<int>( rng() % 11 ); }
+                members.push_back( m );
+            }
+            immersion_life::reserves r;
+            r.water = rng() % ( n*3 );
+            r.food = rng() % ( n*3 );
+            r.medicine = rng() % ( n*2 );
+            r.tools = rng() % ( n+1 );
+            r.materials = rng() % ( n*2 );
+            const auto jobs = c::assign( r, members );
+            std::shuffle( members.begin(), members.end(), rng );
+            const auto again = c::assign( r, members );
+            assert( jobs.size() == static_cast<size_t>( n ) );
+            std::set<int> ids;
+            for( int i = 0; i < n; ++i ) {
+                assert( ids.insert( jobs[i].id ).second );
+                assert( jobs[i].id == again[i].id && jobs[i].job == again[i].job );
+                assert( jobs[i].available || jobs[i].job == need::none );
+                assigned += jobs[i].job != need::none;
+                ++evaluations;
+            }
+            for( const auto &d : c::demands( r, n ) ) {
+                const int workers = std::count_if( jobs.begin(), jobs.end(), [&]( const c::member &m ) {
+                    return m.job == d.resource;
+                } );
+                assert( workers <= ( d.deficit() + 3 ) / 4 );
+                if( !d.deficit() ) { assert( workers == 0 ); }
+            }
+        }
+    }
+    immersion_life::reserves shortage;
+    shortage.food = 10;
+    shortage.medicine = 1;
+    shortage.tools = 3;
+    shortage.materials = 5;
+    const auto jobs = c::assign( shortage, {
+        { 1, profession::cook }, { 2, profession::medic }, { 3, profession::scout },
+        { 4, profession::mechanic }, { 5, profession::general }
+    } );
+    assert( jobs[0].job == need::water && jobs[1].job == need::medicine );
+    // Equal severe shortages must distribute workers instead of monopolizing
+    // all of them on the first resource.
+    std::vector<c::member> competing = {
+        { 1, profession::general }, { 2, profession::general },
+        { 3, profession::cook }, { 4, profession::medic }
+    };
+    competing[1].skill[static_cast<std::size_t>( need::water )] = 9;
+    const auto joint = c::assign( immersion_life::reserves{}, competing );
+    assert( joint[1].job == need::water );
+    assert( std::any_of( joint.begin(), joint.end(), []( const c::member &m ) {
+        return m.job == need::food;
+    } ) );
+    assert( c::forecast( 16, 20, 60 ).projected_six_hours == 0 );
+    assert( c::forecast( 20, 16, 60 ).projected_six_hours == 20 );
+    assert( !c::forecast( 16, 20, 0 ).known );
+    assert( !c::forecast( 16, 20, 361 ).known );
+    assert( c::classify( "f_stove", false, false ) == c::facility::kitchen );
+    assert( c::classify( "f_unrelated", true, false ) == c::facility::workshop );
+    assert( c::classify( "f_unrelated", false, true ) == c::facility::rest );
+    assert( c::classify( "f_unrelated", false, false ) == c::facility::none );
+    assert( c::lease_live( 50, 100, true ) );
+    assert( !c::lease_live( 100, 100, true ) );
+    assert( !c::lease_live( 50, 100, false ) );
+    std::cout << "Policy replay: " << cities << " cities, " << population
+              << " initial resident allocations; " << evaluations
+              << " resident decisions, " << assigned << " assigned jobs, "
+              << std::chrono::duration<double>( std::chrono::steady_clock::now() - start ).count()
+              << " seconds.\n";
+}

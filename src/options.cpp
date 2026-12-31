@@ -2841,6 +2841,24 @@ void options_manager::add_options_world_default()
          to_translation( "Enable bounded off-screen travel and scavenging for new independent NPCs. "
                          "Does not increase NPC spawning or simulate distant combat." ), true, COPT_NO_HIDE );
 
+    add( "IMM_POPULATION_PRESET", "world_default", to_translation( "Survivor population preset (Immersion)" ),
+         to_translation( "Custom uses the three following independent options. Other presets override those options without changing existing survivors or completed city allocations." ), {
+             { "custom", to_translation( "Custom" ) },
+             { "barren", to_translation( "Barren" ) },
+             { "sparse", to_translation( "Sparse" ) },
+             { "normal", to_translation( "Normal" ) },
+             { "crowded", to_translation( "Crowded" ) },
+             { "dense", to_translation( "Dense" ) }
+         }, "custom", COPT_NO_HIDE );
+    add( "IMM_CITY_SURVIVORS", "world_default", to_translation( "Initial city survivors (Immersion)" ),
+         to_translation( "One-time residents in already loaded cities: 0 disabled, 1 sparse, 2 normal, 3 crowded, 4 dense. Separate from ongoing random NPC arrivals." ),
+         0, 4, 2, COPT_NO_HIDE );
+    add( "IMM_INITIAL_SHELTER_GROUP", "world_default", to_translation( "Initial shelter group size (Immersion)" ),
+         to_translation( "Up to this many starting residents can occupy the same plausible city shelter. They develop relationships and shared storage through normal NPC behavior." ),
+         1, 4, 2, COPT_NO_HIDE );
+    add( "IMM_WANDERER_LIMIT", "world_default", to_translation( "Regional roaming survivor limit (Immersion)" ),
+         to_translation( "Maximum ordinary random arrivals within 90 overmap tiles; zero disables ongoing arrivals. Initial city residents are not counted against this limit." ),
+         0, 64, 18, COPT_NO_HIDE );
     add( "IMM_NPC_AUTONOMY", "world_default", to_translation( "Local NPC autonomy (Immersion)" ),
          to_translation( "Allow ordinary loaded survivors to pursue safe personal objectives, even after meeting you. No additional offscreen simulation." ),
          true, COPT_NO_HIDE );

@@ -3,6 +3,7 @@
 #include <cstdlib>
 #include <string>
 #include <sstream>
+#include <set>
 
 #include "avatar.h"
 #include "activity_actor_definitions.h"
@@ -25,6 +26,8 @@
 #include "immersion_autonomy.h"
 #include "immersion_autonomy_policy.h"
 #include "immersion_npc_brain_policy.h"
+#include "immersion_population_policy.h"
+#include "immersion_community_policy.h"
 #include "immersion_life_policy.h"
 #include "immersion_survivor_radio.h"
 #include "json.h"
@@ -50,6 +53,157 @@
 #include "options.h"
 #include "overmapbuffer.h"
 #include "type_id.h"
+
+TEST_CASE( "immersion_population_seed_and_save", "[immersion][npc][population]" )
+{
+    using namespace immersion_population;
+    CHECK( city_target( 16, 0 ) == 0 );
+    CHECK( city_target( 16, 1 ) < city_target( 16, 4 ) );
+    CHECK( city_target( 1000, 4 ) == initial_batch );
+    CHECK( remaining( 16, 10, 4 ) == 4 );
+    CHECK( remaining( 16, 20, 4 ) == 0 );
+    CHECK( shelter_count( 7, 2 ) == 4 );
+    CHECK( submap_radius( 90 ) == 180 );
+    overmapbuffer state;
+    CHECK( state.immersion_initial_population( tripoint_abs_omt( 0, 0, 0 ) ).empty() );
+    CHECK( state.immersion_roaming_count( tripoint_abs_omt( 0, 0, 0 ), 90 ) == 0 );
+    state.deserialize_immersion_world( json_loader::from_string(
+        R"({"version":2,"actors":[],"sites":[],"regions":[],"settlements":[],"seeded_cities":[{"position":[1,2,0]},{"position":[1,2,0]}]})" ) );
+    std::ostringstream out;
+    JsonOut json( out );
+    state.serialize_immersion_world( json );
+    const JsonObject restored = json_loader::from_string( out.str() );
+    CHECK( restored.get_array( "seeded_cities" ).size() == 1 );
+    restored.allow_omitted_members();
+}
+
+TEST_CASE( "immersion_partial_population_save", "[immersion][npc][population]" )
+{
+    overmapbuffer state;
+    state.deserialize_immersion_world( json_loader::from_string(
+        R"({"version":2,"actors":[],"sites":[],"regions":[],"settlements":[],"seeded_cities":[],"city_population_progress":[{"position":[1,2,0],"target":12,"credited":5,"shelters":[[2,2,0],[2,2,0],[99,99,0]]}]})" ) );
+    std::ostringstream out;
+    JsonOut json( out );
+    state.serialize_immersion_world( json );
+    const JsonObject restored = json_loader::from_string( out.str() );
+    restored.allow_omitted_members();
+    const auto rows = restored.get_array( "city_population_progress" );
+    REQUIRE( rows.size() == 1 );
+    for( JsonObject row : rows ) {
+        row.allow_omitted_members();
+        CHECK( row.get_int( "target" ) == 12 );
+        CHECK( row.get_int( "credited" ) == 5 );
+        CHECK( row.get_array( "shelters" ).size() == 1 );
+    }
+}
+
+TEST_CASE( "immersion_community_jobs_and_reservations", "[immersion][npc][community]" )
+{
+    namespace c = immersion_community;
+    using immersion_life::need;
+    using immersion_life::profession;
+    immersion_life::reserves r;
+    r.food = 10;
+    r.water = 0;
+    r.medicine = 1;
+    r.tools = 3;
+    r.materials = 5;
+    const std::vector<c::member> members = {
+        { 1, profession::cook }, { 2, profession::medic }, { 3, profession::scout },
+        { 4, profession::mechanic }, { 5, profession::general }
+    };
+    const auto jobs = c::assign( r, members );
+    REQUIRE( jobs.size() == 5 );
+    CHECK( jobs[0].job == need::water );
+    CHECK( jobs[1].job == need::medicine );
+    CHECK( std::count_if( jobs.begin(), jobs.end(), []( const c::member &m ) {
+        return m.job == need::water;
+    } ) == 3 );
+    CHECK( c::lease_live( 120, 180, true ) );
+    CHECK_FALSE( c::lease_live( 180, 180, true ) );
+    CHECK_FALSE( c::lease_live( 120, 180, false ) );
+    CHECK_FALSE( c::lease_live( 0, 100000, true ) );
+    auto unavailable = members;
+    unavailable[0].available = false;
+    CHECK( c::assign( r, unavailable )[0].job == need::none );
+    using namespace immersion_npc_brain;
+    CHECK( newly_urgent( need_mask( 0, 0 ), need_mask( 0, 120 ) ) );
+    CHECK_FALSE( newly_urgent( need_mask( 0, 120 ), need_mask( 0, 125 ) ) );
+}
+
+TEST_CASE( "immersion_competing_shortages_and_forecast", "[immersion][npc][community]" )
+{
+    namespace c = immersion_community;
+    using immersion_life::need;
+    using immersion_life::profession;
+    immersion_life::reserves empty;
+    std::vector<c::member> residents = {
+        { 1, profession::general }, { 2, profession::general },
+        { 3, profession::cook }, { 4, profession::medic }
+    };
+    residents[1].skill[static_cast<std::size_t>( need::water )] = 9;
+    const auto jobs = c::assign( empty, residents );
+    REQUIRE( jobs.size() == 4 );
+    CHECK( jobs[1].job == need::water );
+    CHECK( std::any_of( jobs.begin(), jobs.end(), []( const c::member &m ) {
+        return m.job == need::food;
+    } ) );
+    const auto forecast = c::forecast( 16, 20, 60 );
+    CHECK( forecast.known );
+    CHECK( forecast.net_change == -4 );
+    CHECK( forecast.projected_six_hours == 0 );
+    CHECK( c::forecast( 20, 16, 60 ).projected_six_hours == 20 );
+    CHECK_FALSE( c::forecast( 16, 20, 0 ).known );
+    CHECK_FALSE( c::forecast( 16, 20, 361 ).known );
+}
+
+TEST_CASE( "immersion_expedition_save_exclusive_claims", "[immersion][npc][community]" )
+{
+    overmapbuffer state;
+    std::ostringstream fixture;
+    JsonOut input( fixture );
+    input.start_object();
+    input.member( "version", 2 );
+    input.member( "actors" );
+    input.start_array();
+    for( const int id : { 101, 102 } ) {
+        input.start_object();
+        input.member( "id", id );
+        input.member( "position", tripoint_abs_omt( 1, 2, 0 ) );
+        input.member( "home", tripoint_abs_omt( 1, 2, 0 ) );
+        input.member( "route", std::vector<tripoint_abs_omt>() );
+        input.member( "due", calendar::turn + 30_minutes );
+        input.member( "phase", 1 );
+        input.end_object();
+    }
+    input.end_array();
+    for( const char *key : { "sites", "regions", "settlements" } ) {
+        input.member( key );
+        input.start_array();
+        input.end_array();
+    }
+    input.member( "expedition_claims" );
+    input.start_array();
+    const std::pair<int, int> claims[] = {
+        { 4, 101 }, { 5, 101 }, { 4, 102 }, { 6, 999 }, { 7, 102 }
+    };
+    for( const auto &claim : claims ) {
+        input.start_object();
+        input.member( "position", tripoint_abs_omt( 3, claim.first, 0 ) );
+        input.member( "id", claim.second );
+        input.member( "until", calendar::turn + 1_hours );
+        input.end_object();
+    }
+    input.end_array();
+    input.end_object();
+    state.deserialize_immersion_world( json_loader::from_string( fixture.str() ) );
+    std::ostringstream out;
+    JsonOut json( out );
+    state.serialize_immersion_world( json );
+    const JsonObject restored = json_loader::from_string( out.str() );
+    CHECK( restored.get_array( "expedition_claims" ).size() == 2 );
+    restored.allow_omitted_members();
+}
 
 TEST_CASE( "immersion_feature_gates_and_empty_scheduler", "[immersion][smoke]" )
 {
@@ -1143,6 +1297,129 @@ TEST_CASE( "immersion_starting_resident_moves_when_hungry", "[immersion][autonom
     clear_npcs();
     get_avatar().setpos( here, old_player );
     calendar::turn = old_time;
+}
+
+// Sample the actual move dispatcher with five simultaneously loaded residents.
+// This is not a full continuous six-hour game simulation: physiology and the
+// ordinary game turn loop are covered separately by the integration gate.
+TEST_CASE( "immersion_five_resident_native_dispatch", "[immersion][npc][community]" )
+{
+    override_option enabled( "IMM_NPC_AUTONOMY", "true" );
+    clear_map();
+    clear_avatar();
+    map &here = get_map();
+    avatar &u = get_avatar();
+    const tripoint_bub_ms original_player = u.pos_bub();
+    const time_point original_time = calendar::turn;
+    const tripoint_bub_ms origin{ 60, 60, 0 };
+    for( int x = -5; x <= 8; ++x ) {
+        for( int y = -5; y <= 8; ++y ) {
+            here.ter_set( origin + point( x, y ), ter_str_id( "t_floor" ) );
+        }
+    }
+    here.build_map_cache( 0, true );
+    u.setpos( here, origin + point( 8, 8 ) );
+    std::vector<shared_ptr_fast<npc>> actors;
+    std::vector<tripoint_abs_ms> starts;
+    for( int i = 4; i >= 0; --i ) {
+        const auto location = origin + point( i, 0 );
+        auto actor = make_shared_fast<npc>();
+        actor->normalize();
+        actor->randomize( npc_class_id::NULL_ID() );
+        actor->spawn_at_precise( here.get_abs( location ) );
+        overmap_buffer.insert_npc( actor );
+        g->load_npcs();
+        clear_character( *actor );
+        actor->setpos( here, location );
+        actor->set_attitude( NPCATT_NULL );
+        actor->mission = NPC_MISSION_SHELTER;
+        actor->set_fac( faction_id( "no_faction" ) );
+        actor->toggle_trait( trait_id( "NPC_STARTING_NPC" ) );
+        actor->set_hunger( i % 2 ? 100 : 0 );
+        actor->set_thirst( i % 2 ? 0 : 80 );
+        actor->set_sleepiness( 0 );
+        actor->set_value( immersion_autonomy::home_key, actor->pos_abs() );
+        starts.push_back( actor->pos_abs() );
+        actors.push_back( actor );
+    }
+    set_time_to_day();
+    std::set<int> moved;
+    for( int round = 0; round < 90; ++round ) {
+        std::set<tripoint_abs_ms> positions;
+        for( size_t i = 0; i < actors.size(); ++i ) {
+            npc &actor = *actors[i];
+            actor.set_moves( 100 );
+            actor.move();
+            if( actor.pos_abs() != starts[i] ) { moved.insert( actor.getID().get_value() ); }
+        }
+        for( const auto &actor : actors ) {
+            CHECK( positions.insert( actor->pos_abs() ).second );
+        }
+        calendar::turn += 1_minutes;
+    }
+    CHECK( moved.size() >= 3 );
+    clear_npcs();
+    u.setpos( here, original_player );
+    calendar::turn = original_time;
+}
+
+// Exercise native body updates, turn processing and NPC dispatch with a
+// real resident for six hours. This is a local NPC scenario, not the entire
+// game loop (weather, player actions and regional combat are not simulated).
+TEST_CASE( "immersion_resident_six_hour_body_and_dispatch", "[immersion][npc][simulation]" )
+{
+    override_option enabled( "IMM_NPC_AUTONOMY", "true" );
+    clear_map();
+    clear_avatar();
+    map &here = get_map();
+    avatar &u = get_avatar();
+    const time_point original_time = calendar::turn;
+    const tripoint_bub_ms player_start = u.pos_bub();
+    set_time_to_day();
+    const tripoint_bub_ms origin{ 60, 60, 0 };
+    for( int x = -5; x <= 8; ++x ) {
+        for( int y = -5; y <= 8; ++y ) {
+            here.ter_set( origin + point( x, y ), ter_str_id( "t_floor" ) );
+        }
+    }
+    here.build_map_cache( 0, true );
+    u.setpos( here, origin + point( 8, 8 ) );
+    auto actor = make_shared_fast<npc>();
+    actor->normalize();
+    actor->randomize( npc_class_id::NULL_ID() );
+    actor->spawn_at_precise( here.get_abs( origin ) );
+    overmap_buffer.insert_npc( actor );
+    g->load_npcs();
+    clear_character( *actor );
+    actor->setpos( here, origin );
+    actor->mission = NPC_MISSION_SHELTER;
+    actor->set_attitude( NPCATT_NULL );
+    actor->set_fac( faction_id( "no_faction" ) );
+    actor->toggle_trait( trait_id( "NPC_STARTING_NPC" ) );
+    actor->set_hunger( 0 );
+    actor->set_thirst( 0 );
+    actor->set_sleepiness( 0 );
+    actor->set_value( immersion_autonomy::home_key, actor->pos_abs() );
+    std::set<tripoint_abs_ms> visited;
+    for( int second = 0; second < 6 * 60 * 60 && !actor->is_dead_state(); ++second ) {
+        actor->npc_update_body();
+        actor->process_turn();
+        // Native turn processing grants moves. Bound each actor's inner loop
+        // just as a game turn must avoid an endless zero-cost action.
+        for( int action = 0; action < 10 && actor->get_moves() > 0; ++action ) {
+            const int before = actor->get_moves();
+            actor->move();
+            if( actor->get_moves() >= before ) { break; }
+        }
+        visited.insert( actor->pos_abs() );
+        calendar::turn += 1_seconds;
+    }
+    CHECK_FALSE( actor->is_dead_state() );
+    CHECK( visited.size() > 1 );
+    CHECK( actor->mission == NPC_MISSION_SHELTER );
+    clear_npcs();
+    u.setpos( here, player_start );
+    calendar::turn = original_time;
 }
 
 // Layout definitions only reorder native slots; malformed edits cannot replace them.

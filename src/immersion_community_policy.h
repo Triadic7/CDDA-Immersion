@@ -1,0 +1,179 @@
+#pragma once
+#ifndef CATA_SRC_IMMERSION_COMMUNITY_POLICY_H
+#define CATA_SRC_IMMERSION_COMMUNITY_POLICY_H
+#include <algorithm>
+#include <array>
+#include <string>
+#include <cstddef>
+#include <vector>
+#include "immersion_life_policy.h"
+
+namespace immersion_community
+{
+using immersion_life::need;
+using immersion_life::profession;
+using immersion_life::reserves;
+struct member {
+    int id = 0;
+    profession role = profession::general;
+    need job = need::none;
+    bool available = true;
+    int motivation = 0;
+    // By need enum; measured native skill, not assumed profession skill.
+    std::array<int, 6> skill{};
+};
+struct demand {
+    need resource = need::none;
+    int available = 0;
+    int target = 0;
+    int deficit() const {
+        return std::max( 0, target - available );
+    }
+    int slots() const {
+        return ( deficit() + 3 ) / 4;
+    }
+};
+inline std::array<demand, 5> demands( const reserves &r, int residents )
+{
+    const int n = std::clamp( residents, 0, 512 );
+    return {{ { need::water, r.water, n * 2 }, { need::food, r.food, n * 2 },
+              { need::medicine, r.medicine, n }, { need::tools, r.tools, ( n + 1 ) / 2 },
+              { need::materials, r.materials, n } }};
+}
+inline int aptitude( profession role, need resource )
+{
+    if( role == profession::scout ) {
+        return 2;
+    }
+    if( resource == need::medicine && role == profession::medic ) {
+        return 4;
+    }
+    if( ( resource == need::food || resource == need::water ) &&
+        ( role == profession::cook || role == profession::farmer ) ) {
+        return 4;
+    }
+    if( ( resource == need::tools || resource == need::materials ) &&
+        ( role == profession::mechanic || role == profession::carpenter ||
+          role == profession::electrician || role == profession::tailor ) ) {
+        return 4;
+    }
+    return 0;
+}
+inline int aptitude( const member &resident, need resource )
+{
+    const auto index = static_cast<std::size_t>( resource );
+    return aptitude( resident.role, resource ) +
+           ( index < resident.skill.size() ? std::clamp( resident.skill[index], 0, 10 ) : 0 );
+}
+// A shortage generates finite work slots instead of sending every resident
+// after the same item. These are requests, not fabricated delivered supplies.
+inline std::vector<member> assign( const reserves &r, std::vector<member> residents )
+{
+    std::sort( residents.begin(), residents.end(), []( const member &a, const member &b ) {
+        return a.id < b.id;
+    } );
+    residents.erase( std::unique( residents.begin(), residents.end(),
+    []( const member &a, const member &b ) { return a.id == b.id; } ), residents.end() );
+    for( member &m : residents ) { m.job = need::none; }
+    if( residents.size() < 2 ) { return residents; }
+    const int count = static_cast<int>( residents.size() );
+    const auto shortages = demands( r, count );
+    const auto assign_one = [&]( const demand &d ) {
+        const auto alternative = [&]( const member &resident ) {
+            int best = 0;
+            for( const demand &later : shortages ) {
+                if( later.resource != d.resource && later.deficit() > 0 ) {
+                    best = std::max( best, aptitude( resident, later.resource ) );
+                }
+            }
+            return best;
+        };
+        auto best = residents.end();
+        for( auto it = residents.begin(); it != residents.end(); ++it ) {
+            if( it->available && it->job == need::none && ( best == residents.end() ||
+                aptitude( *it, d.resource ) > aptitude( *best, d.resource ) ||
+                ( aptitude( *it, d.resource ) == aptitude( *best, d.resource ) &&
+                  ( alternative( *it ) < alternative( *best ) ||
+                    ( alternative( *it ) == alternative( *best ) &&
+                      it->motivation > best->motivation ) ) ) ) ) {
+                best = it;
+            }
+        }
+        if( best == residents.end() ) { return false; }
+        best->job = d.resource;
+        return true;
+    };
+    // Alternate water/food demand while either is short. A severe water
+    // deficit must not monopolize every worker when food is also exhausted.
+    std::array<int, 2> remaining{{ shortages[0].slots(), shortages[1].slots() }};
+    while( remaining[0] > 0 || remaining[1] > 0 ) {
+        bool assigned = false;
+        for( std::size_t i = 0; i < remaining.size(); ++i ) {
+            if( remaining[i] > 0 && assign_one( shortages[i] ) ) {
+                --remaining[i];
+                assigned = true;
+            }
+        }
+        if( !assigned ) { break; }
+    }
+    for( std::size_t i = 2; i < shortages.size(); ++i ) {
+        for( int j = 0; j < shortages[i].slots(); ++j ) {
+            if( !assign_one( shortages[i] ) ) { break; }
+        }
+    }
+    return residents;
+}
+// These identifiers only describe observed furnishings. They do not grant
+// heat, fuel, ingredients, recipes, tools or permission to take items.
+enum class facility { none, kitchen, workshop, library, rest, water, medical, sleeping, storage, count };
+inline facility classify( const std::string &id, bool workbench, bool seat )
+{
+    if( id == "f_stove" || id == "f_woodstove" || id == "f_oven" ) {
+        return facility::kitchen;
+    }
+    if( id == "f_sink" || id == "f_water_source" ) { return facility::water; }
+    if( id == "f_bookcase" || id == "f_bookshelf" ) { return facility::library; }
+    if( id == "f_medical_cabinet" || id == "f_exam_table" ) { return facility::medical; }
+    if( id == "f_bed" || id == "f_makeshift_bed" || id == "f_bunkbed" ) { return facility::sleeping; }
+    if( workbench ) { return facility::workshop; }
+    if( seat ) { return facility::rest; }
+    return facility::none;
+}
+inline constexpr std::size_t facility_count = static_cast<std::size_t>( facility::count );
+inline int observed_stock( const reserves &r, need value )
+{
+    switch( value ) {
+        case need::food: return r.food;
+        case need::water: return r.water;
+        case need::medicine: return r.medicine;
+        case need::tools: return r.tools;
+        case need::materials: return r.materials;
+        default: return 0;
+    }
+}
+// Trend is an observed net inventory change, not a physiological consumption
+// estimate. Only comparable samples 30 minutes to 6 hours apart are projected.
+// Positive net changes are not assumed to repeat.
+struct reserve_forecast {
+    bool known = false;
+    int net_change = 0;
+    int projected_six_hours = 0;
+};
+inline reserve_forecast forecast( int current, int previous, int elapsed_minutes )
+{
+    current = std::clamp( current, 0, 1000000 );
+    previous = std::clamp( previous, 0, 1000000 );
+    if( elapsed_minutes < 30 || elapsed_minutes > 360 ) {
+        return {};
+    }
+    const int change = current - previous;
+    const long long projected = current + std::min( 0LL,
+        static_cast<long long>( change ) * 360 / elapsed_minutes );
+    return { true, change, static_cast<int>( std::max( 0LL, projected ) ) };
+}
+inline bool lease_live( int now, int until, bool valid_owner )
+{
+    return valid_owner && until > now && static_cast<long long>( until ) - now <= 600;
+}
+}
+#endif

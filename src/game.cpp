@@ -1,4 +1,5 @@
 #include "game.h"
+#include "immersion_population_policy.h"
 
 #include <algorithm>
 #include <bitset>
@@ -13380,6 +13381,50 @@ void game::perhaps_add_random_npc( bool ignore_spawn_timers_and_rates )
     if( !ignore_spawn_timers_and_rates && !calendar::once_every( 1_hours ) ) {
         return;
     }
+    const auto spawn_survivor = [&]( const tripoint_abs_omt &spawn_point, bool initial ) {
+        shared_ptr_fast<npc> tmp = make_shared_fast<npc>();
+        tmp->normalize();
+        tmp->randomize();
+
+        if( one_in( 100 ) ) {
+            // Same chances and duration of flu vs. cold as for the player.
+            if( one_in( 6 ) ) {
+                tmp->add_effect( effect_fake_flu, rng( 3_days, 10_days ) );
+            } else {
+                tmp->add_effect( effect_fake_common_cold, rng( 1_days, 14_days ) );
+            }
+        }
+
+        std::string new_fac_id = "solo_";
+        new_fac_id += tmp->name;
+        new_fac_id += std::to_string( tmp->getID().get_value() );
+        // create a new "lone wolf" faction for this one NPC
+        faction *new_solo_fac = faction_manager_ptr->add_new_faction( tmp->name, faction_id( new_fac_id ),
+                                faction_no_faction );
+        tmp->set_fac( new_solo_fac ? new_solo_fac->id : faction_no_faction );
+        // adds the npc to the correct overmap.
+        tmp->spawn_at_omt( spawn_point );
+        if( initial ) {
+            tmp->set_value( "imm_initial_city_resident", 1 );
+        }
+        overmap_buffer.insert_npc( tmp );
+        tmp->form_opinion( u );
+        tmp->mission = NPC_MISSION_NULL;
+        if( ignore_spawn_timers_and_rates || !overmap_buffer.register_immersion_scavenger( *tmp ) ) {
+            if( !initial ) { tmp->long_term_goal_action(); }
+        }
+        tmp->add_new_mission( mission::reserve_random( ORIGIN_ANY_NPC, tmp->pos_abs_omt(),
+                              tmp->getID() ) );
+    };
+    if( !ignore_spawn_timers_and_rates ) {
+        const auto initial = overmap_buffer.immersion_initial_population( u.pos_abs_omt() );
+        for( const auto &position : initial ) {
+            spawn_survivor( position, true );
+        }
+        if( !initial.empty() ) {
+            load_npcs();
+        }
+    }
     // Create a new NPC?
 
     double spawn_time = get_option<float>( "NPC_SPAWNTIME" );
@@ -13390,16 +13435,17 @@ void game::perhaps_add_random_npc( bool ignore_spawn_timers_and_rates )
     // spawn algorithm is a chance per hour, but the config is specified in average days
     // actual chance per hour is (100 / 24 ) / days
     static constexpr double days_to_rate_factor = 100.0 / 24;
-    double spawn_rate = days_to_rate_factor / spawn_time;
+    double spawn_rate = spawn_time > 0.0 ? days_to_rate_factor / spawn_time : 100.0;
     static constexpr int radius_spawn_range = 90;
-    std::vector<shared_ptr_fast<npc>> npcs = overmap_buffer.get_npcs_near_player( radius_spawn_range );
-    size_t npc_num = npcs.size();
-    for( auto &npc : npcs ) {
-        if( npc->has_trait( trait_NPC_STATIC_NPC ) || npc->has_trait( trait_NPC_STARTING_NPC ) ) {
-            npc_num--;
-        }
-    }
+    const int npc_num = overmap_buffer.immersion_roaming_count( u.pos_abs_omt(), radius_spawn_range );
 
+    if( !ignore_spawn_timers_and_rates &&
+        npc_num >= immersion_population::effective_settings(
+            get_option<std::string>( "IMM_POPULATION_PRESET" ),
+            { get_option<int>( "IMM_CITY_SURVIVORS" ), get_option<int>( "IMM_INITIAL_SHELTER_GROUP" ),
+              get_option<int>( "IMM_WANDERER_LIMIT" ) } ).roaming_limit ) {
+        return;
+    }
     if( npc_num > 0 ) {
         // 100%, 80%, 64%, 52%, 41%, 33%...
         spawn_rate *= std::pow( 0.8f, npc_num );
@@ -13420,43 +13466,18 @@ void game::perhaps_add_random_npc( bool ignore_spawn_timers_and_rates )
                                      rng( -radius_spawn_range, radius_spawn_range ) );
         // Only spawn random NPCs on z-level 0
         spawn_point.z() = 0;
+        ++counter;
+        if( !ignore_spawn_timers_and_rates && ( !overmap_buffer.immersion_loaded_terrain( spawn_point ) ||
+                                               square_dist( u_omt.xy(), spawn_point.xy() ) < 6 ) ) {
+            continue;
+        }
         const oter_id oter = overmap_buffer.ter( spawn_point );
         // shouldn't spawn on bodies of water.
         if( !is_water_body( oter ) ) {
             spawn_allowed = true;
         }
-        counter += 1;
     }
-    shared_ptr_fast<npc> tmp = make_shared_fast<npc>();
-    tmp->normalize();
-    tmp->randomize();
-
-    if( one_in( 100 ) ) {
-        // Same chances and duration of flu vs. cold as for the player.
-        if( one_in( 6 ) ) {
-            tmp->add_effect( effect_fake_flu, rng( 3_days, 10_days ) );
-        } else {
-            tmp->add_effect( effect_fake_common_cold, rng( 1_days, 14_days ) );
-        }
-    }
-
-    std::string new_fac_id = "solo_";
-    new_fac_id += tmp->name;
-    new_fac_id += std::to_string( tmp->getID().get_value() );
-    // create a new "lone wolf" faction for this one NPC
-    faction *new_solo_fac = faction_manager_ptr->add_new_faction( tmp->name, faction_id( new_fac_id ),
-                            faction_no_faction );
-    tmp->set_fac( new_solo_fac ? new_solo_fac->id : faction_no_faction );
-    // adds the npc to the correct overmap.
-    tmp->spawn_at_omt( spawn_point );
-    overmap_buffer.insert_npc( tmp );
-    tmp->form_opinion( u );
-    tmp->mission = NPC_MISSION_NULL;
-    if( ignore_spawn_timers_and_rates || !overmap_buffer.register_immersion_scavenger( *tmp ) ) {
-        tmp->long_term_goal_action();
-    }
-    tmp->add_new_mission( mission::reserve_random( ORIGIN_ANY_NPC, tmp->pos_abs_omt(),
-                          tmp->getID() ) );
+    spawn_survivor( spawn_point, false );
     // This will make the new NPC active- if its nearby to the player
     load_npcs();
 }

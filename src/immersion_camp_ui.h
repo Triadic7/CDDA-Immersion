@@ -7,6 +7,7 @@
 #include <map>
 #include <tuple>
 #include <string>
+#include <set>
 #include <vector>
 
 #include "basecamp.h"
@@ -26,6 +27,7 @@
 #include "recipe_dictionary.h"
 #include "input_context.h"
 #include "map.h"
+#include "item.h"
 #include "line.h"
 #include "mapdata.h"
 #include "memory_fast.h"
@@ -136,6 +138,127 @@ class camp_window : public immersion_studio::window
         }
         ImGui::Separator();
         command( _( "Native camp missions" ), action::vanilla );
+    }
+
+    immersion_life::reserves observed_storage;
+    std::array<int, immersion_community::facility_count> observed_facilities{};
+    bool has_logistics_scan = false;
+    bool partial_logistics_scan = false;
+    // Bounded, explicit read of existing loaded camp zones. Never load the
+    // remote camp's maps, count overlapping zones twice or fabricate supplies.
+    void refresh_logistics() {
+        observed_storage = {};
+        observed_facilities.fill( 0 );
+        partial_logistics_scan = false;
+        has_logistics_scan = true;
+        map &here = get_map();
+        std::set<tripoint_abs_ms> seen_storage;
+        std::set<tripoint_abs_ms> seen_facilities;
+        int checked = 0;
+        for( const auto &ref : zone_manager::get_manager().get_zones( camp.get_owner() ) ) {
+            const auto &zone = ref.get();
+            const std::string type = zone.get_type().str();
+            if( !zone.get_enabled() || ( type != "CAMP_STORAGE" && type.rfind( "LOOT_", 0 ) != 0 ) ) {
+                continue;
+            }
+            const auto lo = zone.get_start_point();
+            const auto hi = zone.get_end_point();
+            for( int z = lo.z(); z <= hi.z() && checked < 4096; ++z ) {
+                for( int y = lo.y(); y <= hi.y() && checked < 4096; ++y ) {
+                    for( int x = lo.x(); x <= hi.x() && checked < 4096; ++x ) {
+                        ++checked;
+                        const tripoint_abs_ms abs( x, y, z );
+                        if( !here.inbounds( abs ) || !planning_area( camp, abs ) ) {
+                            partial_logistics_scan = true;
+                            continue;
+                        }
+                        if( !seen_storage.insert( abs ).second ) { continue; }
+                        const auto p = here.get_bub( abs );
+                        if( here.has_flag( ter_furn_flag::TFLAG_SEALED, p ) ) {
+                            partial_logistics_scan = true;
+                            continue;
+                        }
+                        for( const item &it : here.i_at( p ) ) {
+                            if( it.mission_id >= 0 || it.active || !it.get_old_owner().is_null() ||
+                                ( !it.get_owner().is_null() && it.get_owner() != camp.get_owner() ) ) {
+                                continue;
+                            }
+                            using immersion_life::need;
+                            const int n = immersion_life::item_portions( it );
+                            observed_storage.food += immersion_life::matches( need::food, it ) ? n : 0;
+                            if( immersion_life::transferable_drink( it, it.get_owner() ) ) {
+                                observed_storage.water += immersion_life::item_portions( *it.all_items_top().front() );
+                            } else if( immersion_life::drink_candidate( it ) ) {
+                                observed_storage.water += n;
+                            }
+                            observed_storage.medicine += immersion_life::matches( need::medicine, it ) ? n : 0;
+                            observed_storage.tools += immersion_life::matches( need::tools, it ) ? 1 : 0;
+                            observed_storage.materials += immersion_life::matches( need::materials, it ) ? n : 0;
+                        }
+                    }
+                }
+            }
+        }
+        partial_logistics_scan = partial_logistics_scan || checked >= 4096;
+        int inspected = 0;
+        for( const npc_ptr &n : residents ) {
+            if( !n || !n->is_active() ) { partial_logistics_scan = true; continue; }
+            for( const tripoint_bub_ms &p : here.points_in_radius( n->pos_bub(), 4 ) ) {
+                if( ++inspected > 2048 ) { partial_logistics_scan = true; break; }
+                if( !here.inbounds( p ) || !here.has_furn( p ) ||
+                    !planning_area( camp, here.get_abs( p ) ) ||
+                    !seen_facilities.insert( here.get_abs( p ) ).second ) { continue; }
+                auto facility = immersion_community::classify( here.furn( p ).id().str(),
+                    static_cast<bool>( here.furn( p ).obj().workbench ),
+                    here.has_flag_furn( ter_furn_flag::TFLAG_CAN_SIT, p ) );
+                if( facility == immersion_community::facility::none &&
+                    here.has_flag_furn( ter_furn_flag::TFLAG_CONTAINER, p ) ) {
+                    facility = immersion_community::facility::storage;
+                }
+                if( facility != immersion_community::facility::none ) {
+                    ++observed_facilities[static_cast<std::size_t>( facility )];
+                }
+            }
+            if( inspected > 2048 ) { break; }
+        }
+    }
+
+    void logistics_panel() {
+        if( !has_logistics_scan || ImGui::Button( _( "Refresh local observations" ) ) ) {
+            refresh_logistics();
+        }
+        if( partial_logistics_scan ) {
+            ImGui::TextWrapped( "%s", _( "Partial observation: some zones or facilities are unloaded, sealed, or beyond the scan budget." ) );
+        }
+        ImGui::TextUnformatted( _( "Supplies in loaded camp zones" ) );
+        for( const auto &d : immersion_community::demands( observed_storage,
+                static_cast<int>( residents.size() ) ) ) {
+            ImGui::Text( "%s: %d", immersion_humanity::shortage_name( d.resource ), d.available );
+        }
+        const faction *owner = g->faction_manager_ptr->get( camp.get_owner() );
+        if( owner ) {
+            ImGui::Text( _( "Separate faction food reserve: %d kcal" ), owner->food_supply().kcal() );
+        }
+        ImGui::Text( _( "Native camp water: %s" ), camp.has_water() ? _( "Available" ) : _( "Unavailable" ) );
+        ImGui::Separator();
+        using immersion_community::facility;
+        const std::pair<facility, const char *> rows[] = {
+            { facility::kitchen, _( "Kitchen fixtures" ) }, { facility::workshop, _( "Workbenches" ) },
+            { facility::library, _( "Bookcases" ) }, { facility::water, _( "Water fixtures" ) },
+            { facility::medical, _( "Medical furniture" ) }, { facility::rest, _( "Seating" ) },
+            { facility::sleeping, _( "Beds" ) }, { facility::storage, _( "Storage furniture" ) }
+        };
+        for( const auto &row : rows ) {
+            ImGui::Text( "%s: %d", row.second, observed_facilities[static_cast<std::size_t>( row.first )] );
+        }
+        ImGui::Separator();
+        // These open the real existing zone, priority and production controls;
+        // no UI shortcut performs a physical action or bypasses camp ownership.
+        if( ImGui::Button( _( "Manage zones" ) ) ) { state.tab = 3; }
+        ImGui::SameLine();
+        if( ImGui::Button( _( "Assign and prioritize work" ) ) ) { state.tab = 4; }
+        ImGui::SameLine();
+        if( ImGui::Button( _( "Production orders" ) ) ) { state.tab = 6; }
     }
 
     static const char *job_help( const activity_id &id ) {
@@ -821,6 +944,8 @@ class camp_window : public immersion_studio::window
                 ImGui::PopStyleColor();
             }
         }
+        if( ImGui::Button( _( "Logistics" ) ) ) { state.tab = 7; }
+        ImGui::SameLine();
         command( _( "Vanilla board (F8)" ), action::vanilla );
         ImGui::SameLine();
         command( _( "Close" ), action::close );
@@ -837,6 +962,7 @@ class camp_window : public immersion_studio::window
             case 6:
                 resident_list( false, false, true );
                 break;
+            case 7: logistics_panel(); break;
         }
         ImGui::PopFont();
     }

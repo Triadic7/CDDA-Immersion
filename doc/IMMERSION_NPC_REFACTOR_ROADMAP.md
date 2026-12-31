@@ -14,12 +14,12 @@ This is a working document, not a declaration of feature completion.
 
 ## Phase 1: NPC decision engine and reliability
 
-1. Record native baseline (blocked: full native checkout/build unavailable).
+1. Record native baseline (validation branch build 52859405294; game compilation passed; regression compilation failed on Catch2 assertion; narrow fix committed on validation branch).
 2. Typed persistent planner state (partial: goal/tier/outcome keys and native character variables).
 3. Tiered utility ranking with deterministic ties (implemented in draft).
 4. Native activity adapters (partial: existing adapters retained; success hooks for reading/cooking/repair).
 5. Commitment, interruption and retry lifecycle (partial: bounded retries and explicit outcome; preemption policy tested only).
-6. Reservation ownership and expiry (pending).
+6. Reservation ownership and expiry (draft persistent NPC-held local facility leases; broader work reservations pending).
 7. Event-driven bounded scheduling (pending).
 8. Active/regional handoff and reconciliation (pending).
 9. Inspector and native regressions (partial: debug readout, new native tests unrun).
@@ -81,9 +81,56 @@ Acceptance: physical requirements respected, recipes/resources consumed correctl
 10. UI regression and end-to-end scenario verification.
 Acceptance: consistent with Immersion inventory/crafting, functional controls with native permissions, no omniscient remote knowledge, correct state after save/load.
 
+## Overlapping local development checkpoint
+
+The phase-1 draft is committed only to `validation/npc-roadmap` as
+`bfbacad8a85a6938c9f3524cc927ec2840790adf`. Remaining work below is local and
+not included in that build. The validation-only workflow intentionally leaves
+development untouched and skips release packaging.
+
+| Area | Draft now implemented | Still needs completion |
+|---|---|---|
+| NPC decision engine | Urgent need and recovery wakeups, actual activity outcome hooks, persistent local claims and expiry, existing combat/mission priority retained | Native continuous turn simulation, full handoff and preemption verification, timing and parity |
+| Regional population | Separate density, initial shelter grouping with actual home assignment, wanderer limit, saved one-time city records; loaded-only candidate sites and OMT population accounting | Native population tests, large-world migration stress, world preset usability and authored site exclusions |
+| Logistics | Finite shortage slots, role/personality/availability matching, exclusive persisted expedition claims, shared storage observations and multiple-pile native transfer selection, coalesced census refresh | Native contention/conservation tests, broader work types, forecast and persistent stable zone identities |
+| Facilities | Local seat/workstation/bed claims, kitchen/workbench approach, native recipe/tools checks; observed actual kitchen, storage, library, water, medical, seating, bed and door state | Complete native shared kitchen/water/medical/library use, destruction and evacuation tests |
+| Community UI | Trusted profile Community tab with reserves, roster filter, jobs, known security and facility state; camp Logistics tab with bounded zone scans and links to existing zone, work and production controls | Standalone management window, full priority integration, accessibility/keyboard/right-click and UI playtesting |
+
+New options default to normal initial city density (2), two initial residents
+per eligible shelter and a roaming survivor limit of 18. Existing worlds
+without seed records can initialize cities on first eligible visit; changing
+density does not replace previously seeded residents. The original random NPC
+arrival rate remains independent. The five-actor native sampled dispatcher test
+is not equivalent to simulating continuous physiology for six in-game hours.
+
 ## Current test evidence
 
-- Standalone C++17 seeded policy replay (not engine): 100 synthetic residents x 30 days; 1,440,000 decisions, 1,423,845 selections, 356,296 blocked attempts, 16,155 decisions with no available task, 23,793 urgent contexts. Passed assertions; measured wall time approximately 1.67 s for this replay only.
-- Native engine test compilation and execution: not run; workspace contains partial source snapshots, no complete build dependencies, direct Git checkout unavailable.
-- Previous Windows radio build run 52853058963 failed in iuse.cpp: radio_on had an unnamed Character* parameter referenced by diagnostics. Local draft names parameter and guards null diagnostic access. Not yet compiled on Windows.
-- No remote commit/build initiated.
+- Standalone C++17 decision replay (not engine): 100 synthetic residents x 30 days; 1,440,000 decisions, 1,423,845 selections, 356,296 blocked attempts, 16,155 decisions with no available task, 23,793 urgent contexts. Passed assertions.
+- Standalone population/logistics replay (not engine): 5,000 synthetic city cases, 30,410 initial resident allocations, 247,498 resident decisions, 131,138 assigned jobs. Determinism, quotas, unique resident IDs, role tie-breaking, unavailable worker exclusion, facility classification and lease expiry checked. Passed assertions.
+- Native validation run 52859405294 has passed JSON/structure, soundpack coverage and game/companion tools compilation; test executable compilation failed on an unparenthesized Catch2 disjunction in the earlier radio regression. Fixed without weakening the assertion in validation commit `dfcbb67073e48e3869413ca948f0bf0382e9e967`. Regression execution still pending.
+- Previous Windows radio run 52853058963 failed in iuse.cpp due to an unnamed Character* parameter. Patch compiled successfully in the validation game build.
+- Later draft native source/tests have not been compiled. No development commit or release build initiated.
+
+The follow-up validation run 52864569540 has compiled the game and is compiling native regression tests. The new expedition save test checks rejection of duplicate destinations, duplicate owners and unknown actors; it has not yet run natively. The later local patch has not been published to development or to the validation branch.
+
+## Continuing implementation (post-radio build repairs)
+
+- City presets (Barren, Sparse, Normal, Crowded, Dense, Custom) select effective
+  independent defaults. Partial city allocations now persist target, credited
+  residents, used shelters and next retry, so a departing survivor cannot
+  create a second initial allocation. Complete records remain backward compatible.
+- The work board alternates depleted water and food assignments, uses measured
+  native skills in addition to professions and motivation, and derives a
+  conservative six-hour reserve projection from two comparable observations.
+  This is an advisory net-stock trend, not predicted physiological consumption.
+- Local water sourcing uses the native map liquid source API and actual
+  owned empty containers. Only clean, infinite native sources qualify; finite
+  liquid items still use native transfers. No water is created by a sink label.
+- The trusted community profile now has a focused management dashboard,
+  session-persistent search/availability/assignment filters and reserve forecasts.
+  Camp work and production controls retain their native permissions.
+- Added native save-migration, competing-need and forecasting assertions,
+  six-hour local body-update/turn-dispatch scenario, and randomized skill
+  policy cases. Native tests still require compilation and execution.
+- Radio test fixture repaired in development c0fe049 and validation 28912ec;
+  both independent builds were running when this work was carried out.

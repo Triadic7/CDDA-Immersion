@@ -2,7 +2,9 @@
 #ifndef CATA_SRC_IMMERSION_NPC_UI_H
 #define CATA_SRC_IMMERSION_NPC_UI_H
 
+#include <array>
 #include "game.h"
+#include "output.h"
 #include "debug.h"
 #include "skill.h"
 #include "immersion_humanity.h"
@@ -13,6 +15,7 @@
 #include "item_location.h"
 #include "mutation.h"
 #include "npc.h"
+#include "overmapbuffer.h"
 #include "uilist.h"
 #include "ui_manager.h"
 
@@ -132,6 +135,116 @@ class profile_window : public immersion_studio::window
     cataimgui::bounds get_bounds() override {
         return studio_bounds( 80, 76 );
     }
+    // Session preferences are deliberately separate from world simulation.
+    inline static bool community_assigned_only = false;
+    inline static bool community_available_only = false;
+    inline static std::array<char, 128> community_search{};
+    bool community_dashboard = false;
+    void community_panel() {
+        if( !trusted && !debug_mode ) {
+            ImGui::TextUnformatted( _( "Get to know this survivor first." ) );
+            return;
+        }
+        if( who.maybe_get_value( immersion_life::community_key ) ) {
+            if( const auto *view = overmap_buffer.immersion_community_view( who ) ) {
+                ImGui::Text( _( "Observed residents: %d" ), view->residents );
+                ImGui::TextWrapped( "%s", _( "Last observed carried supplies and shelter storage. Not a live remote inventory." ) );
+                ImGui::Text( _( "Observation age: %d minutes" ),
+                    to_minutes<int>( calendar::turn - view->observed ) );
+                ImGui::TextUnformatted( view->dangerous ? _( "Danger observed" ) :
+                    _( "No immediate danger observed at last census" ) );
+                for( const auto &d : immersion_community::demands( view->supplies, view->residents ) ) {
+                    const std::string label = string_format( "%s  %d / %d",
+                            shortage_name( d.resource ), d.available, d.target );
+                    const float fill = d.target > 0 ? std::min( 1.0f,
+                                       static_cast<float>( d.available ) / d.target ) : 1.0f;
+                    ImGui::ProgressBar( fill, ImVec2( -1.0f, 0.0f ), label.c_str() );
+                    ImGui::TextDisabled( _( "In shared storage: %d" ),
+                        immersion_community::observed_stock( view->shared_storage, d.resource ) );
+                }
+                if( view->food_forecast.known || view->water_forecast.known ) {
+                    ImGui::TextWrapped( "%s", _( "Six-hour reserve projection from observed net losses; future deliveries are not assumed." ) );
+                    if( view->food_forecast.known ) {
+                        ImGui::Text( _( "Food: %d" ), view->food_forecast.projected_six_hours );
+                    }
+                    if( view->water_forecast.known ) {
+                        ImGui::Text( _( "Water: %d" ), view->water_forecast.projected_six_hours );
+                    }
+                }
+                ImGui::Separator();
+                if( ImGui::CollapsingHeader( _( "Observed facilities" ) ) ) {
+                    using immersion_community::facility;
+                    const std::pair<facility, const char *> rows[] = {
+                        { facility::kitchen, _( "Kitchen fixtures" ) },
+                        { facility::workshop, _( "Workbenches" ) },
+                        { facility::library, _( "Bookcases" ) },
+                        { facility::water, _( "Water fixtures" ) },
+                        { facility::medical, _( "Medical furniture" ) },
+                        { facility::rest, _( "Seating" ) },
+                        { facility::sleeping, _( "Beds" ) },
+                        { facility::storage, _( "Storage furniture" ) }
+                    };
+                    for( const auto &row : rows ) {
+                        ImGui::Text( "%s: %d", row.second,
+                            view->facilities[static_cast<std::size_t>( row.first )] );
+                    }
+                    ImGui::Text( _( "Observed security rating: %d" ), view->observed_defenses );
+                    ImGui::TextWrapped( "%s", _( "Fixtures alone do not establish running water, working appliances, or available tools." ) );
+                }
+                for( const auto &job : view->jobs ) {
+                    if( job.id == who.getID().get_value() ) {
+                        ImGui::TextWrapped( _( "Assigned supply objective: %s" ), shortage_name( job.job ) );
+                    }
+                }
+                if( ImGui::CollapsingHeader( _( "Known community members" ), ImGuiTreeNodeFlags_DefaultOpen ) ) {
+                    ImGui::InputTextWithHint( "##community_search", _( "Find a known resident..." ),
+                        community_search.data(), community_search.size() );
+                    ImGui::Checkbox( _( "Assigned supply work only" ), &community_assigned_only );
+                    ImGui::SameLine();
+                    ImGui::Checkbox( _( "Available only" ), &community_available_only );
+                    if( ImGui::Button( _( "Clear filters" ) ) ) {
+                        community_search.fill( 0 );
+                        community_assigned_only = false;
+                        community_available_only = false;
+                    }
+                    // Show only known active survivors. The census does not
+                    // grant player knowledge of unseen people or remote work.
+                    int known = 0;
+                    for( const npc &member : g->all_npcs() ) {
+                        if( !member.is_active() || member.is_dead_state() ||
+                            ( !member.get_known_to_u() && !debug_mode && &member != &who ) ||
+                            !lcmatch( member.get_name(), community_search.data() ) ) {
+                            continue;
+                        }
+                        for( const auto &job : view->jobs ) {
+                            if( job.id == member.getID().get_value() &&
+                                ( !community_assigned_only || job.job != immersion_life::need::none ) &&
+                                ( !community_available_only || job.available ) ) {
+                                ++known;
+                                ImGui::TextWrapped( "%s — %s", member.get_name().c_str(),
+                                    profession_name( job.role ) );
+                                ImGui::TextWrapped( "  %s | %s",
+                                    shortage_name( job.job ),
+                                    objective_name( immersion_autonomy::current( member ) ) );
+                                if( !job.available ) {
+                                    ImGui::TextDisabled( "%s", _( "Unavailable at last assessment" ) );
+                                }
+                                break;
+                            }
+                        }
+                    }
+                    if( known == 0 ) {
+                        ImGui::TextUnformatted( _( "No other known local members." ) );
+                    }
+                }
+            } else {
+                ImGui::TextWrapped( "%s", _( "No recent verified community census. Supplies unknown." ) );
+            }
+         } else {
+            ImGui::TextWrapped( "%s", _( "This survivor has no known shared shelter affiliation." ) );
+        }
+    }
+
     void overview() {
         if( !trusted && !debug_mode ) {
             ImGui::TextWrapped( "%s", _( "Get to know this survivor to learn more." ) );
@@ -300,7 +413,8 @@ class profile_window : public immersion_studio::window
         cataimgui::PushMonoFont();
         studio_font();
         const immersion_ui::accent_scope theme;
-        ImGui::TextUnformatted( who.disp_name().c_str() );
+        ImGui::TextUnformatted( community_dashboard ? _( "Community management" ) :
+                               who.disp_name().c_str() );
         ImGui::SameLine();
         if( ImGui::Button( _( "Classic (F8)" ) ) ) {
             result = classic_menu;
@@ -311,6 +425,14 @@ class profile_window : public immersion_studio::window
             done = true;
         }
         ImGui::Separator();
+        if( community_dashboard ) {
+            if( ImGui::Button( _( "Back to survivor profile" ) ) ) { community_dashboard = false; }
+            ImGui::BeginChild( "community_dashboard_body" );
+            community_panel();
+            ImGui::EndChild();
+            ImGui::PopFont();
+            return;
+        }
         const char *tabs[] = { _( "Overview" ), _( "Skills" ), _( "Social" ), _( "Health" ),
                               _( "Gear" ), _( "Actions" ) };
         for( int col = 0; col < 6; ++col ) {
@@ -320,7 +442,15 @@ class profile_window : public immersion_studio::window
             if( ImGui::Button( tabs[i] ) ) { tab = i; }
             ImGui::EndDisabled();
         }
-        if( !trusted && tab > 0 && tab < 5 ) { tab = 5; }
+        ImGui::SameLine();
+        ImGui::BeginDisabled( !trusted && !debug_mode );
+        if( ImGui::Button( _( "Community" ) ) ) { tab = 6; }
+        if( tab == 6 ) {
+            ImGui::SameLine();
+            if( ImGui::Button( _( "Open dashboard" ) ) ) { community_dashboard = true; }
+        }
+        ImGui::EndDisabled();
+        if( !trusted && ( ( tab > 0 && tab < 5 ) || tab == 6 ) && !debug_mode ) { tab = 5; }
         ImGui::Separator();
         ImGui::BeginChild( "npc_profile_body" );
         switch( tab ) {
@@ -329,6 +459,7 @@ class profile_window : public immersion_studio::window
             case 2: social(); break;
             case 3: health(); break;
             case 4: gear(); break;
+            case 6: community_panel(); break;
             case 5:
                 for( const uilist_entry &entry : commands ) {
                     ImGui::PushID( entry.retval );
@@ -373,7 +504,7 @@ inline int show_profile( const npc &who, const std::vector<uilist_entry> &action
         ui_manager::redraw();
         if( done ) { break; }
         const std::string key = ctxt.handle_input();
-        if( ctxt.get_raw_input().type != input_event_t::mouse ) {
+        if( !ImGui::GetIO().WantTextInput && ctxt.get_raw_input().type != input_event_t::mouse ) {
             if( key == "QUIT" ) { done = true; }
             if( key == "IMM_VANILLA_MENU" ) { result = classic_menu; done = true; }
             // Native hotkeys remain usable on all tabs.

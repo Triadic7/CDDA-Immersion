@@ -52,6 +52,11 @@ inline void finish( npc &who, immersion_npc_brain::outcome result )
     who.remove_value( deadline_key );
     who.remove_value( activity_key );
     who.remove_value( "imm_auto_facility" );
+    who.remove_value( "imm_facility_claim" );
+    who.remove_value( "imm_facility_resource" );
+    who.remove_value( "imm_facility_expiry" );
+    who.remove_value( "imm_facility_pending" );
+    who.remove_value( "imm_facility_pending_until" );
     who.set_value( next_key, now() + ( result == outcome::completed ?
                                      successful_pause : retry_seconds ) );
 }
@@ -75,6 +80,9 @@ inline bool marked_activity( const npc &who )
 inline void mark_activity( npc &who )
 {
     who.set_value( activity_key, who.activity.id().str() );
+    if( who.maybe_get_value( "imm_facility_claim" ) ) {
+        who.set_value( "imm_facility_expiry", now() + 600 );
+    }
 }
 // Native action adapters call this only after an observable successful result.
 inline void confirm( npc &who, goal expected )
