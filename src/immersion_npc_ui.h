@@ -257,12 +257,12 @@ class profile_window : public immersion_studio::window
                         ImGui::Text( "%s: %d", storage_name( static_cast<storage_kind>( i ) ), counts[i] );
                     }
                 }
-                ImGui::TextWrapped( "%s", _( "Last observed carried supplies and shelter storage. Not a live remote inventory." ) );
+                ImGui::TextWrapped( "%s", _( "Last observed shared supplies plus each member's personal reserve allowance. Private surplus is not communal stock." ) );
                 ImGui::Text( _( "Observation age: %d minutes" ),
                     to_minutes<int>( calendar::turn - view->observed ) );
                 ImGui::TextUnformatted( view->dangerous ? _( "Danger observed" ) :
                     _( "No immediate danger observed at last census" ) );
-                for( const auto &d : immersion_community::demands( view->supplies, view->residents ) ) {
+                for( const auto &d : immersion_community::demands( view->work_supplies, view->residents ) ) {
                     const std::string label = string_format( "%s  %d / %d",
                             shortage_name( d.resource ), d.available, d.target );
                     const float fill = d.target > 0 ? std::min( 1.0f,

@@ -166,6 +166,39 @@ TEST_CASE( "immersion_competing_shortages_and_forecast", "[immersion][npc][commu
     CHECK_FALSE( c::forecast( 16, 20, 361 ).known );
 }
 
+TEST_CASE( "immersion_community_live_work_and_private_reserves", "[immersion][npc][community]" )
+{
+    namespace c = immersion_community;
+    using immersion_life::need;
+    using immersion_life::profession;
+    using immersion_autonomy::goal;
+    std::vector<c::member> people = {{ 1, profession::general }, { 2, profession::general }};
+    immersion_life::reserves shortage{ 4, 2, 1, 2, 0 };
+    people[1].available = false;
+    people[1].previous_job = need::water;
+    people[1].committed_job = need::water;
+    auto board = c::assign( shortage, people );
+    CHECK( board[0].job == need::none );
+    CHECK( board[1].job == need::water );
+    people[1].committed_job = need::none;
+    CHECK( c::assign( shortage, people )[0].job == need::water );
+    people[1].committed_job = need::water;
+    people[1].priority[static_cast<std::size_t>( need::water )] = 0;
+    CHECK( c::assign( shortage, people )[0].job == need::water );
+    shortage.water = 4;
+    CHECK( c::assign( shortage, people )[1].job == need::none );
+    CHECK( c::matches_commitment( need::water, goal::water, need::none ) );
+    CHECK_FALSE( c::matches_commitment( need::water, goal::study, need::water ) );
+    CHECK_FALSE( c::matches_commitment( need::water, goal::explore, need::food ) );
+    auto credit = c::private_credit( { 100, 100, 100, 100, 100 } );
+    CHECK( credit.water == 2 );
+    CHECK( credit.food == 2 );
+    CHECK( c::demands( credit, 5 )[0].deficit() == 8 );
+    c::add_reserves( credit, { 0, 0, 0, 0, 8 } );
+    CHECK( c::demands( credit, 5 )[0].deficit() == 0 );
+    CHECK( c::demands( credit, 5 )[1].deficit() == 8 );
+}
+
 TEST_CASE( "immersion_shared_storage_save_and_priority", "[immersion][npc][community]" )
 {
     namespace c = immersion_community;

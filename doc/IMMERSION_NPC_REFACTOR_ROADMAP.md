@@ -544,3 +544,28 @@ checks remain in place. No item is deactivated or fabricated to satisfy a
 test. Added native checks for passive water processing, timed-item rejection,
 and real carried reserve accounting, retaining the original transfer and
 conservation assertions. Full Windows validation remains required.
+
+### Critical infrastructure: community census and work continuity
+
+- The allocation policy now reserves finite shortage slots for valid in-flight
+  matching work from the prior observed board. An unavailable resident with
+  unrelated work (or a disabled priority) cannot claim a slot. Resolved
+  shortages release their assignments without forcibly cancelling native work.
+- Only actual community members receive community work slots. An absent,
+  incomplete, evacuated or stale board does not issue blanket community work.
+  Partial census invalidation wakes affected local planning without starting
+  additional offscreen simulation.
+- Shared inventory is counted once per observed tile; private carried and
+  individually tagged stock contribute only their owner's bounded personal
+  allowance to demand and shortage reporting. Physical member totals remain
+  separate from planning credits. Readiness, radio shortage observations,
+  forecasts and the community UI now use the appropriate credited reserves.
+  Forecasts compare identical resident identities, not merely equal headcounts.
+- Standalone replay: 10,000 repeated busy-worker census cycles, private reserve
+  credit assertions, 100 dense 512-person groups and existing population,
+  security, transfer, construction and brain policy suites passed. Added
+  matching Catch2 regression assertions for Windows validation.
+- Still required: native multi-NPC activity/stockpile census integration,
+  competing shared storage dietary access, reality-bubble/save-load
+  verification, generated-city performance and the in-game interface.
+  This is an infrastructure checkpoint, not completion of the overhaul.

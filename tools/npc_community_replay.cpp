@@ -207,6 +207,32 @@ int main()
     assert( c::assign( only_water, stable )[1].job == need::water );
     stable[1].priority[static_cast<std::size_t>( need::water )] = 0;
     assert( c::assign( only_water, stable )[0].job == need::water );
+    // Repeat census while a worker is busy, then interrupt/disable the work.
+    stable[1].priority[static_cast<std::size_t>( need::water )] = 1;
+    stable[1].available = false;
+    stable[1].committed_job = need::water;
+    for( int census = 0; census < 10000; ++census ) {
+        const auto board = c::assign( only_water, stable );
+        assert( board[1].job == need::water && board[0].job == need::none );
+        std::reverse( stable.begin(), stable.end() );
+    }
+    stable[1].committed_job = need::none;
+    assert( c::assign( only_water, stable )[0].job == need::water );
+    stable[1].committed_job = need::water;
+    stable[1].priority[static_cast<std::size_t>( need::water )] = 0;
+    assert( c::assign( only_water, stable )[0].job == need::water );
+    assert( c::matches_commitment( need::water, immersion_autonomy::goal::water, need::none ) );
+    assert( !c::matches_commitment( need::water, immersion_autonomy::goal::explore, need::food ) );
+    assert( !c::matches_commitment( need::water, immersion_autonomy::goal::study, need::water ) );
+    immersion_life::reserves private_hoard{ 1000, 1000, 1000, 1000, 1000 };
+    auto credits = c::private_credit( private_hoard );
+    assert( credits.food == 2 && credits.water == 2 && credits.tools == 1 );
+    assert( c::demands( credits, 5 )[0].deficit() == 8 );
+    c::add_reserves( credits, immersion_life::reserves{ 6, 0, 0, 0, 8 } );
+    assert( c::demands( credits, 5 )[0].deficit() == 0 && credits.food == 8 );
+    c::add_reserves( credits, private_hoard );
+    assert( credits.food == 1008 );
+    std::cout << "Work continuity replay: 10000 repeated census cycles; private reserve credits checked.\n";
     assert( !c::assignment_changed( need::water, need::water ) );
     assert( c::assignment_changed( need::water, need::none ) );
     assert( c::valid_storage_kind( static_cast<int>( c::storage_kind::books ) ) );

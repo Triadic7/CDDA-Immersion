@@ -3040,7 +3040,8 @@ const overmapbuffer::community_view *overmapbuffer::immersion_community_view(
         return nullptr;
     }
     const auto site = immersion_settlements.find( project_to<coords::omt>( membership->tripoint() ) );
-    if( site == immersion_settlements.end() || site->second.evacuate_until > calendar::turn ||
+    if( site == immersion_settlements.end() || site->second.kind != 1 ||
+        site->second.evacuate_until > calendar::turn ||
         !site->second.community || site->second.community->observed > calendar::turn ||
         calendar::turn - site->second.community->observed > 6_hours ) {
         return nullptr;
@@ -3072,7 +3073,8 @@ immersion_life::need overmapbuffer::immersion_community_need( const npc &who ) c
         // A fresh work board has deliberately left this member without a job.
         return immersion_life::need::none;
     }
-    return site->second.communal_need;
+    // No blanket work order from a stale or incomplete regional snapshot.
+    return immersion_life::need::none;
 }
 
 bool overmapbuffer::immersion_valid_escape( const tripoint_abs_omt &pos ) const
@@ -4439,8 +4441,10 @@ void overmapbuffer::immersion_census( overmap &om, time_point now )
         int footprint = 1;
         int defenses = 0;
         int supplies = 0; // readiness proxy only
-        immersion_life::reserves resources;
         immersion_life::reserves shared_storage;
+        immersion_life::reserves member_private;
+        immersion_life::reserves member_credit;
+        immersion_life::reserves resident_credit;
         std::array<int, immersion_community::facility_count> facilities{};
         bool dangerous = false;
         int observed_residents = 0;
@@ -4506,9 +4510,11 @@ void overmapbuffer::immersion_census( overmap &om, time_point now )
         const diag_value *community = who.maybe_get_value( immersion_life::community_key );
         const bool member = community && community->is_tripoint() &&
                             project_to<coords::omt>( community->tripoint() ) == home;
-        const bool available = member && who.is_active() && !who.is_enemy() && !who.in_sleep_state() &&
-                               who.immersion_safe() && !who.activity && !who.has_companion_mission() &&
-                               who.get_hunger() < 100 && who.get_thirst() < 80;
+        const bool eligible = member && who.is_active() && !who.is_enemy() && !who.in_sleep_state() &&
+                              who.immersion_safe() && !who.has_companion_mission() &&
+                              who.get_hunger() < 100 && who.get_thirst() < 80;
+        const auto intent = immersion_autonomy::intended_goal( who );
+        const bool available = eligible && !who.activity && intent == immersion_autonomy::goal::none;
         const int motivation = immersion_humanity::has_habit( who.getID().get_value(),
                                immersion_humanity::habit::hardworking ) ? 1 : 0;
         immersion_community::member candidate{ who.getID().get_value(), immersion_life::role( who ),
@@ -4529,13 +4535,25 @@ void overmapbuffer::immersion_census( overmap &om, time_point now )
                 immersion_life::work_priority( who, resource );
         }
         if( member && who.is_active() ) {
-            const int previous = immersion_autonomy::number( who, "imm_brain_community_job" );
-            if( previous >= 0 && previous <= static_cast<int>( need::water ) ) {
-                candidate.previous_job = static_cast<need>( previous );
+            if( const auto *board = immersion_community_view( who ) ) {
+                const auto previous = std::find_if( board->jobs.begin(), board->jobs.end(),
+                    [&]( const immersion_community::member &m ) { return m.id == candidate.id; } );
+                if( previous != board->jobs.end() ) {
+                    candidate.previous_job = previous->job;
+                }
+            }
+            const int selected = immersion_autonomy::number( who, immersion_life::need_key );
+            if( eligible && ( who.activity ||
+                immersion_autonomy::number( who, immersion_autonomy::deadline_key ) >
+                immersion_autonomy::now() ) && selected >= 0 &&
+                selected <= static_cast<int>( need::water ) &&
+                immersion_community::matches_commitment( candidate.previous_job, intent,
+                    static_cast<need>( selected ) ) ) {
+                candidate.committed_job = candidate.previous_job;
             }
             s.active_members.emplace( who.getID().get_value(), &who );
         }
-        s.members.push_back( candidate );
+        if( member ) { s.members.push_back( candidate ); }
         map &here = get_map();
         const diag_value *stock = who.maybe_get_value( immersion_living_world::stockpile_key );
         const std::string owner = std::to_string( who.getID().get_value() );
@@ -4547,7 +4565,10 @@ void overmapbuffer::immersion_census( overmap &om, time_point now )
                 !checked_stock.insert( here.get_abs( tile ) ).second ) {
                 return;
             }
-            const bool shared = member && counted_shared_tiles.insert( here.get_abs( tile ) ).second;
+            const bool shared = member && who.is_active() && who.pos_abs_omt() == home &&
+                                who.sees( here, tile ) &&
+                                immersion_storage_allowed( who, here.get_abs( tile ) ) &&
+                                counted_shared_tiles.insert( here.get_abs( tile ) ).second;
             for( const item &it : here.i_at( tile ) ) {
                 if( it.mission_id >= 0 || !immersion_autonomy::safe_supply_activity( it ) ||
                     !it.get_old_owner().is_null() ||
@@ -4576,15 +4597,11 @@ void overmapbuffer::immersion_census( overmap &om, time_point now )
                 amount.medicine = immersion_life::matches( need::medicine, it ) ? n : 0;
                 amount.tools = immersion_life::matches( need::tools, it ) ? 1 : 0;
                 amount.materials = immersion_life::matches( need::materials, it ) ? n : 0;
-                const auto add = [&]( immersion_life::reserves &r ) {
-                    r.food += amount.food;
-                    r.water += amount.water;
-                    r.medicine += amount.medicine;
-                    r.tools += amount.tools;
-                    r.materials += amount.materials;
-                };
-                add( reserves );
-                if( communal ) { add( s.shared_storage ); }
+                if( communal ) {
+                    immersion_community::add_reserves( s.shared_storage, amount );
+                } else {
+                    immersion_community::add_reserves( reserves, amount );
+                }
             }
         };
         if( stock && stock->is_tripoint() && here.inbounds( stock->tripoint() ) ) {
@@ -4603,12 +4620,12 @@ void overmapbuffer::immersion_census( overmap &om, time_point now )
                 }
             }
         }
-        s.resources.food += std::min( 512, reserves.food );
-        s.resources.water += std::min( 512, reserves.water );
-        s.resources.medicine += std::min( 512, reserves.medicine );
-        s.resources.tools += std::min( 512, reserves.tools );
-        s.resources.materials += std::min( 512, reserves.materials );
-        s.supplies += std::min( 512, std::min( reserves.food, reserves.water ) );
+        const auto credit = immersion_community::private_credit( reserves );
+        immersion_community::add_reserves( s.resident_credit, credit );
+        if( member ) {
+            immersion_community::add_reserves( s.member_private, reserves );
+            immersion_community::add_reserves( s.member_credit, credit );
+        }
         if( who.is_active() && who.pos_abs_omt() == home &&
             ( !stock || !stock->is_tripoint() || here.inbounds( stock->tripoint() ) ) ) {
             ++s.observed_residents;
@@ -4749,9 +4766,15 @@ void overmapbuffer::immersion_census( overmap &om, time_point now )
             ++it;
         }
     }
-    for( const auto &entry : observed ) {
+    for( auto &entry : observed ) {
         const tripoint_abs_omt &pos = entry.first;
-        const snapshot &s = entry.second;
+        snapshot &s = entry.second;
+        immersion_community::add_reserves( s.member_private, s.shared_storage );
+        immersion_community::add_reserves( s.member_credit, s.shared_storage );
+        immersion_community::add_reserves( s.resident_credit, s.shared_storage );
+        if( s.kind == 1 ) {
+            s.supplies = std::min( 10000, std::min( s.resident_credit.food, s.resident_credit.water ) );
+        }
         if( immersion_settlements.size() >= immersion_settlement_cap &&
             immersion_settlements.count( pos ) == 0 ) {
             continue;
@@ -4793,20 +4816,25 @@ void overmapbuffer::immersion_census( overmap &om, time_point now )
             r.defenses = s.defenses;
         }
         r.communal_need = s.kind == 1 && s.observed_residents == s.residents ?
-                          immersion_life::community_shortage( s.resources, s.residents ) : immersion_life::need::none;
-        if( s.kind == 1 && s.observed_residents == s.residents && s.residents >= 2 ) {
-            community_view updated{ s.residents, s.resources,
-                          immersion_community::assign( s.resources, s.members ), now,
-                          s.shared_storage, s.facilities, s.defenses, s.dangerous, {}, {} };
-            if( r.community && r.community->residents == s.residents &&
-                r.community->observed <= now ) {
+                          immersion_life::community_shortage( s.resident_credit, s.residents ) : immersion_life::need::none;
+        const int members = static_cast<int>( s.members.size() );
+        if( s.kind == 1 && s.observed_residents == s.residents && members >= 2 &&
+            r.evacuate_until <= now ) {
+            community_view updated{ members, s.member_private,
+                          immersion_community::assign( s.member_credit, s.members ), now,
+                          s.shared_storage, s.facilities, s.defenses, s.dangerous, {}, {}, s.member_credit };
+            if( r.community && r.community->jobs.size() == updated.jobs.size() &&
+                std::equal( r.community->jobs.begin(), r.community->jobs.end(), updated.jobs.begin(),
+                    []( const immersion_community::member &a, const immersion_community::member &b ) {
+                        return a.id == b.id;
+                    } ) && r.community->observed <= now ) {
                 // Compare the same observed group only, never extrapolate
                 // incomplete, stale or differently populated snapshots.
                 const int elapsed = to_minutes<int>( now - r.community->observed );
-                updated.food_forecast = immersion_community::forecast( updated.supplies.food,
-                    r.community->supplies.food, elapsed );
-                updated.water_forecast = immersion_community::forecast( updated.supplies.water,
-                    r.community->supplies.water, elapsed );
+                updated.food_forecast = immersion_community::forecast( updated.work_supplies.food,
+                    r.community->work_supplies.food, elapsed );
+                updated.water_forecast = immersion_community::forecast( updated.work_supplies.water,
+                    r.community->work_supplies.water, elapsed );
             }
             // Publish assignment changes, not a periodic full planner wakeup.
             // Do not cancel native activity or erase a task-specific retry.
@@ -4824,13 +4852,16 @@ void overmapbuffer::immersion_census( overmap &om, time_point now )
                 }
             }
             r.community = std::move( updated );
-        } else if( r.community ) {
+        } else {
             // A partial census may not continue issuing work based on a
             // missing/departed resident or stale inventory.
             for( const auto &resident : s.active_members ) {
                 npc &actor = *resident.second;
-                actor.remove_value( "imm_brain_community_job" );
-                actor.remove_value( "imm_stock_work_changed" );
+                if( actor.maybe_get_value( "imm_brain_community_job" ) ) {
+                    actor.remove_value( "imm_brain_community_job" );
+                    actor.set_value( immersion_autonomy::next_key, immersion_autonomy::now() );
+                    actor.set_value( "imm_stock_work_changed", 1 );
+                }
             }
             r.community.reset();
         }
@@ -4855,10 +4886,10 @@ void overmapbuffer::immersion_census( overmap &om, time_point now )
             // No claim about hidden stockpiles outside the loaded map.
             if( reporter->second->is_active() && get_map().inbounds( pos ) &&
                 s.observed_residents == s.residents ) {
-                if( s.resources.water < r.residents * 2 ) {
+                if( s.resident_credit.water < r.residents * 2 ) {
                     immersion_life::record( *reporter->second, immersion_life::event_kind::settlement_water, pos );
                 }
-                if( s.resources.food < r.residents * 2 ) {
+                if( s.resident_credit.food < r.residents * 2 ) {
                     immersion_life::record( *reporter->second, immersion_life::event_kind::settlement_shortage, pos );
                 }
             }

@@ -195,6 +195,7 @@ class overmapbuffer
             bool dangerous = false;
             immersion_community::reserve_forecast food_forecast;
             immersion_community::reserve_forecast water_forecast;
+            immersion_life::reserves work_supplies; // Shared stock plus bounded personal credits.
         };
         struct remembered_fixture {
             std::string furniture;

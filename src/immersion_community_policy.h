@@ -24,6 +24,8 @@ struct member {
     // 0 disables voluntary work in this category; 1 normal, 2 preferred, 3 high.
     std::array<int, 6> priority{{ 1, 1, 1, 1, 1, 1 }};
     need previous_job = need::none;
+    // The adapter confirms live matching intent; a saved job alone is not a claim.
+    need committed_job = need::none;
 };
 inline bool assignment_changed( need old_job, need new_job )
 {
@@ -34,7 +36,7 @@ struct demand {
     int available = 0;
     int target = 0;
     int deficit() const {
-        return std::max( 0, target - available );
+        return std::max( 0, target - std::max( 0, available ) );
     }
     int slots() const {
         return ( deficit() + 3 ) / 4;
@@ -95,6 +97,18 @@ inline std::vector<member> assign( const reserves &r, std::vector<member> reside
     if( residents.size() < 2 ) { return residents; }
     const int count = static_cast<int>( residents.size() );
     const auto shortages = demands( r, count );
+    std::array<int, 5> remaining{};
+    for( std::size_t i = 0; i < shortages.size(); ++i ) {
+        remaining[i] = shortages[i].slots();
+        for( member &m : residents ) {
+            if( remaining[i] > 0 && m.job == need::none &&
+                m.committed_job == shortages[i].resource &&
+                m.previous_job == m.committed_job && work_priority( m, m.committed_job ) > 0 ) {
+                m.job = m.committed_job;
+                --remaining[i];
+            }
+        }
+    }
     const auto assign_one = [&]( const demand &d ) {
         const auto alternative = [&]( const member &resident ) {
             int best = 0;
@@ -124,10 +138,9 @@ inline std::vector<member> assign( const reserves &r, std::vector<member> reside
     };
     // Alternate water/food demand while either is short. A severe water
     // deficit must not monopolize every worker when food is also exhausted.
-    std::array<int, 2> remaining{{ shortages[0].slots(), shortages[1].slots() }};
     while( remaining[0] > 0 || remaining[1] > 0 ) {
         bool assigned = false;
-        for( std::size_t i = 0; i < remaining.size(); ++i ) {
+        for( std::size_t i = 0; i < 2; ++i ) {
             if( remaining[i] > 0 && assign_one( shortages[i] ) ) {
                 --remaining[i];
                 assigned = true;
@@ -136,11 +149,45 @@ inline std::vector<member> assign( const reserves &r, std::vector<member> reside
         if( !assigned ) { break; }
     }
     for( std::size_t i = 2; i < shortages.size(); ++i ) {
-        for( int j = 0; j < shortages[i].slots(); ++j ) {
+        for( int j = 0; j < remaining[i]; ++j ) {
             if( !assign_one( shortages[i] ) ) { break; }
         }
     }
     return residents;
+}
+// Keep private surplus separate from resources available to other residents.
+// Credits represent at most one member's individual share of the target.
+inline reserves private_credit( const reserves &r )
+{
+    return { std::clamp( r.food, 0, 2 ), std::clamp( r.medicine, 0, 1 ),
+             std::clamp( r.tools, 0, 1 ), std::clamp( r.materials, 0, 1 ),
+             std::clamp( r.water, 0, 2 ) };
+}
+inline void add_reserves( reserves &r, const reserves &a )
+{
+    const auto add = []( int x, int y ) {
+        return std::clamp( x, 0, 1000000 ) + std::min( std::clamp( y, 0, 1000000 ),
+                1000000 - std::clamp( x, 0, 1000000 ) );
+    };
+    r.food = add( r.food, a.food );
+    r.water = add( r.water, a.water );
+    r.medicine = add( r.medicine, a.medicine );
+    r.tools = add( r.tools, a.tools );
+    r.materials = add( r.materials, a.materials );
+}
+// Exploration is only a resource task when the planner selected that resource.
+inline bool matches_commitment( need job, immersion_autonomy::goal task, need selected )
+{
+    using immersion_autonomy::goal;
+    switch( task ) {
+        case goal::meal: return job == need::food;
+        case goal::water: return job == need::water;
+        case goal::repair: return job == need::tools;
+        case goal::care: return job == need::medicine;
+        case goal::rebuild: return job == need::materials;
+        case goal::explore: return job != need::none && job == selected;
+        default: return false;
+    }
 }
 // Prioritize immediate blood loss and infection over routine dressings.
 inline int triage_score( bool bleed, bool infect, bool bite, bool bandage,
