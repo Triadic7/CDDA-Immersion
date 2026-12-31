@@ -27,6 +27,18 @@ struct member {
     // The adapter confirms live matching intent; a saved job alone is not a claim.
     need committed_job = need::none;
 };
+// A work ticket is an observed shortage request, not a physical item claim.
+inline constexpr int work_ticket_seconds = 6 * 60 * 60;
+inline bool valid_work_resource( int resource )
+{
+    return resource > static_cast<int>( need::none ) && resource <= static_cast<int>( need::water );
+}
+inline bool work_ticket_live( int resource, int now, int until, bool same_home,
+                              bool eligible, int priority )
+{
+    return valid_work_resource( resource ) && same_home && eligible && priority > 0 &&
+           until > now && static_cast<long long>( until ) - now <= work_ticket_seconds;
+}
 inline bool assignment_changed( need old_job, need new_job )
 {
     return old_job != new_job;

@@ -5,6 +5,7 @@
 #include <chrono>
 #include "../src/immersion_population_policy.h"
 #include "../src/immersion_community_policy.h"
+#include "../src/immersion_npc_brain_policy.h"
 
 int main()
 {
@@ -233,6 +234,34 @@ int main()
     c::add_reserves( credits, private_hoard );
     assert( credits.food == 1008 );
     std::cout << "Work continuity replay: 10000 repeated census cycles; private reserve credits checked.\n";
+    // Independently exercise eligibility, home identity and time boundaries
+    // for persisted work requests, including a clock rollback and old saves.
+    int ticket_checks = 0;
+    for( int day = 0; day < 30; ++day ) {
+        const int issued = 100 + day * 86400;
+        const int until = issued + c::work_ticket_seconds;
+        for( int offset = -60; offset <= c::work_ticket_seconds + 60; offset += 60 ) {
+            for( int resource = -1; resource <= 6; ++resource ) {
+                for( int flags = 0; flags < 8; ++flags ) {
+                    const bool same = ( flags & 1 ) != 0;
+                    const bool eligible = ( flags & 2 ) != 0;
+                    const int priority = ( flags & 4 ) != 0 ? 1 : 0;
+                    assert( c::work_ticket_live( resource, issued + offset, until, same, eligible, priority ) ==
+                            ( resource >= 1 && resource <= 5 && offset >= 0 &&
+                              offset < c::work_ticket_seconds && same && eligible && priority > 0 ) );
+                    ++ticket_checks;
+                }
+            }
+        }
+    }
+    assert( !c::work_ticket_live( 5, 10, 0, true, true, 3 ) );
+    using immersion_npc_brain::outcome;
+    using immersion_autonomy::goal;
+    assert( immersion_npc_brain::work_outcome_refresh( goal::meal, outcome::completed ) );
+    assert( immersion_npc_brain::work_outcome_refresh( goal::explore, outcome::interrupted ) );
+    assert( !immersion_npc_brain::work_outcome_refresh( goal::explore, outcome::arrived ) );
+    assert( !immersion_npc_brain::work_outcome_refresh( goal::study, outcome::completed ) );
+    std::cout << "Persistent work ticket replay: " << ticket_checks << " authority and expiration cases.\n";
     assert( !c::assignment_changed( need::water, need::water ) );
     assert( c::assignment_changed( need::water, need::none ) );
     assert( c::valid_storage_kind( static_cast<int>( c::storage_kind::books ) ) );

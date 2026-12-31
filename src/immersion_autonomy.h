@@ -87,6 +87,11 @@ inline void finish( npc &who, immersion_npc_brain::outcome result )
                               number( who, confirmed_key, -1 ) == static_cast<int>( finished ) );
     who.remove_value( confirmed_key );
     if( finished != goal::none ) {
+        // Task outcomes change worker availability, not necessarily supplies.
+        // Request a coalesced census rather than claiming that work delivered goods.
+        if( work_outcome_refresh( finished, result ) && number( who, community_job_key ) > 0 ) {
+            who.set_value( community_dirty_key, 1 );
+        }
         who.set_value( last_goal_key, static_cast<int>( finished ) );
         who.set_value( last_outcome_key, static_cast<int>( result ) );
         who.set_value( last_result_time_key, now() );
@@ -126,6 +131,10 @@ inline void record_immediate( npc &who, goal kind )
     if( kind == goal::none || intended_goal( who ) != goal::none || who.activity ) { return; }
     if( number( who, immersion_npc_brain::resume_key, -1 ) == static_cast<int>( kind ) ) {
         clear_resume( who );
+    }
+    if( immersion_npc_brain::work_outcome_refresh( kind, immersion_npc_brain::outcome::completed ) &&
+        number( who, immersion_npc_brain::community_job_key ) > 0 ) {
+        who.set_value( immersion_npc_brain::community_dirty_key, 1 );
     }
     who.set_value( immersion_npc_brain::last_goal_key, static_cast<int>( kind ) );
     who.set_value( immersion_npc_brain::last_outcome_key,

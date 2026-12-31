@@ -32,6 +32,8 @@ inline constexpr const char *confirmed_key = "imm_brain_confirmed";
 inline constexpr const char *resume_key = "imm_brain_resume";
 inline constexpr const char *resume_until_key = "imm_brain_resume_until";
 inline constexpr const char *resume_origin_key = "imm_brain_resume_origin";
+inline constexpr const char *community_job_key = "imm_brain_community_job";
+inline constexpr const char *community_dirty_key = "imm_brain_community_dirty";
 inline constexpr int resume_seconds = 15 * 60;
 
 // Local voluntary actions share one arbitration sequence. Native emergencies,
@@ -108,6 +110,15 @@ inline int retry_at( int now, goal task, outcome result )
     return deadline_after( now, result == outcome::completed ?
                            immersion_autonomy::task_cooldown( task ) :
                            result == outcome::arrived ? 0 : immersion_autonomy::retry_seconds );
+}
+// A change in the availability of a supply worker merits a new observation,
+// but routine recreation and arrival at a facility do not represent work.
+inline bool work_outcome_refresh( goal task, outcome result )
+{
+    return result != outcome::none && result != outcome::arrived &&
+           ( task == goal::meal || task == goal::water || task == goal::storage ||
+             task == goal::repair || task == goal::explore || task == goal::care ||
+             task == goal::rebuild );
 }
 inline bool resumable( goal task, outcome result )
 {

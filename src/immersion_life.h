@@ -36,6 +36,45 @@ inline bool may_suggest_work( const npc &who )
              !who.is_shopkeeper() && !who.is_guarding() && who.get_unique_id().empty() &&
              who.chatbin.missions_assigned.empty() && who.mission == NPC_MISSION_NULL ) );
 }
+inline constexpr const char *community_key = "imm_life_community";
+inline constexpr const char *work_home_key = "imm_community_work_home";
+inline constexpr const char *work_until_key = "imm_community_work_until";
+inline constexpr const char *work_local_pending_key = "imm_community_work_revalidate";
+inline void clear_work_ticket( npc &who )
+{
+    who.remove_value( immersion_npc_brain::community_job_key );
+    who.remove_value( work_home_key );
+    who.remove_value( work_until_key );
+    who.remove_value( work_local_pending_key );
+}
+// Only a complete physical census issues or renews a ticket. Native saves
+// retain the identity and expiry, never a map pointer or a physical claim.
+inline void publish_work_ticket( npc &who, need resource, const tripoint_abs_omt &home, int observed )
+{
+    if( !immersion_community::valid_work_resource( static_cast<int>( resource ) ) ) {
+        clear_work_ticket( who );
+        return;
+    }
+    who.remove_value( work_local_pending_key );
+    who.set_value( immersion_npc_brain::community_job_key, static_cast<int>( resource ) );
+    who.set_value( work_home_key, project_to<coords::ms>( home ) );
+    who.set_value( work_until_key, immersion_npc_brain::deadline_after( observed,
+                   immersion_community::work_ticket_seconds ) );
+}
+inline need work_ticket( const npc &who, int now, bool eligible )
+{
+    const auto *membership = who.maybe_get_value( community_key );
+    const auto *home = who.maybe_get_value( work_home_key );
+    const bool same_home = membership && membership->is_tripoint() && home && home->is_tripoint() &&
+                           project_to<coords::omt>( membership->tripoint() ) ==
+                           project_to<coords::omt>( home->tripoint() );
+    const int resource = immersion_autonomy::number( who, immersion_npc_brain::community_job_key );
+    if( !immersion_community::valid_work_resource( resource ) ) { return need::none; }
+    const auto job = static_cast<need>( resource );
+    return immersion_community::work_ticket_live( resource, now,
+        immersion_autonomy::number( who, work_until_key ), same_home,
+        eligible, work_priority( who, job ) ) ? job : need::none;
+}
 inline bool set_work_priority( npc &who, need resource, int priority )
 {
     if( !may_suggest_work( who ) || resource == need::none ||
@@ -44,9 +83,12 @@ inline bool set_work_priority( npc &who, need resource, int priority )
         return false;
     }
     who.set_value( priority_key( resource ), std::clamp( priority, 0, 3 ) );
+    if( priority <= 0 && immersion_autonomy::number( who, immersion_npc_brain::community_job_key ) ==
+        static_cast<int>( resource ) ) {
+        clear_work_ticket( who );
+    }
     return true;
 }
-inline constexpr const char *community_key = "imm_life_community";
 inline constexpr const char *rebuild_supply_site_key = "imm_build_supply_site";
 inline constexpr const char *rebuild_supply_until_key = "imm_build_supply_until";
 inline bool rebuild_supply_live( const npc &who )

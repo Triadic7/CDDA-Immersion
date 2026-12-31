@@ -569,3 +569,31 @@ conservation assertions. Full Windows validation remains required.
   competing shared storage dietary access, reality-bubble/save-load
   verification, generated-city performance and the in-game interface.
   This is an infrastructure checkpoint, not completion of the overhaul.
+
+### Critical infrastructure: bounded community work authority
+
+- A complete physical census publishes a resource request with the member's
+  community home and a six-hour expiry (the existing census interval).
+  The native NPC value store persists the request; old saves containing
+  only the old job number do not authorize work. No new save format.
+- A local NPC needs both a live ticket and a matching current physical
+  board entry. A regional NPC controlled by the existing scheduler may
+  use its live ticket only to influence destination selection. No new
+  regional ticks, fabricated loot, facility reservations or map loading.
+  No new tickets are issued by incomplete censuses.
+- Wrong home, disabled priority, expiry, hostile/mission status, evacuation
+  and siege block a request. Leaving membership or finishing/failing a regional
+  visit clears the ticket. Safety remains native; a cleared ticket is not an
+  instruction to interrupt an unrelated native activity.
+- Local task outcomes and local-only member bubble handoffs now request the
+  existing coalesced census. Arrival at a facility or completion of unrelated
+  recreation does not prove that supplies were obtained. A renewed ticket
+  wakes a previously expired worker but does not reset per-task cooldowns.
+- Added Catch2 lifecycle assertions for legacy values, expiry, clock rollback,
+  disabled priority, changed home, dirty observation signaling and clearing.
+  Standalone replay passed 696,960 request-eligibility/expiry combinations
+  across 30 days plus prior continuity and decision suites.
+- Pending native validation: actual save/load and authority-transition
+  scenarios with several competing NPCs, route selection from a real
+  generated city and real stockpile access. Regional requests are not a
+  full offscreen logistics simulator; this is a conservative foundation.

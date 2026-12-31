@@ -1560,6 +1560,10 @@ void npc::move()
                     project_to<coords::omt>( membership->tripoint() ) );
             }
         };
+        if( maybe_get_value( brain::community_dirty_key ) ) {
+            remove_value( brain::community_dirty_key );
+            community_changed();
+        }
         const auto *home = maybe_get_value( aut::home_key );
         if( !home ) { home = maybe_get_value( immersion_life::community_key ); }
         const bool alert = overmap_buffer.immersion_shelter_alert(
@@ -4235,6 +4239,7 @@ bool npc::immersion_evacuate()
             remove_value( immersion_living_world::return_key );
             remove_value( immersion_life::return_key );
             remove_value( immersion_life::community_key );
+            immersion_life::clear_work_ticket( *this );
             overmap_buffer.immersion_note_community_change( former );
         }
     }
@@ -5657,6 +5662,7 @@ bool npc::immersion_local_routine( bool deliberate_storage )
                 if( !immersion_life::mutually_nonhostile( *this, other ) ||
                     ( contact && contact->affinity <= -15 ) ) {
                     remove_value( immersion_life::community_key );
+                    immersion_life::clear_work_ticket( *this );
                     remove_value( living::stockpile_key );
                     remove_value( living::return_key );
                     immersion_life::clear_rebuild_supply( *this );

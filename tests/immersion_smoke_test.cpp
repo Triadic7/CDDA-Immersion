@@ -199,6 +199,47 @@ TEST_CASE( "immersion_community_live_work_and_private_reserves", "[immersion][np
     CHECK( c::demands( credit, 5 )[1].deficit() == 8 );
 }
 
+TEST_CASE( "immersion_community_work_ticket_lifecycle", "[immersion][npc][community]" )
+{
+    namespace life = immersion_life;
+    namespace aut = immersion_autonomy;
+    namespace brain = immersion_npc_brain;
+    npc actor;
+    const tripoint_abs_omt home( 2, 3, 0 );
+    actor.spawn_at_precise( project_to<coords::ms>( home ) );
+    actor.set_value( life::community_key, actor.pos_abs() );
+    const int now = aut::now();
+    actor.set_value( brain::community_job_key, static_cast<int>( life::need::water ) );
+    CHECK( life::work_ticket( actor, now, true ) == life::need::none ); // legacy save
+    // A saved local revalidation marker is cleared only by a fresh publish
+    // (or full revocation), not by reading the ticket.
+    actor.set_value( life::work_local_pending_key, 1 );
+    life::publish_work_ticket( actor, life::need::water, home, now );
+    CHECK_FALSE( actor.maybe_get_value( life::work_local_pending_key ) );
+    CHECK( life::work_ticket( actor, now, true ) == life::need::water );
+    CHECK( life::work_ticket( actor, now, false ) == life::need::none );
+    CHECK( life::work_ticket( actor, now + immersion_community::work_ticket_seconds, true ) ==
+           life::need::none );
+    CHECK( life::work_ticket( actor, now - 1, true ) == life::need::none );
+    actor.set_value( life::priority_key( life::need::water ), 0 );
+    CHECK( life::work_ticket( actor, now, true ) == life::need::none );
+    actor.set_value( life::priority_key( life::need::water ), 1 );
+    actor.set_value( life::community_key, project_to<coords::ms>( tripoint_abs_omt( 3, 3, 0 ) ) );
+    CHECK( life::work_ticket( actor, now, true ) == life::need::none );
+    actor.set_value( life::community_key, project_to<coords::ms>( home ) );
+    aut::begin( actor, aut::goal::water, 60 );
+    aut::finish( actor, brain::outcome::interrupted );
+    CHECK( actor.maybe_get_value( brain::community_dirty_key ) );
+    actor.remove_value( brain::community_dirty_key );
+    aut::begin( actor, aut::goal::study, 60 );
+    aut::finish( actor, brain::outcome::completed );
+    CHECK_FALSE( actor.maybe_get_value( brain::community_dirty_key ) );
+    life::clear_work_ticket( actor );
+    CHECK_FALSE( actor.maybe_get_value( life::work_home_key ) );
+    CHECK_FALSE( actor.maybe_get_value( life::work_until_key ) );
+    CHECK( life::work_ticket( actor, now, true ) == life::need::none );
+}
+
 TEST_CASE( "immersion_shared_storage_save_and_priority", "[immersion][npc][community]" )
 {
     namespace c = immersion_community;
