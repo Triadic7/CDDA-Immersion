@@ -1,0 +1,167 @@
+# collection | room | arrangement | ordered furniture indices from the existing catalog
+# IDs are resolved from furniture.json; the generator records resolved IDs in the manifest.
+[luxury_residential]
+Penthouse lounge|lounge|9 13 1 18 22 136 144
+Formal drawing room|lounge|7 12 2 16 22 137
+Media room|cinema|8 17 3 23 183 4
+Luxury bedroom|bed|171 173 174 175 140 22
+Dressing room|display|175 140 141 142 173
+Art gallery lounge|gallery|136 137 138 139 11 145
+Reading salon|study|20 2 15 22 19
+Guest suite|bed|169 173 175 10 23
+Private music room|music|180 11 14 183 22
+Conservatory|garden|143 144 145 146 5 15
+[everyday_residential]
+Family living room|lounge|6 12 0 17 23
+Compact apartment lounge|lounge|10 14 5 18 21
+Child bedroom|bed|168 173 174 19 0
+Teen bedroom|bed|170 101 105 19 173
+Guest bedroom|bed|169 173 174 175
+Shared bedroom|bunks|172 172 174 19 173
+Home office|study|101 105 19 23 16
+Entry mudroom|entry|197 175 140 15 145
+Breakfast nook|dining|96 14 67 76 5
+Family dining room|dining|103 108 16 144 22
+[kitchens_and_food]
+Compact kitchenette|kitchen|67 70 73 76 80
+Family kitchen|kitchen|64 71 74 76 80
+Luxury island kitchen|island|66 72 74 77 79 80
+Commercial hot line|kitchen|68 71 75 78 81
+Bakery preparation|island|68 70 81 78 75
+Cold preparation|island|69 68 81 74 78
+Restaurant dining|dining|97 104 108 145 23
+Cafe seating|dining|96 14 108 67 23
+Canteen|dining|157 103 108 68 81
+Food storage pantry|storage|69 68 76 81
+[sanitation_and_service]
+Compact washroom|bath|117 113 123
+Ensuite|bath|116 114 120 121 123
+Luxury bathroom|bath|119 115 116 122 123
+Accessible restroom|bath|118 113 140
+Public washroom|bath|116 117 112 113 123
+Communal showers|bath|121 122 113 142
+Laundry room|utility|188 75 78 114
+Janitorial closet|utility|75 188 198 113
+Locker changing room|entry|175 167 142 123
+Guest powder room|bath|112 116 141
+[corporate]
+Executive office|office|98 106 107 109 136
+Open plan office|office|99 105 111 110 109
+Corner office|office|100 106 107 20 143
+IT helpdesk|office|101 105 110 109 94
+Reception|reception|102 85 107 145 110
+Boardroom|meeting|103 106 108 110 147
+Interview room|meeting|104 107 109 23
+Records archive|storage|109 19 20 101
+Print room|workshop|110 99 109 105
+Staff lounge|lounge|10 14 67 96 23
+[research]
+Wet chemistry lab|lab|48 49 62 46 199
+Specimen preparation|lab|47 51 53 62 199
+Biological safety lab|lab|50 52 53 61 62
+Chromatography lab|lab|54 55 46 62 199
+Mass analysis|lab|56 54 47 63 199
+Microscopy suite|lab|57 58 46 63 199
+Prototype containment|containment|59 60 63 58 62
+Observation room|control|63 58 99 105 160
+Decontamination suite|bath|61 62 47 122 113
+Cold specimen archive|storage|53 60 47 199 63
+[clinical]
+Emergency triage|clinical|129 130 131 107 158
+Patient ward|ward|124 130 131 113 174
+Intensive care|ward|125 133 131 130 113
+Examination room|clinical|126 131 113 107 135
+Dental clinic|clinical|127 131 135 113 107
+Operating theatre|clinical|128 133 131 135 62
+Dialysis suite|ward|132 124 130 131 113
+Radiology room|clinical|134 129 131 63 113
+Sterile processing|lab|135 47 75 198 113
+Recovery ward|ward|124 126 130 142 113
+[precision_industry]
+Toolroom|workshop|25 27 31 45 198
+Machine shop|workshop|24 26 28 31 34
+Metal fabrication|workshop|28 33 26 45 198
+Wood shop|workshop|29 30 27 31 45
+Welding cell|workshop|33 35 45 44 198
+Hydraulics bay|machine|38 36 26 43 44
+Compressor hall|machine|34 35 36 43 44
+Motor repair|machine|37 38 31 45 198
+Inspection workshop|workshop|31 27 198 159 43
+Tool crib|storage|198 45 31 35
+[production_and_utilities]
+Automobile assembly|assembly|42 40 39 32 43
+Conveyor transfer|assembly|39 40 42 43 38
+Chemical mixing|machine|41 36 48 62 43
+Pump service|machine|36 38 37 43 44
+Electrical distribution|utility|186 187 43 31 198
+Boiler room|utility|188 189 36 43 44
+Building ventilation|utility|184 185 186 187 43
+Filtration plant|machine|185 36 41 43 62
+Power control|control|187 186 43 99 105
+Receiving and dispatch|storage|40 39 32 198 159
+[maritime]
+Navigation bridge|control|148 149 150 105 147
+Radar room|control|149 148 63 160 105
+Engine control room|control|150 43 154 105 187
+Marine engine bay|machine|154 153 150 44 31
+Bilge pump room|machine|153 36 44 43 198
+Deck machinery|machine|151 152 155 156 44
+Mooring station|deck|155 156 151 152 167
+Crew mess|dining|157 103 67 74 78
+Crew cabin|bunks|172 173 175 157 23
+Dockside repair|workshop|154 31 151 44 198
+[retail_and_hospitality]
+Supermarket checkout|checkout|82 94 90 68 107
+Convenience store|checkout|83 90 88 67 94
+Department store|checkout|84 88 90 91 93
+Jewelry shop|display|89 88 95 140 107
+Clothing showroom|display|91 93 88 140 90
+Tailor workshop|workshop|92 93 95 140 107
+Hotel lobby|reception|86 11 107 143 137
+Ticket hall|reception|87 94 108 145 147
+Customer services|reception|95 102 107 110 94
+Retail exhibition|gallery|90 88 91 139 145
+[security_and_response]
+Entrance checkpoint|checkpoint|158 161 159 167 166
+Inspection room|checkpoint|162 159 158 107 160
+Guard office|office|160 158 107 109 167
+Security operations|control|160 63 102 105 187
+Vehicle checkpoint|checkpoint|163 164 159 158 167
+Reinforced defense|checkpoint|165 164 166 167 160
+Armory support|storage|198 159 167 160 109
+Emergency command|meeting|103 160 105 63 147
+Evacuation registration|reception|158 87 108 94 147
+Quarantine screening|checkpoint|161 162 129 113 166
+[recreation_and_public]
+Retro arcade|arcade|176 178 177 183 21
+Modern arcade|arcade|177 178 176 183 107
+Billiards club|games|179 11 15 183 22
+Piano lounge|music|180 11 14 22 183
+Gym|fitness|181 182 140 167 145
+Fitness studio|fitness|182 181 140 142 183
+Cinema lounge|cinema|183 11 18 14 23
+Public waiting hall|reception|107 108 95 143 147
+Museum atrium|gallery|139 136 137 138 146
+Community meeting|meeting|104 108 147 145 110
+[outdoor_and_transitional]
+Roof garden|garden|193 190 192 143 145
+Courtyard seating|garden|190 191 193 146 144
+Pool terrace|deck|194 194 145 15 191
+Picnic shelter|dining|192 191 193 145
+Transit platform|entry|191 87 94 147 190
+Building vestibule|entry|140 145 167 16 147
+Service landing|utility|187 186 198 167
+Maintenance alcove|utility|184 185 198 44
+Breakout alcove|lounge|10 15 5 145 23
+Covered waterfront plaza|deck|190 191 155 156 193
+[survivor_and_rural]
+Improvised bedroom|bunks|196 172 173 197 175
+Communal sleeping quarters|bunks|172 196 175 197
+Survivor workshop|workshop|195 45 198 35 44
+Improvised clinic|clinical|129 196 130 113 195
+Communal kitchen|kitchen|65 71 73 76 197
+Survivor meeting room|meeting|192 197 167 147 195
+Barricaded shelter|checkpoint|164 166 196 197 167
+Garden supply room|storage|193 195 198 192 75
+Rural bunkroom|bunks|168 196 174 173 197
+Relief distribution|reception|158 159 197 192 198

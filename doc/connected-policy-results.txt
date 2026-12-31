@@ -1,0 +1,9 @@
+==== immersion-community-policy
+PASS 64 shared resource conservation fixtures; home scoping, private reserves, urgent water priority, hostile inventory and activity gates. No engine executed.
+==== immersion-connected-policy
+PASS 255879 community resource combinations, portion, priority, relocation, future timestamp and per-NPC dedup gates
+connected-policy 64 x 365 days: slots=139776 heard=99264 asleep=40512 awake-silent=0 critical=39686 evac-reports=8814 arrival-reports=4268 water-requests=22841 fallback=7622 dispatch=67392 unfilled=0 rejected-concrete=0 plans=12416 departures=9290 arrivals=7446
+==== immersion-radio-siege-policy
+PASS priority protection, evacuation supersession, save encoding, semantic cooldown, 421301 population/budget combinations (239700 splits)
+quiet 64 x 90 days: slots=33920 reports=22784 quiet=11136 critical=2214 evacuations=554 arrivals=554 expired contacts=170 cooldown violations=0
+busy 64 x 90 days: slots=33920 reports=22784 quiet=11136 critical=2202 evacuations=551 arrivals=551 expired contacts=177 cooldown violations=0

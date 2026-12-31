@@ -1807,22 +1807,64 @@ static bool construction_activity( Character &you, const zone_data * /*zone*/,
     partial_con pc;
     pc.id = built_chosen.id;
     map &here = get_map();
-    // Set the trap that has the examine function
-    // Use up the components
-    for( const std::vector<item_comp> &it : built_chosen.requirements->get_components() ) {
-        for( const item_comp &comp : it ) {
-            comp_selection<item_comp> sel;
-            sel.use_from = usage_from::both;
-            sel.comp = comp;
-            std::list<item> consumed = you.consume_items( sel, 1, is_crafting_component );
-            used.splice( used.end(), consumed );
+    // A component group is OR, not AND. Resolve a feasible combination before
+    // removing anything, including requirements that share alternatives.
+    const requirement_data &requirements = built_chosen.requirements.obj();
+    const deduped_requirement_data deduped( requirements, recipe_id::NULL_ID() );
+    const bool debug_build = you.has_trait( trait_id( "DEBUG_HS" ) );
+    const inventory &available = you.crafting_inventory( false );
+    const auto feasible = deduped.feasible_alternatives( available, is_crafting_component );
+    if( feasible.empty() && !debug_build ) {
+        return false;
+    }
+    const requirement_data &chosen = debug_build ? requirements : *feasible.front();
+    std::vector<comp_selection<item_comp>> selections;
+    for( const auto &group : chosen.get_components() ) {
+        if( debug_build ) {
+            if( !group.empty() ) {
+                used.emplace_back( group.front().type );
+            }
+            continue;
+        }
+        const auto choice = std::find_if( group.begin(), group.end(), [&]( const item_comp & comp ) {
+            const int count = std::abs( comp.count );
+            return item::count_by_charges( comp.type ) && comp.count > 0 ?
+                   available.has_charges( comp.type, count, is_crafting_component ) :
+                   available.has_components( comp.type, count, is_crafting_component );
+        } );
+        if( choice == group.end() ) {
+            return false;
+        }
+        comp_selection<item_comp> selection;
+        selection.comp = *choice;
+        selection.use_from = usage_from::both;
+        selections.push_back( selection );
+    }
+    for( const auto &selection : selections ) {
+        std::list<item> consumed = you.consume_items( selection, 1, is_crafting_component );
+        const bool charges = item::count_by_charges( selection.comp.type ) && selection.comp.count > 0;
+        int count = 0;
+        for( const item &it : consumed ) {
+            count += charges ? it.charges : 1;
+        }
+        used.splice( used.end(), consumed );
+        if( count < std::abs( selection.comp.count ) ) {
+            // The inventories can change between checking and consuming. Return
+            // actual removed items rather than starting a partially paid project.
+            for( const item &it : used ) {
+                here.add_item_or_charges( you.pos_bub(), it );
+            }
+            you.invalidate_crafting_inventory();
+            return false;
         }
     }
     pc.components = used;
     here.partial_con_set( src_loc, pc );
-    for( const std::vector<tool_comp> &it : built_chosen.requirements->get_tools() ) {
-        you.consume_tools( it );
+    for( const auto &tools : chosen.get_tools() ) {
+        you.consume_tools( tools );
     }
+    you.invalidate_crafting_inventory();
+    you.invalidate_weight_carried_cache();
     you.backlog.emplace_front( activity_to_restore );
     you.assign_activity( ACT_BUILD );
     you.activity.placement = here.get_abs( src_loc );
@@ -2828,7 +2870,10 @@ static std::unordered_set<tripoint_abs_ms> generic_multi_activity_locations(
                     if( &guy == &you ) {
                         continue;
                     }
-                    if( guy.has_player_activity() && guy.activity.placement == *it2 ) {
+                    const player_activity destination = guy.get_destination_activity();
+                    if( ( guy.has_player_activity() && guy.activity.placement == *it2 ) ||
+                        ( guy.has_destination() && destination.id() == act_id &&
+                          destination.placement == *it2 ) ) {
                         it2 = src_set.erase( it2 );
                         skip = true;
                         break;
@@ -3384,7 +3429,9 @@ bool generic_multi_activity_handler( player_activity &act, Character &you, bool 
                 continue;
             }
             you.set_moves( 0 );
-            you.set_destination( route, player_activity( activity_to_restore ) );
+            player_activity travel_task( activity_to_restore );
+            travel_task.placement = src;
+            you.set_destination( route, travel_task );
             return false;
         }
         activity_reason_info act_info = can_do_activity_there( activity_to_restore, you,
@@ -3454,7 +3501,9 @@ bool generic_multi_activity_handler( player_activity &act, Character &you, bool 
                 // we don't need to check for safe mode,
                 // activity will be restarted only if
                 // player arrives on destination tile
-                you.set_destination( route, player_activity( activity_to_restore ) );
+                player_activity travel_task( activity_to_restore );
+                travel_task.placement = src;
+                you.set_destination( route, travel_task );
                 return true;
             }
         }

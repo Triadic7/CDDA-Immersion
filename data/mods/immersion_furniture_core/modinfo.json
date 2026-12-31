@@ -1,0 +1,12 @@
+[
+  {
+    "type": "MOD_INFO",
+    "id": "everyday_immersion_furniture_core",
+    "name": "Immersion Furniture Core",
+    "description": "Two hundred furniture models, reusable room palettes and RGB fixtures for Immersion.",
+    "category": "content",
+    "dependencies": [
+      "dda"
+    ]
+  }
+]

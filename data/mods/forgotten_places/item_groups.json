@@ -1,0 +1,238 @@
+[
+  {
+    "type": "item_group",
+    "id": "ec_fp_clinic_supplies",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "bandages",
+        "count": [
+          1,
+          3
+        ],
+        "prob": 35
+      },
+      {
+        "item": "adhesive_bandages",
+        "count": [
+          2,
+          4
+        ],
+        "prob": 30
+      },
+      {
+        "item": "medical_gauze",
+        "count": 1,
+        "prob": 15
+      },
+      {
+        "item": "disinfectant",
+        "charges": [
+          2,
+          4
+        ],
+        "prob": 10
+      },
+      {
+        "item": "cotton_ball",
+        "count": [
+          1,
+          3
+        ],
+        "prob": 10
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_fp_depot_supplies",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "duct_tape",
+        "charges": [
+          10,
+          40
+        ],
+        "prob": 25
+      },
+      {
+        "item": "gloves_work",
+        "count": 1,
+        "prob": 20
+      },
+      {
+        "item": "string_6",
+        "count": [
+          1,
+          3
+        ],
+        "prob": 15
+      },
+      {
+        "item": "screwdriver",
+        "count": 1,
+        "prob": 15
+      },
+      {
+        "item": "pliers",
+        "count": 1,
+        "prob": 10
+      },
+      {
+        "item": "matches",
+        "count": 1,
+        "prob": 15
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_fp_station_supplies",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "flashlight",
+        "count": 1,
+        "prob": 15
+      },
+      {
+        "item": "medium_battery_cell",
+        "count": 1,
+        "prob": 15
+      },
+      {
+        "item": "string_6",
+        "count": [
+          1,
+          3
+        ],
+        "prob": 15
+      },
+      {
+        "item": "duct_tape",
+        "charges": [
+          10,
+          30
+        ],
+        "prob": 20
+      },
+      {
+        "item": "screwdriver",
+        "count": 1,
+        "prob": 15
+      },
+      {
+        "item": "paper",
+        "charges": [
+          2,
+          6
+        ],
+        "prob": 20
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_fp_travel_supplies",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "water_clean",
+        "charges": 1,
+        "prob": 25
+      },
+      {
+        "item": "granola",
+        "count": 1,
+        "prob": 25
+      },
+      {
+        "item": "can_beans",
+        "count": 1,
+        "prob": 15
+      },
+      {
+        "item": "bandages",
+        "count": 1,
+        "prob": 15
+      },
+      {
+        "item": "matches",
+        "count": 1,
+        "prob": 10
+      },
+      {
+        "item": "soap",
+        "charges": 1,
+        "prob": 10
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_fp_diner_note_group",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "ec_fp_diner_note",
+        "prob": 100
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_fp_clinic_note_group",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "ec_fp_clinic_note",
+        "prob": 100
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_fp_depot_note_group",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "ec_fp_depot_note",
+        "prob": 100
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_fp_weather_note_group",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "ec_fp_weather_note",
+        "prob": 100
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_fp_motel_note_group",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "ec_fp_motel_note",
+        "prob": 100
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_fp_storage_note_group",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "ec_fp_storage_note",
+        "prob": 100
+      }
+    ]
+  }
+]

@@ -2,6 +2,8 @@
   {
     "type": "ITEM",
     "id": "pitchfork",
+    "melee_attachment_profile": "spear",
+    "melee_attachment_tags": ["shaft_long", "spear_head"],
     "name": { "str": "pitchfork" },
     "category": "tools",
     "description": "An agricultural tool with a long wooden shaft and four spikes.  Normally used to lift hay.",
@@ -25,6 +27,8 @@
   {
     "type": "ITEM",
     "id": "pointy_stick",
+    "melee_attachment_profile": "spear",
+    "melee_attachment_slots_exclude": ["head", "shaft", "guard"],
     "symbol": "/",
     "color": "brown",
     "name": { "str": "pointy stick" },
@@ -44,6 +48,8 @@
   {
     "type": "ITEM",
     "id": "pointy_stick_long",
+    "melee_attachment_profile": "spear",
+    "melee_attachment_slots_exclude": ["head", "shaft", "guard"],
     "name": { "str": "long pointy stick" },
     "description": "A stout pole with one end sharpened to a point.",
     "weight": "1551 g",
@@ -66,6 +72,8 @@
   {
     "type": "ITEM",
     "id": "spear_wood",
+    "melee_attachment_profile": "spear",
+    "melee_attachment_slots_exclude": ["head", "shaft", "guard"],
     "name": { "str": "fire-hardened wooden spear" },
     "description": "A stout wooden pole with a fire-hardened point.",
     "weight": "1200 g",
@@ -95,6 +103,8 @@
   {
     "type": "ITEM",
     "id": "spear_shaft_sharpened",
+    "melee_attachment_profile": "spear",
+    "melee_attachment_slots_exclude": ["head", "shaft", "guard"],
     "name": { "str": "sharpened spear shaft" },
     "description": "You've gone through the effort of making a proper spear shaft, but instead of attaching something sharp to the end you just whittled a point into the wood.  The peak of pointy stick technology.",
     "weight": "1000 g",
@@ -117,6 +127,8 @@
   },
   {
     "id": "makeshift_scythe_war",
+    "melee_attachment_profile": "spear",
+    "melee_attachment_tags": ["shaft_long", "spear_head"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "category": "weapons",
@@ -140,6 +152,8 @@
   },
   {
     "id": "makeshift_halberd",
+    "melee_attachment_profile": "spear",
+    "melee_attachment_tags": ["shaft_long", "spear_head"],
     "type": "ITEM",
     "name": { "str": "simple makeshift glaive" },
     "//": "Name changed to simple makeshift glaive, but changing the id would break e.g.  tilesets.",
@@ -172,6 +186,8 @@
   },
   {
     "id": "spear_spike",
+    "melee_attachment_profile": "spear",
+    "melee_attachment_tags": ["shaft_long", "spear_head"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "category": "weapons",
@@ -210,6 +226,8 @@
   },
   {
     "id": "spear_knife_superior",
+    "melee_attachment_profile": "spear",
+    "melee_attachment_tags": ["shaft_long", "spear_head"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "category": "weapons",
@@ -236,6 +254,8 @@
   {
     "type": "ITEM",
     "id": "spear_knife_proper",
+    "melee_attachment_profile": "spear",
+    "melee_attachment_tags": ["shaft_long", "spear_head"],
     "name": { "str": "knife spear" },
     "description": "A stout wooden pole with the blade of a knife bolted into place at the end.  The shape of a knife blade isn't ideal for a spear, but it's still very sharp and effective.",
     "weight": "1500 g",
@@ -258,6 +278,8 @@
   },
   {
     "id": "spear_homemade_halfpike",
+    "melee_attachment_profile": "spear",
+    "melee_attachment_tags": ["shaft_long", "spear_head"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "category": "weapons",
@@ -284,6 +306,8 @@
   {
     "type": "ITEM",
     "id": "spear_steel_crude",
+    "melee_attachment_profile": "spear",
+    "melee_attachment_tags": ["shaft_long", "spear_head"],
     "name": { "str": "crude steel spear" },
     "description": "A stout wooden pole with a misshapen metal spike seated into the end and bolted into place.",
     "weight": "1500 g",
@@ -307,6 +331,8 @@
   {
     "type": "ITEM",
     "id": "spear_copper",
+    "melee_attachment_profile": "spear",
+    "melee_attachment_tags": ["shaft_long", "spear_head"],
     "name": { "str": "copper spear" },
     "description": "A stout wooden pole with a spearhead worked from copper.",
     "weight": "1500 g",
@@ -329,6 +355,8 @@
   {
     "type": "ITEM",
     "id": "spear_steel",
+    "melee_attachment_profile": "spear",
+    "melee_attachment_tags": ["shaft_long", "spear_head"],
     "name": { "str": "steel spear" },
     "description": "A stout wooden pole with a hand-forged steel spearhead.",
     "weight": "1500 g",
@@ -351,6 +379,8 @@
   {
     "type": "ITEM",
     "id": "sharpened_pipe",
+    "melee_attachment_profile": "spear",
+    "melee_attachment_slots_exclude": ["head", "shaft", "guard"],
     "symbol": "/",
     "color": "light_gray",
     "name": { "str": "sharpened pipe" },
@@ -370,6 +400,8 @@
   {
     "type": "ITEM",
     "id": "simple_spear_pipe",
+    "melee_attachment_profile": "spear",
+    "melee_attachment_slots_exclude": ["head", "shaft", "guard"],
     "name": { "str": "basic pipe spear" },
     "description": "Three pipes tightly fit together with one end cut down to a point.",
     "weight": "1800 g",
@@ -392,6 +424,8 @@
   {
     "type": "ITEM",
     "id": "spear_pipe",
+    "melee_attachment_profile": "spear",
+    "melee_attachment_tags": ["shaft_long", "spear_head"],
     "name": { "str": "pipe spear" },
     "description": "Three pipes tightly fit together with some wrappings for a handle around one end and a sharp tip on the other.",
     "weight": "2122 g",
@@ -413,6 +447,8 @@
   {
     "type": "ITEM",
     "id": "pointed_rebar",
+    "melee_attachment_profile": "spear",
+    "melee_attachment_slots_exclude": ["head", "shaft", "guard"],
     "symbol": "/",
     "color": "dark_gray",
     "name": { "str": "pointed rebar" },
@@ -434,6 +470,8 @@
   {
     "type": "ITEM",
     "id": "sharp_rebar",
+    "melee_attachment_profile": "spear",
+    "melee_attachment_slots_exclude": ["head", "shaft", "guard"],
     "symbol": "/",
     "color": "dark_gray",
     "name": { "str": "sharpened rebar" },
@@ -455,6 +493,8 @@
   {
     "type": "ITEM",
     "id": "spear_rebar",
+    "melee_attachment_profile": "spear",
+    "melee_attachment_tags": ["shaft_long", "spear_head"],
     "symbol": "/",
     "color": "dark_gray",
     "name": { "str": "rebar spear" },
@@ -476,6 +516,8 @@
   {
     "type": "ITEM",
     "id": "qiang",
+    "melee_attachment_profile": "spear",
+    "melee_attachment_tags": ["shaft_long", "spear_head"],
     "name": { "str_sp": "qiang" },
     "description": "An ancient Chinese spear, typically with a tassel just below the spearhead and larger than most European spears.  One of the four major weapons in folklore, alongside the dao saber, jian sword, and gun staff.",
     "weight": "2200 g",
@@ -498,6 +540,8 @@
   },
   {
     "id": "halberd",
+    "melee_attachment_profile": "spear",
+    "melee_attachment_tags": ["shaft_long", "spear_head"],
     "type": "ITEM",
     "symbol": "/",
     "color": "light_gray",
@@ -522,6 +566,7 @@
   },
   {
     "id": "halberd_fake",
+    "melee_attachment_profile": "",
     "copy-from": "halberd",
     "type": "ITEM",
     "name": { "str": "halberd" },
@@ -537,6 +582,8 @@
   },
   {
     "id": "glaive",
+    "melee_attachment_profile": "spear",
+    "melee_attachment_tags": ["shaft_long", "spear_head"],
     "type": "ITEM",
     "symbol": "/",
     "color": "light_gray",
@@ -559,6 +606,8 @@
   {
     "type": "ITEM",
     "id": "naginata",
+    "melee_attachment_profile": "spear",
+    "melee_attachment_tags": ["shaft_long", "spear_head"],
     "name": { "str_sp": "naginata" },
     "description": "A sturdy polearm with a curved blade, made in the same manner as the katana and other Japanese blades.  Occasionally used by samurai in early periods, or by their wives in defense of the household.",
     "weight": "1700 g",
@@ -580,6 +629,7 @@
   },
   {
     "id": "naginata_inferior",
+    "melee_attachment_profile": "",
     "copy-from": "naginata",
     "type": "ITEM",
     "name": { "str_sp": "naginata" },
@@ -592,6 +642,7 @@
   },
   {
     "id": "naginata_fake",
+    "melee_attachment_profile": "",
     "copy-from": "naginata",
     "type": "ITEM",
     "name": { "str_sp": "naginata" },
@@ -608,6 +659,8 @@
   {
     "type": "ITEM",
     "id": "javelin",
+    "melee_attachment_profile": "spear",
+    "melee_attachment_slots_exclude": ["head", "shaft", "guard"],
     "name": { "str": "wooden javelin" },
     "description": "A fire-hardened wooden spear honed to a sharper point.",
     "weight": "600 g",
@@ -631,6 +684,8 @@
   {
     "type": "ITEM",
     "id": "javelin_iron",
+    "melee_attachment_profile": "spear",
+    "melee_attachment_slots_exclude": ["head", "shaft", "guard"],
     "name": { "str": "iron javelin" },
     "description": "An iron-tipped wooden throwing spear.",
     "weight": "960 g",
@@ -653,6 +708,8 @@
   },
   {
     "id": "pike_wood",
+    "melee_attachment_profile": "spear",
+    "melee_attachment_slots_exclude": ["head", "shaft", "guard"],
     "type": "ITEM",
     "category": "weapons",
     "name": { "ctxt": "weapon", "str": "wooden pike" },
@@ -677,6 +734,8 @@
   },
   {
     "id": "pike_copper",
+    "melee_attachment_profile": "spear",
+    "melee_attachment_tags": ["shaft_long", "spear_head"],
     "type": "ITEM",
     "category": "weapons",
     "name": { "ctxt": "weapon", "str": "copper pike" },
@@ -701,6 +760,8 @@
   },
   {
     "id": "pike_bronze",
+    "melee_attachment_profile": "spear",
+    "melee_attachment_tags": ["shaft_long", "spear_head"],
     "type": "ITEM",
     "name": { "ctxt": "weapon", "str": "bronze pike" },
     "description": "A medieval weapon consisting of a very long wooden shaft tipped with a bronze spearhead.",
@@ -725,6 +786,8 @@
   },
   {
     "id": "pike",
+    "melee_attachment_profile": "spear",
+    "melee_attachment_tags": ["shaft_long", "spear_head"],
     "type": "ITEM",
     "name": { "ctxt": "weapon", "str": "pike" },
     "description": "A medieval weapon consisting of a very long wooden shaft tipped with a steel spearhead.",
@@ -748,6 +811,7 @@
   },
   {
     "id": "pike_fake",
+    "melee_attachment_profile": "",
     "copy-from": "pike",
     "type": "ITEM",
     "name": { "str": "pike", "ctxt": "weapon" },
@@ -763,6 +827,7 @@
   },
   {
     "id": "pike_inferior",
+    "melee_attachment_profile": "",
     "copy-from": "pike",
     "type": "ITEM",
     "name": { "str": "pike", "ctxt": "weapon" },
@@ -776,6 +841,8 @@
   {
     "type": "ITEM",
     "id": "scythe_war",
+    "melee_attachment_profile": "spear",
+    "melee_attachment_tags": ["shaft_long", "spear_head"],
     "name": { "str": "war scythe" },
     "description": "A pole weapon with a curving single-edged blade.  Its blade bears some superficial resemblance to that of an agricultural scythe from which it likely evolved.",
     "weight": "3013 g",
@@ -796,6 +863,8 @@
   },
   {
     "id": "spear_dory",
+    "melee_attachment_profile": "spear",
+    "melee_attachment_tags": ["shaft_long", "spear_head"],
     "type": "ITEM",
     "name": { "str": "dory", "str_pl": "dories" },
     "description": "A well-made spear with a bronze head, Greek in origin.  Despite its large size, it was frequently used one-handed.",
@@ -818,6 +887,8 @@
   },
   {
     "id": "spear_bronze",
+    "melee_attachment_profile": "spear",
+    "melee_attachment_tags": ["shaft_long", "spear_head"],
     "type": "ITEM",
     "name": { "str": "bronze spear" },
     "description": "A forged spear with a bronze head.",
@@ -841,6 +912,8 @@
   },
   {
     "id": "poleaxe",
+    "melee_attachment_profile": "spear",
+    "melee_attachment_tags": ["shaft_long", "spear_head"],
     "type": "ITEM",
     "symbol": "/",
     "color": "light_gray",
@@ -864,6 +937,8 @@
   },
   {
     "id": "ji",
+    "melee_attachment_profile": "spear",
+    "melee_attachment_tags": ["shaft_long", "spear_head"],
     "type": "ITEM",
     "name": { "str_sp": "ji" },
     "//": "Couldn't find a good way to pluralize the transliteration.",
@@ -885,6 +960,8 @@
   },
   {
     "id": "spear_stone",
+    "melee_attachment_profile": "spear",
+    "melee_attachment_tags": ["shaft_long", "spear_head"],
     "type": "ITEM",
     "name": { "str": "stone spear" },
     "description": "A stout wooden pole with a sharp stone spearhead.",
@@ -908,6 +985,8 @@
   },
   {
     "id": "spear_stone_simple",
+    "melee_attachment_profile": "spear",
+    "melee_attachment_tags": ["shaft_long", "spear_head"],
     "type": "ITEM",
     "name": { "str": "simple stone spear" },
     "description": "A long stick with a sharp stone spearhead.",
@@ -933,6 +1012,8 @@
   {
     "type": "ITEM",
     "id": "aztec_spear_scrap",
+    "melee_attachment_profile": "spear",
+    "melee_attachment_tags": ["shaft_long", "spear_head"],
     "name": "makeshift tepoztopili",
     "description": "This is a long polearm with an oar-like oval head covered with razors.  Its shape make it suitable for both thrusting and slashing.  It resembles the Mesoamerican Tepoztopili, though the shaft is not very sturdy.",
     "weight": "1900 g",
@@ -953,6 +1034,8 @@
   {
     "type": "ITEM",
     "id": "aztec_spear_glass",
+    "melee_attachment_profile": "spear",
+    "melee_attachment_tags": ["shaft_long", "spear_head"],
     "name": "glass bladed tepoztopili",
     "description": "This is a long polearm with an oar-like oval head covered with glass.  Its shape make it suitable for both thrusting and slashing.  It resembles the Mesoamerican Tepoztopili, though the shaft is not very sturdy.",
     "weight": "1850 g",
@@ -973,6 +1056,8 @@
   {
     "type": "ITEM",
     "id": "aztec_spear_stone",
+    "melee_attachment_profile": "spear",
+    "melee_attachment_tags": ["shaft_long", "spear_head"],
     "name": "stone bladed tepoztopili",
     "description": "This is a long polearm with an oar-like oval head covered with stones.  Its shape make it suitable for both thrusting and slashing.  It resembles the Mesoamerican Tepoztopili, though the shaft is not very sturdy.",
     "weight": "2000 g",
@@ -993,6 +1078,8 @@
   {
     "type": "ITEM",
     "id": "lc_aztec_spear",
+    "melee_attachment_profile": "spear",
+    "melee_attachment_tags": ["shaft_long", "spear_head"],
     "name": "mild steel bladed tepoztopili",
     "description": "This is a redesigned version of the Mesoamerican tepoztopili.  It's an elliptical piece of carved wood lined with sharp mild steel blades, firmly attached to a stout spear shaft.",
     "weight": "2950 g",

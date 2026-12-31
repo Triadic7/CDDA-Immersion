@@ -1,0 +1,1487 @@
+#include <algorithm>
+#include <array>
+#include <cstdlib>
+#include <string>
+#include <sstream>
+
+#include "avatar.h"
+#include "activity_actor_definitions.h"
+#include "calendar.h"
+#include "cata_variant.h"
+#include "cata_catch.h"
+#include "coordinates.h"
+#include "map.h"
+#include "memory_fast.h"
+#include "game_inventory.h"
+#include "game.h"
+#include "immersion_life.h"
+#include "immersion_artifact_policy.h"
+#include "monster.h"
+#include "item.h"
+#include "immersion_ui.h"
+#include "immersion_controls.h"
+#include "immersion_living_world.h"
+#include "immersion_humanity_policy.h"
+#include "immersion_autonomy.h"
+#include "immersion_autonomy_policy.h"
+#include "immersion_life_policy.h"
+#include "immersion_survivor_radio.h"
+#include "json.h"
+#include "json_loader.h"
+#include "messages.h"
+#include "options_helpers.h"
+#include "immersion_door_security.h"
+#include "immersion_equipment_compare.h"
+#include "immersion_inventory_utils.h"
+#include "immersion_inventory_tree.h"
+#include "immersion_camp_schedule.h"
+#include "immersion_camp_plan.h"
+#include "immersion_camp_orders.h"
+#include "item_pocket.h"
+#include "map_selector.h"
+#include "pocket_type.h"
+#include "map_helpers.h"
+#include "player_helpers.h"
+#include "player_activity.h"
+#include "mapgen_functions.h"
+#include "mapgendata.h"
+#include "mongroup.h"
+#include "options.h"
+#include "overmapbuffer.h"
+#include "type_id.h"
+
+TEST_CASE( "immersion_feature_gates_and_empty_scheduler", "[immersion][smoke]" )
+{
+    const bool living = get_option<bool>( "IMM_LIVING_WORLD" );
+    const bool migration = living && get_option<bool>( "IMM_HORDE_MIGRATION" ) &&
+                           get_option<bool>( "WANDER_SPAWNS" );
+    mongroup group( mongroup_id( "GROUP_ZOMBIE" ), tripoint_abs_sm( 12, 15, 0 ), 12 );
+    group.horde = true;
+    CHECK( group.immersion_migrates() == migration );
+    CHECK( group.immersion_member_count() == 12 );
+    group.behaviour = mongroup::horde_behaviour::nemesis;
+    CHECK_FALSE( group.immersion_migrates() );
+    group.behaviour = mongroup::horde_behaviour::none;
+    overmapbuffer empty;
+    CHECK( empty.immersion_siege_enabled() ==
+           ( migration && get_option<bool>( "IMM_DYNAMIC_SETTLEMENTS" ) &&
+             get_option<bool>( "IMM_LONG_SIEGE" ) ) );
+    CHECK_NOTHROW( empty.advance_immersion_world( calendar::turn, get_avatar().pos_abs_omt() ) );
+}
+
+TEST_CASE( "immersion_enabled_world_boot_and_scheduler", "[.][immersion_enabled]" )
+{
+    // Only selected by the enabled-world CI run, never required by vanilla tests.
+    REQUIRE( get_option<bool>( "IMM_LIVING_WORLD" ) );
+    REQUIRE( get_option<bool>( "WANDER_SPAWNS" ) );
+    REQUIRE( get_option<bool>( "IMM_HORDE_MIGRATION" ) );
+    REQUIRE( get_option<bool>( "IMM_DYNAMIC_SETTLEMENTS" ) );
+    REQUIRE( get_option<bool>( "IMM_LONG_SIEGE" ) );
+    REQUIRE( overmap_buffer.immersion_siege_enabled() );
+    mongroup group( mongroup_id( "GROUP_ZOMBIE" ), tripoint_abs_sm( 12, 15, 0 ), 12 );
+    group.horde = true;
+    group.immersion_siege_until = to_turn<int>( calendar::turn + 1_hours );
+    CHECK( group.immersion_migrates() );
+    CHECK( group.immersion_siege_active( calendar::turn ) );
+    CHECK_FALSE( group.immersion_siege_active( calendar::turn + 2_hours ) );
+    CHECK_NOTHROW( overmap_buffer.advance_immersion_world( calendar::turn,
+                   get_avatar().pos_abs_omt() ) );
+}
+
+// Generate two adjacent slices with the exact same special-scoped argument.
+// Includes a retired variant and a missing argument, both of which must
+// resolve to the complete default layout without mixing chunks.
+TEST_CASE( "immersion_blacksite_architecture_switch", "[.][immersion_enabled][architecture]" )
+{
+    struct expected_slice {
+        const char *variant;
+        int up_x;
+        int down_x;
+    };
+    const std::array<expected_slice, 6> choices = {{
+            { "annex", 19, 29 },
+            { "offset", 22, 32 },
+            { "containment", 17, 27 },
+            { "service", 23, 33 },
+            { "retired_variant", 19, 29 },
+            { "", 19, 29 }
+        }};
+    int serial = 0;
+    for( const expected_slice &choice : choices ) {
+        CAPTURE( choice.variant );
+        mapgen_arguments params;
+        if( choice.variant[0] != '\0' ) {
+            params.add( "imm_blacksite_architecture",
+                        cata_variant::make<cata_variant_type::string>( std::string( choice.variant ) ) );
+        }
+        for( int x = 0; x < 2; ++x ) {
+            const std::string id = "ec_lp_blacksite_" + std::to_string( x ) + "_0_g";
+            const oter_id terrain( id );
+            REQUIRE( terrain.is_valid() );
+            const tripoint_abs_omt pos( 90 + serial++, 90, 0 );
+            overmap_buffer.ter_set( pos, oter_id( "field" ) );
+            tinymap tm;
+            tm.load( pos, true );
+            mapgendata base( pos, *tm.cast_to_map(), 0.0f, calendar::turn, nullptr );
+            mapgendata typed( base, terrain );
+            mapgendata selected( typed, params );
+            REQUIRE( run_mapgen_func( id, selected ) );
+            const int stair_x = ( x == 0 ? choice.up_x : choice.down_x ) - x * 24;
+            CHECK( tm.ter( tripoint_omt_ms( stair_x, 10, 0 ) ) ==
+                   ter_str_id( x == 0 ? "t_stairs_up" : "t_stairs_down" ).id() );
+        }
+    }
+}
+
+
+// Planning recursive looting must not modify source contents or target a sealed pocket.
+TEST_CASE( "immersion_recursive_loot_preserves_source_and_pocket_restrictions",
+           "[immersion][inventory]" )
+{
+    clear_map();
+    avatar &u = get_avatar();
+    clear_character( u, true );
+    map &here = get_map();
+    const tripoint_bub_ms pos = u.pos_bub();
+    item bag( itype_id( "test_backpack" ) );
+    item inner( itype_id( "test_jug_large_open" ) );
+    item sealed( itype_id( "test_watertight_open_sealed_container_1L" ) );
+    const item rock( itype_id( "test_rock" ) );
+    const item rag( itype_id( "test_rag" ) );
+    REQUIRE( inner.put_in( rock, pocket_type::CONTAINER ).success() );
+    REQUIRE( sealed.put_in( rag, pocket_type::CONTAINER ).success() );
+    REQUIRE( sealed.seal() );
+    REQUIRE( bag.put_in( inner, pocket_type::CONTAINER ).success() );
+    REQUIRE( bag.put_in( sealed, pocket_type::CONTAINER ).success() );
+    item_location root( map_cursor( pos ), &here.add_item( pos, bag ) );
+    const units::mass before = root->weight();
+    const drop_locations planned = game_menus::inv::immersion_loot_contents( root, false );
+    REQUIRE( planned.size() == 1 );
+    CHECK( planned.front().first->typeId() == rock.typeId() );
+    CHECK( planned.front().first.has_parent() );
+    CHECK( planned.front().second == 0 );
+    CHECK( root->weight() == before );
+    CHECK( game_menus::inv::immersion_loot_contents( root, true ).empty() );
+    CHECK( root->weight() == before );
+    // Native pickup activity must actually transfer the selected leaf, not duplicate it.
+    REQUIRE( u.wear_item( item( itype_id( "test_backpack" ) ), false ) );
+    u.pick_up( planned );
+    for( int turns = 0; turns < 100 && !u.activity.is_null(); ++turns ) {
+        u.set_moves( 100 );
+        u.activity.do_turn( u );
+    }
+    REQUIRE( u.activity.is_null() );
+    REQUIRE( root );
+    CHECK( root->weight() == before - rock.weight() );
+    REQUIRE( u.top_items_loc().size() == 1 );
+    const auto carried = u.top_items_loc().front()->all_items_top();
+    REQUIRE( carried.size() == 1 );
+    CHECK( carried.front()->typeId() == rock.typeId() );
+    // The sealed rag remains in the original container after the activity.
+    CHECK( game_menus::inv::immersion_loot_contents( root, false ).empty() );
+    clear_character( u, true );
+}
+
+namespace
+{
+void finish_immersion_activity( avatar &u )
+{
+    for( int turns = 0; turns < 1000 && !u.activity.is_null(); ++turns ) {
+        u.set_moves( 100 );
+        u.activity.do_turn( u );
+    }
+    REQUIRE( u.activity.is_null() );
+}
+} // namespace
+
+// Both presentation modes use the same corpse locations. Normal death drops in a
+// forbidden container pocket are lootable, but that pocket must stay forbidden for insertion.
+TEST_CASE( "immersion_loots_real_corpse_storage_without_exposing_dissectables",
+           "[immersion][inventory]" )
+{
+    clear_map();
+    avatar &u = get_avatar();
+    clear_character( u, true );
+    map &here = get_map();
+    const tripoint_bub_ms pos = u.pos_bub();
+    item corpse = item::make_corpse( mtype_id( "mon_zombie" ) );
+    const item rock( itype_id( "test_rock" ) );
+    const item rag( itype_id( "test_rag" ) );
+    corpse.force_insert_item( rock, pocket_type::CONTAINER );
+    corpse.force_insert_item( rag, pocket_type::CONTAINER );
+    corpse.force_insert_item( rock, pocket_type::CORPSE );
+    item_location root( map_cursor( pos ), &here.add_item( pos, corpse ) );
+    REQUIRE( root );
+    const auto pockets = root->get_all_standard_pockets();
+    REQUIRE_FALSE( pockets.empty() );
+    REQUIRE( pockets.front()->is_forbidden() );
+    CHECK( immersion_inventory::can_loot_pocket( *root, *pockets.front() ) );
+    REQUIRE( u.wear_item( item( itype_id( "test_backpack" ) ), false ) );
+    const auto planned = game_menus::inv::immersion_loot_contents( root, false );
+    REQUIRE( planned.size() == 2 );
+    // Pick one from the expanded body by its actual nested location, not its row.
+    item_location first = planned.front().first;
+    u.pick_up( { { first, 0 } } );
+    finish_immersion_activity( u );
+    CHECK_FALSE( first );
+    REQUIRE( root->all_items_top().size() == 1 );
+    // Direct drag from the same corpse into a worn container uses the same
+    // extraction exception, without making corpse pockets valid destinations.
+    item_location dest = u.top_items_loc().front();
+    item_location second( root, root->all_items_top().front() );
+    u.assign_activity( insert_item_activity_actor( dest, { { second, second->count() } },
+                       false, false, immersion_inventory::automatic_pocket ) );
+    finish_immersion_activity( u );
+    CHECK_FALSE( second );
+    CHECK( root->all_items_top().empty() );
+    CHECK( dest->all_items_top().size() == 2 );
+    CHECK( root->get_all_standard_pockets().front()->is_forbidden() );
+    REQUIRE( root->all_items_top( pocket_type::CORPSE ).size() == 1 );
+    CHECK( root->all_items_top( pocket_type::CORPSE ).front()->typeId() == rock.typeId() );
+    clear_character( u, true );
+}
+
+TEST_CASE( "immersion_smart_storage_with_multiple_eligible_pockets", "[immersion][inventory]" )
+{
+    clear_map();
+    avatar &u = get_avatar();
+    clear_character( u, true );
+    map &here = get_map();
+    const tripoint_bub_ms pos = u.pos_bub();
+    u.set_wielded_item( item( itype_id( "test_watertight_open_sealed_multipocket_container_2x250ml" ) ) );
+    item_location dest = u.get_wielded_item();
+    REQUIRE( dest );
+    const item rock( itype_id( "test_rock" ) );
+    const auto pockets = dest->get_all_standard_pockets();
+    REQUIRE( pockets.size() == 2 );
+    REQUIRE( pockets[0]->can_contain( rock ).success() );
+    REQUIRE( pockets[1]->can_contain( rock ).success() );
+    item_location first( map_cursor( pos ), &here.add_item( pos, rock ) );
+    u.assign_activity( insert_item_activity_actor( dest, { { first, first->count() } }, false, false,
+                       immersion_inventory::automatic_pocket ) );
+    finish_immersion_activity( u );
+    CHECK_FALSE( first );
+    CHECK( dest->all_items_top().size() == 1 );
+    // The only remaining candidate can be disabled; no item is removed.
+    for( item_pocket *pocket : dest->get_all_standard_pockets() ) {
+        pocket->settings.set_disabled( true );
+    }
+    item_location second( map_cursor( pos ), &here.add_item( pos, rock ) );
+    u.assign_activity( insert_item_activity_actor( dest, { { second, second->count() } }, false, false,
+                       immersion_inventory::automatic_pocket ) );
+    finish_immersion_activity( u );
+    CHECK( second );
+    CHECK( dest->all_items_top().size() == 1 );
+    clear_character( u, true );
+}
+
+TEST_CASE( "immersion_container_projection_hides_internal_pockets", "[immersion][inventory][ui]" )
+{
+    struct row {
+        int parent;
+        int depth;
+        int pocket_index;
+        bool open;
+    };
+    // Gear -> pocket -> physical box -> pocket -> item; empty sibling pocket.
+    using namespace immersion_inventory;
+    std::vector<row> rows = { { -1, 0, -2, true }, { 0, 1, 0, false },
+        { 1, 2, -1, true }, { 2, 3, 0, false }, { 3, 4, -1, false },
+        { 0, 1, 1, false }
+    };
+    CHECK( hidden_pocket( rows, 1, containers_view ) );
+    CHECK_FALSE( hidden_pocket( rows, 1, pockets_view ) );
+    CHECK( shown_parent( rows, 2, containers_view ) == 0 );
+    CHECK( shown_depth( rows, 4, containers_view ) == 2 );
+    CHECK( shown_depth( rows, 4, pockets_view ) == 4 );
+    CHECK( ancestors_open( rows, 4, containers_view ) );
+    CHECK_FALSE( ancestors_open( rows, 4, pockets_view ) );
+    CHECK( has_shown_children( rows, 0, containers_view ) );
+    rows[0].open = false;
+    CHECK_FALSE( ancestors_open( rows, 2, containers_view ) );
+    CHECK_FALSE( ancestors_open( rows, 1, pockets_view ) );
+    CHECK_FALSE( ancestors_open( rows, 5, pockets_view ) );
+    rows[0].open = true;
+    rows[2].open = false;
+    CHECK_FALSE( ancestors_open( rows, 4, containers_view ) );
+    CHECK( ancestors_open( rows, 2, containers_view ) );
+}
+
+TEST_CASE( "immersion_rgb_palette_has_light_readable_defaults", "[immersion][inventory][ui]" )
+{
+    for( const auto &style : immersion_ui::category_styles ) {
+        const auto color = immersion_ui::parse_rgb( style.rgb );
+        REQUIRE( color.has_value() );
+        CHECK( immersion_ui::luminance( *color ) >= .30f );
+    }
+    CHECK_FALSE( immersion_ui::parse_rgb( "NOPE12" ) );
+    const ImVec4 dark = immersion_ui::readable_color( ImVec4( 0.f, 0.f, 0.f, 1.f ) );
+    CHECK( immersion_ui::luminance( dark ) >= .30f );
+    const float rgb[] = { 1.f, 0.f, 1.f };
+    CHECK( immersion_ui::rgb_string( rgb ) == "FF00FF" );
+}
+
+TEST_CASE( "immersion_exact_pocket_transfer_is_conservative", "[immersion][inventory]" )
+{
+    clear_map();
+    avatar &u = get_avatar();
+    clear_character( u, true );
+    map &here = get_map();
+    const tripoint_bub_ms pos = u.pos_bub();
+    // This existing test item has two separate 250 ml storage pockets.
+    u.set_wielded_item( item( itype_id( "test_watertight_open_sealed_multipocket_container_2x250ml" ) ) );
+    item_location dest = u.get_wielded_item();
+    REQUIRE( dest );
+    REQUIRE( dest->get_all_standard_pockets().size() == 2 );
+    const item rock( itype_id( "test_rock" ) );
+    const item rag( itype_id( "test_rag" ) );
+    item_location first( map_cursor( pos ), &here.add_item( pos, rock ) );
+    item_location second( map_cursor( pos ), &here.add_item( pos, rag ) );
+    REQUIRE( dest->get_all_standard_pockets()[1]->can_contain( rock ).success() );
+    // Both items are selected but only the rock can fit. The rag must remain on the ground.
+    u.assign_activity( insert_item_activity_actor( dest, { { first, first->count() }, { second, second->count() } },
+                       false, false, 1 ) );
+    finish_immersion_activity( u );
+    REQUIRE( dest );
+    CHECK( dest->get_all_standard_pockets()[0]->all_items_top().empty() );
+    REQUIRE( dest->get_all_standard_pockets()[1]->all_items_top().size() == 1 );
+    CHECK( dest->get_all_standard_pockets()[1]->all_items_top().front()->typeId() == rock.typeId() );
+    REQUIRE( second );
+    CHECK( second->typeId() == rag.typeId() );
+    CHECK_FALSE( first );
+    // Move the rock from the second pocket into the first, using the actual nested item location.
+    item_location nested( dest, dest->get_all_standard_pockets()[1]->all_items_top().front() );
+    u.assign_activity( insert_item_activity_actor( dest, { { nested, nested->count() } }, false, false, 0 ) );
+    finish_immersion_activity( u );
+    REQUIRE( dest );
+    CHECK( dest->get_all_standard_pockets()[1]->all_items_top().empty() );
+    REQUIRE( dest->get_all_standard_pockets()[0]->all_items_top().size() == 1 );
+    CHECK( dest->get_all_standard_pockets()[0]->all_items_top().front()->typeId() == rock.typeId() );
+    // Disabled pocket, cancellation, and same-pocket drops must leave contents untouched.
+    dest->get_all_standard_pockets()[1]->settings.set_disabled( true );
+    u.assign_activity( insert_item_activity_actor( dest, { { second, second->count() } }, false, false, 1 ) );
+    finish_immersion_activity( u );
+    CHECK( second );
+    CHECK( dest->get_all_standard_pockets()[1]->all_items_top().empty() );
+    dest->get_all_standard_pockets()[1]->settings.set_disabled( false );
+    u.assign_activity( insert_item_activity_actor( dest, { { second, second->count() } }, false, false, 1 ) );
+    u.cancel_activity();
+    CHECK( second );
+    CHECK( dest->get_all_standard_pockets()[1]->all_items_top().empty() );
+    clear_character( u, true );
+}
+
+TEST_CASE( "immersion_equipped_items_can_move_into_exact_pockets", "[immersion][inventory]" )
+{
+    clear_map();
+    avatar &u = get_avatar();
+    clear_character( u, true );
+    REQUIRE( u.wear_item( item( itype_id( "test_backpack" ) ), false ) );
+    item_location dest = u.top_items_loc().front();
+    REQUIRE( dest );
+    const item rock( itype_id( "test_rock" ) );
+    u.set_wielded_item( rock );
+    item_location source = u.get_wielded_item();
+    REQUIRE( source );
+    dest->get_all_standard_pockets()[0]->settings.set_disabled( true );
+    u.assign_activity( insert_item_activity_actor( dest, { { source, 1 } }, false, false, 0 ) );
+    finish_immersion_activity( u );
+    CHECK( u.get_wielded_item() == source );
+    CHECK( dest->all_items_top().empty() );
+
+    dest->get_all_standard_pockets()[0]->settings.set_disabled( false );
+    u.assign_activity( insert_item_activity_actor( dest, { { source, 1 } }, false, false, 0 ) );
+    finish_immersion_activity( u );
+    CHECK_FALSE( u.get_wielded_item() );
+    REQUIRE( dest->all_items_top().size() == 1 );
+    CHECK( dest->all_items_top().front()->typeId() == rock.typeId() );
+
+    const itype_id socks( "socks" );
+    REQUIRE( u.wear_item( item( socks ), false ) );
+    item_location clothing;
+    for( const item_location &loc : u.top_items_loc() ) {
+        if( loc->typeId() == socks ) {
+            clothing = loc;
+        }
+    }
+    REQUIRE( clothing );
+    REQUIRE( dest->get_all_standard_pockets()[0]->can_contain( *clothing ).success() );
+    u.assign_activity( insert_item_activity_actor( dest, { { clothing, 1 } }, false, false, 0 ) );
+    finish_immersion_activity( u );
+    CHECK_FALSE( clothing );
+    REQUIRE( dest->all_items_top().size() == 2 );
+    const auto contents = dest->all_items_top();
+    CHECK( std::any_of( contents.begin(), contents.end(),
+    [&]( const item *it ) { return it->typeId() == socks; } ) );
+    clear_character( u, true );
+}
+
+TEST_CASE( "immersion_bulk_magazines_conserve_ammunition", "[immersion][inventory]" )
+{
+    clear_map();
+    avatar &u = get_avatar();
+    clear_character( u, true );
+    item pack( itype_id( "test_backpack" ) );
+    const itype_id ammo( "test_9mm_ammo" );
+    item short_mag( itype_id( "test_glockmag" ) );
+    item long_mag( itype_id( "test_glockbigmag" ) );
+    short_mag.ammo_set( ammo, 8 );
+    long_mag.ammo_set( ammo, 16 );
+    REQUIRE( pack.put_in( short_mag, pocket_type::CONTAINER ).success() );
+    REQUIRE( pack.put_in( long_mag, pocket_type::CONTAINER ).success() );
+    REQUIRE( u.wear_item( pack, false ) );
+    item_location worn = u.top_items_loc().front();
+    std::vector<item_location> magazines;
+    for( item *child : worn->all_items_top() ) {
+        magazines.emplace_back( worn, child );
+    }
+    REQUIRE( magazines.size() == 2 );
+    unload_activity_actor::start_magazine_batch( u, magazines );
+    finish_immersion_activity( u );
+    int rounds = 0;
+    for( const item_location &mag : magazines ) {
+        REQUIRE( mag );
+        CHECK( mag->ammo_remaining() == 0 );
+    }
+    for( item_location loc : u.all_items_loc() ) {
+        if( loc && loc->typeId() == ammo ) {
+            rounds += loc->charges;
+        }
+    }
+    for( const item &ground : get_map().i_at( u.pos_bub() ) ) {
+        if( ground.typeId() == ammo ) {
+            rounds += ground.charges;
+        }
+    }
+    CHECK( rounds == 24 );
+    clear_character( u, true );
+}
+
+// Coverage symbols are based on real armor coverage rather than the item name.
+TEST_CASE( "immersion_ui_coverage_uses_bodyparts", "[immersion][inventory][ui]" )
+{
+    const item pants( itype_id( "test_pants_fur" ) );
+    const item gloves( itype_id( "test_boxing_gloves" ) );
+    const item rock( itype_id( "test_rock" ) );
+    CHECK( immersion_ui::coverage_codes( pants ) == "L" );
+    CHECK( immersion_ui::coverage_codes( gloves ) == "G" );
+    CHECK( immersion_ui::coverage_codes( rock ).empty() );
+}
+
+
+TEST_CASE( "immersion_camp_daily_work_shift", "[immersion][camp]" )
+{
+    using immersion_camp::within_work_shift;
+    CHECK( within_work_shift( 0, 8, 17, 23 ) );
+    CHECK_FALSE( within_work_shift( 2, 8, 17, 12 ) );
+    CHECK_FALSE( within_work_shift( 1, 8, 17, 7 ) );
+    CHECK( within_work_shift( 1, 8, 17, 8 ) );
+    CHECK( within_work_shift( 1, 8, 17, 16 ) );
+    CHECK_FALSE( within_work_shift( 1, 8, 17, 17 ) );
+    CHECK( within_work_shift( 1, 22, 6, 23 ) );
+    CHECK( within_work_shift( 1, 22, 6, 0 ) );
+    CHECK_FALSE( within_work_shift( 1, 22, 6, 6 ) );
+    CHECK( within_work_shift( 1, 8, 8, 14 ) );
+}
+
+TEST_CASE( "immersion_camp_order_completion_requires_matching_generation", "[immersion][camp]" )
+{
+    npc worker;
+    worker.set_value( "imm_camp_order_generation", 5 );
+    worker.set_value( "imm_camp_order_mode", 1 );
+    worker.set_value( "imm_camp_order_count", 2 );
+    worker.set_value( "imm_camp_order_pending", 1 );
+    const item unused( itype_id( "test_rock" ) );
+    // A stale craft generation cannot alter the current production order.
+    immersion_camp::record_order_completion( worker, unused );
+    CHECK( immersion_camp::work_setting( worker, "imm_camp_order_count", 0, 1000000 ) == 2 );
+    CHECK( immersion_camp::work_setting( worker, "imm_camp_order_pending", 0, 1 ) == 1 );
+    worker.set_value( "imm_camp_order_count", -1 );
+    CHECK( immersion_camp::work_setting( worker, "imm_camp_order_count", 0, 1000000 ) == 0 );
+}
+
+TEST_CASE( "immersion_camp_blueprint_brush_footprints", "[immersion][camp]" )
+{
+    using namespace immersion_camp;
+    const tripoint_bub_ms a( 4, 5, 0 );
+    const tripoint_bub_ms b( 8, 8, 0 );
+    const auto filled = footprint( a, b, brush::fill );
+    CHECK( filled.size() == 20 );
+    CHECK( filled == footprint( b, a, brush::fill ) );
+    CHECK( footprint( a, b, brush::outline ).size() == 14 );
+    CHECK( footprint( a, a, brush::outline ) == std::vector<tripoint_bub_ms>{ a } );
+    CHECK( footprint( a, b, brush::single ) == std::vector<tripoint_bub_ms>{ b } );
+    const auto line = footprint( a, b, brush::line );
+    REQUIRE( line.size() == 5 );
+    CHECK( line.front() == a );
+    CHECK( line.back() == b );
+    CHECK( footprint( a, tripoint_bub_ms( 8, 8, 1 ), brush::line ).empty() );
+    CHECK( footprint( a, tripoint_bub_ms( 100, 100, 0 ), brush::fill ).empty() );
+    const auto runs = zone_runs( footprint( a, b, brush::outline ) );
+    int total = 0;
+    for( const auto &run : runs ) {
+        CHECK( run.first.y() == run.second.y() );
+        total += run.second.x() - run.first.x() + 1;
+    }
+    CHECK( total == 14 );
+    CHECK( zone_runs( { a, a, tripoint_bub_ms( 5, 5, 0 ) } ).size() == 1 );
+}
+
+TEST_CASE( "immersion_camp_hourly_schedule_and_queue", "[immersion][camp]" )
+{
+    using namespace immersion_camp;
+    npc worker;
+    CHECK( hourly_slot( worker, 8 ) == 1 );
+    worker.set_value( "imm_camp_hour_8", 2 );
+    CHECK( hourly_slot( worker, 8 ) == 2 );
+    worker.set_value( "imm_camp_hour_8", 9 );
+    CHECK( hourly_slot( worker, 8 ) == 1 );
+    for( int id = 1; id < 32; ++id ) {
+        int due = 0;
+        for( int minute = 0; minute < 60; ++minute ) {
+            due += job_search_due( id, minute );
+        }
+        CHECK( due == 6 );
+    }
+    const std::vector<queued_order> queue = {
+        { recipe_id( "test_first" ), 1, 3 }, { recipe_id( "test_second" ), 2, 8 }
+    };
+    save_local_queue( worker, queue );
+    const auto loaded = local_queue( worker );
+    REQUIRE( loaded.size() == 2 );
+    CHECK( loaded[0].recipe == queue[0].recipe );
+    CHECK( loaded[1].count == 8 );
+    CHECK( loaded[1].mode == 2 );
+    CHECK_FALSE( promote_local_order( worker ) ); // invalid recipe must remain queued
+    CHECK( local_queue( worker ).size() == 2 );
+    save_local_queue( worker, {} );
+    CHECK( local_queue( worker ).empty() );
+}
+
+TEST_CASE( "immersion_hover_comparison_matches_body_parts_and_layer", "[immersion][inventory]" )
+{
+    avatar &u = get_avatar();
+    clear_character( u, true );
+    const item pack( itype_id( "test_backpack" ) );
+    const item mini( itype_id( "test_mini_backpack" ) );
+    const item shirt( itype_id( "test_longshirt" ) );
+    const item rock( itype_id( "test_rock" ) );
+    REQUIRE( immersion_ui::comparison_parts( pack, mini ).size() == 1 );
+    CHECK( immersion_ui::comparison_parts( pack, shirt ).empty() );
+    CHECK( immersion_ui::comparison_parts( pack, rock ).empty() );
+    CHECK( immersion_ui::comparison_parts( pack, pack ).empty() );
+    CHECK_FALSE( immersion_ui::equipment_comparison( mini, u ).empty() );
+    REQUIRE( u.wear_item( pack, false ) );
+    REQUIRE( u.wear_item( shirt, false ) );
+    const std::string tooltip = immersion_ui::equipment_comparison( mini, u );
+    CHECK( tooltip.find( "Coverage" ) != std::string::npos );
+    CHECK( tooltip.find( "Enc." ) != std::string::npos );
+    CHECK( tooltip.find( "Bullet" ) != std::string::npos );
+    CHECK( immersion_ui::equipment_comparison( rock, u ).empty() );
+    for( const item_location &loc : u.top_items_loc() ) {
+        REQUIRE( loc );
+        if( u.is_worn( *loc ) ) {
+            CHECK( immersion_ui::equipment_comparison( *loc, u ).empty() );
+        }
+    }
+    clear_character( u, true );
+}
+
+TEST_CASE( "immersion_door_security_native_lock_cycle", "[immersion][doors]" )
+{
+    clear_map();
+    map &here = get_map();
+    avatar &u = get_avatar();
+    const tripoint_bub_ms door{ 60, 60, 0 };
+    const tripoint_bub_ms inside{ 60, 59, 0 };
+    const tripoint_bub_ms outside{ 60, 61, 0 };
+    const tripoint_bub_ms old_position = u.pos_bub();
+    u.setpos( here, inside );
+    here.ter_set( inside, ter_str_id( "t_floor" ) );
+    here.ter_set( outside, ter_str_id( "t_grass" ) );
+    here.ter_set( tripoint_bub_ms{ 59, 60, 0 }, ter_str_id( "t_wall" ) );
+    here.ter_set( tripoint_bub_ms{ 61, 60, 0 }, ter_str_id( "t_wall" ) );
+    const std::pair<const char *, const char *> pairs[] = {
+        { "t_door_c", "t_door_locked" },
+        { "t_door_c_peep", "t_door_locked_peep" },
+        { "t_door_metal_c", "t_door_metal_pickable" }
+    };
+    for( const auto &pair : pairs ) {
+        CAPTURE( pair.first );
+        here.ter_set( door, ter_str_id( pair.first ) );
+        here.build_map_cache( 0, true );
+        REQUIRE( immersion_doors::correct_side( here, inside, door ) );
+        CHECK_FALSE( immersion_doors::toggle( here, outside, door ) );
+        CHECK_FALSE( immersion_doors::toggle( here, { 59, 59, 0 }, door ) );
+        CHECK_FALSE( immersion_doors::toggle( here, { 60, 59, 1 }, door ) );
+        here.set_map_damage( door, 5 );
+        REQUIRE( immersion_doors::toggle( here, inside, door ) );
+        CHECK( here.ter( door ) == ter_str_id( pair.second ) );
+        CHECK( here.get_map_damage( door ) == 5 );
+        CHECK( here.ter( door )->lockpick_result == ter_str_id( pair.first ) );
+        CHECK_FALSE( here.open_door( u, door, false, true ) );
+        CHECK_FALSE( immersion_doors::toggle( here, outside, door ) );
+        REQUIRE( immersion_doors::toggle( here, inside, door ) );
+        CHECK( here.ter( door ) == ter_str_id( pair.first ) );
+        CHECK( here.get_map_damage( door ) == 5 );
+        CHECK( here.open_door( u, door, false, true ) );
+    }
+    for( const char *excluded : { "t_door_o", "t_door_b", "t_door_locked_alarm",
+                                  "t_door_makeshift_c", "t_door_glass_c", "t_door_metal_elocked",
+                                  "t_door_metal_locked", "t_door_metal_interior_locked",
+                                  "t_door_metal_c_peep", "t_door_bar_locked" } ) {
+        CAPTURE( excluded );
+        here.ter_set( door, ter_str_id( excluded ) );
+        CHECK_FALSE( immersion_doors::toggle( here, inside, door ) );
+        CHECK( here.ter( door ) == ter_str_id( excluded ) );
+    }
+    here.ter_set( door, ter_str_id( "t_door_c" ) );
+    here.ter_set( outside, ter_str_id( "t_floor" ) );
+    here.build_map_cache( 0, true );
+    CHECK_FALSE( immersion_doors::toggle( here, inside, door ) );
+    CHECK_FALSE( immersion_doors::toggle( here, outside, door ) );
+    here.ter_set( inside, ter_str_id( "t_grass" ) );
+    here.ter_set( outside, ter_str_id( "t_grass" ) );
+    here.build_map_cache( 0, true );
+    CHECK_FALSE( immersion_doors::toggle( here, inside, door ) );
+    u.setpos( here, old_position );
+    clear_map();
+}
+
+TEST_CASE( "immersion_survivor_radio_daily_schedule", "[immersion][radio]" )
+{
+    using namespace immersion_survivor_radio;
+    CHECK( frequency < 0 );
+    for( int day = 0; day < 366; ++day ) {
+        int count = 0;
+        int previous = -30;
+        for( int minute = 0; minute < minutes_per_day; ++minute ) {
+            if( is_scheduled( day, minute ) ) {
+                CHECK( minute - previous >= 30 );
+                previous = minute;
+                ++count;
+            }
+        }
+        for( int slot = 0; slot < daily_count( day ); ++slot ) {
+            const int minute = scheduled_minute( day, slot );
+            const int absolute = day * minutes_per_day + minute;
+            CHECK( open_slot( day, minute ) == absolute );
+            CHECK( regular_poll( absolute, -1 ) );
+            CHECK( regular_poll( absolute + poll_minutes, -1 ) );
+            CHECK_FALSE( regular_poll( absolute + poll_minutes, absolute ) );
+            CHECK_FALSE( regular_poll( absolute + retry_window + 1, -1 ) );
+        }
+        CHECK( count == daily_count( day ) );
+        CHECK( count >= 12 );
+        CHECK( count <= 20 );
+        CHECK_FALSE( is_scheduled( day, -1 ) );
+        CHECK_FALSE( is_scheduled( day, minutes_per_day ) );
+        CHECK( roster_limit( -day, day ) >= 6 );
+        CHECK( roster_limit( -day, day ) <= 10 );
+    }
+}
+
+TEST_CASE( "immersion_survivor_radio_save_and_no_catchup", "[immersion][radio]" )
+{
+    using namespace immersion_survivor_radio;
+    override_option enabled( "IMM_SURVIVOR_NETWORK", "true" );
+    overmapbuffer empty;
+    const time_point scheduled = calendar::turn_zero + scheduled_minute( 3, 0 ) * 1_minutes +
+                                 3_days;
+    const tripoint_abs_omt pos( 20, 20, 0 );
+    const auto snapshot = []( const overmapbuffer &state ) {
+        std::ostringstream out;
+        JsonOut json( out );
+        state.serialize_immersion_world( json );
+        return out.str();
+    };
+    const std::string initial = snapshot( empty );
+    const size_t messages = Messages::size();
+    empty.receive_survivor_radio( scheduled + 1_turns, pos );
+    CHECK( snapshot( empty ) == initial );
+    empty.receive_survivor_radio( scheduled, pos );
+    CHECK( Messages::size() == messages ); // no NPCs, no invented report
+    const std::string consumed = snapshot( empty );
+    CHECK( consumed != initial );
+    empty.receive_survivor_radio( scheduled, pos + point::east );
+    CHECK( snapshot( empty ) == consumed ); // same instant, new region/receiver
+    overmapbuffer restored;
+    restored.deserialize_immersion_world( json_loader::from_string( consumed ) );
+    CHECK( snapshot( restored ) == consumed );
+    restored.receive_survivor_radio( scheduled, pos );
+    CHECK( snapshot( restored ) == consumed );
+    // Old saves have no radio fields; loading one initializes an empty network.
+    restored.deserialize_immersion_world( json_loader::from_string(
+            R"({"version":2,"actors":[],"sites":[],"regions":[],"settlements":[]})" ) );
+    CHECK( snapshot( restored ) == initial );
+    restored.receive_survivor_radio( scheduled, tripoint_abs_omt( 20, 20, -3 ) );
+    CHECK( Messages::size() == messages );
+    CHECK( snapshot( restored ) == consumed );
+}
+
+// A stationary resident with autonomy disabled can be a real broadcaster.
+TEST_CASE( "immersion_radio_powered_receiver_live_day", "[immersion][radio][npc]" )
+{
+    using namespace immersion_survivor_radio;
+    override_option enabled( "IMM_SURVIVOR_NETWORK", "true" );
+    override_option no_chores( "IMM_NPC_AUTONOMY", "false" );
+    clear_map();
+    avatar &u = get_avatar();
+    clear_character( u, true );
+    map &here = get_map();
+    const tripoint_bub_ms origin{ 60, 60, 0 };
+    u.setpos( here, origin + point( 0, 3 ) );
+    here.build_map_cache( 0, true );
+    // Use the receiver's real compatible power supply, as in native tool tests.
+    // A raw battery ammo ID is not necessarily accepted by the tool itself.
+    item receiver( itype_id( "radio_on" ), calendar::turn );
+    if( !receiver.magazine_current() && !receiver.magazine_default().is_null() ) {
+        receiver.put_in( item( receiver.magazine_default() ), pocket_type::MAGAZINE_WELL );
+        REQUIRE( receiver.magazine_current() != nullptr );
+    }
+    item *power_source = receiver.magazine_current();
+    if( power_source == nullptr ) {
+        power_source = &receiver;
+    }
+    const itype_id power_ammo = power_source->ammo_default();
+    REQUIRE_FALSE( power_ammo.is_null() );
+    power_source->ammo_set( power_ammo, -1 );
+    REQUIRE( receiver.ammo_remaining() > 0 );
+    const int full_charge = power_source->ammo_remaining();
+    // Preserve native energy use while testing reception over an entire day.
+    const int recharge_threshold = std::max( 1, full_charge / 4 );
+    shared_ptr_fast<npc> resident = make_shared_fast<npc>();
+    resident->normalize();
+    resident->randomize( npc_class_id::NULL_ID() );
+    resident->spawn_at_precise( here.get_abs( origin ) );
+    overmap_buffer.insert_npc( resident );
+    g->load_npcs();
+    clear_character( *resident );
+    resident->set_attitude( NPCATT_NULL );
+    resident->mission = NPC_MISSION_SHELTER;
+    resident->set_fac( faction_id( "no_faction" ) );
+    resident->set_sleepiness( 0 );
+    const time_point original_time = calendar::turn;
+    std::ostringstream prior;
+    JsonOut previous( prior );
+    overmap_buffer.serialize_immersion_world( previous );
+    overmap_buffer.deserialize_immersion_world( json_loader::from_string(
+                R"({"version":2,"actors":[],"sites":[],"regions":[],"settlements":[]})" ) );
+    const time_point start = calendar::turn_zero + 30_days;
+    calendar::turn = start;
+    receiver.frequency = frequency;
+    receiver.active = true;
+    CHECK( receiver.ammo_remaining() > 0 );
+    CHECK( overmap_buffer.survivor_radio_diagnostics( calendar::turn, u.pos_abs_omt() ).find(
+               resident->get_name() ) != std::string::npos );
+    immersion_life::record( *resident, immersion_life::event_kind::danger, resident->pos_abs_omt() );
+    // Ground radios cannot consume a live slot or pending observation.
+    receiver.process( here, nullptr, u.pos_bub() );
+    CHECK_FALSE( immersion_life::observations( *resident ).empty() );
+    if( !immersion_life::observations( *resident ).empty() ) {
+        CHECK_FALSE( immersion_life::observations( *resident ).front().reported );
+    }
+    // Test the powered tool path, including native tick action, for a full day.
+    Messages::clear_messages();
+    for( int second = 0; second < 24 * 60 * 60; ++second ) {
+        calendar::turn = start + second * 1_seconds;
+        if( power_source->ammo_remaining() <= recharge_threshold ) {
+            // Model the player replenishing the compatible battery before it dies.
+            power_source->ammo_set( power_ammo, -1 );
+        }
+        receiver.process( here, &u, u.pos_bub() );
+        if( !receiver.active ) {
+            break;
+        }
+    }
+    CHECK( receiver.active );
+    const auto messages = Messages::recent_messages( 100 );
+    const int received = std::count_if( messages.begin(), messages.end(), []( const auto &message ) {
+        return message.second.find( "Radio | " ) != std::string::npos;
+    } );
+    CHECK( received >= 4 );
+    const auto events = immersion_life::observations( *resident );
+    CHECK( std::any_of( events.begin(), events.end(), []( const immersion_life::event &e ) {
+        return e.kind == immersion_life::event_kind::danger && e.reported;
+    } ) );
+    std::ostringstream result;
+    JsonOut json( result );
+    overmap_buffer.serialize_immersion_world( json );
+    // A successful regular slot, beyond the danger observation alone.
+    CHECK( ( result.str().find( "landmark:" ) != std::string::npos ||
+             result.str().find( "chatter:" ) != std::string::npos ) );
+    const JsonObject delivered = json_loader::from_string( result.str() );
+    CHECK( delivered.get_int( "radio_last_slot" ) >= 30 * minutes_per_day );
+    // This is a targeted inspection; the full snapshot is parsed below.
+    delivered.allow_omitted_members();
+    overmap_buffer.deserialize_immersion_world( json_loader::from_string( result.str() ) );
+    std::ostringstream roundtrip;
+    JsonOut roundtrip_json( roundtrip );
+    overmap_buffer.serialize_immersion_world( roundtrip_json );
+    CHECK( roundtrip.str() == result.str() );
+    CHECK( resident->mission == NPC_MISSION_SHELTER );
+    clear_npcs();
+    overmap_buffer.deserialize_immersion_world( json_loader::from_string( prior.str() ) );
+    calendar::turn = original_time;
+}
+
+TEST_CASE( "immersion_modern_controls_policy", "[immersion][smoke][controls]" )
+{
+    namespace controls = immersion_controls;
+    CHECK( controls::parse_detail( "classic" ) == controls::menu_detail::classic );
+    CHECK( controls::parse_detail( "basic" ) == controls::menu_detail::basic );
+    CHECK( controls::parse_detail( "most" ) == controls::menu_detail::most );
+    CHECK( controls::parse_detail( "all" ) == controls::menu_detail::all );
+    CHECK( controls::parse_detail( "invalid" ) == controls::menu_detail::classic );
+    CHECK_FALSE( controls::menu_action( ACTION_NULL ) );
+    CHECK_FALSE( controls::menu_action( ACTION_TIMEOUT ) );
+    CHECK_FALSE( controls::menu_action( ACTION_SELECT ) );
+    CHECK_FALSE( controls::menu_action( ACTION_SEC_SELECT ) );
+    CHECK_FALSE( controls::menu_action( ACTION_CLICK_AND_DRAG ) );
+    CHECK_FALSE( controls::menu_action( NUM_ACTIONS ) );
+    CHECK( controls::menu_action( ACTION_MEND ) );
+    CHECK( controls::action_group( ACTION_WEAR ) == controls::group::inventory );
+    CHECK( controls::action_group( ACTION_CRAFT ) == controls::group::craft );
+    CHECK( controls::action_group( ACTION_DEBUG ) == controls::group::developer );
+    CHECK( controls::action_group( ACTION_FIRE ) == controls::group::combat );
+    CHECK( controls::targeted_action( ACTION_OPEN ) );
+    CHECK( controls::targeted_action( ACTION_GRAB ) );
+    CHECK_FALSE( controls::targeted_action( ACTION_CRAFT ) );
+    CHECK( controls::modal_context( "VEH_INTERACT" ) );
+    CHECK( controls::modal_context( "CRAFTING" ) );
+    CHECK_FALSE( controls::modal_context( "DEFAULTMODE" ) );
+    CHECK_FALSE( controls::modal_context( "YESNO" ) );
+    CHECK_FALSE( controls::modal_context( "STRING_INPUT" ) );
+    CHECK_FALSE( controls::modal_right_click( controls::menu_detail::basic, "ERROR" ) );
+    CHECK( controls::modal_right_click( controls::menu_detail::most, "ERROR" ) );
+    CHECK_FALSE( controls::modal_right_click( controls::menu_detail::most, "QUIT" ) );
+    CHECK( controls::modal_right_click( controls::menu_detail::all, "QUIT" ) );
+    CHECK_FALSE( controls::modal_right_click( controls::menu_detail::all, "SEC_SELECT" ) );
+    CHECK_FALSE( controls::modal_command( "SEC_SELECT" ) );
+    CHECK( controls::modal_command( "REPAIR" ) );
+}
+
+TEST_CASE( "immersion_release_uses_native_grab_and_haul", "[immersion][smoke][controls]" )
+{
+    clear_map();
+    clear_avatar();
+    avatar &you = get_avatar();
+    const tripoint_bub_ms adjacent = you.pos_bub() + tripoint_rel_ms( 1, 0, 0 );
+    get_map().furn_set( adjacent, furn_str_id( "f_chair" ) );
+    you.grab( object_type::FURNITURE, adjacent - you.pos_bub() );
+    REQUIRE( you.get_grab_type() == object_type::FURNITURE );
+    CHECK( immersion_controls::release_active_drag() );
+    CHECK( you.get_grab_type() == object_type::NONE );
+    you.start_autohaul();
+    REQUIRE( you.is_autohauling() );
+    CHECK( immersion_controls::release_active_drag() );
+    CHECK_FALSE( you.is_hauling() );
+    CHECK_FALSE( you.is_autohauling() );
+    CHECK_FALSE( immersion_controls::release_active_drag() );
+}
+
+TEST_CASE( "immersion_context_arrival_guards", "[immersion][controls]" )
+{
+    using immersion_controls::may_arrive;
+    CHECK( may_arrive( ACTION_EXAMINE, true, true, false, false, false, true ) );
+    CHECK_FALSE( may_arrive( ACTION_EXAMINE, true, true, false, false, false, false ) );
+    CHECK_FALSE( may_arrive( ACTION_EXAMINE, false, true, false, false, false, true ) );
+    CHECK_FALSE( may_arrive( ACTION_EXAMINE, true, false, false, false, false, true ) );
+    CHECK( may_arrive( ACTION_BUTCHER, true, true, true, true, false, false ) );
+    CHECK_FALSE( may_arrive( ACTION_BUTCHER, true, true, false, true, false, false ) );
+    CHECK_FALSE( may_arrive( ACTION_BUTCHER, true, true, true, false, false, false ) );
+    CHECK( may_arrive( ACTION_SMASH, true, true, false, true, true, false ) );
+    CHECK_FALSE( may_arrive( ACTION_SMASH, true, true, false, true, false, true ) );
+    CHECK_FALSE( may_arrive( ACTION_FIRE, true, true, true, true, true, true ) );
+}
+
+TEST_CASE( "immersion_context_native_destination_cancel", "[immersion][controls]" )
+{
+    avatar &u = get_avatar();
+    const tripoint_bub_ms target = u.pos_bub() + tripoint_rel_ms( 1, 0, 0 );
+    player_activity arrival( activity_id( "ACT_TRAVELLING" ) );
+    arrival.str_values = { "immersion_interact", "terrain", "furniture", "", "" };
+    arrival.values = { static_cast<int>( ACTION_BUTCHER ) };
+    arrival.placement = get_map().get_abs( target );
+    u.set_destination( { target }, arrival );
+    REQUIRE( u.has_destination() );
+    CHECK( u.get_destination_activity().placement == arrival.placement );
+    u.abort_automove();
+    CHECK_FALSE( u.has_destination() );
+    CHECK_FALSE( u.has_destination_activity() );
+    CHECK( u.get_destination_activity().is_null() );
+}
+
+TEST_CASE( "immersion_living_world_capacity_and_transfer", "[immersion][living_world]" )
+{
+    using namespace immersion_living_world;
+    CHECK( pressure( 10, 100, 90, 100 ) == 0.9 );
+    CHECK( pressure( 80, 100, 10, 100 ) == 0.8 );
+    CHECK( pressure( 0, 0, 0, 0 ) == 0.0 );
+    CHECK( pressure( 1, 0, 0, 0 ) == 1.0 );
+    CHECK_FALSE( prioritize_supplies( 0.49 ) );
+    CHECK( prioritize_supplies( 0.50 ) );
+    CHECK_FALSE( return_for_storage( 0.74, false ) );
+    CHECK( return_for_storage( 0.75, false ) );
+    CHECK( return_for_storage( 0.55, true ) );
+    CHECK_FALSE( return_for_storage( 0.54, true ) );
+    CHECK_FALSE( suspend_scavenging( 0.89 ) );
+    CHECK( suspend_scavenging( 0.9 ) );
+    int source = 7;
+    int destination = 0;
+    CHECK_FALSE( transfer_after_insert( []() { return false; }, [&]() { source = 0; } ) );
+    CHECK( source == 7 );
+    CHECK( destination == 0 );
+    CHECK( transfer_after_insert( [&]() { destination = source; return true; },
+                                   [&]() { source = 0; } ) );
+    CHECK( source + destination == 7 );
+    CHECK( source == 0 );
+    CHECK( marked_study( { study_key } ) );
+    CHECK_FALSE( marked_study( {} ) );
+    CHECK_FALSE( marked_study( { "other" } ) );
+    for( int id = 0; id < 20; ++id ) {
+        int checks = 0;
+        for( int minute = 0; minute < 60; ++minute ) {
+            checks += routine_due( id, minute );
+        }
+        CHECK( checks == 6 );
+    }
+    npc unregistered;
+    overmapbuffer empty;
+    CHECK_FALSE( empty.immersion_local_routines_allowed( unregistered ) );
+    CHECK_FALSE( empty.immersion_local_home( unregistered ).has_value() );
+    CHECK_FALSE( immersion_camp::can_study_book( unregistered, item( itype_id( "test_rock" ) ) ) );
+}
+
+
+TEST_CASE( "immersion_humanity_stable_habits_and_directed_memories", "[immersion][humanity]" )
+{
+    using namespace immersion_humanity;
+    for( int id = 1; id < 200; ++id ) {
+        CHECK( static_cast<int>( habit_for( id, 0 ) ) < 4 );
+        CHECK( static_cast<int>( habit_for( id, 1 ) ) >= 4 );
+        CHECK( has_habit( id, habit_for( id, 0 ) ) );
+    }
+    ledger one;
+    ledger two;
+    REQUIRE( remember( one, 2, 100, event_kind::chat, 2, 60 ) );
+    CHECK_FALSE( remember( one, 2, 159, event_kind::chat, 2, 60 ) );
+    CHECK( remember( one, 2, 160, event_kind::chat, 2, 60 ) );
+    CHECK( two.empty() );
+    for( int i = 0; i < 8; ++i ) {
+        REQUIRE( remember( one, 2, 200 + i, event_kind::treatment, 70, 0 ) );
+    }
+    CHECK( one.front().affinity == 100 );
+    CHECK( one.front().memories.size() == max_memories );
+    CHECK( remember( one, 2, 300, event_kind::shared_food, 6, 0 ) );
+    for( int i = 3; i < 100; ++i ) {
+        remember( one, i, 500 + i, event_kind::chat, 1, 0 );
+    }
+    CHECK( one.size() == max_contacts );
+    REQUIRE( find( one, 2 ) != nullptr );
+    CHECK( encode( decode( encode( one ) ) ) == encode( one ) );
+    CHECK( decode( "" ).empty() );
+    CHECK( decode( std::string( 8193, 'x' ) ).empty() );
+    CHECK_FALSE( remember( one, -1, 0, event_kind::chat, 1, 0 ) );
+}
+
+TEST_CASE( "immersion_autonomy_local_policy", "[immersion][autonomy]" )
+{
+    using namespace immersion_autonomy;
+    for( int mask = 0; mask < 64; ++mask ) {
+        auto ordered = priorities( mask & 1, mask & 2, mask & 4, mask & 8, mask & 16,
+                                  mask & 32 );
+        std::sort( ordered.begin(), ordered.end() );
+        CHECK( std::adjacent_find( ordered.begin(), ordered.end() ) == ordered.end() );
+        CHECK( ordered.front() == goal::storage );
+        CHECK( ordered.back() == goal::explore );
+    }
+    CHECK( local_eligible( true, true, true, false, false ) );
+    CHECK_FALSE( local_eligible( true, true, false, true, true ) );
+    CHECK_FALSE( local_eligible( false, false, true, true, true ) );
+    CHECK( task_safe( true, true, true, false, false, 99, 79, false ) );
+    CHECK_FALSE( task_safe( true, false, true, false, false, 0, 0, false ) );
+    CHECK_FALSE( task_safe( true, true, true, true, false, 0, 0, false ) );
+    CHECK_FALSE( task_safe( true, true, true, false, false, 100, 0, false ) );
+    CHECK_FALSE( task_safe( true, true, true, false, false, 0, 80, false ) );
+    CHECK_FALSE( task_safe( true, true, true, false, false, 0, 0, true ) );
+    CHECK( resident_travel_safe( true, true, true, false, false, false ) );
+    CHECK_FALSE( resident_travel_safe( true, false, true, false, false, false ) );
+    CHECK_FALSE( resident_travel_safe( true, true, true, true, false, false ) );
+    CHECK_FALSE( resident_travel_safe( true, true, true, false, true, false ) );
+    CHECK_FALSE( resident_travel_safe( true, true, true, false, false, true ) );
+    CHECK( travel_goal( goal::explore ) );
+    CHECK( travel_goal( goal::return_home ) );
+    CHECK_FALSE( travel_goal( goal::rest ) );
+    npc fresh;
+    CHECK( current( fresh ) == goal::none );
+    CHECK_FALSE( marked_activity( fresh ) );
+    CHECK_FALSE( safe_identity( fresh ) );
+    begin( fresh, goal::explore, travel_seconds );
+    CHECK( current( fresh ) == goal::explore );
+    CHECK_FALSE( expired( now(), number( fresh, deadline_key ) ) );
+    finish( fresh, false );
+    CHECK( current( fresh ) == goal::none );
+    CHECK_FALSE( due( now(), number( fresh, next_key ) ) );
+    fresh.set_value( goal_key, 999 );
+    CHECK( current( fresh ) == goal::none );
+}
+
+// Exercise the actual NPC move dispatcher, not just the goal-ordering policy.
+TEST_CASE( "immersion_starting_resident_moves_when_hungry", "[immersion][autonomy][npc]" )
+{
+    override_option enabled( "IMM_NPC_AUTONOMY", "true" );
+    clear_map();
+    map &here = get_map();
+    const tripoint_bub_ms origin{ 60, 60, 0 };
+    for( int dx = -3; dx <= 3; ++dx ) {
+        for( int dy = -3; dy <= 3; ++dy ) {
+            here.ter_set( origin + point( dx, dy ), ter_str_id( "t_floor" ) );
+        }
+    }
+    here.build_map_cache( 0, true );
+    const tripoint_bub_ms old_player = get_avatar().pos_bub();
+    get_avatar().setpos( here, origin + point( 0, 3 ) );
+    shared_ptr_fast<npc> resident = make_shared_fast<npc>();
+    resident->normalize();
+    resident->randomize( npc_class_id::NULL_ID() );
+    resident->spawn_at_precise( here.get_abs( origin ) );
+    overmap_buffer.insert_npc( resident );
+    g->load_npcs();
+    clear_character( *resident );
+    resident->set_attitude( NPCATT_NULL );
+    resident->mission = NPC_MISSION_SHELTER;
+    resident->set_fac( faction_id( "no_faction" ) );
+    resident->toggle_trait( trait_id( "NPC_STARTING_NPC" ) );
+    resident->set_hunger( 100 );
+    resident->set_thirst( 80 );
+    resident->set_sleepiness( 0 );
+    resident->set_value( immersion_autonomy::home_key, resident->pos_abs() );
+    const time_point old_time = calendar::turn;
+    set_time_to_day();
+    REQUIRE( resident->is_active() );
+    REQUIRE( immersion_life::shelter_resident( *resident ) );
+    REQUIRE( overmap_buffer.immersion_local_routines_allowed( *resident ) );
+    const tripoint_abs_ms start = resident->pos_abs();
+    for( int i = 0; i < 30 && resident->pos_abs() == start; ++i ) {
+        resident->set_moves( 100 );
+        resident->move();
+        calendar::turn += 10_seconds;
+    }
+    CHECK( resident->pos_abs() != start );
+    CHECK( resident->mission == NPC_MISSION_SHELTER );
+    CHECK( std::abs( resident->pos_abs().x() - start.x() ) <= 8 );
+    CHECK( std::abs( resident->pos_abs().y() - start.y() ) <= 8 );
+    clear_npcs();
+    get_avatar().setpos( here, old_player );
+    calendar::turn = old_time;
+}
+
+// Layout definitions only reorder native slots; malformed edits cannot replace them.
+TEST_CASE( "immersion_ui_studio_layout_schema", "[immersion][ui_studio]" )
+{
+    using namespace immersion_studio;
+    std::string error;
+    for( const auto &menu : menus() ) {
+        layout custom = defaults( menu );
+        custom.order = components( menu );
+        std::reverse( custom.order.begin(), custom.order.end() );
+        custom.numbers["width"] = 90;
+        custom.colors["accent"] = 0x454545;
+        auto parsed = parse( serialize( custom ), error );
+        REQUIRE( parsed );
+        CHECK( parsed->order == custom.order );
+        for( int i = 0; i < static_cast<int>( custom.order.size() ); ++i ) {
+            CHECK( parsed->column( parsed->at( i ) ) == i );
+        }
+    }
+    CHECK_FALSE( parse( R"({"version":1,"menu":"inventory","toolbar":["DROP"]})", error ) );
+    CHECK_FALSE( parse( R"({"version":1,"menu":"inventory","background":"#FFFFFF"})", error ) );
+    CHECK_FALSE( parse( R"({"version":1,"menu":"inventory","action":"DROP"})", error ) );
+}
+
+// Radio activity evidence is bounded, recent and consumed once, without replay.
+TEST_CASE( "immersion_life_event_evidence", "[immersion][survivor_network]" )
+{
+    using namespace immersion_life;
+    std::vector<event> events;
+    REQUIRE( remember( events, { event_kind::visited, 100, 2, -3, 0 } ) );
+    CHECK_FALSE( remember( events, { event_kind::visited, 101, 2, -3, 0 } ) );
+    REQUIRE( remember( events, { event_kind::scavenged, 120, 2, -3, 0 } ) );
+    REQUIRE( remember( events, { event_kind::danger, 130, 4, -2, 0 } ) );
+    REQUIRE( next_report( events, 140 ) == 2 );
+    events[2].reported = true;
+    auto loaded = decode( encode( events ) );
+    REQUIRE( loaded.size() == 3 );
+    CHECK( loaded[2].reported );
+    CHECK( loaded[0].y == -3 );
+    CHECK( next_report( loaded, 140 ) == 1 );
+    CHECK( next_report( loaded, 130 + lifetime ) == -1 );
+    CHECK( next_report( loaded, 90 ) == -1 );
+    CHECK( decode( "99 100 0 0 0 0" ).empty() );
+    for( int i = 0; i < 10; ++i ) {
+        remember( loaded, { event_kind::returned, 200 + i, i, 0, 0 } );
+    }
+    CHECK( loaded.size() == capacity );
+}
+
+TEST_CASE( "immersion_life_resource_ambitions", "[immersion][autonomy]" )
+{
+    using namespace immersion_life;
+    CHECK( supply_need( 0, 0, 0 ) == need::food );
+    CHECK( supply_need( 2, 0, 0 ) == need::medicine );
+    CHECK( supply_need( 2, 1, 0 ) == need::tools );
+    CHECK( supply_need( 2, 1, 1 ) == need::none );
+    CHECK( preferred_site( need::food, "s_grocery_1" ) );
+    CHECK_FALSE( preferred_site( need::food, "s_pharm" ) );
+    CHECK( preferred_site( need::medicine, "s_pharm_1" ) );
+    CHECK( preferred_site( need::tools, "s_hardware" ) );
+    CHECK( choose_ambition( false, true, false, false, false ) == ambition::scholar );
+    CHECK( choose_ambition( false, false, false, true, false ) == ambition::explorer );
+    CHECK( ambition_task( ambition::keeper ) == immersion_autonomy::goal::storage );
+    CHECK( ambition_task( ambition::maker ) == immersion_autonomy::goal::repair );
+}
+
+// Role and site integration must not make protected custom facilities
+// eligible for abstract scavenging or replace the native need priority.
+TEST_CASE( "immersion_connected_professions_and_locations", "[immersion][integration]" )
+{
+    using namespace immersion_life;
+    CHECK( profession_for( "NC_EC_SS_MEDIC" ) == immersion_life::profession::medic );
+    CHECK( profession_for( "NC_EC_SS_MECHANIC" ) == immersion_life::profession::mechanic );
+    CHECK( profession_for( "NC_EC_SS_ELECTRICIAN" ) == immersion_life::profession::electrician );
+    CHECK( profession_for( "NC_EC_SS_CARPENTER" ) == immersion_life::profession::carpenter );
+    CHECK( profession_for( "NC_EC_SS_SCOUT" ) == immersion_life::profession::scout );
+    CHECK( profession_for( "NC_EC_SS_FARMER" ) == immersion_life::profession::farmer );
+    CHECK( profession_for( "NC_EC_SS_COOK" ) == immersion_life::profession::cook );
+    CHECK( profession_for( "NC_EC_SS_TAILOR" ) == immersion_life::profession::tailor );
+    CHECK( profession_for( "missing" ) == immersion_life::profession::general );
+    CHECK( professional_task( immersion_life::profession::mechanic ) == immersion_autonomy::goal::repair );
+    CHECK( professional_task( immersion_life::profession::cook ) == immersion_autonomy::goal::meal );
+    CHECK( professional_task( immersion_life::profession::general ) == immersion_autonomy::goal::none );
+    CHECK( preferred_job( immersion_life::profession::mechanic, "ACT_VEHICLE_REPAIR" ) );
+    CHECK_FALSE( preferred_job( immersion_life::profession::mechanic, "ACT_VEHICLE_DECONSTRUCTION" ) );
+    CHECK( preferred_job( immersion_life::profession::farmer, "ACT_MULTIPLE_FARM" ) );
+    CHECK( preferred_job( immersion_life::profession::carpenter, "ACT_MULTIPLE_CONSTRUCTION" ) );
+    CHECK( resource_need( { 1, 8, 5, 5, 2 }, immersion_life::profession::medic ) == need::food );
+    CHECK( resource_need( { 2, 2, 1, 3, 2 }, immersion_life::profession::medic ) == need::medicine );
+    CHECK( resource_need( { 2, 1, 1, 1, 2 }, immersion_life::profession::mechanic ) == need::materials );
+    CHECK( resource_need( { 2, 1, 1, 1, 2 }, immersion_life::profession::general ) == need::none );
+    CHECK_FALSE( surplus( { 2, 3, 2, 3 }, need::food ) );
+    CHECK_FALSE( surplus( { 2, 3, 2, 3 }, need::medicine ) );
+    CHECK_FALSE( surplus( { 2, 3, 2, 3 }, need::tools ) );
+    CHECK( surplus( { 3, 4, 3, 4 }, need::materials ) );
+    CHECK( material( "rag" ) );
+    CHECK_FALSE( material( "ec_lp_composite_stock" ) );
+    CHECK( prototype( "ec_lp_service_tool" ) );
+    CHECK( custom_visit( "ec_bi_cottage" ) );
+    CHECK( custom_visit( "ec_scp_abandoned_work_camp" ) );
+    CHECK_FALSE( custom_visit( "ec_bi_cottage_roof" ) );
+    CHECK_FALSE( custom_visit( "ec_lp_blacksite_0_0_g" ) );
+    CHECK_FALSE( custom_visit( "ec_ss_relief" ) );
+    CHECK( specialist_home( "ec_ss_relief" ) );
+    CHECK_FALSE( specialist_home( "ec_ss_relief_roof" ) );
+    CHECK( classify_site( "ec_lp_blacksite_0_0_g" ) == site_kind::research );
+    CHECK( classify_site( "ec_vc_medical_v1_0_0_z0" ) == site_kind::medical );
+    CHECK( classify_site( "ec_aq_shipyard_0_0_0" ) == site_kind::industrial );
+    CHECK( preferred_site( need::materials, "ec_scp_abandoned_work_camp" ) );
+}
+
+TEST_CASE( "immersion_connected_radio_observations", "[immersion][integration]" )
+{
+    using namespace immersion_life;
+    std::vector<event> events;
+    CHECK( remember( events, { request_event( need::materials ), 100, 2, 3, 0 } ) );
+    CHECK_FALSE( remember( events, { request_event( need::materials ), 101, 2, 3, 0 } ) );
+    CHECK( remember( events, { event_kind::stored, 102, 3, 4, 0 } ) );
+    CHECK( remember( events, { event_kind::supplies_shared, 103, 3, 4, 0 } ) );
+    CHECK( remember( events, { event_kind::vehicle_seen, 104, 3, 5, 0 } ) );
+    const auto decoded = decode( encode( events ) );
+    REQUIRE( decoded.size() == 4 );
+    CHECK( decoded[0].kind == event_kind::request_materials );
+    CHECK( decoded[3].kind == event_kind::vehicle_seen );
+    CHECK( next_report( decoded, 105 ) == 2 );
+    CHECK( next_report( decoded, 104 + lifetime ) == -1 );
+}
+
+TEST_CASE( "immersion_reliability_policy", "[immersion][autonomy]" )
+{
+    using namespace immersion_autonomy;
+    using namespace immersion_life;
+    CHECK( personal_task_allowed( goal::explore, true, false ) );
+    CHECK( personal_task_allowed( goal::water, true, false ) );
+    CHECK_FALSE( personal_task_allowed( goal::study, true, false ) );
+    CHECK( personal_task_allowed( goal::explore, false, true ) );
+    CHECK( personal_task_allowed( goal::study, false, true ) );
+    CHECK( independent_attitude( true, true ) );
+    CHECK_FALSE( independent_attitude( true, false ) );
+    CHECK( excursion_allowed( false, true, 8, 12 ) );
+    CHECK_FALSE( excursion_allowed( false, true, 9, 12 ) );
+    CHECK_FALSE( excursion_allowed( false, true, 4, 22 ) );
+    CHECK( social_due( 3600, 0, 0, 3600 ) );
+    CHECK_FALSE( social_due( 3600, 0, 3500, 3600 ) );
+    CHECK( resource_need( { 5, 3, 3, 3, 0 }, immersion_life::profession::general, 0, 100 ) == need::water );
+    CHECK( resource_need( { 0, 3, 3, 3, 2 }, immersion_life::profession::general, 100, 0 ) == need::food );
+    CHECK( preferred_site( need::water, "s_grocery" ) );
+    CHECK( relocation_allowed( need::water, 43200, 86400, false, true, true ) );
+    CHECK_FALSE( relocation_allowed( need::water, 43200, 86400, true, true, true ) );
+    CHECK_FALSE( relocation_allowed( need::food, 43199, 86400, false, true, true ) );
+    std::vector<event> events;
+    CHECK( remember( events, { request_event( need::water ), 100, 2, 3, 0 } ) );
+    REQUIRE( decode( encode( events ) ).size() == 1 );
+    CHECK( decode( encode( events ) ).front().kind == event_kind::request_water );
+}
+
+// Native fixture: two loaded neutral shelter residents may socialize while the
+// avatar sleeps. No real world or save is modified by this regression.
+TEST_CASE( "immersion_social_pair_independent_of_player_sleep", "[immersion][npc]" )
+{
+    override_option enabled( "IMM_NPC_AUTONOMY", "true" );
+    clear_map();
+    map &here = get_map();
+    avatar &u = get_avatar();
+    const tripoint_bub_ms old_player = u.pos_bub();
+    const time_point old_time = calendar::turn;
+    const tripoint_bub_ms a_pos{ 60, 60, 0 };
+    const tripoint_bub_ms b_pos{ 61, 60, 0 };
+    u.setpos( here, { 65, 65, 0 } );
+    for( int dx = -3; dx <= 4; ++dx ) {
+        for( int dy = -3; dy <= 3; ++dy ) {
+            here.ter_set( a_pos + point( dx, dy ), ter_str_id( "t_floor" ) );
+        }
+    }
+    here.build_map_cache( 0, true );
+    const auto create = [&]( const tripoint_bub_ms &p ) {
+        shared_ptr_fast<npc> actor = make_shared_fast<npc>();
+        actor->normalize();
+        actor->randomize( npc_class_id::NULL_ID() );
+        actor->spawn_at_precise( here.get_abs( p ) );
+        overmap_buffer.insert_npc( actor );
+        g->load_npcs();
+        clear_character( *actor );
+        actor->setpos( here, p );
+        actor->set_attitude( NPCATT_NULL );
+        actor->mission = NPC_MISSION_SHELTER;
+        actor->set_fac( faction_id( "no_faction" ) );
+        actor->toggle_trait( trait_id( "NPC_STARTING_NPC" ) );
+        actor->set_hunger( 0 );
+        actor->set_thirst( 0 );
+        actor->set_sleepiness( 0 );
+        actor->set_value( immersion_autonomy::home_key, actor->pos_abs() );
+        return actor;
+    };
+    // Create the offset actor first because clear_character moves to (60,60).
+    auto b = create( b_pos );
+    auto a = create( a_pos );
+    set_time_to_day();
+    u.add_effect( efftype_id( "sleep" ), 30_minutes );
+    REQUIRE( u.in_sleep_state() );
+    REQUIRE( a->is_active() );
+    REQUIRE( b->is_active() );
+    a->immersion_socialize();
+    CHECK( a->maybe_get_value( "imm_humanity_last_chat" ) != nullptr );
+    CHECK( b->maybe_get_value( "imm_humanity_last_chat" ) != nullptr );
+    monster &threat = spawn_test_monster( "mon_zombie", a_pos + point( 0, 2 ), false );
+    threat.anger = 100;
+    threat.morale = 100;
+    here.build_map_cache( 0, true );
+    CHECK( threat.attitude_to( *a ) == Creature::Attitude::HOSTILE );
+    CHECK( a->sees( here, threat ) );
+    a->regen_ai_cache();
+    CHECK_FALSE( a->immersion_safe() );
+    const int elapsed = immersion_autonomy::now();
+    a->set_value( "imm_humanity_last_chat", elapsed - 2 * 60 * 60 );
+    b->set_value( "imm_humanity_last_chat", elapsed - 2 * 60 * 60 );
+    CHECK_FALSE( a->immersion_socialize() );
+    CHECK( immersion_autonomy::number( *a, "imm_humanity_last_chat" ) == elapsed - 2 * 60 * 60 );
+    u.remove_effect( efftype_id( "sleep" ) );
+    clear_npcs();
+    clear_creatures();
+    u.setpos( here, old_player );
+    set_time( old_time );
+}
+
+TEST_CASE( "immersion_shared_stockpile_scope", "[immersion]" )
+{
+    using namespace immersion_living_world;
+    const std::string home = community_stockpile( 12, -4, 0 );
+    CHECK( shared_stock_access( home, home ) );
+    CHECK_FALSE( shared_stock_access( home, community_stockpile( 12, -4, 1 ) ) );
+    CHECK_FALSE( shared_stock_access( home, "" ) );
+    CHECK_FALSE( shared_stock_access( "17", home ) );
+    CHECK( immersion_autonomy::personal_task_allowed( immersion_autonomy::goal::storage, false, true ) );
+    CHECK( immersion_autonomy::personal_task_allowed( immersion_autonomy::goal::study, false, true ) );
+    CHECK( immersion_life::resource_need( { 0, 3, 1, 1, 0 },
+           immersion_life::profession::general, 150, 120 ) == immersion_life::need::water );
+}
+
+TEST_CASE( "immersion_radio_critical_evidence_and_semantic_cooldowns", "[immersion][radio]" )
+{
+    namespace life = immersion_life;
+    namespace radio = immersion_survivor_radio;
+    std::vector<life::event> events;
+    REQUIRE( life::remember( events, { life::event_kind::siege_near, 10, 4, 5, 0 } ) );
+    for( int i = 0; i < 10; ++i ) {
+        life::remember( events, { life::event_kind::stored, 20 + i, 20 + i, 5, 0 } );
+    }
+    REQUIRE( life::next_report( events, 40 ) >= 0 );
+    CHECK( events[life::next_report( events, 40 )].kind == life::event_kind::siege_near );
+    REQUIRE( life::remember( events, { life::event_kind::evacuated, 41, 4, 5, 0 } ) );
+    const auto restored = life::decode( life::encode( events ) );
+    REQUIRE( life::next_report( restored, 42 ) >= 0 );
+    CHECK( restored[life::next_report( restored, 42 )].kind == life::event_kind::evacuated );
+    CHECK( life::next_report( restored, 41 + life::lifetime ) == -1 );
+    CHECK( life::urgent_report( life::event_kind::danger ) );
+    CHECK( life::urgent_report( life::event_kind::evacuated ) );
+    CHECK_FALSE( life::urgent_report( life::event_kind::stored ) );
+    CHECK( life::report_delay( life::event_kind::danger ) == 3600 );
+    CHECK( life::report_delay( life::event_kind::request_food ) == 7200 );
+    CHECK( life::report_delay( life::event_kind::visited ) == 14400 );
+
+    CHECK( radio::in_contact_range( 60, 2 ) );
+    CHECK( radio::in_contact_range( 180, 2 ) );
+    CHECK_FALSE( radio::in_contact_range( 181, 0 ) );
+    CHECK_FALSE( radio::in_contact_range( 19, -3 ) );
+    radio::recent_reports recent;
+    const auto key = radio::location_key( "landmark", 4, 5, 0 );
+    radio::record( recent, key, 100 );
+    CHECK_FALSE( radio::urgent_ready( recent, 100 + radio::urgent_spacing - 1 ) );
+    CHECK( radio::urgent_ready( recent, 100 + radio::urgent_spacing ) );
+    CHECK_FALSE( radio::available( recent, key, 100 + 24 * 60 * 60 ) );
+    CHECK( radio::available( recent, key, 100 + 48 * 60 * 60 ) );
+    CHECK( radio::already_covered( recent, key, 99 ) );
+    CHECK_FALSE( radio::already_covered( recent, key, 101 ) );
+    CHECK( radio::dispatchable_population( 20, 8, true ) == 8 );
+    CHECK( radio::dispatchable_population( 20, 8, false ) == 8 );
+    CHECK( radio::dispatchable_population( 0, 8, true ) == 0 );
+}
+
+TEST_CASE( "immersion_radio_cooldown_save_roundtrip", "[immersion][radio]" )
+{
+    overmapbuffer state;
+    state.deserialize_immersion_world( json_loader::from_string(
+        R"({"version":2,"actors":[],"sites":[],"regions":[],"settlements":[],"radio_recent":[{"key":"landmark:4:5:0","when":100}]})" ) );
+    std::ostringstream out;
+    JsonOut json( out );
+    state.serialize_immersion_world( json );
+    CHECK( out.str().find( "landmark:4:5:0" ) != std::string::npos );
+    overmapbuffer restored;
+    restored.deserialize_immersion_world( json_loader::from_string( out.str() ) );
+    std::ostringstream saved;
+    JsonOut json2( saved );
+    restored.serialize_immersion_world( json2 );
+    CHECK( saved.str() == out.str() );
+}
+
+TEST_CASE( "immersion_connected_reliability_2_policy", "[immersion][integration]" )
+{
+    namespace life = immersion_life;
+    namespace radio = immersion_survivor_radio;
+    using life::need;
+    using life::event_kind;
+    CHECK( life::portions( true, 50 ) == 50 );
+    CHECK( life::portions( true, -2 ) == 0 );
+    CHECK( life::portions( false, 0 ) == 1 );
+    CHECK( life::community_shortage( { 20, 5, 5, 5, 1 }, 5 ) == need::water );
+    CHECK( life::community_objective( need::medicine, need::water, { 3, 0, 1, 1, 2 }, 0, 0 ) == need::water );
+    CHECK( life::community_objective( need::food, need::water, { 0, 0, 1, 1, 2 }, 150, 0 ) == need::food );
+    CHECK( life::relocation_allowed( need::water, 48 * 3600, 86400, true, true, true ) );
+    CHECK( life::report_delay( event_kind::evacuated ) == 0 );
+    CHECK( life::priority( event_kind::request_water ) >= 4 );
+    CHECK( radio::personal_key( "event:17:1:1:0", 1 ) != radio::personal_key( "event:17:1:1:0", 2 ) );
+    CHECK_FALSE( radio::already_covered( { { "future", 2000 } }, "future", 1000, 1000 ) );
+    std::vector<life::event> events;
+    for( int i = 0; i < 8; ++i ) {
+        CHECK( life::remember( events, { event_kind::siege_near, 100 + i, i, 0, 0 } ) );
+    }
+    CHECK( life::remember( events, { event_kind::request_water, 109, 0, 0, 0 } ) );
+    CHECK( life::decode( life::encode( events ) ).size() == 9 );
+    CHECK( radio::dispatchable_population( 100, 50, false ) == 50 );
+}
+
+TEST_CASE( "immersion_artifact_profile_evolution", "[immersion][artifact]" )
+{
+    namespace art = immersion_artifact;
+    for( unsigned seed = 1; seed <= 1024; ++seed ) {
+        const auto a = art::generate( seed, 1 );
+        const auto b = art::generate( seed, 2 );
+        const auto c = art::generate( seed, 3 );
+        CHECK( a.female == b.female );
+        CHECK( b.female == c.female );
+        CHECK( a.drop_roll == c.drop_roll );
+        CHECK( a.quality <= b.quality );
+        CHECK( b.quality <= c.quality );
+        CHECK( c.positive_count > b.positive_count );
+        for( unsigned i = 0; i < static_cast<unsigned>( art::trait::count ); ++i ) {
+            CHECK( a.powers[i] <= b.powers[i] );
+            CHECK( b.powers[i] <= c.powers[i] );
+        }
+        CHECK( art::generate( seed, 3 ).powers == c.powers );
+    }
+    CHECK( art::drops( 1, 5 ) );
+    CHECK_FALSE( art::drops( 1, 6 ) );
+    CHECK( art::drops( 2, 12 ) );
+    CHECK_FALSE( art::drops( 2, 13 ) );
+    CHECK( art::drops( 3, 25 ) );
+    CHECK_FALSE( art::drops( 3, 26 ) );
+    const immersion_life::event sighting{ immersion_life::event_kind::artifact_seen, 100, 5, 6, 0 };
+    const auto restored = immersion_life::decode( immersion_life::encode( { sighting } ) );
+    REQUIRE( restored.size() == 1 );
+    CHECK( restored.front().kind == immersion_life::event_kind::artifact_seen );
+    CHECK( immersion_life::priority( sighting.kind ) == immersion_life::priority( immersion_life::event_kind::danger ) );
+}
+
+TEST_CASE( "immersion_artifact_native_relic_save_and_evolution", "[.][immersion_enabled][artifact]" )
+{
+    clear_map();
+    const mtype_id first( "mon_ec_artifact_zombie" );
+    const mtype_id second( "mon_ec_strange_zombie" );
+    const mtype_id third( "mon_ec_bizarre_zombie" );
+    REQUIRE( first.is_valid() );
+    REQUIRE( second.is_valid() );
+    REQUIRE( third.is_valid() );
+    monster original( first );
+    original.initialize_artifact();
+    REQUIRE( original.artifact_seed > 0 );
+    REQUIRE( original.artifact_relic );
+    CHECK( original.artifact_relic->is_relic() );
+    const int seed = original.artifact_seed;
+    const bool female = original.artifact_female();
+    const int roll = original.artifact_profile.drop_roll;
+    original.set_hp( original.get_hp_max() / 2 );
+
+    std::ostringstream out;
+    JsonOut json( out );
+    original.serialize( json );
+    monster restored;
+    restored.deserialize( json_loader::from_string( out.str() ) );
+    REQUIRE( restored.artifact_relic );
+    CHECK( restored.artifact_seed == seed );
+    CHECK( restored.artifact_female() == female );
+    CHECK( restored.artifact_profile.powers == original.artifact_profile.powers );
+    CHECK( restored.artifact_relic->is_same_relic( *original.artifact_relic ) );
+    CHECK( restored.get_hp() == original.get_hp() );
+
+    restored.poly( second );
+    REQUIRE( restored.artifact_relic );
+    CHECK( restored.artifact_stage() == 2 );
+    CHECK( restored.artifact_seed == seed );
+    CHECK( restored.artifact_female() == female );
+    CHECK( restored.artifact_profile.drop_roll == roll );
+    restored.poly( third );
+    REQUIRE( restored.artifact_relic );
+    CHECK( restored.artifact_stage() == 3 );
+    CHECK( restored.artifact_seed == seed );
+    CHECK( restored.artifact_profile.drop_roll == roll );
+
+    restored.artifact_spent = true;
+    restored.artifact_relic.reset();
+    restored.initialize_artifact();
+    CHECK_FALSE( restored.artifact_relic );
+    CHECK( restored.artifact_power( immersion_artifact::trait::speed ) == 0 );
+    CHECK( restored.artifact_female() == female );
+    monster ordinary( mtype_id( "mon_zombie" ) );
+    ordinary.initialize_artifact();
+    CHECK( ordinary.artifact_seed == 0 );
+    CHECK_FALSE( ordinary.artifact_relic );
+}

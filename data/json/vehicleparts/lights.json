@@ -1,6 +1,7 @@
 [
   {
     "id": "aisle_lights",
+    "light_color": [ 245, 248, 255 ],
     "type": "vehicle_part",
     "name": { "str": "aisle lights" },
     "item": "flashlight",
@@ -23,6 +24,7 @@
   },
   {
     "id": "atomic_lamp",
+    "light_color": [ 130, 200, 255 ],
     "type": "vehicle_part",
     "name": { "str": "atomic lamp" },
     "item": "atomic_lamp",
@@ -54,6 +56,7 @@
   },
   {
     "id": "floodlight",
+    "light_color": [ 255, 245, 240 ],
     "type": "vehicle_part",
     "name": { "str": "floodlight" },
     "item": "floodlight",
@@ -93,6 +96,7 @@
   },
   {
     "id": "headlight",
+    "light_color": [ 255, 245, 240 ],
     "type": "vehicle_part",
     "name": { "str": "headlight" },
     "item": "car_headlight",
@@ -116,6 +120,7 @@
   },
   {
     "id": "motorcycle_headlight",
+    "light_color": [ 255, 245, 240 ],
     "type": "vehicle_part",
     "name": { "str": "motorcycle headlight" },
     "item": "motorcycle_headlight",
@@ -197,6 +202,7 @@
   },
   {
     "id": "light_blue",
+    "light_color": [ 30, 60, 255 ],
     "copy-from": "light_emergency",
     "type": "vehicle_part",
     "name": { "str": "blue light" },
@@ -207,6 +213,7 @@
   },
   {
     "id": "light_red",
+    "light_color": [ 255, 30, 30 ],
     "copy-from": "light_emergency",
     "type": "vehicle_part",
     "name": { "str": "red light" },

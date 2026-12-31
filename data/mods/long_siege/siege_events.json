@@ -1,0 +1,390 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_EC_LS_SUCCESS",
+    "effect": [
+      {
+        "math": [
+          "u_ec_ls_last_attack = time('now')"
+        ]
+      },
+      {
+        "u_message": "The settlement has attracted a wandering group of infected.",
+        "type": "warning"
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_EC_LS_CAMP_CHECK",
+    "recurrence": 21600,
+    "global": true,
+    "condition": {
+      "and": [
+        "u_is_outside",
+        {
+          "u_at_om_location": "FACTION_CAMP_ANY"
+        },
+        {
+          "math": [
+            "time_since('cataclysm', 'unit':'days') >= 12"
+          ]
+        },
+        {
+          "math": [
+            "time_since(u_ec_ls_last_attack) >= time('10 d')"
+          ]
+        },
+        {
+          "one_in_chance": 12
+        }
+      ]
+    },
+    "effect": [
+      {
+        "if": {
+          "npc_allies": 10
+        },
+        "then": {
+          "if": {
+            "math": [
+              "time_since('cataclysm', 'unit':'days') >= 90"
+            ]
+          },
+          "then": {
+            "u_spawn_monster": "GROUP_EC_LS_LATE",
+            "group": true,
+            "real_count": [
+              12,
+              20
+            ],
+            "min_radius": 26,
+            "max_radius": 44,
+            "outdoor_only": true,
+            "spawn_message": "You spot an infected figure approaching from outside the settlement.",
+            "spawn_message_plural": "You spot infected figures approaching from outside the settlement.",
+            "true_eocs": [
+              "EOC_EC_LS_SUCCESS"
+            ]
+          },
+          "else": {
+            "if": {
+              "math": [
+                "time_since('cataclysm', 'unit':'days') >= 30"
+              ]
+            },
+            "then": {
+              "u_spawn_monster": "GROUP_EC_LS_MID",
+              "group": true,
+              "real_count": [
+                12,
+                20
+              ],
+              "min_radius": 26,
+              "max_radius": 44,
+              "outdoor_only": true,
+              "spawn_message": "You spot an infected figure approaching from outside the settlement.",
+              "spawn_message_plural": "You spot infected figures approaching from outside the settlement.",
+              "true_eocs": [
+                "EOC_EC_LS_SUCCESS"
+              ]
+            },
+            "else": {
+              "u_spawn_monster": "GROUP_EC_LS_EARLY",
+              "group": true,
+              "real_count": [
+                12,
+                20
+              ],
+              "min_radius": 26,
+              "max_radius": 44,
+              "outdoor_only": true,
+              "spawn_message": "You spot an infected figure approaching from outside the settlement.",
+              "spawn_message_plural": "You spot infected figures approaching from outside the settlement.",
+              "true_eocs": [
+                "EOC_EC_LS_SUCCESS"
+              ]
+            }
+          }
+        },
+        "else": {
+          "if": {
+            "npc_allies": 5
+          },
+          "then": {
+            "if": {
+              "math": [
+                "time_since('cataclysm', 'unit':'days') >= 90"
+              ]
+            },
+            "then": {
+              "u_spawn_monster": "GROUP_EC_LS_LATE",
+              "group": true,
+              "real_count": [
+                7,
+                12
+              ],
+              "min_radius": 26,
+              "max_radius": 44,
+              "outdoor_only": true,
+              "spawn_message": "You spot an infected figure approaching from outside the settlement.",
+              "spawn_message_plural": "You spot infected figures approaching from outside the settlement.",
+              "true_eocs": [
+                "EOC_EC_LS_SUCCESS"
+              ]
+            },
+            "else": {
+              "if": {
+                "math": [
+                  "time_since('cataclysm', 'unit':'days') >= 30"
+                ]
+              },
+              "then": {
+                "u_spawn_monster": "GROUP_EC_LS_MID",
+                "group": true,
+                "real_count": [
+                  7,
+                  12
+                ],
+                "min_radius": 26,
+                "max_radius": 44,
+                "outdoor_only": true,
+                "spawn_message": "You spot an infected figure approaching from outside the settlement.",
+                "spawn_message_plural": "You spot infected figures approaching from outside the settlement.",
+                "true_eocs": [
+                  "EOC_EC_LS_SUCCESS"
+                ]
+              },
+              "else": {
+                "u_spawn_monster": "GROUP_EC_LS_EARLY",
+                "group": true,
+                "real_count": [
+                  7,
+                  12
+                ],
+                "min_radius": 26,
+                "max_radius": 44,
+                "outdoor_only": true,
+                "spawn_message": "You spot an infected figure approaching from outside the settlement.",
+                "spawn_message_plural": "You spot infected figures approaching from outside the settlement.",
+                "true_eocs": [
+                  "EOC_EC_LS_SUCCESS"
+                ]
+              }
+            }
+          },
+          "else": {
+            "if": {
+              "npc_allies": 2
+            },
+            "then": {
+              "if": {
+                "math": [
+                  "time_since('cataclysm', 'unit':'days') >= 90"
+                ]
+              },
+              "then": {
+                "u_spawn_monster": "GROUP_EC_LS_LATE",
+                "group": true,
+                "real_count": [
+                  4,
+                  7
+                ],
+                "min_radius": 26,
+                "max_radius": 44,
+                "outdoor_only": true,
+                "spawn_message": "You spot an infected figure approaching from outside the settlement.",
+                "spawn_message_plural": "You spot infected figures approaching from outside the settlement.",
+                "true_eocs": [
+                  "EOC_EC_LS_SUCCESS"
+                ]
+              },
+              "else": {
+                "if": {
+                  "math": [
+                    "time_since('cataclysm', 'unit':'days') >= 30"
+                  ]
+                },
+                "then": {
+                  "u_spawn_monster": "GROUP_EC_LS_MID",
+                  "group": true,
+                  "real_count": [
+                    4,
+                    7
+                  ],
+                  "min_radius": 26,
+                  "max_radius": 44,
+                  "outdoor_only": true,
+                  "spawn_message": "You spot an infected figure approaching from outside the settlement.",
+                  "spawn_message_plural": "You spot infected figures approaching from outside the settlement.",
+                  "true_eocs": [
+                    "EOC_EC_LS_SUCCESS"
+                  ]
+                },
+                "else": {
+                  "u_spawn_monster": "GROUP_EC_LS_EARLY",
+                  "group": true,
+                  "real_count": [
+                    4,
+                    7
+                  ],
+                  "min_radius": 26,
+                  "max_radius": 44,
+                  "outdoor_only": true,
+                  "spawn_message": "You spot an infected figure approaching from outside the settlement.",
+                  "spawn_message_plural": "You spot infected figures approaching from outside the settlement.",
+                  "true_eocs": [
+                    "EOC_EC_LS_SUCCESS"
+                  ]
+                }
+              }
+            },
+            "else": {
+              "if": {
+                "math": [
+                  "time_since('cataclysm', 'unit':'days') >= 90"
+                ]
+              },
+              "then": {
+                "u_spawn_monster": "GROUP_EC_LS_LATE",
+                "group": true,
+                "real_count": [
+                  2,
+                  4
+                ],
+                "min_radius": 26,
+                "max_radius": 44,
+                "outdoor_only": true,
+                "spawn_message": "You spot an infected figure approaching from outside the settlement.",
+                "spawn_message_plural": "You spot infected figures approaching from outside the settlement.",
+                "true_eocs": [
+                  "EOC_EC_LS_SUCCESS"
+                ]
+              },
+              "else": {
+                "if": {
+                  "math": [
+                    "time_since('cataclysm', 'unit':'days') >= 30"
+                  ]
+                },
+                "then": {
+                  "u_spawn_monster": "GROUP_EC_LS_MID",
+                  "group": true,
+                  "real_count": [
+                    2,
+                    4
+                  ],
+                  "min_radius": 26,
+                  "max_radius": 44,
+                  "outdoor_only": true,
+                  "spawn_message": "You spot an infected figure approaching from outside the settlement.",
+                  "spawn_message_plural": "You spot infected figures approaching from outside the settlement.",
+                  "true_eocs": [
+                    "EOC_EC_LS_SUCCESS"
+                  ]
+                },
+                "else": {
+                  "u_spawn_monster": "GROUP_EC_LS_EARLY",
+                  "group": true,
+                  "real_count": [
+                    2,
+                    4
+                  ],
+                  "min_radius": 26,
+                  "max_radius": 44,
+                  "outdoor_only": true,
+                  "spawn_message": "You spot an infected figure approaching from outside the settlement.",
+                  "spawn_message_plural": "You spot infected figures approaching from outside the settlement.",
+                  "true_eocs": [
+                    "EOC_EC_LS_SUCCESS"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_EC_LS_REFUGE_CHECK",
+    "recurrence": 43200,
+    "global": true,
+    "condition": {
+      "and": [
+        "u_is_outside",
+        {
+          "or": [
+            {
+              "u_at_om_location": "refctr_field"
+            },
+            {
+              "u_at_om_location": "evac_center_7"
+            },
+            {
+              "u_at_om_location": "evac_center_8"
+            },
+            {
+              "u_at_om_location": "evac_center_9"
+            },
+            {
+              "u_at_om_location": "evac_center_12"
+            },
+            {
+              "u_at_om_location": "evac_center_13"
+            },
+            {
+              "u_at_om_location": "evac_center_14"
+            },
+            {
+              "u_at_om_location": "evac_center_17"
+            },
+            {
+              "u_at_om_location": "evac_center_18"
+            },
+            {
+              "u_at_om_location": "evac_center_19"
+            }
+          ]
+        },
+        {
+          "not": {
+            "u_at_om_location": "FACTION_CAMP_ANY"
+          }
+        },
+        {
+          "math": [
+            "time_since('cataclysm', 'unit':'days') >= 20"
+          ]
+        },
+        {
+          "math": [
+            "time_since(u_ec_ls_last_attack) >= time('21 d')"
+          ]
+        },
+        {
+          "one_in_chance": 20
+        }
+      ]
+    },
+    "effect": [
+      {
+        "u_spawn_monster": "GROUP_EC_LS_REFUGEE",
+        "group": true,
+        "real_count": [
+          2,
+          4
+        ],
+        "min_radius": 26,
+        "max_radius": 44,
+        "outdoor_only": true,
+        "spawn_message": "You spot an infected figure approaching from outside the settlement.",
+        "spawn_message_plural": "You spot infected figures approaching from outside the settlement.",
+        "true_eocs": [
+          "EOC_EC_LS_SUCCESS"
+        ]
+      }
+    ]
+  }
+]

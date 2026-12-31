@@ -1,4 +1,6 @@
 #include "activity_handlers.h"
+#include "immersion_autonomy.h"
+#include "immersion_life.h"
 
 #include <algorithm>
 #include <cmath>
@@ -1208,7 +1210,16 @@ struct weldrig_hack {
 
 void activity_handlers::repair_item_finish( player_activity *act, Character *you )
 {
-    ::repair_item_finish( act, you, false );
+    const bool personal = you->is_npc() && immersion_autonomy::marked_activity( *you->as_npc() ) &&
+                          immersion_autonomy::current( *you->as_npc() ) == immersion_autonomy::goal::repair;
+    if( personal && ( act->targets.size() != 2 || !act->targets[0] || !act->targets[1] ||
+                      !act->targets[0].held_by( *you ) || !act->targets[1].held_by( *you ) ||
+                      !act->targets[0]->is_owned_by( *you, true ) ||
+                      !act->targets[1]->is_owned_by( *you, true ) ) ) {
+        act->set_to_null();
+        return;
+    }
+    ::repair_item_finish( act, you, personal );
 }
 
 void repair_item_finish( player_activity *act, Character *you, bool no_menu )
@@ -1262,6 +1273,10 @@ void repair_item_finish( player_activity *act, Character *you, bool no_menu )
         const int old_level = you->get_skill_level( actor->used_skill );
         const repair_item_actor::attempt_hint attempt = actor->repair( *you, *used_tool,
                 fix_location, repeat == repeat_type::REFIT_ONCE || repeat == repeat_type::REFIT_FULL );
+        if( no_menu && attempt == repair_item_actor::AS_SUCCESS && you->as_npc() ) {
+            immersion_life::record( *you->as_npc(), immersion_life::event_kind::repaired,
+                                    you->pos_abs_omt() );
+        }
         // Warning: The above call to `repair_item_actor::repair` might
         // invalidate the item and the item_location, for example when
         // spilling items from spillable containers. It is therefore

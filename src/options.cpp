@@ -20,6 +20,7 @@
 #include "game_constants.h"
 #include "generic_factory.h"
 #include "input_context.h"
+#include "immersion_ui_palette.h"
 #include "input_popup.h"
 #include "json.h"
 #include "lang_stats.h"
@@ -2445,6 +2446,62 @@ void options_manager::add_options_graphics()
              true, COPT_CURSES_HIDE
            );
 
+        add( "IMM_RGB_LIGHTING", page_id, to_translation( "Colored lighting (Immersion)" ),
+             to_translation( "Enable colored illumination in orthographic tilesets." ),
+             true, COPT_CURSES_HIDE );
+
+        add( "IMM_INVENTORY_UI", page_id, to_translation( "Immersion inventory (preview)" ),
+             to_translation( "Use the new three-panel inventory and pickup interface. Disable to use the original menus." ),
+             false, COPT_CURSES_HIDE );
+
+        add( "IMM_CRAFT_UI", page_id, to_translation( "Immersion crafting (preview)" ),
+             to_translation( "Use the three-panel crafting interface. F8 switches to the original menu." ),
+             false, COPT_CURSES_HIDE );
+
+        add( "IMM_CAMP_UI", page_id, to_translation( "Immersion camp management (preview)" ),
+             to_translation( "Open the camp management view at your bulletin board. F8 opens the native board." ),
+             false, COPT_CURSES_HIDE );
+
+        add( "IMM_MODERN_CONTROLS", page_id, to_translation( "Immersion modern controls" ),
+             to_translation( "Right-click world objects for native actions. Basic shows common actions, Most adds situational actions, All expands available commands. Escape or selecting Stop hauling / Release drops active dragging. Classic preserves original mouse controls." ),
+             { { "classic", to_translation( "Classic (off)" ) },
+               { "basic", to_translation( "Basic" ) },
+               { "most", to_translation( "Most actions" ) },
+               { "all", to_translation( "All actions" ) } },
+             "classic", COPT_CURSES_HIDE );
+
+        add( "IMM_UI_THEME", page_id, to_translation( "Immersion UI accent" ),
+             to_translation( "Select the shared accent for inventory, crafting and camp management." ),
+             { { "blue", to_translation( "Classic blue" ) }, { "charcoal", to_translation( "Charcoal" ) },
+               { "forest", to_translation( "Forest" ) }, { "amber", to_translation( "Amber" ) },
+               { "slate", to_translation( "Slate" ) }, { "purple", to_translation( "Purple" ) },
+               { "custom", to_translation( "Custom RGB" ) } },
+             "blue", COPT_CURSES_HIDE );
+
+        add( "IMM_UI_RED", page_id, to_translation( "Immersion accent red" ),
+             to_translation( "Custom accent red channel (0–255)." ), 0, 255, 33, COPT_CURSES_HIDE );
+        get_option( "IMM_UI_RED" ).setPrerequisite( "IMM_UI_THEME", { "custom" } );
+        add( "IMM_UI_GREEN", page_id, to_translation( "Immersion accent green" ),
+             to_translation( "Custom accent green channel (0–255)." ), 0, 255, 41, COPT_CURSES_HIDE );
+        get_option( "IMM_UI_GREEN" ).setPrerequisite( "IMM_UI_THEME", { "custom" } );
+        add( "IMM_UI_BLUE", page_id, to_translation( "Immersion accent blue" ),
+             to_translation( "Custom accent blue channel (0–255)." ), 0, 255, 102, COPT_CURSES_HIDE );
+        get_option( "IMM_UI_BLUE" ).setPrerequisite( "IMM_UI_THEME", { "custom" } );
+
+        add( "IMM_CATEGORY_COLORS", page_id, to_translation( "Immersion item category colors" ),
+             to_translation( "Color item names by category in the Immersion inventory and crafting menus." ),
+             true, COPT_CURSES_HIDE );
+
+        add( "IMM_EQUIPMENT_COMPARE", page_id, to_translation( "Immersion equipment comparison" ),
+             to_translation( "Compare hovered clothing and armor with the closest same-layer worn item." ),
+             true, COPT_CURSES_HIDE );
+
+        for( const auto &style : immersion_ui::category_styles ) {
+            add( style.option, page_id, to_translation( style.label ),
+                 to_translation( "Immersion item name color (six hexadecimal RGB digits)." ),
+                 std::string( style.rgb ), 6, COPT_CURSES_HIDE );
+        }
+
         add( "TILES", page_id, to_translation( "Choose tileset" ),
              to_translation( "Choose the tileset you want to use." ),
              build_tilesets_list(), "UltimateCataclysm", COPT_CURSES_HIDE
@@ -2774,6 +2831,36 @@ void options_manager::add_options_world_default()
     add( "ITEM_SPAWNRATE", "world_default", translation(), translation(), 0.01, 10.0, 1.0, 0.01,
          COPT_ALWAYS_HIDE
        );
+
+    add( "IMM_SURVIVOR_NETWORK", "world_default", to_translation( "Survivor radio network (Immersion)" ),
+         to_translation( "Receive occasional regional survivor reports on a powered portable radio. "
+                         "Uses real existing NPCs; does not generate loot or reveal the map." ),
+         true, COPT_NO_HIDE );
+
+    add( "IMM_LIVING_WORLD", "world_default", to_translation( "Living world (Immersion)" ),
+         to_translation( "Enable bounded off-screen travel and scavenging for new independent NPCs. "
+                         "Does not increase NPC spawning or simulate distant combat." ), true, COPT_NO_HIDE );
+
+    add( "IMM_NPC_AUTONOMY", "world_default", to_translation( "Local NPC autonomy (Immersion)" ),
+         to_translation( "Allow ordinary loaded survivors to pursue safe personal objectives, even after meeting you. No additional offscreen simulation." ),
+         true, COPT_NO_HIDE );
+    add( "IMM_NPC_ACTION_LOG", "world_default", to_translation( "NPC activity messages (Immersion)" ),
+         to_translation( "Show visible survivor storage, gifts and completed reading in the message log. Native audible speech and consumption messages are unchanged." ),
+         true, COPT_NO_HIDE );
+    add( "IMM_NPC_COMPANION_AUTONOMY", "world_default", to_translation( "Companion idle activities (Immersion)" ),
+         to_translation( "Allow waiting companions to read or relax without leaving their position. Orders and guard duties take priority." ),
+         false, COPT_NO_HIDE );
+
+    add( "IMM_HORDE_MIGRATION", "world_default", to_translation( "Persistent migrating hordes (Immersion)" ),
+         to_translation( "With Living World and wandering hordes enabled, move existing distant zombie groups "
+                         "in bounded steps instead of spawning additional hordes." ), true, COPT_NO_HIDE );
+    add( "IMM_DYNAMIC_SETTLEMENTS", "world_default", to_translation( "Dynamic settlements (Immersion)" ),
+         to_translation( "With Living World enabled, track real camp residents and independent survivor shelters." ),
+         true, COPT_NO_HIDE );
+    add( "IMM_LONG_SIEGE", "world_default", to_translation( "Population-scaled sieges (Immersion)" ),
+         to_translation( "With Living World, migration and settlements enabled, nearby existing hordes "
+                         "may converge on large communities. Replaces the Long Siege mod's periodic spawn checks." ),
+         true, COPT_NO_HIDE );
 
     add( "NPC_SPAWNTIME", "world_default", translation(), translation(), 0.0, 100.0, 4.0, 0.01,
          COPT_ALWAYS_HIDE

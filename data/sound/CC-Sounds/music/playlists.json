@@ -1,0 +1,97 @@
+[
+  {
+    "type": "playlist",
+    "playlists": [
+      {
+        "id": "title",
+        "shuffle": true,
+        "files": [
+          {
+            "file": "music/abandoned-industry.ogg",
+            "volume": 75
+          },
+          {
+            "file": "music/distant-shelter.ogg",
+            "volume": 75
+          },
+          {
+            "file": "music/empty-roads.ogg",
+            "volume": 75
+          },
+          {
+            "file": "music/after-the-rain.ogg",
+            "volume": 75
+          },
+          {
+            "file": "music/concrete-horizon.ogg",
+            "volume": 75
+          },
+          {
+            "file": "music/last-light.ogg",
+            "volume": 75
+          }
+        ]
+      },
+      {
+        "id": "mp3",
+        "shuffle": true,
+        "files": [
+          {
+            "file": "music/abandoned-industry.ogg",
+            "volume": 75
+          },
+          {
+            "file": "music/distant-shelter.ogg",
+            "volume": 75
+          },
+          {
+            "file": "music/empty-roads.ogg",
+            "volume": 75
+          },
+          {
+            "file": "music/after-the-rain.ogg",
+            "volume": 75
+          },
+          {
+            "file": "music/concrete-horizon.ogg",
+            "volume": 75
+          },
+          {
+            "file": "music/last-light.ogg",
+            "volume": 75
+          }
+        ]
+      },
+      {
+        "id": "sound",
+        "shuffle": true,
+        "files": [
+          {
+            "file": "music/abandoned-industry.ogg",
+            "volume": 75
+          },
+          {
+            "file": "music/distant-shelter.ogg",
+            "volume": 75
+          },
+          {
+            "file": "music/empty-roads.ogg",
+            "volume": 75
+          },
+          {
+            "file": "music/after-the-rain.ogg",
+            "volume": 75
+          },
+          {
+            "file": "music/concrete-horizon.ogg",
+            "volume": 75
+          },
+          {
+            "file": "music/last-light.ogg",
+            "volume": 75
+          }
+        ]
+      }
+    ]
+  }
+]

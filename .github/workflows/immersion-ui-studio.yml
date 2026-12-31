@@ -1,0 +1,108 @@
+name: Immersion UI Studio Windows x64
+on:
+  workflow_dispatch:
+  push:
+    branches: [development, main]
+    paths:
+      - 'tools/ui_studio/**'
+      - 'src/immersion_ui_studio*'
+      - 'src/third-party/imgui/**'
+      - '.github/workflows/immersion-ui-studio.yml'
+permissions:
+  contents: read
+concurrency:
+  group: immersion-ui-studio-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  studio:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lukka/run-vcpkg@v11
+        with:
+          vcpkgDirectory: '${{ runner.workspace }}/b/vcpkg'
+          vcpkgGitCommitId: 'f6672d8e480ccdecddfad3fd1b838ba369ffe6cd'
+          vcpkgJsonGlob: 'tools/ui_studio/vcpkg.json'
+      - name: Cache editor dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ${{ runner.temp }}/immersion-studio-archives
+            ${{ runner.workspace }}/b/vcpkg/downloads
+          key: immersion-studio-v1-${{ runner.os }}-f6672d8-${{ hashFiles('tools/ui_studio/vcpkg.json') }}
+          restore-keys: immersion-studio-v1-${{ runner.os }}-f6672d8-
+      - name: Configure UI Studio (no game compilation)
+        shell: pwsh
+        run: |
+          $archives = Join-Path $env:RUNNER_TEMP 'immersion-studio-archives'
+          New-Item -ItemType Directory -Force $archives | Out-Null
+          $env:VCPKG_BINARY_SOURCES = "clear;files,$archives,readwrite"
+          cmake -S tools/ui_studio -B studio-build -A x64 "-DCMAKE_TOOLCHAIN_FILE=${{ runner.workspace }}/b/vcpkg/scripts/buildsystems/vcpkg.cmake" -DVCPKG_TARGET_TRIPLET=x64-windows-static -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded
+          if ($LASTEXITCODE -ne 0) { throw 'Studio configure failed' }
+      - name: Build editor
+        run: cmake --build studio-build --config Release --parallel 4
+      - name: Extract original UltiCa preview assets
+        shell: pwsh
+        run: |
+          python -m pip install Pillow
+          if ($LASTEXITCODE -ne 0) { throw 'Pillow installation failed' }
+          python tools/ui_studio/extract_assets.py studio-build/Release/assets
+          if ($LASTEXITCODE -ne 0) { throw 'Asset extraction failed' }
+          & studio-build/Release/ImmersionUIStudio.exe verify-assets
+          if ($LASTEXITCODE -ne 0) { throw 'Preview asset load failed' }
+      - name: Regression tests and native screenshot rendering
+        shell: pwsh
+        run: |
+          ctest --test-dir studio-build -C Release --output-on-failure
+          if ($LASTEXITCODE -ne 0) { throw 'Studio regression failed' }
+          $exe = 'studio-build/Release/ImmersionUIStudio.exe'
+          & $exe export tools/ui_studio/examples/inventory.json studio-build/test-export/config/ui
+          if ($LASTEXITCODE -ne 0) { throw 'Export failed' }
+          & $exe validate studio-build/test-export/config/ui/inventory.json
+          if ($LASTEXITCODE -ne 0) { throw 'Export validation failed' }
+          foreach ($menu in @('inventory','crafting','npc','camp')) {
+            $bmp = Get-Item "studio-build/$menu.bmp"
+            if ($bmp.Length -lt 100000) { throw "Invalid preview: $menu" }
+          }
+          $tabs = @{
+            npc = @('overview','skills','social','health','gear','actions')
+            camp = @('overview','residents','architect','zones','work','schedule','production')
+            crafting = @('All','Weapons','Food','Armor','Tools','Medical','Electronics','Other','Ammo','Chemicals','Practice')
+          }
+          foreach ($menu in $tabs.Keys) {
+            $hashes = @()
+            foreach ($tab in $tabs[$menu]) {
+              $file = "studio-build/$menu-$tab.bmp"
+              & $exe render "tools/ui_studio/examples/$menu.json" $file 1600 900 $tab
+              if ($LASTEXITCODE -ne 0 -or !(Test-Path $file)) { throw "Failed render: $menu/$tab" }
+              $hashes += (Get-FileHash $file).Hash
+            }
+            if (($hashes | Sort-Object -Unique).Count -ne $tabs[$menu].Count) { throw "Duplicate previews: $menu" }
+          }
+      - name: Package portable editor
+        shell: pwsh
+        run: |
+          New-Item -Type Directory -Force package, package/previews | Out-Null
+          Copy-Item studio-build/Release/ImmersionUIStudio.exe package/
+          Copy-Item studio-build/Release/assets package/assets -Recurse
+          Copy-Item doc/IMMERSION_UI_STUDIO.md package/README.md
+          Copy-Item tools/ui_studio/examples package/examples -Recurse
+          Remove-Item package/examples/invalid.json
+          Copy-Item studio-build/*.bmp package/previews/
+          Copy-Item LICENSE* package/ -ErrorAction SilentlyContinue
+          New-Item -Type Directory -Force package/licenses | Out-Null
+          Copy-Item src/third-party/imgui/LICENSE.txt package/licenses/ImGui.txt
+          $share = 'studio-build/vcpkg_installed/x64-windows-static/share'
+          Get-ChildItem $share -Directory | ForEach-Object {
+            $copyright = Join-Path $_.FullName 'copyright'
+            if (Test-Path $copyright) {
+              Copy-Item $copyright "package/licenses/$($_.Name).txt"
+            }
+          }
+          Compress-Archive -Path package/* -DestinationPath Immersion-UI-Studio-Windows-x64.zip -Force
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Immersion-UI-Studio-Windows-x64
+          path: Immersion-UI-Studio-Windows-x64.zip
+          if-no-files-found: error

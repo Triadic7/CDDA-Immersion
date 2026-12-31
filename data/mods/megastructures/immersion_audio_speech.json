@@ -1,0 +1,58 @@
+[
+  {
+    "sound": "gargling.",
+    "type": "speech",
+    "volume": 10,
+    "speaker": [
+      "mon_ec_ms_maintenance"
+    ]
+  },
+  {
+    "sound": "gasping.",
+    "type": "speech",
+    "volume": 5,
+    "speaker": [
+      "mon_ec_ms_maintenance"
+    ]
+  },
+  {
+    "sound": "groaning.",
+    "type": "speech",
+    "volume": 20,
+    "speaker": [
+      "mon_ec_ms_maintenance"
+    ]
+  },
+  {
+    "sound": "growling.",
+    "type": "speech",
+    "volume": 15,
+    "speaker": [
+      "mon_ec_ms_maintenance"
+    ]
+  },
+  {
+    "sound": "grunting.",
+    "type": "speech",
+    "volume": 10,
+    "speaker": [
+      "mon_ec_ms_maintenance"
+    ]
+  },
+  {
+    "sound": "moaning.",
+    "type": "speech",
+    "volume": 20,
+    "speaker": [
+      "mon_ec_ms_maintenance"
+    ]
+  },
+  {
+    "sound": "wheezing.",
+    "type": "speech",
+    "volume": 10,
+    "speaker": [
+      "mon_ec_ms_maintenance"
+    ]
+  }
+]

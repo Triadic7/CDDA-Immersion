@@ -93,6 +93,7 @@
 #include "npc.h"
 #include "omdata.h"
 #include "options.h"
+#include "immersion_survivor_radio.h"
 #include "output.h"
 #include "overmap.h"
 #include "overmap_ui.h"
@@ -2496,7 +2497,7 @@ std::optional<int> iuse::water_purifier( Character *p, item *it, const tripoint_
 
 
 // Part of iuse::water_tablets, but with the user interaction split out so it can be unit tested
-std::optional<int> iuse::purify_water( Character *p, item *purifier, item_location &water )
+std::optional<int> iuse::purify_water( Character *p, item *purifier, item_location &water, bool personal )
 {
     const double default_ratio = 4; // Existing pur_tablets will not have the var
     const int max_water_per_tablet = static_cast<int>( purifier->get_var( "water_per_tablet",
@@ -2517,13 +2518,16 @@ std::optional<int> iuse::purify_water( Character *p, item *purifier, item_locati
     float to_consume_f = charges_of_water;
     to_consume_f /= max_water_per_tablet;
 
-    const int available = p->crafting_inventory().count_item( itype_pur_tablets );
+    const int available = ( personal ? p->crafting_inventory( p->pos_bub(), -1 ) :
+                            p->crafting_inventory() ).count_item( itype_pur_tablets );
     if( available * max_water_per_tablet >= charges_of_water ) {
         int to_consume = std::ceil( to_consume_f );
         p->add_msg_if_player( m_info, _( "Purifying %i water using %i %s" ), charges_of_water, to_consume,
                               purifier->tname( to_consume ) );
         // Pull from surrounding map first because it will update to_consume
-        get_map().use_amount( p->pos_bub(), PICKUP_RANGE, itype_pur_tablets, to_consume );
+        if( !personal ) {
+            get_map().use_amount( p->pos_bub(), PICKUP_RANGE, itype_pur_tablets, to_consume );
+        }
         // Then pull from inventory
         if( to_consume > 0 ) {
             p->use_amount( itype_pur_tablets, to_consume );
@@ -2578,6 +2582,12 @@ std::optional<int> iuse::radio_off( Character *p, item *it, const tripoint_bub_m
     } else {
         p->add_msg_if_player( _( "You turn the radio on." ) );
         it->convert( itype_radio_on, p ).active = true;
+        // A newly tuned portable receiver defaults to the survivor channel.
+        // Remember an explicit station choice across power cycles.
+        if( get_option<bool>( "IMM_SURVIVOR_NETWORK" ) && it->frequency == 0 &&
+            !it->has_var( "imm_survivor_tuned" ) ) {
+            it->frequency = immersion_survivor_radio::frequency;
+        }
     }
     return 1;
 }
@@ -2600,6 +2610,10 @@ std::optional<int> iuse::directional_antenna( Character *p, item *, const tripoi
         return std::nullopt;
     }
     const item radio = *radios.front();
+    if( radio.frequency == immersion_survivor_radio::frequency ) {
+        p->add_msg_if_player( m_info, _( "The survivor channel has no fixed transmitter to locate." ) );
+        return std::nullopt;
+    }
     // Find the radio station it's tuned to (if any)
     const radio_tower_reference tref = overmap_buffer.find_radio_station( radio.frequency );
     if( !tref ) {
@@ -2637,8 +2651,19 @@ static int radio_static_chance( const radio_tower_reference &tref )
                  ( max_strength - RADIO_MIN_STRENGTH ) );
 }
 
-std::optional<int> iuse::radio_tick( Character *, item *it, const tripoint_bub_ms &pos )
+std::optional<int> iuse::radio_tick( Character *carrier, item *it, const tripoint_bub_ms &pos )
 {
+    if( it->frequency == immersion_survivor_radio::frequency &&
+        get_option<bool>( "IMM_SURVIVOR_NETWORK" ) ) {
+        // Native process_tool has already checked and consumed power.
+        // Only the avatar's carried receiver hears the network; ground and NPC
+        // radios must not consume the avatar's live broadcast opportunity.
+        if( carrier == &get_avatar() && calendar::once_every( 1_minutes ) &&
+            !carrier->has_effect( effect_sleep ) && !carrier->is_deaf() ) {
+            overmap_buffer.receive_survivor_radio( calendar::turn, carrier->pos_abs_omt() );
+        }
+        return 1;
+    }
     std::string message = _( "Radio: Kssssssssssssh." );
     const radio_tower_reference tref = overmap_buffer.find_radio_station( it->frequency );
     add_msg_debug( debugmode::DF_RADIO, "Set freq: %d", it->frequency );
@@ -2691,7 +2716,7 @@ std::optional<int> iuse::radio_tick( Character *, item *it, const tripoint_bub_m
     return 1;
 }
 
-std::optional<int> iuse::radio_on( Character *, item *it, const tripoint_bub_ms & )
+std::optional<int> iuse::radio_on( Character *p, item *it, const tripoint_bub_ms & )
 {
 
     const auto tower_desc = []( const int noise ) {
@@ -2710,7 +2735,8 @@ std::optional<int> iuse::radio_on( Character *, item *it, const tripoint_bub_ms 
     };
 
     std::vector<radio_tower_reference> options = overmap_buffer.find_all_radio_stations();
-    if( options.empty() ) {
+    const bool survivor_enabled = get_option<bool>( "IMM_SURVIVOR_NETWORK" );
+    if( options.empty() && !survivor_enabled ) {
         popup( SNIPPET.random_from_category( "radio_scan_no_stations" )->translated() );
     }
     uilist scanlist;
@@ -2732,10 +2758,36 @@ std::optional<int> iuse::radio_on( Character *, item *it, const tripoint_bub_ms 
         add_msg_debug( debugmode::DF_RADIO, "  %d: %d at (%d %d) str [%d/%d]", i + 1, tref.tower->frequency,
                        dbgpos.x(), dbgpos.y(), tref.signal_strength, tref.tower->strength );
     }
+    if( survivor_enabled ) {
+        const std::string selected = it->frequency == immersion_survivor_radio::frequency ?
+                                     pgettext( "radio station", " (selected)" ) : "";
+        scanlist.addentry_desc( options.size(), true, MENU_AUTOASSIGN,
+                                string_format( _( "Survivor network%s" ), selected ),
+                                _( "Occasional transmissions from regional survivors. No fixed tower." ) );
+    }
+    const int debug_entry = static_cast<int>( options.size() ) + 1;
+    if( survivor_enabled && debug_mode && p != nullptr ) {
+        scanlist.addentry_desc( debug_entry, true, MENU_AUTOASSIGN,
+                                _( "Survivor network diagnostics (debug)" ),
+                                _( "Inspect loaded contacts and last transmission attempt without sending anything." ) );
+    }
     scanlist.query();
     const int sel = scanlist.ret;
+    if( survivor_enabled && debug_mode && p != nullptr && sel == debug_entry ) {
+        const std::string receiver = string_format( "Receiver: %s; charges: %d; hearing: %s\n",
+                                     it->active ? "on" : "off", it->ammo_remaining( p ),
+                                     p->is_deaf() ? "deaf" : "able to hear" );
+        popup( "%s", receiver + overmap_buffer.survivor_radio_diagnostics( calendar::turn,
+               p->pos_abs_omt() ) );
+        return 0;
+    }
     if( sel >= 0 && static_cast<size_t>( sel ) < options.size() ) {
         it->frequency = options[sel].tower->frequency;
+        it->set_var( "imm_survivor_tuned", "1" );
+    } else if( survivor_enabled && sel >= 0 && static_cast<size_t>( sel ) == options.size() ) {
+        it->frequency = immersion_survivor_radio::frequency;
+        it->set_var( "imm_survivor_tuned", "1" );
+        sfx::fade_audio_channel( sfx::channel::radio, 100 );
     }
     return 1;
 }
@@ -3915,6 +3967,13 @@ void iuse::play_music( Character *p, const tripoint_bub_ms &source, const int vo
         }
     };
 
+    if( volume == 0 && p && p->is_npc() ) {
+        if( lambda_should_do_effects( p ) ) {
+            lambda_add_music_effects( *p );
+        }
+        return;
+    }
+
     // check NPCs that can hear the source of the music
     for( npc &guy : g->all_npcs() ) {
         if( guy.is_active() && lambda_should_do_effects( &guy ) ) {
@@ -3946,11 +4005,19 @@ void iuse::play_music( Character *p, const tripoint_bub_ms &source, const int vo
     }
 }
 
-std::optional<int> iuse::mp3_on( Character *p, item *, const tripoint_bub_ms &pos )
+std::optional<int> iuse::mp3_on( Character *p, item *device, const tripoint_bub_ms &pos )
 {
+    if( device->has_var( "imm_auto_music" ) &&
+        ( !p || !p->is_npc() || device->get_var( "imm_auto_music", 0.0 ) != p->getID().get_value() ) ) {
+        device->erase_var( "imm_auto_music" );
+        device->convert( itype_mp3, p ).active = false;
+        return 0;
+    }
     // mp3 player in inventory, we can listen
     play_music( p, pos, 0, 20 );
-    music::activate_music_id( music::music_id::mp3 );
+    if( !p || p->is_avatar() ) {
+        music::activate_music_id( music::music_id::mp3 );
+    }
     return 1;
 }
 
@@ -3971,7 +4038,9 @@ std::optional<int> iuse::mp3_deactivate( Character *p, item *it, const tripoint_
         it->convert( itype_afs_wraitheon_smartphone, p ).active = false;
     }
     p->mod_moves( -200 );
-    music::deactivate_music_id( music::music_id::mp3 );
+    if( p->is_avatar() ) {
+        music::deactivate_music_id( music::music_id::mp3 );
+    }
 
     return 0;
 

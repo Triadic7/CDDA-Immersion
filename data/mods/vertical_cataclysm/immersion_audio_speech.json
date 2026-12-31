@@ -1,0 +1,146 @@
+[
+  {
+    "sound": "\"BASTARD!\"",
+    "type": "speech",
+    "volume": 12,
+    "speaker": [
+      "mon_ec_vc_caretaker"
+    ]
+  },
+  {
+    "sound": "\"BITCH!\"",
+    "type": "speech",
+    "volume": 12,
+    "speaker": [
+      "mon_ec_vc_caretaker"
+    ]
+  },
+  {
+    "sound": "\"DIE!\"",
+    "type": "speech",
+    "volume": 12,
+    "speaker": [
+      "mon_ec_vc_caretaker"
+    ]
+  },
+  {
+    "sound": "\"FUCK!\"",
+    "type": "speech",
+    "volume": 12,
+    "speaker": [
+      "mon_ec_vc_caretaker"
+    ]
+  },
+  {
+    "sound": "exasperated screaming.",
+    "type": "speech",
+    "volume": 12,
+    "speaker": [
+      "mon_ec_vc_caretaker"
+    ]
+  },
+  {
+    "sound": "garbled speech.",
+    "type": "speech",
+    "volume": 8,
+    "speaker": [
+      "mon_ec_vc_caretaker"
+    ]
+  },
+  {
+    "sound": "gargling.",
+    "type": "speech",
+    "volume": 10,
+    "speaker": [
+      "mon_ec_vc_security"
+    ]
+  },
+  {
+    "sound": "gasping.",
+    "type": "speech",
+    "volume": 5,
+    "speaker": [
+      "mon_ec_vc_security"
+    ]
+  },
+  {
+    "sound": "groaning.",
+    "type": "speech",
+    "volume": 20,
+    "speaker": [
+      "mon_ec_vc_security"
+    ]
+  },
+  {
+    "sound": "growling.",
+    "type": "speech",
+    "volume": 15,
+    "speaker": [
+      "mon_ec_vc_security"
+    ]
+  },
+  {
+    "sound": "grunting.",
+    "type": "speech",
+    "volume": 10,
+    "speaker": [
+      "mon_ec_vc_security"
+    ]
+  },
+  {
+    "sound": "heavy breathing.",
+    "type": "speech",
+    "volume": 5,
+    "speaker": [
+      "mon_ec_vc_caretaker"
+    ]
+  },
+  {
+    "sound": "incoherent yelling.",
+    "type": "speech",
+    "volume": 12,
+    "speaker": [
+      "mon_ec_vc_caretaker"
+    ]
+  },
+  {
+    "sound": "loud grunting.",
+    "type": "speech",
+    "volume": 10,
+    "speaker": [
+      "mon_ec_vc_caretaker"
+    ]
+  },
+  {
+    "sound": "loud screaming.",
+    "type": "speech",
+    "volume": 12,
+    "speaker": [
+      "mon_ec_vc_caretaker"
+    ]
+  },
+  {
+    "sound": "moaning.",
+    "type": "speech",
+    "volume": 20,
+    "speaker": [
+      "mon_ec_vc_security"
+    ]
+  },
+  {
+    "sound": "mutterings.",
+    "type": "speech",
+    "volume": 5,
+    "speaker": [
+      "mon_ec_vc_caretaker"
+    ]
+  },
+  {
+    "sound": "wheezing.",
+    "type": "speech",
+    "volume": 10,
+    "speaker": [
+      "mon_ec_vc_security"
+    ]
+  }
+]

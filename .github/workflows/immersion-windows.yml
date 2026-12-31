@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/immersion-windows.yml'
       - 'src/**'
+      - 'tests/**'
       - 'data/**'
       - 'gfx/**'
       - 'lang/**'
@@ -14,12 +15,18 @@ on:
       - 'build-data/**'
       - '.github/vcpkg_triplets/**'
       - 'Makefile'
+      - 'CMakeLists.txt'
+      - 'cmake/**'
+      - 'third-party/**'
+      - 'vcpkg.json'
+      - 'vcpkg-configuration.json'
       - 'LICENSE*'
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: immersion-windows-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   windows:
     runs-on: windows-2022
@@ -29,16 +36,105 @@ jobs:
       CDDA_RELEASE_BUILD: 1
       VCPKG_OVERLAY_TRIPLETS: ${{ github.workspace }}\.github\vcpkg_triplets
     steps:
+      # One-time queued build: retain normal same-branch concurrency and fail closed
+      # if the specifically requested predecessor did not succeed.
+      - name: Verify predecessor and avoid duplicate queued builds
+        if: github.event_name == 'push' && github.ref == 'refs/heads/development' && github.event.before == 'c08789f08cca6b9b7ff60c86dd5a8dcded218f0c' && github.event.head_commit.message == 'Queue Visual and Audio Polish 1.0 after Windows run 52136873265'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $priorJson = gh api "repos/$env:GITHUB_REPOSITORY/actions/runs/52136873265"
+          if ($LASTEXITCODE -ne 0) { throw 'Could not verify predecessor workflow run' }
+          $prior = $priorJson | ConvertFrom-Json
+          if ($prior.head_sha -ne '6968cca6242c2a3a803924a621c81d9efa846cc8' -or $prior.head_branch -ne 'development' -or
+              $prior.status -ne 'completed' -or $prior.conclusion -ne 'success') {
+            throw "Follow-up build not started: predecessor status=$($prior.status) conclusion=$($prior.conclusion)"
+          }
+          $runsJson = gh api --method GET "repos/$env:GITHUB_REPOSITORY/actions/workflows/immersion-windows.yml/runs" -f branch=development -f head_sha=c08789f08cca6b9b7ff60c86dd5a8dcded218f0c -F per_page=100
+          if ($LASTEXITCODE -ne 0) { throw 'Could not verify whether the requested source was already built' }
+          $runs = ($runsJson | ConvertFrom-Json).workflow_runs
+          $duplicate = $runs | Where-Object {
+            $_.id -ne [long]$env:GITHUB_RUN_ID -and
+            ($_.status -ne 'completed' -or $_.conclusion -eq 'success')
+          }
+          if ($duplicate) { throw "Follow-up build not started: a build for the requested source already exists ($($duplicate.id -join ', '))" }
+          Write-Host 'Predecessor succeeded; compiling the requested source exactly once.'
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/development' && github.event.before == 'c08789f08cca6b9b7ff60c86dd5a8dcded218f0c' && github.event.head_commit.message == 'Queue Visual and Audio Polish 1.0 after Windows run 52136873265') && 'c08789f08cca6b9b7ff60c86dd5a8dcded218f0c' || github.sha }}
+      - name: Check Immersion JSON and structure
+        shell: pwsh
+        run: |
+          python build-scripts/validate_immersion_data.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python build-scripts/validate_benchmark_architecture.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify expanded soundpack and coverage
+        shell: pwsh
+        run: |
+          python .github/scripts/validate_immersion_audio.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python .github/scripts/audit_immersion_audio_coverage.py --check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Identify compatible verified compiled-engine cache
+        id: engine-identity
+        shell: pwsh
+        run: |
+          $legacy = '0fb9e53927b89ca12fca58e36b977fb163e7ab60'
+          git fetch --depth=1 origin $legacy
+          if ($LASTEXITCODE -eq 0) {
+            git diff --quiet $legacy HEAD -- src tests msvc-full-features build-data .github/vcpkg_triplets vcpkg.json vcpkg-configuration.json Makefile CMakeLists.txt cmake third-party
+            if ($LASTEXITCODE -eq 0) {
+              "legacy-key=immersion-engine-v1-Windows-d6b78e303726dae1625d234a2c53cdcc3d3c9ab19873cae7c2f841303848a8d2" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+            }
+          }
+          exit 0
+      - name: Restore compiled engine and test binaries
+        id: engine-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            cataclysm-tiles.exe
+            cataclysm-tiles.stripped.pdb
+            Cataclysm-test-vcpkg-static*.exe
+            *.dll
+            zzip.exe
+            tools/format/json_formatter.exe
+            tools/format/*.dll
+          key: ${{ steps.engine-identity.outputs.legacy-key || format('immersion-engine-v2-{0}-{1}', runner.os, hashFiles('src/**', 'tests/**', 'msvc-full-features/**', 'build-data/**', '.github/vcpkg_triplets/**', 'vcpkg.json', 'vcpkg-configuration.json', 'Makefile', 'CMakeLists.txt', 'cmake/**', 'third-party/**')) }}
       - uses: lukka/get-cmake@latest
+        if: steps.engine-cache.outputs.cache-hit != 'true'
         with:
           cmakeVersion: 3.31.6
       - uses: microsoft/setup-msbuild@v2
+        if: steps.engine-cache.outputs.cache-hit != 'true'
       - uses: lukka/run-vcpkg@v11
+        if: steps.engine-cache.outputs.cache-hit != 'true'
         with:
           vcpkgDirectory: '${{ runner.workspace }}/b/vcpkg'
           vcpkgGitCommitId: 'f6672d8e480ccdecddfad3fd1b838ba369ffe6cd'
+      - name: Restore vcpkg packages and downloads
+        if: steps.engine-cache.outputs.cache-hit != 'true'
+        id: vcpkg-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ${{ runner.temp }}\immersion-vcpkg-archives
+            ${{ runner.workspace }}\b\vcpkg\downloads
+          key: immersion-vcpkg-v1-${{ runner.os }}-x64-windows-static-f6672d8-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json', 'msvc-full-features/**/vcpkg.json', 'msvc-full-features/**/vcpkg-configuration.json', '.github/vcpkg_triplets/**') }}
+          restore-keys: |
+            immersion-vcpkg-v1-${{ runner.os }}-x64-windows-static-f6672d8-
+      - name: Configure vcpkg binary archive cache
+        if: steps.engine-cache.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          $archives = Join-Path $env:RUNNER_TEMP 'immersion-vcpkg-archives'
+          New-Item -ItemType Directory -Force -Path $archives | Out-Null
+          "VCPKG_DEFAULT_BINARY_CACHE=$archives" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "VCPKG_BINARY_SOURCES=clear;default,readwrite" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
       - name: Integrate vcpkg
+        if: steps.engine-cache.outputs.cache-hit != 'true'
         run: vcpkg integrate install --vcpkg-root '${{ runner.workspace }}\b\vcpkg'
       - uses: msys2/setup-msys2@v2
         with:
@@ -50,17 +146,115 @@ jobs:
       - name: Write version metadata
         shell: pwsh
         run: |
+          $sourceSha = (git rev-parse HEAD).Trim()
+          if ($LASTEXITCODE -ne 0 -or !$sourceSha) { throw 'Could not identify the checked-out source' }
           @(
             'CDDA Immersion - Windows x64'
             'Upstream baseline: 588986c1f8542ca74b7efd8ffd84594ff065b6de'
-            "Immersion commit: $env:GITHUB_SHA"
-            "Commit URL: $env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/commit/$env:GITHUB_SHA"
+            "Immersion commit: $sourceSha"
+            "Commit URL: $env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/commit/$sourceSha"
           ) | Set-Content -Encoding utf8 VERSION.txt
+      - name: Prefetch pinned PDCurses archive with verified SHA512
+        if: steps.engine-cache.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          $downloads = Join-Path '${{ runner.workspace }}\b\vcpkg' 'downloads'
+          New-Item -ItemType Directory -Force -Path $downloads | Out-Null
+          $archive = Join-Path $downloads 'wmcbrine-PDCurses-3.9.tar.gz'
+          $expected = '4fd7c1221c5f34d94069a563dda7a796653148d903bc9023afe134b0f13bdc8b5d30000dfc80ab800e46e58b395ac2fb494d1316b80914998de5bacf0d7f3558'
+          $urls = @('https://codeload.github.com/wmcbrine/PDCurses/tar.gz/refs/tags/3.9', 'https://github.com/wmcbrine/PDCurses/archive/3.9.tar.gz')
+          foreach ($url in $urls) {
+            if ((Test-Path $archive) -and ((Get-FileHash $archive -Algorithm SHA512).Hash -eq $expected)) { break }
+            Remove-Item $archive -ErrorAction SilentlyContinue
+            try {
+              Invoke-WebRequest -Uri $url -OutFile $archive -TimeoutSec 120 -ErrorAction Stop
+            } catch { Write-Warning $_ }
+          }
+          if (!(Test-Path $archive) -or ((Get-FileHash $archive -Algorithm SHA512).Hash -ne $expected)) {
+            Remove-Item $archive -ErrorAction SilentlyContinue
+            throw 'Pinned PDCurses archive could not be downloaded or verified'
+          }
+          "VCPKG_DOWNLOADS=$downloads" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
       - name: Build game and companion tools
+        if: steps.engine-cache.outputs.cache-hit != 'true'
         shell: pwsh
         run: |
           msbuild -m -p:Configuration=Release -p:Platform=x64 "-target:Cataclysm-vcpkg-static;JsonFormatter-vcpkg-static;zzip" msvc-full-features\Cataclysm-vcpkg-static.sln
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Build engine regression tests
+        if: steps.engine-cache.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          msbuild -m -p:Configuration=Release -p:Platform=x64 "-target:Cataclysm-test-vcpkg-static" msvc-full-features\Cataclysm-vcpkg-static.sln
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Save vcpkg packages and downloads before regression tests
+        if: steps.engine-cache.outputs.cache-hit != 'true' && steps.vcpkg-cache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ${{ runner.temp }}\immersion-vcpkg-archives
+            ${{ runner.workspace }}\b\vcpkg\downloads
+          key: ${{ steps.vcpkg-cache.outputs.cache-primary-key }}
+      - name: Verify compiled binaries
+        shell: pwsh
+        run: |
+          foreach ($file in @('cataclysm-tiles.exe','cataclysm-tiles.stripped.pdb','zzip.exe','tools/format/json_formatter.exe')) {
+            if (!(Test-Path $file)) { throw "Missing compiled output: $file" }
+          }
+          if (!(Get-ChildItem -File -Filter 'Cataclysm-test-vcpkg-static*.exe')) { throw 'Missing regression executable' }
+      - name: Save compiled binaries before regression tests
+        if: steps.engine-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            cataclysm-tiles.exe
+            cataclysm-tiles.stripped.pdb
+            Cataclysm-test-vcpkg-static*.exe
+            *.dll
+            zzip.exe
+            tools/format/json_formatter.exe
+            tools/format/*.dll
+          key: ${{ steps.engine-cache.outputs.cache-primary-key }}
+      - name: Preserve reusable binaries as downloadable artifact
+        if: steps.engine-cache.outputs.cache-hit != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: CDDA-Immersion-compiled-binaries
+          path: |
+            cataclysm-tiles.exe
+            cataclysm-tiles.stripped.pdb
+            Cataclysm-test-vcpkg-static*.exe
+            *.dll
+            zzip.exe
+            tools/format/json_formatter.exe
+            tools/format/*.dll
+          if-no-files-found: error
+          retention-days: 30
+      - name: Run core and all-mod Immersion smoke tests
+        shell: pwsh
+        run: |
+          $test = Get-ChildItem -Path . -File -Filter 'Cataclysm-test-vcpkg-static*.exe' | Select-Object -First 1
+          if (-not $test) { throw 'Cataclysm test executable missing from repository root' }
+          $mods = (python build-scripts/validate_immersion_data.py --mods-only).Trim()
+          if ($LASTEXITCODE -ne 0 -or -not $mods) { throw 'Could not discover Immersion mods' }
+          New-Item -ItemType Directory -Force -Path immersion-test-logs | Out-Null
+          & $test.FullName '[immersion]' --rng-seed 12345 --order lex --drop-world --user-dir immersion-test-core 2>&1 |
+            Tee-Object -FilePath immersion-test-logs/core.txt
+          $core = $LASTEXITCODE
+          $options = 'IMM_LIVING_WORLD:true,IMM_HORDE_MIGRATION:true,IMM_DYNAMIC_SETTLEMENTS:true,IMM_LONG_SIEGE:true,WANDER_SPAWNS:true'
+          & $test.FullName '[immersion],[immersion_enabled]' --mods $mods --option_overrides $options --rng-seed 12345 --order lex --drop-world --user-dir immersion-test-all-mods 2>&1 |
+            Tee-Object -FilePath immersion-test-logs/all-mods.txt
+          $full = $LASTEXITCODE
+          if ($core -ne 0 -or $full -ne 0) { throw "Regression tests failed: core=$core all-mods=$full" }
+      - name: Upload regression logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: CDDA-Immersion-smoke-logs
+          path: immersion-test-logs/
+          if-no-files-found: ignore
+          retention-days: 30
       - name: Package portable game folder
         shell: pwsh
         run: |
@@ -69,6 +263,8 @@ jobs:
           if (-not (Test-Path 'bindist/cataclysm-tiles.exe')) { throw 'Executable missing' }
           if (-not (Test-Path 'bindist/data/json')) { throw 'Game data missing' }
           if (-not (Test-Path 'bindist/gfx')) { throw 'Graphics missing' }
+          if (-not (Test-Path 'bindist/data/sound/CC-Sounds')) { throw 'Bundled soundpack missing' }
+          if (-not (Test-Path 'bindist/data/mods/immersion_furniture_core/architecture_e27_segments.png')) { throw 'Architecture sprites missing' }
           if (-not (Test-Path 'cataclysmdda-0.I.zip')) { throw 'Package missing' }
       - uses: actions/upload-artifact@v4
         with:

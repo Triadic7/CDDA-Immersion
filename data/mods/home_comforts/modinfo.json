@@ -1,0 +1,13 @@
+[
+  {
+    "type": "MOD_INFO",
+    "id": "everyday_home_comforts",
+    "name": "Everyday Cataclysm: Home Comforts",
+    "description": "Craft board games, soft furnishings, and decorations for a more comfortable survivor home.",
+    "category": "content",
+    "dependencies": [
+      "dda"
+    ],
+    "version": "1.0.0"
+  }
+]

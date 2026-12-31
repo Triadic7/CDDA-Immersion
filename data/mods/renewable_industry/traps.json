@@ -1,0 +1,18 @@
+[
+  {
+    "type": "trap",
+    "id": "tr_ec_ri_raincatcher",
+    "name": "wide framed raincatcher",
+    "color": "blue",
+    "symbol": "V",
+    "visibility": -1,
+    "avoidance": 0,
+    "difficulty": 0,
+    "action": "none",
+    "drops": [
+      "ec_ri_raincatcher"
+    ],
+    "benign": true,
+    "funnel_radius": 500
+  }
+]

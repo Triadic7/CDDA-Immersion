@@ -1,0 +1,534 @@
+[
+  {
+    "type": "furniture",
+    "id": "f_ec_sw_rough_bench",
+    "name": "rough workshop bench",
+    "description": "A simple plank work surface for a survivor who lacks welding equipment.  It gives a modest crafting bonus.",
+    "looks_like": "f_table",
+    "symbol": "#",
+    "color": "brown",
+    "move_cost_mod": 2,
+    "coverage": 40,
+    "required_str": 5,
+    "flags": [
+      "TRANSPARENT",
+      "PLACE_ITEM",
+      "EASY_DECONSTRUCT",
+      "SMALL_HIDE",
+      "FLAMMABLE",
+      "ORGANIC",
+      "MOUNTABLE",
+      "FLAT_SURF"
+    ],
+    "max_volume": "200 L",
+    "deconstruct": {
+      "items": [
+        {
+          "item": "2x4",
+          "count": 6
+        },
+        {
+          "item": "nail",
+          "charges": 12
+        }
+      ]
+    },
+    "bash": {
+      "str_min": 12,
+      "str_max": 50,
+      "sound": "crash!",
+      "sound_fail": "whump.",
+      "items": [
+        {
+          "item": "2x4",
+          "count": 3
+        }
+      ]
+    },
+    "examine_action": "workbench",
+    "crafting_pseudo_item": "medium_surface_pseudo",
+    "workbench": {
+      "multiplier": 1.1,
+      "mass": 200000,
+      "volume": "75 L"
+    }
+  },
+  {
+    "type": "furniture",
+    "id": "f_ec_sw_carpentry_bench",
+    "name": "carpenter's bench",
+    "description": "A broad, braced wooden bench with an installed clamp for holding work securely.  Supplies a clamping quality of 1.",
+    "looks_like": "f_workbench",
+    "symbol": "#",
+    "color": "brown",
+    "move_cost_mod": 2,
+    "coverage": 40,
+    "required_str": 8,
+    "flags": [
+      "TRANSPARENT",
+      "PLACE_ITEM",
+      "EASY_DECONSTRUCT",
+      "SMALL_HIDE",
+      "FLAMMABLE",
+      "ORGANIC",
+      "MOUNTABLE",
+      "FLAT_SURF"
+    ],
+    "max_volume": "200 L",
+    "deconstruct": {
+      "items": [
+        {
+          "item": "2x4",
+          "count": 8
+        },
+        {
+          "item": "wood_panel",
+          "count": 1
+        },
+        {
+          "item": "nail",
+          "charges": 20
+        },
+        {
+          "item": "clamp",
+          "count": 1
+        }
+      ]
+    },
+    "bash": {
+      "str_min": 12,
+      "str_max": 50,
+      "sound": "crash!",
+      "sound_fail": "whump.",
+      "items": [
+        {
+          "item": "2x4",
+          "count": 4
+        },
+        {
+          "item": "clamp",
+          "count": 1
+        }
+      ]
+    },
+    "examine_action": "workbench",
+    "crafting_pseudo_item": "ec_sw_pseudo_carpentry",
+    "workbench": {
+      "multiplier": 1.2,
+      "mass": 300000,
+      "volume": "150 L"
+    }
+  },
+  {
+    "type": "furniture",
+    "id": "f_ec_sw_vise_bench",
+    "name": "vise-equipped workbench",
+    "description": "A sturdy workshop bench with a securely bolted bench vise.  Provides clamping 3 and light anvil work (1) for crafting.",
+    "looks_like": "f_workbench",
+    "symbol": "#",
+    "color": "light_gray",
+    "move_cost_mod": 2,
+    "coverage": 40,
+    "required_str": 10,
+    "flags": [
+      "TRANSPARENT",
+      "PLACE_ITEM",
+      "EASY_DECONSTRUCT",
+      "SMALL_HIDE",
+      "MOUNTABLE",
+      "FLAT_SURF"
+    ],
+    "max_volume": "200 L",
+    "deconstruct": {
+      "items": [
+        {
+          "item": "workbench",
+          "count": 1
+        },
+        {
+          "item": "bench_vise",
+          "count": 1
+        },
+        {
+          "item": "nuts_bolts",
+          "charges": 4
+        }
+      ]
+    },
+    "bash": {
+      "str_min": 20,
+      "str_max": 80,
+      "sound": "metal screeching!",
+      "sound_fail": "clang!",
+      "items": [
+        {
+          "item": "bench_vise",
+          "count": 1
+        }
+      ]
+    },
+    "examine_action": "workbench",
+    "crafting_pseudo_item": "ec_sw_pseudo_vise",
+    "workbench": {
+      "multiplier": 1.2,
+      "mass": 500000,
+      "volume": "200 L"
+    }
+  },
+  {
+    "type": "furniture",
+    "id": "f_ec_sw_precision_bench",
+    "name": "precision workbench",
+    "description": "A workbench fitted with manual drilling, filing, grinding, screw-driving, wrenching and clamping tools.  The installed tools are available as crafting qualities, not portable tool actions.",
+    "looks_like": "f_workbench",
+    "symbol": "#",
+    "color": "light_gray",
+    "move_cost_mod": 2,
+    "coverage": 40,
+    "required_str": 10,
+    "flags": [
+      "TRANSPARENT",
+      "PLACE_ITEM",
+      "EASY_DECONSTRUCT",
+      "SMALL_HIDE",
+      "MOUNTABLE",
+      "FLAT_SURF"
+    ],
+    "max_volume": "200 L",
+    "deconstruct": {
+      "items": [
+        {
+          "item": "workbench",
+          "count": 1
+        },
+        {
+          "item": "sheet_metal_small",
+          "count": 2
+        },
+        {
+          "item": "nuts_bolts",
+          "charges": 6
+        },
+        {
+          "item": "hand_drill",
+          "count": 1
+        },
+        {
+          "item": "metal_file",
+          "count": 1
+        },
+        {
+          "item": "screwdriver_set",
+          "count": 1
+        },
+        {
+          "item": "wrench",
+          "count": 1
+        },
+        {
+          "item": "pliers_locking",
+          "count": 1
+        }
+      ]
+    },
+    "bash": {
+      "str_min": 20,
+      "str_max": 80,
+      "sound": "metal screeching!",
+      "sound_fail": "clang!",
+      "items": [
+        {
+          "item": "sheet_metal_small",
+          "count": 1
+        },
+        {
+          "item": "hand_drill",
+          "count": 1
+        }
+      ]
+    },
+    "examine_action": "workbench",
+    "crafting_pseudo_item": "ec_sw_pseudo_precision",
+    "workbench": {
+      "multiplier": 1.2,
+      "mass": 300000,
+      "volume": "100 L"
+    }
+  },
+  {
+    "type": "furniture",
+    "id": "f_ec_sw_assembly_table",
+    "name": "reinforced assembly table",
+    "description": "A broad reinforced metal workbench for bulky assemblies and demanding projects.  Larger than an ordinary workbench, with a modest extra crafting-speed bonus.",
+    "looks_like": "f_metal_table",
+    "symbol": "#",
+    "color": "light_gray",
+    "move_cost_mod": 2,
+    "coverage": 40,
+    "required_str": 12,
+    "flags": [
+      "TRANSPARENT",
+      "PLACE_ITEM",
+      "EASY_DECONSTRUCT",
+      "SMALL_HIDE",
+      "MOUNTABLE",
+      "FLAT_SURF"
+    ],
+    "max_volume": "350 L",
+    "deconstruct": {
+      "items": [
+        {
+          "item": "workbench",
+          "count": 1
+        },
+        {
+          "item": "sheet_metal",
+          "count": 1
+        },
+        {
+          "item": "pipe",
+          "count": 6
+        },
+        {
+          "item": "nuts_bolts",
+          "charges": 12
+        }
+      ]
+    },
+    "bash": {
+      "str_min": 20,
+      "str_max": 80,
+      "sound": "metal screeching!",
+      "sound_fail": "clang!",
+      "items": [
+        {
+          "item": "sheet_metal",
+          "count": 1
+        },
+        {
+          "item": "pipe",
+          "count": 3
+        }
+      ]
+    },
+    "examine_action": "workbench",
+    "crafting_pseudo_item": "large_surface_pseudo",
+    "workbench": {
+      "multiplier": 1.25,
+      "mass": 500000,
+      "volume": "300 L"
+    }
+  },
+  {
+    "type": "furniture",
+    "id": "f_ec_sw_parts_shelf",
+    "name": "workshop parts shelf",
+    "description": "A low shelf for components, fasteners, and spares.  Label or zone it for whatever supplies you like.",
+    "looks_like": "f_rack_wood",
+    "symbol": "{",
+    "color": "brown",
+    "move_cost_mod": -1,
+    "coverage": 40,
+    "required_str": 5,
+    "flags": [
+      "TRANSPARENT",
+      "PLACE_ITEM",
+      "EASY_DECONSTRUCT",
+      "SMALL_HIDE",
+      "FLAMMABLE",
+      "ORGANIC",
+      "BLOCKSDOOR"
+    ],
+    "max_volume": "400 L",
+    "deconstruct": {
+      "items": [
+        {
+          "item": "2x4",
+          "count": 4
+        },
+        {
+          "item": "wood_panel",
+          "count": 1
+        },
+        {
+          "item": "nail",
+          "charges": 12
+        }
+      ]
+    },
+    "bash": {
+      "str_min": 12,
+      "str_max": 50,
+      "sound": "crash!",
+      "sound_fail": "whump.",
+      "items": [
+        {
+          "item": "2x4",
+          "count": 2
+        }
+      ]
+    }
+  },
+  {
+    "type": "furniture",
+    "id": "f_ec_sw_lumber_rack",
+    "name": "lumber storage rack",
+    "description": "A tall reinforced wooden rack, intended to keep planks, poles, and other construction stock off the workshop floor.",
+    "looks_like": "f_rack_wood",
+    "symbol": "{",
+    "color": "brown",
+    "move_cost_mod": -1,
+    "coverage": 65,
+    "required_str": 9,
+    "flags": [
+      "TRANSPARENT",
+      "PLACE_ITEM",
+      "EASY_DECONSTRUCT",
+      "SMALL_HIDE",
+      "FLAMMABLE",
+      "ORGANIC",
+      "BLOCKSDOOR"
+    ],
+    "max_volume": "1800 L",
+    "deconstruct": {
+      "items": [
+        {
+          "item": "2x4",
+          "count": 9
+        },
+        {
+          "item": "wood_panel",
+          "count": 2
+        },
+        {
+          "item": "nail",
+          "charges": 24
+        }
+      ]
+    },
+    "bash": {
+      "str_min": 12,
+      "str_max": 50,
+      "sound": "crash!",
+      "sound_fail": "whump.",
+      "items": [
+        {
+          "item": "2x4",
+          "count": 5
+        },
+        {
+          "item": "wood_panel",
+          "count": 1
+        }
+      ]
+    }
+  },
+  {
+    "type": "furniture",
+    "id": "f_ec_sw_tool_cabinet",
+    "name": "workshop tool cabinet",
+    "description": "A steel cabinet for tools, kits and small machines.  The contents remain accessible to ordinary inventory and loot-zone systems.",
+    "looks_like": "f_filing_cabinet",
+    "symbol": "{",
+    "color": "light_gray",
+    "move_cost_mod": -1,
+    "coverage": 65,
+    "required_str": 8,
+    "flags": [
+      "TRANSPARENT",
+      "PLACE_ITEM",
+      "EASY_DECONSTRUCT",
+      "SMALL_HIDE",
+      "BLOCKSDOOR"
+    ],
+    "max_volume": "300 L",
+    "deconstruct": {
+      "items": [
+        {
+          "item": "sheet_metal",
+          "count": 1
+        },
+        {
+          "item": "pipe",
+          "count": 3
+        },
+        {
+          "item": "hinge",
+          "count": 3
+        },
+        {
+          "item": "nuts_bolts",
+          "charges": 10
+        }
+      ]
+    },
+    "bash": {
+      "str_min": 20,
+      "str_max": 80,
+      "sound": "metal screeching!",
+      "sound_fail": "clang!",
+      "items": [
+        {
+          "item": "sheet_metal",
+          "count": 1
+        },
+        {
+          "item": "pipe",
+          "count": 1
+        }
+      ]
+    }
+  },
+  {
+    "type": "furniture",
+    "id": "f_ec_sw_stock_rack",
+    "name": "heavy metal stock rack",
+    "description": "A heavy steel shelf for scrap, pipes, and bulky workshop materials.",
+    "looks_like": "f_warehouse_shelf",
+    "symbol": "{",
+    "color": "light_gray",
+    "move_cost_mod": -1,
+    "coverage": 80,
+    "required_str": 10,
+    "flags": [
+      "TRANSPARENT",
+      "PLACE_ITEM",
+      "EASY_DECONSTRUCT",
+      "SMALL_HIDE",
+      "BLOCKSDOOR"
+    ],
+    "max_volume": "2600 L",
+    "deconstruct": {
+      "items": [
+        {
+          "item": "sheet_metal",
+          "count": 4
+        },
+        {
+          "item": "pipe",
+          "count": 9
+        },
+        {
+          "item": "nuts_bolts",
+          "charges": 24
+        }
+      ]
+    },
+    "bash": {
+      "str_min": 20,
+      "str_max": 80,
+      "sound": "metal screeching!",
+      "sound_fail": "clang!",
+      "items": [
+        {
+          "item": "sheet_metal",
+          "count": 2
+        },
+        {
+          "item": "pipe",
+          "count": 4
+        }
+      ]
+    }
+  }
+]

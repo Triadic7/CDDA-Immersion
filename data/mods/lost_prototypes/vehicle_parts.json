@@ -1,0 +1,198 @@
+[
+  {
+    "type": "vehicle_part",
+    "id": "ap_ec_lp_glacium",
+    "copy-from": "ap_minifridge",
+    "name": {
+      "str": "Glacium Preservation Unit"
+    },
+    "item": "ec_lp_glacium",
+    "looks_like": "ap_minifridge",
+    "epower": "-32 W",
+    "size": "65 L"
+  },
+  {
+    "type": "vehicle_part",
+    "id": "ap_ec_lp_helios_portable",
+    "copy-from": "ap_ground_solar_panel",
+    "name": {
+      "str": "Helios Portable Power Module"
+    },
+    "item": "ec_lp_helios_portable",
+    "looks_like": "ap_ground_solar_panel",
+    "epower": "85 W"
+  },
+  {
+    "type": "vehicle_part",
+    "id": "ec_lp_titan",
+    "copy-from": "engine_electric_enhanced",
+    "name": {
+      "str": "Titan Electric Motor"
+    },
+    "item": "ec_lp_titan",
+    "looks_like": "engine_electric_enhanced",
+    "power": "310000 W",
+    "energy_consumption": "345 kW",
+    "durability": 260,
+    "requirements": {
+      "install": {
+        "skills": [
+          [
+            "mechanics",
+            4
+          ]
+        ],
+        "time": "60 m",
+        "using": [
+          [
+            "vehicle_wrench_2",
+            1
+          ]
+        ]
+      },
+      "removal": {
+        "skills": [
+          [
+            "mechanics",
+            2
+          ]
+        ],
+        "time": "30 m",
+        "using": [
+          [
+            "vehicle_wrench_2",
+            1
+          ]
+        ]
+      },
+      "repair": {
+        "skills": [
+          [
+            "mechanics",
+            5
+          ]
+        ],
+        "time": "60 m",
+        "using": [
+          [
+            "repair_welding_standard",
+            3
+          ],
+          [
+            "soldering_standard",
+            18
+          ],
+          [
+            "repair_welding_alloys",
+            3
+          ],
+          [
+            "vehicle_wrench_2",
+            1
+          ],
+          [
+            "vehicle_screw",
+            1
+          ],
+          [
+            "ec_lp_vehicle_service",
+            1
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "type": "vehicle_part",
+    "id": "ec_lp_plating",
+    "copy-from": "plating_military",
+    "name": {
+      "str": "Aegis Composite Plating"
+    },
+    "item": "ec_lp_plating",
+    "looks_like": "plating_military",
+    "durability": 300
+  },
+  {
+    "type": "vehicle_part",
+    "id": "ec_lp_atlas_battery",
+    "copy-from": "storage_battery",
+    "name": {
+      "str": "Atlas Vehicle Storage Cell"
+    },
+    "item": "ec_lp_atlas_battery",
+    "looks_like": "storage_battery",
+    "durability": 150
+  },
+  {
+    "type": "vehicle_part",
+    "id": "ec_lp_helios_array",
+    "copy-from": "solar_panel",
+    "name": {
+      "str": "Helios Vehicle Solar Array"
+    },
+    "item": "ec_lp_helios_array",
+    "looks_like": "solar_panel",
+    "epower": "90 W",
+    "durability": 35,
+    "requirements": {
+      "install": {
+        "skills": [
+          [
+            "mechanics",
+            4
+          ]
+        ],
+        "time": "60 m",
+        "using": [
+          [
+            "vehicle_wrench_2",
+            1
+          ]
+        ]
+      },
+      "removal": {
+        "skills": [
+          [
+            "mechanics",
+            2
+          ]
+        ],
+        "time": "30 m",
+        "using": [
+          [
+            "vehicle_wrench_2",
+            1
+          ]
+        ]
+      },
+      "repair": {
+        "skills": [
+          [
+            "electronics",
+            6
+          ]
+        ],
+        "time": "50 m",
+        "using": [
+          [
+            "vehicle_screw",
+            1
+          ],
+          [
+            "solar_panel",
+            1
+          ],
+          [
+            "soldering_standard",
+            8
+          ],
+          [
+            "ec_lp_vehicle_service",
+            1
+          ]
+        ]
+      }
+    }
+  }
+]

@@ -1,0 +1,217 @@
+[residential]
+linen armchair|f_armchair|chair
+leather club chair|f_armchair|chair
+wingback armchair|f_armchair|chair
+modern lounge chair|f_armchair|chair
+recliner|f_armchair|chair
+woven accent chair|f_armchair|chair
+fabric sofa|f_sofa|sofa
+leather sofa|f_sofa|sofa
+modern sectional|f_sofa|section
+velvet sectional|f_sofa|section
+compact loveseat|f_sofa|sofa
+tufted settee|f_sofa|sofa
+oak coffee table|f_coffee_table|table
+glass coffee table|f_coffee_table|glass
+round coffee table|f_coffee_table|round
+side table|f_coffee_table|table
+console table|f_table|table
+media console|f_entertainment_center|media
+television cabinet|f_entertainment_center|media
+low bookcase|f_bookcase|shelf
+display bookcase|f_bookcase|shelf
+linen ottoman|f_stool|ottoman
+brass standing lamp|f_floor_lamp|lamp
+modern standing lamp|f_floor_lamp|lamp
+[industrial]
+precision lathe|f_heavy_lathe|lathe
+toolroom lathe|f_heavy_lathe|lathe
+hydraulic press|f_hydraulic_press|press
+bench drill press|f_drill_press|press
+metal bandsaw|f_bandsaw|saw
+industrial tablesaw|f_tablesaw|saw
+industrial planer|f_planer|machine
+machine shop workbench|f_workbench|bench
+assembly workbench|f_workbench|bench
+welding workbench|f_workbench|bench
+industrial air compressor|f_air_compressor|pump
+twin tank compressor|f_air_compressor|pump
+industrial pump housing|f_machinery_light|pump
+gear reduction housing|f_machinery_light|machine
+hydraulic power unit|f_machinery_light|pump
+conveyor drive unit|f_machinery_light|conveyor
+roller conveyor segment|f_machinery_light|conveyor
+industrial mixer|f_chemical_mixer|tank
+automated assembly arm|f_robotic_arm|arm
+machinery control panel|f_control_station|console
+hose reel station|f_machinery_light|reel
+industrial tool board|f_workbench|board
+[laboratory]
+resin lab counter|f_lab_bench|bench
+stainless lab counter|f_lab_bench|bench
+chemical workstation|f_lab_bench|bench
+laboratory fume hood|f_fume_hood|hood
+biosafety work cabinet|f_fume_hood|hood
+benchtop centrifuge|f_centrifuge|centrifuge
+floor centrifuge|f_centrifuge|centrifuge
+sample freezer cabinet|f_sample_freezer|fridge
+chromatography workstation|f_HPLC|analyzer
+gas chromatography unit|f_GC|analyzer
+mass spectrometer housing|f_MS|analyzer
+electron microscope station|f_electron_microscope|scope
+specimen observation cabinet|f_lab_bench|specimen
+containment pod housing|f_machinery_heavy|pod
+reinforced sample chamber|f_machinery_heavy|pod
+laboratory decontamination shower|f_shower|shower
+chemical emergency eyewash|f_eyewash|sink
+research monitoring console|f_control_station|console
+[kitchen]
+brushed steel refrigerator|f_fridge|fridge
+cream refrigerator|f_fridge|fridge
+double door refrigerator|f_fridge|fridge
+compact undercounter fridge|f_minifridge|fridge
+commercial upright fridge|f_heavy_duty_fridge|fridge
+chest freezer|f_chest_minifreezer|freezer
+electric range|f_oven|oven
+freestanding gas range|f_gas_oven|oven
+range and microwave unit|f_gas_oven_microwave_combo|oven
+porcelain kitchen sink|f_sink|sink
+double basin kitchen sink|f_sink|sink
+industrial wash sink|f_sink|sink
+oak kitchen counter|f_counter|counter
+stone kitchen counter|f_counter|counter
+steel kitchen counter|f_counter|counter
+kitchen island|f_table|table
+built in dishwasher|f_dishwasher|washer
+restaurant preparation table|f_metal_table|bench
+[commercial]
+supermarket checkout|f_counter|checkout
+convenience checkout|f_counter|checkout
+department store checkout|f_counter|checkout
+curved reception counter|f_counter|counter
+hotel reception counter|f_counter|counter
+ticket office counter|f_counter|counter
+glass retail display|f_glass_cabinet|display
+jewelry display cabinet|f_glass_cabinet|display
+low product display stand|f_table|display
+clothing display mannequin|f_mannequin|statue
+tailors mannequin|f_mannequin|statue
+clothing rail|f_clothing_rail|rail
+self service kiosk housing|f_control_station|console
+service desk|f_desk|desk
+cafe booth|f_sofa|section
+diner booth|f_sofa|section
+[office]
+executive walnut desk|f_desk|desk
+white workstation desk|f_desk|desk
+corner workstation desk|f_desk|desk
+compact computer desk|f_desk|desk
+reception workstation|f_desk|desk
+conference table|f_table_fancy|table
+round meeting table|f_table|round
+mesh office chair|f_chair|chair
+executive office chair|f_armchair|chair
+visitor chair|f_chair|chair
+stackable meeting chair|f_chair|chair
+office filing unit|f_filing_cabinet|cabinet
+office printer station|f_desk|printer
+office partition screen|f_bench|partition
+[bathroom]
+pedestal washbasin|f_sink|sink
+wall mounted basin|f_sink|sink
+vanity basin|f_sink|sink
+double vanity basin|f_sink|sink
+porcelain toilet|f_toilet|toilet
+compact toilet|f_toilet|toilet
+accessible toilet|f_toilet|toilet
+freestanding bathtub|f_bathtub|tub
+recessed bathtub|f_bathtub|tub
+corner shower|f_shower|shower
+glass shower cubicle|f_shower|shower
+vanity mirror|f_bigmirror|mirror
+[medical]
+adjustable hospital bed|f_bed|bed
+intensive care bed|f_bed|bed
+examination couch|f_exam_chair|exam
+dental examination chair|f_exam_chair|exam
+operating examination table|f_scan_bed|exam
+portable exam table|f_exam_chair|exam
+iv infusion stand|f_IV_pole|iv
+patient monitoring workstation|f_control_station|console
+dialysis station|f_dialysis|analyzer
+medical ventilation unit|f_ventilator|analyzer
+radiography equipment|f_xray|scope
+clinical sterilization unit|f_autoclave|analyzer
+[decorative]
+marble bust|f_statue|statue
+bronze sculpture|f_statue|statue
+stone sculpture|f_statue|statue
+decorative column sculpture|f_statue|statue
+large framed mirror|f_bigmirror|mirror
+oval framed mirror|f_bigmirror|mirror
+decorative folding screen|f_bench|partition
+indoor bamboo planter|f_indoor_plant|plant
+indoor ficus planter|f_indoor_plant|plant
+ceramic interior planter|f_indoor_plant|plant
+ornamental water basin|f_birdbath|sink
+decorative flag stand|f_indoor_flagpole|flag
+[maritime]
+bridge navigation console|f_control_station|console
+radar display station|f_control_station|radar
+engine room control station|f_control_station|console
+deck winch housing|f_machinery_light|winch
+anchor windlass housing|f_machinery_light|winch
+bilge pump housing|f_machinery_light|pump
+marine engine housing|f_machinery_heavy|machine
+mooring cleat|f_cleat|cleat
+deck mooring bitts|f_bitts|cleat
+ship mess bench|f_metal_bench|sofa
+[security]
+checkpoint counter|f_counter|counter
+inspection workstation|f_desk|desk
+security monitoring station|f_control_station|console
+walk through metal detector|f_metal_detector|detector
+inspection metal detector|f_metal_detector|detector
+checkpoint road barrier|f_barricade_road|barrier
+modular sandbag barrier|f_sandbag_half|barrier
+reinforced sandbag barrier|f_sandbag_wall|barrier
+security divider barricade|f_barricade_road|barrier
+guard station bench|f_metal_bench|sofa
+[bedroom]
+oak framed bed|f_bed|bed
+upholstered bed|f_bed|bed
+low platform bed|f_bed|bed
+luxury panel bed|f_bed|bed
+steel bunk bed|f_bunkbed|bunk
+compact nightstand|f_dresser|cabinet
+wooden dresser|f_dresser|cabinet
+bedroom wardrobe|f_wardrobe|cabinet
+[recreation]
+retro arcade cabinet|f_arcade_machine|arcade
+modern arcade cabinet|f_arcade_machine|arcade
+pinball machine|f_pinball_machine|arcade
+club billiard table|f_pool_table|pool
+upright piano|f_piano|piano
+fitness treadmill|f_treadmill|treadmill
+rowing exercise unit|f_ergometer|treadmill
+lounge speaker cabinet|f_speaker_cabinet|speaker
+[utilities]
+building air conditioning unit|f_air_conditioner|vent
+ventilation filtration unit|f_air_filter|vent
+electrical conduit bank|f_electrical_conduit|panel
+electrical control cabinet|f_control_station|panel
+utility water heater|f_water_heater|tank
+commercial water heater|f_water_heater_family|tank
+[outdoor]
+slatted park bench|f_bench_park|sofa
+metal park bench|f_metal_bench|sofa
+picnic table|f_table|table
+garden planter box|f_planter|plant
+poolside deckchair|f_deckchair|chair
+[survivor]
+salvaged workshop bench|f_workbench|bench
+makeshift sleeping cot|f_makeshift_bed|bed
+improvised seating bench|f_bench_wooden|sofa
+[storage]
+industrial tool cabinet|f_locker|cabinet
+laboratory equipment cabinet|f_glass_cabinet|display

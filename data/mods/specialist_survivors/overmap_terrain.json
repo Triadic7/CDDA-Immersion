@@ -1,0 +1,90 @@
+[
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ss_relief",
+    "name": "occupied relief shelter",
+    "vision_levels": "isolated_building",
+    "sym": "C",
+    "color": "light_green",
+    "see_cost": "high",
+    "flags": [
+      "RISK_LOW",
+      "SOURCE_SAFETY"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ss_relief_roof",
+    "name": "occupied relief shelter roof",
+    "vision_levels": "roof_or_air",
+    "sym": "C",
+    "color": "light_green",
+    "see_cost": "none"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ss_repair",
+    "name": "survivor repair shed",
+    "vision_levels": "isolated_building",
+    "sym": "C",
+    "color": "light_green",
+    "see_cost": "high",
+    "flags": [
+      "RISK_LOW",
+      "SOURCE_SAFETY"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ss_repair_roof",
+    "name": "survivor repair shed roof",
+    "vision_levels": "roof_or_air",
+    "sym": "C",
+    "color": "light_green",
+    "see_cost": "none"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ss_woodland",
+    "name": "woodland survivor holdout",
+    "vision_levels": "isolated_building",
+    "sym": "C",
+    "color": "light_green",
+    "see_cost": "high",
+    "flags": [
+      "RISK_LOW",
+      "SOURCE_SAFETY"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ss_woodland_roof",
+    "name": "woodland survivor holdout roof",
+    "vision_levels": "roof_or_air",
+    "sym": "C",
+    "color": "light_green",
+    "see_cost": "none"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ss_garden",
+    "name": "survivor garden shelter",
+    "vision_levels": "isolated_building",
+    "sym": "C",
+    "color": "light_green",
+    "see_cost": "high",
+    "flags": [
+      "RISK_LOW",
+      "SOURCE_SAFETY"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_ss_garden_roof",
+    "name": "survivor garden shelter roof",
+    "vision_levels": "roof_or_air",
+    "sym": "C",
+    "color": "light_green",
+    "see_cost": "none"
+  }
+]

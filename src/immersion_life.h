@@ -1,0 +1,220 @@
+#pragma once
+#ifndef CATA_SRC_IMMERSION_LIFE_H
+#define CATA_SRC_IMMERSION_LIFE_H
+
+#include "immersion_life_policy.h"
+#include "immersion_autonomy.h"
+#include "immersion_humanity.h"
+#include "immersion_living_world.h"
+#include "item_location.h"
+#include "itype.h"
+
+namespace immersion_life
+{
+inline constexpr const char *events_key = "imm_life_events";
+inline constexpr const char *ambition_key = "imm_life_ambition";
+inline constexpr const char *return_key = "imm_life_excursion_return";
+inline constexpr const char *danger_key = "imm_life_danger_tile";
+inline constexpr const char *danger_time_key = "imm_life_danger_time";
+inline constexpr const char *community_key = "imm_life_community";
+inline constexpr const char *need_key = "imm_life_need";
+inline constexpr const char *request_key = "imm_life_request_time";
+inline constexpr const char *shortage_since_key = "imm_life_shortage_since";
+inline constexpr const char *relocation_key = "imm_life_relocated";
+inline constexpr const char *knowledge_key = "imm_life_knowledge";
+inline constexpr const char *vehicle_key = "imm_life_vehicle_seen";
+inline profession role( const npc &who )
+{
+    return profession_for( who.myclass.str() );
+}
+
+// The authored starting resident may do local chores even with an introductory
+// quest. Never change its shelter mission or enroll it in offscreen simulation.
+inline bool shelter_resident( const npc &who )
+{
+    return who.has_trait( trait_id( "NPC_STARTING_NPC" ) ) &&
+           who.get_unique_id().empty() && !who.is_player_ally() &&
+           !who.is_following() && !who.assigned_camp &&
+           immersion_autonomy::safe_identity( who ) &&
+           ( who.mission == NPC_MISSION_SHELTER ||
+             ( who.mission == NPC_MISSION_ACTIVITY &&
+               who.get_previous_mission() == NPC_MISSION_SHELTER &&
+               ( immersion_autonomy::marked_activity( who ) ||
+                 ( who.maybe_get_value( immersion_living_world::study_key ) &&
+                   who.activity.id() == activity_id( "ACT_READ" ) &&
+                   immersion_living_world::marked_study( who.activity.str_values ) ) ) ) );
+}
+// Authored specialist missions are preserved: local work is permitted only
+// at a designated specialist shelter, with no active assigned quest or order.
+inline bool specialist_resident( const npc &who )
+{
+    return role( who ) != profession::general && immersion_autonomy::safe_identity( who ) &&
+           !who.is_player_ally() && !who.is_following() && !who.assigned_camp &&
+           who.chatbin.missions_assigned.empty() &&
+           ( who.mission == NPC_MISSION_SHELTER || who.mission == NPC_MISSION_NULL ||
+             ( who.mission == NPC_MISSION_ACTIVITY && immersion_autonomy::marked_activity( who ) &&
+               ( who.get_previous_mission() == NPC_MISSION_SHELTER ||
+                 who.get_previous_mission() == NPC_MISSION_NULL ) ) );
+}
+inline std::vector<event> observations( const npc &who )
+{
+    const diag_value *saved = who.maybe_get_value( events_key );
+    return saved && saved->is_str() ? decode( saved->str() ) : std::vector<event>{};
+}
+inline void record( npc &who, event_kind kind, const tripoint_abs_omt &where )
+{
+    if( ( !get_option<bool>( "IMM_SURVIVOR_NETWORK" ) && !get_option<bool>( "IMM_NPC_AUTONOMY" ) ) || !who.getID().is_valid() ||
+        who.is_fake() || who.is_hallucination() || who.is_dead_state() ) {
+        return;
+    }
+    auto events = observations( who );
+    if( remember( events, { kind, immersion_autonomy::now(), where.x(), where.y(), where.z() } ) ) {
+        who.set_value( events_key, encode( events ) );
+    }
+}
+inline bool drink_candidate( const item &it )
+{
+    // Do not count untreated/salt water as a potable reserve. Native will_eat
+    // remains authoritative for actual consumption and pickup.
+    return it.is_food() && !it.is_medication() && it.get_comestible() &&
+           it.get_comestible()->quench > 0 && it.typeId() != itype_id( "water" ) &&
+           it.typeId() != itype_id( "water_salt" ) && it.typeId() != itype_id( "water_pool" );
+}
+inline bool packaged_drink( const item &it )
+{
+    if( !it.is_watertight_container() ) {
+        return false;
+    }
+    const auto contents = it.all_items_top();
+    return contents.size() == 1 && contents.front() &&
+           drink_candidate( *contents.front() ) && contents.front()->mission_id < 0 &&
+           contents.front()->get_owner().is_null() && contents.front()->get_old_owner().is_null();
+}
+// A whole bottle may be transferred without touching its liquid separately.
+// Never transfer mixed, protected, stolen, active or nested cargo.
+inline bool transferable_drink( const item &bottle, const faction_id &owner )
+{
+    if( !bottle.is_watertight_container() ) {
+        return false;
+    }
+    const auto contents = bottle.all_items_top();
+    if( contents.size() != 1 || !contents.front() ) {
+        return false;
+    }
+    const item &drink = *contents.front();
+    return drink_candidate( drink ) && drink.all_items_top().empty() &&
+           !drink.active && !drink.is_favorite && drink.mission_id < 0 &&
+           !drink.type->drop_action && !drink.has_flag( flag_id( "MISSION_ITEM" ) ) &&
+           drink.get_old_owner().is_null() &&
+           ( drink.get_owner().is_null() || drink.get_owner() == owner );
+}
+inline bool matches( need wanted, const item &it )
+{
+    return ( wanted == need::food && it.is_food() && !it.is_medication() &&
+             !it.made_of_from_type( phase_id::LIQUID ) ) ||
+           ( wanted == need::water && ( drink_candidate( it ) || packaged_drink( it ) ) ) ||
+           ( wanted == need::medicine && it.is_medication() ) ||
+           ( wanted == need::tools && it.is_tool() ) ||
+           ( wanted == need::materials && material( it.typeId().str() ) );
+}
+inline bool wanted_resource( const npc &who, const item &it )
+{
+    const auto wanted = static_cast<need>( immersion_autonomy::number( who, need_key ) );
+    return matches( wanted, it ) && !prototype( it.typeId().str() ) &&
+           !it.active && it.mission_id < 0 && it.get_owner().is_null() &&
+           it.get_old_owner().is_null() && !it.has_flag( flag_id( "MISSION_ITEM" ) ) &&
+           ( wanted != need::food || who.will_eat( it ).success() ) &&
+           ( wanted != need::water ||
+             ( drink_candidate( it ) && who.will_eat( it ).success() ) ||
+             ( packaged_drink( it ) && who.will_eat( *it.all_items_top().front() ).success() ) );
+}
+inline int item_portions( const item &it )
+{
+    return portions( it.count_by_charges(), it.charges );
+}
+inline reserves carried( npc &who )
+{
+    reserves r;
+    for( const item_location &loc : who.all_items_loc() ) {
+        if( !loc || loc->mission_id >= 0 || loc->active || !loc->get_old_owner().is_null() ||
+            ( !loc->get_owner().is_null() && loc->get_owner() != who.get_fac_id() ) ||
+            prototype( loc->typeId().str() ) ) {
+            continue;
+        }
+        r.food += matches( need::food, *loc ) &&
+                  ( !who.is_active() || who.will_eat( *loc ).success() ) ? item_portions( *loc ) : 0;
+        // Nested liquids appear separately in all_items_loc; do not double-count bottles.
+        r.water += drink_candidate( *loc ) &&
+                   ( !who.is_active() || who.will_eat( *loc ).success() ) ? item_portions( *loc ) : 0;
+        r.medicine += matches( need::medicine, *loc ) ? item_portions( *loc ) : 0;
+        r.tools += matches( need::tools, *loc ) ? 1 : 0;
+        r.materials += matches( need::materials, *loc ) ? item_portions( *loc ) : 0;
+    }
+    return r;
+}
+inline need shortages( npc &who, need communal = need::none )
+{
+    const reserves r = carried( who );
+    const need wanted = community_objective( resource_need( r, role( who ), who.get_hunger(), who.get_thirst() ),
+                        communal, r, who.get_hunger(), who.get_thirst() );
+    if( immersion_autonomy::number( who, need_key, -1 ) != static_cast<int>( wanted ) ||
+        !who.maybe_get_value( shortage_since_key ) ) {
+        who.set_value( shortage_since_key, immersion_autonomy::now() );
+    }
+    who.set_value( need_key, static_cast<int>( wanted ) );
+    return wanted;
+}
+// At most one request per six hours. A request describes carried shortages,
+// not claimed knowledge about unobserved storage or guaranteed trade inventory.
+inline void note_shortage( npc &who, need wanted )
+{
+    if( wanted == need::none || !get_option<bool>( "IMM_SURVIVOR_NETWORK" ) ) {
+        return;
+    }
+    const int now = immersion_autonomy::now();
+    const std::string kind_key = std::string( request_key ) + "_" + std::to_string( static_cast<int>( wanted ) );
+    if( now >= immersion_autonomy::number( who, kind_key.c_str(), -6 * 60 * 60 ) + 6 * 60 * 60 ) {
+        record( who, request_event( wanted ), who.pos_abs_omt() );
+        who.set_value( kind_key, now );
+    }
+}
+// Knowledge is separate from broadcast evidence: hearing a warning does not
+// make the listener a witness. Copy only bounded, actual observed events.
+inline std::vector<event> knowledge( const npc &who )
+{
+    const diag_value *saved = who.maybe_get_value( knowledge_key );
+    return saved && saved->is_str() ? decode( saved->str() ) : std::vector<event>{};
+}
+inline void exchange_knowledge( npc &listener, const npc &speaker )
+{
+    auto known = knowledge( listener );
+    std::vector<event> combined = known;
+    const auto share = [&]( const std::vector<event> &source ) {
+        for( event e : source ) {
+            if( fresh( e, immersion_autonomy::now() ) &&
+                ( e.kind == event_kind::danger || e.kind == event_kind::artifact_seen || e.kind == event_kind::siege_near ||
+                  e.kind == event_kind::scavenged || e.kind == event_kind::water_source ) ) {
+                e.reported = true;
+                combined.push_back( e );
+            }
+        }
+    };
+    share( observations( speaker ) );
+    std::stable_sort( combined.begin(), combined.end(), []( const event &a, const event &b ) { return a.when < b.when; } );
+    known.clear();
+    for( const event &e : combined ) {
+        if( fresh( e, immersion_autonomy::now() ) ) { remember( known, e ); }
+    }
+    listener.set_value( knowledge_key, encode( known ) );
+}
+inline bool mutual_trust( const npc &a, const npc &b, int affinity )
+{
+    auto left = immersion_humanity::load( a );
+    auto right = immersion_humanity::load( b );
+    const auto *ab = immersion_humanity::find( left, b.getID().get_value() );
+    const auto *ba = immersion_humanity::find( right, a.getID().get_value() );
+    return ab && ba && ab->affinity >= affinity && ba->affinity >= affinity &&
+           !a.is_enemy() && !b.is_enemy();
+}
+} // namespace immersion_life
+#endif

@@ -1,0 +1,112 @@
+[
+  {
+    "type": "recipe",
+    "result": "scrap_brass",
+    "id_suffix": "everyday_salvage_candlesticks",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_MATERIALS",
+    "activity_level": "LIGHT_EXERCISE",
+    "skill_used": "fabrication",
+    "difficulty": 1,
+    "time": "15 m",
+    "autolearn": true,
+    "qualities": [
+      {
+        "id": "SAW_M",
+        "level": 2
+      },
+      {
+        "id": "HAMMER",
+        "level": 2
+      }
+    ],
+    "components": [
+      [
+        [
+          "candlestick",
+          2
+        ]
+      ]
+    ]
+  },
+  {
+    "type": "recipe",
+    "result": "plastic_chunk",
+    "id_suffix": "everyday_salvage_small_bottles",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_MATERIALS",
+    "activity_level": "LIGHT_EXERCISE",
+    "skill_used": "fabrication",
+    "difficulty": 1,
+    "time": "10 m",
+    "autolearn": true,
+    "qualities": [
+      {
+        "id": "BOIL",
+        "level": 1
+      }
+    ],
+    "components": [
+      [
+        [
+          "bottle_plastic",
+          5
+        ],
+        [
+          "bottle_plastic_small",
+          10
+        ],
+        [
+          "bottle_twoliter",
+          2
+        ],
+        [
+          "paint_can_plastic",
+          2
+        ]
+      ]
+    ],
+    "tools": [
+      [
+        [
+          "surface_heat",
+          4,
+          "LIST"
+        ]
+      ]
+    ],
+    "proficiencies": [
+      {
+        "proficiency": "prof_plasticworking",
+        "required": false,
+        "time_multiplier": 1.5
+      }
+    ]
+  },
+  {
+    "type": "recipe",
+    "result": "glass_shard",
+    "id_suffix": "everyday_salvage_tinted_lenses",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_MATERIALS",
+    "activity_level": "LIGHT_EXERCISE",
+    "skill_used": "fabrication",
+    "difficulty": 0,
+    "time": "5 m",
+    "autolearn": true,
+    "qualities": [
+      {
+        "id": "HAMMER",
+        "level": 1
+      }
+    ],
+    "components": [
+      [
+        [
+          "glass_tinted",
+          3
+        ]
+      ]
+    ]
+  }
+]

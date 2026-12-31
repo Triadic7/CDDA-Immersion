@@ -44,6 +44,7 @@
   {
     "type": "ITEM",
     "id": "2h_club_kanabo_studded",
+    "melee_attachment_profile": "improvised_club",
     "name": { "str_sp": "studded kanabō" },
     "description": "A two-handed war club used in feudal Japan by samurai against armored opponents.  Made from hardwood with metal stud inlays.",
     "weight": "1800 g",
@@ -75,6 +76,7 @@
   {
     "type": "ITEM",
     "id": "bat",
+    "melee_attachment_profile": "bat",
     "name": { "str": "baseball bat" },
     "description": "A sturdy wooden bat used to play the great American pastime.  Makes for a great melee weapon too.",
     "weight": "1133 g",
@@ -95,6 +97,7 @@
   {
     "type": "ITEM",
     "id": "bat_metal",
+    "melee_attachment_profile": "bat",
     "name": { "str": "aluminum bat" },
     "description": "An aluminum baseball bat with a plastic handle, lighter than a wooden bat and a little easier to swing as a result.",
     "weight": "765 g",
@@ -170,6 +173,7 @@
   },
   {
     "id": "battleaxe_fake",
+    "melee_attachment_profile": "",
     "copy-from": "battleaxe",
     "type": "ITEM",
     "name": { "str": "battle axe" },
@@ -185,6 +189,7 @@
   },
   {
     "id": "battleaxe_inferior",
+    "melee_attachment_profile": "",
     "copy-from": "battleaxe",
     "type": "ITEM",
     "name": { "str": "battle axe" },
@@ -207,6 +212,8 @@
   },
   {
     "id": "mc_battleaxe",
+    "melee_attachment_profile": "axe",
+    "melee_attachment_tags": ["shaft_long", "axe_head_large"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "name": { "str": "medium steel battle axe" },
@@ -280,6 +287,7 @@
   },
   {
     "id": "bokken",
+    "melee_attachment_profile": "improvised_club",
     "type": "ITEM",
     "symbol": "/",
     "color": "brown",
@@ -303,6 +311,7 @@
   },
   {
     "id": "bokken_fake",
+    "melee_attachment_profile": "",
     "copy-from": "bokken",
     "type": "ITEM",
     "symbol": "/",
@@ -320,6 +329,7 @@
   },
   {
     "id": "bokken_inferior",
+    "melee_attachment_profile": "",
     "copy-from": "bokken",
     "type": "ITEM",
     "symbol": "/",
@@ -532,6 +542,7 @@
   {
     "type": "ITEM",
     "id": "club_wooden",
+    "melee_attachment_profile": "improvised_club",
     "name": { "str": "wooden club" },
     "description": "A plank of wood that's been snapped in half, with a crude handle whittled into one end.  It looks like a poorly-made cricket bat.",
     "weight": "1200 g",
@@ -609,6 +620,7 @@
     "type": "ITEM",
     "category": "weapons",
     "id": "cudgel",
+    "melee_attachment_profile": "improvised_club",
     "name": { "str": "cudgel" },
     "description": "A long, slender wooden rod.  While traditionally intended as a training tool, it still makes a good melee weapon in a pinch.",
     "weight": "425 g",
@@ -629,6 +641,7 @@
   {
     "type": "ITEM",
     "id": "golf_club",
+    "melee_attachment_profile": "improvised_club",
     "symbol": ";",
     "color": "light_gray",
     "name": { "str": "golf club" },
@@ -647,6 +660,8 @@
   {
     "type": "ITEM",
     "id": "hammer_sledge",
+    "melee_attachment_profile": "hammer",
+    "melee_attachment_tags": ["shaft_long", "hammer_head_large"],
     "name": { "str": "sledge hammer" },
     "description": "A large, heavy hammer.  A very hard-hitting melee weapon, but it's slow to swing and will probably exhaust you quickly.",
     "weight": "4250 g",
@@ -669,6 +684,8 @@
   {
     "type": "ITEM",
     "id": "hammer_sledge_short",
+    "melee_attachment_profile": "hammer",
+    "melee_attachment_tags": ["shaft_short", "hammer_head_large"],
     "copy-from": "hammer_sledge",
     "name": { "str": "short sledge hammer" },
     "description": "A sledge hammer with a notably shorter handle.  This makes it worse as a melee weapon, but a more portable tool.",
@@ -720,6 +737,7 @@
   {
     "type": "ITEM",
     "id": "hockey_stick",
+    "melee_attachment_profile": "improvised_club",
     "symbol": ";",
     "color": "white",
     "name": { "str": "hockey stick" },
@@ -906,6 +924,7 @@
   {
     "type": "ITEM",
     "id": "i_staff",
+    "melee_attachment_profile": "improvised_club",
     "symbol": "/",
     "color": "brown",
     "looks_like": "q_staff",
@@ -929,6 +948,7 @@
   {
     "type": "ITEM",
     "id": "lc_steel_staff",
+    "melee_attachment_profile": "improvised_club",
     "symbol": "/",
     "color": "brown",
     "looks_like": "q_staff",
@@ -952,6 +972,7 @@
   {
     "type": "ITEM",
     "id": "mc_steel_staff",
+    "melee_attachment_profile": "improvised_club",
     "symbol": "/",
     "color": "brown",
     "looks_like": "q_staff",
@@ -975,6 +996,7 @@
   {
     "type": "ITEM",
     "id": "hc_steel_staff",
+    "melee_attachment_profile": "improvised_club",
     "symbol": "/",
     "color": "brown",
     "looks_like": "q_staff",
@@ -998,6 +1020,7 @@
   {
     "type": "ITEM",
     "id": "ch_steel_staff",
+    "melee_attachment_profile": "improvised_club",
     "symbol": "/",
     "color": "brown",
     "looks_like": "q_staff",
@@ -1021,6 +1044,7 @@
   {
     "type": "ITEM",
     "id": "qt_steel_staff",
+    "melee_attachment_profile": "improvised_club",
     "symbol": "/",
     "color": "brown",
     "looks_like": "q_staff",
@@ -1043,6 +1067,8 @@
   },
   {
     "id": "lucern_hammer",
+    "melee_attachment_profile": "hammer",
+    "melee_attachment_tags": ["shaft_long", "hammer_head_large"],
     "type": "ITEM",
     "symbol": "/",
     "color": "light_gray",
@@ -1066,6 +1092,7 @@
   },
   {
     "id": "lucern_hammerfake",
+    "melee_attachment_profile": "",
     "copy-from": "lucern_hammer",
     "type": "ITEM",
     "name": { "str": "lucerne hammer" },
@@ -1080,6 +1107,8 @@
   },
   {
     "id": "homemade_polehammer",
+    "melee_attachment_profile": "hammer",
+    "melee_attachment_tags": ["shaft_long", "hammer_head_large"],
     "type": "ITEM",
     "symbol": "/",
     "color": "light_gray",
@@ -1118,6 +1147,8 @@
   {
     "type": "ITEM",
     "id": "mace",
+    "melee_attachment_profile": "mace",
+    "melee_attachment_tags": ["shaft_short", "mace_head"],
     "name": { "str": "mace" },
     "description": "A medieval weapon consisting of a wood handle with a heavy metal head.  It is heavy and slow to swing, but its crushing damage is devastating.",
     "weight": "1500 g",
@@ -1140,6 +1171,7 @@
   },
   {
     "id": "mace_fake",
+    "melee_attachment_profile": "",
     "copy-from": "mace",
     "type": "ITEM",
     "name": { "str": "mace" },
@@ -1154,6 +1186,7 @@
   },
   {
     "id": "mace_inferior",
+    "melee_attachment_profile": "",
     "copy-from": "mace",
     "type": "ITEM",
     "name": { "str": "mace" },
@@ -1168,6 +1201,8 @@
   {
     "type": "ITEM",
     "id": "lc_mace",
+    "melee_attachment_profile": "mace",
+    "melee_attachment_tags": ["shaft_short", "mace_head"],
     "looks_like": "mace",
     "name": { "str": "mild steel mace" },
     "description": "A medieval weapon consisting of a wood handle with a heavy metal head.  It is heavy and slow to swing, but its crushing damage is devastating.  This one is custom-made with mild steel, which technically still works fine but tends to blunt more easily, and the grip is kind of bad.",
@@ -1192,6 +1227,8 @@
   {
     "type": "ITEM",
     "id": "mc_mace",
+    "melee_attachment_profile": "mace",
+    "melee_attachment_tags": ["shaft_short", "mace_head"],
     "looks_like": "mace",
     "name": { "str": "medium steel mace" },
     "description": "A medieval weapon consisting of a wood handle with a heavy metal head.  It is heavy and slow to swing, but its crushing damage is devastating.  This one is custom-made with medium steel which is passable, but hardly the pinnacle of weapon making.",
@@ -1216,6 +1253,8 @@
   {
     "type": "ITEM",
     "id": "hc_mace",
+    "melee_attachment_profile": "mace",
+    "melee_attachment_tags": ["shaft_short", "mace_head"],
     "looks_like": "mace",
     "name": { "str": "high steel mace" },
     "description": "A medieval weapon consisting of a wood handle with a heavy metal head.  It is heavy and slow to swing, but its crushing damage is devastating.  This one is custom-made with high steel and is a solid, dependable weapon.",
@@ -1240,6 +1279,8 @@
   {
     "type": "ITEM",
     "id": "ch_mace",
+    "melee_attachment_profile": "mace",
+    "melee_attachment_tags": ["shaft_short", "mace_head"],
     "looks_like": "mace",
     "name": { "str": "hardened steel mace" },
     "description": "A medieval weapon consisting of a wood handle with a heavy metal head.  It is heavy and slow to swing, but its crushing damage is devastating.  This one is custom-made with hardened steel and can pulverize bones.",
@@ -1264,6 +1305,8 @@
   {
     "type": "ITEM",
     "id": "qt_mace",
+    "melee_attachment_profile": "mace",
+    "melee_attachment_tags": ["shaft_short", "mace_head"],
     "looks_like": "mace",
     "name": { "str": "tempered steel mace" },
     "description": "A medieval weapon consisting of a wood handle with a heavy metal head.  It is heavy and slow to swing, but its crushing damage is devastating.  This one is custom-made with tempered steel and will crack skulls like watermelons.",
@@ -1288,6 +1331,8 @@
   {
     "type": "ITEM",
     "id": "mace_simple",
+    "melee_attachment_profile": "mace",
+    "melee_attachment_slots_exclude": ["head", "shaft", "guard"],
     "name": { "str": "simple mace" },
     "copy-from": "mace_trench",
     "description": "A stick with a circular lump of metal tied to it in a facsimile of a mace.  You could probably improve it by finding a way to pin the head to the handle.",
@@ -1299,6 +1344,8 @@
   {
     "type": "ITEM",
     "id": "mace_trench",
+    "melee_attachment_profile": "mace",
+    "melee_attachment_tags": ["shaft_short", "mace_head"],
     "name": { "str": "trench mace" },
     "description": "A mace made from a circular chunk of steel pinned to the end of a stick.  You can feel your inner Trench Raider come alive when you wield it.",
     "weight": "1000 g",
@@ -1321,6 +1368,8 @@
   {
     "type": "ITEM",
     "id": "mace_pipe",
+    "melee_attachment_profile": "mace",
+    "melee_attachment_slots_exclude": ["head", "shaft", "guard"],
     "name": { "str": "pipe mace" },
     "description": "A pipe with a handful of pipe fittings screwed onto the end to give it a weighty head for bashing.",
     "weight": "1100 g",
@@ -1342,6 +1391,8 @@
   {
     "type": "ITEM",
     "id": "mace_pipe_large",
+    "melee_attachment_profile": "mace",
+    "melee_attachment_slots_exclude": ["head", "shaft", "guard"],
     "name": { "str": "great pipe mace" },
     "description": "Two pipes fitted end-to-end with more pipe fittings screwed onto the far end.  The result is a large, but awkward bludgeon.",
     "weight": "2200 g",
@@ -1362,6 +1413,7 @@
   {
     "type": "ITEM",
     "id": "staff_pipe",
+    "melee_attachment_profile": "improvised_club",
     "name": { "str": "pipe staff" },
     "description": "Three pipes fitted end-to-end in a heavy facsimile of a quarterstaff.",
     "weight": "1850 g",
@@ -1382,6 +1434,8 @@
   {
     "type": "ITEM",
     "id": "mace_bronze",
+    "melee_attachment_profile": "mace",
+    "melee_attachment_tags": ["shaft_short", "mace_head"],
     "name": { "str": "bronze mace" },
     "description": "While nothing more than a bronze sphere on a stick, it is still surprisingly effective.",
     "weight": "1600 g",
@@ -1442,6 +1496,8 @@
   {
     "type": "ITEM",
     "id": "morningstar",
+    "melee_attachment_profile": "mace",
+    "melee_attachment_tags": ["shaft_short", "mace_head"],
     "name": { "str": "morningstar" },
     "description": "A medieval weapon consisting of a wood handle with a heavy, spiked metal ball on the end.  It deals devastating crushing damage, and the spikes easily puncture soft targets.",
     "weight": "1400 g",
@@ -1464,6 +1520,7 @@
   },
   {
     "id": "morningstar_fake",
+    "melee_attachment_profile": "",
     "copy-from": "morningstar",
     "type": "ITEM",
     "name": { "str": "morningstar" },
@@ -1479,6 +1536,7 @@
   },
   {
     "id": "morningstar_inferior",
+    "melee_attachment_profile": "",
     "copy-from": "morningstar",
     "type": "ITEM",
     "name": { "str": "morningstar" },
@@ -1494,6 +1552,7 @@
   {
     "type": "ITEM",
     "id": "nailbat",
+    "melee_attachment_profile": "bat",
     "name": { "str": "nail bat" },
     "description": "A baseball bat with several nails driven through it, an excellent melee weapon.",
     "weight": "1159 g",
@@ -1514,6 +1573,7 @@
   {
     "type": "ITEM",
     "id": "nailboard",
+    "melee_attachment_profile": "improvised_club",
     "name": { "str": "nailboard" },
     "description": "A plank of wood with several nails through one end; essentially a simple mace.  Makes an acceptable melee weapon.",
     "weight": "1305 g",
@@ -1534,6 +1594,7 @@
   {
     "type": "ITEM",
     "id": "pool_cue",
+    "melee_attachment_profile": "improvised_club",
     "name": { "str": "pool cue" },
     "description": "A hardwood stick designed for hitting colorful balls around a felt table.  Truly, the coolest of sports.",
     "weight": "510 g",
@@ -1597,6 +1658,7 @@
   {
     "type": "ITEM",
     "id": "q_staff",
+    "melee_attachment_profile": "improvised_club",
     "symbol": "/",
     "color": "brown",
     "name": { "str": "quarterstaff", "str_pl": "quarterstaves" },
@@ -1618,6 +1680,7 @@
   {
     "type": "ITEM",
     "id": "bo",
+    "melee_attachment_profile": "improvised_club",
     "symbol": "/",
     "color": "brown",
     "name": { "str_sp": "bō" },
@@ -1675,6 +1738,7 @@
   },
   {
     "id": "shillelagh",
+    "melee_attachment_profile": "improvised_club",
     "type": "ITEM",
     "symbol": "/",
     "color": "brown",
@@ -1696,6 +1760,7 @@
   },
   {
     "id": "shillelagh_weighted",
+    "melee_attachment_profile": "improvised_club",
     "type": "ITEM",
     "symbol": "/",
     "looks_like": "shillelagh",
@@ -1718,6 +1783,7 @@
   },
   {
     "id": "shillelagh_fake",
+    "melee_attachment_profile": "",
     "type": "ITEM",
     "symbol": "/",
     "looks_like": "shillelagh",
@@ -1821,6 +1887,7 @@
   {
     "type": "ITEM",
     "id": "tonfa",
+    "melee_attachment_profile": "improvised_club",
     "name": { "str": "tonfa" },
     "description": "A hard plastic truncheon commonly employed by police.  Originally an Okinawan weapon, it consists of a stick with a perpendicular handle attached a third of the way down its length.",
     "weight": "575 g",
@@ -1840,6 +1907,7 @@
   {
     "type": "ITEM",
     "id": "tonfa_wood",
+    "melee_attachment_profile": "improvised_club",
     "name": { "str": "wooden tonfa" },
     "description": "A stout wooden truncheon of the sort commonly employed by police.  Originally an Okinawan weapon, it consists of a stick with a perpendicular handle attached a third of the way down its length.",
     "weight": "921 g",
@@ -1860,6 +1928,8 @@
   {
     "type": "ITEM",
     "id": "ax_sheets_welded",
+    "melee_attachment_profile": "axe",
+    "melee_attachment_tags": ["shaft_long", "axe_head_large"],
     "name": { "str": "welded battle axe" },
     "description": "A savage-looking battle axe made out of layered sheet metal welded into two pipes held together with fittings, vaguely forming a upside-down L shape.  This should be structurally stable.  Hopefully.",
     "looks_like": "ax",
@@ -1887,6 +1957,8 @@
   {
     "type": "ITEM",
     "id": "warhammer",
+    "melee_attachment_profile": "hammer",
+    "melee_attachment_tags": ["shaft_long", "hammer_head_large"],
     "name": { "str": "war hammer" },
     "description": "A medieval hammer with a spike on one end, made for battle.  Its odd shape and balance make it an excellent weapon, but an ineffective tool.",
     "weight": "1220 g",

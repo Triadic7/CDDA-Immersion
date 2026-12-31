@@ -39,6 +39,7 @@
 #include "achievement.h"
 #include "achievement_steam.h"
 #include "action.h"
+#include "immersion_controls.h"
 #include "activity_actor_definitions.h"
 #include "activity_handlers.h"
 #include "activity_type.h"
@@ -141,6 +142,7 @@
 #include "magic_enchantment.h"
 #include "main_menu.h"
 #include "make_static.h"
+#include "immersion_door_security.h"
 #include "map.h"
 #include "map_item_stack.h"
 #include "map_iterator.h"
@@ -160,6 +162,7 @@
 #include "move_mode.h"
 #include "mtype.h"
 #include "npc.h"
+#include "immersion_npc_ui.h"
 #include "npctrade.h"
 #include "omdata.h"
 #include "options.h"
@@ -2296,6 +2299,9 @@ int game::inventory_item_menu( item_location locThisItem,
                 addentry( 'p', pgettext( "action", "part reload" ), u.rate_action_reload( oThisItem ) );
                 addentry( 'm', pgettext( "action", "mend" ), rate_action_mend( u, oThisItem ) );
                 addentry( 'D', pgettext( "action", "disassemble" ), rate_action_disassemble( u, oThisItem ) );
+                if( oThisItem.supports_melee_attachments() ) {
+                    addentry( 'M', _( "melee attachments" ), hint_rating::good );
+                }
                 if( oThisItem.is_container() && !oThisItem.is_corpse() ) {
                     addentry( 'i', pgettext( "action", "insert" ), rate_action_insert( u, locThisItem ) );
                     if( oThisItem.num_item_stacks() > 0 ) {
@@ -2467,6 +2473,84 @@ int game::inventory_item_menu( item_location locThisItem,
                 case 'R':
                     u.read( locThisItem );
                     break;
+                case 'M': {
+                    if( !locThisItem || !oThisItem.supports_melee_attachments() ) {
+                        break;
+                    }
+                    uilist menu;
+                    menu.text = _( "Melee attachments (maximum four)" );
+                    menu.addentry( 0, true, 'a', _( "Install a compatible part" ) );
+                    const std::vector<itype_id> installed = oThisItem.melee_attachments();
+                    for( size_t index = 0; index < installed.size(); ++index ) {
+                        menu.addentry( static_cast<int>( index ) + 1, true, -1,
+                                       string_format( _( "Remove %s" ), installed[index]->nname( 1 ) ) );
+                    }
+                    menu.query();
+                    if( menu.ret < 0 ) {
+                        break;
+                    }
+                    const auto has_tools = [&]( const melee_attachment_data &mod ) {
+                        if( u.get_skill_level( skill_id( "fabrication" ) ) < mod.fabrication ) {
+                            add_msg( m_info, _( "You need fabrication level %d." ), mod.fabrication );
+                            return false;
+                        }
+                        if( !mod.tool_quality.empty() && !u.has_quality( quality_id( mod.tool_quality ) ) ) {
+                            add_msg( m_info, _( "You need a tool with quality %s." ), mod.tool_quality );
+                            return false;
+                        }
+                        return true;
+                    };
+                    if( menu.ret == 0 ) {
+                        const std::function<bool( const item_location & )> filter =
+                        [&]( const item_location &candidate ) {
+                            return candidate && candidate.get_item() != locThisItem.get_item() &&
+                                   oThisItem.can_install_melee_attachment( candidate->typeId() ) &&
+                                   candidate->damage() <= 0;
+                        };
+                        item_location part = game_menus::inv::titled_filter_menu( filter, u,
+                                             _( "Install which compatible melee part?" ), -1,
+                                             _( "No compatible undamaged parts or available slots." ) );
+                        if( !part || !locThisItem ) {
+                            break;
+                        }
+                        const itype_id id = part->typeId();
+                        const melee_attachment_data &mod = *id->melee_attachment;
+                        if( !has_tools( mod ) ) {
+                            break;
+                        }
+                        item preview( *locThisItem );
+                        if( !preview.install_melee_attachment( id ) ||
+                            !game_menus::inv::compare_item_menu( *locThisItem, preview,
+                                    _( "Install this melee attachment?" ) ).show() ) {
+                            break;
+                        }
+                        if( locThisItem->install_melee_attachment( id ) ) {
+                            part.remove_item();
+                            u.invalidate_crafting_inventory();
+                            u.mod_moves( -to_moves<int>( mod.install_seconds * 1_seconds ) );
+                            add_msg( m_good, _( "You install the %s." ), id->nname( 1 ) );
+                        }
+                    } else if( static_cast<size_t>( menu.ret ) <= installed.size() ) {
+                        const itype_id id = installed[menu.ret - 1];
+                        const melee_attachment_data &mod = *id->melee_attachment;
+                        if( !has_tools( mod ) || !query_yn( _( "Remove the %s?" ), id->nname( 1 ) ) ) {
+                            break;
+                        }
+                        item recovered( id, calendar::turn );
+                        if( locThisItem->remove_melee_attachment( mod.slot ).is_null() ) {
+                            break;
+                        }
+                        if( !u.i_add_or_drop( recovered, 1, locThisItem.get_item() ) ) {
+                            locThisItem->install_melee_attachment( id );
+                            add_msg( m_info, _( "There is no room for the removed part." ) );
+                            break;
+                        }
+                        u.invalidate_crafting_inventory();
+                        u.mod_moves( -to_moves<int>( ( mod.install_seconds / 2 + 1 ) * 1_seconds ) );
+                        add_msg( m_good, _( "You remove the %s." ), id->nname( 1 ) );
+                    }
+                    break;
+                }
                 case 'D':
                     u.disassemble( locThisItem, false );
                     break;
@@ -2816,6 +2900,11 @@ input_context get_default_mode_input_context()
     ctxt.register_action( "SELECT" );
     ctxt.register_action( "CLICK_AND_DRAG" );
     ctxt.register_action( "SEC_SELECT" );
+    if( immersion_controls::enabled() ) {
+        ctxt.register_action( "IMM_MOUSE_EXAMINE" );
+        ctxt.register_action( "IMM_MOUSE_ZOOM_IN" );
+        ctxt.register_action( "IMM_MOUSE_ZOOM_OUT" );
+    }
     return ctxt;
 }
 
@@ -4361,6 +4450,10 @@ void game::draw_ter( const tripoint_bub_ms &center, const bool looking, const bo
         mvwputch( w_terrain,
                   final_destination.xy().raw() - u.view_offset.xy().raw() +
                   point( POSX - pos.x(), POSY - pos.y() ), c_white, 'X' );
+    }
+
+    if( immersion_context_target && immersion_context_target->z() == pos.z() + u.view_offset.z() ) {
+        draw_cursor_unobscuring( *immersion_context_target );
     }
 
     if( u.controlling_vehicle && !looking ) {
@@ -6078,9 +6171,19 @@ bool game::npc_menu( npc &who )
         amenu.addentry( trade, true, 'b', _( "Trade" ) );
     }
 
-    amenu.query();
-
-    const int choice = amenu.ret;
+    int choice = immersion_humanity::classic_menu;
+    if( get_option<bool>( "IMM_INVENTORY_UI" ) ) {
+        const bool trusted = !who.is_hallucination() &&
+                             ( debug_mode || who.is_player_ally() || who.op_of_u.trust >= 5 );
+        choice = immersion_humanity::show_profile( who, amenu.entries, trusted );
+    }
+    if( choice == immersion_humanity::classic_menu ) {
+        amenu.query();
+        choice = amenu.ret;
+    }
+    if( choice == immersion_humanity::closed_menu ) {
+        return true;
+    }
     if( choice == talk ) {
         u.talk_to( get_talker_for( who ) );
     } else if( choice == swap_pos ) {
@@ -6230,7 +6333,7 @@ void game::examine( bool with_pickup )
         return;
     }
     u.manual_examine = true;
-    examine( *examp, with_pickup );
+    examine( *examp, with_pickup, true );
     u.manual_examine = false;
 }
 
@@ -6301,7 +6404,7 @@ static std::string get_fire_fuel_string( const tripoint_bub_ms &examp )
     return {};
 }
 
-void game::examine( const tripoint_bub_ms &examp, bool with_pickup )
+void game::examine( const tripoint_bub_ms &examp, bool with_pickup, bool door_security )
 {
     map &here = get_map();
 
@@ -6372,6 +6475,40 @@ void game::examine( const tripoint_bub_ms &examp, bool with_pickup )
     const ter_t &xter_t = here.ter( examp ).obj();
 
     const tripoint_bub_ms player_pos = u.pos_bub();
+
+    // Manual examine offers a reversible native lock action without replacing
+    // existing peephole, lockpick, trap, pickup or vehicle interactions.
+    if( door_security && !u.is_mounted() && !u.in_vehicle &&
+        !u.has_effect( efftype_id( "incorporeal" ) ) ) {
+        const auto change = immersion_doors::available_change( here, player_pos, examp );
+        if( change ) {
+            uilist security_menu;
+            security_menu.text = here.name( examp );
+            security_menu.addentry( 0, true, 'l', change->locking ? _( "Lock door" ) : _( "Unlock door" ) );
+            security_menu.addentry( 1, true, 'e', _( "Examine normally" ) );
+            security_menu.query();
+            if( security_menu.ret == 0 ) {
+                if( warn_player_maybe_anger_local_faction( false, true ) &&
+                    immersion_doors::toggle( here, u.pos_bub(), examp ) ) {
+                    u.mod_moves( -to_moves<int>( 1_seconds ) );
+                    // Play a local latch sound only after the native terrain change succeeds.
+                    // A quiet mechanical click uses the normal audible movement sound path.
+                    if( change->locking ) {
+                        sounds::sound( examp, 2, sounds::sound_t::movement, _( "a soft click." ),
+                                       true, "door_security", "lock" );
+                    } else {
+                        sounds::sound( examp, 2, sounds::sound_t::movement, _( "a soft click." ),
+                                       true, "door_security", "unlock" );
+                    }
+                    add_msg( change->locking ? _( "You lock the door." ) : _( "You unlock the door." ) );
+                }
+                return;
+            }
+            if( security_menu.ret != 1 ) {
+                return;
+            }
+        }
+    }
 
     if( here.has_furn( examp ) ) {
         if( !u.cant_do_mounted() ) {
@@ -13315,7 +13452,9 @@ void game::perhaps_add_random_npc( bool ignore_spawn_timers_and_rates )
     overmap_buffer.insert_npc( tmp );
     tmp->form_opinion( u );
     tmp->mission = NPC_MISSION_NULL;
-    tmp->long_term_goal_action();
+    if( ignore_spawn_timers_and_rates || !overmap_buffer.register_immersion_scavenger( *tmp ) ) {
+        tmp->long_term_goal_action();
+    }
     tmp->add_new_mission( mission::reserve_random( ORIGIN_ANY_NPC, tmp->pos_abs_omt(),
                           tmp->getID() ) );
     // This will make the new NPC active- if its nearby to the player

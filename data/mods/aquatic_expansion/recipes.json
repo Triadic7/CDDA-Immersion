@@ -1,0 +1,277 @@
+[
+  {
+    "type": "recipe",
+    "result": "ec_aq_steel_hull",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_VEHICLE",
+    "activity_level": "MODERATE_EXERCISE",
+    "skill_used": "mechanics",
+    "difficulty": 4,
+    "time": "90 m",
+    "autolearn": true,
+    "qualities": [
+      {
+        "id": "WRENCH",
+        "level": 1
+      },
+      {
+        "id": "SCREW",
+        "level": 1
+      }
+    ],
+    "components": [
+      [
+        [
+          "sheet_metal",
+          2
+        ]
+      ],
+      [
+        [
+          "nuts_bolts",
+          12
+        ]
+      ]
+    ]
+  },
+  {
+    "type": "recipe",
+    "result": "ec_aq_aluminum_hull",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_VEHICLE",
+    "activity_level": "MODERATE_EXERCISE",
+    "skill_used": "mechanics",
+    "difficulty": 4,
+    "time": "90 m",
+    "autolearn": true,
+    "qualities": [
+      {
+        "id": "WRENCH",
+        "level": 1
+      },
+      {
+        "id": "SCREW",
+        "level": 1
+      }
+    ],
+    "components": [
+      [
+        [
+          "aluminum_boat_hull",
+          1
+        ]
+      ],
+      [
+        [
+          "nuts_bolts",
+          8
+        ]
+      ]
+    ]
+  },
+  {
+    "type": "recipe",
+    "result": "ec_aq_solar",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_VEHICLE",
+    "activity_level": "MODERATE_EXERCISE",
+    "skill_used": "mechanics",
+    "difficulty": 4,
+    "time": "90 m",
+    "autolearn": true,
+    "qualities": [
+      {
+        "id": "WRENCH",
+        "level": 1
+      },
+      {
+        "id": "SCREW",
+        "level": 1
+      }
+    ],
+    "components": [
+      [
+        [
+          "solar_panel",
+          1
+        ]
+      ],
+      [
+        [
+          "sheet_metal_small",
+          2
+        ]
+      ],
+      [
+        [
+          "cable",
+          5
+        ]
+      ]
+    ]
+  },
+  {
+    "type": "recipe",
+    "result": "ec_aq_bench",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_VEHICLE",
+    "activity_level": "MODERATE_EXERCISE",
+    "skill_used": "mechanics",
+    "difficulty": 4,
+    "time": "90 m",
+    "autolearn": true,
+    "qualities": [
+      {
+        "id": "WRENCH",
+        "level": 1
+      },
+      {
+        "id": "SCREW",
+        "level": 1
+      }
+    ],
+    "components": [
+      [
+        [
+          "workbench",
+          1
+        ]
+      ],
+      [
+        [
+          "sheet_metal",
+          1
+        ]
+      ],
+      [
+        [
+          "nuts_bolts",
+          12
+        ]
+      ]
+    ]
+  },
+  {
+    "type": "recipe",
+    "result": "ec_aq_rod_rack",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_VEHICLE",
+    "activity_level": "MODERATE_EXERCISE",
+    "skill_used": "mechanics",
+    "difficulty": 4,
+    "time": "90 m",
+    "autolearn": true,
+    "qualities": [
+      {
+        "id": "WRENCH",
+        "level": 1
+      },
+      {
+        "id": "SCREW",
+        "level": 1
+      }
+    ],
+    "components": [
+      [
+        [
+          "frame",
+          1
+        ]
+      ],
+      [
+        [
+          "sheet_metal",
+          1
+        ]
+      ],
+      [
+        [
+          "nuts_bolts",
+          8
+        ]
+      ]
+    ]
+  },
+  {
+    "type": "recipe",
+    "result": "ec_aq_locker",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_VEHICLE",
+    "activity_level": "MODERATE_EXERCISE",
+    "skill_used": "mechanics",
+    "difficulty": 4,
+    "time": "90 m",
+    "autolearn": true,
+    "qualities": [
+      {
+        "id": "WRENCH",
+        "level": 1
+      },
+      {
+        "id": "SCREW",
+        "level": 1
+      }
+    ],
+    "components": [
+      [
+        [
+          "frame",
+          1
+        ]
+      ],
+      [
+        [
+          "sheet_metal",
+          2
+        ]
+      ],
+      [
+        [
+          "hinge",
+          2
+        ]
+      ]
+    ]
+  },
+  {
+    "type": "recipe",
+    "result": "ec_aq_bunk",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_VEHICLE",
+    "activity_level": "MODERATE_EXERCISE",
+    "skill_used": "mechanics",
+    "difficulty": 4,
+    "time": "90 m",
+    "autolearn": true,
+    "qualities": [
+      {
+        "id": "WRENCH",
+        "level": 1
+      },
+      {
+        "id": "SCREW",
+        "level": 1
+      }
+    ],
+    "components": [
+      [
+        [
+          "mattress",
+          1
+        ]
+      ],
+      [
+        [
+          "frame",
+          1
+        ]
+      ],
+      [
+        [
+          "blanket",
+          1
+        ]
+      ]
+    ]
+  }
+]

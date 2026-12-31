@@ -1191,7 +1191,10 @@ struct mongroup_bin_eq {
                a.interest == b.interest &&
                a.dying == b.dying &&
                a.horde == b.horde &&
-               a.behaviour == b.behaviour;
+               a.behaviour == b.behaviour &&
+               a.immersion_due_turn == b.immersion_due_turn &&
+               a.immersion_siege_until == b.immersion_siege_until &&
+               a.immersion_siege_target == b.immersion_siege_target;
     }
 };
 
@@ -1205,6 +1208,9 @@ struct mongroup_hash {
         cata::hash_combine( ret, mg.dying );
         cata::hash_combine( ret, mg.horde );
         cata::hash_combine( ret, mg.behaviour );
+        cata::hash_combine( ret, mg.immersion_due_turn );
+        cata::hash_combine( ret, mg.immersion_siege_until );
+        cata::hash_combine( ret, mg.immersion_siege_target );
         return ret;
     }
 };
@@ -1478,6 +1484,9 @@ void mongroup::io( Archive &archive )
     archive.io( "nemesis_target", nemesis_target, point_abs_sm::zero );
     archive.io( "interest", interest, 0 );
     archive.io( "horde_behaviour", behaviour, horde_behaviour::none );
+    archive.io( "immersion_due_turn", immersion_due_turn, 0 );
+    archive.io( "immersion_siege_until", immersion_siege_until, 0 );
+    archive.io( "immersion_siege_target", immersion_siege_target, point_abs_sm::zero );
     archive.io( "monsters", monsters, io::empty_default_tag() );
 }
 
@@ -1575,6 +1584,8 @@ void game::unserialize_master( const JsonValue &jv )
             timed_event_manager::unserialize_all( jsin );
         } else if( name == "overmapbuffer" ) {
             overmap_buffer.deserialize_overmap_global_state( jsin );
+        } else if( name == "immersion_world" ) {
+            overmap_buffer.deserialize_immersion_world( jsin );
         } else if( name == "placed_unique_specials" ) {
             overmap_buffer.deserialize_placed_unique_specials( jsin );
         }
@@ -1706,6 +1717,8 @@ void game::serialize_master( std::ostream &fout )
         mission::serialize_all( json );
         json.member( "overmapbuffer" );
         overmap_buffer.serialize_overmap_global_state( json );
+        json.member( "immersion_world" );
+        overmap_buffer.serialize_immersion_world( json );
 
         json.member( "timed_events" );
         timed_event_manager::serialize_all( json );

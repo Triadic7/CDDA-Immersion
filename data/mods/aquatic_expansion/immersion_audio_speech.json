@@ -1,0 +1,72 @@
+[
+  {
+    "sound": "gargling.",
+    "type": "speech",
+    "volume": 10,
+    "speaker": [
+      "ec_aq_barnacle",
+      "ec_aq_floater",
+      "ec_aq_waterlogged"
+    ]
+  },
+  {
+    "sound": "gasping.",
+    "type": "speech",
+    "volume": 5,
+    "speaker": [
+      "ec_aq_barnacle",
+      "ec_aq_floater",
+      "ec_aq_waterlogged"
+    ]
+  },
+  {
+    "sound": "groaning.",
+    "type": "speech",
+    "volume": 20,
+    "speaker": [
+      "ec_aq_barnacle",
+      "ec_aq_floater",
+      "ec_aq_waterlogged"
+    ]
+  },
+  {
+    "sound": "growling.",
+    "type": "speech",
+    "volume": 15,
+    "speaker": [
+      "ec_aq_barnacle",
+      "ec_aq_floater",
+      "ec_aq_waterlogged"
+    ]
+  },
+  {
+    "sound": "grunting.",
+    "type": "speech",
+    "volume": 10,
+    "speaker": [
+      "ec_aq_barnacle",
+      "ec_aq_floater",
+      "ec_aq_waterlogged"
+    ]
+  },
+  {
+    "sound": "moaning.",
+    "type": "speech",
+    "volume": 20,
+    "speaker": [
+      "ec_aq_barnacle",
+      "ec_aq_floater",
+      "ec_aq_waterlogged"
+    ]
+  },
+  {
+    "sound": "wheezing.",
+    "type": "speech",
+    "volume": 10,
+    "speaker": [
+      "ec_aq_barnacle",
+      "ec_aq_floater",
+      "ec_aq_waterlogged"
+    ]
+  }
+]

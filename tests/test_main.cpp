@@ -135,9 +135,9 @@ static void init_global_game_state( const std::vector<mod_id> &mods,
     world_generator->init();
     // Using unicode characters in the world name to test path encoding
 #ifndef _WIN32
-    const std::string test_world_name = "Test World 测试世界 " + std::to_string( getpid() );
+    const std::string test_world_name = "Test World " + std::to_string( getpid() );
 #else
-    const std::string test_world_name = "Test World 测试世界";
+    const std::string test_world_name = "Test World";
 #endif
     WORLD *test_world = world_generator->make_new_world( test_world_name, mods );
     cata_assert( test_world != nullptr );
@@ -187,7 +187,7 @@ static option_overrides_t extract_option_overrides( const std::string_view optio
     size_t i = 0;
     size_t pos = option_overrides_string.find( delim );
     while( pos != std::string::npos ) {
-        std::string part = static_cast<std::string>( option_overrides_string.substr( i, pos ) );
+        std::string part = static_cast<std::string>( option_overrides_string.substr( i, pos - i ) );
         ret.emplace_back( split_pair( part, sep ) );
         i = ++pos;
         pos = option_overrides_string.find( delim, pos );

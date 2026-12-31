@@ -1432,7 +1432,9 @@ void monster::footsteps( const tripoint_bub_ms &p )
     } else if( has_flag( mon_flag_QUIETMOVES ) ) {
         volume -= 3;
     }
-    if( volume == 0 ) {
+    volume += 4 * artifact_power( immersion_artifact::trait::noise ) -
+              3 * artifact_power( immersion_artifact::trait::quiet );
+    if( volume <= 0 ) {
         return;
     }
     int dist = rl_dist( p, get_player_character().pos_bub() );
@@ -1792,7 +1794,11 @@ int monster::bash_estimate() const
 
 int monster::bash_skill() const
 {
-    return type->bash_skill;
+    if( !artifact_seed ) {
+        return type->bash_skill;
+    }
+    return std::max( 0, type->bash_skill + 6 * artifact_power( immersion_artifact::trait::strength ) -
+                     4 * artifact_power( immersion_artifact::trait::weak ) );
 }
 
 int monster::group_bash_skill( const tripoint_bub_ms &target )

@@ -1,0 +1,264 @@
+[
+  {
+    "type": "furniture",
+    "id": "f_ec_ri_rainbarrel",
+    "name": "rainwater storage drum",
+    "description": "A stationary lidded 100-liter drum with faucet for storing collected rainwater.  Transfer water into it manually; it does not collect rain or purify water by itself.",
+    "looks_like": "f_standing_tank",
+    "symbol": "O",
+    "color": "light_gray",
+    "move_cost_mod": -1,
+    "coverage": 40,
+    "required_str": -1,
+    "flags": [
+      "TRANSPARENT",
+      "CONTAINER",
+      "LIQUIDCONT",
+      "NOITEM",
+      "SEALED",
+      "EASY_DECONSTRUCT"
+    ],
+    "deconstruct": {
+      "items": [
+        {
+          "item": "30gal_drum",
+          "count": 1
+        },
+        {
+          "item": "water_faucet",
+          "count": 1
+        }
+      ]
+    },
+    "bash": {
+      "str_min": 8,
+      "str_max": 35,
+      "sound": "crash!",
+      "sound_fail": "whump.",
+      "items": [
+        {
+          "item": "water_faucet",
+          "count": 1
+        }
+      ]
+    },
+    "examine_action": "keg",
+    "keg_capacity": "100 L"
+  },
+  {
+    "type": "furniture",
+    "id": "f_ec_ri_process_vat",
+    "name": "small processing vat",
+    "description": "A sealed 60-liter liquid holding vessel for oil, water or other compatible liquids.  It is storage only, not an automatic fermenter or still.",
+    "looks_like": "f_standing_tank",
+    "symbol": "O",
+    "color": "light_gray",
+    "move_cost_mod": -1,
+    "coverage": 40,
+    "required_str": -1,
+    "flags": [
+      "TRANSPARENT",
+      "CONTAINER",
+      "LIQUIDCONT",
+      "NOITEM",
+      "SEALED",
+      "EASY_DECONSTRUCT"
+    ],
+    "deconstruct": {
+      "items": [
+        {
+          "item": "metal_tank",
+          "count": 1
+        },
+        {
+          "item": "water_faucet",
+          "count": 1
+        },
+        {
+          "item": "2x4",
+          "count": 1
+        }
+      ]
+    },
+    "bash": {
+      "str_min": 8,
+      "str_max": 35,
+      "sound": "crash!",
+      "sound_fail": "whump.",
+      "items": [
+        {
+          "item": "water_faucet",
+          "count": 1
+        },
+        {
+          "item": "2x4",
+          "count": 1
+        }
+      ]
+    },
+    "examine_action": "keg",
+    "keg_capacity": "60 L"
+  },
+  {
+    "type": "furniture",
+    "id": "f_ec_ri_fiber_bench",
+    "name": "fiber processing bench",
+    "description": "A wide bench with a built-in stationary scutcher.  Its scutcher is available to existing fiber processing recipes; it also offers storage and a modest crafting surface.",
+    "looks_like": "f_scutch_breaker",
+    "symbol": "#",
+    "color": "light_gray",
+    "move_cost_mod": 2,
+    "coverage": 40,
+    "required_str": 9,
+    "flags": [
+      "TRANSPARENT",
+      "FLAMMABLE",
+      "ORGANIC",
+      "PLACE_ITEM",
+      "MOUNTABLE",
+      "FLAT_SURF",
+      "EASY_DECONSTRUCT",
+      "SMALL_HIDE"
+    ],
+    "deconstruct": {
+      "items": [
+        {
+          "item": "2x4",
+          "count": 9
+        },
+        {
+          "item": "nail",
+          "charges": 30
+        },
+        {
+          "item": "wood_block",
+          "count": 2
+        }
+      ]
+    },
+    "bash": {
+      "str_min": 8,
+      "str_max": 35,
+      "sound": "crash!",
+      "sound_fail": "whump.",
+      "items": [
+        {
+          "item": "2x4",
+          "count": 4
+        },
+        {
+          "item": "nail",
+          "charges": 10
+        }
+      ]
+    },
+    "max_volume": "100 L",
+    "examine_action": "workbench",
+    "crafting_pseudo_item": "scutcheritem",
+    "workbench": {
+      "multiplier": 1.1,
+      "mass": 200000,
+      "volume": "75 L"
+    }
+  },
+  {
+    "type": "furniture",
+    "id": "f_ec_ri_press_mount",
+    "name": "mounted lever press",
+    "description": "A small lever press firmly mounted on a wooden stand.  It substitutes for a portable lever press in oil extraction recipes.",
+    "looks_like": "f_screw_press",
+    "symbol": "#",
+    "color": "light_gray",
+    "move_cost_mod": -1,
+    "coverage": 40,
+    "required_str": 8,
+    "flags": [
+      "TRANSPARENT",
+      "FLAMMABLE",
+      "ORGANIC",
+      "NOITEM",
+      "EASY_DECONSTRUCT"
+    ],
+    "deconstruct": {
+      "items": [
+        {
+          "item": "ec_ri_handpress",
+          "count": 1
+        },
+        {
+          "item": "2x4",
+          "count": 3
+        }
+      ]
+    },
+    "bash": {
+      "str_min": 8,
+      "str_max": 35,
+      "sound": "crash!",
+      "sound_fail": "whump.",
+      "items": [
+        {
+          "item": "2x4",
+          "count": 2
+        }
+      ]
+    },
+    "crafting_pseudo_item": "ec_ri_handpress"
+  },
+  {
+    "type": "furniture",
+    "id": "f_ec_ri_sorting_table",
+    "name": "recycling sorting table",
+    "description": "A broad, low work surface for sorting salvaged materials, with space to keep parts organized.  Provides a basic 1.1 crafting multiplier.",
+    "looks_like": "f_metal_table",
+    "symbol": "#",
+    "color": "light_gray",
+    "move_cost_mod": 2,
+    "coverage": 40,
+    "required_str": 8,
+    "flags": [
+      "TRANSPARENT",
+      "PLACE_ITEM",
+      "MOUNTABLE",
+      "FLAT_SURF",
+      "EASY_DECONSTRUCT",
+      "SMALL_HIDE"
+    ],
+    "deconstruct": {
+      "items": [
+        {
+          "item": "sheet_metal",
+          "count": 1
+        },
+        {
+          "item": "pipe",
+          "count": 4
+        },
+        {
+          "item": "nuts_bolts",
+          "charges": 10
+        }
+      ]
+    },
+    "bash": {
+      "str_min": 8,
+      "str_max": 35,
+      "sound": "crash!",
+      "sound_fail": "whump.",
+      "items": [
+        {
+          "item": "pipe",
+          "count": 2
+        }
+      ]
+    },
+    "max_volume": "150 L",
+    "examine_action": "workbench",
+    "crafting_pseudo_item": "medium_surface_pseudo",
+    "workbench": {
+      "multiplier": 1.1,
+      "mass": 200000,
+      "volume": "100 L"
+    }
+  }
+]

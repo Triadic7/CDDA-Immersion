@@ -2,6 +2,8 @@
   {
     "type": "ITEM",
     "id": "sword_wood",
+    "melee_attachment_profile": "sword",
+    "melee_attachment_slots_exclude": ["blade", "guard", "pommel", "edge_treatment"],
     "symbol": "!",
     "color": "brown",
     "name": { "str": "2-by-sword" },
@@ -21,6 +23,8 @@
   {
     "type": "ITEM",
     "id": "sword_wood_large",
+    "melee_attachment_profile": "sword",
+    "melee_attachment_slots_exclude": ["blade", "guard", "pommel", "edge_treatment"],
     "symbol": "!",
     "color": "brown",
     "name": { "str": "zweitimber" },
@@ -41,6 +45,8 @@
   {
     "type": "ITEM",
     "id": "sword_nail",
+    "melee_attachment_profile": "sword",
+    "melee_attachment_slots_exclude": ["blade", "guard", "pommel", "edge_treatment"],
     "symbol": "!",
     "color": "light_gray",
     "name": { "str": "nord" },
@@ -60,6 +66,8 @@
   {
     "type": "ITEM",
     "id": "sword_crude",
+    "melee_attachment_profile": "sword",
+    "melee_attachment_slots_exclude": ["blade", "guard", "pommel", "edge_treatment"],
     "symbol": "!",
     "color": "light_gray",
     "name": { "str": "scrap sword" },
@@ -80,6 +88,8 @@
   {
     "type": "ITEM",
     "id": "sword_crude_large",
+    "melee_attachment_profile": "sword",
+    "melee_attachment_slots_exclude": ["blade", "guard", "pommel", "edge_treatment"],
     "symbol": "!",
     "color": "brown",
     "name": { "str": "scrap greatsword" },
@@ -101,6 +111,8 @@
   {
     "type": "ITEM",
     "id": "sword_sheets_welded",
+    "melee_attachment_profile": "sword",
+    "melee_attachment_slots_exclude": ["blade", "guard", "pommel", "edge_treatment"],
     "symbol": "!",
     "color": "light_gray",
     "name": { "str": "welded sword" },
@@ -135,6 +147,8 @@
   {
     "type": "ITEM",
     "id": "sword_sheets_welded_large",
+    "melee_attachment_profile": "sword",
+    "melee_attachment_slots_exclude": ["blade", "guard", "pommel", "edge_treatment"],
     "symbol": "!",
     "color": "light_gray",
     "name": { "str": "welded greatsword" },
@@ -169,6 +183,8 @@
   {
     "type": "ITEM",
     "id": "sword_metal",
+    "melee_attachment_profile": "sword",
+    "melee_attachment_slots_exclude": ["blade", "guard", "pommel", "edge_treatment"],
     "symbol": "!",
     "color": "light_gray",
     "name": { "str": "metal sword" },
@@ -190,6 +206,8 @@
   {
     "type": "ITEM",
     "id": "sword_metal_large",
+    "melee_attachment_profile": "sword",
+    "melee_attachment_slots_exclude": ["blade", "guard", "pommel", "edge_treatment"],
     "name": { "str": "metal greatsword" },
     "description": "A large, crudely-forged blade.  It's too big to be called a sword.  Too massive, too thick, too heavy, and far too rough.",
     "looks_like": "zweihander",
@@ -212,6 +230,8 @@
   },
   {
     "id": "sword_metal_fencing",
+    "melee_attachment_profile": "sword",
+    "melee_attachment_slots_exclude": ["blade", "guard", "pommel", "edge_treatment"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "name": { "str": "metal fencing sword" },
@@ -235,6 +255,8 @@
   },
   {
     "id": "switchblade",
+    "melee_attachment_profile": "knife",
+    "melee_attachment_slots_exclude": ["blade", "guard", "pommel", "edge_treatment"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "category": "weapons",
@@ -271,6 +293,8 @@
   },
   {
     "id": "knife_folding",
+    "melee_attachment_profile": "knife",
+    "melee_attachment_slots_exclude": ["blade", "guard", "pommel", "edge_treatment"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "name": { "str": "folding knife", "str_pl": "folding knives" },
@@ -292,6 +316,8 @@
   },
   {
     "id": "utility_knife_folding",
+    "melee_attachment_profile": "knife",
+    "melee_attachment_slots_exclude": ["blade", "guard", "pommel", "edge_treatment"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "name": { "str": "utility folding knife", "str_pl": "utility folding knives" },
@@ -314,6 +340,8 @@
   },
   {
     "id": "knife_combat_marine",
+    "melee_attachment_profile": "knife",
+    "melee_attachment_tags": ["blade_knife"],
     "type": "ITEM",
     "subtypes": [ "TOOL", "GUNMOD" ],
     "category": "weapons",
@@ -370,6 +398,8 @@
   },
   {
     "id": "knife_combat_army",
+    "melee_attachment_profile": "knife",
+    "melee_attachment_tags": ["blade_knife"],
     "type": "ITEM",
     "subtypes": [ "TOOL", "GUNMOD" ],
     "category": "weapons",
@@ -445,6 +475,8 @@
   },
   {
     "id": "knife_combat",
+    "melee_attachment_profile": "knife",
+    "melee_attachment_tags": ["blade_knife"],
     "type": "ITEM",
     "subtypes": [ "TOOL", "GUNMOD" ],
     "category": "weapons",
@@ -500,6 +532,8 @@
   },
   {
     "id": "knife_hunting",
+    "melee_attachment_profile": "knife",
+    "melee_attachment_tags": ["blade_knife"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "category": "weapons",
@@ -524,6 +558,8 @@
   },
   {
     "id": "knife_KABAR",
+    "melee_attachment_profile": "knife",
+    "melee_attachment_tags": ["blade_knife"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "category": "weapons",
@@ -569,6 +605,8 @@
   },
   {
     "id": "mc_knife_rambo",
+    "melee_attachment_profile": "knife",
+    "melee_attachment_tags": ["blade_knife"],
     "looks_like": "knife_rambo",
     "type": "ITEM",
     "category": "weapons",
@@ -638,6 +676,8 @@
   },
   {
     "id": "knife_rm42",
+    "melee_attachment_profile": "knife",
+    "melee_attachment_tags": ["blade_knife"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "category": "weapons",
@@ -662,6 +702,8 @@
   },
   {
     "id": "knife_swissarmy",
+    "melee_attachment_profile": "knife",
+    "melee_attachment_slots_exclude": ["blade", "guard", "pommel", "edge_treatment"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "name": { "str": "Swiss Army knife", "str_pl": "Swiss Army knives" },
@@ -707,6 +749,8 @@
   },
   {
     "id": "mc_knife_trench",
+    "melee_attachment_profile": "knife",
+    "melee_attachment_tags": ["blade_knife"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "category": "weapons",
@@ -768,6 +812,8 @@
   },
   {
     "id": "makeshift_knife",
+    "melee_attachment_profile": "knife",
+    "melee_attachment_slots_exclude": ["blade", "guard", "pommel", "edge_treatment"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "name": { "str": "makeshift knife", "str_pl": "makeshift knives" },
@@ -790,6 +836,8 @@
   {
     "type": "ITEM",
     "id": "glass_shiv",
+    "melee_attachment_profile": "knife",
+    "melee_attachment_slots_exclude": ["blade", "guard", "pommel", "edge_treatment"],
     "symbol": ",",
     "color": "light_cyan",
     "name": { "str": "glass shiv" },
@@ -807,6 +855,8 @@
   },
   {
     "id": "bone_knife",
+    "melee_attachment_profile": "knife",
+    "melee_attachment_slots_exclude": ["blade", "guard", "pommel", "edge_treatment"],
     "name": { "str": "bone shiv" },
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
@@ -829,6 +879,8 @@
   },
   {
     "id": "knife_baselard",
+    "melee_attachment_profile": "knife",
+    "melee_attachment_tags": ["blade_knife"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "name": { "str": "baselard" },
@@ -851,6 +903,8 @@
   },
   {
     "id": "makeshift_machete",
+    "melee_attachment_profile": "sword",
+    "melee_attachment_slots_exclude": ["blade", "guard", "pommel"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "category": "weapons",
@@ -874,6 +928,8 @@
   },
   {
     "id": "machete",
+    "melee_attachment_profile": "sword",
+    "melee_attachment_slots_exclude": ["blade", "guard", "pommel"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "category": "weapons",
@@ -944,6 +1000,8 @@
   },
   {
     "id": "machete_gimmick",
+    "melee_attachment_profile": "knife",
+    "melee_attachment_slots_exclude": ["blade", "guard", "pommel", "edge_treatment"],
     "name": { "str": "machete multitool" },
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
@@ -988,6 +1046,8 @@
   },
   {
     "id": "mc_cavalry_sabre",
+    "melee_attachment_profile": "sword",
+    "melee_attachment_tags": ["blade_curved_medium"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "looks_like": "cavalry_sabre",
@@ -1046,6 +1106,7 @@
   },
   {
     "id": "cavalry_sabre_fake",
+    "melee_attachment_profile": "",
     "copy-from": "mc_cavalry_sabre",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
@@ -1058,6 +1119,8 @@
   },
   {
     "id": "kris",
+    "melee_attachment_profile": "knife",
+    "melee_attachment_tags": ["blade_knife"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "category": "weapons",
@@ -1082,6 +1145,7 @@
   },
   {
     "id": "kris_fake",
+    "melee_attachment_profile": "",
     "copy-from": "kris",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
@@ -1118,6 +1182,8 @@
   },
   {
     "id": "mc_kukri",
+    "melee_attachment_profile": "knife",
+    "melee_attachment_tags": ["blade_knife"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "category": "weapons",
@@ -1200,6 +1266,8 @@
   },
   {
     "id": "mc_jian",
+    "melee_attachment_profile": "sword",
+    "melee_attachment_tags": ["blade_straight_medium"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "category": "weapons",
@@ -1261,6 +1329,7 @@
   },
   {
     "id": "jian_inferior",
+    "melee_attachment_profile": "",
     "looks_like": "jian",
     "copy-from": "mc_jian",
     "type": "ITEM",
@@ -1273,6 +1342,7 @@
   },
   {
     "id": "jian_fake",
+    "melee_attachment_profile": "",
     "looks_like": "jian",
     "copy-from": "mc_jian",
     "type": "ITEM",
@@ -1308,6 +1378,8 @@
   },
   {
     "id": "mc_scimitar",
+    "melee_attachment_profile": "sword",
+    "melee_attachment_tags": ["blade_curved_medium"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "category": "weapons",
@@ -1366,6 +1438,7 @@
   },
   {
     "id": "scimitar_inferior",
+    "melee_attachment_profile": "",
     "copy-from": "mc_scimitar",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
@@ -1377,6 +1450,7 @@
   },
   {
     "id": "scimitar_fake",
+    "melee_attachment_profile": "",
     "copy-from": "mc_scimitar",
     "type": "ITEM",
     "name": { "str": "shamshir" },
@@ -1408,6 +1482,8 @@
   },
   {
     "id": "mc_estoc",
+    "melee_attachment_profile": "sword",
+    "melee_attachment_tags": ["blade_straight_medium"],
     "type": "ITEM",
     "category": "weapons",
     "name": { "str": "medium steel estoc" },
@@ -1462,6 +1538,7 @@
   },
   {
     "id": "estoc_inferior",
+    "melee_attachment_profile": "",
     "copy-from": "mc_estoc",
     "type": "ITEM",
     "name": { "str": "estoc" },
@@ -1473,6 +1550,7 @@
   },
   {
     "id": "estoc_fake",
+    "melee_attachment_profile": "",
     "copy-from": "mc_estoc",
     "type": "ITEM",
     "name": { "str": "estoc" },
@@ -1507,6 +1585,8 @@
   },
   {
     "id": "mc_longsword",
+    "melee_attachment_profile": "sword",
+    "melee_attachment_tags": ["blade_straight_long"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "category": "weapons",
@@ -1565,6 +1645,7 @@
   },
   {
     "id": "longsword_inferior",
+    "melee_attachment_profile": "",
     "copy-from": "mc_longsword",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
@@ -1576,6 +1657,7 @@
   },
   {
     "id": "longsword_fake",
+    "melee_attachment_profile": "",
     "copy-from": "mc_longsword",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
@@ -1610,6 +1692,8 @@
   },
   {
     "id": "mc_arming_sword",
+    "melee_attachment_profile": "sword",
+    "melee_attachment_tags": ["blade_straight_medium"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "category": "weapons",
@@ -1668,6 +1752,7 @@
   },
   {
     "id": "arming_sword_inferior",
+    "melee_attachment_profile": "",
     "copy-from": "mc_arming_sword",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
@@ -1679,6 +1764,7 @@
   },
   {
     "id": "arming_sword_fake",
+    "melee_attachment_profile": "",
     "copy-from": "mc_arming_sword",
     "type": "ITEM",
     "name": { "str": "arming sword" },
@@ -1690,6 +1776,8 @@
   },
   {
     "id": "sword_xiphos",
+    "melee_attachment_profile": "sword",
+    "melee_attachment_tags": ["blade_straight_medium"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "category": "weapons",
@@ -1713,6 +1801,8 @@
   },
   {
     "id": "khopesh",
+    "melee_attachment_profile": "sword",
+    "melee_attachment_tags": ["blade_curved_medium"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "category": "weapons",
@@ -1736,6 +1826,8 @@
   },
   {
     "id": "dao",
+    "melee_attachment_profile": "sword",
+    "melee_attachment_tags": ["blade_curved_medium"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "category": "weapons",
@@ -1759,6 +1851,8 @@
   },
   {
     "id": "sword_bronze",
+    "melee_attachment_profile": "sword",
+    "melee_attachment_tags": ["blade_straight_medium"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "category": "weapons",
@@ -1831,6 +1925,8 @@
   },
   {
     "id": "tanto",
+    "melee_attachment_profile": "knife",
+    "melee_attachment_tags": ["blade_knife"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "category": "weapons",
@@ -1854,6 +1950,7 @@
   },
   {
     "id": "tanto_inferior",
+    "melee_attachment_profile": "",
     "copy-from": "tanto",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
@@ -1865,6 +1962,7 @@
   },
   {
     "id": "tanto_fake",
+    "melee_attachment_profile": "",
     "copy-from": "tanto",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
@@ -1899,6 +1997,8 @@
   },
   {
     "id": "mc_wakizashi",
+    "melee_attachment_profile": "sword",
+    "melee_attachment_tags": ["blade_curved_medium"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "category": "weapons",
@@ -1957,6 +2057,7 @@
   },
   {
     "id": "wakizashi_inferior",
+    "melee_attachment_profile": "",
     "copy-from": "mc_wakizashi",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
@@ -1968,6 +2069,7 @@
   },
   {
     "id": "wakizashi_fake",
+    "melee_attachment_profile": "",
     "copy-from": "mc_wakizashi",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
@@ -2002,6 +2104,8 @@
   },
   {
     "id": "mc_zweihander",
+    "melee_attachment_profile": "sword",
+    "melee_attachment_tags": ["blade_straight_long"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "category": "weapons",
@@ -2060,6 +2164,7 @@
   },
   {
     "id": "zweihander_inferior",
+    "melee_attachment_profile": "",
     "copy-from": "mc_zweihander",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
@@ -2071,6 +2176,7 @@
   },
   {
     "id": "zweihander_fake",
+    "melee_attachment_profile": "",
     "copy-from": "mc_zweihander",
     "type": "ITEM",
     "name": { "str": "zweihänder" },
@@ -2082,6 +2188,8 @@
   },
   {
     "id": "karambit",
+    "melee_attachment_profile": "knife",
+    "melee_attachment_tags": ["blade_knife"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "name": { "str": "karambit" },
@@ -2104,6 +2212,8 @@
   },
   {
     "id": "kirpan",
+    "melee_attachment_profile": "knife",
+    "melee_attachment_tags": ["blade_knife"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "name": { "str": "kirpan" },
@@ -2127,6 +2237,7 @@
   },
   {
     "id": "kirpan_cheap",
+    "melee_attachment_profile": "",
     "copy-from": "kirpan",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
@@ -2161,6 +2272,8 @@
   },
   {
     "id": "mc_nodachi",
+    "melee_attachment_profile": "sword",
+    "melee_attachment_tags": ["blade_curved_long"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "category": "weapons",
@@ -2219,6 +2332,7 @@
   },
   {
     "id": "nodachi_inferior",
+    "melee_attachment_profile": "",
     "copy-from": "mc_nodachi",
     "type": "ITEM",
     "name": { "str_sp": "nodachi" },
@@ -2229,6 +2343,7 @@
   },
   {
     "id": "nodachi_fake",
+    "melee_attachment_profile": "",
     "copy-from": "mc_nodachi",
     "type": "ITEM",
     "name": { "str_sp": "nodachi" },
@@ -2474,6 +2589,8 @@
   },
   {
     "id": "mc_broadsword",
+    "melee_attachment_profile": "sword",
+    "melee_attachment_tags": ["blade_straight_medium"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "category": "weapons",
@@ -2532,6 +2649,7 @@
   },
   {
     "id": "broadsword_inferior",
+    "melee_attachment_profile": "",
     "copy-from": "mc_broadsword",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
@@ -2543,6 +2661,7 @@
   },
   {
     "id": "broadsword_fake",
+    "melee_attachment_profile": "",
     "copy-from": "mc_broadsword",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
@@ -2577,6 +2696,8 @@
   },
   {
     "id": "mc_rapier",
+    "melee_attachment_profile": "sword",
+    "melee_attachment_tags": ["blade_straight_medium"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "category": "weapons",
@@ -2635,6 +2756,7 @@
   },
   {
     "id": "rapier_fake",
+    "melee_attachment_profile": "",
     "copy-from": "mc_rapier",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
@@ -2669,6 +2791,8 @@
   },
   {
     "id": "mc_katana",
+    "melee_attachment_profile": "sword",
+    "melee_attachment_tags": ["blade_curved_long"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "category": "weapons",
@@ -2728,6 +2852,7 @@
   },
   {
     "id": "katana_inferior",
+    "melee_attachment_profile": "",
     "copy-from": "mc_katana",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
@@ -2739,6 +2864,7 @@
   },
   {
     "id": "katana_fake",
+    "melee_attachment_profile": "",
     "copy-from": "mc_katana",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
@@ -2751,6 +2877,7 @@
   },
   {
     "id": "jade_nagamaki",
+    "melee_attachment_profile": "",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "copy-from": "qt_katana",
@@ -2813,6 +2940,8 @@
   },
   {
     "id": "mc_cutlass",
+    "melee_attachment_profile": "sword",
+    "melee_attachment_tags": ["blade_curved_medium"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "category": "weapons",
@@ -2871,6 +3000,7 @@
   },
   {
     "id": "cutlass_inferior",
+    "melee_attachment_profile": "",
     "copy-from": "mc_cutlass",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
@@ -2882,6 +3012,7 @@
   },
   {
     "id": "cutlass_fake",
+    "melee_attachment_profile": "",
     "copy-from": "mc_cutlass",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
@@ -2916,6 +3047,8 @@
   },
   {
     "id": "mc_kriegsmesser",
+    "melee_attachment_profile": "sword",
+    "melee_attachment_tags": ["blade_curved_long"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "category": "weapons",
@@ -2996,6 +3129,8 @@
   },
   {
     "id": "mc_falx",
+    "melee_attachment_profile": "sword",
+    "melee_attachment_tags": ["blade_curved_medium"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "category": "weapons",
@@ -3242,6 +3377,8 @@
   },
   {
     "id": "mc_talwar",
+    "melee_attachment_profile": "sword",
+    "melee_attachment_tags": ["blade_curved_medium"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "name": { "str": "medium steel talwar" },
@@ -3312,6 +3449,8 @@
   },
   {
     "id": "mc_kilij",
+    "melee_attachment_profile": "sword",
+    "melee_attachment_tags": ["blade_curved_medium"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "category": "weapons",

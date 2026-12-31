@@ -1,0 +1,12 @@
+EVERYDAY CATACLYSM: AQUATIC EXPANSION
+Target: supplied 0.I-era CDDA JSON schema. No executable changes.
+Extract aquatic_expansion into data/mods and enable in a new world.
+16 marine items, 12 native installable components, 7 component recipes, 9 drivable vessel designs, 15 new aquatic enemies.
+14 maritime locations, 256 map cells, 1024 independently weighted tile layouts (4 per cell).
+The five largest restricted landmarks plus the houseboat mooring use GLOBALLY_UNIQUE. Many may not generate until a suitable overmap shore is discovered. No guaranteed location: placement needs compatible terrain. Other locations have an 8–12% eligibility roll per overmap, max one per overmap.
+Waterfront only: ocean terminal, stranded ship, naval depot, offshore platform and coast guard need an ocean; shipyard and other docks need a lake. Correct salt/fresh water terrain. Locations require actual shore/open water. Offshore ship/platform are fixed explorable structures, not vehicles. Boat designs use native vehicle physics; large ferry is open-deck (no vehicle transport mechanic); catamaran is a wide native vessel, not a simulated twin-hull. No real sonar, net automation or powered dock cranes. Native fishing quality, weather reader, diving clothing and inflatable boat action.
+Only aquatic-group additions (river, ocean shore/deep, freshwater fish, pool groups), no land zombie pool or vanilla zombie evolution changes. Waterlogged/deckhand can evolve through isolated branches. Amphibious creatures can leave the water. Actual evolution occurs anywhere a creature survives. Leviathan has one 30% roll at unique platform, no general spawning.
+Cargo containers are walk-in metal shell structures with sparse random contents. Some trapped undead; no guaranteed gear. Native world item spawn settings influence loot.
+Each terrain tile chooses one of four layouts independently, not synchronized whole-site variants. Fixed road/room seams and stairs, with open water in vessel docking tiles. Natural vehicles have low fuel and damaged status; not guaranteed operable.
+Original approved native Ultica 32px items and 64px enemy atlas, no modified vanilla sprites. Other facilities use native terrain/furniture.
+Static checks: ID references and vehicle part locations, JSON parse and archive verified. Game executable was not available; runtime loading, buoyancy, tile placement and balance require testing.

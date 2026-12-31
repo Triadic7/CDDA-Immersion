@@ -1,0 +1,192 @@
+[
+  {
+    "type": "monstergroup",
+    "id": "GROUP_ZOMBIE_CRAWLER_UPGRADE",
+    "monsters": [
+      {
+        "monster": "mon_ec_zde_heelhook",
+        "weight": 65
+      }
+    ]
+  },
+  {
+    "type": "monstergroup",
+    "id": "GROUP_ZOMBIE_BRUTE",
+    "monsters": [
+      {
+        "monster": "mon_ec_zde_ballast",
+        "weight": 45
+      }
+    ]
+  },
+  {
+    "type": "monstergroup",
+    "id": "GROUP_ZOMBIE_FAT",
+    "monsters": [
+      {
+        "monster": "mon_ec_zde_frostlung",
+        "weight": 35
+      },
+      {
+        "monster": "mon_ec_zde_pitchgut",
+        "weight": 35
+      }
+    ]
+  },
+  {
+    "type": "monstergroup",
+    "id": "GROUP_ZOMBIE_MINER_UPGRADE",
+    "monsters": [
+      {
+        "monster": "mon_ec_zde_grout",
+        "weight": 55
+      }
+    ]
+  },
+  {
+    "type": "monstergroup",
+    "id": "GROUP_ZOMBIE_ELECTRIC_UPGRADE",
+    "monsters": [
+      {
+        "monster": "mon_ec_zde_lantern",
+        "weight": 30
+      }
+    ]
+  },
+  {
+    "type": "monstergroup",
+    "id": "GROUP_SKELETON_UPGRADE",
+    "monsters": [
+      {
+        "monster": "mon_ec_zde_glassbone",
+        "weight": 40
+      }
+    ]
+  },
+  {
+    "type": "monstergroup",
+    "id": "GROUP_FERROUS_UPGRADE",
+    "monsters": [
+      {
+        "monster": "mon_ec_zde_rivet",
+        "weight": 40
+      }
+    ]
+  },
+  {
+    "type": "monstergroup",
+    "id": "GROUP_FIREMAN_UPGRADE",
+    "monsters": [
+      {
+        "monster": "mon_ec_zde_scaldskin",
+        "weight": 30
+      }
+    ]
+  },
+  {
+    "type": "monstergroup",
+    "id": "DUMP_ZOMBIES",
+    "monsters": [
+      {
+        "monster": "mon_ec_zde_sanitation",
+        "weight": 24
+      }
+    ]
+  },
+  {
+    "type": "monstergroup",
+    "id": "GROUP_PUBLICWORKERS",
+    "monsters": [
+      {
+        "monster": "mon_ec_zde_sanitation",
+        "weight": 12
+      },
+      {
+        "monster": "mon_ec_zde_groundskeeper",
+        "weight": 12
+      },
+      {
+        "monster": "mon_ec_zde_welder",
+        "weight": 12
+      },
+      {
+        "monster": "mon_ec_zde_roadworker",
+        "weight": 15
+      },
+      {
+        "monster": "mon_ec_zde_warehouse",
+        "weight": 10
+      },
+      {
+        "monster": "mon_ec_zde_logger",
+        "weight": 10
+      },
+      {
+        "monster": "mon_ec_zde_janitor",
+        "weight": 10
+      }
+    ]
+  },
+  {
+    "type": "monstergroup",
+    "id": "GROUP_PARK_SCENIC",
+    "monsters": [
+      {
+        "monster": "mon_ec_zde_groundskeeper",
+        "weight": 15
+      }
+    ]
+  },
+  {
+    "type": "monstergroup",
+    "id": "GROUP_NUCLEAR_PLANT_WORK_ZOMBIES",
+    "monsters": [
+      {
+        "monster": "mon_ec_zde_welder",
+        "weight": 12
+      }
+    ]
+  },
+  {
+    "type": "monstergroup",
+    "id": "GROUP_CIVILIANS_STANDARD",
+    "monsters": [
+      {
+        "monster": "mon_ec_zde_postal",
+        "weight": 2
+      },
+      {
+        "monster": "mon_ec_zde_baggage",
+        "weight": 2
+      },
+      {
+        "monster": "mon_ec_zde_cook",
+        "weight": 2
+      }
+    ]
+  },
+  {
+    "type": "monstergroup",
+    "id": "GROUP_GROCERY",
+    "monsters": [
+      {
+        "monster": "mon_ec_zde_warehouse",
+        "weight": 10
+      },
+      {
+        "monster": "mon_ec_zde_cook",
+        "weight": 8
+      }
+    ]
+  },
+  {
+    "type": "monstergroup",
+    "id": "GROUP_SCHOOL",
+    "monsters": [
+      {
+        "monster": "mon_ec_zde_janitor",
+        "weight": 4
+      }
+    ]
+  }
+]

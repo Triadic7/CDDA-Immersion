@@ -308,6 +308,7 @@
     "coverage": 30,
     "required_str": 6,
     "light_emitted": 90,
+    "light_color": [ 90, 150, 0 ],
     "flags": [ "TRANSPARENT", "NOITEM", "BLOCKSDOOR" ],
     "bash": {
       "str_min": 20,

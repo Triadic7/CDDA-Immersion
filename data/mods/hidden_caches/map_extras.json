@@ -1,0 +1,275 @@
+[
+  {
+    "type": "map_extra",
+    "id": "mx_ec_hc_forest",
+    "name": {
+      "str": "concealed supply stash"
+    },
+    "description": "Someone left a small supply bag here.",
+    "generator": {
+      "generator_method": "update_mapgen",
+      "generator_id": "mx_ec_hc_forest"
+    },
+    "min_max_zlevel": [
+      0,
+      0
+    ],
+    "flags": [
+      "MAN_MADE",
+      "CLASSIC"
+    ]
+  },
+  {
+    "type": "map_extra",
+    "id": "mx_ec_hc_hunter",
+    "name": {
+      "str": "concealed supply stash"
+    },
+    "description": "Someone left a small supply bag here.",
+    "generator": {
+      "generator_method": "update_mapgen",
+      "generator_id": "mx_ec_hc_hunter"
+    },
+    "min_max_zlevel": [
+      0,
+      0
+    ],
+    "flags": [
+      "MAN_MADE",
+      "CLASSIC"
+    ]
+  },
+  {
+    "type": "map_extra",
+    "id": "mx_ec_hc_road",
+    "name": {
+      "str": "concealed supply stash"
+    },
+    "description": "Someone left a small supply bag here.",
+    "generator": {
+      "generator_method": "update_mapgen",
+      "generator_id": "mx_ec_hc_road"
+    },
+    "min_max_zlevel": [
+      0,
+      0
+    ],
+    "flags": [
+      "MAN_MADE",
+      "CLASSIC"
+    ]
+  },
+  {
+    "type": "map_extra",
+    "id": "mx_ec_hc_garden",
+    "name": {
+      "str": "concealed supply stash"
+    },
+    "description": "Someone left a small supply bag here.",
+    "generator": {
+      "generator_method": "update_mapgen",
+      "generator_id": "mx_ec_hc_garden"
+    },
+    "min_max_zlevel": [
+      0,
+      0
+    ],
+    "flags": [
+      "MAN_MADE",
+      "CLASSIC"
+    ]
+  },
+  {
+    "type": "region_overlay",
+    "regions": [
+      "default"
+    ],
+    "map_extras": {
+      "forest": {
+        "extras": {
+          "mx_ec_hc_forest": 270
+        }
+      },
+      "forest_thick": {
+        "extras": {
+          "mx_ec_hc_hunter": 12000
+        }
+      },
+      "road": {
+        "extras": {
+          "mx_ec_hc_road": 210
+        }
+      },
+      "field": {
+        "extras": {
+          "mx_ec_hc_road": 65
+        }
+      },
+      "agricultural": {
+        "extras": {
+          "mx_ec_hc_garden": 60
+        }
+      }
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "ec_hc_forest_spot",
+    "object": {
+      "mapgensize": [
+        1,
+        1
+      ],
+      "rows": [
+        "."
+      ],
+      "terrain": {
+        ".": "t_dirt"
+      },
+      "flags": [
+        "ERASE_ALL_BEFORE_PLACING_TERRAIN"
+      ],
+      "place_loot": [
+        {
+          "group": "ec_hc_forest",
+          "x": 0,
+          "y": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "mx_ec_hc_forest",
+    "object": {
+      "place_nested": [
+        {
+          "chunks": [
+            "ec_hc_forest_spot"
+          ],
+          "x": [
+            2,
+            21
+          ],
+          "y": [
+            2,
+            21
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "ec_hc_hunter_spot",
+    "object": {
+      "mapgensize": [
+        1,
+        1
+      ],
+      "rows": [
+        "."
+      ],
+      "terrain": {
+        ".": "t_dirt"
+      },
+      "flags": [
+        "ERASE_ALL_BEFORE_PLACING_TERRAIN"
+      ],
+      "place_loot": [
+        {
+          "group": "ec_hc_hunter",
+          "x": 0,
+          "y": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "mx_ec_hc_hunter",
+    "object": {
+      "place_nested": [
+        {
+          "chunks": [
+            "ec_hc_hunter_spot"
+          ],
+          "x": [
+            2,
+            21
+          ],
+          "y": [
+            2,
+            21
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "mx_ec_hc_road",
+    "object": {
+      "place_loot": [
+        {
+          "group": "ec_hc_road",
+          "x": [
+            0,
+            1
+          ],
+          "y": [
+            3,
+            20
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "nested_mapgen_id": "ec_hc_garden_spot",
+    "object": {
+      "mapgensize": [
+        1,
+        1
+      ],
+      "rows": [
+        "."
+      ],
+      "terrain": {
+        ".": "t_dirt"
+      },
+      "flags": [
+        "ERASE_ALL_BEFORE_PLACING_TERRAIN"
+      ],
+      "place_loot": [
+        {
+          "group": "ec_hc_garden",
+          "x": 0,
+          "y": 0
+        }
+      ]
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "mx_ec_hc_garden",
+    "object": {
+      "place_nested": [
+        {
+          "chunks": [
+            "ec_hc_garden_spot"
+          ],
+          "x": [
+            2,
+            21
+          ],
+          "y": [
+            2,
+            21
+          ]
+        }
+      ]
+    }
+  }
+]

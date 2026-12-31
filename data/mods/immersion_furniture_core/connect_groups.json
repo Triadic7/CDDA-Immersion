@@ -1,0 +1,14 @@
+[
+  {
+    "type": "connect_group",
+    "id": "IMM_SECTIONAL"
+  },
+  {
+    "type": "connect_group",
+    "id": "IMM_DIVIDER"
+  },
+  {
+    "type": "connect_group",
+    "id": "IMM_BARRIER"
+  }
+]

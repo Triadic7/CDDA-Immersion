@@ -1,6 +1,7 @@
 [
   {
     "id": "crowbar",
+    "melee_attachment_profile": "crowbar",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "name": { "str": "crowbar" },
@@ -57,6 +58,7 @@
   },
   {
     "id": "iceaxe",
+    "melee_attachment_profile": "crowbar",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "name": { "str": "ice axe" },
@@ -79,6 +81,7 @@
   },
   {
     "id": "makeshift_crowbar",
+    "melee_attachment_profile": "crowbar",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "name": { "str": "makeshift crowbar" },
@@ -131,6 +134,7 @@
   },
   {
     "id": "heavy_crowbar",
+    "melee_attachment_profile": "crowbar",
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "name": { "str": "heavy crowbar" },

@@ -4483,16 +4483,33 @@ void overmap::move_hordes()
             continue;
         }
 
+        const bool immersion_migration = mg.immersion_migrates();
+        if( immersion_migration &&
+            rl_dist( mg.abs_pos.xy(), get_player_character().pos_abs_sm().xy() ) > MAPSIZE * 2 ) {
+            // Distant groups are owned by the five-minute scheduler, not this mover.
+            ++it;
+            continue;
+        }
+        const bool siege = mg.immersion_siege_active( calendar::turn );
+        if( siege ) {
+            mg.set_target( mg.immersion_siege_target );
+            mg.set_interest( 100 );
+        }
         if( mg.behaviour == mongroup::horde_behaviour::none ) {
             mg.behaviour =
                 one_in( 2 ) ? mongroup::horde_behaviour::city : mongroup::horde_behaviour::roam;
         }
 
         // Gradually decrease interest.
-        mg.dec_interest( 1 );
-
-        if( ( mg.abs_pos.xy() == mg.target ) || mg.interest <= 15 ) {
-            mg.wander( *this );
+        if( !siege ) {
+            mg.dec_interest( 1 );
+            if( mg.abs_pos.xy() == mg.target || mg.interest <= 15 ) {
+                mg.wander( *this );
+            }
+        } else if( mg.abs_pos.xy() == mg.target ) {
+            // Hold at the destination; the normal local spawn pipeline owns entry.
+            ++it;
+            continue;
         }
 
         // Decrease movement chance according to the terrain we're currently on.
@@ -4529,6 +4546,14 @@ void overmap::move_hordes()
                 mg.abs_pos.y()++;
             }
 
+            // Persistent migration handles cross-overmap transfer itself, only when
+            // both regions are loaded. Near the player, keep the group in its owner.
+            if( immersion_migration &&
+                project_to<coords::om>( mg.abs_pos.xy() ) != pos() ) {
+                mg.abs_pos = project_combine( pos(), it->first );
+                ++it;
+                continue;
+            }
             // Erase the group at it's old location, add the group with the new location
             tmpzg.emplace( mg.rel_pos(), mg );
             zg.erase( it++ );

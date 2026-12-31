@@ -1,0 +1,672 @@
+[
+  {
+    "type": "recipe",
+    "result": "ec_vee_field_bench_kit",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_VEHICLE",
+    "activity_level": "MODERATE_EXERCISE",
+    "skill_used": "mechanics",
+    "difficulty": 2,
+    "time": "65 m",
+    "autolearn": true,
+    "qualities": [
+      {
+        "id": "WRENCH",
+        "level": 1
+      },
+      {
+        "id": "SCREW",
+        "level": 1
+      }
+    ],
+    "components": [
+      [
+        [
+          "workbench",
+          1
+        ]
+      ],
+      [
+        [
+          "sheet_metal",
+          1
+        ]
+      ],
+      [
+        [
+          "nuts_bolts",
+          12
+        ]
+      ]
+    ]
+  },
+  {
+    "type": "recipe",
+    "result": "ec_vee_electronics_station_kit",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_VEHICLE",
+    "activity_level": "MODERATE_EXERCISE",
+    "skill_used": "electronics",
+    "difficulty": 3,
+    "time": "90 m",
+    "autolearn": true,
+    "qualities": [
+      {
+        "id": "WRENCH",
+        "level": 1
+      },
+      {
+        "id": "SCREW",
+        "level": 1
+      }
+    ],
+    "components": [
+      [
+        [
+          "veh_tools_workshop",
+          1
+        ]
+      ],
+      [
+        [
+          "cable",
+          20
+        ]
+      ],
+      [
+        [
+          "plastic_chunk",
+          8
+        ]
+      ],
+      [
+        [
+          "nuts_bolts",
+          10
+        ]
+      ]
+    ]
+  },
+  {
+    "type": "recipe",
+    "result": "ec_vee_tailoring_station_kit",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_VEHICLE",
+    "activity_level": "MODERATE_EXERCISE",
+    "skill_used": "fabrication",
+    "difficulty": 3,
+    "time": "80 m",
+    "autolearn": true,
+    "qualities": [
+      {
+        "id": "WRENCH",
+        "level": 1
+      },
+      {
+        "id": "SCREW",
+        "level": 1
+      }
+    ],
+    "components": [
+      [
+        [
+          "veh_tools_workshop",
+          1
+        ]
+      ],
+      [
+        [
+          "wood_panel",
+          2
+        ]
+      ],
+      [
+        [
+          "2x4",
+          4
+        ]
+      ],
+      [
+        [
+          "nuts_bolts",
+          12
+        ]
+      ]
+    ]
+  },
+  {
+    "type": "recipe",
+    "result": "ec_vee_medical_cabinet_kit",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_VEHICLE",
+    "activity_level": "MODERATE_EXERCISE",
+    "skill_used": "mechanics",
+    "difficulty": 2,
+    "time": "65 m",
+    "autolearn": true,
+    "qualities": [
+      {
+        "id": "WRENCH",
+        "level": 1
+      },
+      {
+        "id": "SCREW",
+        "level": 1
+      }
+    ],
+    "components": [
+      [
+        [
+          "frame",
+          1
+        ]
+      ],
+      [
+        [
+          "sheet_metal",
+          1
+        ]
+      ],
+      [
+        [
+          "plastic_chunk",
+          8
+        ]
+      ],
+      [
+        [
+          "hinge",
+          2
+        ]
+      ],
+      [
+        [
+          "nuts_bolts",
+          12
+        ]
+      ]
+    ]
+  },
+  {
+    "type": "recipe",
+    "result": "ec_vee_treatment_cot_kit",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_VEHICLE",
+    "activity_level": "MODERATE_EXERCISE",
+    "skill_used": "fabrication",
+    "difficulty": 2,
+    "time": "65 m",
+    "autolearn": true,
+    "qualities": [
+      {
+        "id": "WRENCH",
+        "level": 1
+      },
+      {
+        "id": "SCREW",
+        "level": 1
+      }
+    ],
+    "components": [
+      [
+        [
+          "mattress",
+          1
+        ]
+      ],
+      [
+        [
+          "frame_wood_light",
+          1
+        ]
+      ],
+      [
+        [
+          "blanket",
+          1
+        ]
+      ],
+      [
+        [
+          "nuts_bolts",
+          12
+        ]
+      ]
+    ]
+  },
+  {
+    "type": "recipe",
+    "result": "ec_vee_expedition_berth_kit",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_VEHICLE",
+    "activity_level": "MODERATE_EXERCISE",
+    "skill_used": "fabrication",
+    "difficulty": 3,
+    "time": "100 m",
+    "autolearn": true,
+    "qualities": [
+      {
+        "id": "WRENCH",
+        "level": 1
+      },
+      {
+        "id": "SCREW",
+        "level": 1
+      }
+    ],
+    "components": [
+      [
+        [
+          "mattress",
+          1
+        ]
+      ],
+      [
+        [
+          "frame_wood",
+          1
+        ]
+      ],
+      [
+        [
+          "blanket",
+          1
+        ]
+      ],
+      [
+        [
+          "pillow",
+          1
+        ]
+      ],
+      [
+        [
+          "nuts_bolts",
+          16
+        ]
+      ]
+    ]
+  },
+  {
+    "type": "recipe",
+    "result": "ec_vee_dinette_kit",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_VEHICLE",
+    "activity_level": "MODERATE_EXERCISE",
+    "skill_used": "fabrication",
+    "difficulty": 2,
+    "time": "45 m",
+    "autolearn": true,
+    "qualities": [
+      {
+        "id": "WRENCH",
+        "level": 1
+      },
+      {
+        "id": "SCREW",
+        "level": 1
+      }
+    ],
+    "components": [
+      [
+        [
+          "w_table",
+          1
+        ]
+      ],
+      [
+        [
+          "wood_panel",
+          1
+        ]
+      ],
+      [
+        [
+          "hinge",
+          2
+        ]
+      ],
+      [
+        [
+          "nuts_bolts",
+          8
+        ]
+      ]
+    ]
+  },
+  {
+    "type": "recipe",
+    "result": "ec_vee_food_station_kit",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_VEHICLE",
+    "activity_level": "MODERATE_EXERCISE",
+    "skill_used": "mechanics",
+    "difficulty": 3,
+    "time": "100 m",
+    "autolearn": true,
+    "qualities": [
+      {
+        "id": "WRENCH",
+        "level": 1
+      },
+      {
+        "id": "SCREW",
+        "level": 1
+      }
+    ],
+    "components": [
+      [
+        [
+          "veh_tools_kitchen",
+          1
+        ]
+      ],
+      [
+        [
+          "sheet_metal",
+          1
+        ]
+      ],
+      [
+        [
+          "hose",
+          2
+        ]
+      ],
+      [
+        [
+          "pipe_fittings",
+          4
+        ]
+      ],
+      [
+        [
+          "nuts_bolts",
+          12
+        ]
+      ]
+    ]
+  },
+  {
+    "type": "recipe",
+    "result": "ec_vee_wardrobe_kit",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_VEHICLE",
+    "activity_level": "MODERATE_EXERCISE",
+    "skill_used": "fabrication",
+    "difficulty": 3,
+    "time": "80 m",
+    "autolearn": true,
+    "qualities": [
+      {
+        "id": "WRENCH",
+        "level": 1
+      },
+      {
+        "id": "SCREW",
+        "level": 1
+      }
+    ],
+    "components": [
+      [
+        [
+          "frame",
+          1
+        ]
+      ],
+      [
+        [
+          "wood_panel",
+          3
+        ]
+      ],
+      [
+        [
+          "hinge",
+          2
+        ]
+      ],
+      [
+        [
+          "nuts_bolts",
+          15
+        ]
+      ]
+    ]
+  },
+  {
+    "type": "recipe",
+    "result": "ec_vee_floor_case_kit",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_VEHICLE",
+    "activity_level": "MODERATE_EXERCISE",
+    "skill_used": "mechanics",
+    "difficulty": 2,
+    "time": "55 m",
+    "autolearn": true,
+    "qualities": [
+      {
+        "id": "WRENCH",
+        "level": 1
+      },
+      {
+        "id": "SCREW",
+        "level": 1
+      }
+    ],
+    "components": [
+      [
+        [
+          "cargo_aisle",
+          1
+        ]
+      ],
+      [
+        [
+          "sheet_metal",
+          1
+        ]
+      ],
+      [
+        [
+          "hinge",
+          2
+        ]
+      ],
+      [
+        [
+          "nuts_bolts",
+          8
+        ]
+      ]
+    ]
+  },
+  {
+    "type": "recipe",
+    "result": "ec_vee_weather_case_kit",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_VEHICLE",
+    "activity_level": "MODERATE_EXERCISE",
+    "skill_used": "mechanics",
+    "difficulty": 3,
+    "time": "85 m",
+    "autolearn": true,
+    "qualities": [
+      {
+        "id": "WRENCH",
+        "level": 1
+      },
+      {
+        "id": "SCREW",
+        "level": 1
+      }
+    ],
+    "components": [
+      [
+        [
+          "frame",
+          1
+        ]
+      ],
+      [
+        [
+          "sheet_metal",
+          2
+        ]
+      ],
+      [
+        [
+          "chunk_rubber",
+          8
+        ]
+      ],
+      [
+        [
+          "hinge",
+          2
+        ]
+      ],
+      [
+        [
+          "nuts_bolts",
+          15
+        ]
+      ]
+    ]
+  },
+  {
+    "type": "recipe",
+    "result": "ec_vee_site_light_kit",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_VEHICLE",
+    "activity_level": "MODERATE_EXERCISE",
+    "skill_used": "electronics",
+    "difficulty": 2,
+    "time": "45 m",
+    "autolearn": true,
+    "qualities": [
+      {
+        "id": "WRENCH",
+        "level": 1
+      },
+      {
+        "id": "SCREW",
+        "level": 1
+      }
+    ],
+    "components": [
+      [
+        [
+          "floodlight",
+          1
+        ]
+      ],
+      [
+        [
+          "cable",
+          12
+        ]
+      ],
+      [
+        [
+          "plastic_chunk",
+          4
+        ]
+      ],
+      [
+        [
+          "nuts_bolts",
+          4
+        ]
+      ]
+    ]
+  },
+  {
+    "type": "recipe",
+    "result": "ec_vee_cabin_light_kit",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_VEHICLE",
+    "activity_level": "MODERATE_EXERCISE",
+    "skill_used": "electronics",
+    "difficulty": 1,
+    "time": "30 m",
+    "autolearn": true,
+    "qualities": [
+      {
+        "id": "WRENCH",
+        "level": 1
+      },
+      {
+        "id": "SCREW",
+        "level": 1
+      }
+    ],
+    "components": [
+      [
+        [
+          "flashlight",
+          1
+        ]
+      ],
+      [
+        [
+          "cable",
+          8
+        ]
+      ],
+      [
+        [
+          "plastic_chunk",
+          2
+        ]
+      ]
+    ]
+  },
+  {
+    "type": "recipe",
+    "result": "ec_vee_roof_solar_kit",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_VEHICLE",
+    "activity_level": "MODERATE_EXERCISE",
+    "skill_used": "electronics",
+    "difficulty": 4,
+    "time": "110 m",
+    "autolearn": true,
+    "qualities": [
+      {
+        "id": "WRENCH",
+        "level": 1
+      },
+      {
+        "id": "SCREW",
+        "level": 1
+      }
+    ],
+    "components": [
+      [
+        [
+          "solar_panel",
+          1
+        ]
+      ],
+      [
+        [
+          "sheet_metal_small",
+          4
+        ]
+      ],
+      [
+        [
+          "cable",
+          10
+        ]
+      ],
+      [
+        [
+          "nuts_bolts",
+          12
+        ]
+      ]
+    ]
+  }
+]

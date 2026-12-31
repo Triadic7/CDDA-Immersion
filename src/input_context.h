@@ -148,6 +148,11 @@ class input_context
         }
 #endif
 
+        /// Read-only runtime action registry for modern controls (all platforms).
+        const std::vector<std::string> &immersion_registered_actions() const {
+            return registered_actions;
+        }
+
         /**
          * Register an action with this input context.
          *

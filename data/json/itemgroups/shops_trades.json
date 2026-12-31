@@ -21,6 +21,7 @@
     "id": "metal_workshop",
     "type": "item_group",
     "items": [
+      {"group":"imm_melee_parts_blacksmith","prob":22},
       { "group": "tools_blacksmith", "prob": 50 },
       { "group": "supplies_metal", "prob": 40 },
       [ "welding_book", 5 ],

@@ -1,6 +1,7 @@
 #include "lightmap.h" // IWYU pragma: associated
 #include "shadowcasting.h" // IWYU pragma: associated
 
+#include <array>
 #include <bitset>
 #include <cmath>
 #include <cstdlib>
@@ -24,6 +25,9 @@
 #include "fragment_cloud.h" // IWYU pragma: keep
 #include "game.h"
 #include "item.h"
+#include "itype.h"
+#include "flexbuffer_json.h"
+#include "options.h"
 #include "item_stack.h"
 #include "level_cache.h"
 #include "line.h"
@@ -47,6 +51,21 @@
 #include "vpart_range.h"
 #include "weather.h"
 #include "weather_type.h"
+
+light_color_rgb read_light_color( const JsonObject &jo )
+{
+    const JsonArray rgb = jo.get_array( "light_color" );
+    if( rgb.size() != 3 ) {
+        jo.throw_error_at( "light_color", "Expected three RGB channels" );
+    }
+    const int r = rgb.get_int( 0 );
+    const int g = rgb.get_int( 1 );
+    const int b = rgb.get_int( 2 );
+    if( r < 0 || r > 255 || g < 0 || g > 255 || b < 0 || b > 255 ) {
+        jo.throw_error_at( "light_color", "RGB channels must be in the range 0 to 255" );
+    }
+    return { r / 255.0f, g / 255.0f, b / 255.0f };
+}
 
 static const efftype_id effect_haslight( "haslight" );
 static const efftype_id effect_onfire( "onfire" );
@@ -75,9 +94,9 @@ void map::add_item_light_recursive( const tripoint_bub_ms &p, const item &it )
     units::angle idir = 0_degrees;   // otherwise, it's a light_arc pointed in this direction
     if( it.getlight( ilum, iwidth, idir ) ) {
         if( iwidth > 0_degrees ) {
-            apply_light_arc( p, idir, ilum, iwidth );
+            apply_light_arc( p, idir, ilum, iwidth, it.type->light_color );
         } else {
-            add_light_source( p, ilum );
+            add_light_source( p, ilum, it.type->light_color );
         }
     }
 
@@ -288,14 +307,15 @@ bool map::build_vision_transparency_cache( int zlev )
 void map::apply_character_light( Character &p )
 {
     if( p.has_effect( effect_onfire ) ) {
-        apply_light_source( p.pos_bub(), 8 );
+        apply_light_source( p.pos_bub(), 8, { 1.0f, 0.42f, 0.13f } );
     } else if( p.has_effect( effect_haslight ) ) {
         apply_light_source( p.pos_bub(), 4 );
     }
 
     const float held_luminance = p.active_light();
     if( held_luminance > LIGHT_AMBIENT_LOW ) {
-        apply_light_source( p.pos_bub(), held_luminance );
+        apply_light_source( p.pos_bub(), held_luminance,
+                            get_option<bool>( "IMM_RGB_LIGHTING" ) ? p.active_light_color( held_luminance ) : light_color_rgb{} );
     }
 
     if( held_luminance >= 4 && held_luminance > ambient_light_at( p.pos_bub() ) - 0.5f ) {
@@ -450,18 +470,20 @@ void map::generate_lightmap( const int zlev )
     bool top_floor = zlev == OVERMAP_DEPTH;
     lm.fill( four_quadrants{} );
     sm.fill( 0 );
+    map_cache.light_color_cache.fill( light_color_rgb{} );
+    map_cache.has_colored_lights = false;
 
     /* Bulk light sources wastefully cast rays into neighbors; a burning hospital can produce
          significant slowdown, so for stuff like fire and lava:
      * Step 1: Store the position and luminance in buffer via add_light_source, for efficient
-         checking of neighbors.
+         checking of neighbors. Color rides the same buffer additively.
      * Step 2: After everything else, iterate buffer and apply_light_source only in non-redundant
-         directions
+         directions, propagating both scalar light and color in the same octant decisions.
      * Step 3: ????
      * Step 4: Profit!
      */
     auto &light_source_buffer = map_cache.light_source_buffer;
-    light_source_buffer.fill( 0 );
+    light_source_buffer.fill( level_cache::buffered_light_source{} );
 
     constexpr std::array<int, 4> dir_x = { {  0, -1, 1, 0 } };    //    [0]
     constexpr std::array<int, 4> dir_y = { { -1,  0, 0, 1 } };    // [1][X][2]
@@ -525,22 +547,21 @@ void map::generate_lightmap( const int zlev )
 
                     const ter_id &terrain = cur_submap->get_ter( { sx, sy } );
                     if( terrain->light_emitted > 0 ) {
-                        add_light_source( p, terrain->light_emitted );
+                        add_light_source( p, terrain->light_emitted, terrain->light_color );
                     }
                     const furn_id &furniture = cur_submap->get_furn( {sx, sy } );
                     if( furniture->light_emitted > 0 ) {
-                        add_light_source( p, furniture->light_emitted );
+                        add_light_source( p, furniture->light_emitted, furniture->light_color );
                     }
 
                     for( const auto &fld : cur_submap->get_field( { sx, sy } ) ) {
                         const field_entry *cur = &fld.second;
-                        const int light_emitted = cur->get_intensity_level().light_emitted;
-                        if( light_emitted > 0 ) {
-                            add_light_source( p, light_emitted );
+                        const field_intensity_level &fil = cur->get_intensity_level();
+                        if( fil.light_emitted > 0 ) {
+                            add_light_source( p, fil.light_emitted, fil.light_color );
                         }
-                        const float light_override = cur->get_intensity_level().local_light_override;
-                        if( light_override >= 0.0f ) {
-                            lm_override.emplace_back( p, light_override );
+                        if( fil.local_light_override >= 0.0f ) {
+                            lm_override.emplace_back( p, fil.local_light_override );
                         }
                     }
                 }
@@ -555,7 +576,7 @@ void map::generate_lightmap( const int zlev )
         const tripoint_bub_ms mp = critter.pos_bub();
         if( inbounds( mp ) ) {
             if( critter.has_effect( effect_onfire ) ) {
-                apply_light_source( mp, 8 );
+                apply_light_source( mp, 8, { 1.0f, 0.42f, 0.13f } );
             }
             // TODO: [lightmap] Attach natural light brightness to creatures
             // TODO: [lightmap] Allow creatures to have light attacks (i.e.: eyebot)
@@ -597,16 +618,16 @@ void map::generate_lightmap( const int zlev )
 
             if( vp.has_flag( VPFLAG_CONE_LIGHT ) ) {
                 if( veh_luminance > lit_level::LIT ) {
-                    add_light_source( src, M_SQRT2 ); // Add a little surrounding light
+                    add_light_source( src, M_SQRT2, vp.light_color ); // Add a little surrounding light
                     apply_light_arc( src, v->face.dir() + pt->direction, veh_luminance,
-                                     45_degrees );
+                                     45_degrees, vp.light_color );
                 }
 
             } else if( vp.has_flag( VPFLAG_WIDE_CONE_LIGHT ) ) {
                 if( veh_luminance > lit_level::LIT ) {
-                    add_light_source( src, M_SQRT2 ); // Add a little surrounding light
+                    add_light_source( src, M_SQRT2, vp.light_color ); // Add a little surrounding light
                     apply_light_arc( src, v->face.dir() + pt->direction, veh_luminance,
-                                     90_degrees );
+                                     90_degrees, vp.light_color );
                 }
 
             } else if( vp.has_flag( VPFLAG_HALF_CIRCLE_LIGHT ) ) {
@@ -616,11 +637,13 @@ void map::generate_lightmap( const int zlev )
                     tripoint_bub_ms offset = src;
                     offset.x() = src.x() + tdir.dx();
                     offset.y() = src.y() + tdir.dy();
-                    add_light_source( offset, M_SQRT2 ); // Add a little surrounding light
-                    apply_light_arc( offset, v->face.dir() + pt->direction, vp.bonus, 180_degrees );
+                    add_light_source( offset, M_SQRT2, vp.light_color ); // Add a little surrounding light
+                    apply_light_arc( offset, v->face.dir() + pt->direction, vp.bonus, 180_degrees,
+                                     vp.light_color );
                 } else {
-                    add_light_source( src, M_SQRT2 ); // Add a little surrounding light
-                    apply_light_arc( src, v->face.dir() + pt->direction, vp.bonus, 180_degrees );
+                    add_light_source( src, M_SQRT2, vp.light_color ); // Add a little surrounding light
+                    apply_light_arc( src, v->face.dir() + pt->direction, vp.bonus, 180_degrees,
+                                     vp.light_color );
                 }
 
             } else if( vp.has_flag( VPFLAG_CIRCLE_LIGHT ) ) {
@@ -629,11 +652,11 @@ void map::generate_lightmap( const int zlev )
                     ( !odd_turn && vp.has_flag( VPFLAG_EVENTURN ) ) ||
                     ( !( vp.has_flag( VPFLAG_EVENTURN ) || vp.has_flag( VPFLAG_ODDTURN ) ) ) ) {
 
-                    add_light_source( src, vp.bonus );
+                    add_light_source( src, vp.bonus, vp.light_color );
                 }
 
             } else {
-                add_light_source( src, vp.bonus );
+                add_light_source( src, vp.bonus, vp.light_color );
             }
         }
 
@@ -654,19 +677,64 @@ void map::generate_lightmap( const int zlev )
     const tripoint_bub_ms cache_start( 0, 0, zlev );
     const tripoint_bub_ms cache_end( LIGHTMAP_CACHE_X, LIGHTMAP_CACHE_Y, zlev );
     for( const tripoint_bub_ms &p : points_in_rectangle( cache_start, cache_end ) ) {
-        if( light_source_buffer[p.x()][p.y()] > 0.0 ) {
-            apply_light_source( p, light_source_buffer[p.x()][p.y()] );
+        if( light_source_buffer[p.x()][p.y()].luminance > 0.0 ) {
+            apply_light_source( p, light_source_buffer[p.x()][p.y()].luminance );
         }
     }
+
     for( const std::pair<tripoint_bub_ms, float> &elem : lm_override ) {
         lm[elem.first.x()][elem.first.y()].fill( elem.second );
     }
+
+
 }
 
-void map::add_light_source( const tripoint_bub_ms &p, float luminance )
+void map::add_light_source( const tripoint_bub_ms &p, float luminance,
+                            const light_color_rgb &color )
 {
-    auto &light_source_buffer = get_cache( p.z() ).light_source_buffer;
-    light_source_buffer[p.x()][p.y()] = std::max( luminance, light_source_buffer[p.x()][p.y()] );
+    if( !inbounds( p ) ) {
+        return;
+    }
+    auto &buf = get_cache( p.z() ).light_source_buffer[p.x()][p.y()];
+    if( luminance > buf.luminance ) {
+        buf.luminance = luminance;
+    }
+    // Color accumulates additively, weighted by luminance so brighter sources
+    // dominate the hue. Luminance itself uses max() for the buffer dedup that
+    // prevents redundant ray casting into neighbors (see apply_light_source).
+    if( get_option<bool>( "IMM_RGB_LIGHTING" ) && color.is_colored() ) {
+        buf.color += color * luminance;
+    }
+}
+
+light_color_rgb light_color_rgb::from_hsv( float h, float s, float v )
+{
+    const float c = v * s;
+    const float x = c * ( 1.0f - std::abs( std::fmod( h / 60.0f, 2.0f ) - 1.0f ) );
+    const float m = v - c;
+    float r1 = 0.0f;
+    float g1 = 0.0f;
+    float b1 = 0.0f;
+    if( h < 60.0f ) {
+        r1 = c;
+        g1 = x;
+    } else if( h < 120.0f ) {
+        r1 = x;
+        g1 = c;
+    } else if( h < 180.0f ) {
+        g1 = c;
+        b1 = x;
+    } else if( h < 240.0f ) {
+        g1 = x;
+        b1 = c;
+    } else if( h < 300.0f ) {
+        r1 = x;
+        b1 = c;
+    } else {
+        r1 = c;
+        b1 = x;
+    }
+    return { r1 + m, g1 + m, b1 + m };
 }
 
 // Tile light/transparency: 3D
@@ -878,27 +946,35 @@ static constexpr quadrant quadrant_from_x_y( int x, int y )
            ( ( y > 0 ) ? quadrant::NE : quadrant::SE );
 }
 
+// Precomputed 2D Euclidean distances for castLight inner loop.
+// Eliminates sqrt calls from the hottest code path.
 template<int xx, int xy, int yx, int yy, typename T, typename Out,
          T( *calc )( const T &, const T &, const int & ),
          bool( *check )( const T &, const T & ),
          void( *update_output )( Out &, const T &, quadrant ),
-         T( *accumulate )( const T &, const T &, const int & )>
+         T( *accumulate )( const T &, const T &, const int & ),
+         bool with_color = false>
 void castLight( cata::mdarray<Out, point_bub_ms> &output_cache,
                 const cata::mdarray<T, point_bub_ms> &input_array,
                 const point_bub_ms &offset, int offsetDistance,
                 T numerator = VISIBILITY_FULL,
                 int row = 1, float start = 1.0f, float end = 0.0f,
-                T cumulative_transparency = T( LIGHT_TRANSPARENCY_OPEN_AIR ) );
+                T cumulative_transparency = T( LIGHT_TRANSPARENCY_OPEN_AIR ),
+                light_color_rgb source_color = {},
+                cata::mdarray<light_color_rgb, point_bub_ms> *color_cache = nullptr );
 
 template<int xx, int xy, int yx, int yy, typename T, typename Out,
          T( *calc )( const T &, const T &, const int & ),
          bool( *check )( const T &, const T & ),
          void( *update_output )( Out &, const T &, quadrant ),
-         T( *accumulate )( const T &, const T &, const int & )>
+         T( *accumulate )( const T &, const T &, const int & ),
+         bool with_color>
 void castLight( cata::mdarray<Out, point_bub_ms> &output_cache,
                 const cata::mdarray<T, point_bub_ms> &input_array,
                 const point_bub_ms &offset, const int offsetDistance, const T numerator,
-                const int row, float start, const float end, T cumulative_transparency )
+                const int row, float start, const float end, T cumulative_transparency,
+                const light_color_rgb source_color,
+                cata::mdarray<light_color_rgb, point_bub_ms> *color_cache )
 {
     constexpr quadrant quad = quadrant_from_x_y( -xx - xy, -yx - yy );
     float newStart = 0.0f;
@@ -946,16 +1022,25 @@ void castLight( cata::mdarray<Out, point_bub_ms> &output_cache,
                 update_output( output_cache[current.x][current.y], last_intensity, quad );
             }
 
+            if constexpr( with_color ) {
+                const light_color_rgb contrib = source_color * last_intensity;
+                auto &cc = ( *color_cache )[current.x][current.y];
+                cc.r = std::max( cc.r, contrib.r );
+                cc.g = std::max( cc.g, contrib.g );
+                cc.b = std::max( cc.b, contrib.b );
+            }
+
             if( new_transparency == current_transparency ) {
                 newStart = leadingEdge;
                 continue;
             }
             // Only cast recursively if previous span was not opaque.
             if( check( current_transparency, last_intensity ) ) {
-                castLight<xx, xy, yx, yy, T, Out, calc, check, update_output, accumulate>(
+                castLight<xx, xy, yx, yy, T, Out, calc, check, update_output, accumulate, with_color>(
                     output_cache, input_array, offset, offsetDistance,
                     numerator, distance + 1, start, trailingEdge,
-                    accumulate( cumulative_transparency, current_transparency, distance ) );
+                    accumulate( cumulative_transparency, current_transparency, distance ),
+                    source_color, color_cache );
             }
             // The new span starts at the leading edge of the previous square if it is opaque,
             // and at the trailing edge of the current square if it is transparent.
@@ -1214,19 +1299,22 @@ static bool light_check( const float &transparency, const float &intensity )
     return transparency > LIGHT_TRANSPARENCY_SOLID && intensity > LIGHT_AMBIENT_LOW;
 }
 
-void map::apply_light_source( const tripoint_bub_ms &p, float luminance )
+void map::apply_light_source( const tripoint_bub_ms &p, float luminance,
+                              const light_color_rgb &direct_color )
 {
     level_cache &cache = get_cache( p.z() );
-    cata::mdarray<four_quadrants, point_bub_ms> &lm = cache.lm;
-    cata::mdarray<float, point_bub_ms> &sm = cache.sm;
-    cata::mdarray<float, point_bub_ms> &transparency_cache =
-        cache.transparency_cache;
-    cata::mdarray<float, point_bub_ms> &light_source_buffer =
-        cache.light_source_buffer;
+    auto &lm = cache.lm;
+    auto &sm = cache.sm;
+    auto &transparency_cache = cache.transparency_cache;
+    auto &light_source_buffer = cache.light_source_buffer;
+    auto &light_color_cache = cache.light_color_cache;
 
+    if( !inbounds( p ) ) {
+        return;
+    }
     const point_bub_ms p2( p.xy() );
 
-    if( inbounds( p ) ) {
+    {
         const float min_light = std::max( static_cast<float>( lit_level::LOW ), luminance );
         lm[p2.x()][p2.y()] = elementwise_max( lm[p2.x()][p2.y()], min_light );
         sm[p2.x()][p2.y()] = std::max( sm[p2.x()][p2.y()], luminance );
@@ -1237,10 +1325,24 @@ void map::apply_light_source( const tripoint_bub_ms &p, float luminance )
         luminance = 1.49f;
     }
 
+    // Color propagation: the buffer stores accumulated (color * luminance).
+    // Dividing by luminance recovers the average color, which castLight then
+    // re-scales by the per-tile attenuated intensity -- same falloff as scalar.
+    const auto &buf = light_source_buffer[p2.x()][p2.y()];
+    const bool has_color = get_option<bool>( "IMM_RGB_LIGHTING" ) &&
+                           ( direct_color.is_colored() || ( buf.luminance > 0.0f && buf.color.is_colored() ) );
+    light_color_rgb source_color;
+    if( has_color ) {
+        source_color = direct_color.is_colored() ? direct_color : buf.color * ( 1.0f / buf.luminance );
+        // Set source tile color directly
+        light_color_cache[p2.x()][p2.y()] += source_color * luminance;
+        cache.has_colored_lights = true;
+    }
+
     /* If we're a 5 luminance fire , we skip casting rays into ey && sx if we have
          neighboring fires to the north and west that were applied via light_source_buffer
        If there's a 1 luminance candle east in buffer, we still cast rays into ex since it's smaller
-       If there's a 100 luminance magnesium flare south added via apply_light_source instead od
+       If there's a 100 luminance magnesium flare south added via apply_light_source instead of
          add_light_source, it's unbuffered so we'll still cast rays into sy.
 
           ey
@@ -1254,46 +1356,47 @@ void map::apply_light_source( const tripoint_bub_ms &p, float luminance )
            sy
     */
     const int peer_inbounds = LIGHTMAP_CACHE_X - 1;
-    bool north = p2.y() != 0 && light_source_buffer[p2.x()][p2.y() - 1] < luminance;
-    bool south = p2.y() != peer_inbounds && light_source_buffer[p2.x()][p2.y() + 1] < luminance;
-    bool east = p2.x() != peer_inbounds && light_source_buffer[p2.x() + 1][p2.y()] < luminance;
-    bool west = p2.x() != 0 && light_source_buffer[p2.x() - 1][p2.y()] < luminance;
+    bool north = p2.y() != 0 && light_source_buffer[p2.x()][p2.y() - 1].luminance < luminance;
+    bool south = p2.y() != peer_inbounds &&
+                 light_source_buffer[p2.x()][p2.y() + 1].luminance < luminance;
+    bool east = p2.x() != peer_inbounds &&
+                light_source_buffer[p2.x() + 1][p2.y()].luminance < luminance;
+    bool west = p2.x() != 0 && light_source_buffer[p2.x() - 1][p2.y()].luminance < luminance;
+
+    // Helper macro: cast scalar light through one octant, fusing the color
+    // write into the same traversal when the source has color.
+#define CAST_LIGHT_OCTANT( _xx, _xy, _yx, _yy ) \
+    if( has_color ) { \
+        castLight<_xx, _xy, _yx, _yy, float, four_quadrants, light_calc, light_check, \
+        update_light_quadrants, accumulate_transparency, true>( \
+                lm, transparency_cache, p2, 0, luminance, 1, 1.0f, 0.0f, \
+                LIGHT_TRANSPARENCY_OPEN_AIR, source_color, &light_color_cache ); \
+    } else { \
+        castLight<_xx, _xy, _yx, _yy, float, four_quadrants, light_calc, light_check, \
+        update_light_quadrants, accumulate_transparency>( \
+                lm, transparency_cache, p2, 0, luminance ); \
+    }
 
     if( north ) {
-        castLight < 1, 0, 0, -1, float, four_quadrants, light_calc, light_check,
-                  update_light_quadrants, accumulate_transparency > (
-                      lm, transparency_cache, p2, 0, luminance );
-        castLight < -1, 0, 0, -1, float, four_quadrants, light_calc, light_check,
-                  update_light_quadrants, accumulate_transparency > (
-                      lm, transparency_cache, p2, 0, luminance );
+        CAST_LIGHT_OCTANT( 1, 0, 0, -1 )
+        CAST_LIGHT_OCTANT( -1, 0, 0, -1 )
     }
 
     if( east ) {
-        castLight < 0, -1, 1, 0, float, four_quadrants, light_calc, light_check,
-                  update_light_quadrants, accumulate_transparency > (
-                      lm, transparency_cache, p2, 0, luminance );
-        castLight < 0, -1, -1, 0, float, four_quadrants, light_calc, light_check,
-                  update_light_quadrants, accumulate_transparency > (
-                      lm, transparency_cache, p2, 0, luminance );
+        CAST_LIGHT_OCTANT( 0, -1, 1, 0 )
+        CAST_LIGHT_OCTANT( 0, -1, -1, 0 )
     }
 
     if( south ) {
-        castLight<1, 0, 0, 1, float, four_quadrants, light_calc, light_check,
-                  update_light_quadrants, accumulate_transparency>(
-                      lm, transparency_cache, p2, 0, luminance );
-        castLight < -1, 0, 0, 1, float, four_quadrants, light_calc, light_check,
-                  update_light_quadrants, accumulate_transparency > (
-                      lm, transparency_cache, p2, 0, luminance );
+        CAST_LIGHT_OCTANT( 1, 0, 0, 1 )
+        CAST_LIGHT_OCTANT( -1, 0, 0, 1 )
     }
 
     if( west ) {
-        castLight<0, 1, 1, 0, float, four_quadrants, light_calc, light_check,
-                  update_light_quadrants, accumulate_transparency>(
-                      lm, transparency_cache, p2, 0, luminance );
-        castLight < 0, 1, -1, 0, float, four_quadrants, light_calc, light_check,
-                  update_light_quadrants, accumulate_transparency > (
-                      lm, transparency_cache, p2, 0, luminance );
+        CAST_LIGHT_OCTANT( 0, 1, 1, 0 )
+        CAST_LIGHT_OCTANT( 0, 1, -1, 0 )
     }
+#undef CAST_LIGHT_OCTANT
 }
 
 void map::apply_directional_light( const tripoint_bub_ms &p, int direction, float luminance )
@@ -1337,9 +1440,9 @@ void map::apply_directional_light( const tripoint_bub_ms &p, int direction, floa
 }
 
 void map::apply_light_arc( const tripoint_bub_ms &p, const units::angle &angle, float luminance,
-                           const units::angle &wideangle )
+                           const units::angle &wideangle, const light_color_rgb &color )
 {
-    if( luminance <= LIGHT_SOURCE_LOCAL ) {
+    if( luminance <= LIGHT_SOURCE_LOCAL || !inbounds( p ) ) {
         return;
     }
 
@@ -1351,6 +1454,15 @@ void map::apply_light_arc( const tripoint_bub_ms &p, const units::angle &angle, 
     cata::mdarray<four_quadrants, point_bub_ms> &lm = cache.lm;
     cata::mdarray<float, point_bub_ms> &transparency_cache =
         cache.transparency_cache;
+    cata::mdarray<light_color_rgb, point_bub_ms> &light_color_cache =
+        cache.light_color_cache;
+
+    const bool has_color = get_option<bool>( "IMM_RGB_LIGHTING" ) && color.is_colored();
+    if( has_color ) {
+        // Source tile gets only the local halo intensity, matching scalar path
+        light_color_cache[p2.x()][p2.y()] += color * LIGHT_SOURCE_LOCAL;
+        cache.has_colored_lights = true;
+    }
 
     const units::angle wangle = wideangle / 2.0;
     // Normalize so oangle is between 0 and 360 degrees
@@ -1377,49 +1489,48 @@ void map::apply_light_arc( const tripoint_bub_ms &p, const units::angle &angle, 
         start_angle = std::max( 45_degrees * start, oangle );
         end_angle = std::min( 45_degrees * end, cangle );
 
+        // Helper macro: cast scalar light through one octant, fusing the
+        // color write into the same traversal when the source has color.
+#define CAST_ARC_OCTANT( _xx, _xy, _yx, _yy, s1, s2 ) \
+    if( has_color ) { \
+        castLight<_xx, _xy, _yx, _yy, float, four_quadrants, light_calc, light_check, \
+        update_light_quadrants, accumulate_transparency, true>( \
+                lm, transparency_cache, p2, 0, luminance, 1, s1, s2, \
+                LIGHT_TRANSPARENCY_OPEN_AIR, color, &light_color_cache ); \
+    } else { \
+        castLight<_xx, _xy, _yx, _yy, float, four_quadrants, light_calc, light_check, \
+        update_light_quadrants, accumulate_transparency>( \
+                lm, transparency_cache, p2, 0, luminance, 1, s1, s2 ); \
+    }
+
         // i is positive
         switch( i % 8 ) {
             case 0:
-                castLight < 0, -1, -1, 0, float, four_quadrants, light_calc, light_check,
-                          update_light_quadrants, accumulate_transparency > (
-                              lm, transparency_cache, p2, 0, luminance, 1, tan( end_angle ), tan( start_angle ) );
+                CAST_ARC_OCTANT( 0, -1, -1, 0, tan( end_angle ), tan( start_angle ) );
                 break;
             case 1:
-                castLight < -1, 0, 0, -1, float, four_quadrants, light_calc, light_check,
-                          update_light_quadrants, accumulate_transparency > (
-                              lm, transparency_cache, p2, 0, luminance, 1, cot( start_angle ), cot( end_angle ) );
+                CAST_ARC_OCTANT( -1, 0, 0, -1, cot( start_angle ), cot( end_angle ) );
                 break;
             case 2:
-                castLight < 1, 0, 0, -1, float, four_quadrants, light_calc, light_check,
-                          update_light_quadrants, accumulate_transparency > (
-                              lm, transparency_cache, p2, 0, luminance, 1, -cot( end_angle ), -cot( start_angle ) );
+                CAST_ARC_OCTANT( 1, 0, 0, -1, -cot( end_angle ), -cot( start_angle ) );
                 break;
             case 3:
-                castLight < 0, 1, -1, 0, float, four_quadrants, light_calc, light_check,
-                          update_light_quadrants, accumulate_transparency > (
-                              lm, transparency_cache, p2, 0, luminance, 1, -tan( start_angle ), -tan( end_angle ) );
+                CAST_ARC_OCTANT( 0, 1, -1, 0, -tan( start_angle ), -tan( end_angle ) );
                 break;
             case 4:
-                castLight < 0, 1, 1, 0, float, four_quadrants, light_calc, light_check,
-                          update_light_quadrants, accumulate_transparency >(
-                              lm, transparency_cache, p2, 0, luminance, 1, tan( end_angle ), tan( start_angle ) );
+                CAST_ARC_OCTANT( 0, 1, 1, 0, tan( end_angle ), tan( start_angle ) );
                 break;
             case 5:
-                castLight < 1, 0, 0, 1, float, four_quadrants, light_calc, light_check,
-                          update_light_quadrants, accumulate_transparency >(
-                              lm, transparency_cache, p2, 0, luminance, 1, cot( start_angle ), cot( end_angle ) );
+                CAST_ARC_OCTANT( 1, 0, 0, 1, cot( start_angle ), cot( end_angle ) );
                 break;
             case 6:
-                castLight < -1, 0, 0, 1, float, four_quadrants, light_calc, light_check,
-                          update_light_quadrants, accumulate_transparency > (
-                              lm, transparency_cache, p2, 0, luminance, 1, -cot( end_angle ), -cot( start_angle ) );
+                CAST_ARC_OCTANT( -1, 0, 0, 1, -cot( end_angle ), -cot( start_angle ) );
                 break;
             case 7:
-                castLight < 0, -1, 1, 0, float, four_quadrants, light_calc, light_check,
-                          update_light_quadrants, accumulate_transparency > (
-                              lm, transparency_cache, p2, 0, luminance, 1, -tan( start_angle ), -tan( end_angle ) );
+                CAST_ARC_OCTANT( 0, -1, 1, 0, -tan( start_angle ), -tan( end_angle ) );
                 break;
         }
+#undef CAST_ARC_OCTANT
         i++;
     }
 }

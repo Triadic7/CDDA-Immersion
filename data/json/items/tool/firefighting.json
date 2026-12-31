@@ -3,6 +3,8 @@
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "id": "crash_axe",
+    "melee_attachment_profile": "axe",
+    "melee_attachment_tags": ["shaft_short", "axe_head_small"],
     "symbol": ";",
     "color": "light_gray",
     "name": { "str": "crash axe" },

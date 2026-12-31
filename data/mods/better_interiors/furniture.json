@@ -1,0 +1,399 @@
+[
+  {
+    "type": "furniture",
+    "id": "f_ec_bi_entry_bench",
+    "name": "entryway storage bench",
+    "description": "A low bench with storage for boots, shoes and everyday belongings.",
+    "looks_like": "f_bench",
+    "symbol": "#",
+    "color": "brown",
+    "move_cost_mod": 1,
+    "coverage": 35,
+    "required_str": 5,
+    "flags": [
+      "TRANSPARENT",
+      "FLAMMABLE",
+      "ORGANIC",
+      "PLACE_ITEM",
+      "EASY_DECONSTRUCT",
+      "MOUNTABLE",
+      "SHORT",
+      "FLAT_SURF",
+      "SMALL_HIDE",
+      "CAN_SIT"
+    ],
+    "deconstruct": {
+      "items": [
+        {
+          "item": "2x4",
+          "count": 3
+        },
+        {
+          "item": "wood_panel",
+          "count": 1
+        },
+        {
+          "item": "nail",
+          "charges": 10
+        }
+      ]
+    },
+    "bash": {
+      "str_min": 8,
+      "str_max": 40,
+      "sound": "crash!",
+      "sound_fail": "whump.",
+      "items": [
+        {
+          "item": "2x4",
+          "count": 2
+        }
+      ]
+    },
+    "max_volume": "100 L",
+    "comfort": 1
+  },
+  {
+    "type": "furniture",
+    "id": "f_ec_bi_linen",
+    "name": "linen cupboard",
+    "description": "A narrow cupboard intended to keep towels, bedding and spare clothing within reach.",
+    "looks_like": "f_cupboard",
+    "symbol": "{",
+    "color": "brown",
+    "move_cost_mod": -1,
+    "coverage": 55,
+    "required_str": 6,
+    "flags": [
+      "TRANSPARENT",
+      "FLAMMABLE",
+      "ORGANIC",
+      "PLACE_ITEM",
+      "EASY_DECONSTRUCT",
+      "BLOCKSDOOR",
+      "CONTAINER"
+    ],
+    "deconstruct": {
+      "items": [
+        {
+          "item": "2x4",
+          "count": 3
+        },
+        {
+          "item": "wood_panel",
+          "count": 1
+        },
+        {
+          "item": "hinge",
+          "count": 1
+        }
+      ]
+    },
+    "bash": {
+      "str_min": 8,
+      "str_max": 40,
+      "sound": "crash!",
+      "sound_fail": "whump.",
+      "items": [
+        {
+          "item": "2x4",
+          "count": 1
+        }
+      ]
+    },
+    "max_volume": "300 L"
+  },
+  {
+    "type": "furniture",
+    "id": "f_ec_bi_wardrobe",
+    "name": "wooden wardrobe",
+    "description": "A full-height wardrobe for hanging or stacking spare clothing.  It accepts normal stored items.",
+    "looks_like": "f_dresser",
+    "symbol": "{",
+    "color": "brown",
+    "move_cost_mod": -1,
+    "coverage": 70,
+    "required_str": 8,
+    "flags": [
+      "TRANSPARENT",
+      "FLAMMABLE",
+      "ORGANIC",
+      "PLACE_ITEM",
+      "EASY_DECONSTRUCT",
+      "BLOCKSDOOR",
+      "CONTAINER"
+    ],
+    "deconstruct": {
+      "items": [
+        {
+          "item": "2x4",
+          "count": 4
+        },
+        {
+          "item": "wood_panel",
+          "count": 1
+        },
+        {
+          "item": "hinge",
+          "count": 2
+        }
+      ]
+    },
+    "bash": {
+      "str_min": 8,
+      "str_max": 40,
+      "sound": "crash!",
+      "sound_fail": "whump.",
+      "items": [
+        {
+          "item": "2x4",
+          "count": 2
+        },
+        {
+          "item": "wood_panel",
+          "count": 1
+        }
+      ]
+    },
+    "max_volume": "600 L"
+  },
+  {
+    "type": "furniture",
+    "id": "f_ec_bi_display",
+    "name": "glass-front display cabinet",
+    "description": "A wooden cabinet with a glass front, useful for displaying keepsakes or storing valuables.  It is not a safe.",
+    "looks_like": "f_glass_cabinet",
+    "symbol": "{",
+    "color": "brown",
+    "move_cost_mod": -1,
+    "coverage": 40,
+    "required_str": 7,
+    "flags": [
+      "TRANSPARENT",
+      "FLAMMABLE",
+      "ORGANIC",
+      "PLACE_ITEM",
+      "EASY_DECONSTRUCT",
+      "BLOCKSDOOR",
+      "CONTAINER"
+    ],
+    "deconstruct": {
+      "items": [
+        {
+          "item": "2x4",
+          "count": 3
+        },
+        {
+          "item": "glass_sheet",
+          "count": 1
+        },
+        {
+          "item": "hinge",
+          "count": 1
+        }
+      ]
+    },
+    "bash": {
+      "str_min": 8,
+      "str_max": 40,
+      "sound": "crash!",
+      "sound_fail": "whump.",
+      "items": [
+        {
+          "item": "2x4",
+          "count": 1
+        }
+      ]
+    },
+    "max_volume": "250 L"
+  },
+  {
+    "type": "furniture",
+    "id": "f_ec_bi_vanity",
+    "name": "bathroom vanity",
+    "description": "A small cabinet with a mirror and worktop.  It is storage furniture, not a plumbed sink.",
+    "looks_like": "f_sink",
+    "symbol": "#",
+    "color": "brown",
+    "move_cost_mod": 2,
+    "coverage": 40,
+    "required_str": 5,
+    "flags": [
+      "TRANSPARENT",
+      "FLAMMABLE",
+      "ORGANIC",
+      "PLACE_ITEM",
+      "EASY_DECONSTRUCT",
+      "MOUNTABLE",
+      "SHORT",
+      "FLAT_SURF",
+      "SMALL_HIDE",
+      "CONTAINER"
+    ],
+    "deconstruct": {
+      "items": [
+        {
+          "item": "2x4",
+          "count": 2
+        },
+        {
+          "item": "wood_panel",
+          "count": 1
+        },
+        {
+          "item": "mirror",
+          "count": 1
+        }
+      ]
+    },
+    "bash": {
+      "str_min": 8,
+      "str_max": 40,
+      "sound": "crash!",
+      "sound_fail": "whump.",
+      "items": [
+        {
+          "item": "2x4",
+          "count": 1
+        }
+      ]
+    },
+    "max_volume": "75 L"
+  },
+  {
+    "type": "furniture",
+    "id": "f_ec_bi_divider",
+    "name": "wooden privacy screen",
+    "description": "A free-standing wooden screen that obscures sight.  It is not a load-bearing wall.",
+    "looks_like": "f_bookcase",
+    "symbol": "{",
+    "color": "brown",
+    "move_cost_mod": -1,
+    "coverage": 30,
+    "required_str": 5,
+    "flags": [
+      "FLAMMABLE",
+      "ORGANIC",
+      "EASY_DECONSTRUCT",
+      "NOITEM"
+    ],
+    "deconstruct": {
+      "items": [
+        {
+          "item": "2x4",
+          "count": 3
+        },
+        {
+          "item": "sheet_canvas",
+          "count": 5
+        }
+      ]
+    },
+    "bash": {
+      "str_min": 8,
+      "str_max": 40,
+      "sound": "crash!",
+      "sound_fail": "whump.",
+      "items": [
+        {
+          "item": "2x4",
+          "count": 1
+        },
+        {
+          "item": "sheet_canvas",
+          "count": 2
+        }
+      ]
+    }
+  },
+  {
+    "type": "furniture",
+    "id": "f_ec_bi_nightstand",
+    "name": "bedside nightstand",
+    "description": "A compact table with a small compartment for books, glasses and other necessities.",
+    "looks_like": "f_coffee_table",
+    "symbol": "#",
+    "color": "brown",
+    "move_cost_mod": 1,
+    "coverage": 20,
+    "required_str": 3,
+    "flags": [
+      "TRANSPARENT",
+      "FLAMMABLE",
+      "ORGANIC",
+      "PLACE_ITEM",
+      "EASY_DECONSTRUCT",
+      "MOUNTABLE",
+      "SHORT",
+      "FLAT_SURF",
+      "SMALL_HIDE"
+    ],
+    "deconstruct": {
+      "items": [
+        {
+          "item": "2x4",
+          "count": 1
+        },
+        {
+          "item": "wood_block",
+          "count": 1
+        }
+      ]
+    },
+    "bash": {
+      "str_min": 8,
+      "str_max": 40,
+      "sound": "crash!",
+      "sound_fail": "whump.",
+      "items": [
+        {
+          "item": "2x4",
+          "count": 1
+        }
+      ]
+    },
+    "max_volume": "35 L"
+  },
+  {
+    "type": "furniture",
+    "id": "f_ec_bi_lamp",
+    "name": "reading lamp",
+    "symbol": "T",
+    "looks_like": "f_floor_lamp",
+    "description": "A disconnected low-power reading lamp.  Examine it to convert it into a grid-powered appliance.",
+    "color": "light_gray",
+    "move_cost_mod": 2,
+    "required_str": 1,
+    "examine_action": {
+      "type": "appliance_convert",
+      "furn_set": "f_null",
+      "item": "ec_bi_lamp"
+    },
+    "flags": [
+      "TRANSPARENT",
+      "BLOCKSDOOR",
+      "PLACE_ITEM",
+      "EASY_DECONSTRUCT"
+    ],
+    "deconstruct": {
+      "items": [
+        {
+          "item": "ec_bi_lamp",
+          "count": 1
+        }
+      ]
+    },
+    "bash": {
+      "str_min": 8,
+      "str_max": 20,
+      "sound": "crash!",
+      "sound_fail": "whump.",
+      "items": [
+        {
+          "item": "cable",
+          "charges": 2
+        }
+      ]
+    }
+  }
+]

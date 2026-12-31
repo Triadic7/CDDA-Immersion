@@ -1,0 +1,312 @@
+{
+  "total": {
+    "chunks": 2668,
+    "terrain_changed": 3579,
+    "furniture_delta": 980,
+    "encounters": 17458,
+    "locks": 102,
+    "floor_options": 699,
+    "walkable_before": 1717644,
+    "walkable_after": 1715131,
+    "loot_candidates": 312,
+    "experimental": 26,
+    "readers": 45,
+    "service_signs": 24
+  },
+  "mods": {
+    "aquatic_expansion": {
+      "chunks": 791,
+      "terrain_changed": 871,
+      "furniture_delta": 225,
+      "encounters": 3880,
+      "locks": 7,
+      "floor_options": 76,
+      "walkable_before": 429396,
+      "walkable_after": 429090
+    },
+    "better_interiors": {
+      "chunks": 3,
+      "terrain_changed": 16,
+      "furniture_delta": 7,
+      "encounters": 3,
+      "floor_options": 4,
+      "walkable_before": 1710,
+      "walkable_after": 1703
+    },
+    "forgotten_places": {
+      "chunks": 15,
+      "terrain_changed": 21,
+      "furniture_delta": 6,
+      "encounters": 13,
+      "floor_options": 26,
+      "walkable_before": 12908,
+      "walkable_after": 12887
+    },
+    "last_evacuation": {
+      "chunks": 204,
+      "terrain_changed": 0,
+      "furniture_delta": 0,
+      "encounters": 901,
+      "floor_options": 57,
+      "walkable_before": 178270,
+      "walkable_after": 178270
+    },
+    "lost_prototypes": {
+      "chunks": 289,
+      "terrain_changed": 757,
+      "furniture_delta": 160,
+      "encounters": 3118,
+      "loot_candidates": 276,
+      "locks": 80,
+      "experimental": 26,
+      "readers": 36,
+      "floor_options": 80,
+      "walkable_before": 145921,
+      "walkable_after": 145164
+    },
+    "megastructures": {
+      "chunks": 643,
+      "terrain_changed": 676,
+      "furniture_delta": 179,
+      "encounters": 5300,
+      "loot_candidates": 36,
+      "locks": 15,
+      "readers": 9,
+      "floor_options": 48,
+      "walkable_before": 621241,
+      "walkable_after": 620584
+    },
+    "modern_homes": {
+      "chunks": 16,
+      "terrain_changed": 35,
+      "furniture_delta": 8,
+      "encounters": 16,
+      "floor_options": 26,
+      "walkable_before": 8586,
+      "walkable_after": 8570
+    },
+    "renewable_industry": {
+      "chunks": 2,
+      "terrain_changed": 14,
+      "furniture_delta": 4,
+      "encounters": 1,
+      "floor_options": 4,
+      "walkable_before": 1710,
+      "walkable_after": 1696
+    },
+    "specialist_survivors": {
+      "chunks": 12,
+      "terrain_changed": 0,
+      "furniture_delta": 12,
+      "service_signs": 12,
+      "floor_options": 16,
+      "walkable_before": 6784,
+      "walkable_after": 6784
+    },
+    "survivor_camp_plus": {
+      "chunks": 3,
+      "terrain_changed": 0,
+      "furniture_delta": 3,
+      "encounters": 3,
+      "service_signs": 3,
+      "floor_options": 4,
+      "walkable_before": 1679,
+      "walkable_after": 1679
+    },
+    "underground_expansion": {
+      "chunks": 60,
+      "terrain_changed": 105,
+      "furniture_delta": 30,
+      "encounters": 90,
+      "floor_options": 96,
+      "walkable_before": 26821,
+      "walkable_after": 26716
+    },
+    "urban_diversity": {
+      "chunks": 45,
+      "terrain_changed": 77,
+      "furniture_delta": 22,
+      "encounters": 83,
+      "floor_options": 65,
+      "walkable_before": 27214,
+      "walkable_after": 27134
+    },
+    "vehicle_engineering_expanded": {
+      "chunks": 9,
+      "terrain_changed": 0,
+      "furniture_delta": 9,
+      "service_signs": 9,
+      "floor_options": 9,
+      "walkable_before": 5175,
+      "walkable_after": 5175
+    },
+    "vertical_cataclysm": {
+      "chunks": 576,
+      "terrain_changed": 1007,
+      "furniture_delta": 315,
+      "encounters": 4050,
+      "floor_options": 188,
+      "walkable_before": 250229,
+      "walkable_after": 249679
+    }
+  },
+  "monster_sprite_ids": [
+    "ec_lp_breaker",
+    "ec_lp_feral",
+    "ec_lp_host",
+    "ec_lp_nullstalker",
+    "ec_lp_revenant",
+    "ec_lp_sentinel",
+    "mon_ant",
+    "mon_ant_soldier",
+    "mon_feral_human_pipe",
+    "mon_feral_labsecurity_9mm",
+    "mon_feral_labsecurity_flashlight",
+    "mon_feral_scientist_scalpel",
+    "mon_feral_soldier",
+    "mon_sewer_rat",
+    "mon_zombie",
+    "mon_zombie_child",
+    "mon_zombie_cop",
+    "mon_zombie_fat",
+    "mon_zombie_hazmat",
+    "mon_zombie_labsecurity",
+    "mon_zombie_runner",
+    "mon_zombie_scientist",
+    "mon_zombie_soldier",
+    "mon_zombie_tough"
+  ],
+  "changed_furniture_sprite_ids": 73,
+  "stages": {
+    "res": {
+      "aquatic_expansion": {},
+      "better_interiors": {
+        "kitchenette": 1,
+        "bath": 1
+      },
+      "forgotten_places": {},
+      "last_evacuation": {},
+      "lost_prototypes": {},
+      "megastructures": {},
+      "modern_homes": {
+        "kitchen": 2
+      },
+      "renewable_industry": {},
+      "specialist_survivors": {},
+      "survivor_camp_plus": {},
+      "underground_expansion": {},
+      "urban_diversity": {
+        "closet": 3
+      },
+      "vehicle_engineering_expanded": {},
+      "vertical_cataclysm": {
+        "kitchen": 39,
+        "kitchenette": 24,
+        "closet": 21,
+        "bath": 5
+      }
+    },
+    "bath": {
+      "vertical_cataclysm": {
+        "bath": 2
+      }
+    },
+    "sec": {
+      "lost_prototypes": {
+        "armory": 37,
+        "utility": 43
+      },
+      "megastructures": {
+        "armory": 9
+      }
+    },
+    "pop": {
+      "aquatic_expansion": {
+        "added": 3880
+      },
+      "better_interiors": {
+        "added": 3
+      },
+      "forgotten_places": {
+        "added": 13
+      },
+      "last_evacuation": {
+        "added": 901
+      },
+      "lost_prototypes": {
+        "added": 3118,
+        "experimental": 26
+      },
+      "megastructures": {
+        "added": 5300
+      },
+      "modern_homes": {
+        "added": 16
+      },
+      "renewable_industry": {
+        "added": 1
+      },
+      "specialist_survivors": {},
+      "survivor_camp_plus": {
+        "added": 3
+      },
+      "underground_expansion": {
+        "added": 90
+      },
+      "urban_diversity": {
+        "added": 83
+      },
+      "vehicle_engineering_expanded": {},
+      "vertical_cataclysm": {
+        "added": 4050
+      }
+    },
+    "loot": {
+      "lost_prototypes": {
+        "utility": 43,
+        "items": 240,
+        "armory": 37,
+        "credentials": 36
+      },
+      "megastructures": {
+        "armory": 9,
+        "items": 27,
+        "credentials": 9
+      }
+    },
+    "support": {
+      "aquatic_expansion": {
+        "janitorial": 20,
+        "staff": 8,
+        "utility": 7
+      },
+      "better_interiors": {},
+      "forgotten_places": {
+        "janitorial": 3
+      },
+      "last_evacuation": {},
+      "lost_prototypes": {},
+      "megastructures": {
+        "janitorial": 36,
+        "staff": 19,
+        "utility": 16
+      },
+      "modern_homes": {},
+      "renewable_industry": {
+        "janitorial": 2
+      },
+      "specialist_survivors": {},
+      "survivor_camp_plus": {},
+      "underground_expansion": {
+        "janitorial": 15
+      },
+      "urban_diversity": {
+        "janitorial": 8
+      },
+      "vehicle_engineering_expanded": {},
+      "vertical_cataclysm": {}
+    }
+  },
+  "service_yards": 49,
+  "service_signs": 24
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "type": "furniture",
+    "id": "f_ec_le_medical_chest",
+    "copy-from": "f_metal_crate_o",
+    "name": "emergency medical chest",
+    "description": "An opened, battered emergency supply chest.  It still works for storage.",
+    "looks_like": "f_metal_crate_o"
+  },
+  {
+    "type": "furniture",
+    "id": "f_ec_le_triage_cot",
+    "copy-from": "f_makeshift_bed",
+    "name": "triage cot",
+    "description": "A folding cot with a stained blanket.  You can sleep on it.",
+    "looks_like": "f_makeshift_bed"
+  },
+  {
+    "type": "furniture",
+    "id": "f_ec_le_field_kitchen",
+    "copy-from": "f_portable_stove",
+    "name": "field kitchen stove",
+    "description": "A portable emergency stove suitable for cooking with firewood.",
+    "looks_like": "f_portable_stove"
+  },
+  {
+    "type": "furniture",
+    "id": "f_ec_le_supply_pallet",
+    "copy-from": "f_crate_o",
+    "name": "evacuation supply pallet",
+    "description": "A broken-open pallet of emergency supplies.  It serves as storage.",
+    "looks_like": "f_crate_o"
+  }
+]

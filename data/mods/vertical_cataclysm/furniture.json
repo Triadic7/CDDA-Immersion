@@ -1,0 +1,18 @@
+[
+  {
+    "type": "furniture",
+    "id": "f_ec_vc_hvac",
+    "copy-from": "f_machinery_electronic",
+    "name": "roof ventilation unit",
+    "description": "A dead ventilation unit.  Its motor and wiring may be salvageable.",
+    "looks_like": "f_machinery_electronic"
+  },
+  {
+    "type": "furniture",
+    "id": "f_ec_vc_emergency_cabinet",
+    "copy-from": "f_locker",
+    "name": "emergency equipment cabinet",
+    "description": "A scarred cabinet for fire and maintenance equipment.",
+    "looks_like": "f_locker"
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "type": "MOD_INFO",
+    "id": "everyday_megastructures",
+    "name": "Everyday Cataclysm: Megastructures",
+    "description": "Extremely rare major landmarks with distinct site plans and salvage.",
+    "category": "content",
+    "dependencies": [
+      "dda",
+      "everyday_immersion_furniture_core"
+    ],
+    "version": "1.0.0"
+  }
+]

@@ -1,0 +1,13 @@
+[
+  {
+    "type": "MOD_INFO",
+    "id": "everyday_vehicle_variety",
+    "name": "Everyday Cataclysm: Vehicle Variety",
+    "description": "Fifteen civilian vehicle conversions with purpose-specific layouts and modest additive natural spawns.",
+    "dependencies": [
+      "dda"
+    ],
+    "category": "content",
+    "version": "1.0.0"
+  }
+]

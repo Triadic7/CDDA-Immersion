@@ -1,0 +1,72 @@
+[
+  {
+    "type": "overmap_terrain",
+    "id": "ec_mh_ranch_basement",
+    "copy-from": "generic_city_house_basement",
+    "name": "modern ranch house basement",
+    "looks_like": "house_04_basement"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_mh_ranch",
+    "copy-from": "generic_city_house",
+    "name": "modern ranch house",
+    "looks_like": "house_01"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_mh_ranch_roof",
+    "copy-from": "generic_city_house_roof",
+    "name": "modern ranch house roof",
+    "looks_like": "house_01_roof"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_mh_garage",
+    "copy-from": "generic_city_house",
+    "name": "modern garage house",
+    "looks_like": "house_01"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_mh_garage_roof",
+    "copy-from": "generic_city_house_roof",
+    "name": "modern garage house roof",
+    "looks_like": "house_01_roof"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_mh_courtyard",
+    "copy-from": "generic_city_house",
+    "name": "courtyard house",
+    "looks_like": "house_01"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_mh_courtyard_roof",
+    "copy-from": "generic_city_house_roof",
+    "name": "courtyard house roof",
+    "looks_like": "house_01_roof"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_mh_two_story",
+    "copy-from": "generic_city_house",
+    "name": "modern two-story house",
+    "looks_like": "house_01"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_mh_two_story_upper",
+    "copy-from": "generic_city_house_no_sidewalk",
+    "name": "modern two-story house upper floor",
+    "looks_like": "house_01"
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_mh_two_story_roof",
+    "copy-from": "generic_city_house_roof",
+    "name": "modern two-story house roof",
+    "looks_like": "house_01_roof"
+  }
+]

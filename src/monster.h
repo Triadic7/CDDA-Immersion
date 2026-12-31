@@ -16,6 +16,7 @@
 #include <utility>
 #include <vector>
 
+#include "immersion_artifact_policy.h"
 #include "bodypart.h"
 #include "calendar.h"
 #include "character_id.h"
@@ -541,6 +542,19 @@ class monster : public Creature
         Character *mounted_player = nullptr; // player that is mounting this creature
         character_id mounted_player_id; // id of player that is mounting this creature ( for save/load )
         character_id dragged_foe_id; // id of character being dragged by the monster
+        // The host owns one actual relic. Its seed determines persistent traits and appearance.
+        int artifact_seed = 0;
+        bool artifact_spent = false;
+        immersion_artifact::profile artifact_profile;
+        cata::value_ptr<item> artifact_relic;
+        int artifact_stage() const;
+        int artifact_power( immersion_artifact::trait id ) const;
+        bool artifact_female() const;
+        void initialize_artifact( bool evolve = false );
+        void refresh_artifact_enchantments();
+        void process_artifact_pulse();
+        void artifact_hit( Creature &target );
+
         cata::value_ptr<item> tied_item; // item used to tie the monster
         cata::value_ptr<item> tack_item; // item representing saddle and reins and such
         cata::value_ptr<item> armor_item; // item of armor the monster may be wearing

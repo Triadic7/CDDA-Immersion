@@ -1,4 +1,6 @@
 #include "iuse_actor.h"
+#include "immersion_autonomy.h"
+#include "craft_command.h"
 
 #include <imgui/imgui.h>
 #include <algorithm>
@@ -3182,7 +3184,10 @@ bool repair_item_actor::handle_components( Character &pl, const item &fix,
         return false;
     }
 
-    const inventory &crafting_inv = pl.crafting_inventory();
+    const bool personal = pl.is_npc() &&
+                          immersion_autonomy::current( *pl.as_npc() ) == immersion_autonomy::goal::repair;
+    const inventory &crafting_inv = personal ? pl.crafting_inventory( pl.pos_bub(), -1 ) :
+                                    pl.crafting_inventory();
 
     // Repairing or modifying items requires at least 1 repair item,
     //  otherwise number is related to size of item
@@ -3201,11 +3206,18 @@ bool repair_item_actor::handle_components( Character &pl, const item &fix,
         filter = is_crafting_component;
     }
 
+    if( personal ) {
+        const auto native_filter = filter;
+        filter = [&pl, native_filter]( const item &it ) {
+            return native_filter( it ) && immersion_autonomy::owned_leaf( pl, it );
+        };
+    }
     // Go through all discovered repair items and see if we have any of them available
     std::vector<item_comp> comps;
     for( const itype_id &component_id : valid_entries ) {
         if( item::count_by_charges( component_id ) ) {
-            if( crafting_inv.has_charges( component_id, items_needed ) ) {
+            if( personal ? crafting_inv.has_charges( component_id, items_needed, filter ) :
+                crafting_inv.has_charges( component_id, items_needed ) ) {
                 comps.emplace_back( component_id, items_needed );
             }
         } else if( crafting_inv.has_amount( component_id, items_needed, false, filter ) ) {
@@ -3236,7 +3248,17 @@ bool repair_item_actor::handle_components( Character &pl, const item &fix,
             debugmsg( "Attempted repair with no components" );
         }
 
-        pl.consume_items( comps, 1, filter );
+        if( personal ) {
+            inventory empty_map;
+            const auto selected = pl.select_item_component( comps, 1, empty_map, true, filter,
+                                  true, false );
+            if( selected.use_from != usage_from::player ) {
+                return false;
+            }
+            pl.consume_items( selected, 1, filter );
+        } else {
+            pl.consume_items( comps, 1, filter );
+        }
     }
 
     return true;

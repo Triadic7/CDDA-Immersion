@@ -1,0 +1,1136 @@
+[
+  {
+    "type": "construction_group",
+    "id": "ec_bi_lay_carpet",
+    "name": "Lay patchwork carpet"
+  },
+  {
+    "type": "construction_group",
+    "id": "ec_bi_strip_finish",
+    "name": "Remove interior floor finish"
+  },
+  {
+    "type": "construction_group",
+    "id": "ec_bi_lay_rubber",
+    "name": "Lay rubber mat flooring"
+  },
+  {
+    "type": "construction_group",
+    "id": "ec_bi_lay_planks",
+    "name": "Lay finished plank flooring"
+  },
+  {
+    "type": "construction_group",
+    "id": "ec_bi_panel_wall",
+    "name": "Add reclaimed wood wall paneling"
+  },
+  {
+    "type": "construction_group",
+    "id": "ec_bi_unpanel_wall",
+    "name": "Remove wood wall paneling"
+  },
+  {
+    "type": "construction_group",
+    "id": "ec_bi_door_curtain",
+    "name": "Install fabric privacy doorway"
+  },
+  {
+    "type": "construction_group",
+    "id": "ec_bi_door_glass",
+    "name": "Install frosted interior door"
+  },
+  {
+    "type": "construction_group",
+    "id": "ec_bi_entry_bench",
+    "name": "Build entryway storage bench"
+  },
+  {
+    "type": "construction_group",
+    "id": "ec_bi_linen",
+    "name": "Build linen cupboard"
+  },
+  {
+    "type": "construction_group",
+    "id": "ec_bi_wardrobe",
+    "name": "Build wooden wardrobe"
+  },
+  {
+    "type": "construction_group",
+    "id": "ec_bi_display",
+    "name": "Build glass-front display cabinet"
+  },
+  {
+    "type": "construction_group",
+    "id": "ec_bi_vanity",
+    "name": "Build bathroom vanity"
+  },
+  {
+    "type": "construction_group",
+    "id": "ec_bi_divider",
+    "name": "Build wooden privacy screen"
+  },
+  {
+    "type": "construction_group",
+    "id": "ec_bi_nightstand",
+    "name": "Build bedside nightstand"
+  },
+  {
+    "type": "construction_group",
+    "id": "ec_bi_place_lamp",
+    "name": "Place reading lamp"
+  },
+  {
+    "type": "construction",
+    "id": "ec_bi_constr_carpet_wood",
+    "group": "ec_bi_lay_carpet",
+    "category": "DECORATE",
+    "required_skills": [
+      [
+        "fabrication",
+        1
+      ]
+    ],
+    "time": "25 m",
+    "activity_level": "LIGHT_EXERCISE",
+    "components": [
+      [
+        [
+          "ec_bi_carpet",
+          1
+        ]
+      ],
+      [
+        [
+          "nail",
+          5
+        ]
+      ]
+    ],
+    "post_terrain": "t_ec_bi_carpet_wood",
+    "pre_terrain": "t_floor",
+    "pre_special": "check_empty",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 1
+        }
+      ]
+    ]
+  },
+  {
+    "type": "construction",
+    "id": "ec_bi_constr_strip_carpet_wood",
+    "group": "ec_bi_strip_finish",
+    "category": "DECONSTRUCT",
+    "required_skills": [
+      [
+        "fabrication",
+        0
+      ]
+    ],
+    "time": "10 m",
+    "activity_level": "LIGHT_EXERCISE",
+    "post_terrain": "t_floor",
+    "pre_terrain": "t_ec_bi_carpet_wood",
+    "pre_special": "check_empty",
+    "qualities": [
+      [
+        {
+          "id": "PRY",
+          "level": 1
+        }
+      ]
+    ]
+  },
+  {
+    "type": "construction",
+    "id": "ec_bi_constr_carpet_concrete",
+    "group": "ec_bi_lay_carpet",
+    "category": "DECORATE",
+    "required_skills": [
+      [
+        "fabrication",
+        1
+      ]
+    ],
+    "time": "25 m",
+    "activity_level": "LIGHT_EXERCISE",
+    "components": [
+      [
+        [
+          "ec_bi_carpet",
+          1
+        ]
+      ]
+    ],
+    "post_terrain": "t_ec_bi_carpet_concrete",
+    "pre_terrain": "t_thconc_floor",
+    "pre_special": "check_empty",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 1
+        }
+      ]
+    ],
+    "using": [
+      [
+        "adhesive",
+        2
+      ]
+    ]
+  },
+  {
+    "type": "construction",
+    "id": "ec_bi_constr_strip_carpet_concrete",
+    "group": "ec_bi_strip_finish",
+    "category": "DECONSTRUCT",
+    "required_skills": [
+      [
+        "fabrication",
+        0
+      ]
+    ],
+    "time": "10 m",
+    "activity_level": "LIGHT_EXERCISE",
+    "post_terrain": "t_thconc_floor",
+    "pre_terrain": "t_ec_bi_carpet_concrete",
+    "pre_special": "check_empty",
+    "qualities": [
+      [
+        {
+          "id": "PRY",
+          "level": 1
+        }
+      ]
+    ]
+  },
+  {
+    "type": "construction",
+    "id": "ec_bi_constr_rubber_wood",
+    "group": "ec_bi_lay_rubber",
+    "category": "DECORATE",
+    "required_skills": [
+      [
+        "fabrication",
+        1
+      ]
+    ],
+    "time": "25 m",
+    "activity_level": "LIGHT_EXERCISE",
+    "components": [
+      [
+        [
+          "ec_bi_rubbermat",
+          1
+        ]
+      ]
+    ],
+    "post_terrain": "t_ec_bi_rubber_wood",
+    "pre_terrain": "t_floor",
+    "pre_special": "check_empty",
+    "qualities": [
+      [
+        {
+          "id": "CUT",
+          "level": 1
+        }
+      ]
+    ],
+    "using": [
+      [
+        "adhesive",
+        2
+      ]
+    ]
+  },
+  {
+    "type": "construction",
+    "id": "ec_bi_constr_strip_rubber_wood",
+    "group": "ec_bi_strip_finish",
+    "category": "DECONSTRUCT",
+    "required_skills": [
+      [
+        "fabrication",
+        0
+      ]
+    ],
+    "time": "10 m",
+    "activity_level": "LIGHT_EXERCISE",
+    "post_terrain": "t_floor",
+    "pre_terrain": "t_ec_bi_rubber_wood",
+    "pre_special": "check_empty",
+    "qualities": [
+      [
+        {
+          "id": "PRY",
+          "level": 1
+        }
+      ]
+    ]
+  },
+  {
+    "type": "construction",
+    "id": "ec_bi_constr_rubber_concrete",
+    "group": "ec_bi_lay_rubber",
+    "category": "DECORATE",
+    "required_skills": [
+      [
+        "fabrication",
+        1
+      ]
+    ],
+    "time": "25 m",
+    "activity_level": "LIGHT_EXERCISE",
+    "components": [
+      [
+        [
+          "ec_bi_rubbermat",
+          1
+        ]
+      ]
+    ],
+    "post_terrain": "t_ec_bi_rubber_concrete",
+    "pre_terrain": "t_thconc_floor",
+    "pre_special": "check_empty",
+    "qualities": [
+      [
+        {
+          "id": "CUT",
+          "level": 1
+        }
+      ]
+    ],
+    "using": [
+      [
+        "adhesive",
+        2
+      ]
+    ]
+  },
+  {
+    "type": "construction",
+    "id": "ec_bi_constr_strip_rubber_concrete",
+    "group": "ec_bi_strip_finish",
+    "category": "DECONSTRUCT",
+    "required_skills": [
+      [
+        "fabrication",
+        0
+      ]
+    ],
+    "time": "10 m",
+    "activity_level": "LIGHT_EXERCISE",
+    "post_terrain": "t_thconc_floor",
+    "pre_terrain": "t_ec_bi_rubber_concrete",
+    "pre_special": "check_empty",
+    "qualities": [
+      [
+        {
+          "id": "PRY",
+          "level": 1
+        }
+      ]
+    ]
+  },
+  {
+    "type": "construction",
+    "id": "ec_bi_constr_planks_wood",
+    "group": "ec_bi_lay_planks",
+    "category": "DECORATE",
+    "required_skills": [
+      [
+        "fabrication",
+        1
+      ]
+    ],
+    "time": "25 m",
+    "activity_level": "LIGHT_EXERCISE",
+    "components": [
+      [
+        [
+          "2x4",
+          3
+        ]
+      ],
+      [
+        [
+          "nail",
+          12
+        ]
+      ]
+    ],
+    "post_terrain": "t_ec_bi_planks_wood",
+    "pre_terrain": "t_floor",
+    "pre_special": "check_empty",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ]
+    ]
+  },
+  {
+    "type": "construction",
+    "id": "ec_bi_constr_strip_planks_wood",
+    "group": "ec_bi_strip_finish",
+    "category": "DECONSTRUCT",
+    "required_skills": [
+      [
+        "fabrication",
+        0
+      ]
+    ],
+    "time": "10 m",
+    "activity_level": "LIGHT_EXERCISE",
+    "post_terrain": "t_floor",
+    "pre_terrain": "t_ec_bi_planks_wood",
+    "pre_special": "check_empty",
+    "qualities": [
+      [
+        {
+          "id": "PRY",
+          "level": 1
+        }
+      ]
+    ]
+  },
+  {
+    "type": "construction",
+    "id": "ec_bi_constr_planks_concrete",
+    "group": "ec_bi_lay_planks",
+    "category": "DECORATE",
+    "required_skills": [
+      [
+        "fabrication",
+        1
+      ]
+    ],
+    "time": "25 m",
+    "activity_level": "LIGHT_EXERCISE",
+    "components": [
+      [
+        [
+          "2x4",
+          3
+        ]
+      ],
+      [
+        [
+          "nuts_bolts",
+          6
+        ]
+      ]
+    ],
+    "post_terrain": "t_ec_bi_planks_concrete",
+    "pre_terrain": "t_thconc_floor",
+    "pre_special": "check_empty",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ]
+    ],
+    "using": [
+      [
+        "adhesive",
+        3
+      ]
+    ]
+  },
+  {
+    "type": "construction",
+    "id": "ec_bi_constr_strip_planks_concrete",
+    "group": "ec_bi_strip_finish",
+    "category": "DECONSTRUCT",
+    "required_skills": [
+      [
+        "fabrication",
+        0
+      ]
+    ],
+    "time": "10 m",
+    "activity_level": "LIGHT_EXERCISE",
+    "post_terrain": "t_thconc_floor",
+    "pre_terrain": "t_ec_bi_planks_concrete",
+    "pre_special": "check_empty",
+    "qualities": [
+      [
+        {
+          "id": "PRY",
+          "level": 1
+        }
+      ]
+    ]
+  },
+  {
+    "type": "construction",
+    "id": "ec_bi_constr_panel_drywall",
+    "group": "ec_bi_panel_wall",
+    "category": "DECORATE",
+    "required_skills": [
+      [
+        "fabrication",
+        2
+      ]
+    ],
+    "time": "25 m",
+    "activity_level": "LIGHT_EXERCISE",
+    "components": [
+      [
+        [
+          "wood_panel",
+          1
+        ]
+      ],
+      [
+        [
+          "nail",
+          12
+        ]
+      ]
+    ],
+    "post_terrain": "t_ec_bi_panel_drywall",
+    "pre_terrain": "t_wall",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ]
+    ]
+  },
+  {
+    "type": "construction",
+    "id": "ec_bi_constr_unpanel_drywall",
+    "group": "ec_bi_unpanel_wall",
+    "category": "DECONSTRUCT",
+    "required_skills": [
+      [
+        "fabrication",
+        0
+      ]
+    ],
+    "time": "10 m",
+    "activity_level": "LIGHT_EXERCISE",
+    "post_terrain": "t_wall",
+    "pre_terrain": "t_ec_bi_panel_drywall",
+    "qualities": [
+      [
+        {
+          "id": "PRY",
+          "level": 1
+        }
+      ]
+    ]
+  },
+  {
+    "type": "construction",
+    "id": "ec_bi_constr_panel_wood",
+    "group": "ec_bi_panel_wall",
+    "category": "DECORATE",
+    "required_skills": [
+      [
+        "fabrication",
+        2
+      ]
+    ],
+    "time": "25 m",
+    "activity_level": "LIGHT_EXERCISE",
+    "components": [
+      [
+        [
+          "wood_panel",
+          1
+        ]
+      ],
+      [
+        [
+          "nail",
+          12
+        ]
+      ]
+    ],
+    "post_terrain": "t_ec_bi_panel_wood",
+    "pre_terrain": "t_wall_wood",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ]
+    ]
+  },
+  {
+    "type": "construction",
+    "id": "ec_bi_constr_unpanel_wood",
+    "group": "ec_bi_unpanel_wall",
+    "category": "DECONSTRUCT",
+    "required_skills": [
+      [
+        "fabrication",
+        0
+      ]
+    ],
+    "time": "10 m",
+    "activity_level": "LIGHT_EXERCISE",
+    "post_terrain": "t_wall_wood",
+    "pre_terrain": "t_ec_bi_panel_wood",
+    "qualities": [
+      [
+        {
+          "id": "PRY",
+          "level": 1
+        }
+      ]
+    ]
+  },
+  {
+    "type": "construction",
+    "id": "ec_bi_constr_door_curtain",
+    "group": "ec_bi_door_curtain",
+    "category": "CONSTRUCT",
+    "required_skills": [
+      [
+        "fabrication",
+        1
+      ]
+    ],
+    "time": "30 m",
+    "activity_level": "LIGHT_EXERCISE",
+    "components": [
+      [
+        [
+          "blanket",
+          1
+        ]
+      ],
+      [
+        [
+          "stick",
+          1
+        ]
+      ],
+      [
+        [
+          "nail",
+          8
+        ]
+      ]
+    ],
+    "post_terrain": "t_ec_bi_curtain_c",
+    "pre_terrain": "t_door_frame",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 1
+        }
+      ]
+    ]
+  },
+  {
+    "type": "construction",
+    "id": "ec_bi_constr_door_glass",
+    "group": "ec_bi_door_glass",
+    "category": "CONSTRUCT",
+    "required_skills": [
+      [
+        "fabrication",
+        3
+      ]
+    ],
+    "time": "30 m",
+    "activity_level": "LIGHT_EXERCISE",
+    "components": [
+      [
+        [
+          "glass_sheet",
+          2
+        ]
+      ],
+      [
+        [
+          "hinge",
+          2
+        ]
+      ],
+      [
+        [
+          "2x4",
+          2
+        ]
+      ],
+      [
+        [
+          "nail",
+          12
+        ]
+      ],
+      [
+        [
+          "chunk_rubber",
+          8
+        ]
+      ]
+    ],
+    "post_terrain": "t_ec_bi_glass_c",
+    "pre_terrain": "t_door_frame",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER_SOFT",
+          "level": 1
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ]
+    ]
+  },
+  {
+    "type": "construction",
+    "id": "ec_bi_constr_entry_bench",
+    "group": "ec_bi_entry_bench",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        2
+      ]
+    ],
+    "time": "45 m",
+    "activity_level": "LIGHT_EXERCISE",
+    "components": [
+      [
+        [
+          "2x4",
+          5
+        ]
+      ],
+      [
+        [
+          "wood_panel",
+          1
+        ]
+      ],
+      [
+        [
+          "nail",
+          24
+        ]
+      ]
+    ],
+    "post_terrain": "f_ec_bi_entry_bench",
+    "pre_special": "check_empty",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ]
+    ]
+  },
+  {
+    "type": "construction",
+    "id": "ec_bi_constr_linen",
+    "group": "ec_bi_linen",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        2
+      ]
+    ],
+    "time": "45 m",
+    "activity_level": "LIGHT_EXERCISE",
+    "components": [
+      [
+        [
+          "2x4",
+          4
+        ]
+      ],
+      [
+        [
+          "wood_panel",
+          1
+        ]
+      ],
+      [
+        [
+          "hinge",
+          2
+        ]
+      ],
+      [
+        [
+          "nail",
+          20
+        ]
+      ]
+    ],
+    "post_terrain": "f_ec_bi_linen",
+    "pre_special": "check_empty",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ]
+    ]
+  },
+  {
+    "type": "construction",
+    "id": "ec_bi_constr_wardrobe",
+    "group": "ec_bi_wardrobe",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        3
+      ]
+    ],
+    "time": "80 m",
+    "activity_level": "LIGHT_EXERCISE",
+    "components": [
+      [
+        [
+          "2x4",
+          6
+        ]
+      ],
+      [
+        [
+          "wood_panel",
+          2
+        ]
+      ],
+      [
+        [
+          "hinge",
+          4
+        ]
+      ],
+      [
+        [
+          "nail",
+          32
+        ]
+      ]
+    ],
+    "post_terrain": "f_ec_bi_wardrobe",
+    "pre_special": "check_empty",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ]
+    ]
+  },
+  {
+    "type": "construction",
+    "id": "ec_bi_constr_display",
+    "group": "ec_bi_display",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        3
+      ]
+    ],
+    "time": "60 m",
+    "activity_level": "LIGHT_EXERCISE",
+    "components": [
+      [
+        [
+          "2x4",
+          4
+        ]
+      ],
+      [
+        [
+          "wood_panel",
+          1
+        ]
+      ],
+      [
+        [
+          "glass_sheet",
+          1
+        ]
+      ],
+      [
+        [
+          "hinge",
+          2
+        ]
+      ],
+      [
+        [
+          "nail",
+          24
+        ]
+      ]
+    ],
+    "post_terrain": "f_ec_bi_display",
+    "pre_special": "check_empty",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ],
+      [
+        {
+          "id": "HAMMER_SOFT",
+          "level": 1
+        }
+      ]
+    ]
+  },
+  {
+    "type": "construction",
+    "id": "ec_bi_constr_vanity",
+    "group": "ec_bi_vanity",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        2
+      ]
+    ],
+    "time": "40 m",
+    "activity_level": "LIGHT_EXERCISE",
+    "components": [
+      [
+        [
+          "2x4",
+          3
+        ]
+      ],
+      [
+        [
+          "wood_panel",
+          1
+        ]
+      ],
+      [
+        [
+          "mirror",
+          1
+        ]
+      ],
+      [
+        [
+          "nail",
+          16
+        ]
+      ]
+    ],
+    "post_terrain": "f_ec_bi_vanity",
+    "pre_special": "check_empty",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ]
+    ]
+  },
+  {
+    "type": "construction",
+    "id": "ec_bi_constr_divider",
+    "group": "ec_bi_divider",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        1
+      ]
+    ],
+    "time": "35 m",
+    "activity_level": "LIGHT_EXERCISE",
+    "components": [
+      [
+        [
+          "2x4",
+          4
+        ]
+      ],
+      [
+        [
+          "sheet_canvas",
+          8
+        ]
+      ],
+      [
+        [
+          "nail",
+          16
+        ]
+      ]
+    ],
+    "post_terrain": "f_ec_bi_divider",
+    "pre_special": "check_empty",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ]
+    ]
+  },
+  {
+    "type": "construction",
+    "id": "ec_bi_constr_nightstand",
+    "group": "ec_bi_nightstand",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        1
+      ]
+    ],
+    "time": "25 m",
+    "activity_level": "LIGHT_EXERCISE",
+    "components": [
+      [
+        [
+          "2x4",
+          2
+        ]
+      ],
+      [
+        [
+          "wood_block",
+          2
+        ]
+      ],
+      [
+        [
+          "nail",
+          12
+        ]
+      ]
+    ],
+    "post_terrain": "f_ec_bi_nightstand",
+    "pre_special": "check_empty",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ]
+    ]
+  },
+  {
+    "type": "construction",
+    "id": "ec_bi_constr_place_lamp",
+    "group": "ec_bi_place_lamp",
+    "category": "APPLIANCE",
+    "required_skills": [
+      [
+        "fabrication",
+        0
+      ]
+    ],
+    "time": "1 m",
+    "activity_level": "LIGHT_EXERCISE",
+    "components": [
+      [
+        [
+          "ec_bi_lamp",
+          1
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_special": "done_appliance"
+  }
+]

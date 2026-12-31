@@ -151,7 +151,7 @@ class item_location
         **/
         bool protected_from_liquids() const;
 
-        ret_val<void> parents_can_contain_recursive( item *it ) const;
+        ret_val<void> parents_can_contain_recursive( item *it, const item_pocket *destination = nullptr ) const;
         ret_val<int> max_charges_by_parent_recursive( const item &it ) const;
 
         /**

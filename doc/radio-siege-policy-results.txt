@@ -1,0 +1,3 @@
+PASS priority protection, evacuation supersession, save encoding, semantic cooldown, 421301 population/budget combinations (239700 splits)
+quiet 64 x 90 days: slots=33920 reports=21091 quiet=12829 critical=2214 evacuations=554 arrivals=554 expired contacts=170 cooldown violations=0
+busy 64 x 90 days: slots=33920 reports=22784 quiet=11136 critical=2202 evacuations=551 arrivals=551 expired contacts=177 cooldown violations=0

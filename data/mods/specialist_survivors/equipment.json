@@ -1,0 +1,538 @@
+[
+  {
+    "type": "item_group",
+    "id": "ec_ss_medic_worn",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "socks",
+        "prob": 100
+      },
+      {
+        "item": "jeans",
+        "prob": 100
+      },
+      {
+        "item": "tshirt",
+        "prob": 100
+      },
+      {
+        "item": "jacket_light",
+        "prob": 100
+      },
+      {
+        "item": "boots",
+        "prob": 100
+      },
+      {
+        "item": "backpack",
+        "prob": 100
+      },
+      {
+        "item": "bra",
+        "prob": 100
+      },
+      {
+        "item": "panties",
+        "prob": 100
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_ss_medic_carry",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "water_clean",
+        "prob": 100
+      },
+      {
+        "item": "granola",
+        "prob": 100
+      },
+      {
+        "item": "cotton_patchwork",
+        "prob": 100
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_ss_medic_weapon",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "stick",
+        "prob": 100
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_ss_mechanic_worn",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "socks",
+        "prob": 100
+      },
+      {
+        "item": "jeans",
+        "prob": 100
+      },
+      {
+        "item": "tshirt",
+        "prob": 100
+      },
+      {
+        "item": "hoodie",
+        "prob": 100
+      },
+      {
+        "item": "boots",
+        "prob": 100
+      },
+      {
+        "item": "backpack",
+        "prob": 100
+      },
+      {
+        "item": "boxer_shorts",
+        "prob": 100
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_ss_mechanic_carry",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "water_clean",
+        "prob": 100
+      },
+      {
+        "item": "granola",
+        "prob": 100
+      },
+      {
+        "item": "gloves_work",
+        "prob": 100
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_ss_mechanic_weapon",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "stick",
+        "prob": 100
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_ss_electrician_worn",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "socks",
+        "prob": 100
+      },
+      {
+        "item": "jeans",
+        "prob": 100
+      },
+      {
+        "item": "tshirt",
+        "prob": 100
+      },
+      {
+        "item": "jacket_light",
+        "prob": 100
+      },
+      {
+        "item": "boots",
+        "prob": 100
+      },
+      {
+        "item": "backpack",
+        "prob": 100
+      },
+      {
+        "item": "bra",
+        "prob": 100
+      },
+      {
+        "item": "panties",
+        "prob": 100
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_ss_electrician_carry",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "water_clean",
+        "prob": 100
+      },
+      {
+        "item": "granola",
+        "prob": 100
+      },
+      {
+        "item": "string_6",
+        "prob": 100
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_ss_electrician_weapon",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "stick",
+        "prob": 100
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_ss_carpenter_worn",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "socks",
+        "prob": 100
+      },
+      {
+        "item": "jeans",
+        "prob": 100
+      },
+      {
+        "item": "tshirt",
+        "prob": 100
+      },
+      {
+        "item": "hoodie",
+        "prob": 100
+      },
+      {
+        "item": "boots",
+        "prob": 100
+      },
+      {
+        "item": "backpack",
+        "prob": 100
+      },
+      {
+        "item": "boxer_shorts",
+        "prob": 100
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_ss_carpenter_carry",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "water_clean",
+        "prob": 100
+      },
+      {
+        "item": "granola",
+        "prob": 100
+      },
+      {
+        "item": "gloves_work",
+        "prob": 100
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_ss_carpenter_weapon",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "stick",
+        "prob": 100
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_ss_scout_worn",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "socks",
+        "prob": 100
+      },
+      {
+        "item": "jeans",
+        "prob": 100
+      },
+      {
+        "item": "tshirt",
+        "prob": 100
+      },
+      {
+        "item": "jacket_light",
+        "prob": 100
+      },
+      {
+        "item": "boots",
+        "prob": 100
+      },
+      {
+        "item": "backpack",
+        "prob": 100
+      },
+      {
+        "item": "bra",
+        "prob": 100
+      },
+      {
+        "item": "panties",
+        "prob": 100
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_ss_scout_carry",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "water_clean",
+        "prob": 100
+      },
+      {
+        "item": "granola",
+        "prob": 100
+      },
+      {
+        "item": "string_6",
+        "prob": 100
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_ss_scout_weapon",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "stick",
+        "prob": 100
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_ss_farmer_worn",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "socks",
+        "prob": 100
+      },
+      {
+        "item": "jeans",
+        "prob": 100
+      },
+      {
+        "item": "tshirt",
+        "prob": 100
+      },
+      {
+        "item": "hoodie",
+        "prob": 100
+      },
+      {
+        "item": "boots",
+        "prob": 100
+      },
+      {
+        "item": "backpack",
+        "prob": 100
+      },
+      {
+        "item": "boxer_shorts",
+        "prob": 100
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_ss_farmer_carry",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "water_clean",
+        "prob": 100
+      },
+      {
+        "item": "granola",
+        "prob": 100
+      },
+      {
+        "item": "gloves_work",
+        "prob": 100
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_ss_farmer_weapon",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "stick",
+        "prob": 100
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_ss_cook_worn",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "socks",
+        "prob": 100
+      },
+      {
+        "item": "jeans",
+        "prob": 100
+      },
+      {
+        "item": "tshirt",
+        "prob": 100
+      },
+      {
+        "item": "hoodie",
+        "prob": 100
+      },
+      {
+        "item": "boots",
+        "prob": 100
+      },
+      {
+        "item": "backpack",
+        "prob": 100
+      },
+      {
+        "item": "bra",
+        "prob": 100
+      },
+      {
+        "item": "panties",
+        "prob": 100
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_ss_cook_carry",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "water_clean",
+        "prob": 100
+      },
+      {
+        "item": "granola",
+        "prob": 100
+      },
+      {
+        "item": "cotton_patchwork",
+        "prob": 100
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_ss_cook_weapon",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "stick",
+        "prob": 100
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_ss_tailor_worn",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "socks",
+        "prob": 100
+      },
+      {
+        "item": "jeans",
+        "prob": 100
+      },
+      {
+        "item": "tshirt",
+        "prob": 100
+      },
+      {
+        "item": "jacket_light",
+        "prob": 100
+      },
+      {
+        "item": "boots",
+        "prob": 100
+      },
+      {
+        "item": "backpack",
+        "prob": 100
+      },
+      {
+        "item": "boxer_shorts",
+        "prob": 100
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_ss_tailor_carry",
+    "subtype": "collection",
+    "entries": [
+      {
+        "item": "water_clean",
+        "prob": 100
+      },
+      {
+        "item": "granola",
+        "prob": 100
+      },
+      {
+        "item": "cotton_patchwork",
+        "prob": 100
+      }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "ec_ss_tailor_weapon",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "stick",
+        "prob": 100
+      }
+    ]
+  }
+]

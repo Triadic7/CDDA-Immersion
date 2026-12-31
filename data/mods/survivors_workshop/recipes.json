@@ -1,0 +1,185 @@
+[
+  {
+    "type": "recipe",
+    "result": "ec_sw_tool_roll",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_CONTAINERS",
+    "activity_level": "LIGHT_EXERCISE",
+    "skill_used": "tailor",
+    "difficulty": 2,
+    "time": "45 m",
+    "autolearn": true,
+    "components": [
+      [
+        [
+          "sheet_canvas",
+          4
+        ]
+      ]
+    ],
+    "using": [
+      [
+        "sewing_standard",
+        22
+      ]
+    ]
+  },
+  {
+    "type": "recipe",
+    "result": "ec_sw_fastener_box",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_CONTAINERS",
+    "activity_level": "LIGHT_EXERCISE",
+    "skill_used": "fabrication",
+    "difficulty": 1,
+    "time": "30 m",
+    "autolearn": true,
+    "components": [
+      [
+        [
+          "wood_block",
+          4
+        ]
+      ],
+      [
+        [
+          "nail",
+          8
+        ]
+      ]
+    ],
+    "qualities": [
+      {
+        "id": "SAW_W",
+        "level": 1
+      },
+      {
+        "id": "HAMMER",
+        "level": 1
+      }
+    ]
+  },
+  {
+    "type": "recipe",
+    "result": "ec_sw_parts_tray",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_CONTAINERS",
+    "activity_level": "LIGHT_EXERCISE",
+    "skill_used": "fabrication",
+    "difficulty": 2,
+    "time": "30 m",
+    "autolearn": true,
+    "components": [
+      [
+        [
+          "sheet_metal_small",
+          3
+        ]
+      ],
+      [
+        [
+          "nuts_bolts",
+          4
+        ]
+      ]
+    ],
+    "qualities": [
+      {
+        "id": "HAMMER",
+        "level": 2
+      },
+      {
+        "id": "SAW_M",
+        "level": 1
+      },
+      {
+        "id": "DRILL",
+        "level": 1
+      }
+    ]
+  },
+  {
+    "type": "recipe",
+    "result": "ec_sw_wood_tote",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_CONTAINERS",
+    "activity_level": "LIGHT_EXERCISE",
+    "skill_used": "fabrication",
+    "difficulty": 1,
+    "time": "45 m",
+    "autolearn": true,
+    "components": [
+      [
+        [
+          "2x4",
+          2
+        ]
+      ],
+      [
+        [
+          "nail",
+          18
+        ]
+      ]
+    ],
+    "qualities": [
+      {
+        "id": "SAW_W",
+        "level": 1
+      },
+      {
+        "id": "HAMMER",
+        "level": 2
+      }
+    ]
+  },
+  {
+    "type": "recipe",
+    "result": "ec_sw_long_toolcase",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_CONTAINERS",
+    "activity_level": "LIGHT_EXERCISE",
+    "skill_used": "fabrication",
+    "difficulty": 3,
+    "time": "90 m",
+    "autolearn": true,
+    "components": [
+      [
+        [
+          "sheet_metal_small",
+          20
+        ]
+      ],
+      [
+        [
+          "hinge",
+          2
+        ]
+      ],
+      [
+        [
+          "nuts_bolts",
+          12
+        ]
+      ]
+    ],
+    "qualities": [
+      {
+        "id": "HAMMER",
+        "level": 2
+      },
+      {
+        "id": "SAW_M",
+        "level": 1
+      },
+      {
+        "id": "DRILL",
+        "level": 2
+      },
+      {
+        "id": "WRENCH",
+        "level": 1
+      }
+    ]
+  }
+]

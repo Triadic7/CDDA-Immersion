@@ -1,0 +1,362 @@
+#pragma once
+#ifndef CATA_SRC_IMMERSION_NPC_UI_H
+#define CATA_SRC_IMMERSION_NPC_UI_H
+
+#include "game.h"
+#include "skill.h"
+#include "immersion_humanity.h"
+#include "immersion_autonomy.h"
+#include "immersion_life.h"
+#include "immersion_ui.h"
+#include "input_context.h"
+#include "item_location.h"
+#include "mutation.h"
+#include "npc.h"
+#include "uilist.h"
+#include "ui_manager.h"
+
+namespace immersion_humanity
+{
+inline const char *habit_name( habit h )
+{
+    switch( h ) {
+        case habit::homebody: return _( "Homebody" );
+        case habit::wanderer: return _( "Wanderer" );
+        case habit::sociable: return _( "Sociable" );
+        case habit::loner: return _( "Loner" );
+        case habit::organized: return _( "Organized" );
+        case habit::disorganized: return _( "Disorganized" );
+        case habit::hardworking: return _( "Hardworking" );
+        case habit::laid_back: return _( "Laid-back" );
+        case habit::curious: return _( "Curious" );
+    }
+    return "";
+}
+inline const char *memory_name( event_kind kind )
+{
+    switch( kind ) {
+        case event_kind::chat: return _( "Conversation" );
+        case event_kind::treatment: return _( "Received treatment" );
+        case event_kind::attack: return _( "Was attacked" );
+        case event_kind::death: return _( "Witnessed death" );
+        case event_kind::shared_food: return _( "Received food" );
+    }
+    return "";
+}
+inline const char *relationship_name( int affinity )
+{
+    if( affinity >= 50 ) { return _( "Close friend" ); }
+    if( affinity >= 20 ) { return _( "Friend" ); }
+    if( affinity <= -50 ) { return _( "Rival" ); }
+    if( affinity <= -20 ) { return _( "Dislikes" ); }
+    return _( "Acquaintance" );
+}
+
+inline const char *objective_name( immersion_autonomy::goal current )
+{
+    using immersion_autonomy::goal;
+    switch( current ) {
+        case goal::storage: return _( "Organizing belongings" );
+        case goal::repair: return _( "Repairing equipment" );
+        case goal::meal: return _( "Preparing food" );
+        case goal::water: return _( "Treating water" );
+        case goal::security: return _( "Securing shelter" );
+        case goal::study: return _( "Studying" );
+        case goal::leisure: return _( "Reading for pleasure" );
+        case goal::music: return _( "Listening to music" );
+        case goal::rest: return _( "Resting" );
+        case goal::explore: return _( "Exploring nearby" );
+        case goal::return_home: return _( "Returning to shelter" );
+        case goal::social: return _( "Socializing" );
+        case goal::sleep: return _( "Sleeping" );
+        case goal::none: return _( "No personal objective" );
+    }
+    return "";
+}
+inline const char *profession_name( immersion_life::profession role )
+{
+    using immersion_life::profession;
+    switch( role ) {
+        case profession::medic: return _( "Field medic" );
+        case profession::mechanic: return _( "Vehicle mechanic" );
+        case profession::electrician: return _( "Electronics technician" );
+        case profession::carpenter: return _( "Carpenter" );
+        case profession::scout: return _( "Trail scout" );
+        case profession::farmer: return _( "Grower" );
+        case profession::cook: return _( "Camp cook" );
+        case profession::tailor: return _( "Clothing repairer" );
+        default: return _( "General survivor" );
+    }
+}
+inline const char *ambition_name( immersion_life::ambition value )
+{
+    using immersion_life::ambition;
+    switch( value ) {
+        case ambition::keeper: return _( "Maintain shelter and belongings" );
+        case ambition::scholar: return _( "Learn and study" );
+        case ambition::maker: return _( "Maintain equipment" );
+        case ambition::explorer: return _( "Explore surroundings" );
+        case ambition::neighbor: return _( "Build a comfortable routine" );
+        case ambition::provider: return _( "Provide for survival needs" );
+    }
+    return _( "Not yet selected" );
+}
+inline const char *shortage_name( immersion_life::need value )
+{
+    using immersion_life::need;
+    switch( value ) {
+        case need::none: return _( "No priority shortage" );
+        case need::food: return _( "Food" );
+        case need::medicine: return _( "Medicine" );
+        case need::tools: return _( "Tools" );
+        case need::materials: return _( "Repair materials" );
+        case need::water: return _( "Drinking water" );
+    }
+    return _( "Not assessed" );
+}
+inline constexpr int classic_menu = -2;
+inline constexpr int closed_menu = -1;
+
+// Read-only information; all commands return the already validated native
+// uilist entry identifier. No world actions execute inside drawing code.
+class profile_window : public immersion_studio::window
+{
+    const npc &who;
+    const std::vector<uilist_entry> &commands;
+    int &tab;
+    int &result;
+    bool &done;
+    const bool trusted;
+
+    cataimgui::bounds get_bounds() override {
+        return studio_bounds( 80, 76 );
+    }
+    void overview() {
+        if( !trusted ) {
+            ImGui::TextWrapped( "%s", _( "Get to know this survivor to learn more." ) );
+            return;
+        }
+        ImGui::TextWrapped( "%s", who.describe_mission().c_str() );
+        if( who.in_sleep_state() ) {
+            ImGui::TextUnformatted( _( "Sleeping" ) );
+        } else if( who.maybe_get_value( "imm_auto_facility" ) ) {
+            ImGui::TextUnformatted( _( "Approaching a suitable workstation or seat" ) );
+        } else if( immersion_autonomy::current( who ) != immersion_autonomy::goal::none ) {
+            ImGui::TextUnformatted( objective_name( immersion_autonomy::current( who ) ) );
+        } else if( who.maybe_get_value( immersion_autonomy::music_key ) ) {
+            ImGui::TextUnformatted( _( "Listening to music" ) );
+        }
+        ImGui::Separator();
+        ImGui::Text( _( "Profession: %s" ), profession_name( immersion_life::role( who ) ) );
+        const int ambition = immersion_autonomy::number( who, immersion_life::ambition_key, -1 );
+        if( ambition >= 0 && ambition <= static_cast<int>( immersion_life::ambition::provider ) ) {
+            ImGui::TextWrapped( _( "Personal ambition: %s" ),
+                               ambition_name( static_cast<immersion_life::ambition>( ambition ) ) );
+        }
+        const int need = immersion_autonomy::number( who, immersion_life::need_key, -1 );
+        ImGui::Text( _( "Last assessed carried supplies: %s" ),
+                     shortage_name( static_cast<immersion_life::need>( need ) ) );
+        if( who.maybe_get_value( immersion_life::community_key ) ) {
+            ImGui::TextUnformatted( _( "Shared shelter affiliation" ) );
+        }
+        if( who.maybe_get_value( immersion_life::return_key ) ) {
+            ImGui::TextUnformatted( _( "Intends to return to shelter" ) );
+        }
+        if( who.in_sleep_state() ) {
+            ImGui::TextUnformatted( _( "Available for personal tasks after waking" ) );
+        } else if( !who.is_safe() ) {
+            ImGui::TextUnformatted( _( "Personal tasks interrupted by danger" ) );
+        } else if( who.get_hunger() >= 100 || who.get_thirst() >= 80 ) {
+            ImGui::TextUnformatted( _( "Survival needs take priority" ) );
+        } else if( who.activity && !immersion_autonomy::marked_activity( who ) ) {
+            ImGui::TextUnformatted( _( "Working on a native activity or order" ) );
+        } else if( immersion_autonomy::current( who ) == immersion_autonomy::goal::none &&
+                   !immersion_autonomy::due( immersion_autonomy::now(),
+                       immersion_autonomy::number( who, immersion_autonomy::next_key ) ) ) {
+            ImGui::TextUnformatted( _( "Waiting for the next personal activity check" ) );
+        }
+        if( who.maybe_get_value( immersion_autonomy::idle_reason_key ) && !who.activity &&
+            immersion_autonomy::current( who ) == immersion_autonomy::goal::none ) {
+            using immersion_autonomy::idle_reason;
+            const int reason = immersion_autonomy::number( who, immersion_autonomy::idle_reason_key );
+            switch( static_cast<idle_reason>( reason ) ) {
+                case idle_reason::disabled:
+                    ImGui::TextUnformatted( _( "Local NPC autonomy is disabled" ) ); break;
+                case idle_reason::ineligible:
+                    ImGui::TextUnformatted( _( "No eligible local shelter routine" ) ); break;
+                case idle_reason::unsafe:
+                    ImGui::TextUnformatted( _( "Waiting for a safe area" ) ); break;
+                case idle_reason::order:
+                    ImGui::TextUnformatted( _( "Native task or order takes priority" ) ); break;
+                case idle_reason::no_task:
+                    ImGui::TextUnformatted( _( "No feasible task or safe destination found; will retry" ) ); break;
+                default: break;
+            }
+        }
+        ImGui::Separator();
+        const std::vector<trait_id> traits = who.get_mutations( true, true,
+        []( const mutation_branch &m ) { return static_cast<bool>( m.personality_score ); } );
+        for( const trait_id &t : traits ) {
+            ImGui::TextUnformatted( who.mutation_name( t ).c_str() );
+        }
+        if( who.getID().is_valid() ) {
+            for( int slot = 0; slot < 2; ++slot ) {
+                ImGui::TextUnformatted( habit_name( habit_for( who.getID().get_value(), slot ) ) );
+            }
+        }
+        ImGui::Separator();
+        ImGui::TextWrapped( "%s", who.opinion_text().c_str() );
+        ImGui::Text( _( "Morale: %d" ), who.get_morale_level() );
+        ImGui::TextUnformatted( who.get_hunger() >= 100 ? _( "Hungry" ) : _( "Not hungry" ) );
+        ImGui::TextUnformatted( who.get_thirst() >= 80 ? _( "Thirsty" ) : _( "Not thirsty" ) );
+    }
+    void skills() {
+        const std::pair<const char *, const char *> skills[] = {
+            { "survival", _( "Survival" ) }, { "fabrication", _( "Fabrication" ) },
+            { "melee", _( "Melee" ) }, { "firstaid", _( "Health care" ) },
+            { "mechanics", _( "Mechanics" ) }, { "gun", _( "Marksmanship" ) },
+            { "cooking", _( "Cooking" ) }, { "tailor", _( "Tailoring" ) }
+        };
+        ImGui::TextUnformatted( _( "Practical / theoretical" ) );
+        for( const auto &skill : skills ) {
+            const skill_id id( skill.first );
+            ImGui::Text( "%s: %.1f / %d", skill.second, who.get_skill_level( id ),
+                         who.get_knowledge_level( id ) );
+        }
+    }
+    void social() {
+        const ledger entries = load( who );
+        if( entries.empty() ) {
+            ImGui::TextUnformatted( _( "No recorded contacts." ) );
+        }
+        for( const contact &c : entries ) {
+            std::string name = string_format( _( "Survivor #%d (not nearby)" ), c.id );
+            for( npc &known : g->all_npcs() ) {
+                if( known.getID().get_value() == c.id ) {
+                    name = known.disp_name();
+                    break;
+                }
+            }
+            ImGui::PushID( c.id );
+            const std::string heading = name + " - " + relationship_name( c.affinity );
+            if( ImGui::TreeNode( heading.c_str() ) ) {
+                for( auto m = c.memories.rbegin(); m != c.memories.rend(); ++m ) {
+                    ImGui::BulletText( "%s", memory_name( m->event ) );
+                }
+                ImGui::TreePop();
+            }
+            ImGui::PopID();
+        }
+    }
+    void health() {
+        // Keep the native medical precision rules: exact wound details are
+        // available only via the existing Examine wounds/status commands.
+        ImGui::TextUnformatted( who.hp_percentage() < 75 ? _( "Injured" ) : _( "Generally well" ) );
+        ImGui::TextWrapped( "%s", _( "Use Examine wounds or Examine status for medical details." ) );
+    }
+    void gear() {
+        const item_location weapon = who.get_wielded_item();
+        ImGui::TextUnformatted( _( "Wielded" ) );
+        if( weapon ) {
+            immersion_ui::draw_item_text( weapon->tname(), *weapon, c_white );
+        } else {
+            ImGui::TextUnformatted( _( "Unarmed" ) );
+        }
+        ImGui::Text( _( "Inventory load: %.0f%%" ),
+                     100.0 * who.immersion_load_pressure() );
+    }
+    void draw_controls() override {
+        cataimgui::PushMonoFont();
+        studio_font();
+        const immersion_ui::accent_scope theme;
+        ImGui::TextUnformatted( who.disp_name().c_str() );
+        ImGui::SameLine();
+        if( ImGui::Button( _( "Classic (F8)" ) ) ) {
+            result = classic_menu;
+            done = true;
+        }
+        ImGui::SameLine();
+        if( ImGui::Button( _( "Close" ) ) ) {
+            done = true;
+        }
+        ImGui::Separator();
+        const char *tabs[] = { _( "Overview" ), _( "Skills" ), _( "Social" ), _( "Health" ),
+                              _( "Gear" ), _( "Actions" ) };
+        for( int col = 0; col < 6; ++col ) {
+            const int i = studio().at( col );
+            if( col ) { ImGui::SameLine(); }
+            ImGui::BeginDisabled( !trusted && i > 0 && i < 5 );
+            if( ImGui::Button( tabs[i] ) ) { tab = i; }
+            ImGui::EndDisabled();
+        }
+        if( !trusted && tab > 0 && tab < 5 ) { tab = 5; }
+        ImGui::Separator();
+        ImGui::BeginChild( "npc_profile_body" );
+        switch( tab ) {
+            case 0: overview(); break;
+            case 1: skills(); break;
+            case 2: social(); break;
+            case 3: health(); break;
+            case 4: gear(); break;
+            case 5:
+                for( const uilist_entry &entry : commands ) {
+                    ImGui::PushID( entry.retval );
+                    ImGui::BeginDisabled( !entry.enabled );
+                    if( ImGui::Selectable( entry.txt.c_str() ) && entry.enabled ) {
+                        result = entry.retval;
+                        done = true;
+                    }
+                    ImGui::EndDisabled();
+                    ImGui::PopID();
+                }
+                break;
+        }
+        ImGui::EndChild();
+        ImGui::PopFont();
+    }
+
+    public:
+        profile_window( const npc &n, const std::vector<uilist_entry> &actions,
+                        int &selected, int &choice, bool &finished, bool access ) :
+            immersion_studio::window( "npc", "##ImmersionNPC", ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoMove |
+                    ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoCollapse ),
+            who( n ), commands( actions ), tab( selected ), result( choice ), done( finished ),
+            trusted( access ) {
+            force_to_back = true;
+        }
+};
+
+inline int show_profile( const npc &who, const std::vector<uilist_entry> &actions, bool trusted )
+{
+    static int last_tab = 0;
+    int result = closed_menu;
+    bool done = false;
+    // Reuse the same existing F8/Esc bindings as the modern camp UI.
+    input_context ctxt( "IMM_CAMP" );
+    for( const char *a : { "QUIT", "IMM_VANILLA_MENU", "ANY_INPUT", "MOUSE_MOVE" } ) {
+        ctxt.register_action( a );
+    }
+    ctxt.set_timeout( 16 );
+    profile_window window( who, actions, last_tab, result, done, trusted );
+    while( window.get_is_open() && !done ) {
+        ui_manager::redraw();
+        if( done ) { break; }
+        const std::string key = ctxt.handle_input();
+        if( ctxt.get_raw_input().type != input_event_t::mouse ) {
+            if( key == "QUIT" ) { done = true; }
+            if( key == "IMM_VANILLA_MENU" ) { result = classic_menu; done = true; }
+            // Native hotkeys remain usable on all tabs.
+            for( const uilist_entry &action : actions ) {
+                if( action.enabled && action.hotkey &&
+                    *action.hotkey == ctxt.get_raw_input() ) {
+                    result = action.retval;
+                    done = true;
+                    break;
+                }
+            }
+        }
+    }
+    return result;
+}
+} // namespace immersion_humanity
+#endif

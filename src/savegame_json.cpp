@@ -2603,6 +2603,21 @@ void monster::load( const JsonObject &data )
     horde_attraction = static_cast<monster_horde_attraction>( data.get_int( "horde_attraction", 0 ) );
 
     data.read( "inv", inv );
+    data.read( "imm_artifact_seed", artifact_seed );
+    data.read( "imm_artifact_spent", artifact_spent );
+    if( data.has_object( "imm_artifact_relic" ) ) {
+        item saved_relic;
+        saved_relic.deserialize( data.get_member( "imm_artifact_relic" ) );
+        artifact_relic = cata::make_value<item>( saved_relic );
+    }
+    if( artifact_stage() && artifact_seed > 0 ) {
+        initialize_artifact();
+    } else if( !artifact_stage() ) {
+        artifact_seed = 0;
+        artifact_spent = false;
+        artifact_profile = {};
+        artifact_relic.reset();
+    }
     data.read( "dissectable_inv", dissectable_inv );
     data.read( "dragged_foe_id", dragged_foe_id );
 
@@ -2691,6 +2706,13 @@ void monster::store( JsonOut &json ) const
         json.member( "horde_attraction", horde_attraction );
     }
     json.member( "inv", inv );
+    if( artifact_seed > 0 ) {
+        json.member( "imm_artifact_seed", artifact_seed );
+        json.member( "imm_artifact_spent", artifact_spent );
+        if( artifact_relic ) {
+            json.member( "imm_artifact_relic", *artifact_relic );
+        }
+    }
     json.member( "dissectable_inv", dissectable_inv );
 
     json.member( "dragged_foe_id", dragged_foe_id );

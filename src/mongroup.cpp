@@ -75,6 +75,29 @@ bool mongroup::is_safe() const
     return type.obj().is_safe;
 }
 
+bool mongroup::immersion_migrates() const
+{
+    static const mongroup_id zombie_group( "GROUP_ZOMBIE" );
+    return get_option<bool>( "IMM_LIVING_WORLD" ) && get_option<bool>( "IMM_HORDE_MIGRATION" ) &&
+           get_option<bool>( "WANDER_SPAWNS" ) && horde && !dying && !empty() &&
+           type == zombie_group && abs_pos.z() == 0 && behaviour != horde_behaviour::nemesis &&
+           std::none_of( monsters.begin(), monsters.end(),
+    []( const monster &mon ) {
+        return !mon.mission_ids.empty();
+    } );
+}
+
+bool mongroup::immersion_siege_active( time_point now ) const
+{
+    return immersion_migrates() && get_option<bool>( "IMM_DYNAMIC_SETTLEMENTS" ) &&
+           get_option<bool>( "IMM_LONG_SIEGE" ) && immersion_siege_until > to_turn<int>( now );
+}
+
+size_t mongroup::immersion_member_count() const
+{
+    return monsters.empty() ? static_cast<size_t>( population ) : monsters.size();
+}
+
 bool mongroup::empty() const
 {
     return population <= 0 && monsters.empty();

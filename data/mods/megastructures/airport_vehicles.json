@@ -1,0 +1,3530 @@
+[
+  {
+    "type": "vehicle",
+    "id": "imm_v24_airliner",
+    "name": "Grounded passenger aircraft",
+    "parts": [
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -1,
+        "parts": [
+          "frame#cross",
+          "seat#front",
+          "seatbelt"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "seat#front",
+          "seatbelt"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -1,
+        "parts": [
+          "frame#cross",
+          "seat#front",
+          "seatbelt"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "seat#front",
+          "seatbelt"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_left"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "frame#cross",
+          "seat#front",
+          "seatbelt"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_right"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "seat#front",
+          "seatbelt"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -1,
+        "parts": [
+          "frame#cross",
+          "seat#front",
+          "seatbelt"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "seat#front",
+          "seatbelt"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_left"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_right"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -3,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_left"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -1,
+        "parts": [
+          "frame#cross",
+          "seat#front",
+          "seatbelt"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 3,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_right"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "seat#front",
+          "seatbelt"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -1,
+        "parts": [
+          "frame#cross",
+          "seat#front",
+          "seatbelt"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "seat#front",
+          "seatbelt"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_left",
+          "wheel_mount_medium",
+          "wheel"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_right",
+          "wheel_mount_medium",
+          "wheel"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -3,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 3,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -4,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_left"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -1,
+        "parts": [
+          "frame#cross",
+          "seat#front",
+          "seatbelt"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 4,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_right"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "seat#front",
+          "seatbelt"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -1,
+        "parts": [
+          "frame#cross",
+          "seat#front",
+          "seatbelt"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "seat#front",
+          "seatbelt"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_left"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_right"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -3,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 3,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -4,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 4,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -5,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_left"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -1,
+        "parts": [
+          "frame#cross",
+          "seat#front",
+          "seatbelt"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 5,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_right"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "seat#front",
+          "seatbelt"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -1,
+        "parts": [
+          "frame#cross",
+          "seat#front",
+          "seatbelt"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "seat#front",
+          "seatbelt"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_left"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_right"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -4,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 4,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -5,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 5,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -6,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_left"
+        ]
+      },
+      {
+        "x": 5,
+        "y": -1,
+        "parts": [
+          "frame#cross",
+          "seat#front",
+          "seatbelt"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 6,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_right"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "seat#front",
+          "seatbelt"
+        ]
+      },
+      {
+        "x": 6,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical",
+          "wheel_mount_medium",
+          "wheel"
+        ]
+      },
+      {
+        "x": -7,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical"
+        ]
+      },
+      {
+        "x": -6,
+        "y": -1,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_left"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_right"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -4,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -5,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 4,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 5,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -6,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 6,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -7,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": 5,
+        "y": -2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_left"
+        ]
+      },
+      {
+        "x": 6,
+        "y": -1,
+        "parts": [
+          "frame#cross",
+          "seat#front",
+          "seatbelt"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 7,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_right"
+        ]
+      },
+      {
+        "x": 6,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "seat#front",
+          "seatbelt"
+        ]
+      },
+      {
+        "x": 7,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical",
+          "controls"
+        ]
+      },
+      {
+        "x": -8,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical"
+        ]
+      },
+      {
+        "x": -7,
+        "y": -1,
+        "parts": [
+          "frame#cross",
+          "seat#front",
+          "seatbelt"
+        ]
+      },
+      {
+        "x": -7,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "seat#front",
+          "seatbelt"
+        ]
+      },
+      {
+        "x": -6,
+        "y": -2,
+        "parts": [
+          "frame#cross",
+          "door#vertical_left"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_right"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -5,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -6,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 5,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 6,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -7,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 7,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -8,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": 6,
+        "y": -2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_left"
+        ]
+      },
+      {
+        "x": 7,
+        "y": -1,
+        "parts": [
+          "frame#cross",
+          "seat#front",
+          "seatbelt"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 8,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": 6,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_right"
+        ]
+      },
+      {
+        "x": 7,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "seat#front",
+          "seatbelt"
+        ]
+      },
+      {
+        "x": 8,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "windshield#horizontal_front"
+        ]
+      },
+      {
+        "x": -7,
+        "y": -2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_left"
+        ]
+      },
+      {
+        "x": -7,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_right"
+        ]
+      },
+      {
+        "x": -6,
+        "y": -3,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 3,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -6,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -7,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 6,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 7,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -8,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 8,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": 7,
+        "y": -2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_left"
+        ]
+      },
+      {
+        "x": 7,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_right"
+        ]
+      },
+      {
+        "x": -7,
+        "y": -3,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -7,
+        "y": 3,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -6,
+        "y": -4,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 4,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -7,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -8,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 7,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 8,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -7,
+        "y": -4,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -7,
+        "y": 4,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -7,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -8,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 7,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 8,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -8,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 8,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "vehicle",
+    "id": "imm_v24_cargo_plane",
+    "name": "Grounded cargo aircraft",
+    "parts": [
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -1,
+        "parts": [
+          "frame#cross",
+          "cargo_space"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "cargo_space"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -1,
+        "parts": [
+          "frame#cross",
+          "cargo_space"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "cargo_space"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_left"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "frame#cross",
+          "cargo_space"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_right"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "cargo_space"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -1,
+        "parts": [
+          "frame#cross",
+          "cargo_space"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "cargo_space"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_left"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_right"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -3,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_left"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -1,
+        "parts": [
+          "frame#cross",
+          "cargo_space"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 3,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_right"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "cargo_space"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -1,
+        "parts": [
+          "frame#cross",
+          "cargo_space"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "cargo_space"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_left",
+          "wheel_mount_medium",
+          "wheel"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_right",
+          "wheel_mount_medium",
+          "wheel"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -3,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 3,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -4,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_left"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -1,
+        "parts": [
+          "frame#cross",
+          "cargo_space"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 4,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_right"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "cargo_space"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -1,
+        "parts": [
+          "frame#cross",
+          "cargo_space"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "cargo_space"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_left"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_right"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -3,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 3,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -4,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 4,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -5,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_left"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -1,
+        "parts": [
+          "frame#cross",
+          "cargo_space"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 5,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_right"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "cargo_space"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -1,
+        "parts": [
+          "frame#cross",
+          "cargo_space"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "cargo_space"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_left"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_right"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -4,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 4,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -5,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 5,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -6,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_left"
+        ]
+      },
+      {
+        "x": 5,
+        "y": -1,
+        "parts": [
+          "frame#cross",
+          "cargo_space"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 6,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_right"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "cargo_space"
+        ]
+      },
+      {
+        "x": 6,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical",
+          "wheel_mount_medium",
+          "wheel"
+        ]
+      },
+      {
+        "x": -7,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical"
+        ]
+      },
+      {
+        "x": -6,
+        "y": -1,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_left"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_right"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -4,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -5,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 4,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 5,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -6,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 6,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -7,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": 5,
+        "y": -2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_left"
+        ]
+      },
+      {
+        "x": 6,
+        "y": -1,
+        "parts": [
+          "frame#cross",
+          "cargo_space"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 7,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_right"
+        ]
+      },
+      {
+        "x": 6,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "cargo_space"
+        ]
+      },
+      {
+        "x": 7,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical",
+          "controls"
+        ]
+      },
+      {
+        "x": -8,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical"
+        ]
+      },
+      {
+        "x": -7,
+        "y": -1,
+        "parts": [
+          "frame#cross",
+          "cargo_space"
+        ]
+      },
+      {
+        "x": -7,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "cargo_space"
+        ]
+      },
+      {
+        "x": -6,
+        "y": -2,
+        "parts": [
+          "frame#cross",
+          "door#vertical_left"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_right"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -5,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -6,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 5,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 6,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -7,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 7,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": 6,
+        "y": -2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_left"
+        ]
+      },
+      {
+        "x": 7,
+        "y": -1,
+        "parts": [
+          "frame#cross",
+          "cargo_space"
+        ]
+      },
+      {
+        "x": 6,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_right"
+        ]
+      },
+      {
+        "x": 7,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "cargo_space"
+        ]
+      },
+      {
+        "x": 8,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "windshield#horizontal_front"
+        ]
+      },
+      {
+        "x": -7,
+        "y": -2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_left"
+        ]
+      },
+      {
+        "x": -7,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_right"
+        ]
+      },
+      {
+        "x": -6,
+        "y": -3,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 3,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -6,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -7,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 6,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 7,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": 7,
+        "y": -2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_left"
+        ]
+      },
+      {
+        "x": 7,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_right"
+        ]
+      },
+      {
+        "x": -7,
+        "y": -3,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -7,
+        "y": 3,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -6,
+        "y": -4,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 4,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -7,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 7,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -7,
+        "y": -4,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -7,
+        "y": 4,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -7,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 7,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "vehicle",
+    "id": "imm_v24_private_plane",
+    "name": "Grounded private aircraft",
+    "parts": [
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -1,
+        "parts": [
+          "frame#cross",
+          "seat#front",
+          "seatbelt"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "seat#front",
+          "seatbelt"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -1,
+        "parts": [
+          "frame#cross",
+          "seat#front",
+          "seatbelt"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "seat#front",
+          "seatbelt"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_left"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "frame#cross",
+          "seat#front",
+          "seatbelt"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_right"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "seat#front",
+          "seatbelt"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -1,
+        "parts": [
+          "frame#cross",
+          "seat#front",
+          "seatbelt"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "seat#front",
+          "seatbelt"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_left"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_right"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -3,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_left"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -1,
+        "parts": [
+          "frame#cross",
+          "seat#front",
+          "seatbelt"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 3,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_right"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "seat#front",
+          "seatbelt"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical",
+          "wheel_mount_medium",
+          "wheel"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -1,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_left",
+          "wheel_mount_medium",
+          "wheel"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_right",
+          "wheel_mount_medium",
+          "wheel"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -3,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 3,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -4,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_left"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -1,
+        "parts": [
+          "frame#cross",
+          "seat#front",
+          "seatbelt"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 4,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_right"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "seat#front",
+          "seatbelt"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical",
+          "controls"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "aisle#vertical"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -1,
+        "parts": [
+          "frame#cross",
+          "seat#front",
+          "seatbelt"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "seat#front",
+          "seatbelt"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -2,
+        "parts": [
+          "frame#cross",
+          "door#vertical_left"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_right"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -3,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 3,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -4,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 4,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -5,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_left"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -1,
+        "parts": [
+          "frame#cross",
+          "seat#front",
+          "seatbelt"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 5,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_right"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "seat#front",
+          "seatbelt"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "windshield#horizontal_front"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_left"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_right"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -3,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 3,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -4,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 4,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -5,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 5,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_left"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "board#vertical_right"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -3,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 3,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -4,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 4,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -5,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 5,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -4,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 4,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -5,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 5,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "vehicle",
+    "id": "imm_v24_baggage_tractor",
+    "name": "Baggage tractor",
+    "parts": [
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "frame#vertical_T_left",
+          "seat_back#left",
+          "roof",
+          "engine_electric"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "controls"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "parts": [
+          "frame#vertical_T_right",
+          "seat_back#right",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "parts": [
+          "storage_battery"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "parts": [
+          "frame#nw",
+          "halfboard#nw",
+          "wheel_mount_light_steerable"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "parts": [
+          "wheel_small"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "parts": [
+          "frame#ne",
+          "halfboard#ne",
+          "wheel_mount_light_steerable"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "parts": [
+          "wheel_small"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "parts": [
+          "frame#sw",
+          "box",
+          "wheel_mount_light",
+          "wheel_small"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "parts": [
+          "frame#se",
+          "box",
+          "wheel_mount_light",
+          "wheel_small"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "vehicle",
+    "id": "imm_v24_aircraft_tug",
+    "name": "Aircraft service tug",
+    "parts": [
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "hdframe#vertical_T_left",
+          "seat",
+          "hdroof",
+          "controls"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "dashboard"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "parts": [
+          "hdframe#vertical_T_right",
+          "hdhalfboard#vertical_right",
+          "hdroof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "parts": [
+          "diesel_engine_inline4",
+          "alternator_car",
+          "battery_car"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "parts": [
+          "hdframe#nw",
+          "hdhalfboard#nw",
+          "wheel_mount_medium"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "parts": [
+          "wheel",
+          "headlight"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "parts": [
+          "hdframe#ne",
+          "hdhalfboard#ne",
+          "wheel_mount_medium"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "parts": [
+          "wheel",
+          "headlight"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "parts": [
+          "forklift_fork"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "parts": [
+          "forklift_fork"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "parts": [
+          "hdframe#sw",
+          "counterweight#sw",
+          "wheel_mount_light_steerable"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "parts": [
+          "wheel_small"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "parts": [
+          {
+            "part": "tank_medium",
+            "fuel": "diesel"
+          }
+        ]
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "parts": [
+          "hdframe#se",
+          "counterweight#se",
+          "wheel_mount_light_steerable"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "parts": [
+          "wheel_small",
+          "muffler"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "parts": [
+          {
+            "part": "tank_medium",
+            "fuel": "diesel"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "vehicle",
+    "id": "imm_v24_fuel_service",
+    "name": "Airport fuel service truck",
+    "parts": [
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "seat#windshield_front",
+          "seatbelt",
+          "roof",
+          "controls"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "stereo",
+          "dashboard",
+          "vehicle_alarm",
+          "horn_car"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "door#nw"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "box",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "seat#windshield_front",
+          "seatbelt",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 3,
+        "parts": [
+          "frame#vertical_right",
+          "door#ne"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "frame#vertical_T_left",
+          "windshield#wheel_left"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "wheel_mount_medium_steerable",
+          "wheel_wide"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "parts": [
+          "frame#horizontal",
+          "windshield#cover_left"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "parts": [
+          "frame#horizontal_2",
+          "windshield#horizontal_front"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "parts": [
+          "frame#horizontal_2",
+          "windshield#cover_right"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "parts": [
+          "frame#vertical_T_right",
+          "windshield#wheel_right"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "parts": [
+          "wheel_mount_medium_steerable",
+          "wheel_wide"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -1,
+        "parts": [
+          "frame#nw",
+          "halfboard#nw",
+          "headlight"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "parts": [
+          "frame#horizontal_front",
+          "halfboard#cover_left"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "parts": [
+          "frame#cover",
+          "halfboard#cover",
+          "engine_v6"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "parts": [
+          "alternator_truck",
+          "battery_car"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "parts": [
+          "frame#horizontal_front",
+          "halfboard#cover_right"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "parts": [
+          "frame#ne",
+          "halfboard#ne",
+          "headlight"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -1,
+        "parts": [
+          "frame#nw",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -1,
+        "parts": [
+          {
+            "part": "tank",
+            "fuel": "gasoline"
+          }
+        ]
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "parts": [
+          "frame#cross",
+          "windshield#horizontal_rear"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "parts": [
+          "frame#cross",
+          "windshield#horizontal_rear"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 2,
+        "parts": [
+          "frame#cross",
+          "windshield#horizontal_rear"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 3,
+        "parts": [
+          "frame#ne",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 3,
+        "parts": [
+          {
+            "part": "tank",
+            "fuel": "gasoline"
+          }
+        ]
+      },
+      {
+        "x": -2,
+        "y": -1,
+        "parts": [
+          "frame#sw",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 0,
+        "parts": [
+          "frame#vertical",
+          "cargo_space"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 1,
+        "parts": [
+          "frame#vertical",
+          "cargo_space"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 2,
+        "parts": [
+          "frame#vertical",
+          "cargo_space"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 3,
+        "parts": [
+          "frame#sw",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 0,
+        "parts": [
+          "frame#vertical",
+          "cargo_space"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 1,
+        "parts": [
+          "frame#vertical",
+          "cargo_space"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 2,
+        "parts": [
+          "frame#vertical",
+          "cargo_space"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 3,
+        "parts": [
+          "frame#vertical_right",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 0,
+        "parts": [
+          "frame#vertical",
+          "tank_55gal_drum"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 1,
+        "parts": [
+          "frame#vertical",
+          "tank_55gal_drum"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 2,
+        "parts": [
+          "frame#vertical",
+          "tank_55gal_drum"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 3,
+        "parts": [
+          "frame#vertical_right",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 0,
+        "parts": [
+          "frame#vertical",
+          "tank_55gal_drum"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 1,
+        "parts": [
+          "frame#vertical",
+          "tank_55gal_drum"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 2,
+        "parts": [
+          "frame#vertical",
+          "tank_55gal_drum"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 3,
+        "parts": [
+          "frame#vertical_right",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -6,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 0,
+        "parts": [
+          "frame#vertical",
+          "tank_55gal_drum"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 1,
+        "parts": [
+          "frame#vertical",
+          "tank_55gal_drum"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 2,
+        "parts": [
+          "frame#vertical",
+          "tank_55gal_drum"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 3,
+        "parts": [
+          "frame#vertical_right",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -7,
+        "y": -1,
+        "parts": [
+          "frame#vertical_left",
+          "halfboard#wheel_left"
+        ]
+      },
+      {
+        "x": -7,
+        "y": -1,
+        "parts": [
+          "wheel_mount_medium",
+          "wheel_wide"
+        ]
+      },
+      {
+        "x": -7,
+        "y": 0,
+        "parts": [
+          "frame#vertical",
+          "cargo_space"
+        ]
+      },
+      {
+        "x": -7,
+        "y": 1,
+        "parts": [
+          "frame#vertical",
+          "cargo_space"
+        ]
+      },
+      {
+        "x": -7,
+        "y": 2,
+        "parts": [
+          "frame#vertical",
+          "cargo_space"
+        ]
+      },
+      {
+        "x": -7,
+        "y": 3,
+        "parts": [
+          "frame#vertical_right",
+          "halfboard#wheel_right"
+        ]
+      },
+      {
+        "x": -7,
+        "y": 3,
+        "parts": [
+          "wheel_mount_medium",
+          "wheel_wide"
+        ]
+      },
+      {
+        "x": -8,
+        "y": -1,
+        "parts": [
+          "frame#sw",
+          "halfboard#sw"
+        ]
+      },
+      {
+        "x": -8,
+        "y": 0,
+        "parts": [
+          "frame#horizontal",
+          "cargo_space"
+        ]
+      },
+      {
+        "x": -8,
+        "y": 1,
+        "parts": [
+          "frame#horizontal",
+          "cargo_space",
+          "beeper"
+        ]
+      },
+      {
+        "x": -8,
+        "y": 2,
+        "parts": [
+          "frame#horizontal",
+          "cargo_space"
+        ]
+      },
+      {
+        "x": -8,
+        "y": 3,
+        "parts": [
+          "frame#se",
+          "halfboard#se"
+        ]
+      }
+    ]
+  }
+]

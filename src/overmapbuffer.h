@@ -3,6 +3,7 @@
 #define CATA_SRC_OVERMAPBUFFER_H
 
 #include <array>
+#include <cstddef>
 #include <functional>
 #include <map>
 #include <memory>
@@ -15,6 +16,9 @@
 #include <utility>
 #include <vector>
 
+#include "calendar.h"
+#include "immersion_life_policy.h"
+#include "character_id.h"
 #include "cata_path.h"
 #include "coordinates.h"
 #include "enums.h"
@@ -26,6 +30,7 @@
 #include "simple_pathfinding.h"
 #include "type_id.h"
 
+class map;
 class JsonObject;
 class JsonOut;
 class JsonValue;
@@ -171,6 +176,32 @@ class overmapbuffer
          */
         void reset();
         void clear();
+
+        // Immersion: only naturally spawned, independent survivors are enrolled.
+        bool register_immersion_scavenger( npc &who );
+        bool immersion_controls_npc( const npc &who ) const;
+        // Active-home lookup never generates or loads an overmap.
+        std::optional<tripoint_abs_omt> immersion_local_home( npc &who );
+        bool immersion_local_routines_allowed( const npc &who ) const;
+        bool immersion_observer( const npc &who ) const;
+        immersion_life::need immersion_community_need( const npc &who ) const;
+        std::optional<tripoint_abs_omt> immersion_evacuation( const npc &who ) const;
+        bool immersion_safe_shelter( const tripoint_abs_omt &pos ) const;
+        bool immersion_near_siege( const tripoint_abs_omt &pos ) const;
+        // Called only by a powered, carried receiver; regular and urgent polls are bounded.
+        void receive_survivor_radio( time_point now, const tripoint_abs_omt &player );
+        std::string survivor_radio_diagnostics( time_point now, const tripoint_abs_omt &player ) const;
+        bool survivor_radio_holding( const npc &who, time_point now ) const;
+        void advance_immersion_world( time_point now, const tripoint_abs_omt &player );
+        bool immersion_siege_enabled() const;
+        static int immersion_siege_demand( int residents, int footprint, int activity );
+        // Local materialization budget is shared across all managed groups.
+        bool immersion_can_materialize( time_point now );
+        void immersion_materialized();
+        bool immersion_split_population( mongroup &group, unsigned int batch );
+        void reconcile_immersion_site( map &here, const tripoint_abs_omt &site, bool fresh );
+        void serialize_immersion_world( JsonOut &json ) const;
+        void deserialize_immersion_world( const JsonValue &value );
         void create_custom_overmap( const point_abs_om &, overmap_special_batch &specials );
 
         /**
@@ -577,6 +608,89 @@ class overmapbuffer
          * see omt_find_params for definitions of the terms
          */
         bool is_findable_location( const tripoint_abs_omt &location, const omt_find_params &params );
+
+        // World-scoped state, saved with master.gsav. NPCs themselves remain in their
+        // original overmap's NPC collection; this is not a second population.
+        struct immersion_scavenger {
+            tripoint_abs_omt position;
+            tripoint_abs_omt home;
+            std::vector<tripoint_abs_omt> route;
+            time_point due = calendar::turn_zero;
+            int phase = 0; // 0 planning, 1 outbound, 2 scavenging, 3 return
+            int trips = 0;
+            int items = 0;
+        };
+        struct immersion_site {
+            character_id actor;
+            time_point claimed = calendar::turn_zero;
+            bool closed = false;
+        };
+        struct immersion_region {
+            int trips = 0;
+            int items = 0;
+        };
+        static constexpr size_t immersion_actor_cap = 256;
+        static constexpr size_t immersion_site_cap = 2048;
+        static constexpr size_t immersion_region_cap = 512;
+        // Real NPC IDs, not synthetic contacts. Keep a bounded regional roster and
+        // one world-wide consumed broadcast instant, not a message history.
+        std::map<point_abs_om, std::vector<character_id>> survivor_radio_rosters;
+        std::vector<std::pair<std::string, int>> survivor_radio_recent;
+        time_point survivor_radio_last = calendar::before_time_starts;
+        int survivor_radio_last_slot = -1;
+        std::string survivor_radio_status; // Debug only, never serialized.
+        struct survivor_radio_meeting {
+            tripoint_abs_omt position;
+            time_point until;
+        };
+        std::map<character_id, survivor_radio_meeting> survivor_radio_meetings;
+        std::map<character_id, immersion_scavenger> immersion_actors;
+        std::set<std::pair<time_point, character_id>> immersion_due;
+        std::map<tripoint_abs_omt, immersion_site> immersion_sites;
+        std::map<point_abs_om, immersion_region> immersion_regions;
+
+        struct immersion_settlement {
+            int kind = 0; // 0: camp, 1: independent shelter, 2: refugee center
+            int residents = 0;
+            int footprint = 1;
+            int defenses = 0;
+            int activity = 0; // smoothed 0..200
+            int pressure = 0; // smoothed 0..100, not physical inventory
+            immersion_life::need communal_need = immersion_life::need::none;
+            int desired = 0;
+            int dispatched = 0; // actual members sent, not current living count
+            int sieges = 0;
+            bool warned = false;
+            time_point census = calendar::turn_zero;
+            time_point next_siege = calendar::turn_zero;
+            time_point mobilize_until = calendar::turn_zero;
+            time_point evacuate_until = calendar::turn_zero;
+            time_point siege_near_until = calendar::turn_zero;
+            tripoint_abs_omt evacuation_target;
+        };
+        static constexpr size_t immersion_settlement_cap = 512;
+        std::map<tripoint_abs_omt, immersion_settlement> immersion_settlements;
+        // Loaded-region roster is rebuilt naturally on load. No distant disk access.
+        std::set<point_abs_om> immersion_loaded_regions;
+        std::optional<point_abs_om> immersion_region_cursor;
+        std::map<point_abs_om, tripoint_om_sm> immersion_group_cursor;
+        std::map<point_abs_om, size_t> immersion_group_offset;
+        std::map<point_abs_om, time_point> immersion_census_due;
+        time_point immersion_spawn_window = calendar::before_time_starts;
+        int immersion_spawned = 0;
+        int immersion_spawn_limit = 40;
+        std::map<tripoint_abs_omt, int> immersion_noise;
+        time_point immersion_noise_since = calendar::turn_zero;
+        void advance_immersion_regions( time_point now, const tripoint_abs_omt &player );
+        void immersion_census( overmap &om, time_point now );
+        void immersion_route_horde( mongroup &group, time_point now );
+        std::optional<tripoint_abs_omt> immersion_shelter_near( character_id id,
+                const tripoint_abs_omt &from, const tripoint_abs_omt &player ) const;
+        std::vector<tripoint_abs_omt> immersion_find_route( const tripoint_abs_omt &from,
+                const tripoint_abs_omt &player, const std::optional<tripoint_abs_omt> &destination,
+                immersion_life::need wanted = immersion_life::need::none, const npc *observer = nullptr );
+        shared_ptr_fast<npc> immersion_find_actor( character_id id, const tripoint_abs_omt &pos );
+        void immersion_count( const tripoint_abs_omt &site, bool loot );
 
         std::unordered_map< point_abs_om, std::unique_ptr< overmap > > overmaps;
         /**

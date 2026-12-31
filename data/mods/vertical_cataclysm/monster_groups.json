@@ -1,0 +1,33 @@
+[
+  {
+    "type": "monstergroup",
+    "id": "GROUP_EC_VC_LOCAL",
+    "default": "mon_zombie",
+    "monsters": [
+      {
+        "monster": "mon_zombie",
+        "weight": 70
+      },
+      {
+        "monster": "mon_zombie_tough",
+        "weight": 10
+      },
+      {
+        "monster": "mon_zombie_brainless",
+        "weight": 10
+      },
+      {
+        "monster": "mon_zombie_runner",
+        "weight": 5
+      },
+      {
+        "monster": "mon_ec_vc_security",
+        "weight": 3
+      },
+      {
+        "monster": "mon_ec_vc_caretaker",
+        "weight": 2
+      }
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "type": "MOD_INFO",
+    "id": "everyday_specialist_survivors",
+    "name": "Everyday Cataclysm: Specialist Survivors",
+    "description": "Eight recruitable survivor specializations, native recruitment missions, and four sparse survivor shelter locations.",
+    "category": "content",
+    "dependencies": [
+      "dda",
+      "everyday_immersion_furniture_core"
+    ],
+    "version": "1.0.0"
+  }
+]

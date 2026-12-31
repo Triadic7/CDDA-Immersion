@@ -1,0 +1,133 @@
+{
+  "total": {
+    "furniture": 38160,
+    "chunks": 2484,
+    "vehicles": 109,
+    "clutter": 7225,
+    "floor_options": 699,
+    "original_walkable": 1723672,
+    "final_walkable": 1717644
+  },
+  "mods": {
+    "aquatic_expansion": {
+      "furniture": 4262,
+      "chunks": 590,
+      "vehicles": 56,
+      "clutter": 1340,
+      "floor_options": 76,
+      "original_walkable": 429426,
+      "final_walkable": 429396
+    },
+    "better_interiors": {
+      "furniture": 24,
+      "chunks": 3,
+      "clutter": 8,
+      "floor_options": 4,
+      "original_walkable": 1712,
+      "final_walkable": 1710
+    },
+    "forgotten_places": {
+      "furniture": 178,
+      "chunks": 21,
+      "clutter": 62,
+      "vehicles": 3,
+      "floor_options": 26,
+      "original_walkable": 12931,
+      "final_walkable": 12908
+    },
+    "last_evacuation": {
+      "furniture": 2203,
+      "chunks": 200,
+      "clutter": 490,
+      "vehicles": 3,
+      "floor_options": 57,
+      "original_walkable": 178771,
+      "final_walkable": 178270
+    },
+    "lost_prototypes": {
+      "furniture": 4374,
+      "chunks": 330,
+      "vehicles": 16,
+      "clutter": 1337,
+      "floor_options": 80,
+      "original_walkable": 146254,
+      "final_walkable": 145921
+    },
+    "megastructures": {
+      "furniture": 11828,
+      "chunks": 538,
+      "clutter": 768,
+      "vehicles": 30,
+      "floor_options": 48,
+      "original_walkable": 623163,
+      "final_walkable": 621241
+    },
+    "modern_homes": {
+      "furniture": 177,
+      "chunks": 18,
+      "clutter": 57,
+      "floor_options": 26,
+      "original_walkable": 8625,
+      "final_walkable": 8586
+    },
+    "renewable_industry": {
+      "furniture": 21,
+      "chunks": 3,
+      "clutter": 6,
+      "floor_options": 4,
+      "original_walkable": 1710,
+      "final_walkable": 1710
+    },
+    "specialist_survivors": {
+      "furniture": 63,
+      "chunks": 12,
+      "clutter": 29,
+      "floor_options": 16,
+      "original_walkable": 6784,
+      "final_walkable": 6784
+    },
+    "survivor_camp_plus": {
+      "furniture": 12,
+      "chunks": 3,
+      "clutter": 6,
+      "floor_options": 4,
+      "original_walkable": 1681,
+      "final_walkable": 1679
+    },
+    "underground_expansion": {
+      "furniture": 613,
+      "chunks": 69,
+      "clutter": 182,
+      "floor_options": 96,
+      "original_walkable": 26874,
+      "final_walkable": 26821
+    },
+    "urban_diversity": {
+      "furniture": 902,
+      "chunks": 48,
+      "clutter": 158,
+      "floor_options": 65,
+      "original_walkable": 27378,
+      "final_walkable": 27214
+    },
+    "vehicle_engineering_expanded": {
+      "furniture": 35,
+      "chunks": 9,
+      "clutter": 18,
+      "floor_options": 9,
+      "original_walkable": 5175,
+      "final_walkable": 5175
+    },
+    "vertical_cataclysm": {
+      "furniture": 13468,
+      "chunks": 640,
+      "clutter": 2764,
+      "vehicles": 1,
+      "floor_options": 188,
+      "original_walkable": 253188,
+      "final_walkable": 250229
+    }
+  },
+  "added_furniture_sprite_ids": 67,
+  "missing_added_furniture_sprites": []
+}

@@ -24,6 +24,7 @@
 #include "math_parser_diag_value.h"
 #include "mod_tracker.h"
 #include "npc.h"
+#include "overmapbuffer.h"
 #include "output.h"
 #include "profession.h"
 #include "scenario.h"
@@ -327,6 +328,11 @@ void effect_on_conditions::process_reactivate()
 
 bool effect_on_condition::activate( dialogue &d, bool require_callstack_check ) const
 {
+    // The optional JSON mod remains vanilla-compatible. Do not run both siege owners.
+    if( ( id.str() == "EOC_EC_LS_CAMP_CHECK" || id.str() == "EOC_EC_LS_REFUGE_CHECK" ) &&
+        overmap_buffer.immersion_siege_enabled() ) {
+        return false;
+    }
     bool retval = false;
     if( require_callstack_check ) {
         d.amend_callstack( "EOC: " + id.str() );

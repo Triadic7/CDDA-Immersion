@@ -1581,6 +1581,7 @@ void sfx::do_danger_music()
     } else if( ( player_character.in_sleep_state() && audio_muted ) ||
                is_channel_playing( channel::chainsaw_theme ) ) {
         fade_audio_group( group::context_themes, 1000 );
+        prev_hostiles = -1;
         return;
     }
     audio_muted = false;
@@ -1589,6 +1590,12 @@ void sfx::do_danger_music()
         if( player_character.attitude_to( *critter ) == Creature::Attitude::HOSTILE ) {
             hostiles++;
         }
+    }
+    // A real visible threat and a recorded nearby siege may use the existing
+    // low danger ambience. No new sound implies unseen creatures are present.
+    if( hostiles > 0 && hostiles < 5 &&
+        overmap_buffer.immersion_near_siege( player_character.pos_abs_omt() ) ) {
+        hostiles = 5;
     }
     if( hostiles == prev_hostiles ) {
         return;

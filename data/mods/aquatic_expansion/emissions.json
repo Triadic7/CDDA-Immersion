@@ -1,0 +1,10 @@
+[
+  {
+    "type": "emit",
+    "id": "ec_aq_mist",
+    "field": "fd_toxic_gas",
+    "qty": 1,
+    "intensity": 1,
+    "chance": 40
+  }
+]

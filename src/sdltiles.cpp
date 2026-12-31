@@ -3257,6 +3257,9 @@ static void CheckMessages()
                     case SDL_BUTTON_RIGHT:
                         last_input = input_event( MouseInput::RightButtonPressed, input_event_t::mouse );
                         break;
+                    case SDL_BUTTON_MIDDLE:
+                        last_input = input_event( MouseInput::MiddleButtonPressed, input_event_t::mouse );
+                        break;
                     case SDL_BUTTON_X1:
                         last_input = input_event( MouseInput::X1ButtonPressed, input_event_t::mouse );
                         break;
@@ -3276,6 +3279,9 @@ static void CheckMessages()
                         break;
                     case SDL_BUTTON_RIGHT:
                         last_input = input_event( MouseInput::RightButtonReleased, input_event_t::mouse );
+                        break;
+                    case SDL_BUTTON_MIDDLE:
+                        last_input = input_event( MouseInput::MiddleButtonReleased, input_event_t::mouse );
                         break;
                     case SDL_BUTTON_X1:
                         last_input = input_event( MouseInput::X1ButtonReleased, input_event_t::mouse );

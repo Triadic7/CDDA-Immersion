@@ -1,0 +1,23 @@
+[
+  {
+    "type": "mod_tileset",
+    "compatibility": [
+      "UltiCa",
+      "UltimateCataclysm"
+    ],
+    "tiles-new": [
+      {
+        "file": "mod_tileset/visual_polish.png",
+        "sprite_width": 32,
+        "sprite_height": 32,
+        "tiles": [
+          {
+            "id": "vp_ec_vee_cabin_light",
+            "fg": 0,
+            "rotates": true
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,10766 @@
+[
+  {
+    "type": "vehicle",
+    "id": "ec_aq_trawler",
+    "name": "Commercial Fishing Trawler",
+    "parts": [
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "ec_aq_bunk",
+          "roof"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "ec_aq_fridge",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "ec_aq_locker",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "ec_aq_rod_rack",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "seat",
+          "seatbelt",
+          "controls",
+          "dashboard",
+          "roof"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "ec_aq_diesel",
+          "alternator_truck"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#horizontal_front"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof",
+          "ec_aq_battery"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#horizontal_front"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          {
+            "part": "tank",
+            "fuel": "diesel"
+          }
+        ]
+      },
+      {
+        "x": -3,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          {
+            "part": "tank",
+            "fuel": "diesel"
+          }
+        ]
+      },
+      {
+        "x": -2,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "x": -1,
+        "y": -1,
+        "chance": 16,
+        "item_groups": [
+          "boat_equipment"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "chance": 16,
+        "item_groups": [
+          "boat_equipment"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "vehicle",
+    "id": "ec_aq_tug",
+    "name": "Harbor Tugboat",
+    "parts": [
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "ec_aq_locker",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "ec_aq_bench",
+          "roof"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "seat",
+          "seatbelt",
+          "controls",
+          "dashboard",
+          "roof"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "ec_aq_bunk",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof",
+          "ec_aq_diesel",
+          "alternator_truck"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#horizontal_front"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof",
+          "ec_aq_battery"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#horizontal_front"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof",
+          {
+            "part": "tank",
+            "fuel": "diesel"
+          }
+        ]
+      },
+      {
+        "x": -2,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof",
+          {
+            "part": "tank",
+            "fuel": "diesel"
+          }
+        ]
+      },
+      {
+        "x": -1,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "x": 0,
+        "y": 1,
+        "chance": 16,
+        "item_groups": [
+          "boat_equipment"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "vehicle",
+    "id": "ec_aq_yacht",
+    "name": "Expedition Yacht",
+    "parts": [
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 5,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 5,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "ec_aq_locker",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "ec_aq_fridge",
+          "roof"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "seat",
+          "seatbelt",
+          "controls",
+          "dashboard",
+          "roof"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "ec_aq_filter",
+          "roof"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "ec_aq_bench",
+          "roof"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "ec_aq_diesel",
+          "alternator_truck"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "ec_aq_bunk",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "ec_aq_bunk",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#horizontal_front"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof",
+          "ec_aq_battery"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#horizontal_front"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          {
+            "part": "tank",
+            "fuel": "diesel"
+          }
+        ]
+      },
+      {
+        "x": -4,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          {
+            "part": "tank",
+            "fuel": "diesel"
+          }
+        ]
+      },
+      {
+        "x": -3,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 5,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 5,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "x": 0,
+        "y": 2,
+        "chance": 16,
+        "item_groups": [
+          "boat_equipment"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "vehicle",
+    "id": "ec_aq_patrol",
+    "name": "Coastal Patrol Boat",
+    "parts": [
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "ec_aq_locker"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "ec_aq_locker"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "seat",
+          "seatbelt",
+          "controls",
+          "dashboard"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "ec_aq_bench"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "ec_aq_diesel",
+          "alternator_truck"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#horizontal_front"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "ec_aq_battery"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#horizontal_front"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          {
+            "part": "tank",
+            "fuel": "diesel"
+          }
+        ]
+      },
+      {
+        "x": -3,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          {
+            "part": "tank",
+            "fuel": "diesel"
+          }
+        ]
+      },
+      {
+        "x": -2,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "x": 0,
+        "y": -1,
+        "chance": 16,
+        "item_groups": [
+          "boat_equipment"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "chance": 16,
+        "item_groups": [
+          "boat_equipment"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "vehicle",
+    "id": "ec_aq_barge",
+    "name": "Cargo Barge",
+    "parts": [
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 6,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 5,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 7,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 6,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 6,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 5,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -7,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -6,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 7,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 7,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 6,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 6,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 5,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -7,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -7,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -6,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 7,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 7,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 6,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 6,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 5,
+        "y": -4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -7,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -7,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -6,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 7,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 7,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 6,
+        "y": 4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 6,
+        "y": -4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -7,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -7,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -6,
+        "y": -4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "ec_aq_locker"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "ec_aq_locker"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "ec_aq_locker"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "ec_aq_locker"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "ec_aq_locker"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "ec_aq_locker"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": 6,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "seat",
+          "seatbelt",
+          "controls",
+          "dashboard"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 5,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "ec_aq_locker"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "ec_aq_locker"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "ec_aq_diesel",
+          "alternator_truck"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "ec_aq_locker"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "ec_aq_locker"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": 7,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#horizontal_front"
+        ]
+      },
+      {
+        "x": 6,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 6,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "ec_aq_battery"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 5,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -7,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#horizontal_front"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          {
+            "part": "tank",
+            "fuel": "diesel"
+          }
+        ]
+      },
+      {
+        "x": -6,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          {
+            "part": "tank",
+            "fuel": "diesel"
+          }
+        ]
+      },
+      {
+        "x": -5,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": 7,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 7,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": 6,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 6,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 5,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -7,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -7,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -6,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": 7,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 7,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": 6,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 6,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 5,
+        "y": -4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -7,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -7,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -6,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": 7,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 7,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": 6,
+        "y": 4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 6,
+        "y": -4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -7,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -7,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -6,
+        "y": -4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "x": -4,
+        "y": -2,
+        "chance": 16,
+        "item_groups": [
+          "boat_equipment"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 2,
+        "chance": 16,
+        "item_groups": [
+          "boat_equipment"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -2,
+        "chance": 16,
+        "item_groups": [
+          "boat_equipment"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 2,
+        "chance": 16,
+        "item_groups": [
+          "boat_equipment"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -2,
+        "chance": 16,
+        "item_groups": [
+          "boat_equipment"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "chance": 16,
+        "item_groups": [
+          "boat_equipment"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -2,
+        "chance": 16,
+        "item_groups": [
+          "boat_equipment"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "chance": 16,
+        "item_groups": [
+          "boat_equipment"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -2,
+        "chance": 16,
+        "item_groups": [
+          "boat_equipment"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 2,
+        "chance": 16,
+        "item_groups": [
+          "boat_equipment"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "vehicle",
+    "id": "ec_aq_catamaran",
+    "name": "Survival Catamaran",
+    "parts": [
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 5,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 5,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof",
+          "ec_aq_solar"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -1,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 0,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -1,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "ec_aq_filter",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -2,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "ec_aq_fridge",
+          "roof"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 0,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -1,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -2,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 0,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 1,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -1,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 2,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -2,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 3,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -3,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 0,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "seat",
+          "seatbelt",
+          "controls",
+          "dashboard",
+          "roof"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -1,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "ec_aq_locker",
+          "roof"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -2,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "ec_aq_bench",
+          "roof"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -3,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 0,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "ec_aq_motor"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 1,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -1,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 2,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "ec_aq_bunk",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -2,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "ec_aq_bunk",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 3,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -3,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 0,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#horizontal_front"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 1,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -1,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof",
+          "ec_aq_battery"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -2,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -3,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 0,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#horizontal_front"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 1,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "ec_aq_battery"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -1,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "ec_aq_battery"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 2,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -2,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 3,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -3,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 1,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 5,
+        "y": -1,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 2,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -2,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 3,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -3,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 1,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -1,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 2,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -2,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 3,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -3,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 2,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 5,
+        "y": -2,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 3,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -3,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 2,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -2,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 3,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -3,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_left"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "x": 2,
+        "y": 2,
+        "chance": 16,
+        "item_groups": [
+          "boat_equipment"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "vehicle",
+    "id": "ec_aq_research",
+    "name": "Marine Research Vessel",
+    "parts": [
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 6,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 5,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 6,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 6,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 5,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -6,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 6,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 6,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 5,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -6,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "ec_aq_fridge",
+          "roof"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "ec_aq_filter",
+          "roof"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "ec_aq_bunk",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "ec_aq_bunk",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "seat",
+          "seatbelt",
+          "controls",
+          "dashboard",
+          "roof"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "ec_aq_locker",
+          "roof"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "ec_aq_diesel",
+          "alternator_truck"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "ec_aq_locker"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "ec_aq_bench"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": 6,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#horizontal_front"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 5,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof",
+          "ec_aq_battery"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#horizontal_front"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          {
+            "part": "tank",
+            "fuel": "diesel"
+          }
+        ]
+      },
+      {
+        "x": -5,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          {
+            "part": "tank",
+            "fuel": "diesel"
+          }
+        ]
+      },
+      {
+        "x": -4,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": 6,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 6,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 5,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -6,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": 6,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 6,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 5,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -6,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "x": -3,
+        "y": 2,
+        "chance": 16,
+        "item_groups": [
+          "boat_equipment"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -2,
+        "chance": 16,
+        "item_groups": [
+          "boat_equipment"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "vehicle",
+    "id": "ec_aq_ferry",
+    "name": "Vehicle Ferry",
+    "parts": [
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 6,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 5,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 7,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 6,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 6,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 5,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -7,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -6,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 7,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 7,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 6,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 6,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 5,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -7,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -7,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -6,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 7,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 7,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 6,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 6,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 5,
+        "y": -4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -7,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -7,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -6,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 7,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 7,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 6,
+        "y": 4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 6,
+        "y": -4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -7,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -7,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -6,
+        "y": -4,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": 6,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "seat",
+          "seatbelt",
+          "controls",
+          "dashboard"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 5,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "ec_aq_bunk"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "ec_aq_bench"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "ec_aq_diesel",
+          "alternator_truck"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": 7,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#horizontal_front"
+        ]
+      },
+      {
+        "x": 6,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 6,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          "ec_aq_battery"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 5,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -7,
+        "y": 0,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#horizontal_front"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          {
+            "part": "tank",
+            "fuel": "diesel"
+          }
+        ]
+      },
+      {
+        "x": -6,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle",
+          {
+            "part": "tank",
+            "fuel": "diesel"
+          }
+        ]
+      },
+      {
+        "x": -5,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "ec_aq_locker"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "ec_aq_locker"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": 7,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 7,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": 6,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 6,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 5,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -7,
+        "y": 1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -7,
+        "y": -1,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -6,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": 7,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 7,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": 6,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 6,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 5,
+        "y": -4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -7,
+        "y": 2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -7,
+        "y": -2,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -6,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": 7,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 7,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": 6,
+        "y": 4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 6,
+        "y": -4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -7,
+        "y": 3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -7,
+        "y": -3,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -6,
+        "y": 4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -6,
+        "y": -4,
+        "parts": [
+          "ec_aq_steel_hull",
+          "halfboard#vertical_left"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "x": -4,
+        "y": -3,
+        "chance": 16,
+        "item_groups": [
+          "boat_equipment"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 3,
+        "chance": 16,
+        "item_groups": [
+          "boat_equipment"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "vehicle",
+    "id": "ec_aq_houseboat",
+    "name": "Luxury Houseboat",
+    "parts": [
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 0,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 5,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -1,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 5,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -2,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -3,
+        "parts": [
+          "frame#cross"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof",
+          "ec_aq_solar"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 0,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 1,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -1,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 0,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -1,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 2,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "ec_aq_filter",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -2,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "ec_aq_fridge",
+          "roof"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 0,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 1,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -1,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 2,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -2,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 0,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 1,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -1,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 2,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -2,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 0,
+        "y": 3,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 0,
+        "y": -3,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 0,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "seat",
+          "seatbelt",
+          "controls",
+          "dashboard",
+          "roof"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -1,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 2,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "ec_aq_locker",
+          "roof"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -2,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "ec_aq_bench",
+          "roof"
+        ]
+      },
+      {
+        "x": 1,
+        "y": 3,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 1,
+        "y": -3,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 0,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "ec_aq_motor"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 1,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -1,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 2,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "ec_aq_bunk",
+          "roof"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -2,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "ec_aq_bunk",
+          "roof"
+        ]
+      },
+      {
+        "x": -1,
+        "y": 3,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -1,
+        "y": -3,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 0,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#horizontal_front"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 1,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -1,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof",
+          "ec_aq_battery"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 2,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -2,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 2,
+        "y": 3,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 2,
+        "y": -3,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 0,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#horizontal_front"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 1,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "ec_aq_battery"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -1,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "ec_aq_battery"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 2,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -2,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -2,
+        "y": 3,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -2,
+        "y": -3,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 1,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 5,
+        "y": -1,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 2,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -2,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle",
+          "roof"
+        ]
+      },
+      {
+        "x": 3,
+        "y": 3,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 3,
+        "y": -3,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 1,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -1,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 2,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -2,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "aisle"
+        ]
+      },
+      {
+        "x": -3,
+        "y": 3,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -3,
+        "y": -3,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": 5,
+        "y": 2,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 5,
+        "y": -2,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": 4,
+        "y": 3,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": 4,
+        "y": -3,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -5,
+        "y": 2,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -5,
+        "y": -2,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_left"
+        ]
+      },
+      {
+        "x": -4,
+        "y": 3,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_right"
+        ]
+      },
+      {
+        "x": -4,
+        "y": -3,
+        "parts": [
+          "ec_aq_aluminum_hull",
+          "halfboard#vertical_left"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "x": 2,
+        "y": 2,
+        "chance": 16,
+        "item_groups": [
+          "boat_equipment"
+        ]
+      }
+    ]
+  }
+]

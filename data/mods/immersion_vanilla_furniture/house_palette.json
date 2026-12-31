@@ -1,0 +1,657 @@
+[
+  {
+    "type": "palette",
+    "id": "standard_domestic_palette_no_items",
+    "//": "Intended as a palette for non-nested houses.  The default option for domestic buildings.  This one has no items and is used in standard_domestic_palette, these are split up as a (temporary) solution until #80078 has an implementation",
+    "//2": "Symbols still open for use: 0 ! $ % & _ = ~ ? / , ` and some symbols that conflict with json (like brackets).",
+    "parameters": {
+      "house_fence_type": {
+        "type": "ter_str_id",
+        "default": {
+          "distribution": [
+            [
+              "t_splitrail_fence",
+              3
+            ],
+            [
+              "t_chainfence",
+              2
+            ],
+            [
+              "t_fence",
+              2
+            ],
+            [
+              "t_privacy_fence",
+              1
+            ],
+            [
+              "t_drystone_wall_half",
+              1
+            ]
+          ]
+        }
+      }
+    },
+    "palettes": [
+      "parametrized_walls_palette"
+    ],
+    "toilets": {
+      "t": {}
+    },
+    "furniture": {
+      "a": "f_fireplace",
+      "b": [
+        [
+          "f_bigmirror",
+          6
+        ],
+        [
+          "f_imm_vanity_mirror",
+          2
+        ],
+        [
+          "f_imm_large_framed_mirror",
+          2
+        ],
+        [
+          "f_imm_oval_framed_mirror",
+          2
+        ]
+      ],
+      "c": [
+        [
+          "f_statue",
+          6
+        ],
+        [
+          "f_imm_marble_bust",
+          2
+        ],
+        [
+          "f_imm_bronze_sculpture",
+          2
+        ],
+        [
+          "f_imm_stone_sculpture",
+          2
+        ],
+        [
+          "f_imm_decorative_column_sculpture",
+          2
+        ]
+      ],
+      "d": [
+        [
+          "f_dresser",
+          6
+        ],
+        [
+          "f_imm_compact_nightstand",
+          2
+        ],
+        [
+          "f_imm_wooden_dresser",
+          2
+        ]
+      ],
+      "e": "f_pool_table",
+      "f": [
+        [
+          "f_table",
+          6
+        ],
+        [
+          "f_imm_console_table",
+          2
+        ],
+        [
+          "f_imm_kitchen_island",
+          2
+        ],
+        [
+          "f_imm_picnic_table",
+          2
+        ]
+      ],
+      "g": [
+        "f_water_heater",
+        "f_water_heater_family"
+      ],
+      "h": "f_chair",
+      "i": [
+        [
+          "f_bench",
+          6
+        ],
+        [
+          "f_imm_decorative_folding_screen",
+          2
+        ]
+      ],
+      "j": [
+        [
+          "f_bench",
+          6
+        ],
+        [
+          "f_imm_decorative_folding_screen",
+          2
+        ]
+      ],
+      "k": "f_woodstove",
+      "l": [
+        [
+          "f_coffee_table",
+          6
+        ],
+        [
+          "f_imm_oak_coffee_table",
+          2
+        ],
+        [
+          "f_imm_glass_coffee_table",
+          2
+        ],
+        [
+          "f_imm_round_coffee_table",
+          2
+        ],
+        [
+          "f_imm_side_table",
+          2
+        ]
+      ],
+      "m": "f_glass_fridge",
+      "n": [
+        [
+          "f_dishwasher",
+          6
+        ],
+        [
+          "f_imm_built_in_dishwasher",
+          2
+        ]
+      ],
+      "p": "f_mailbox",
+      "q": "f_rack",
+      "r": "f_desk",
+      "s": [
+        [
+          "f_table",
+          6
+        ],
+        [
+          "f_imm_console_table",
+          2
+        ],
+        [
+          "f_imm_kitchen_island",
+          2
+        ],
+        [
+          "f_imm_picnic_table",
+          2
+        ]
+      ],
+      "u": "f_rotary_clothesline",
+      "v": [
+        "f_gun_safe_el",
+        "f_safe_l"
+      ],
+      "w": "f_rack_wood",
+      "x": [
+        [
+          "f_entertainment_center",
+          6
+        ],
+        [
+          "f_imm_media_console",
+          2
+        ],
+        [
+          "f_imm_television_cabinet",
+          2
+        ]
+      ],
+      "y": [
+        "f_indoor_plant",
+        "f_indoor_plant_y"
+      ],
+      "z": "f_cardboard_box",
+      "A": [
+        [
+          "f_stool",
+          6
+        ],
+        [
+          "f_imm_linen_ottoman",
+          2
+        ]
+      ],
+      "B": [
+        [
+          "f_bathtub",
+          6
+        ],
+        [
+          "f_imm_freestanding_bathtub",
+          2
+        ],
+        [
+          "f_imm_recessed_bathtub",
+          2
+        ]
+      ],
+      "C": "f_cupboard",
+      "D": [
+        [
+          "f_wardrobe",
+          6
+        ],
+        [
+          "f_imm_bedroom_wardrobe",
+          2
+        ]
+      ],
+      "E": [
+        [
+          "f_armchair",
+          6
+        ],
+        [
+          "f_imm_linen_armchair",
+          2
+        ],
+        [
+          "f_imm_leather_club_chair",
+          2
+        ],
+        [
+          "f_imm_wingback_armchair",
+          2
+        ],
+        [
+          "f_imm_modern_lounge_chair",
+          2
+        ],
+        [
+          "f_imm_recliner",
+          2
+        ],
+        [
+          "f_imm_woven_accent_chair",
+          2
+        ]
+      ],
+      "F": [
+        [
+          "f_fridge",
+          6
+        ],
+        [
+          "f_imm_brushed_steel_refrigerator",
+          2
+        ],
+        [
+          "f_imm_cream_refrigerator",
+          2
+        ],
+        [
+          "f_imm_double_door_refrigerator",
+          2
+        ]
+      ],
+      "G": "f_camp_chair",
+      "H": [
+        [
+          "f_sofa",
+          6
+        ],
+        [
+          "f_imm_fabric_sofa",
+          2
+        ],
+        [
+          "f_imm_leather_sofa",
+          2
+        ],
+        [
+          "f_imm_modern_sectional",
+          2
+        ],
+        [
+          "f_imm_velvet_sectional",
+          2
+        ],
+        [
+          "f_imm_compact_loveseat",
+          2
+        ],
+        [
+          "f_imm_tufted_settee",
+          2
+        ]
+      ],
+      "I": "f_desk",
+      "J": [
+        [
+          "f_counter",
+          6
+        ],
+        [
+          "f_imm_oak_kitchen_counter",
+          2
+        ],
+        [
+          "f_imm_stone_kitchen_counter",
+          2
+        ],
+        [
+          "f_imm_steel_kitchen_counter",
+          2
+        ]
+      ],
+      "K": "f_tourist_table",
+      "L": "f_rack_coat",
+      "M": "f_displaycase",
+      "N": "f_workbench",
+      "O": [
+        "f_oven",
+        "f_gas_oven_microwave_combo"
+      ],
+      "P": "f_filing_cabinet",
+      "Q": "f_rack_wood",
+      "R": [
+        [
+          "f_bookcase",
+          6
+        ],
+        [
+          "f_imm_low_bookcase",
+          2
+        ],
+        [
+          "f_imm_display_bookcase",
+          2
+        ]
+      ],
+      "S": [
+        [
+          "f_sink",
+          6
+        ],
+        [
+          "f_imm_porcelain_kitchen_sink",
+          2
+        ],
+        [
+          "f_imm_double_basin_kitchen_sink",
+          2
+        ],
+        [
+          "f_imm_industrial_wash_sink",
+          2
+        ],
+        [
+          "f_imm_pedestal_washbasin",
+          2
+        ],
+        [
+          "f_imm_wall_mounted_basin",
+          2
+        ],
+        [
+          "f_imm_vanity_basin",
+          2
+        ],
+        [
+          "f_imm_double_vanity_basin",
+          2
+        ]
+      ],
+      "T": [
+        [
+          "f_floor_lamp",
+          6
+        ],
+        [
+          "f_imm_brass_standing_lamp",
+          2
+        ],
+        [
+          "f_imm_modern_standing_lamp",
+          2
+        ]
+      ],
+      "U": "f_utility_shelf",
+      "V": "f_glass_cabinet",
+      "W": "f_washer",
+      "X": [
+        [
+          "f_birdbath",
+          6
+        ],
+        [
+          "f_imm_ornamental_water_basin",
+          2
+        ]
+      ],
+      "Y": "f_trashcan",
+      "Z": "f_dryer",
+      "1": "f_cupboard",
+      "2": "f_cupboard",
+      "3": "f_cupboard",
+      "4": "f_cupboard",
+      "5": [
+        [
+          "f_sink",
+          6
+        ],
+        [
+          "f_imm_porcelain_kitchen_sink",
+          2
+        ],
+        [
+          "f_imm_double_basin_kitchen_sink",
+          2
+        ],
+        [
+          "f_imm_industrial_wash_sink",
+          2
+        ],
+        [
+          "f_imm_pedestal_washbasin",
+          2
+        ],
+        [
+          "f_imm_wall_mounted_basin",
+          2
+        ],
+        [
+          "f_imm_vanity_basin",
+          2
+        ],
+        [
+          "f_imm_double_vanity_basin",
+          2
+        ]
+      ],
+      "6": "f_rack_wood",
+      "7": "f_cupboard",
+      "8": [
+        [
+          "f_counter",
+          6
+        ],
+        [
+          "f_imm_oak_kitchen_counter",
+          2
+        ],
+        [
+          "f_imm_stone_kitchen_counter",
+          2
+        ],
+        [
+          "f_imm_steel_kitchen_counter",
+          2
+        ]
+      ],
+      "9": [
+        [
+          "f_shower",
+          6
+        ],
+        [
+          "f_imm_corner_shower",
+          2
+        ],
+        [
+          "f_imm_glass_shower_cubicle",
+          2
+        ]
+      ],
+      "@": [
+        [
+          "f_bed",
+          6
+        ],
+        [
+          "f_imm_oak_framed_bed",
+          2
+        ],
+        [
+          "f_imm_upholstered_bed",
+          2
+        ],
+        [
+          "f_imm_low_platform_bed",
+          2
+        ],
+        [
+          "f_imm_luxury_panel_bed",
+          2
+        ]
+      ],
+      "¤": [
+        [
+          "f_table",
+          6
+        ],
+        [
+          "f_imm_console_table",
+          2
+        ],
+        [
+          "f_imm_kitchen_island",
+          2
+        ],
+        [
+          "f_imm_picnic_table",
+          2
+        ]
+      ],
+      "₸": [
+        [
+          "f_deckchair",
+          6
+        ],
+        [
+          "f_imm_poolside_deckchair",
+          2
+        ]
+      ],
+      "∞": [
+        "f_foot_locker",
+        "f_foot_locker_aluminum"
+      ],
+      "≠": "f_chest",
+      "Ø": "f_pinball_machine",
+      "Æ": "f_arcade_machine",
+      "ʭ": "f_ladder"
+    },
+    "terrain": {
+      "Ŧ": {
+        "param": "house_fence_type",
+        "fallback": "t_fence"
+      },
+      "ɤ": {
+        "switch": {
+          "param": "house_fence_type",
+          "fallback": "t_fence"
+        },
+        "cases": {
+          "t_splitrail_fence": "t_splitrail_fencegate_c",
+          "t_chainfence": "t_chaingate_c",
+          "t_fence": "t_fencegate_c",
+          "t_privacy_fence": "t_privacy_fencegate_c",
+          "t_drystone_wall_half": "t_chaingate_l"
+        }
+      },
+      "a": "t_thconc_floor",
+      "j": "t_region_groundcover_urban",
+      "p": "t_region_groundcover_urban",
+      "u": "t_region_groundcover_urban",
+      "X": "t_region_groundcover_urban",
+      ".": "t_region_groundcover_urban",
+      "+": [
+        [
+          "t_door_c",
+          5
+        ],
+        [
+          "t_door_o",
+          5
+        ],
+        [
+          "t_door_locked_interior",
+          1
+        ]
+      ],
+      "*": [
+        [
+          "t_door_locked_peep",
+          2
+        ],
+        "t_door_locked_alarm",
+        [
+          "t_door_locked",
+          10
+        ],
+        [
+          "t_door_elocked_peep",
+          4
+        ],
+        "t_door_elocked_alarm",
+        [
+          "t_door_elocked",
+          15
+        ],
+        "t_door_c",
+        [
+          "t_door_o",
+          2
+        ]
+      ],
+      "^": "t_gutter_downspout",
+      "¶": "t_door_glass_c",
+      ":": "t_wall_glass",
+      "-": "t_sidewalk",
+      "o": [
+        [
+          "t_window_domestic",
+          10
+        ],
+        "t_window_no_curtains",
+        "t_window_open",
+        "t_window_no_curtains_open",
+        [
+          "t_curtains",
+          5
+        ]
+      ],
+      "<": "t_wood_stairs_up",
+      ">": "t_wood_stairs_down"
+    }
+  }
+]

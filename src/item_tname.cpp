@@ -119,6 +119,9 @@ std::string pre_asterisk( item const &it, unsigned int /* quantity */,
 std::string durability( item const &it, unsigned int /* quantity */,
                         segment_bitset const &/* segments */ )
 {
+    if( !it.is_null() && it.type->melee_attachment ) {
+        return {};
+    }
     const std::string item_health_option = get_option<std::string>( "ITEM_HEALTH" );
     const bool show_bars = item_health_option == "both" || item_health_option == "bars";
     if( !it.is_null() &&
@@ -185,7 +188,7 @@ std::string label( item const &it, unsigned int quantity, segment_bitset const &
 std::string mods( item const &it, unsigned int /* quantity */,
                   segment_bitset const &/* segments */ )
 {
-    int amt = 0;
+    int amt = static_cast<int>( it.melee_attachments().size() );
     if( it.is_armor() && it.has_clothing_mod() ) {
         amt++;
     }

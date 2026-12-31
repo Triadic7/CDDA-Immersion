@@ -1,0 +1,13 @@
+[
+  {
+    "type": "MOD_INFO",
+    "id": "everyday_survivors_workshop",
+    "name": "Everyday Cataclysm: Survivor's Workshop",
+    "description": "Build dedicated crafting benches, mount manual tools, organize workshop materials, and craft portable tool storage.",
+    "category": "content",
+    "dependencies": [
+      "dda"
+    ],
+    "version": "1.0.0"
+  }
+]

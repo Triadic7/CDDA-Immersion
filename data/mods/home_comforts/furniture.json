@@ -1,0 +1,282 @@
+[
+  {
+    "type": "furniture",
+    "id": "f_ec_hc_stool",
+    "name": "padded stool",
+    "symbol": "#",
+    "color": "light_gray",
+    "description": "A wooden stool with a removable patchwork cushion.",
+    "looks_like": "f_stool",
+    "move_cost_mod": 1,
+    "coverage": 30,
+    "comfort": 2,
+    "floor_bedding_warmth": 0,
+    "required_str": 3,
+    "flags": [
+      "TRANSPARENT",
+      "FLAMMABLE_ASH",
+      "ORGANIC",
+      "EASY_DECONSTRUCT",
+      "MOUNTABLE",
+      "CAN_SIT",
+      "ALIGN_WORKBENCH"
+    ],
+    "deconstruct": {
+      "items": [
+        {
+          "item": "stool_wood",
+          "count": 1
+        },
+        {
+          "item": "ec_hc_cushion",
+          "count": 1
+        }
+      ]
+    },
+    "bash": {
+      "str_min": 6,
+      "str_max": 25,
+      "sound": "crack!",
+      "sound_fail": "whump.",
+      "items": [
+        {
+          "item": "ec_hc_cushion",
+          "count": 1
+        }
+      ]
+    }
+  },
+  {
+    "type": "furniture",
+    "id": "f_ec_hc_reading_chair",
+    "name": "reading chair",
+    "symbol": "#",
+    "color": "light_gray",
+    "description": "A wooden chair with a padded seat, suitable for taking a break with a good book.",
+    "looks_like": "f_chair",
+    "move_cost_mod": 1,
+    "coverage": 40,
+    "comfort": 2,
+    "floor_bedding_warmth": 0,
+    "required_str": 4,
+    "flags": [
+      "TRANSPARENT",
+      "FLAMMABLE_ASH",
+      "ORGANIC",
+      "EASY_DECONSTRUCT",
+      "MOUNTABLE",
+      "CAN_SIT",
+      "ALIGN_WORKBENCH"
+    ],
+    "deconstruct": {
+      "items": [
+        {
+          "item": "chair_wood",
+          "count": 1
+        },
+        {
+          "item": "ec_hc_cushion",
+          "count": 1
+        }
+      ]
+    },
+    "bash": {
+      "str_min": 6,
+      "str_max": 25,
+      "sound": "crack!",
+      "sound_fail": "whump.",
+      "items": [
+        {
+          "item": "ec_hc_cushion",
+          "count": 1
+        }
+      ]
+    }
+  },
+  {
+    "type": "furniture",
+    "id": "f_ec_hc_bench",
+    "name": "cushioned bench",
+    "symbol": "#",
+    "color": "light_gray",
+    "description": "A sturdy bench with two padded seats.",
+    "looks_like": "f_bench",
+    "move_cost_mod": 1,
+    "coverage": 35,
+    "comfort": 2,
+    "floor_bedding_warmth": 300,
+    "required_str": 8,
+    "flags": [
+      "TRANSPARENT",
+      "FLAMMABLE_ASH",
+      "ORGANIC",
+      "EASY_DECONSTRUCT",
+      "MOUNTABLE",
+      "CAN_SIT",
+      "ALIGN_WORKBENCH"
+    ],
+    "deconstruct": {
+      "items": [
+        {
+          "item": "2x4",
+          "count": 3
+        },
+        {
+          "item": "ec_hc_cushion",
+          "count": 2
+        }
+      ]
+    },
+    "bash": {
+      "str_min": 6,
+      "str_max": 25,
+      "sound": "crack!",
+      "sound_fail": "whump.",
+      "items": [
+        {
+          "item": "2x4",
+          "count": 1
+        },
+        {
+          "item": "ec_hc_cushion",
+          "count": 1
+        }
+      ]
+    }
+  },
+  {
+    "type": "furniture",
+    "id": "f_ec_hc_floor_lounge",
+    "name": "floor lounge",
+    "symbol": "0",
+    "color": "light_gray",
+    "description": "A pair of cushions and a folded blanket make a makeshift lounging and sleeping space.",
+    "looks_like": "f_floor_mattress",
+    "move_cost_mod": 2,
+    "coverage": 15,
+    "comfort": 3,
+    "floor_bedding_warmth": 500,
+    "required_str": 3,
+    "flags": [
+      "TRANSPARENT",
+      "FLAMMABLE_ASH",
+      "ORGANIC",
+      "EASY_DECONSTRUCT",
+      "SHORT",
+      "MOUNTABLE",
+      "PLACE_ITEM"
+    ],
+    "deconstruct": {
+      "items": [
+        {
+          "item": "ec_hc_cushion",
+          "count": 2
+        },
+        {
+          "item": "blanket",
+          "count": 1
+        }
+      ]
+    },
+    "bash": {
+      "str_min": 6,
+      "str_max": 18,
+      "sound": "crack!",
+      "sound_fail": "whump.",
+      "items": [
+        {
+          "item": "ec_hc_cushion",
+          "count": 1
+        }
+      ]
+    }
+  },
+  {
+    "type": "furniture",
+    "id": "f_ec_hc_dry_plant",
+    "name": "decorative foliage pot",
+    "symbol": "^",
+    "color": "green",
+    "description": "A flower pot filled with dried foliage, arranged purely for decoration.",
+    "looks_like": "f_indoor_plant",
+    "move_cost_mod": 2,
+    "coverage": 0,
+    "comfort": 0,
+    "floor_bedding_warmth": 0,
+    "required_str": 3,
+    "flags": [
+      "TRANSPARENT",
+      "FLAMMABLE_ASH",
+      "ORGANIC",
+      "EASY_DECONSTRUCT",
+      "TINY",
+      "PLACE_ITEM"
+    ],
+    "deconstruct": {
+      "items": [
+        {
+          "item": "plastic_pot_flower",
+          "count": 1
+        },
+        {
+          "item": "withered",
+          "count": 4
+        }
+      ]
+    },
+    "bash": {
+      "str_min": 3,
+      "str_max": 18,
+      "sound": "crash!",
+      "sound_fail": "whump.",
+      "items": [
+        {
+          "item": "withered",
+          "count": 2
+        }
+      ]
+    }
+  },
+  {
+    "type": "furniture",
+    "id": "f_ec_hc_pine_arrangement",
+    "name": "decorative pine arrangement",
+    "symbol": "^",
+    "color": "green",
+    "description": "A pot of cut pine boughs for a splash of color indoors.  It is not a living plant.",
+    "looks_like": "f_indoor_plant",
+    "move_cost_mod": 2,
+    "coverage": 0,
+    "comfort": 0,
+    "floor_bedding_warmth": 0,
+    "required_str": 3,
+    "flags": [
+      "TRANSPARENT",
+      "FLAMMABLE_ASH",
+      "ORGANIC",
+      "EASY_DECONSTRUCT",
+      "TINY",
+      "PLACE_ITEM"
+    ],
+    "deconstruct": {
+      "items": [
+        {
+          "item": "plastic_pot_flower",
+          "count": 1
+        }
+      ]
+    },
+    "bash": {
+      "str_min": 3,
+      "str_max": 18,
+      "sound": "crash!",
+      "sound_fail": "whump.",
+      "items": [
+        {
+          "item": "pine_bough",
+          "count": 1
+        }
+      ]
+    }
+  }
+]

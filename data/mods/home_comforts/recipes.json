@@ -1,0 +1,486 @@
+[
+  {
+    "type": "recipe",
+    "activity_level": "LIGHT_EXERCISE",
+    "result": "small_checkboard",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_OTHER",
+    "skill_used": "fabrication",
+    "difficulty": 1,
+    "time": "25 m",
+    "autolearn": true,
+    "components": [
+      [
+        [
+          "wood_block",
+          2
+        ]
+      ]
+    ],
+    "qualities": [
+      {
+        "id": "SAW_W",
+        "level": 1
+      },
+      {
+        "id": "CUT",
+        "level": 2
+      }
+    ],
+    "tools": [
+      [
+        [
+          "drawing_tool",
+          3,
+          "LIST"
+        ]
+      ]
+    ]
+  },
+  {
+    "type": "recipe",
+    "activity_level": "LIGHT_EXERCISE",
+    "result": "chess",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_OTHER",
+    "skill_used": "fabrication",
+    "difficulty": 2,
+    "time": "120 m",
+    "autolearn": true,
+    "components": [
+      [
+        [
+          "wood_block",
+          4
+        ]
+      ]
+    ],
+    "qualities": [
+      {
+        "id": "SAW_W",
+        "level": 1
+      },
+      {
+        "id": "CUT",
+        "level": 2
+      }
+    ],
+    "tools": [
+      [
+        [
+          "drawing_tool",
+          6,
+          "LIST"
+        ]
+      ]
+    ]
+  },
+  {
+    "type": "recipe",
+    "activity_level": "LIGHT_EXERCISE",
+    "result": "small_chess",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_OTHER",
+    "skill_used": "fabrication",
+    "difficulty": 2,
+    "time": "90 m",
+    "autolearn": true,
+    "components": [
+      [
+        [
+          "small_checkboard",
+          1
+        ]
+      ],
+      [
+        [
+          "wood_block",
+          1
+        ]
+      ]
+    ],
+    "qualities": [
+      {
+        "id": "SAW_W",
+        "level": 1
+      },
+      {
+        "id": "CUT",
+        "level": 2
+      }
+    ],
+    "tools": [
+      [
+        [
+          "drawing_tool",
+          4,
+          "LIST"
+        ]
+      ]
+    ]
+  },
+  {
+    "type": "recipe",
+    "activity_level": "LIGHT_EXERCISE",
+    "result": "checkers",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_OTHER",
+    "skill_used": "fabrication",
+    "difficulty": 1,
+    "time": "75 m",
+    "autolearn": true,
+    "components": [
+      [
+        [
+          "wood_block",
+          5
+        ]
+      ]
+    ],
+    "qualities": [
+      {
+        "id": "SAW_W",
+        "level": 1
+      },
+      {
+        "id": "CUT",
+        "level": 2
+      }
+    ],
+    "tools": [
+      [
+        [
+          "drawing_tool",
+          6,
+          "LIST"
+        ]
+      ]
+    ]
+  },
+  {
+    "type": "recipe",
+    "activity_level": "LIGHT_EXERCISE",
+    "result": "small_checkers",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_OTHER",
+    "skill_used": "fabrication",
+    "difficulty": 1,
+    "time": "45 m",
+    "autolearn": true,
+    "components": [
+      [
+        [
+          "small_checkboard",
+          1
+        ]
+      ],
+      [
+        [
+          "wood_block",
+          2
+        ]
+      ]
+    ],
+    "qualities": [
+      {
+        "id": "SAW_W",
+        "level": 1
+      },
+      {
+        "id": "CUT",
+        "level": 2
+      }
+    ],
+    "tools": [
+      [
+        [
+          "drawing_tool",
+          4,
+          "LIST"
+        ]
+      ]
+    ]
+  },
+  {
+    "type": "recipe",
+    "activity_level": "LIGHT_EXERCISE",
+    "result": "tangram",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_OTHER",
+    "skill_used": "fabrication",
+    "difficulty": 1,
+    "time": "45 m",
+    "autolearn": true,
+    "components": [
+      [
+        [
+          "wood_block",
+          5
+        ]
+      ]
+    ],
+    "qualities": [
+      {
+        "id": "SAW_W",
+        "level": 1
+      },
+      {
+        "id": "CUT",
+        "level": 2
+      }
+    ],
+    "tools": [
+      [
+        [
+          "drawing_tool",
+          3,
+          "LIST"
+        ]
+      ]
+    ]
+  },
+  {
+    "type": "recipe",
+    "activity_level": "LIGHT_EXERCISE",
+    "result": "domino",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_OTHER",
+    "skill_used": "fabrication",
+    "difficulty": 1,
+    "time": "40 m",
+    "autolearn": true,
+    "components": [
+      [
+        [
+          "wood_block",
+          1
+        ]
+      ]
+    ],
+    "qualities": [
+      {
+        "id": "SAW_W",
+        "level": 1
+      },
+      {
+        "id": "CUT",
+        "level": 2
+      }
+    ],
+    "tools": [
+      [
+        [
+          "drawing_tool",
+          4,
+          "LIST"
+        ]
+      ]
+    ]
+  },
+  {
+    "type": "recipe",
+    "activity_level": "LIGHT_EXERCISE",
+    "result": "jackstraws",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_OTHER",
+    "skill_used": "fabrication",
+    "difficulty": 1,
+    "time": "20 m",
+    "autolearn": true,
+    "components": [
+      [
+        [
+          "splinter",
+          1
+        ]
+      ],
+      [
+        [
+          "cardboard",
+          2
+        ]
+      ]
+    ],
+    "qualities": [
+      {
+        "id": "SAW_W",
+        "level": 1
+      },
+      {
+        "id": "CUT",
+        "level": 2
+      }
+    ],
+    "tools": [
+      [
+        [
+          "drawing_tool",
+          1,
+          "LIST"
+        ]
+      ]
+    ]
+  },
+  {
+    "type": "recipe",
+    "activity_level": "LIGHT_EXERCISE",
+    "result": "pillowcase",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_OTHER",
+    "skill_used": "tailor",
+    "difficulty": 1,
+    "time": "25 m",
+    "autolearn": true,
+    "components": [
+      [
+        [
+          "sheet_cotton",
+          4
+        ]
+      ]
+    ],
+    "using": [
+      [
+        "sewing_standard",
+        18
+      ]
+    ]
+  },
+  {
+    "type": "recipe",
+    "activity_level": "LIGHT_EXERCISE",
+    "result": "ec_hc_cushion",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_OTHER",
+    "skill_used": "tailor",
+    "difficulty": 1,
+    "time": "30 m",
+    "autolearn": true,
+    "components": [
+      [
+        [
+          "sheet_cotton",
+          4
+        ]
+      ],
+      [
+        [
+          "cotton_ball",
+          8
+        ]
+      ]
+    ],
+    "using": [
+      [
+        "sewing_standard",
+        20
+      ]
+    ]
+  },
+  {
+    "type": "recipe",
+    "activity_level": "LIGHT_EXERCISE",
+    "result": "ec_hc_bolster",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_OTHER",
+    "skill_used": "tailor",
+    "difficulty": 2,
+    "time": "55 m",
+    "autolearn": true,
+    "components": [
+      [
+        [
+          "sheet_cotton",
+          8
+        ]
+      ],
+      [
+        [
+          "cotton_ball",
+          20
+        ]
+      ]
+    ],
+    "using": [
+      [
+        "sewing_standard",
+        36
+      ]
+    ]
+  },
+  {
+    "type": "recipe",
+    "activity_level": "LIGHT_EXERCISE",
+    "result": "ec_hc_shark",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_OTHER",
+    "skill_used": "tailor",
+    "difficulty": 2,
+    "time": "75 m",
+    "autolearn": true,
+    "components": [
+      [
+        [
+          "sheet_cotton",
+          8
+        ]
+      ],
+      [
+        [
+          "cotton_ball",
+          16
+        ]
+      ]
+    ],
+    "using": [
+      [
+        "sewing_standard",
+        40
+      ]
+    ]
+  },
+  {
+    "type": "recipe",
+    "activity_level": "LIGHT_EXERCISE",
+    "result": "ec_hc_sketch",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_OTHER",
+    "skill_used": "fabrication",
+    "difficulty": 1,
+    "time": "25 m",
+    "autolearn": true,
+    "components": [
+      [
+        [
+          "wood_block",
+          1
+        ]
+      ],
+      [
+        [
+          "paper",
+          5
+        ]
+      ]
+    ],
+    "qualities": [
+      {
+        "id": "SAW_W",
+        "level": 1
+      },
+      {
+        "id": "CUT",
+        "level": 2
+      }
+    ],
+    "tools": [
+      [
+        [
+          "drawing_tool",
+          3,
+          "LIST"
+        ]
+      ]
+    ]
+  }
+]

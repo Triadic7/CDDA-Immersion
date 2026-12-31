@@ -1,0 +1,46 @@
+[
+  {
+    "type": "item_group",
+    "id": "ec_mh_reserve",
+    "subtype": "distribution",
+    "entries": [
+      {
+        "item": "bandages",
+        "count": [
+          1,
+          2
+        ],
+        "prob": 20
+      },
+      {
+        "item": "water_clean",
+        "charges": 1,
+        "prob": 20
+      },
+      {
+        "item": "can_beans",
+        "prob": 20
+      },
+      {
+        "item": "matches",
+        "prob": 15
+      },
+      {
+        "item": "flashlight",
+        "prob": 5
+      },
+      {
+        "item": "granola",
+        "prob": 15
+      },
+      {
+        "item": "duct_tape",
+        "charges": [
+          10,
+          25
+        ],
+        "prob": 5
+      }
+    ]
+  }
+]

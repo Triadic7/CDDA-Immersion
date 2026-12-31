@@ -289,6 +289,9 @@ void vpart_info::load( const JsonObject &jo, const std::string &src )
     assign( jo, "folded_volume", folded_volume, strict );
     assign( jo, "size", size, strict );
     assign( jo, "bonus", bonus, strict );
+    if( jo.has_member( "light_color" ) ) {
+        light_color = read_light_color( jo );
+    }
     assign( jo, "cargo_weight_modifier", cargo_weight_modifier, strict );
     assign( jo, "categories", categories, strict );
     assign( jo, "flags", flags, strict );

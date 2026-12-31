@@ -1,0 +1,44 @@
+name: Immersion fast data validation
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, development]
+    paths:
+      - 'data/mods/**'
+      - 'data/json/**'
+      - 'build-scripts/validate_immersion_data.py'
+      - 'build-scripts/*benchmark*'
+      - 'build-scripts/audit_visual_polish.py'
+      - 'build-scripts/generate_visual_polish.py'
+      - 'gfx/UltimateCataclysm/**'
+      - '.github/workflows/immersion-preflight.yml'
+  pull_request:
+    branches: [main, development]
+    paths:
+      - 'data/mods/**'
+      - 'data/json/**'
+      - 'build-scripts/validate_immersion_data.py'
+      - 'build-scripts/*benchmark*'
+      - 'build-scripts/audit_visual_polish.py'
+      - 'build-scripts/generate_visual_polish.py'
+      - 'gfx/UltimateCataclysm/**'
+      - '.github/workflows/immersion-preflight.yml'
+permissions:
+  contents: read
+jobs:
+  json-and-structure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Immersion pack structure
+        run: python3 build-scripts/validate_immersion_data.py
+      - name: Validate whole-building benchmark architecture
+        run: python3 build-scripts/validate_benchmark_architecture.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install sprite validation dependency
+        run: python3 -m pip install --disable-pip-version-check Pillow
+      - name: Audit UltiCa tile registration and sprite references
+        run: python3 build-scripts/audit_visual_polish.py

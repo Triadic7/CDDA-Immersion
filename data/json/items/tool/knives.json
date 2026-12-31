@@ -1,6 +1,8 @@
 [
   {
     "abstract": "base_kitchen_knife",
+    "melee_attachment_profile": "knife",
+    "melee_attachment_slots_exclude": ["pommel", "guard", "blade"],
     "name": { "str": "generic kitchen knife", "str_pl": "generic kitchen knives", "//~": "NO_I18N" },
     "description": { "str": "generic item template", "//~": "NO_I18N" },
     "category": "weapons",
@@ -134,6 +136,8 @@
   },
   {
     "id": "copper_knife",
+    "melee_attachment_profile": "knife",
+    "melee_attachment_tags": ["blade_knife"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "name": { "str": "copper knife", "str_pl": "copper knives" },
@@ -154,6 +158,8 @@
   },
   {
     "id": "bronze_knife",
+    "melee_attachment_profile": "knife",
+    "melee_attachment_tags": ["blade_knife"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "category": "weapons",
@@ -176,6 +182,8 @@
   },
   {
     "id": "diveknife",
+    "melee_attachment_profile": "knife",
+    "melee_attachment_tags": ["blade_knife"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "category": "weapons",
@@ -218,6 +226,8 @@
   },
   {
     "id": "pockknife",
+    "melee_attachment_profile": "knife",
+    "melee_attachment_slots_exclude": ["blade", "pommel", "guard", "edge_treatment"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "name": { "str": "pocket knife", "str_pl": "pocket knives" },
@@ -237,6 +247,8 @@
   },
   {
     "id": "primitive_knife",
+    "melee_attachment_profile": "knife",
+    "melee_attachment_tags": ["blade_knife"],
     "type": "ITEM",
     "subtypes": [ "TOOL" ],
     "name": { "str": "stone knife", "str_pl": "stone knives" },

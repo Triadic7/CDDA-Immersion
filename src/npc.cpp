@@ -1,4 +1,7 @@
 #include "npc.h"
+#include "immersion_humanity.h"
+#include "immersion_autonomy_policy.h"
+#include "immersion_autonomy.h"
 
 #include <algorithm>
 #include <climits>
@@ -1817,6 +1820,11 @@ void npc::on_attacked( const Creature &attacker )
     if( is_hallucination() ) {
         die( &here, nullptr );
     }
+    if( const npc *aggressor = attacker.as_npc(); aggressor &&
+        immersion_humanity::real_active( *aggressor ) ) {
+        immersion_humanity::record( *this, *aggressor,
+                                    immersion_humanity::event_kind::attack, -12, 10 * 60 );
+    }
     if( attacker.is_avatar() && !is_enemy() && !is_dead() && !guaranteed_hostile() ) {
         make_angry();
         hit_by_player = true;
@@ -3015,6 +3023,26 @@ void npc::die( map *here, Creature *nkiller )
         }
     }
     dead = true;
+    // Confirmed, witnessed local death only. Native EoC death prevention already ran.
+    if( get_option<bool>( "IMM_LIVING_WORLD" ) && here == &get_map() &&
+        !quiet_death && !lifespan_end && !is_fake() && !is_hallucination() && g ) {
+        for( npc &witness : g->all_npcs() ) {
+            if( &witness == this || !immersion_humanity::real_active( witness ) ||
+                witness.in_sleep_state() || witness.posz() != posz() ||
+                rl_dist( witness.pos_bub(), pos_bub() ) > 8 || !witness.sees( *here, *this ) ) {
+                continue;
+            }
+            auto entries = immersion_humanity::load( witness );
+            const auto *known = immersion_humanity::find( entries, getID().get_value() );
+            if( known && known->affinity >= 20 &&
+                immersion_humanity::record( witness, *this,
+                    immersion_humanity::event_kind::death, 0, 24 * 60 * 60 ) &&
+                !witness.has_trait( trait_id( "PSYCHOPATH" ) ) ) {
+                witness.add_morale( morale_type( "morale_imm_humanity_grief" ),
+                                    known->affinity >= 50 ? -15 : -8, -20, 1_days, 6_hours );
+            }
+        }
+    }
     Character::die( here, nkiller );
 
     if( !quiet_death ) {
@@ -3226,8 +3254,69 @@ void npc::add_new_mission( class mission *miss )
     chatbin.add_new_mission( miss );
 }
 
+void npc::immersion_cancel_study()
+{
+    if( maybe_get_value( "imm_lw_study" ) ) {
+        if( activity.id() == activity_id( "ACT_READ" ) &&
+            activity.str_values == std::vector<std::string>{ "imm_lw_study" } ) {
+            cancel_activity();
+            // Preserve a newer native attitude or mission (e.g. hostility).
+            if( mission == NPC_MISSION_ACTIVITY ) {
+                mission = get_previous_mission();
+            }
+            if( attitude == NPCATT_ACTIVITY ) {
+                attitude = get_previous_attitude();
+            }
+            current_activity_id = activity_id::NULL_ID();
+            backlog.clear();
+        }
+        remove_value( "imm_lw_study" );
+    }
+}
+
+void npc::immersion_stop_music()
+{
+    if( !maybe_get_value( immersion_autonomy::music_key ) ) {
+        return;
+    }
+    for( item_location loc : all_items_loc() ) {
+        if( loc && loc->get_var( immersion_autonomy::music_key, 0.0 ) == getID().get_value() ) {
+            loc->erase_var( immersion_autonomy::music_key );
+            if( loc->typeId() == itype_id( "mp3_on" ) ) {
+                loc->convert( itype_id( "mp3" ), this ).active = false;
+            }
+        }
+    }
+    remove_value( immersion_autonomy::music_key );
+}
+
+void npc::immersion_cancel_autonomy()
+{
+    if( immersion_autonomy::marked_activity( *this ) ) {
+        cancel_activity();
+        // A native order may already have changed our attitude or mission.
+        if( mission == NPC_MISSION_ACTIVITY ) {
+            mission = get_previous_mission();
+        }
+        if( attitude == NPCATT_ACTIVITY ) {
+            attitude = get_previous_attitude();
+        }
+        current_activity_id = activity_id::NULL_ID();
+        backlog.clear();
+    }
+    if( immersion_autonomy::current( *this ) != immersion_autonomy::goal::none ||
+        maybe_get_value( immersion_autonomy::activity_key ) ) {
+        immersion_autonomy::finish( *this, false );
+    }
+}
+
 void npc::on_unload()
 {
+    // Native on_load grants activity moves for elapsed time. Autonomous study
+    // is deliberately local-only, so do not let it gain offscreen knowledge.
+    immersion_cancel_study();
+    immersion_cancel_autonomy();
+    immersion_stop_music();
 }
 
 // A throtled version of player::update_body since npc's don't need to-the-turn updates.
@@ -3241,6 +3330,10 @@ void npc::npc_update_body()
 
 void npc::on_load( map *here )
 {
+    // Also handles a save made mid-chapter; restart normally when next eligible.
+    immersion_cancel_study();
+    immersion_cancel_autonomy();
+    immersion_stop_music();
     const auto advance_effects = [&]( const time_duration & elapsed_dur ) {
         for( auto &elem : *effects ) {
             for( auto &_effect_it : elem.second ) {

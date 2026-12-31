@@ -1,0 +1,113 @@
+[
+  {
+    "type": "recipe",
+    "result": "ec_bi_carpet",
+    "activity_level": "LIGHT_EXERCISE",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_OTHER",
+    "skill_used": "tailor",
+    "difficulty": 2,
+    "time": "50 m",
+    "autolearn": true,
+    "components": [
+      [
+        [
+          "scrap_carpet",
+          15
+        ]
+      ]
+    ],
+    "qualities": [
+      {
+        "id": "CUT",
+        "level": 2
+      }
+    ],
+    "using": [
+      [
+        "sewing_standard",
+        38
+      ]
+    ]
+  },
+  {
+    "type": "recipe",
+    "result": "ec_bi_rubbermat",
+    "activity_level": "LIGHT_EXERCISE",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_OTHER",
+    "skill_used": "fabrication",
+    "difficulty": 2,
+    "time": "35 m",
+    "autolearn": true,
+    "components": [
+      [
+        [
+          "chunk_rubber",
+          40
+        ]
+      ],
+      [
+        [
+          "sheet_canvas",
+          3
+        ]
+      ]
+    ],
+    "qualities": [
+      {
+        "id": "CUT",
+        "level": 2
+      }
+    ],
+    "using": [
+      [
+        "adhesive",
+        10
+      ]
+    ]
+  },
+  {
+    "type": "recipe",
+    "result": "ec_bi_lamp",
+    "activity_level": "LIGHT_EXERCISE",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_OTHER",
+    "skill_used": "electronics",
+    "difficulty": 1,
+    "time": "20 m",
+    "autolearn": true,
+    "components": [
+      [
+        [
+          "standing_lamp",
+          1
+        ]
+      ],
+      [
+        [
+          "flashlight",
+          1
+        ]
+      ],
+      [
+        [
+          "cable",
+          5
+        ]
+      ]
+    ],
+    "qualities": [
+      {
+        "id": "SCREW",
+        "level": 1
+      }
+    ],
+    "using": [
+      [
+        "soldering_standard",
+        4
+      ]
+    ]
+  }
+]

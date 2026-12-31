@@ -1,0 +1,3540 @@
+[
+  {
+    "type": "palette",
+    "id": "imm_pool_GC",
+    "furniture": {
+      "F": [
+        [
+          "f_GC",
+          6
+        ],
+        [
+          "f_imm_gas_chromatography_unit",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_HPLC",
+    "furniture": {
+      "F": [
+        [
+          "f_HPLC",
+          6
+        ],
+        [
+          "f_imm_chromatography_workstation",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_IV_pole",
+    "furniture": {
+      "F": [
+        [
+          "f_IV_pole",
+          6
+        ],
+        [
+          "f_imm_iv_infusion_stand",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_MS",
+    "furniture": {
+      "F": [
+        [
+          "f_MS",
+          6
+        ],
+        [
+          "f_imm_mass_spectrometer_housing",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_air_compressor",
+    "furniture": {
+      "F": [
+        [
+          "f_air_compressor",
+          6
+        ],
+        [
+          "f_imm_industrial_air_compressor",
+          2
+        ],
+        [
+          "f_imm_twin_tank_compressor",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_air_conditioner",
+    "furniture": {
+      "F": [
+        [
+          "f_air_conditioner",
+          6
+        ],
+        [
+          "f_imm_building_air_conditioning_unit",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_air_filter",
+    "furniture": {
+      "F": [
+        [
+          "f_air_filter",
+          6
+        ],
+        [
+          "f_imm_ventilation_filtration_unit",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_arcade_machine",
+    "furniture": {
+      "F": [
+        [
+          "f_arcade_machine",
+          6
+        ],
+        [
+          "f_imm_retro_arcade_cabinet",
+          2
+        ],
+        [
+          "f_imm_modern_arcade_cabinet",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_armchair",
+    "furniture": {
+      "F": [
+        [
+          "f_armchair",
+          6
+        ],
+        [
+          "f_imm_linen_armchair",
+          2
+        ],
+        [
+          "f_imm_leather_club_chair",
+          2
+        ],
+        [
+          "f_imm_wingback_armchair",
+          2
+        ],
+        [
+          "f_imm_modern_lounge_chair",
+          2
+        ],
+        [
+          "f_imm_recliner",
+          2
+        ],
+        [
+          "f_imm_woven_accent_chair",
+          2
+        ],
+        [
+          "f_imm_executive_office_chair",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_autoclave",
+    "furniture": {
+      "F": [
+        [
+          "f_autoclave",
+          6
+        ],
+        [
+          "f_imm_clinical_sterilization_unit",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_bandsaw",
+    "furniture": {
+      "F": [
+        [
+          "f_bandsaw",
+          6
+        ],
+        [
+          "f_imm_metal_bandsaw",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_barricade_road",
+    "furniture": {
+      "F": [
+        [
+          "f_barricade_road",
+          6
+        ],
+        [
+          "f_imm_checkpoint_road_barrier",
+          2
+        ],
+        [
+          "f_imm_security_divider_barricade",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_bathtub",
+    "furniture": {
+      "F": [
+        [
+          "f_bathtub",
+          6
+        ],
+        [
+          "f_imm_freestanding_bathtub",
+          2
+        ],
+        [
+          "f_imm_recessed_bathtub",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_bed",
+    "furniture": {
+      "F": [
+        [
+          "f_bed",
+          6
+        ],
+        [
+          "f_imm_adjustable_hospital_bed",
+          2
+        ],
+        [
+          "f_imm_intensive_care_bed",
+          2
+        ],
+        [
+          "f_imm_oak_framed_bed",
+          2
+        ],
+        [
+          "f_imm_upholstered_bed",
+          2
+        ],
+        [
+          "f_imm_low_platform_bed",
+          2
+        ],
+        [
+          "f_imm_luxury_panel_bed",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_bench",
+    "furniture": {
+      "F": [
+        [
+          "f_bench",
+          6
+        ],
+        [
+          "f_imm_office_partition_screen",
+          2
+        ],
+        [
+          "f_imm_decorative_folding_screen",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_bench_park",
+    "furniture": {
+      "F": [
+        [
+          "f_bench_park",
+          6
+        ],
+        [
+          "f_imm_slatted_park_bench",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_bench_wooden",
+    "furniture": {
+      "F": [
+        [
+          "f_bench_wooden",
+          6
+        ],
+        [
+          "f_imm_improvised_seating_bench",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_bigmirror",
+    "furniture": {
+      "F": [
+        [
+          "f_bigmirror",
+          6
+        ],
+        [
+          "f_imm_vanity_mirror",
+          2
+        ],
+        [
+          "f_imm_large_framed_mirror",
+          2
+        ],
+        [
+          "f_imm_oval_framed_mirror",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_birdbath",
+    "furniture": {
+      "F": [
+        [
+          "f_birdbath",
+          6
+        ],
+        [
+          "f_imm_ornamental_water_basin",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_bitts",
+    "furniture": {
+      "F": [
+        [
+          "f_bitts",
+          6
+        ],
+        [
+          "f_imm_deck_mooring_bitts",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_bookcase",
+    "furniture": {
+      "F": [
+        [
+          "f_bookcase",
+          6
+        ],
+        [
+          "f_imm_low_bookcase",
+          2
+        ],
+        [
+          "f_imm_display_bookcase",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_bunkbed",
+    "furniture": {
+      "F": [
+        [
+          "f_bunkbed",
+          6
+        ],
+        [
+          "f_imm_steel_bunk_bed",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_centrifuge",
+    "furniture": {
+      "F": [
+        [
+          "f_centrifuge",
+          6
+        ],
+        [
+          "f_imm_benchtop_centrifuge",
+          2
+        ],
+        [
+          "f_imm_floor_centrifuge",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_chair",
+    "furniture": {
+      "F": [
+        [
+          "f_chair",
+          6
+        ],
+        [
+          "f_imm_mesh_office_chair",
+          2
+        ],
+        [
+          "f_imm_visitor_chair",
+          2
+        ],
+        [
+          "f_imm_stackable_meeting_chair",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_chemical_mixer",
+    "furniture": {
+      "F": [
+        [
+          "f_chemical_mixer",
+          6
+        ],
+        [
+          "f_imm_industrial_mixer",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_chest_minifreezer",
+    "furniture": {
+      "F": [
+        [
+          "f_chest_minifreezer",
+          6
+        ],
+        [
+          "f_imm_chest_freezer",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_cleat",
+    "furniture": {
+      "F": [
+        [
+          "f_cleat",
+          6
+        ],
+        [
+          "f_imm_mooring_cleat",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_clothing_rail",
+    "furniture": {
+      "F": [
+        [
+          "f_clothing_rail",
+          6
+        ],
+        [
+          "f_imm_clothing_rail",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_coffee_table",
+    "furniture": {
+      "F": [
+        [
+          "f_coffee_table",
+          6
+        ],
+        [
+          "f_imm_oak_coffee_table",
+          2
+        ],
+        [
+          "f_imm_glass_coffee_table",
+          2
+        ],
+        [
+          "f_imm_round_coffee_table",
+          2
+        ],
+        [
+          "f_imm_side_table",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_control_station",
+    "furniture": {
+      "F": [
+        [
+          "f_control_station",
+          6
+        ],
+        [
+          "f_imm_machinery_control_panel",
+          2
+        ],
+        [
+          "f_imm_research_monitoring_console",
+          2
+        ],
+        [
+          "f_imm_self_service_kiosk_housing",
+          2
+        ],
+        [
+          "f_imm_patient_monitoring_workstation",
+          2
+        ],
+        [
+          "f_imm_bridge_navigation_console",
+          2
+        ],
+        [
+          "f_imm_radar_display_station",
+          2
+        ],
+        [
+          "f_imm_engine_room_control_station",
+          2
+        ],
+        [
+          "f_imm_security_monitoring_station",
+          2
+        ],
+        [
+          "f_imm_electrical_control_cabinet",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_counter",
+    "furniture": {
+      "F": [
+        [
+          "f_counter",
+          6
+        ],
+        [
+          "f_imm_oak_kitchen_counter",
+          2
+        ],
+        [
+          "f_imm_stone_kitchen_counter",
+          2
+        ],
+        [
+          "f_imm_steel_kitchen_counter",
+          2
+        ],
+        [
+          "f_imm_supermarket_checkout",
+          2
+        ],
+        [
+          "f_imm_convenience_checkout",
+          2
+        ],
+        [
+          "f_imm_department_store_checkout",
+          2
+        ],
+        [
+          "f_imm_curved_reception_counter",
+          2
+        ],
+        [
+          "f_imm_hotel_reception_counter",
+          2
+        ],
+        [
+          "f_imm_ticket_office_counter",
+          2
+        ],
+        [
+          "f_imm_checkpoint_counter",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_deckchair",
+    "furniture": {
+      "F": [
+        [
+          "f_deckchair",
+          6
+        ],
+        [
+          "f_imm_poolside_deckchair",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_desk",
+    "furniture": {
+      "F": [
+        [
+          "f_desk",
+          6
+        ],
+        [
+          "f_imm_service_desk",
+          2
+        ],
+        [
+          "f_imm_executive_walnut_desk",
+          2
+        ],
+        [
+          "f_imm_white_workstation_desk",
+          2
+        ],
+        [
+          "f_imm_corner_workstation_desk",
+          2
+        ],
+        [
+          "f_imm_compact_computer_desk",
+          2
+        ],
+        [
+          "f_imm_reception_workstation",
+          2
+        ],
+        [
+          "f_imm_office_printer_station",
+          2
+        ],
+        [
+          "f_imm_inspection_workstation",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_dialysis",
+    "furniture": {
+      "F": [
+        [
+          "f_dialysis",
+          6
+        ],
+        [
+          "f_imm_dialysis_station",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_dishwasher",
+    "furniture": {
+      "F": [
+        [
+          "f_dishwasher",
+          6
+        ],
+        [
+          "f_imm_built_in_dishwasher",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_dresser",
+    "furniture": {
+      "F": [
+        [
+          "f_dresser",
+          6
+        ],
+        [
+          "f_imm_compact_nightstand",
+          2
+        ],
+        [
+          "f_imm_wooden_dresser",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_drill_press",
+    "furniture": {
+      "F": [
+        [
+          "f_drill_press",
+          6
+        ],
+        [
+          "f_imm_bench_drill_press",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_electrical_conduit",
+    "furniture": {
+      "F": [
+        [
+          "f_electrical_conduit",
+          6
+        ],
+        [
+          "f_imm_electrical_conduit_bank",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_electron_microscope",
+    "furniture": {
+      "F": [
+        [
+          "f_electron_microscope",
+          6
+        ],
+        [
+          "f_imm_electron_microscope_station",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_entertainment_center",
+    "furniture": {
+      "F": [
+        [
+          "f_entertainment_center",
+          6
+        ],
+        [
+          "f_imm_media_console",
+          2
+        ],
+        [
+          "f_imm_television_cabinet",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_ergometer",
+    "furniture": {
+      "F": [
+        [
+          "f_ergometer",
+          6
+        ],
+        [
+          "f_imm_rowing_exercise_unit",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_exam_chair",
+    "furniture": {
+      "F": [
+        [
+          "f_exam_chair",
+          6
+        ],
+        [
+          "f_imm_examination_couch",
+          2
+        ],
+        [
+          "f_imm_dental_examination_chair",
+          2
+        ],
+        [
+          "f_imm_portable_exam_table",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_eyewash",
+    "furniture": {
+      "F": [
+        [
+          "f_eyewash",
+          6
+        ],
+        [
+          "f_imm_chemical_emergency_eyewash",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_filing_cabinet",
+    "furniture": {
+      "F": [
+        [
+          "f_filing_cabinet",
+          6
+        ],
+        [
+          "f_imm_office_filing_unit",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_floor_lamp",
+    "furniture": {
+      "F": [
+        [
+          "f_floor_lamp",
+          6
+        ],
+        [
+          "f_imm_brass_standing_lamp",
+          2
+        ],
+        [
+          "f_imm_modern_standing_lamp",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_fridge",
+    "furniture": {
+      "F": [
+        [
+          "f_fridge",
+          6
+        ],
+        [
+          "f_imm_brushed_steel_refrigerator",
+          2
+        ],
+        [
+          "f_imm_cream_refrigerator",
+          2
+        ],
+        [
+          "f_imm_double_door_refrigerator",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_fume_hood",
+    "furniture": {
+      "F": [
+        [
+          "f_fume_hood",
+          6
+        ],
+        [
+          "f_imm_laboratory_fume_hood",
+          2
+        ],
+        [
+          "f_imm_biosafety_work_cabinet",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_gas_oven",
+    "furniture": {
+      "F": [
+        [
+          "f_gas_oven",
+          6
+        ],
+        [
+          "f_imm_freestanding_gas_range",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_gas_oven_microwave_combo",
+    "furniture": {
+      "F": [
+        [
+          "f_gas_oven_microwave_combo",
+          6
+        ],
+        [
+          "f_imm_range_and_microwave_unit",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_glass_cabinet",
+    "furniture": {
+      "F": [
+        [
+          "f_glass_cabinet",
+          6
+        ],
+        [
+          "f_imm_glass_retail_display",
+          2
+        ],
+        [
+          "f_imm_jewelry_display_cabinet",
+          2
+        ],
+        [
+          "f_imm_laboratory_equipment_cabinet",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_heavy_duty_fridge",
+    "furniture": {
+      "F": [
+        [
+          "f_heavy_duty_fridge",
+          6
+        ],
+        [
+          "f_imm_commercial_upright_fridge",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_heavy_lathe",
+    "furniture": {
+      "F": [
+        [
+          "f_heavy_lathe",
+          6
+        ],
+        [
+          "f_imm_precision_lathe",
+          2
+        ],
+        [
+          "f_imm_toolroom_lathe",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_hydraulic_press",
+    "furniture": {
+      "F": [
+        [
+          "f_hydraulic_press",
+          6
+        ],
+        [
+          "f_imm_hydraulic_press",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_indoor_flagpole",
+    "furniture": {
+      "F": [
+        [
+          "f_indoor_flagpole",
+          6
+        ],
+        [
+          "f_imm_decorative_flag_stand",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_indoor_plant",
+    "furniture": {
+      "F": [
+        [
+          "f_indoor_plant",
+          6
+        ],
+        [
+          "f_imm_indoor_bamboo_planter",
+          2
+        ],
+        [
+          "f_imm_indoor_ficus_planter",
+          2
+        ],
+        [
+          "f_imm_ceramic_interior_planter",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_lab_bench",
+    "furniture": {
+      "F": [
+        [
+          "f_lab_bench",
+          6
+        ],
+        [
+          "f_imm_resin_lab_counter",
+          2
+        ],
+        [
+          "f_imm_stainless_lab_counter",
+          2
+        ],
+        [
+          "f_imm_chemical_workstation",
+          2
+        ],
+        [
+          "f_imm_specimen_observation_cabinet",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_locker",
+    "furniture": {
+      "F": [
+        [
+          "f_locker",
+          6
+        ],
+        [
+          "f_imm_industrial_tool_cabinet",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_machinery_heavy",
+    "furniture": {
+      "F": [
+        [
+          "f_machinery_heavy",
+          6
+        ],
+        [
+          "f_imm_containment_pod_housing",
+          2
+        ],
+        [
+          "f_imm_reinforced_sample_chamber",
+          2
+        ],
+        [
+          "f_imm_marine_engine_housing",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_machinery_light",
+    "furniture": {
+      "F": [
+        [
+          "f_machinery_light",
+          6
+        ],
+        [
+          "f_imm_industrial_pump_housing",
+          2
+        ],
+        [
+          "f_imm_gear_reduction_housing",
+          2
+        ],
+        [
+          "f_imm_hydraulic_power_unit",
+          2
+        ],
+        [
+          "f_imm_conveyor_drive_unit",
+          2
+        ],
+        [
+          "f_imm_roller_conveyor_segment",
+          2
+        ],
+        [
+          "f_imm_hose_reel_station",
+          2
+        ],
+        [
+          "f_imm_deck_winch_housing",
+          2
+        ],
+        [
+          "f_imm_anchor_windlass_housing",
+          2
+        ],
+        [
+          "f_imm_bilge_pump_housing",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_makeshift_bed",
+    "furniture": {
+      "F": [
+        [
+          "f_makeshift_bed",
+          6
+        ],
+        [
+          "f_imm_makeshift_sleeping_cot",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_mannequin",
+    "furniture": {
+      "F": [
+        [
+          "f_mannequin",
+          6
+        ],
+        [
+          "f_imm_clothing_display_mannequin",
+          2
+        ],
+        [
+          "f_imm_tailors_mannequin",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_metal_bench",
+    "furniture": {
+      "F": [
+        [
+          "f_metal_bench",
+          6
+        ],
+        [
+          "f_imm_ship_mess_bench",
+          2
+        ],
+        [
+          "f_imm_guard_station_bench",
+          2
+        ],
+        [
+          "f_imm_metal_park_bench",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_metal_detector",
+    "furniture": {
+      "F": [
+        [
+          "f_metal_detector",
+          6
+        ],
+        [
+          "f_imm_walk_through_metal_detector",
+          2
+        ],
+        [
+          "f_imm_inspection_metal_detector",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_metal_table",
+    "furniture": {
+      "F": [
+        [
+          "f_metal_table",
+          6
+        ],
+        [
+          "f_imm_restaurant_preparation_table",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_minifridge",
+    "furniture": {
+      "F": [
+        [
+          "f_minifridge",
+          6
+        ],
+        [
+          "f_imm_compact_undercounter_fridge",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_oven",
+    "furniture": {
+      "F": [
+        [
+          "f_oven",
+          6
+        ],
+        [
+          "f_imm_electric_range",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_piano",
+    "furniture": {
+      "F": [
+        [
+          "f_piano",
+          6
+        ],
+        [
+          "f_imm_upright_piano",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_pinball_machine",
+    "furniture": {
+      "F": [
+        [
+          "f_pinball_machine",
+          6
+        ],
+        [
+          "f_imm_pinball_machine",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_planer",
+    "furniture": {
+      "F": [
+        [
+          "f_planer",
+          6
+        ],
+        [
+          "f_imm_industrial_planer",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_planter",
+    "furniture": {
+      "F": [
+        [
+          "f_planter",
+          6
+        ],
+        [
+          "f_imm_garden_planter_box",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_pool_table",
+    "furniture": {
+      "F": [
+        [
+          "f_pool_table",
+          6
+        ],
+        [
+          "f_imm_club_billiard_table",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_robotic_arm",
+    "furniture": {
+      "F": [
+        [
+          "f_robotic_arm",
+          6
+        ],
+        [
+          "f_imm_automated_assembly_arm",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_sample_freezer",
+    "furniture": {
+      "F": [
+        [
+          "f_sample_freezer",
+          6
+        ],
+        [
+          "f_imm_sample_freezer_cabinet",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_sandbag_half",
+    "furniture": {
+      "F": [
+        [
+          "f_sandbag_half",
+          6
+        ],
+        [
+          "f_imm_modular_sandbag_barrier",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_sandbag_wall",
+    "furniture": {
+      "F": [
+        [
+          "f_sandbag_wall",
+          6
+        ],
+        [
+          "f_imm_reinforced_sandbag_barrier",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_scan_bed",
+    "furniture": {
+      "F": [
+        [
+          "f_scan_bed",
+          6
+        ],
+        [
+          "f_imm_operating_examination_table",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_shower",
+    "furniture": {
+      "F": [
+        [
+          "f_shower",
+          6
+        ],
+        [
+          "f_imm_laboratory_decontamination_shower",
+          2
+        ],
+        [
+          "f_imm_corner_shower",
+          2
+        ],
+        [
+          "f_imm_glass_shower_cubicle",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_sink",
+    "furniture": {
+      "F": [
+        [
+          "f_sink",
+          6
+        ],
+        [
+          "f_imm_porcelain_kitchen_sink",
+          2
+        ],
+        [
+          "f_imm_double_basin_kitchen_sink",
+          2
+        ],
+        [
+          "f_imm_industrial_wash_sink",
+          2
+        ],
+        [
+          "f_imm_pedestal_washbasin",
+          2
+        ],
+        [
+          "f_imm_wall_mounted_basin",
+          2
+        ],
+        [
+          "f_imm_vanity_basin",
+          2
+        ],
+        [
+          "f_imm_double_vanity_basin",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_sofa",
+    "furniture": {
+      "F": [
+        [
+          "f_sofa",
+          6
+        ],
+        [
+          "f_imm_fabric_sofa",
+          2
+        ],
+        [
+          "f_imm_leather_sofa",
+          2
+        ],
+        [
+          "f_imm_modern_sectional",
+          2
+        ],
+        [
+          "f_imm_velvet_sectional",
+          2
+        ],
+        [
+          "f_imm_compact_loveseat",
+          2
+        ],
+        [
+          "f_imm_tufted_settee",
+          2
+        ],
+        [
+          "f_imm_cafe_booth",
+          2
+        ],
+        [
+          "f_imm_diner_booth",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_speaker_cabinet",
+    "furniture": {
+      "F": [
+        [
+          "f_speaker_cabinet",
+          6
+        ],
+        [
+          "f_imm_lounge_speaker_cabinet",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_statue",
+    "furniture": {
+      "F": [
+        [
+          "f_statue",
+          6
+        ],
+        [
+          "f_imm_marble_bust",
+          2
+        ],
+        [
+          "f_imm_bronze_sculpture",
+          2
+        ],
+        [
+          "f_imm_stone_sculpture",
+          2
+        ],
+        [
+          "f_imm_decorative_column_sculpture",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_stool",
+    "furniture": {
+      "F": [
+        [
+          "f_stool",
+          6
+        ],
+        [
+          "f_imm_linen_ottoman",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_table",
+    "furniture": {
+      "F": [
+        [
+          "f_table",
+          6
+        ],
+        [
+          "f_imm_console_table",
+          2
+        ],
+        [
+          "f_imm_kitchen_island",
+          2
+        ],
+        [
+          "f_imm_low_product_display_stand",
+          2
+        ],
+        [
+          "f_imm_round_meeting_table",
+          2
+        ],
+        [
+          "f_imm_picnic_table",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_table_fancy",
+    "furniture": {
+      "F": [
+        [
+          "f_table_fancy",
+          6
+        ],
+        [
+          "f_imm_conference_table",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_tablesaw",
+    "furniture": {
+      "F": [
+        [
+          "f_tablesaw",
+          6
+        ],
+        [
+          "f_imm_industrial_tablesaw",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_toilet",
+    "furniture": {
+      "F": [
+        [
+          "f_toilet",
+          6
+        ],
+        [
+          "f_imm_porcelain_toilet",
+          2
+        ],
+        [
+          "f_imm_compact_toilet",
+          2
+        ],
+        [
+          "f_imm_accessible_toilet",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_treadmill",
+    "furniture": {
+      "F": [
+        [
+          "f_treadmill",
+          6
+        ],
+        [
+          "f_imm_fitness_treadmill",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_ventilator",
+    "furniture": {
+      "F": [
+        [
+          "f_ventilator",
+          6
+        ],
+        [
+          "f_imm_medical_ventilation_unit",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_wardrobe",
+    "furniture": {
+      "F": [
+        [
+          "f_wardrobe",
+          6
+        ],
+        [
+          "f_imm_bedroom_wardrobe",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_water_heater",
+    "furniture": {
+      "F": [
+        [
+          "f_water_heater",
+          6
+        ],
+        [
+          "f_imm_utility_water_heater",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_water_heater_family",
+    "furniture": {
+      "F": [
+        [
+          "f_water_heater_family",
+          6
+        ],
+        [
+          "f_imm_commercial_water_heater",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_workbench",
+    "furniture": {
+      "F": [
+        [
+          "f_workbench",
+          6
+        ],
+        [
+          "f_imm_machine_shop_workbench",
+          2
+        ],
+        [
+          "f_imm_assembly_workbench",
+          2
+        ],
+        [
+          "f_imm_welding_workbench",
+          2
+        ],
+        [
+          "f_imm_industrial_tool_board",
+          2
+        ],
+        [
+          "f_imm_salvaged_workshop_bench",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_pool_xray",
+    "furniture": {
+      "F": [
+        [
+          "f_xray",
+          6
+        ],
+        [
+          "f_imm_radiography_equipment",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_theme_residential",
+    "furniture": {
+      "A": [
+        [
+          "f_armchair",
+          6
+        ],
+        [
+          "f_imm_linen_armchair",
+          2
+        ],
+        [
+          "f_imm_leather_club_chair",
+          2
+        ],
+        [
+          "f_imm_wingback_armchair",
+          2
+        ],
+        [
+          "f_imm_modern_lounge_chair",
+          2
+        ],
+        [
+          "f_imm_recliner",
+          2
+        ],
+        [
+          "f_imm_woven_accent_chair",
+          2
+        ]
+      ],
+      "B": [
+        [
+          "f_sofa",
+          6
+        ],
+        [
+          "f_imm_fabric_sofa",
+          2
+        ],
+        [
+          "f_imm_leather_sofa",
+          2
+        ],
+        [
+          "f_imm_modern_sectional",
+          2
+        ],
+        [
+          "f_imm_velvet_sectional",
+          2
+        ],
+        [
+          "f_imm_compact_loveseat",
+          2
+        ],
+        [
+          "f_imm_tufted_settee",
+          2
+        ]
+      ],
+      "C": [
+        [
+          "f_coffee_table",
+          6
+        ],
+        [
+          "f_imm_oak_coffee_table",
+          2
+        ],
+        [
+          "f_imm_glass_coffee_table",
+          2
+        ],
+        [
+          "f_imm_round_coffee_table",
+          2
+        ],
+        [
+          "f_imm_side_table",
+          2
+        ]
+      ],
+      "D": [
+        [
+          "f_table",
+          6
+        ],
+        [
+          "f_imm_console_table",
+          2
+        ]
+      ],
+      "E": [
+        [
+          "f_entertainment_center",
+          6
+        ],
+        [
+          "f_imm_media_console",
+          2
+        ],
+        [
+          "f_imm_television_cabinet",
+          2
+        ]
+      ],
+      "F": [
+        [
+          "f_bookcase",
+          6
+        ],
+        [
+          "f_imm_low_bookcase",
+          2
+        ],
+        [
+          "f_imm_display_bookcase",
+          2
+        ]
+      ],
+      "G": [
+        [
+          "f_stool",
+          6
+        ],
+        [
+          "f_imm_linen_ottoman",
+          2
+        ]
+      ],
+      "H": [
+        [
+          "f_floor_lamp",
+          6
+        ],
+        [
+          "f_imm_brass_standing_lamp",
+          2
+        ],
+        [
+          "f_imm_modern_standing_lamp",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_theme_industrial",
+    "furniture": {
+      "A": [
+        [
+          "f_heavy_lathe",
+          6
+        ],
+        [
+          "f_imm_precision_lathe",
+          2
+        ],
+        [
+          "f_imm_toolroom_lathe",
+          2
+        ]
+      ],
+      "B": [
+        [
+          "f_hydraulic_press",
+          6
+        ],
+        [
+          "f_imm_hydraulic_press",
+          2
+        ]
+      ],
+      "C": [
+        [
+          "f_drill_press",
+          6
+        ],
+        [
+          "f_imm_bench_drill_press",
+          2
+        ]
+      ],
+      "D": [
+        [
+          "f_bandsaw",
+          6
+        ],
+        [
+          "f_imm_metal_bandsaw",
+          2
+        ]
+      ],
+      "E": [
+        [
+          "f_tablesaw",
+          6
+        ],
+        [
+          "f_imm_industrial_tablesaw",
+          2
+        ]
+      ],
+      "F": [
+        [
+          "f_planer",
+          6
+        ],
+        [
+          "f_imm_industrial_planer",
+          2
+        ]
+      ],
+      "G": [
+        [
+          "f_workbench",
+          6
+        ],
+        [
+          "f_imm_machine_shop_workbench",
+          2
+        ],
+        [
+          "f_imm_assembly_workbench",
+          2
+        ],
+        [
+          "f_imm_welding_workbench",
+          2
+        ],
+        [
+          "f_imm_industrial_tool_board",
+          2
+        ]
+      ],
+      "H": [
+        [
+          "f_air_compressor",
+          6
+        ],
+        [
+          "f_imm_industrial_air_compressor",
+          2
+        ],
+        [
+          "f_imm_twin_tank_compressor",
+          2
+        ]
+      ],
+      "I": [
+        [
+          "f_machinery_light",
+          6
+        ],
+        [
+          "f_imm_industrial_pump_housing",
+          2
+        ],
+        [
+          "f_imm_gear_reduction_housing",
+          2
+        ],
+        [
+          "f_imm_hydraulic_power_unit",
+          2
+        ],
+        [
+          "f_imm_conveyor_drive_unit",
+          2
+        ],
+        [
+          "f_imm_roller_conveyor_segment",
+          2
+        ],
+        [
+          "f_imm_hose_reel_station",
+          2
+        ]
+      ],
+      "J": [
+        [
+          "f_chemical_mixer",
+          6
+        ],
+        [
+          "f_imm_industrial_mixer",
+          2
+        ]
+      ],
+      "K": [
+        [
+          "f_robotic_arm",
+          6
+        ],
+        [
+          "f_imm_automated_assembly_arm",
+          2
+        ]
+      ],
+      "L": [
+        [
+          "f_control_station",
+          6
+        ],
+        [
+          "f_imm_machinery_control_panel",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_theme_laboratory",
+    "furniture": {
+      "A": [
+        [
+          "f_lab_bench",
+          6
+        ],
+        [
+          "f_imm_resin_lab_counter",
+          2
+        ],
+        [
+          "f_imm_stainless_lab_counter",
+          2
+        ],
+        [
+          "f_imm_chemical_workstation",
+          2
+        ],
+        [
+          "f_imm_specimen_observation_cabinet",
+          2
+        ]
+      ],
+      "B": [
+        [
+          "f_fume_hood",
+          6
+        ],
+        [
+          "f_imm_laboratory_fume_hood",
+          2
+        ],
+        [
+          "f_imm_biosafety_work_cabinet",
+          2
+        ]
+      ],
+      "C": [
+        [
+          "f_centrifuge",
+          6
+        ],
+        [
+          "f_imm_benchtop_centrifuge",
+          2
+        ],
+        [
+          "f_imm_floor_centrifuge",
+          2
+        ]
+      ],
+      "D": [
+        [
+          "f_sample_freezer",
+          6
+        ],
+        [
+          "f_imm_sample_freezer_cabinet",
+          2
+        ]
+      ],
+      "E": [
+        [
+          "f_HPLC",
+          6
+        ],
+        [
+          "f_imm_chromatography_workstation",
+          2
+        ]
+      ],
+      "F": [
+        [
+          "f_GC",
+          6
+        ],
+        [
+          "f_imm_gas_chromatography_unit",
+          2
+        ]
+      ],
+      "G": [
+        [
+          "f_MS",
+          6
+        ],
+        [
+          "f_imm_mass_spectrometer_housing",
+          2
+        ]
+      ],
+      "H": [
+        [
+          "f_electron_microscope",
+          6
+        ],
+        [
+          "f_imm_electron_microscope_station",
+          2
+        ]
+      ],
+      "I": [
+        [
+          "f_machinery_heavy",
+          6
+        ],
+        [
+          "f_imm_containment_pod_housing",
+          2
+        ],
+        [
+          "f_imm_reinforced_sample_chamber",
+          2
+        ]
+      ],
+      "J": [
+        [
+          "f_shower",
+          6
+        ],
+        [
+          "f_imm_laboratory_decontamination_shower",
+          2
+        ]
+      ],
+      "K": [
+        [
+          "f_eyewash",
+          6
+        ],
+        [
+          "f_imm_chemical_emergency_eyewash",
+          2
+        ]
+      ],
+      "L": [
+        [
+          "f_control_station",
+          6
+        ],
+        [
+          "f_imm_research_monitoring_console",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_theme_kitchen",
+    "furniture": {
+      "A": [
+        [
+          "f_fridge",
+          6
+        ],
+        [
+          "f_imm_brushed_steel_refrigerator",
+          2
+        ],
+        [
+          "f_imm_cream_refrigerator",
+          2
+        ],
+        [
+          "f_imm_double_door_refrigerator",
+          2
+        ]
+      ],
+      "B": [
+        [
+          "f_minifridge",
+          6
+        ],
+        [
+          "f_imm_compact_undercounter_fridge",
+          2
+        ]
+      ],
+      "C": [
+        [
+          "f_heavy_duty_fridge",
+          6
+        ],
+        [
+          "f_imm_commercial_upright_fridge",
+          2
+        ]
+      ],
+      "D": [
+        [
+          "f_chest_minifreezer",
+          6
+        ],
+        [
+          "f_imm_chest_freezer",
+          2
+        ]
+      ],
+      "E": [
+        [
+          "f_oven",
+          6
+        ],
+        [
+          "f_imm_electric_range",
+          2
+        ]
+      ],
+      "F": [
+        [
+          "f_gas_oven",
+          6
+        ],
+        [
+          "f_imm_freestanding_gas_range",
+          2
+        ]
+      ],
+      "G": [
+        [
+          "f_gas_oven_microwave_combo",
+          6
+        ],
+        [
+          "f_imm_range_and_microwave_unit",
+          2
+        ]
+      ],
+      "H": [
+        [
+          "f_sink",
+          6
+        ],
+        [
+          "f_imm_porcelain_kitchen_sink",
+          2
+        ],
+        [
+          "f_imm_double_basin_kitchen_sink",
+          2
+        ],
+        [
+          "f_imm_industrial_wash_sink",
+          2
+        ]
+      ],
+      "I": [
+        [
+          "f_counter",
+          6
+        ],
+        [
+          "f_imm_oak_kitchen_counter",
+          2
+        ],
+        [
+          "f_imm_stone_kitchen_counter",
+          2
+        ],
+        [
+          "f_imm_steel_kitchen_counter",
+          2
+        ]
+      ],
+      "J": [
+        [
+          "f_table",
+          6
+        ],
+        [
+          "f_imm_kitchen_island",
+          2
+        ]
+      ],
+      "K": [
+        [
+          "f_dishwasher",
+          6
+        ],
+        [
+          "f_imm_built_in_dishwasher",
+          2
+        ]
+      ],
+      "L": [
+        [
+          "f_metal_table",
+          6
+        ],
+        [
+          "f_imm_restaurant_preparation_table",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_theme_commercial",
+    "furniture": {
+      "A": [
+        [
+          "f_counter",
+          6
+        ],
+        [
+          "f_imm_supermarket_checkout",
+          2
+        ],
+        [
+          "f_imm_convenience_checkout",
+          2
+        ],
+        [
+          "f_imm_department_store_checkout",
+          2
+        ],
+        [
+          "f_imm_curved_reception_counter",
+          2
+        ],
+        [
+          "f_imm_hotel_reception_counter",
+          2
+        ],
+        [
+          "f_imm_ticket_office_counter",
+          2
+        ]
+      ],
+      "B": [
+        [
+          "f_glass_cabinet",
+          6
+        ],
+        [
+          "f_imm_glass_retail_display",
+          2
+        ],
+        [
+          "f_imm_jewelry_display_cabinet",
+          2
+        ]
+      ],
+      "C": [
+        [
+          "f_table",
+          6
+        ],
+        [
+          "f_imm_low_product_display_stand",
+          2
+        ]
+      ],
+      "D": [
+        [
+          "f_mannequin",
+          6
+        ],
+        [
+          "f_imm_clothing_display_mannequin",
+          2
+        ],
+        [
+          "f_imm_tailors_mannequin",
+          2
+        ]
+      ],
+      "E": [
+        [
+          "f_clothing_rail",
+          6
+        ],
+        [
+          "f_imm_clothing_rail",
+          2
+        ]
+      ],
+      "F": [
+        [
+          "f_control_station",
+          6
+        ],
+        [
+          "f_imm_self_service_kiosk_housing",
+          2
+        ]
+      ],
+      "G": [
+        [
+          "f_desk",
+          6
+        ],
+        [
+          "f_imm_service_desk",
+          2
+        ]
+      ],
+      "H": [
+        [
+          "f_sofa",
+          6
+        ],
+        [
+          "f_imm_cafe_booth",
+          2
+        ],
+        [
+          "f_imm_diner_booth",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_theme_office",
+    "furniture": {
+      "A": [
+        [
+          "f_desk",
+          6
+        ],
+        [
+          "f_imm_executive_walnut_desk",
+          2
+        ],
+        [
+          "f_imm_white_workstation_desk",
+          2
+        ],
+        [
+          "f_imm_corner_workstation_desk",
+          2
+        ],
+        [
+          "f_imm_compact_computer_desk",
+          2
+        ],
+        [
+          "f_imm_reception_workstation",
+          2
+        ],
+        [
+          "f_imm_office_printer_station",
+          2
+        ]
+      ],
+      "B": [
+        [
+          "f_table_fancy",
+          6
+        ],
+        [
+          "f_imm_conference_table",
+          2
+        ]
+      ],
+      "C": [
+        [
+          "f_table",
+          6
+        ],
+        [
+          "f_imm_round_meeting_table",
+          2
+        ]
+      ],
+      "D": [
+        [
+          "f_chair",
+          6
+        ],
+        [
+          "f_imm_mesh_office_chair",
+          2
+        ],
+        [
+          "f_imm_visitor_chair",
+          2
+        ],
+        [
+          "f_imm_stackable_meeting_chair",
+          2
+        ]
+      ],
+      "E": [
+        [
+          "f_armchair",
+          6
+        ],
+        [
+          "f_imm_executive_office_chair",
+          2
+        ]
+      ],
+      "F": [
+        [
+          "f_filing_cabinet",
+          6
+        ],
+        [
+          "f_imm_office_filing_unit",
+          2
+        ]
+      ],
+      "G": [
+        [
+          "f_bench",
+          6
+        ],
+        [
+          "f_imm_office_partition_screen",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_theme_bathroom",
+    "furniture": {
+      "A": [
+        [
+          "f_sink",
+          6
+        ],
+        [
+          "f_imm_pedestal_washbasin",
+          2
+        ],
+        [
+          "f_imm_wall_mounted_basin",
+          2
+        ],
+        [
+          "f_imm_vanity_basin",
+          2
+        ],
+        [
+          "f_imm_double_vanity_basin",
+          2
+        ]
+      ],
+      "B": [
+        [
+          "f_toilet",
+          6
+        ],
+        [
+          "f_imm_porcelain_toilet",
+          2
+        ],
+        [
+          "f_imm_compact_toilet",
+          2
+        ],
+        [
+          "f_imm_accessible_toilet",
+          2
+        ]
+      ],
+      "C": [
+        [
+          "f_bathtub",
+          6
+        ],
+        [
+          "f_imm_freestanding_bathtub",
+          2
+        ],
+        [
+          "f_imm_recessed_bathtub",
+          2
+        ]
+      ],
+      "D": [
+        [
+          "f_shower",
+          6
+        ],
+        [
+          "f_imm_corner_shower",
+          2
+        ],
+        [
+          "f_imm_glass_shower_cubicle",
+          2
+        ]
+      ],
+      "E": [
+        [
+          "f_bigmirror",
+          6
+        ],
+        [
+          "f_imm_vanity_mirror",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_theme_medical",
+    "furniture": {
+      "A": [
+        [
+          "f_bed",
+          6
+        ],
+        [
+          "f_imm_adjustable_hospital_bed",
+          2
+        ],
+        [
+          "f_imm_intensive_care_bed",
+          2
+        ]
+      ],
+      "B": [
+        [
+          "f_exam_chair",
+          6
+        ],
+        [
+          "f_imm_examination_couch",
+          2
+        ],
+        [
+          "f_imm_dental_examination_chair",
+          2
+        ],
+        [
+          "f_imm_portable_exam_table",
+          2
+        ]
+      ],
+      "C": [
+        [
+          "f_scan_bed",
+          6
+        ],
+        [
+          "f_imm_operating_examination_table",
+          2
+        ]
+      ],
+      "D": [
+        [
+          "f_IV_pole",
+          6
+        ],
+        [
+          "f_imm_iv_infusion_stand",
+          2
+        ]
+      ],
+      "E": [
+        [
+          "f_control_station",
+          6
+        ],
+        [
+          "f_imm_patient_monitoring_workstation",
+          2
+        ]
+      ],
+      "F": [
+        [
+          "f_dialysis",
+          6
+        ],
+        [
+          "f_imm_dialysis_station",
+          2
+        ]
+      ],
+      "G": [
+        [
+          "f_ventilator",
+          6
+        ],
+        [
+          "f_imm_medical_ventilation_unit",
+          2
+        ]
+      ],
+      "H": [
+        [
+          "f_xray",
+          6
+        ],
+        [
+          "f_imm_radiography_equipment",
+          2
+        ]
+      ],
+      "I": [
+        [
+          "f_autoclave",
+          6
+        ],
+        [
+          "f_imm_clinical_sterilization_unit",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_theme_decorative",
+    "furniture": {
+      "A": [
+        [
+          "f_statue",
+          6
+        ],
+        [
+          "f_imm_marble_bust",
+          2
+        ],
+        [
+          "f_imm_bronze_sculpture",
+          2
+        ],
+        [
+          "f_imm_stone_sculpture",
+          2
+        ],
+        [
+          "f_imm_decorative_column_sculpture",
+          2
+        ]
+      ],
+      "B": [
+        [
+          "f_bigmirror",
+          6
+        ],
+        [
+          "f_imm_large_framed_mirror",
+          2
+        ],
+        [
+          "f_imm_oval_framed_mirror",
+          2
+        ]
+      ],
+      "C": [
+        [
+          "f_bench",
+          6
+        ],
+        [
+          "f_imm_decorative_folding_screen",
+          2
+        ]
+      ],
+      "D": [
+        [
+          "f_indoor_plant",
+          6
+        ],
+        [
+          "f_imm_indoor_bamboo_planter",
+          2
+        ],
+        [
+          "f_imm_indoor_ficus_planter",
+          2
+        ],
+        [
+          "f_imm_ceramic_interior_planter",
+          2
+        ]
+      ],
+      "E": [
+        [
+          "f_birdbath",
+          6
+        ],
+        [
+          "f_imm_ornamental_water_basin",
+          2
+        ]
+      ],
+      "F": [
+        [
+          "f_indoor_flagpole",
+          6
+        ],
+        [
+          "f_imm_decorative_flag_stand",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_theme_maritime",
+    "furniture": {
+      "A": [
+        [
+          "f_control_station",
+          6
+        ],
+        [
+          "f_imm_bridge_navigation_console",
+          2
+        ],
+        [
+          "f_imm_radar_display_station",
+          2
+        ],
+        [
+          "f_imm_engine_room_control_station",
+          2
+        ]
+      ],
+      "B": [
+        [
+          "f_machinery_light",
+          6
+        ],
+        [
+          "f_imm_deck_winch_housing",
+          2
+        ],
+        [
+          "f_imm_anchor_windlass_housing",
+          2
+        ],
+        [
+          "f_imm_bilge_pump_housing",
+          2
+        ]
+      ],
+      "C": [
+        [
+          "f_machinery_heavy",
+          6
+        ],
+        [
+          "f_imm_marine_engine_housing",
+          2
+        ]
+      ],
+      "D": [
+        [
+          "f_cleat",
+          6
+        ],
+        [
+          "f_imm_mooring_cleat",
+          2
+        ]
+      ],
+      "E": [
+        [
+          "f_bitts",
+          6
+        ],
+        [
+          "f_imm_deck_mooring_bitts",
+          2
+        ]
+      ],
+      "F": [
+        [
+          "f_metal_bench",
+          6
+        ],
+        [
+          "f_imm_ship_mess_bench",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_theme_security",
+    "furniture": {
+      "A": [
+        [
+          "f_counter",
+          6
+        ],
+        [
+          "f_imm_checkpoint_counter",
+          2
+        ]
+      ],
+      "B": [
+        [
+          "f_desk",
+          6
+        ],
+        [
+          "f_imm_inspection_workstation",
+          2
+        ]
+      ],
+      "C": [
+        [
+          "f_control_station",
+          6
+        ],
+        [
+          "f_imm_security_monitoring_station",
+          2
+        ]
+      ],
+      "D": [
+        [
+          "f_metal_detector",
+          6
+        ],
+        [
+          "f_imm_walk_through_metal_detector",
+          2
+        ],
+        [
+          "f_imm_inspection_metal_detector",
+          2
+        ]
+      ],
+      "E": [
+        [
+          "f_barricade_road",
+          6
+        ],
+        [
+          "f_imm_checkpoint_road_barrier",
+          2
+        ],
+        [
+          "f_imm_security_divider_barricade",
+          2
+        ]
+      ],
+      "F": [
+        [
+          "f_sandbag_half",
+          6
+        ],
+        [
+          "f_imm_modular_sandbag_barrier",
+          2
+        ]
+      ],
+      "G": [
+        [
+          "f_sandbag_wall",
+          6
+        ],
+        [
+          "f_imm_reinforced_sandbag_barrier",
+          2
+        ]
+      ],
+      "H": [
+        [
+          "f_metal_bench",
+          6
+        ],
+        [
+          "f_imm_guard_station_bench",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_theme_bedroom",
+    "furniture": {
+      "A": [
+        [
+          "f_bed",
+          6
+        ],
+        [
+          "f_imm_oak_framed_bed",
+          2
+        ],
+        [
+          "f_imm_upholstered_bed",
+          2
+        ],
+        [
+          "f_imm_low_platform_bed",
+          2
+        ],
+        [
+          "f_imm_luxury_panel_bed",
+          2
+        ]
+      ],
+      "B": [
+        [
+          "f_bunkbed",
+          6
+        ],
+        [
+          "f_imm_steel_bunk_bed",
+          2
+        ]
+      ],
+      "C": [
+        [
+          "f_dresser",
+          6
+        ],
+        [
+          "f_imm_compact_nightstand",
+          2
+        ],
+        [
+          "f_imm_wooden_dresser",
+          2
+        ]
+      ],
+      "D": [
+        [
+          "f_wardrobe",
+          6
+        ],
+        [
+          "f_imm_bedroom_wardrobe",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_theme_recreation",
+    "furniture": {
+      "A": [
+        [
+          "f_arcade_machine",
+          6
+        ],
+        [
+          "f_imm_retro_arcade_cabinet",
+          2
+        ],
+        [
+          "f_imm_modern_arcade_cabinet",
+          2
+        ]
+      ],
+      "B": [
+        [
+          "f_pinball_machine",
+          6
+        ],
+        [
+          "f_imm_pinball_machine",
+          2
+        ]
+      ],
+      "C": [
+        [
+          "f_pool_table",
+          6
+        ],
+        [
+          "f_imm_club_billiard_table",
+          2
+        ]
+      ],
+      "D": [
+        [
+          "f_piano",
+          6
+        ],
+        [
+          "f_imm_upright_piano",
+          2
+        ]
+      ],
+      "E": [
+        [
+          "f_treadmill",
+          6
+        ],
+        [
+          "f_imm_fitness_treadmill",
+          2
+        ]
+      ],
+      "F": [
+        [
+          "f_ergometer",
+          6
+        ],
+        [
+          "f_imm_rowing_exercise_unit",
+          2
+        ]
+      ],
+      "G": [
+        [
+          "f_speaker_cabinet",
+          6
+        ],
+        [
+          "f_imm_lounge_speaker_cabinet",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_theme_utilities",
+    "furniture": {
+      "A": [
+        [
+          "f_air_conditioner",
+          6
+        ],
+        [
+          "f_imm_building_air_conditioning_unit",
+          2
+        ]
+      ],
+      "B": [
+        [
+          "f_air_filter",
+          6
+        ],
+        [
+          "f_imm_ventilation_filtration_unit",
+          2
+        ]
+      ],
+      "C": [
+        [
+          "f_electrical_conduit",
+          6
+        ],
+        [
+          "f_imm_electrical_conduit_bank",
+          2
+        ]
+      ],
+      "D": [
+        [
+          "f_control_station",
+          6
+        ],
+        [
+          "f_imm_electrical_control_cabinet",
+          2
+        ]
+      ],
+      "E": [
+        [
+          "f_water_heater",
+          6
+        ],
+        [
+          "f_imm_utility_water_heater",
+          2
+        ]
+      ],
+      "F": [
+        [
+          "f_water_heater_family",
+          6
+        ],
+        [
+          "f_imm_commercial_water_heater",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_theme_outdoor",
+    "furniture": {
+      "A": [
+        [
+          "f_bench_park",
+          6
+        ],
+        [
+          "f_imm_slatted_park_bench",
+          2
+        ]
+      ],
+      "B": [
+        [
+          "f_metal_bench",
+          6
+        ],
+        [
+          "f_imm_metal_park_bench",
+          2
+        ]
+      ],
+      "C": [
+        [
+          "f_table",
+          6
+        ],
+        [
+          "f_imm_picnic_table",
+          2
+        ]
+      ],
+      "D": [
+        [
+          "f_planter",
+          6
+        ],
+        [
+          "f_imm_garden_planter_box",
+          2
+        ]
+      ],
+      "E": [
+        [
+          "f_deckchair",
+          6
+        ],
+        [
+          "f_imm_poolside_deckchair",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_theme_survivor",
+    "furniture": {
+      "A": [
+        [
+          "f_workbench",
+          6
+        ],
+        [
+          "f_imm_salvaged_workshop_bench",
+          2
+        ]
+      ],
+      "B": [
+        [
+          "f_makeshift_bed",
+          6
+        ],
+        [
+          "f_imm_makeshift_sleeping_cot",
+          2
+        ]
+      ],
+      "C": [
+        [
+          "f_bench_wooden",
+          6
+        ],
+        [
+          "f_imm_improvised_seating_bench",
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "type": "palette",
+    "id": "imm_theme_storage",
+    "furniture": {
+      "A": [
+        [
+          "f_locker",
+          6
+        ],
+        [
+          "f_imm_industrial_tool_cabinet",
+          2
+        ]
+      ],
+      "B": [
+        [
+          "f_glass_cabinet",
+          6
+        ],
+        [
+          "f_imm_laboratory_equipment_cabinet",
+          2
+        ]
+      ]
+    }
+  }
+]

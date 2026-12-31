@@ -1,0 +1,1581 @@
+[
+  {
+    "type": "recipe",
+    "activity_level": "MODERATE_EXERCISE",
+    "result": "faction_base_ec_scp_infirmary_0",
+    "description": "Survey an empty field for the infirmary.",
+    "category": "CC_BUILDING",
+    "subcategory": "CSC_BUILDING_BASES",
+    "skill_used": "fabrication",
+    "autolearn": false,
+    "never_learn": true,
+    "construction_blueprint": "faction_base_ec_scp_infirmary_0",
+    "blueprint_name": "Infirmary survey",
+    "blueprint_requires": [
+      {
+        "id": "not_an_upgrade"
+      }
+    ],
+    "time": "3 h",
+    "blueprint_provides": [
+      {
+        "id": "ec_scp_infirmary_survey"
+      }
+    ]
+  },
+  {
+    "type": "recipe",
+    "activity_level": "MODERATE_EXERCISE",
+    "result": "ec_scp_infirmary_shell",
+    "description": "Construct a roofed building with two entrances and windows.",
+    "category": "CC_BUILDING",
+    "subcategory": "CSC_BUILDING_BASES",
+    "skill_used": "fabrication",
+    "autolearn": false,
+    "never_learn": true,
+    "construction_blueprint": "ec_scp_infirmary_shell",
+    "blueprint_name": "Build infirmary shell",
+    "blueprint_requires": [
+      {
+        "id": "ec_scp_infirmary_survey"
+      }
+    ],
+    "time": "99 h",
+    "check_blueprint_needs": false,
+    "blueprint_needs": {
+      "time": "99 h",
+      "skills": [
+        [
+          "fabrication",
+          3
+        ]
+      ],
+      "inline": {
+        "qualities": [
+          [
+            {
+              "id": "HAMMER",
+              "level": 2
+            }
+          ],
+          [
+            {
+              "id": "SAW_W",
+              "level": 2
+            }
+          ]
+        ],
+        "components": [
+          [
+            [
+              "2x4",
+              476
+            ]
+          ],
+          [
+            [
+              "wood_panel",
+              192
+            ],
+            [
+              "wood_sheet",
+              96
+            ]
+          ],
+          [
+            [
+              "nail",
+              3460
+            ]
+          ],
+          [
+            [
+              "hinge",
+              4
+            ]
+          ],
+          [
+            [
+              "glass_sheet",
+              2
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "type": "recipe",
+    "activity_level": "MODERATE_EXERCISE",
+    "result": "ec_scp_infirmary_fitout",
+    "description": "Install makeshift bed, makeshift bed, counter, cupboard, table.",
+    "category": "CC_BUILDING",
+    "subcategory": "CSC_BUILDING_BASES",
+    "skill_used": "fabrication",
+    "autolearn": false,
+    "never_learn": true,
+    "construction_blueprint": "ec_scp_infirmary_fitout",
+    "blueprint_name": "Furnish infirmary",
+    "blueprint_requires": [
+      {
+        "id": "ec_scp_infirmary_shell"
+      }
+    ],
+    "time": "10 h",
+    "blueprint_provides": [
+      {
+        "id": "ec_scp_infirmary_fitout_recipes"
+      }
+    ],
+    "check_blueprint_needs": false,
+    "blueprint_needs": {
+      "time": "10 h",
+      "skills": [
+        [
+          "fabrication",
+          2
+        ]
+      ],
+      "inline": {
+        "qualities": [
+          [
+            {
+              "id": "HAMMER",
+              "level": 2
+            }
+          ],
+          [
+            {
+              "id": "SAW_W",
+              "level": 2
+            }
+          ]
+        ],
+        "components": [
+          [
+            [
+              "2x4",
+              17
+            ]
+          ],
+          [
+            [
+              "nail",
+              36
+            ]
+          ],
+          [
+            [
+              "blanket",
+              2
+            ]
+          ],
+          [
+            [
+              "wood_panel",
+              5
+            ],
+            [
+              "wood_sheet",
+              3
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "type": "recipe",
+    "activity_level": "MODERATE_EXERCISE",
+    "result": "ec_scp_infirmary_extra",
+    "description": "Install makeshift bed, rack wood, cupboard.",
+    "category": "CC_BUILDING",
+    "subcategory": "CSC_BUILDING_BASES",
+    "skill_used": "fabrication",
+    "autolearn": false,
+    "never_learn": true,
+    "construction_blueprint": "ec_scp_infirmary_extra",
+    "blueprint_name": "Expand furnishings in infirmary",
+    "blueprint_requires": [
+      {
+        "id": "ec_scp_infirmary_fitout"
+      }
+    ],
+    "time": "6 h",
+    "blueprint_provides": [
+      {
+        "id": "ec_scp_infirmary_extra_recipes"
+      }
+    ],
+    "check_blueprint_needs": false,
+    "blueprint_needs": {
+      "time": "6 h",
+      "skills": [
+        [
+          "fabrication",
+          2
+        ]
+      ],
+      "inline": {
+        "qualities": [
+          [
+            {
+              "id": "HAMMER",
+              "level": 2
+            }
+          ],
+          [
+            {
+              "id": "SAW_W",
+              "level": 2
+            }
+          ]
+        ],
+        "components": [
+          [
+            [
+              "2x4",
+              13
+            ]
+          ],
+          [
+            [
+              "nail",
+              54
+            ]
+          ],
+          [
+            [
+              "blanket",
+              1
+            ]
+          ],
+          [
+            [
+              "wood_panel",
+              6
+            ],
+            [
+              "wood_sheet",
+              3
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "type": "recipe",
+    "activity_level": "MODERATE_EXERCISE",
+    "result": "faction_base_ec_scp_textile_0",
+    "description": "Survey an empty field for the textile shop.",
+    "category": "CC_BUILDING",
+    "subcategory": "CSC_BUILDING_BASES",
+    "skill_used": "fabrication",
+    "autolearn": false,
+    "never_learn": true,
+    "construction_blueprint": "faction_base_ec_scp_textile_0",
+    "blueprint_name": "Textile shop survey",
+    "blueprint_requires": [
+      {
+        "id": "not_an_upgrade"
+      }
+    ],
+    "time": "3 h",
+    "blueprint_provides": [
+      {
+        "id": "ec_scp_textile_survey"
+      }
+    ]
+  },
+  {
+    "type": "recipe",
+    "activity_level": "MODERATE_EXERCISE",
+    "result": "ec_scp_textile_shell",
+    "description": "Construct a roofed building with two entrances and windows.",
+    "category": "CC_BUILDING",
+    "subcategory": "CSC_BUILDING_BASES",
+    "skill_used": "fabrication",
+    "autolearn": false,
+    "never_learn": true,
+    "construction_blueprint": "ec_scp_textile_shell",
+    "blueprint_name": "Build textile shop shell",
+    "blueprint_requires": [
+      {
+        "id": "ec_scp_textile_survey"
+      }
+    ],
+    "time": "60 h",
+    "check_blueprint_needs": false,
+    "blueprint_needs": {
+      "time": "60 h",
+      "skills": [
+        [
+          "fabrication",
+          3
+        ]
+      ],
+      "inline": {
+        "qualities": [
+          [
+            {
+              "id": "HAMMER",
+              "level": 2
+            }
+          ],
+          [
+            {
+              "id": "SAW_W",
+              "level": 2
+            }
+          ]
+        ],
+        "components": [
+          [
+            [
+              "2x4",
+              242
+            ]
+          ],
+          [
+            [
+              "wood_panel",
+              106
+            ],
+            [
+              "wood_sheet",
+              53
+            ]
+          ],
+          [
+            [
+              "nail",
+              1820
+            ]
+          ],
+          [
+            [
+              "hinge",
+              4
+            ]
+          ],
+          [
+            [
+              "glass_sheet",
+              2
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "type": "recipe",
+    "activity_level": "MODERATE_EXERCISE",
+    "result": "ec_scp_textile_fitout",
+    "description": "Install table, rack wood, chair, cupboard.",
+    "category": "CC_BUILDING",
+    "subcategory": "CSC_BUILDING_BASES",
+    "skill_used": "fabrication",
+    "autolearn": false,
+    "never_learn": true,
+    "construction_blueprint": "ec_scp_textile_fitout",
+    "blueprint_name": "Furnish textile shop",
+    "blueprint_requires": [
+      {
+        "id": "ec_scp_textile_shell"
+      }
+    ],
+    "time": "8 h",
+    "blueprint_provides": [
+      {
+        "id": "ec_scp_textile_fitout_recipes"
+      }
+    ],
+    "check_blueprint_needs": false,
+    "blueprint_needs": {
+      "time": "8 h",
+      "skills": [
+        [
+          "fabrication",
+          2
+        ]
+      ],
+      "inline": {
+        "qualities": [
+          [
+            {
+              "id": "HAMMER",
+              "level": 2
+            }
+          ],
+          [
+            {
+              "id": "SAW_W",
+              "level": 2
+            }
+          ]
+        ],
+        "components": [
+          [
+            [
+              "2x4",
+              13
+            ]
+          ],
+          [
+            [
+              "wood_panel",
+              7
+            ],
+            [
+              "wood_sheet",
+              4
+            ]
+          ],
+          [
+            [
+              "nail",
+              56
+            ]
+          ],
+          [
+            [
+              "chair_wood",
+              1
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "type": "recipe",
+    "activity_level": "MODERATE_EXERCISE",
+    "result": "ec_scp_textile_extra",
+    "description": "Install table, rack wood.",
+    "category": "CC_BUILDING",
+    "subcategory": "CSC_BUILDING_BASES",
+    "skill_used": "fabrication",
+    "autolearn": false,
+    "never_learn": true,
+    "construction_blueprint": "ec_scp_textile_extra",
+    "blueprint_name": "Expand furnishings in textile shop",
+    "blueprint_requires": [
+      {
+        "id": "ec_scp_textile_fitout"
+      }
+    ],
+    "time": "4 h",
+    "blueprint_provides": [
+      {
+        "id": "ec_scp_textile_extra_recipes"
+      }
+    ],
+    "check_blueprint_needs": false,
+    "blueprint_needs": {
+      "time": "4 h",
+      "skills": [
+        [
+          "fabrication",
+          2
+        ]
+      ],
+      "inline": {
+        "qualities": [
+          [
+            {
+              "id": "HAMMER",
+              "level": 2
+            }
+          ],
+          [
+            {
+              "id": "SAW_W",
+              "level": 2
+            }
+          ]
+        ],
+        "components": [
+          [
+            [
+              "2x4",
+              10
+            ]
+          ],
+          [
+            [
+              "wood_panel",
+              5
+            ],
+            [
+              "wood_sheet",
+              3
+            ]
+          ],
+          [
+            [
+              "nail",
+              48
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "type": "recipe",
+    "activity_level": "MODERATE_EXERCISE",
+    "result": "faction_base_ec_scp_repair_0",
+    "description": "Survey an empty field for the repair workshop.",
+    "category": "CC_BUILDING",
+    "subcategory": "CSC_BUILDING_BASES",
+    "skill_used": "fabrication",
+    "autolearn": false,
+    "never_learn": true,
+    "construction_blueprint": "faction_base_ec_scp_repair_0",
+    "blueprint_name": "Repair workshop survey",
+    "blueprint_requires": [
+      {
+        "id": "not_an_upgrade"
+      }
+    ],
+    "time": "3 h",
+    "blueprint_provides": [
+      {
+        "id": "ec_scp_repair_survey"
+      }
+    ]
+  },
+  {
+    "type": "recipe",
+    "activity_level": "MODERATE_EXERCISE",
+    "result": "ec_scp_repair_shell",
+    "description": "Construct a roofed building with two entrances and windows.",
+    "category": "CC_BUILDING",
+    "subcategory": "CSC_BUILDING_BASES",
+    "skill_used": "fabrication",
+    "autolearn": false,
+    "never_learn": true,
+    "construction_blueprint": "ec_scp_repair_shell",
+    "blueprint_name": "Build repair workshop shell",
+    "blueprint_requires": [
+      {
+        "id": "ec_scp_repair_survey"
+      }
+    ],
+    "time": "60 h",
+    "check_blueprint_needs": false,
+    "blueprint_needs": {
+      "time": "60 h",
+      "skills": [
+        [
+          "fabrication",
+          3
+        ]
+      ],
+      "inline": {
+        "qualities": [
+          [
+            {
+              "id": "HAMMER",
+              "level": 2
+            }
+          ],
+          [
+            {
+              "id": "SAW_W",
+              "level": 2
+            }
+          ]
+        ],
+        "components": [
+          [
+            [
+              "2x4",
+              242
+            ]
+          ],
+          [
+            [
+              "wood_panel",
+              106
+            ],
+            [
+              "wood_sheet",
+              53
+            ]
+          ],
+          [
+            [
+              "nail",
+              1820
+            ]
+          ],
+          [
+            [
+              "hinge",
+              4
+            ]
+          ],
+          [
+            [
+              "glass_sheet",
+              2
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "type": "recipe",
+    "activity_level": "MODERATE_EXERCISE",
+    "result": "ec_scp_repair_fitout",
+    "description": "Install workbench, rack wood, crate o.",
+    "category": "CC_BUILDING",
+    "subcategory": "CSC_BUILDING_BASES",
+    "skill_used": "fabrication",
+    "autolearn": false,
+    "never_learn": true,
+    "construction_blueprint": "ec_scp_repair_fitout",
+    "blueprint_name": "Furnish repair workshop",
+    "blueprint_requires": [
+      {
+        "id": "ec_scp_repair_shell"
+      }
+    ],
+    "time": "6 h",
+    "blueprint_provides": [
+      {
+        "id": "ec_scp_repair_fitout_recipes"
+      }
+    ],
+    "check_blueprint_needs": false,
+    "blueprint_needs": {
+      "time": "6 h",
+      "skills": [
+        [
+          "fabrication",
+          2
+        ]
+      ],
+      "inline": {
+        "qualities": [
+          [
+            {
+              "id": "HAMMER",
+              "level": 2
+            }
+          ],
+          [
+            {
+              "id": "SAW_W",
+              "level": 2
+            }
+          ]
+        ],
+        "components": [
+          [
+            [
+              "workbench",
+              1
+            ]
+          ],
+          [
+            [
+              "2x4",
+              10
+            ]
+          ],
+          [
+            [
+              "wood_panel",
+              8
+            ],
+            [
+              "wood_sheet",
+              4
+            ]
+          ],
+          [
+            [
+              "nail",
+              64
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "type": "recipe",
+    "activity_level": "MODERATE_EXERCISE",
+    "result": "ec_scp_repair_extra",
+    "description": "Install workbench, rack wood, crate o.",
+    "category": "CC_BUILDING",
+    "subcategory": "CSC_BUILDING_BASES",
+    "skill_used": "fabrication",
+    "autolearn": false,
+    "never_learn": true,
+    "construction_blueprint": "ec_scp_repair_extra",
+    "blueprint_name": "Expand furnishings in repair workshop",
+    "blueprint_requires": [
+      {
+        "id": "ec_scp_repair_fitout"
+      }
+    ],
+    "time": "6 h",
+    "blueprint_provides": [
+      {
+        "id": "ec_scp_repair_extra_recipes"
+      }
+    ],
+    "check_blueprint_needs": false,
+    "blueprint_needs": {
+      "time": "6 h",
+      "skills": [
+        [
+          "fabrication",
+          2
+        ]
+      ],
+      "inline": {
+        "qualities": [
+          [
+            {
+              "id": "HAMMER",
+              "level": 2
+            }
+          ],
+          [
+            {
+              "id": "SAW_W",
+              "level": 2
+            }
+          ]
+        ],
+        "components": [
+          [
+            [
+              "workbench",
+              1
+            ]
+          ],
+          [
+            [
+              "2x4",
+              10
+            ]
+          ],
+          [
+            [
+              "wood_panel",
+              8
+            ],
+            [
+              "wood_sheet",
+              4
+            ]
+          ],
+          [
+            [
+              "nail",
+              64
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "type": "recipe",
+    "activity_level": "MODERATE_EXERCISE",
+    "result": "faction_base_ec_scp_preservation_0",
+    "description": "Survey an empty field for the preservation kitchen.",
+    "category": "CC_BUILDING",
+    "subcategory": "CSC_BUILDING_BASES",
+    "skill_used": "fabrication",
+    "autolearn": false,
+    "never_learn": true,
+    "construction_blueprint": "faction_base_ec_scp_preservation_0",
+    "blueprint_name": "Preservation kitchen survey",
+    "blueprint_requires": [
+      {
+        "id": "not_an_upgrade"
+      }
+    ],
+    "time": "3 h",
+    "blueprint_provides": [
+      {
+        "id": "ec_scp_preservation_survey"
+      }
+    ]
+  },
+  {
+    "type": "recipe",
+    "activity_level": "MODERATE_EXERCISE",
+    "result": "ec_scp_preservation_shell",
+    "description": "Construct a roofed building with two entrances and windows.",
+    "category": "CC_BUILDING",
+    "subcategory": "CSC_BUILDING_BASES",
+    "skill_used": "fabrication",
+    "autolearn": false,
+    "never_learn": true,
+    "construction_blueprint": "ec_scp_preservation_shell",
+    "blueprint_name": "Build preservation kitchen shell",
+    "blueprint_requires": [
+      {
+        "id": "ec_scp_preservation_survey"
+      }
+    ],
+    "time": "81 h",
+    "check_blueprint_needs": false,
+    "blueprint_needs": {
+      "time": "81 h",
+      "skills": [
+        [
+          "fabrication",
+          3
+        ]
+      ],
+      "inline": {
+        "qualities": [
+          [
+            {
+              "id": "HAMMER",
+              "level": 2
+            }
+          ],
+          [
+            {
+              "id": "SAW_W",
+              "level": 2
+            }
+          ]
+        ],
+        "components": [
+          [
+            [
+              "2x4",
+              326
+            ]
+          ],
+          [
+            [
+              "wood_panel",
+              142
+            ],
+            [
+              "wood_sheet",
+              71
+            ]
+          ],
+          [
+            [
+              "nail",
+              2460
+            ]
+          ],
+          [
+            [
+              "hinge",
+              4
+            ]
+          ],
+          [
+            [
+              "glass_sheet",
+              2
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "type": "recipe",
+    "activity_level": "MODERATE_EXERCISE",
+    "result": "ec_scp_preservation_fitout",
+    "description": "Install brazier, counter, cupboard, table.",
+    "category": "CC_BUILDING",
+    "subcategory": "CSC_BUILDING_BASES",
+    "skill_used": "fabrication",
+    "autolearn": false,
+    "never_learn": true,
+    "construction_blueprint": "ec_scp_preservation_fitout",
+    "blueprint_name": "Furnish preservation kitchen",
+    "blueprint_requires": [
+      {
+        "id": "ec_scp_preservation_shell"
+      }
+    ],
+    "time": "8 h",
+    "blueprint_provides": [
+      {
+        "id": "ec_scp_preservation_fitout_recipes"
+      }
+    ],
+    "blueprint_resources": [
+      "fake_fireplace",
+      "pot"
+    ],
+    "check_blueprint_needs": false,
+    "blueprint_needs": {
+      "time": "8 h",
+      "skills": [
+        [
+          "fabrication",
+          2
+        ]
+      ],
+      "inline": {
+        "qualities": [
+          [
+            {
+              "id": "HAMMER",
+              "level": 2
+            }
+          ],
+          [
+            {
+              "id": "SAW_W",
+              "level": 2
+            }
+          ]
+        ],
+        "components": [
+          [
+            [
+              "brazier",
+              1
+            ]
+          ],
+          [
+            [
+              "2x4",
+              9
+            ]
+          ],
+          [
+            [
+              "wood_panel",
+              5
+            ],
+            [
+              "wood_sheet",
+              3
+            ]
+          ],
+          [
+            [
+              "nail",
+              24
+            ]
+          ],
+          [
+            [
+              "pot",
+              1
+            ]
+          ],
+          [
+            [
+              "pan",
+              1
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "type": "recipe",
+    "activity_level": "MODERATE_EXERCISE",
+    "result": "ec_scp_preservation_extra",
+    "description": "Install smoking rack, smoking rack, rack wood.",
+    "category": "CC_BUILDING",
+    "subcategory": "CSC_BUILDING_BASES",
+    "skill_used": "fabrication",
+    "autolearn": false,
+    "never_learn": true,
+    "construction_blueprint": "ec_scp_preservation_extra",
+    "blueprint_name": "Expand furnishings in preservation kitchen",
+    "blueprint_requires": [
+      {
+        "id": "ec_scp_preservation_fitout"
+      }
+    ],
+    "time": "6 h",
+    "blueprint_provides": [
+      {
+        "id": "ec_scp_preservation_extra_recipes"
+      }
+    ],
+    "blueprint_resources": [
+      "fake_char_smoker",
+      "fake_char_smoker"
+    ],
+    "check_blueprint_needs": false,
+    "blueprint_needs": {
+      "time": "6 h",
+      "skills": [
+        [
+          "fabrication",
+          2
+        ]
+      ],
+      "inline": {
+        "qualities": [
+          [
+            {
+              "id": "HAMMER",
+              "level": 2
+            }
+          ],
+          [
+            {
+              "id": "SAW_W",
+              "level": 2
+            }
+          ]
+        ],
+        "components": [
+          [
+            [
+              "stick",
+              32
+            ]
+          ],
+          [
+            [
+              "rock",
+              16
+            ]
+          ],
+          [
+            [
+              "2x4",
+              6
+            ]
+          ],
+          [
+            [
+              "wood_panel",
+              4
+            ],
+            [
+              "wood_sheet",
+              2
+            ]
+          ],
+          [
+            [
+              "nail",
+              40
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "type": "recipe",
+    "activity_level": "MODERATE_EXERCISE",
+    "result": "faction_base_ec_scp_bunkhouse_0",
+    "description": "Survey an empty field for the bunkhouse.",
+    "category": "CC_BUILDING",
+    "subcategory": "CSC_BUILDING_BASES",
+    "skill_used": "fabrication",
+    "autolearn": false,
+    "never_learn": true,
+    "construction_blueprint": "faction_base_ec_scp_bunkhouse_0",
+    "blueprint_name": "Bunkhouse survey",
+    "blueprint_requires": [
+      {
+        "id": "not_an_upgrade"
+      }
+    ],
+    "time": "3 h",
+    "blueprint_provides": [
+      {
+        "id": "ec_scp_bunkhouse_survey"
+      }
+    ]
+  },
+  {
+    "type": "recipe",
+    "activity_level": "MODERATE_EXERCISE",
+    "result": "ec_scp_bunkhouse_shell",
+    "description": "Construct a roofed building with two entrances and windows.",
+    "category": "CC_BUILDING",
+    "subcategory": "CSC_BUILDING_BASES",
+    "skill_used": "fabrication",
+    "autolearn": false,
+    "never_learn": true,
+    "construction_blueprint": "ec_scp_bunkhouse_shell",
+    "blueprint_name": "Build bunkhouse shell",
+    "blueprint_requires": [
+      {
+        "id": "ec_scp_bunkhouse_survey"
+      }
+    ],
+    "time": "127 h",
+    "check_blueprint_needs": false,
+    "blueprint_needs": {
+      "time": "127 h",
+      "skills": [
+        [
+          "fabrication",
+          3
+        ]
+      ],
+      "inline": {
+        "qualities": [
+          [
+            {
+              "id": "HAMMER",
+              "level": 2
+            }
+          ],
+          [
+            {
+              "id": "SAW_W",
+              "level": 2
+            }
+          ]
+        ],
+        "components": [
+          [
+            [
+              "2x4",
+              620
+            ]
+          ],
+          [
+            [
+              "wood_panel",
+              248
+            ],
+            [
+              "wood_sheet",
+              124
+            ]
+          ],
+          [
+            [
+              "nail",
+              4500
+            ]
+          ],
+          [
+            [
+              "hinge",
+              4
+            ]
+          ],
+          [
+            [
+              "glass_sheet",
+              2
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "type": "recipe",
+    "activity_level": "MODERATE_EXERCISE",
+    "result": "ec_scp_bunkhouse_fitout",
+    "description": "Install makeshift bed, makeshift bed, makeshift bed, makeshift bed.",
+    "category": "CC_BUILDING",
+    "subcategory": "CSC_BUILDING_BASES",
+    "skill_used": "fabrication",
+    "autolearn": false,
+    "never_learn": true,
+    "construction_blueprint": "ec_scp_bunkhouse_fitout",
+    "blueprint_name": "Furnish bunkhouse",
+    "blueprint_requires": [
+      {
+        "id": "ec_scp_bunkhouse_shell"
+      }
+    ],
+    "time": "8 h",
+    "blueprint_provides": [
+      {
+        "id": "ec_scp_bunkhouse_fitout_recipes"
+      }
+    ],
+    "check_blueprint_needs": false,
+    "blueprint_needs": {
+      "time": "8 h",
+      "skills": [
+        [
+          "fabrication",
+          2
+        ]
+      ],
+      "inline": {
+        "qualities": [
+          [
+            {
+              "id": "HAMMER",
+              "level": 2
+            }
+          ],
+          [
+            {
+              "id": "SAW_W",
+              "level": 2
+            }
+          ]
+        ],
+        "components": [
+          [
+            [
+              "2x4",
+              16
+            ]
+          ],
+          [
+            [
+              "nail",
+              24
+            ]
+          ],
+          [
+            [
+              "blanket",
+              4
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "type": "recipe",
+    "activity_level": "MODERATE_EXERCISE",
+    "result": "ec_scp_bunkhouse_extra",
+    "description": "Install makeshift bed, makeshift bed, makeshift bed, makeshift bed, dresser, dresser.",
+    "category": "CC_BUILDING",
+    "subcategory": "CSC_BUILDING_BASES",
+    "skill_used": "fabrication",
+    "autolearn": false,
+    "never_learn": true,
+    "construction_blueprint": "ec_scp_bunkhouse_extra",
+    "blueprint_name": "Expand furnishings in bunkhouse",
+    "blueprint_requires": [
+      {
+        "id": "ec_scp_bunkhouse_fitout"
+      }
+    ],
+    "time": "12 h",
+    "check_blueprint_needs": false,
+    "blueprint_needs": {
+      "time": "12 h",
+      "skills": [
+        [
+          "fabrication",
+          2
+        ]
+      ],
+      "inline": {
+        "qualities": [
+          [
+            {
+              "id": "HAMMER",
+              "level": 2
+            }
+          ],
+          [
+            {
+              "id": "SAW_W",
+              "level": 2
+            }
+          ]
+        ],
+        "components": [
+          [
+            [
+              "2x4",
+              24
+            ]
+          ],
+          [
+            [
+              "nail",
+              40
+            ]
+          ],
+          [
+            [
+              "blanket",
+              4
+            ]
+          ],
+          [
+            [
+              "wood_panel",
+              2
+            ],
+            [
+              "wood_sheet",
+              1
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "type": "recipe",
+    "activity_level": "MODERATE_EXERCISE",
+    "result": "faction_base_ec_scp_storehouse_0",
+    "description": "Survey an empty field for the communal storehouse.",
+    "category": "CC_BUILDING",
+    "subcategory": "CSC_BUILDING_BASES",
+    "skill_used": "fabrication",
+    "autolearn": false,
+    "never_learn": true,
+    "construction_blueprint": "faction_base_ec_scp_storehouse_0",
+    "blueprint_name": "Communal storehouse survey",
+    "blueprint_requires": [
+      {
+        "id": "not_an_upgrade"
+      }
+    ],
+    "time": "3 h",
+    "blueprint_provides": [
+      {
+        "id": "ec_scp_storehouse_survey"
+      }
+    ]
+  },
+  {
+    "type": "recipe",
+    "activity_level": "MODERATE_EXERCISE",
+    "result": "ec_scp_storehouse_shell",
+    "description": "Construct a roofed building with two entrances and windows.",
+    "category": "CC_BUILDING",
+    "subcategory": "CSC_BUILDING_BASES",
+    "skill_used": "fabrication",
+    "autolearn": false,
+    "never_learn": true,
+    "construction_blueprint": "ec_scp_storehouse_shell",
+    "blueprint_name": "Build communal storehouse shell",
+    "blueprint_requires": [
+      {
+        "id": "ec_scp_storehouse_survey"
+      }
+    ],
+    "time": "81 h",
+    "check_blueprint_needs": false,
+    "blueprint_needs": {
+      "time": "81 h",
+      "skills": [
+        [
+          "fabrication",
+          3
+        ]
+      ],
+      "inline": {
+        "qualities": [
+          [
+            {
+              "id": "HAMMER",
+              "level": 2
+            }
+          ],
+          [
+            {
+              "id": "SAW_W",
+              "level": 2
+            }
+          ]
+        ],
+        "components": [
+          [
+            [
+              "2x4",
+              326
+            ]
+          ],
+          [
+            [
+              "wood_panel",
+              142
+            ],
+            [
+              "wood_sheet",
+              71
+            ]
+          ],
+          [
+            [
+              "nail",
+              2460
+            ]
+          ],
+          [
+            [
+              "hinge",
+              4
+            ]
+          ],
+          [
+            [
+              "glass_sheet",
+              2
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "type": "recipe",
+    "activity_level": "MODERATE_EXERCISE",
+    "result": "ec_scp_storehouse_fitout",
+    "description": "Install rack wood, rack wood, crate o, crate o.",
+    "category": "CC_BUILDING",
+    "subcategory": "CSC_BUILDING_BASES",
+    "skill_used": "fabrication",
+    "autolearn": false,
+    "never_learn": true,
+    "construction_blueprint": "ec_scp_storehouse_fitout",
+    "blueprint_name": "Furnish communal storehouse",
+    "blueprint_requires": [
+      {
+        "id": "ec_scp_storehouse_shell"
+      }
+    ],
+    "time": "8 h",
+    "check_blueprint_needs": false,
+    "blueprint_needs": {
+      "time": "8 h",
+      "skills": [
+        [
+          "fabrication",
+          2
+        ]
+      ],
+      "inline": {
+        "qualities": [
+          [
+            {
+              "id": "HAMMER",
+              "level": 2
+            }
+          ],
+          [
+            {
+              "id": "SAW_W",
+              "level": 2
+            }
+          ]
+        ],
+        "components": [
+          [
+            [
+              "2x4",
+              20
+            ]
+          ],
+          [
+            [
+              "wood_panel",
+              16
+            ],
+            [
+              "wood_sheet",
+              8
+            ]
+          ],
+          [
+            [
+              "nail",
+              128
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "type": "recipe",
+    "activity_level": "MODERATE_EXERCISE",
+    "result": "ec_scp_storehouse_extra",
+    "description": "Install bookcase, table, chair, chair.",
+    "category": "CC_BUILDING",
+    "subcategory": "CSC_BUILDING_BASES",
+    "skill_used": "fabrication",
+    "autolearn": false,
+    "never_learn": true,
+    "construction_blueprint": "ec_scp_storehouse_extra",
+    "blueprint_name": "Expand furnishings in communal storehouse",
+    "blueprint_requires": [
+      {
+        "id": "ec_scp_storehouse_fitout"
+      }
+    ],
+    "time": "8 h",
+    "check_blueprint_needs": false,
+    "blueprint_needs": {
+      "time": "8 h",
+      "skills": [
+        [
+          "fabrication",
+          2
+        ]
+      ],
+      "inline": {
+        "qualities": [
+          [
+            {
+              "id": "HAMMER",
+              "level": 2
+            }
+          ],
+          [
+            {
+              "id": "SAW_W",
+              "level": 2
+            }
+          ]
+        ],
+        "components": [
+          [
+            [
+              "2x4",
+              10
+            ]
+          ],
+          [
+            [
+              "wood_panel",
+              3
+            ],
+            [
+              "wood_sheet",
+              2
+            ]
+          ],
+          [
+            [
+              "nail",
+              24
+            ]
+          ],
+          [
+            [
+              "chair_wood",
+              2
+            ]
+          ]
+        ]
+      }
+    }
+  }
+]

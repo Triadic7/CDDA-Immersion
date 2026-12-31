@@ -1,0 +1,50 @@
+[
+  {
+    "type": "emit",
+    "id": "ec_zde_chill",
+    "field": "fd_cold_air2",
+    "qty": 3,
+    "intensity": 1,
+    "chance": 70
+  },
+  {
+    "type": "emit",
+    "id": "ec_zde_heat",
+    "field": "fd_hot_air2",
+    "qty": 3,
+    "intensity": 1,
+    "chance": 70
+  },
+  {
+    "type": "emit",
+    "id": "ec_zde_web",
+    "field": "fd_web",
+    "qty": 1,
+    "intensity": 1,
+    "chance": 65
+  },
+  {
+    "type": "emit",
+    "id": "ec_zde_sap",
+    "field": "fd_sap",
+    "qty": 1,
+    "intensity": 1,
+    "chance": 65
+  },
+  {
+    "type": "emit",
+    "id": "ec_zde_dust",
+    "field": "fd_dust",
+    "qty": 2,
+    "intensity": 1,
+    "chance": 70
+  },
+  {
+    "type": "emit",
+    "id": "ec_zde_dazzle",
+    "field": "fd_dazzling",
+    "qty": 1,
+    "intensity": 1,
+    "chance": 60
+  }
+]

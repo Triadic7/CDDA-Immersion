@@ -1,0 +1,160 @@
+[
+  {
+    "type": "profession",
+    "id": "imm_anomaly_runner",
+    "name": "Anomaly Runner",
+    "description": "You have learned to travel light, listen to the radio, and keep your distance from things that defy explanation.  Armed with a pistol and a few supplies, you head into the ruined world in search of answers.",
+    "npc_background": "BG_survival_story_ECCENTRIC",
+    "points": 3,
+    "skills": [
+      {
+        "name": "survival",
+        "level": 3
+      },
+      {
+        "name": "gun",
+        "level": 2
+      },
+      {
+        "name": "pistol",
+        "level": 2
+      },
+      {
+        "name": "melee",
+        "level": 1
+      },
+      {
+        "name": "firstaid",
+        "level": 1
+      }
+    ],
+    "proficiencies": [
+      "prof_auto_pistols_familiar",
+      "prof_knives_familiar"
+    ],
+    "items": {
+      "both": {
+        "entries": [
+          {
+            "item": "pants_army"
+          },
+          {
+            "item": "combat_shirt"
+          },
+          {
+            "item": "jacket_leather"
+          },
+          {
+            "item": "socks"
+          },
+          {
+            "item": "boots_combat"
+          },
+          {
+            "item": "leather_belt"
+          },
+          {
+            "item": "backpack"
+          },
+          {
+            "item": "knife_folding"
+          },
+          {
+            "item": "wristwatch"
+          },
+          {
+            "group": "charged_smart_phone"
+          },
+          {
+            "group": "starter_wallet_full"
+          },
+          {
+            "group": "charged_matches"
+          },
+          {
+            "item": "light_battery_cell",
+            "ammo-item": "battery",
+            "charges": 100,
+            "container-item": "radio"
+          },
+          {
+            "item": "water_clean",
+            "charges": 4,
+            "container-item": "canteen"
+          },
+          {
+            "item": "protein_bar_evac",
+            "count": 3
+          },
+          {
+            "item": "m9",
+            "ammo-item": "9mm",
+            "charges": 15,
+            "container-item": "holster"
+          },
+          {
+            "item": "m9mag",
+            "ammo-item": "9mm",
+            "charges": 15
+          },
+          {
+            "item": "m9mag",
+            "ammo-item": "9mm",
+            "charges": 15
+          }
+        ]
+      },
+      "male": {
+        "entries": [
+          {
+            "item": "boxer_shorts"
+          }
+        ]
+      },
+      "female": {
+        "entries": [
+          {
+            "item": "sports_bra"
+          },
+          {
+            "item": "boy_shorts"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "scenario",
+    "id": "imm_anomaly_runner_wanderer",
+    "name": "Unknown Territory",
+    "points": 0,
+    "description": "The road behind you is gone, and the world ahead is unfamiliar.  Your equipment is all you have, and the radio may be your only link to other survivors.",
+    "start_name": "Unknown Territory",
+    "allowed_locs": [
+      "sloc_field",
+      "sloc_forest",
+      "sloc_road",
+      "sloc_cabin",
+      "sloc_hermit_shack",
+      "sloc_campsite",
+      "sloc_campground",
+      "sloc_farm_survivalist",
+      "sloc_gas_station",
+      "sloc_house",
+      "sloc_house_boarded",
+      "sloc_garage",
+      "sloc_grocery_store",
+      "sloc_shelter_a",
+      "sloc_shelter_b",
+      "sloc_shelter_c"
+    ],
+    "professions": [
+      "imm_anomaly_runner"
+    ],
+    "reveal_locale": false,
+    "distance_initial_visibility": 0,
+    "flags": [
+      "LONE_START"
+    ]
+  }
+]

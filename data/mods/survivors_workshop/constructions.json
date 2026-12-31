@@ -1,0 +1,557 @@
+[
+  {
+    "type": "construction_group",
+    "id": "ec_sw_build_rough_bench",
+    "name": "Build a rough workshop bench"
+  },
+  {
+    "type": "construction_group",
+    "id": "ec_sw_build_carpentry_bench",
+    "name": "Build a carpenter's bench"
+  },
+  {
+    "type": "construction_group",
+    "id": "ec_sw_build_vise_bench",
+    "name": "Build a vise-equipped workbench"
+  },
+  {
+    "type": "construction_group",
+    "id": "ec_sw_build_precision_bench",
+    "name": "Build a precision workbench"
+  },
+  {
+    "type": "construction_group",
+    "id": "ec_sw_build_assembly_table",
+    "name": "Build a reinforced assembly table"
+  },
+  {
+    "type": "construction_group",
+    "id": "ec_sw_build_parts_shelf",
+    "name": "Build a workshop parts shelf"
+  },
+  {
+    "type": "construction_group",
+    "id": "ec_sw_build_lumber_rack",
+    "name": "Build a lumber storage rack"
+  },
+  {
+    "type": "construction_group",
+    "id": "ec_sw_build_tool_cabinet",
+    "name": "Build a workshop tool cabinet"
+  },
+  {
+    "type": "construction_group",
+    "id": "ec_sw_build_stock_rack",
+    "name": "Build a heavy metal stock rack"
+  },
+  {
+    "type": "construction",
+    "id": "ec_sw_constr_rough_bench",
+    "group": "ec_sw_build_rough_bench",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        1
+      ]
+    ],
+    "time": "60 m",
+    "qualities": [
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ],
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "2x4",
+          8
+        ]
+      ],
+      [
+        [
+          "nail",
+          28
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_ec_sw_rough_bench",
+    "activity_level": "MODERATE_EXERCISE"
+  },
+  {
+    "type": "construction",
+    "id": "ec_sw_constr_carpentry_bench",
+    "group": "ec_sw_build_carpentry_bench",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        3
+      ]
+    ],
+    "time": "120 m",
+    "qualities": [
+      [
+        {
+          "id": "SAW_W",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "DRILL",
+          "level": 1
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "2x4",
+          10
+        ]
+      ],
+      [
+        [
+          "wood_panel",
+          1
+        ]
+      ],
+      [
+        [
+          "nail",
+          40
+        ]
+      ],
+      [
+        [
+          "clamp",
+          1
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_ec_sw_carpentry_bench",
+    "activity_level": "MODERATE_EXERCISE"
+  },
+  {
+    "type": "construction",
+    "id": "ec_sw_constr_vise_bench",
+    "group": "ec_sw_build_vise_bench",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        3
+      ]
+    ],
+    "time": "30 m",
+    "qualities": [
+      [
+        {
+          "id": "DRILL",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "WRENCH",
+          "level": 2
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "workbench",
+          1
+        ]
+      ],
+      [
+        [
+          "bench_vise",
+          1
+        ]
+      ],
+      [
+        [
+          "nuts_bolts",
+          8
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_ec_sw_vise_bench",
+    "activity_level": "MODERATE_EXERCISE"
+  },
+  {
+    "type": "construction",
+    "id": "ec_sw_constr_precision_bench",
+    "group": "ec_sw_build_precision_bench",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        4
+      ]
+    ],
+    "time": "75 m",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "workbench",
+          1
+        ]
+      ],
+      [
+        [
+          "sheet_metal_small",
+          4
+        ]
+      ],
+      [
+        [
+          "nuts_bolts",
+          12
+        ]
+      ],
+      [
+        [
+          "hand_drill",
+          1
+        ]
+      ],
+      [
+        [
+          "metal_file",
+          1
+        ]
+      ],
+      [
+        [
+          "screwdriver_set",
+          1
+        ]
+      ],
+      [
+        [
+          "wrench",
+          1
+        ]
+      ],
+      [
+        [
+          "pliers_locking",
+          1
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_ec_sw_precision_bench",
+    "activity_level": "MODERATE_EXERCISE"
+  },
+  {
+    "type": "construction",
+    "id": "ec_sw_constr_assembly_table",
+    "group": "ec_sw_build_assembly_table",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        5
+      ]
+    ],
+    "time": "150 m",
+    "qualities": [
+      [
+        {
+          "id": "DRILL",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "SAW_M",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "WRENCH",
+          "level": 2
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "workbench",
+          1
+        ]
+      ],
+      [
+        [
+          "sheet_metal",
+          2
+        ]
+      ],
+      [
+        [
+          "pipe",
+          8
+        ]
+      ],
+      [
+        [
+          "nuts_bolts",
+          28
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_ec_sw_assembly_table",
+    "activity_level": "MODERATE_EXERCISE"
+  },
+  {
+    "type": "construction",
+    "id": "ec_sw_constr_parts_shelf",
+    "group": "ec_sw_build_parts_shelf",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        1
+      ]
+    ],
+    "time": "45 m",
+    "qualities": [
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ],
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "2x4",
+          5
+        ]
+      ],
+      [
+        [
+          "wood_panel",
+          1
+        ]
+      ],
+      [
+        [
+          "nail",
+          24
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_ec_sw_parts_shelf",
+    "activity_level": "MODERATE_EXERCISE"
+  },
+  {
+    "type": "construction",
+    "id": "ec_sw_constr_lumber_rack",
+    "group": "ec_sw_build_lumber_rack",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        2
+      ]
+    ],
+    "time": "100 m",
+    "qualities": [
+      [
+        {
+          "id": "SAW_W",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "2x4",
+          12
+        ]
+      ],
+      [
+        [
+          "wood_panel",
+          2
+        ]
+      ],
+      [
+        [
+          "nail",
+          48
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_ec_sw_lumber_rack",
+    "activity_level": "MODERATE_EXERCISE"
+  },
+  {
+    "type": "construction",
+    "id": "ec_sw_constr_tool_cabinet",
+    "group": "ec_sw_build_tool_cabinet",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        3
+      ]
+    ],
+    "time": "90 m",
+    "qualities": [
+      [
+        {
+          "id": "SAW_M",
+          "level": 1
+        }
+      ],
+      [
+        {
+          "id": "DRILL",
+          "level": 1
+        }
+      ],
+      [
+        {
+          "id": "WRENCH",
+          "level": 1
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "sheet_metal",
+          2
+        ]
+      ],
+      [
+        [
+          "pipe",
+          4
+        ]
+      ],
+      [
+        [
+          "hinge",
+          4
+        ]
+      ],
+      [
+        [
+          "nuts_bolts",
+          20
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_ec_sw_tool_cabinet",
+    "activity_level": "MODERATE_EXERCISE"
+  },
+  {
+    "type": "construction",
+    "id": "ec_sw_constr_stock_rack",
+    "group": "ec_sw_build_stock_rack",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        4
+      ]
+    ],
+    "time": "120 m",
+    "qualities": [
+      [
+        {
+          "id": "SAW_M",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "DRILL",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "WRENCH",
+          "level": 2
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "sheet_metal",
+          6
+        ]
+      ],
+      [
+        [
+          "pipe",
+          12
+        ]
+      ],
+      [
+        [
+          "nuts_bolts",
+          48
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_ec_sw_stock_rack",
+    "activity_level": "MODERATE_EXERCISE"
+  }
+]

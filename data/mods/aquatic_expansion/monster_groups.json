@@ -1,0 +1,295 @@
+[
+  {
+    "type": "monstergroup",
+    "id": "ec_aq_early_evolution",
+    "monsters": [
+      {
+        "monster": "ec_aq_barnacle",
+        "weight": 40
+      },
+      {
+        "monster": "ec_aq_undertow",
+        "weight": 30
+      },
+      {
+        "monster": "ec_aq_floater",
+        "weight": 20
+      },
+      {
+        "monster": "ec_aq_crawler",
+        "weight": 10
+      }
+    ]
+  },
+  {
+    "type": "monstergroup",
+    "id": "ec_aq_dock_zombies",
+    "monsters": [
+      {
+        "monster": "ec_aq_waterlogged",
+        "weight": 30
+      },
+      {
+        "monster": "ec_aq_deckhand",
+        "weight": 22
+      },
+      {
+        "monster": "mon_zombie",
+        "weight": 38
+      },
+      {
+        "monster": "mon_zombie_tough",
+        "weight": 10
+      }
+    ]
+  },
+  {
+    "type": "monstergroup",
+    "id": "ec_aq_water_edge",
+    "monsters": [
+      {
+        "monster": "ec_aq_waterlogged",
+        "weight": 35
+      },
+      {
+        "monster": "ec_aq_deckhand",
+        "weight": 16
+      },
+      {
+        "monster": "ec_aq_lamprey",
+        "weight": 12
+      },
+      {
+        "monster": "ec_aq_snapper",
+        "weight": 14
+      },
+      {
+        "monster": "ec_aq_razorfin",
+        "weight": 9
+      },
+      {
+        "monster": "ec_aq_eel",
+        "weight": 9
+      },
+      {
+        "monster": "ec_aq_crayfish",
+        "weight": 5
+      }
+    ]
+  },
+  {
+    "type": "monstergroup",
+    "id": "GROUP_RIVER",
+    "monsters": [
+      {
+        "monster": "ec_aq_waterlogged",
+        "weight": 3,
+        "cost_multiplier": 5,
+        "pack_size": [
+          1,
+          1
+        ]
+      },
+      {
+        "monster": "ec_aq_lamprey",
+        "weight": 2,
+        "cost_multiplier": 6,
+        "pack_size": [
+          1,
+          1
+        ],
+        "starts": "45 days"
+      },
+      {
+        "monster": "ec_aq_snapper",
+        "weight": 2,
+        "cost_multiplier": 12,
+        "pack_size": [
+          1,
+          1
+        ],
+        "starts": "65 days"
+      },
+      {
+        "monster": "ec_aq_eel",
+        "weight": 1,
+        "cost_multiplier": 12,
+        "pack_size": [
+          1,
+          1
+        ],
+        "starts": "100 days"
+      },
+      {
+        "monster": "ec_aq_razorfin",
+        "weight": 1,
+        "cost_multiplier": 12,
+        "pack_size": [
+          1,
+          1
+        ],
+        "starts": "90 days"
+      },
+      {
+        "monster": "ec_aq_crayfish",
+        "weight": 1,
+        "cost_multiplier": 20,
+        "pack_size": [
+          1,
+          1
+        ],
+        "starts": "180 days"
+      }
+    ]
+  },
+  {
+    "type": "monstergroup",
+    "id": "GROUP_OCEAN_SHORE",
+    "monsters": [
+      {
+        "monster": "ec_aq_waterlogged",
+        "weight": 1,
+        "cost_multiplier": 8,
+        "pack_size": [
+          1,
+          1
+        ]
+      },
+      {
+        "monster": "ec_aq_deckhand",
+        "weight": 1,
+        "cost_multiplier": 8,
+        "pack_size": [
+          1,
+          1
+        ]
+      },
+      {
+        "monster": "ec_aq_gull",
+        "weight": 1,
+        "cost_multiplier": 7,
+        "pack_size": [
+          1,
+          1
+        ]
+      },
+      {
+        "monster": "ec_aq_razorfin",
+        "weight": 1,
+        "cost_multiplier": 12,
+        "pack_size": [
+          1,
+          1
+        ],
+        "starts": "100 days"
+      }
+    ]
+  },
+  {
+    "type": "monstergroup",
+    "id": "GROUP_OCEAN_DEEP",
+    "monsters": [
+      {
+        "monster": "ec_aq_eel",
+        "weight": 1,
+        "cost_multiplier": 18,
+        "pack_size": [
+          1,
+          1
+        ],
+        "starts": "120 days"
+      },
+      {
+        "monster": "ec_aq_razorfin",
+        "weight": 1,
+        "cost_multiplier": 18,
+        "pack_size": [
+          1,
+          1
+        ],
+        "starts": "100 days"
+      }
+    ]
+  },
+  {
+    "type": "monstergroup",
+    "id": "GROUP_FISH",
+    "monsters": [
+      {
+        "monster": "ec_aq_lamprey",
+        "weight": 2,
+        "cost_multiplier": 12,
+        "pack_size": [
+          1,
+          1
+        ],
+        "starts": "60 days"
+      },
+      {
+        "monster": "ec_aq_razorfin",
+        "weight": 2,
+        "cost_multiplier": 18,
+        "pack_size": [
+          1,
+          1
+        ],
+        "starts": "120 days"
+      },
+      {
+        "monster": "ec_aq_eel",
+        "weight": 1,
+        "cost_multiplier": 18,
+        "pack_size": [
+          1,
+          1
+        ],
+        "starts": "150 days"
+      }
+    ]
+  },
+  {
+    "type": "monstergroup",
+    "id": "GROUP_HOTEL_POOL",
+    "monsters": [
+      {
+        "monster": "ec_aq_waterlogged",
+        "weight": 20,
+        "cost_multiplier": 3,
+        "pack_size": [
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "type": "monstergroup",
+    "id": "GROUP_ZOMBIE_POOL",
+    "monsters": [
+      {
+        "monster": "ec_aq_waterlogged",
+        "weight": 20,
+        "cost_multiplier": 3,
+        "pack_size": [
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "type": "monstergroup",
+    "id": "GROUP_POOL_NOKIDS",
+    "monsters": [
+      {
+        "monster": "ec_aq_waterlogged",
+        "weight": 15,
+        "cost_multiplier": 3,
+        "pack_size": [
+          1,
+          1
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,13 @@
+[
+  {
+    "type": "MOD_INFO",
+    "id": "everyday_zombie_diversity_expanded",
+    "name": "Everyday Cataclysm: Zombie Diversity Expanded",
+    "description": "24 original zombie variants, alternative mutation chains, descriptions and original gritty UltiCa-compatible sprites.",
+    "category": "creatures",
+    "dependencies": [
+      "dda"
+    ],
+    "version": "1.1.0"
+  }
+]

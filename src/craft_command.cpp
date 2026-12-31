@@ -12,6 +12,8 @@
 #include "activity_actor_definitions.h"
 #include "character.h"
 #include "crafting.h"
+#include "crafting_gui.h"
+#include "enums.h"
 #include "debug.h"
 #include "enum_conversions.h"
 #include "enum_traits.h"
@@ -30,6 +32,7 @@
 #include "map.h"
 #include "map_iterator.h"
 #include "output.h"
+#include "player_activity.h"
 #include "pocket_type.h"
 #include "recipe.h"
 #include "requirements.h"
@@ -177,7 +180,7 @@ void craft_command::execute( bool only_cache_comps )
         }
 
         item_selections.clear();
-        const auto filter = rec->get_component_filter( flags );
+        const auto filter = component_filter();
         const requirement_data *needs = rec->deduped_requirements().select_alternative(
                                             *crafter, filter, batch_size, craft_flags::start_only );
         if( !needs ) {
@@ -225,6 +228,79 @@ void craft_command::execute( bool only_cache_comps )
     if( uistate.recent_recipes.size() > 20 ) {
         uistate.recent_recipes.erase( uistate.recent_recipes.begin() );
     }
+}
+
+std::function<bool( const item & )> craft_command::component_filter() const
+{
+    const auto native = rec->get_component_filter( flags );
+    if( automatic_order_generation == 0 && !personal_only ) {
+        return native;
+    }
+    // Never automatically cannibalize equipment, containers with content,
+    // active items, favorites or foreign property.
+    return [this, native]( const item &it ) {
+        return native( it ) && it.is_owned_by( *crafter, true ) &&
+               !it.active && ( !personal_only || ( !it.is_favorite && it.mission_id < 0 &&
+                       it.get_old_owner().is_null() ) ) && !it.is_armor() && !it.is_gun() && !it.is_tool() &&
+               !it.is_magazine() && !it.is_watertight_container() &&
+               it.all_items_top().empty() && ( it.made_of_from_type( phase_id::SOLID ) ||
+                                                ( personal_only && it.made_of_from_type( phase_id::LIQUID ) ) );
+    };
+}
+
+bool craft_command::execute_automatic( int order_generation, bool personal )
+{
+    if( empty() || !crafter->is_npc() || ( order_generation <= 0 && !personal ) || !loc ||
+        rec->is_nested() || rec->is_practice() || rec->is_blacklisted() ||
+        rec->category->is_building || rec->result().is_null() ||
+        rec->result()->phase != phase_id::SOLID || rec->has_byproducts() ||
+        !rec->result_eocs.empty() || !crafter->can_make( rec, batch_size ) ||
+        crafter->lighting_craft_speed_multiplier( *rec ) <= 0 ||
+        crafter->morale_crafting_speed_multiplier( *rec ) <= 0 || crafter->is_driving() ||
+        square_dist( *loc, crafter->pos_bub() ) > 1 ) {
+        return false;
+    }
+    automatic_order_generation = order_generation;
+    personal_only = personal;
+    flags = recipe_filter_flags::no_rotten | recipe_filter_flags::no_favorite;
+    const auto filter = component_filter();
+    const auto alternatives = rec->deduped_requirements().feasible_alternatives(
+                                  personal_only ? crafter->crafting_inventory( crafter->pos_bub(), -1 ) :
+                                  crafter->crafting_inventory(), filter, batch_size );
+    if( alternatives.empty() ) {
+        return false;
+    }
+    inventory map_inv;
+    if( !personal_only ) {
+        map_inv.form_from_map( crafter->pos_bub(), PICKUP_RANGE, crafter );
+    }
+    item_selections.clear();
+    tool_selections.clear();
+    for( const auto &group : alternatives.front()->get_components() ) {
+        const auto selected = crafter->select_item_component( group, batch_size, map_inv,
+                              true, filter, true, false, rec );
+        if( selected.use_from == usage_from::cancel || selected.comp.type.is_null() ||
+            ( personal_only && selected.use_from != usage_from::player ) ) {
+            return false;
+        }
+        item_selections.push_back( selected );
+    }
+    for( const auto &group : alternatives.front()->get_tools() ) {
+        const auto selected = crafter->select_tool_component( group, batch_size, map_inv,
+                              true, true, false );
+        if( selected.use_from == usage_from::cancel || selected.comp.type.is_null() ||
+            ( personal_only && selected.use_from != usage_from::player &&
+              selected.use_from != usage_from::none ) ) {
+            return false;
+        }
+        tool_selections.push_back( selected );
+    }
+    if( !check_item_components_missing( map_inv ).empty() ||
+        !check_tool_components_missing( map_inv ).empty() ) {
+        return false;
+    }
+    crafter->start_craft( *this, loc );
+    return static_cast<bool>( crafter->activity );
 }
 
 /** Does a string join with ', ' of the components in the passed vector and inserts into 'str' */
@@ -438,14 +514,16 @@ item craft_command::create_in_progress_craft()
     }
 
     inventory map_inv;
-    map_inv.form_from_map( crafter->pos_bub(), PICKUP_RANGE, crafter );
+    if( !personal_only ) {
+        map_inv.form_from_map( crafter->pos_bub(), PICKUP_RANGE, crafter );
+    }
 
     if( !check_item_components_missing( map_inv ).empty() ) {
         debugmsg( "Aborting crafting: couldn't find cached components" );
         return item();
     }
 
-    const auto filter = rec->get_component_filter( flags );
+    const auto filter = component_filter();
 
     if( crafter->is_avatar() &&
         !continue_prompt_liquids( filter ) ) {
@@ -487,8 +565,15 @@ item craft_command::create_in_progress_craft()
 
     new_craft.set_cached_tool_selections( tool_selections );
     new_craft.set_tools_to_continue( true );
+    if( personal_only ) {
+        new_craft.set_var( "imm_auto_craft", crafter->getID().get_value() );
+    }
     // Pass true to indicate that we are starting the craft and the remainder should be consumed as well
     crafter->craft_consume_tools( new_craft, 1, true );
+    if( automatic_order_generation > 0 ) {
+        new_craft.set_var( "imm_camp_order_generation", automatic_order_generation );
+        new_craft.set_var( "imm_camp_order_worker", crafter->getID().get_value() );
+    }
     new_craft.set_next_failure_point( *crafter );
     new_craft.set_owner( *crafter );
 
@@ -505,7 +590,7 @@ std::vector<comp_selection<item_comp>> craft_command::check_item_components_miss
 {
     std::vector<comp_selection<item_comp>> missing;
 
-    const auto filter = rec->get_component_filter( flags );
+    const auto filter = component_filter();
 
     for( const auto &item_sel : item_selections ) {
         itype_id type = item_sel.comp.type;

@@ -1,0 +1,2898 @@
+[
+  {
+    "type": "construction_group",
+    "id": "build_imm_linen_armchair",
+    "name": "Place or build linen armchair"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_leather_club_chair",
+    "name": "Place or build leather club chair"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_wingback_armchair",
+    "name": "Place or build wingback armchair"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_modern_lounge_chair",
+    "name": "Place or build modern lounge chair"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_recliner",
+    "name": "Place or build recliner"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_woven_accent_chair",
+    "name": "Place or build woven accent chair"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_oak_coffee_table",
+    "name": "Place or build oak coffee table"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_glass_coffee_table",
+    "name": "Place or build glass coffee table"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_round_coffee_table",
+    "name": "Place or build round coffee table"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_side_table",
+    "name": "Place or build side table"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_console_table",
+    "name": "Place or build console table"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_media_console",
+    "name": "Place or build media console"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_television_cabinet",
+    "name": "Place or build television cabinet"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_low_bookcase",
+    "name": "Place or build low bookcase"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_display_bookcase",
+    "name": "Place or build display bookcase"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_linen_ottoman",
+    "name": "Place or build linen ottoman"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_machine_shop_workbench",
+    "name": "Place or build machine shop workbench"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_assembly_workbench",
+    "name": "Place or build assembly workbench"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_welding_workbench",
+    "name": "Place or build welding workbench"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_industrial_tool_board",
+    "name": "Place or build industrial tool board"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_oak_kitchen_counter",
+    "name": "Place or build oak kitchen counter"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_stone_kitchen_counter",
+    "name": "Place or build stone kitchen counter"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_steel_kitchen_counter",
+    "name": "Place or build steel kitchen counter"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_kitchen_island",
+    "name": "Place or build kitchen island"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_restaurant_preparation_table",
+    "name": "Place or build restaurant preparation table"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_supermarket_checkout",
+    "name": "Place or build supermarket checkout"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_convenience_checkout",
+    "name": "Place or build convenience checkout"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_department_store_checkout",
+    "name": "Place or build department store checkout"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_curved_reception_counter",
+    "name": "Place or build curved reception counter"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_hotel_reception_counter",
+    "name": "Place or build hotel reception counter"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_ticket_office_counter",
+    "name": "Place or build ticket office counter"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_low_product_display_stand",
+    "name": "Place or build low product display stand"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_service_desk",
+    "name": "Place or build service desk"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_executive_walnut_desk",
+    "name": "Place or build executive walnut desk"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_white_workstation_desk",
+    "name": "Place or build white workstation desk"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_corner_workstation_desk",
+    "name": "Place or build corner workstation desk"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_compact_computer_desk",
+    "name": "Place or build compact computer desk"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_reception_workstation",
+    "name": "Place or build reception workstation"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_conference_table",
+    "name": "Place or build conference table"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_round_meeting_table",
+    "name": "Place or build round meeting table"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_mesh_office_chair",
+    "name": "Place or build mesh office chair"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_executive_office_chair",
+    "name": "Place or build executive office chair"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_visitor_chair",
+    "name": "Place or build visitor chair"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_stackable_meeting_chair",
+    "name": "Place or build stackable meeting chair"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_office_printer_station",
+    "name": "Place or build office printer station"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_checkpoint_counter",
+    "name": "Place or build checkpoint counter"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_inspection_workstation",
+    "name": "Place or build inspection workstation"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_checkpoint_road_barrier",
+    "name": "Place or build checkpoint road barrier"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_modular_sandbag_barrier",
+    "name": "Place or build modular sandbag barrier"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_security_divider_barricade",
+    "name": "Place or build security divider barricade"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_compact_nightstand",
+    "name": "Place or build compact nightstand"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_wooden_dresser",
+    "name": "Place or build wooden dresser"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_bedroom_wardrobe",
+    "name": "Place or build bedroom wardrobe"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_upright_piano",
+    "name": "Place or build upright piano"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_picnic_table",
+    "name": "Place or build picnic table"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_garden_planter_box",
+    "name": "Place or build garden planter box"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_salvaged_workshop_bench",
+    "name": "Place or build salvaged workshop bench"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_makeshift_sleeping_cot",
+    "name": "Place or build makeshift sleeping cot"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_improvised_seating_bench",
+    "name": "Place or build improvised seating bench"
+  },
+  {
+    "type": "construction_group",
+    "id": "build_imm_industrial_tool_cabinet",
+    "name": "Place or build industrial tool cabinet"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_linen_armchair",
+    "group": "build_imm_linen_armchair",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        0
+      ]
+    ],
+    "activity_level": "LIGHT_EXERCISE",
+    "time": "15 s",
+    "components": [
+      [
+        [
+          "armchair",
+          1
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_linen_armchair"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_leather_club_chair",
+    "group": "build_imm_leather_club_chair",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        0
+      ]
+    ],
+    "activity_level": "LIGHT_EXERCISE",
+    "time": "15 s",
+    "components": [
+      [
+        [
+          "armchair",
+          1
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_leather_club_chair"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_wingback_armchair",
+    "group": "build_imm_wingback_armchair",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        0
+      ]
+    ],
+    "activity_level": "LIGHT_EXERCISE",
+    "time": "15 s",
+    "components": [
+      [
+        [
+          "armchair",
+          1
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_wingback_armchair"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_modern_lounge_chair",
+    "group": "build_imm_modern_lounge_chair",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        0
+      ]
+    ],
+    "activity_level": "LIGHT_EXERCISE",
+    "time": "15 s",
+    "components": [
+      [
+        [
+          "armchair",
+          1
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_modern_lounge_chair"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_recliner",
+    "group": "build_imm_recliner",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        0
+      ]
+    ],
+    "activity_level": "LIGHT_EXERCISE",
+    "time": "15 s",
+    "components": [
+      [
+        [
+          "armchair",
+          1
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_recliner"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_woven_accent_chair",
+    "group": "build_imm_woven_accent_chair",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        0
+      ]
+    ],
+    "activity_level": "LIGHT_EXERCISE",
+    "time": "15 s",
+    "components": [
+      [
+        [
+          "armchair",
+          1
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_woven_accent_chair"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_oak_coffee_table",
+    "group": "build_imm_oak_coffee_table",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        1
+      ]
+    ],
+    "time": "30 m",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "2x4",
+          2
+        ]
+      ],
+      [
+        [
+          "wood_sheet",
+          1
+        ],
+        [
+          "wood_panel",
+          1
+        ]
+      ],
+      [
+        [
+          "nails",
+          8,
+          "LIST"
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_oak_coffee_table"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_glass_coffee_table",
+    "group": "build_imm_glass_coffee_table",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        1
+      ]
+    ],
+    "time": "30 m",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "2x4",
+          2
+        ]
+      ],
+      [
+        [
+          "wood_sheet",
+          1
+        ],
+        [
+          "wood_panel",
+          1
+        ]
+      ],
+      [
+        [
+          "nails",
+          8,
+          "LIST"
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_glass_coffee_table"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_round_coffee_table",
+    "group": "build_imm_round_coffee_table",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        1
+      ]
+    ],
+    "time": "30 m",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "2x4",
+          2
+        ]
+      ],
+      [
+        [
+          "wood_sheet",
+          1
+        ],
+        [
+          "wood_panel",
+          1
+        ]
+      ],
+      [
+        [
+          "nails",
+          8,
+          "LIST"
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_round_coffee_table"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_side_table",
+    "group": "build_imm_side_table",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        1
+      ]
+    ],
+    "time": "30 m",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "2x4",
+          2
+        ]
+      ],
+      [
+        [
+          "wood_sheet",
+          1
+        ],
+        [
+          "wood_panel",
+          1
+        ]
+      ],
+      [
+        [
+          "nails",
+          8,
+          "LIST"
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_side_table"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_console_table",
+    "group": "build_imm_console_table",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        0
+      ]
+    ],
+    "time": "1 m",
+    "components": [
+      [
+        [
+          "w_table",
+          1
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_console_table",
+    "activity_level": "LIGHT_EXERCISE"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_media_console",
+    "group": "build_imm_media_console",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        2
+      ]
+    ],
+    "time": "80 m",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "2x4",
+          14
+        ]
+      ],
+      [
+        [
+          "wood_sheet",
+          1
+        ],
+        [
+          "wood_panel",
+          2
+        ]
+      ],
+      [
+        [
+          "nails",
+          20,
+          "LIST"
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_media_console"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_television_cabinet",
+    "group": "build_imm_television_cabinet",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        2
+      ]
+    ],
+    "time": "80 m",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "2x4",
+          14
+        ]
+      ],
+      [
+        [
+          "wood_sheet",
+          1
+        ],
+        [
+          "wood_panel",
+          2
+        ]
+      ],
+      [
+        [
+          "nails",
+          20,
+          "LIST"
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_television_cabinet"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_low_bookcase",
+    "group": "build_imm_low_bookcase",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        1
+      ]
+    ],
+    "time": "60 m",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "2x4",
+          6
+        ]
+      ],
+      [
+        [
+          "wood_sheet",
+          1
+        ],
+        [
+          "wood_panel",
+          2
+        ]
+      ],
+      [
+        [
+          "nails",
+          16,
+          "LIST"
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_low_bookcase"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_display_bookcase",
+    "group": "build_imm_display_bookcase",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        1
+      ]
+    ],
+    "time": "60 m",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "2x4",
+          6
+        ]
+      ],
+      [
+        [
+          "wood_sheet",
+          1
+        ],
+        [
+          "wood_panel",
+          2
+        ]
+      ],
+      [
+        [
+          "nails",
+          16,
+          "LIST"
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_display_bookcase"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_linen_ottoman",
+    "group": "build_imm_linen_ottoman",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        0
+      ]
+    ],
+    "time": "15 s",
+    "components": [
+      [
+        [
+          "stool_wood",
+          1
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_linen_ottoman",
+    "activity_level": "LIGHT_EXERCISE"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_machine_shop_workbench",
+    "group": "build_imm_machine_shop_workbench",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        0
+      ]
+    ],
+    "time": "1 m",
+    "components": [
+      [
+        [
+          "workbench",
+          1
+        ]
+      ]
+    ],
+    "pre_note": "Can be deconstructed without tools.",
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_machine_shop_workbench",
+    "activity_level": "LIGHT_EXERCISE"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_assembly_workbench",
+    "group": "build_imm_assembly_workbench",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        0
+      ]
+    ],
+    "time": "1 m",
+    "components": [
+      [
+        [
+          "workbench",
+          1
+        ]
+      ]
+    ],
+    "pre_note": "Can be deconstructed without tools.",
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_assembly_workbench",
+    "activity_level": "LIGHT_EXERCISE"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_welding_workbench",
+    "group": "build_imm_welding_workbench",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        0
+      ]
+    ],
+    "time": "1 m",
+    "components": [
+      [
+        [
+          "workbench",
+          1
+        ]
+      ]
+    ],
+    "pre_note": "Can be deconstructed without tools.",
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_welding_workbench",
+    "activity_level": "LIGHT_EXERCISE"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_industrial_tool_board",
+    "group": "build_imm_industrial_tool_board",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        0
+      ]
+    ],
+    "time": "1 m",
+    "components": [
+      [
+        [
+          "workbench",
+          1
+        ]
+      ]
+    ],
+    "pre_note": "Can be deconstructed without tools.",
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_industrial_tool_board",
+    "activity_level": "LIGHT_EXERCISE"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_oak_kitchen_counter",
+    "group": "build_imm_oak_kitchen_counter",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        1
+      ]
+    ],
+    "time": "30 m",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "2x4",
+          2
+        ]
+      ],
+      [
+        [
+          "wood_sheet",
+          1
+        ],
+        [
+          "wood_panel",
+          2
+        ]
+      ],
+      [
+        [
+          "nails",
+          8,
+          "LIST"
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_oak_kitchen_counter"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_stone_kitchen_counter",
+    "group": "build_imm_stone_kitchen_counter",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        1
+      ]
+    ],
+    "time": "30 m",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "2x4",
+          2
+        ]
+      ],
+      [
+        [
+          "wood_sheet",
+          1
+        ],
+        [
+          "wood_panel",
+          2
+        ]
+      ],
+      [
+        [
+          "nails",
+          8,
+          "LIST"
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_stone_kitchen_counter"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_steel_kitchen_counter",
+    "group": "build_imm_steel_kitchen_counter",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        1
+      ]
+    ],
+    "time": "30 m",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "2x4",
+          2
+        ]
+      ],
+      [
+        [
+          "wood_sheet",
+          1
+        ],
+        [
+          "wood_panel",
+          2
+        ]
+      ],
+      [
+        [
+          "nails",
+          8,
+          "LIST"
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_steel_kitchen_counter"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_kitchen_island",
+    "group": "build_imm_kitchen_island",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        0
+      ]
+    ],
+    "time": "1 m",
+    "components": [
+      [
+        [
+          "w_table",
+          1
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_kitchen_island",
+    "activity_level": "LIGHT_EXERCISE"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_restaurant_preparation_table",
+    "group": "build_imm_restaurant_preparation_table",
+    "category": "CONSTRUCT",
+    "required_skills": [
+      [
+        "fabrication",
+        2
+      ]
+    ],
+    "time": "90 m",
+    "qualities": [
+      [
+        {
+          "id": "SAW_M",
+          "level": 1
+        }
+      ],
+      [
+        {
+          "id": "WRENCH",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "DRILL",
+          "level": 1
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "pipe_fittings",
+          2
+        ],
+        [
+          "steel_chunk_any",
+          3,
+          "LIST"
+        ]
+      ],
+      [
+        [
+          "sheet_metal_small",
+          4
+        ],
+        [
+          "scrap",
+          4
+        ]
+      ],
+      [
+        [
+          "sheet_metal",
+          1
+        ]
+      ],
+      [
+        [
+          "pipe",
+          1
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_restaurant_preparation_table"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_supermarket_checkout",
+    "group": "build_imm_supermarket_checkout",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        1
+      ]
+    ],
+    "time": "30 m",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "2x4",
+          2
+        ]
+      ],
+      [
+        [
+          "wood_sheet",
+          1
+        ],
+        [
+          "wood_panel",
+          2
+        ]
+      ],
+      [
+        [
+          "nails",
+          8,
+          "LIST"
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_supermarket_checkout"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_convenience_checkout",
+    "group": "build_imm_convenience_checkout",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        1
+      ]
+    ],
+    "time": "30 m",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "2x4",
+          2
+        ]
+      ],
+      [
+        [
+          "wood_sheet",
+          1
+        ],
+        [
+          "wood_panel",
+          2
+        ]
+      ],
+      [
+        [
+          "nails",
+          8,
+          "LIST"
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_convenience_checkout"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_department_store_checkout",
+    "group": "build_imm_department_store_checkout",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        1
+      ]
+    ],
+    "time": "30 m",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "2x4",
+          2
+        ]
+      ],
+      [
+        [
+          "wood_sheet",
+          1
+        ],
+        [
+          "wood_panel",
+          2
+        ]
+      ],
+      [
+        [
+          "nails",
+          8,
+          "LIST"
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_department_store_checkout"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_curved_reception_counter",
+    "group": "build_imm_curved_reception_counter",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        1
+      ]
+    ],
+    "time": "30 m",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "2x4",
+          2
+        ]
+      ],
+      [
+        [
+          "wood_sheet",
+          1
+        ],
+        [
+          "wood_panel",
+          2
+        ]
+      ],
+      [
+        [
+          "nails",
+          8,
+          "LIST"
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_curved_reception_counter"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_hotel_reception_counter",
+    "group": "build_imm_hotel_reception_counter",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        1
+      ]
+    ],
+    "time": "30 m",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "2x4",
+          2
+        ]
+      ],
+      [
+        [
+          "wood_sheet",
+          1
+        ],
+        [
+          "wood_panel",
+          2
+        ]
+      ],
+      [
+        [
+          "nails",
+          8,
+          "LIST"
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_hotel_reception_counter"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_ticket_office_counter",
+    "group": "build_imm_ticket_office_counter",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        1
+      ]
+    ],
+    "time": "30 m",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "2x4",
+          2
+        ]
+      ],
+      [
+        [
+          "wood_sheet",
+          1
+        ],
+        [
+          "wood_panel",
+          2
+        ]
+      ],
+      [
+        [
+          "nails",
+          8,
+          "LIST"
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_ticket_office_counter"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_low_product_display_stand",
+    "group": "build_imm_low_product_display_stand",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        0
+      ]
+    ],
+    "time": "1 m",
+    "components": [
+      [
+        [
+          "w_table",
+          1
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_low_product_display_stand",
+    "activity_level": "LIGHT_EXERCISE"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_service_desk",
+    "group": "build_imm_service_desk",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        4
+      ]
+    ],
+    "time": "90 m",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ],
+      [
+        {
+          "id": "CUT",
+          "level": 2
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "2x4",
+          8
+        ]
+      ],
+      [
+        [
+          "wood_sheet",
+          1
+        ],
+        [
+          "wood_panel",
+          2
+        ]
+      ],
+      [
+        [
+          "nails",
+          24,
+          "LIST"
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_service_desk"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_executive_walnut_desk",
+    "group": "build_imm_executive_walnut_desk",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        4
+      ]
+    ],
+    "time": "90 m",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ],
+      [
+        {
+          "id": "CUT",
+          "level": 2
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "2x4",
+          8
+        ]
+      ],
+      [
+        [
+          "wood_sheet",
+          1
+        ],
+        [
+          "wood_panel",
+          2
+        ]
+      ],
+      [
+        [
+          "nails",
+          24,
+          "LIST"
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_executive_walnut_desk"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_white_workstation_desk",
+    "group": "build_imm_white_workstation_desk",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        4
+      ]
+    ],
+    "time": "90 m",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ],
+      [
+        {
+          "id": "CUT",
+          "level": 2
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "2x4",
+          8
+        ]
+      ],
+      [
+        [
+          "wood_sheet",
+          1
+        ],
+        [
+          "wood_panel",
+          2
+        ]
+      ],
+      [
+        [
+          "nails",
+          24,
+          "LIST"
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_white_workstation_desk"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_corner_workstation_desk",
+    "group": "build_imm_corner_workstation_desk",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        4
+      ]
+    ],
+    "time": "90 m",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ],
+      [
+        {
+          "id": "CUT",
+          "level": 2
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "2x4",
+          8
+        ]
+      ],
+      [
+        [
+          "wood_sheet",
+          1
+        ],
+        [
+          "wood_panel",
+          2
+        ]
+      ],
+      [
+        [
+          "nails",
+          24,
+          "LIST"
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_corner_workstation_desk"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_compact_computer_desk",
+    "group": "build_imm_compact_computer_desk",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        4
+      ]
+    ],
+    "time": "90 m",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ],
+      [
+        {
+          "id": "CUT",
+          "level": 2
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "2x4",
+          8
+        ]
+      ],
+      [
+        [
+          "wood_sheet",
+          1
+        ],
+        [
+          "wood_panel",
+          2
+        ]
+      ],
+      [
+        [
+          "nails",
+          24,
+          "LIST"
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_compact_computer_desk"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_reception_workstation",
+    "group": "build_imm_reception_workstation",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        4
+      ]
+    ],
+    "time": "90 m",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ],
+      [
+        {
+          "id": "CUT",
+          "level": 2
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "2x4",
+          8
+        ]
+      ],
+      [
+        [
+          "wood_sheet",
+          1
+        ],
+        [
+          "wood_panel",
+          2
+        ]
+      ],
+      [
+        [
+          "nails",
+          24,
+          "LIST"
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_reception_workstation"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_conference_table",
+    "group": "build_imm_conference_table",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        0
+      ]
+    ],
+    "time": "1 m",
+    "components": [
+      [
+        [
+          "v_table",
+          1
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_conference_table",
+    "activity_level": "LIGHT_EXERCISE"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_round_meeting_table",
+    "group": "build_imm_round_meeting_table",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        0
+      ]
+    ],
+    "time": "1 m",
+    "components": [
+      [
+        [
+          "w_table",
+          1
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_round_meeting_table",
+    "activity_level": "LIGHT_EXERCISE"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_mesh_office_chair",
+    "group": "build_imm_mesh_office_chair",
+    "category": "FURN",
+    "time": "15 s",
+    "components": [
+      [
+        [
+          "chair_wood",
+          1
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_mesh_office_chair",
+    "activity_level": "LIGHT_EXERCISE",
+    "required_skills": [
+      [
+        "fabrication",
+        0
+      ]
+    ]
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_executive_office_chair",
+    "group": "build_imm_executive_office_chair",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        0
+      ]
+    ],
+    "activity_level": "LIGHT_EXERCISE",
+    "time": "15 s",
+    "components": [
+      [
+        [
+          "armchair",
+          1
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_executive_office_chair"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_visitor_chair",
+    "group": "build_imm_visitor_chair",
+    "category": "FURN",
+    "time": "15 s",
+    "components": [
+      [
+        [
+          "chair_wood",
+          1
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_visitor_chair",
+    "activity_level": "LIGHT_EXERCISE",
+    "required_skills": [
+      [
+        "fabrication",
+        0
+      ]
+    ]
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_stackable_meeting_chair",
+    "group": "build_imm_stackable_meeting_chair",
+    "category": "FURN",
+    "time": "15 s",
+    "components": [
+      [
+        [
+          "chair_wood",
+          1
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_stackable_meeting_chair",
+    "activity_level": "LIGHT_EXERCISE",
+    "required_skills": [
+      [
+        "fabrication",
+        0
+      ]
+    ]
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_office_printer_station",
+    "group": "build_imm_office_printer_station",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        4
+      ]
+    ],
+    "time": "90 m",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ],
+      [
+        {
+          "id": "CUT",
+          "level": 2
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "2x4",
+          8
+        ]
+      ],
+      [
+        [
+          "wood_sheet",
+          1
+        ],
+        [
+          "wood_panel",
+          2
+        ]
+      ],
+      [
+        [
+          "nails",
+          24,
+          "LIST"
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_office_printer_station"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_checkpoint_counter",
+    "group": "build_imm_checkpoint_counter",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        1
+      ]
+    ],
+    "time": "30 m",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "2x4",
+          2
+        ]
+      ],
+      [
+        [
+          "wood_sheet",
+          1
+        ],
+        [
+          "wood_panel",
+          2
+        ]
+      ],
+      [
+        [
+          "nails",
+          8,
+          "LIST"
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_checkpoint_counter"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_inspection_workstation",
+    "group": "build_imm_inspection_workstation",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        4
+      ]
+    ],
+    "time": "90 m",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ],
+      [
+        {
+          "id": "CUT",
+          "level": 2
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "2x4",
+          8
+        ]
+      ],
+      [
+        [
+          "wood_sheet",
+          1
+        ],
+        [
+          "wood_panel",
+          2
+        ]
+      ],
+      [
+        [
+          "nails",
+          24,
+          "LIST"
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_inspection_workstation"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_checkpoint_road_barrier",
+    "group": "build_imm_checkpoint_road_barrier",
+    "category": "OTHER",
+    "required_skills": [
+      [
+        "fabrication",
+        1
+      ]
+    ],
+    "time": "20 m",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 1
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "2x4",
+          6
+        ]
+      ],
+      [
+        [
+          "nails",
+          12,
+          "LIST"
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_checkpoint_road_barrier"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_modular_sandbag_barrier",
+    "group": "build_imm_modular_sandbag_barrier",
+    "//": "Step 1: Build sandbag barricade",
+    "category": "CONSTRUCT",
+    "required_skills": [
+      [
+        "fabrication",
+        0
+      ]
+    ],
+    "time": "16 m",
+    "components": [
+      [
+        [
+          "bag_durasack",
+          16
+        ],
+        [
+          "bag_canvas",
+          16
+        ]
+      ],
+      [
+        [
+          "material_sand",
+          32000
+        ]
+      ]
+    ],
+    "pre_note": "Can be deconstructed without tools.",
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_modular_sandbag_barrier"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_security_divider_barricade",
+    "group": "build_imm_security_divider_barricade",
+    "category": "OTHER",
+    "required_skills": [
+      [
+        "fabrication",
+        1
+      ]
+    ],
+    "time": "20 m",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 1
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "2x4",
+          6
+        ]
+      ],
+      [
+        [
+          "nails",
+          12,
+          "LIST"
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_security_divider_barricade"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_compact_nightstand",
+    "group": "build_imm_compact_nightstand",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        3
+      ]
+    ],
+    "time": "30 m",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "2x4",
+          4
+        ]
+      ],
+      [
+        [
+          "wood_sheet",
+          1
+        ],
+        [
+          "wood_panel",
+          1
+        ]
+      ],
+      [
+        [
+          "nails",
+          8,
+          "LIST"
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_compact_nightstand"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_wooden_dresser",
+    "group": "build_imm_wooden_dresser",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        3
+      ]
+    ],
+    "time": "30 m",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "2x4",
+          4
+        ]
+      ],
+      [
+        [
+          "wood_sheet",
+          1
+        ],
+        [
+          "wood_panel",
+          1
+        ]
+      ],
+      [
+        [
+          "nails",
+          8,
+          "LIST"
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_wooden_dresser"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_bedroom_wardrobe",
+    "group": "build_imm_bedroom_wardrobe",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        4
+      ]
+    ],
+    "time": "60 m",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 1
+        }
+      ],
+      [
+        {
+          "id": "SAW_M",
+          "level": 1
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "2x4",
+          10
+        ]
+      ],
+      [
+        [
+          "wood_sheet",
+          1
+        ],
+        [
+          "wood_panel",
+          2
+        ]
+      ],
+      [
+        [
+          "nails",
+          24,
+          "LIST"
+        ]
+      ],
+      [
+        [
+          "pipe",
+          2
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_bedroom_wardrobe"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_upright_piano",
+    "group": "build_imm_upright_piano",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        0
+      ]
+    ],
+    "time": "1 m",
+    "components": [
+      [
+        [
+          "piano",
+          1
+        ]
+      ]
+    ],
+    "pre_note": "Can be deconstructed without tools.",
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_upright_piano",
+    "activity_level": "LIGHT_EXERCISE"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_picnic_table",
+    "group": "build_imm_picnic_table",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        0
+      ]
+    ],
+    "time": "1 m",
+    "components": [
+      [
+        [
+          "w_table",
+          1
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_picnic_table",
+    "activity_level": "LIGHT_EXERCISE"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_garden_planter_box",
+    "group": "build_imm_garden_planter_box",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        3
+      ]
+    ],
+    "time": "25 m",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "SAW_W",
+          "level": 2
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "2x4",
+          12
+        ]
+      ],
+      [
+        [
+          "nails",
+          36,
+          "LIST"
+        ]
+      ],
+      [
+        [
+          "pebble",
+          200
+        ]
+      ],
+      [
+        [
+          "material_soil",
+          75
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_garden_planter_box"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_salvaged_workshop_bench",
+    "group": "build_imm_salvaged_workshop_bench",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        0
+      ]
+    ],
+    "time": "1 m",
+    "components": [
+      [
+        [
+          "workbench",
+          1
+        ]
+      ]
+    ],
+    "pre_note": "Can be deconstructed without tools.",
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_salvaged_workshop_bench",
+    "activity_level": "LIGHT_EXERCISE"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_makeshift_sleeping_cot",
+    "group": "build_imm_makeshift_sleeping_cot",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        2
+      ]
+    ],
+    "time": "45 m",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "2x4",
+          4
+        ]
+      ],
+      [
+        [
+          "nails",
+          6,
+          "LIST"
+        ]
+      ],
+      [
+        [
+          "sheet",
+          2
+        ],
+        [
+          "blanket",
+          1
+        ],
+        [
+          "down_blanket",
+          1
+        ],
+        [
+          "fur_blanket",
+          1
+        ],
+        [
+          "quilt",
+          1
+        ],
+        [
+          "quilt_patchwork",
+          1
+        ],
+        [
+          "sleeping_bag",
+          1
+        ],
+        [
+          "sleeping_bag_fur",
+          1
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_makeshift_sleeping_cot"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_improvised_seating_bench",
+    "group": "build_imm_improvised_seating_bench",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        1
+      ]
+    ],
+    "time": "45 m",
+    "qualities": [
+      [
+        {
+          "id": "SAW_W",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "log",
+          1
+        ],
+        [
+          "wood_beam",
+          1
+        ]
+      ],
+      [
+        [
+          "nails",
+          4,
+          "LIST"
+        ]
+      ],
+      [
+        [
+          "2x4",
+          1
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_improvised_seating_bench"
+  },
+  {
+    "type": "construction",
+    "id": "constr_imm_industrial_tool_cabinet",
+    "group": "build_imm_industrial_tool_cabinet",
+    "category": "FURN",
+    "required_skills": [
+      [
+        "fabrication",
+        4
+      ]
+    ],
+    "time": "60 m",
+    "qualities": [
+      [
+        {
+          "id": "HAMMER",
+          "level": 2
+        }
+      ],
+      [
+        {
+          "id": "WRENCH",
+          "level": 1
+        }
+      ]
+    ],
+    "components": [
+      [
+        [
+          "sheet_metal",
+          2
+        ]
+      ],
+      [
+        [
+          "pipe",
+          8
+        ]
+      ],
+      [
+        [
+          "lock",
+          1
+        ]
+      ]
+    ],
+    "pre_special": "check_empty",
+    "post_terrain": "f_imm_industrial_tool_cabinet"
+  }
+]

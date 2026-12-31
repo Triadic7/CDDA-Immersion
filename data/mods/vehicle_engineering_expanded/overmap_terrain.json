@@ -1,0 +1,50 @@
+[
+  {
+    "type": "overmap_terrain",
+    "id": "ec_vee_atlas_site",
+    "name": "expedition storage yard",
+    "vision_levels": "isolated_building",
+    "sym": "P",
+    "color": "brown",
+    "see_cost": "high",
+    "flags": [
+      "RISK_LOW"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_vee_nomad_site",
+    "name": "retired touring coach depot",
+    "vision_levels": "isolated_building",
+    "sym": "P",
+    "color": "brown",
+    "see_cost": "high",
+    "flags": [
+      "RISK_LOW"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_vee_haven_site",
+    "name": "abandoned houseboat mooring",
+    "vision_levels": "isolated_building",
+    "sym": "~",
+    "color": "light_blue",
+    "see_cost": "high",
+    "flags": [
+      "RISK_LOW"
+    ]
+  },
+  {
+    "type": "overmap_terrain",
+    "id": "ec_vee_outpost_site",
+    "name": "abandoned survivor motorhome camp",
+    "vision_levels": "isolated_building",
+    "sym": "P",
+    "color": "brown",
+    "see_cost": "high",
+    "flags": [
+      "RISK_LOW"
+    ]
+  }
+]

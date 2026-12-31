@@ -1,0 +1,8 @@
+[
+  {
+    "type": "terrain",
+    "id": "t_imm_reinforced_glass_lab",
+    "copy-from": "t_reinforced_glass_lab",
+    "looks_like": "t_reinforced_glass"
+  }
+]

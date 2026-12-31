@@ -1,0 +1,62 @@
+[
+  {
+    "type": "ITEM",
+    "id": "ec_bi_carpet",
+    "category": "other",
+    "name": {
+      "str": "patchwork carpet section"
+    },
+    "description": "A useful section of flooring sewn from salvaged carpet scraps.",
+    "looks_like": "g_carpet",
+    "material": [
+      "cotton",
+      "plastic"
+    ],
+    "weight": "6 kg",
+    "volume": "7 L",
+    "symbol": ";",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "20 cent"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_bi_rubbermat",
+    "category": "other",
+    "name": {
+      "str": "rubber floor mat section"
+    },
+    "description": "Small reclaimed rubber sections bonded onto a fabric backing for use as washable flooring.",
+    "looks_like": "r_carpet",
+    "material": [
+      "rubber",
+      "canvas"
+    ],
+    "weight": "1500 g",
+    "volume": "3 L",
+    "symbol": ";",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "20 cent"
+  },
+  {
+    "type": "ITEM",
+    "id": "ec_bi_lamp",
+    "category": "other",
+    "name": {
+      "str": "disconnected reading lamp"
+    },
+    "description": "A converted floor lamp with a small lower-power light source.  Connect it to a power grid to use it.",
+    "looks_like": "standing_lamp",
+    "material": [
+      "steel",
+      "plastic"
+    ],
+    "weight": "2600 g",
+    "volume": "2 L",
+    "symbol": ";",
+    "color": "light_gray",
+    "price": "0 cent",
+    "price_postapoc": "20 cent"
+  }
+]

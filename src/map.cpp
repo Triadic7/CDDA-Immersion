@@ -8764,6 +8764,10 @@ void map::spawn_monsters_submap_group( const tripoint_rel_sm &gp, mongroup &grou
     Character &player_character = get_player_character();
     const int s_range = std::min( HALF_MAPSIZE_X,
                                   player_character.sight_range( g->light_level( player_character.posz() ) ) );
+    const bool managed = group.immersion_migrates();
+    if( managed && !overmap_buffer.immersion_can_materialize( calendar::turn ) ) {
+        return;
+    }
     int pop = group.population;
     std::vector<tripoint_bub_ms> locations;
     if( !ignore_sight ) {
@@ -8777,6 +8781,11 @@ void map::spawn_monsters_submap_group( const tripoint_rel_sm &gp, mongroup &grou
     if( gp.z() != player_character.posz() ) {
         // Note: this is only OK because 3D vision isn't a thing yet. 3D vision is a thing! Is this still OK?
         ignore_sight = true;
+    }
+
+    if( managed ) {
+        // Managed waves must never use the outer-submap visibility shortcut.
+        ignore_sight = false;
     }
 
     const auto allow_on_terrain = [&]( const tripoint_bub_ms & p ) {
@@ -8851,6 +8860,19 @@ void map::spawn_monsters_submap_group( const tripoint_rel_sm &gp, mongroup &grou
         return;
     }
 
+    if( managed ) {
+        // An abstract population is a vanilla spawn budget; materialize only
+        // a small portion at a time, preserving the rest in its own real group.
+        if( group.monsters.empty() ) {
+            if( !overmap_buffer.immersion_split_population( group, 32 ) ) {
+                return;
+            }
+            pop = group.population;
+        } else {
+            // Concrete members take precedence even in old saves with both fields.
+            pop = 0;
+        }
+    }
     if( pop ) {
         // Populate the group from its population variable.
         for( int m = 0; m < pop; m++ ) {
@@ -8871,6 +8893,44 @@ void map::spawn_monsters_submap_group( const tripoint_rel_sm &gp, mongroup &grou
                 }
             }
         }
+    }
+
+    if( managed ) {
+        // Conversion is complete for this budget chunk. Concrete members are now
+        // authoritative; failed placement leaves their existing state in the group.
+        group.population = 0;
+        size_t index = group.monsters.size();
+        int checked = 0;
+        while( index > 0 && checked < 12 && !locations.empty() &&
+               overmap_buffer.immersion_can_materialize( calendar::turn ) ) {
+            --index;
+            ++checked;
+            monster &tmp = group.monsters[index];
+            for( int tries = 0; tries < 10 && !locations.empty(); ++tries ) {
+                const tripoint_bub_ms local_pos = random_entry_removed( locations );
+                if( !tmp.can_move_to( local_pos ) ||
+                    has_flag_ter_or_furn( ter_furn_flag::TFLAG_INDOORS, local_pos ) ) {
+                    continue;
+                }
+                const tripoint_sm_ms pos_in_sm( rng( 0, SEEX - 1 ), rng( 0, SEEY - 1 ), local_pos.z() );
+                const tripoint_abs_ms dest = project_combine( group.target, pos_in_sm );
+                monster candidate = tmp;
+                candidate.wander_to( dest, rl_dist( get_abs( local_pos ), dest ) + group.interest );
+                monster *const placed = g->place_critter_at( make_shared_fast<monster>( candidate ),
+                                        local_pos );
+                if( !placed ) {
+                    continue;
+                }
+                placed->on_load();
+                overmap_buffer.immersion_materialized();
+                if( index + 1 != group.monsters.size() ) {
+                    group.monsters[index] = std::move( group.monsters.back() );
+                }
+                group.monsters.pop_back();
+                break;
+            }
+        }
+        return;
     }
 
     // Find horde's target submap

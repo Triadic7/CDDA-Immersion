@@ -20,6 +20,8 @@
 
 #include "action.h"
 #include "activity_actor_definitions.h"
+#include "immersion_life.h"
+#include "overmapbuffer.h"
 #include "activity_handlers.h"
 #include "advanced_inv.h"
 #include "avatar.h"
@@ -56,6 +58,7 @@
 #include "harvest.h"
 #include "iexamine.h"
 #include "inventory.h"
+#include "immersion_inventory_utils.h"
 #include "item.h"
 #include "item_components.h"
 #include "item_contents.h"
@@ -77,6 +80,7 @@
 #include "monster.h"
 #include "mtype.h"
 #include "npc.h"
+#include "immersion_humanity.h"
 #include "options.h"
 #include "output.h"
 #include "overmap_ui.h"
@@ -2013,6 +2017,14 @@ bool read_activity_actor::npc_read( npc &learner )
     }
 
     book->mark_chapter_as_read( learner );
+    if( overmap_buffer.immersion_observer( learner ) ) {
+        immersion_life::record( learner, immersion_life::event_kind::read_book, learner.pos_abs_omt() );
+    }
+    if( get_option<bool>( "IMM_NPC_ACTION_LOG" ) && !learner.is_hallucination() &&
+        get_player_character().sees( here, learner ) ) {
+        add_msg( m_info, _( "%1$s finishes reading a chapter of %2$s." ),
+                 learner.disp_name(), book->type_name() );
+    }
 
     if( skill &&
         learner.get_knowledge_level( skill ) < islotbook->level &&
@@ -3990,6 +4002,54 @@ std::unique_ptr<activity_actor> safecracking_activity_actor::deserialize( JsonVa
     return actor.clone();
 }
 
+// Batch only ordinary carried magazines, retaining native reload costs and unload
+// behavior. A canceled activity does not call finish, so later targets never run.
+static bool accessible_batch_magazine( const item_location &loc, Character &who )
+{
+    if( !loc || loc.carrier() != &who || !loc->is_magazine() ||
+        loc->has_flag( flag_id( "NO_UNLOAD" ) ) || loc->ammo_remaining() <= 0 ) {
+        return false;
+    }
+    for( item_location current = loc; current.has_parent(); current = current.parent_item() ) {
+        if( !current.parent_pocket() || current.parent_pocket()->sealed() ||
+            current.parent_pocket()->is_forbidden() ||
+            current.parent_item()->has_flag( flag_id( "NO_UNLOAD" ) ) ||
+            current->has_flag( flag_id( "IRREMOVABLE" ) ) ) {
+            return false;
+        }
+    }
+    for( const item_pocket *pocket : loc->get_all_standard_pockets() ) {
+        if( pocket->sealed() || pocket->is_forbidden() ) {
+            return false;
+        }
+    }
+    return true;
+}
+
+void unload_activity_actor::start_magazine_batch( Character &who, std::vector<item_location> targets )
+{
+    while( !targets.empty() ) {
+        item_location first = targets.front();
+        targets.erase( targets.begin() );
+        if( !accessible_batch_magazine( first, who ) ) {
+            continue;
+        }
+        int moves = 0;
+        for( const item *ammo : first->all_items_top() ) {
+            moves += who.item_reload_cost( *first, *ammo, ammo->charges );
+        }
+        if( first->is_ammo_belt() ) {
+            moves /= 2;
+        }
+        unload_activity_actor actor( std::max( 1, moves ), first );
+        actor.magazine_batch = true;
+        actor.remaining_magazines = std::move( targets );
+        who.assign_activity( actor );
+        return;
+    }
+    who.add_msg_if_player( _( "No more accessible loaded magazines." ) );
+}
+
 void unload_activity_actor::start( player_activity &act, Character & )
 {
     act.moves_left = moves_total;
@@ -3998,11 +4058,16 @@ void unload_activity_actor::start( player_activity &act, Character & )
 
 void unload_activity_actor::finish( player_activity &act, Character &who )
 {
-    // Need to copy `target` here because `::unload` is static and `this` might be invalidated
-    // after `act.set_to_null()` has been called (so `this.target` might also be invalidated)
     item_location target_copy = target;
+    auto remaining = remaining_magazines;
+    const bool batch = magazine_batch;
     act.set_to_null();
-    unload( who, target_copy );
+    if( target_copy && ( !batch || accessible_batch_magazine( target_copy, who ) ) ) {
+        unload( who, target_copy );
+    }
+    if( batch && !remaining.empty() ) {
+        start_magazine_batch( who, std::move( remaining ) );
+    }
 }
 
 void unload_activity_actor::unload( Character &who, item_location &target )
@@ -4094,6 +4159,8 @@ void unload_activity_actor::serialize( JsonOut &jsout ) const
 
     jsout.member( "moves_total", moves_total );
     jsout.member( "target", target );
+    jsout.member( "remaining_magazines", remaining_magazines );
+    jsout.member( "magazine_batch", magazine_batch );
 
     jsout.end_object();
 }
@@ -4106,6 +4173,8 @@ std::unique_ptr<activity_actor> unload_activity_actor::deserialize( JsonValue &j
 
     data.read( "moves_total", actor.moves_total );
     data.read( "target", actor.target );
+    data.read( "remaining_magazines", actor.remaining_magazines );
+    data.read( "magazine_batch", actor.magazine_batch );
 
     return actor.clone();
 }
@@ -4278,6 +4347,10 @@ void craft_activity_actor::do_turn( player_activity &act, Character &crafter )
         const bool will_continue = is_long;
         crafter.cancel_activity();
         crafter.complete_craft( craft_copy, location );
+        if( npc *worker = crafter.as_npc(); worker && overmap_buffer.immersion_observer( *worker ) &&
+            item( rec.result() ).is_food() ) {
+            immersion_life::record( *worker, immersion_life::event_kind::prepared_food, worker->pos_abs_omt() );
+        }
         if( will_continue ) {
             if( crafter.making_would_work( crafter.lastrecipe, craft_copy.get_making_batch_size() ) ) {
                 crafter.last_craft->execute( location );
@@ -5262,9 +5335,9 @@ static bool is_bulk_load( const item_location &lhs, const item_location &rhs )
 
 void insert_item_activity_actor::start( player_activity &act, Character &who )
 {
-    if( items.empty() ) {
-        debugmsg( "ACT_INSERT_ITEM was passed an empty list" );
+    if( items.empty() || !holster || !items.front().first ) {
         act.set_to_null();
+        return;
     }
 
     all_pockets_rigid = holster->all_pockets_rigid();
@@ -5348,8 +5421,159 @@ static ret_val<void> try_insert( item_location &holster, drop_location &holstere
     return ret;
 }
 
+// Exact-pocket transfers share the existing interruptible insertion activity. Validate
+// again after time passes; never remove a source until the destination has accepted it.
+static ret_val<void> insert_into_exact_pocket( item_location &dest, drop_location &source,
+        int index, Character &who, int &moved )
+{
+    moved = 0;
+    if( !dest || !source.first || dest.carrier() != &who || dest == source.first ) {
+        return ret_val<void>::make_failure( _( "The item or destination is no longer available." ) );
+    }
+    item_location src = source.first;
+    item &original = *src;
+    const auto pockets = dest->get_all_standard_pockets();
+    if( index < 0 || index >= static_cast<int>( pockets.size() ) ) {
+        return ret_val<void>::make_failure( _( "The destination pocket no longer exists." ) );
+    }
+    item_pocket &pocket = *pockets[index];
+    if( dest->has_flag( json_flag_NO_RELOAD ) || !pocket.is_type( pocket_type::CONTAINER ) ||
+        pocket.sealed() || pocket.is_forbidden() || !pocket.settings.accepts_item( original ) ) {
+        return ret_val<void>::make_failure( _( "This storage pocket is restricted or sealed." ) );
+    }
+    if( original.is_bucket_nonempty() || original.made_of_from_type( phase_id::LIQUID ) ||
+        original.made_of_from_type( phase_id::GAS ) || original.is_frozen_liquid() ||
+        original.has_flag( flag_id( "IRREMOVABLE" ) ) ) {
+        return ret_val<void>::make_failure( _( "Use the native item menu for this item." ) );
+    }
+    for( item_location loc : { src, dest } ) {
+        while( loc.has_parent() ) {
+            const item_pocket *parent = loc.parent_pocket();
+            if( !parent || !immersion_inventory::can_loot_pocket( *loc.parent_item(), *parent ) ||
+                loc.parent_item()->has_flag( flag_id( "NO_UNLOAD" ) ) ||
+                loc->has_flag( flag_id( "IRREMOVABLE" ) ) ) {
+                return ret_val<void>::make_failure( _( "A containing pocket is inaccessible." ) );
+            }
+            loc = loc.parent_item();
+        }
+    }
+    for( item_location loc = dest; loc; loc = loc.has_parent() ? loc.parent_item() : item_location() ) {
+        if( loc == src ) {
+            return ret_val<void>::make_failure( _( "You cannot put a container inside itself." ) );
+        }
+    }
+    if( src.has_parent() && src.parent_item() == dest && src.parent_pocket() == &pocket ) {
+        return ret_val<void>::make_failure( _( "That item is already in this pocket." ) );
+    }
+    if( src.carrier() && src.carrier() != &who ) {
+        return ret_val<void>::make_failure( _( "You cannot move another character's item." ) );
+    }
+    const bool external = src.carrier() != &who;
+    if( external ) {
+        map &here = get_map();
+        const tripoint_bub_ms pos = src.pos_bub( here );
+        if( rl_dist( who.pos_bub(), pos ) > 1 ||
+            ( pos != who.pos_bub() && !here.clear_path( who.pos_bub(), pos, rl_dist( who.pos_bub(), pos ), 1, 100 ) ) ||
+            ( src.where_recursive() == item_location::type::map && !here.accessible_items( pos ) ) ||
+            !original.is_owned_by( who, true ) ) {
+            return ret_val<void>::make_failure( _( "Use normal pickup for inaccessible or owned items." ) );
+        }
+    } else if( !src.has_parent() ) {
+        if( who.is_worn( original ) && !who.can_takeoff( original ).success() ) {
+            return who.can_takeoff( original );
+        }
+        if( src == who.get_wielded_item() && ( !who.can_unwield( original ).success() ||
+                original.has_flag( flag_id( "NO_UNWIELD" ) ) ) ) {
+            return ret_val<void>::make_failure( _( "You cannot unwield that item." ) );
+        }
+    }
+
+    item copy = original;
+    const auto fits = [&]() {
+        return pocket.can_contain( copy ).success() &&
+               dest.parents_can_contain_recursive( &copy, &pocket ).success() &&
+               ( !external || who.can_pickWeight( copy, false ) );
+    };
+    if( original.count_by_charges() ) {
+        int low = 0;
+        int high = std::min( original.charges, source.second );
+        // Find the largest fitting part of a charge stack, without touching the source.
+        while( low < high ) {
+            const int mid = low + ( high - low + 1 ) / 2;
+            copy.charges = mid;
+            if( fits() ) {
+                low = mid;
+            } else {
+                high = mid - 1;
+            }
+        }
+        if( low == 0 ) {
+            return ret_val<void>::make_failure( _( "Nothing fits in this pocket." ) );
+        }
+        copy.charges = low;
+    } else if( !fits() ) {
+        return ret_val<void>::make_failure( _( "The item does not fit in this pocket." ) );
+    }
+    // Do not carry the source inventory letter into a different stack.
+    if( external ) {
+        copy.invlet = '\0';
+    }
+    const int count = copy.count();
+    ret_val<item *> inserted = pocket.insert_item( copy, true );
+    if( !inserted.success() ) {
+        return ret_val<void>::make_failure( inserted.str() );
+    }
+    moved = count;
+    inserted.value()->on_pickup( who );
+    dest->on_contents_changed();
+    who.invalidate_inventory_validity_cache();
+    who.invalidate_weight_carried_cache();
+    who.flag_encumbrance();
+    return ret_val<void>::make_success();
+}
+
+// Choose a suitable real pocket only at execution time, after preceding items
+// have changed capacity. The same conservative exact-pocket path does the move.
+static ret_val<void> insert_into_automatic_pocket( item_location &dest, drop_location &source,
+        Character &who, int &moved )
+{
+    const auto pockets = dest->get_all_standard_pockets();
+    item copy = *source.first;
+    if( copy.count_by_charges() ) {
+        copy.charges = std::min( copy.charges, source.second );
+    }
+    std::vector<int> candidates;
+    for( int i = 0; i < static_cast<int>( pockets.size() ); ++i ) {
+        const item_pocket &p = *pockets[i];
+        if( p.is_type( pocket_type::CONTAINER ) && !p.sealed() && !p.is_forbidden() &&
+            p.settings.accepts_item( copy ) &&
+            !( source.first.has_parent() && source.first.parent_pocket() == &p ) ) {
+            candidates.push_back( i );
+        }
+    }
+    // Prefer a pocket fitting the entire requested stack, then allow the same
+    // partial-charge behavior as an explicit pocket transfer.
+    const auto whole_fits = [&]( int i ) {
+        return pockets[i]->can_contain( copy ).success() &&
+               dest.parents_can_contain_recursive( &copy, pockets[i] ).success();
+    };
+    std::stable_partition( candidates.begin(), candidates.end(), whole_fits );
+    for( int index : candidates ) {
+        const auto ret = insert_into_exact_pocket( dest, source, index, who, moved );
+        if( ret.success() ) {
+            return ret;
+        }
+    }
+    return ret_val<void>::make_failure( _( "No accessible storage pocket can fit that item." ) );
+}
+
 void insert_item_activity_actor::finish( player_activity &act, Character &who )
 {
+    if( !holster || items.empty() ) {
+        handler.handle_by( who );
+        act.set_to_null();
+        return;
+    }
     bool success = false;
     bool bulk_load = false;
     Character *carrier = holster.carrier();
@@ -5364,7 +5588,31 @@ void insert_item_activity_actor::finish( player_activity &act, Character &who )
         }
         ret_val<void> ret = ret_val<void>::make_failure( _( "item can't be stored there" ) );
 
-        if( !it.count_by_charges() ) {
+        if( target_pocket != -1 ) {
+            int moved = 0;
+            ret = target_pocket == immersion_inventory::automatic_pocket ?
+                  insert_into_automatic_pocket( holster, holstered_item, who, moved ) :
+                  insert_into_exact_pocket( holster, holstered_item, target_pocket, who, moved );
+            if( ret.success() ) {
+                if( target_pocket == immersion_inventory::automatic_pocket ) {
+                    who.add_msg_if_player( _( "Moved %d %s into %s." ), moved,
+                                           it.tname( moved ), holster->tname() );
+                } else {
+                    who.add_msg_if_player( _( "Moved %d %s into %s, pocket %d." ), moved,
+                                           it.tname( moved ), holster->tname(), target_pocket + 1 );
+                }
+                handler.add_unsealed( holster );
+                handler.unseal_pocket_containing( holstered_item.first );
+                if( it.count_by_charges() && moved < it.charges ) {
+                    it.charges -= moved;
+                } else {
+                    holstered_item.first.remove_item();
+                }
+                who.calc_encumbrance();
+                who.recalc_sight_limits();
+                who.invalidate_weight_carried_cache();
+            }
+        } else if( !it.count_by_charges() ) {
             ret = try_insert( holster, holstered_item, nullptr, carrier, false );
 
             if( ret.success() ) {
@@ -5417,7 +5665,7 @@ void insert_item_activity_actor::finish( player_activity &act, Character &who )
     }
 
     items.pop_front();
-    if( items.empty() || !success || items.front().first == item_location::nowhere ) {
+    if( items.empty() || ( !success && target_pocket == -1 ) || items.front().first == item_location::nowhere ) {
         holster.make_active();
         handler.handle_by( who );
         act.set_to_null();
@@ -5448,6 +5696,7 @@ void insert_item_activity_actor::serialize( JsonOut &jsout ) const
     jsout.member( "all_pockets_rigid", all_pockets_rigid );
     jsout.member( "reopen_menu", reopen_menu );
     jsout.member( "allow_fill_charge_item_nested", allow_fill_count_by_charge_item_nested );
+    jsout.member( "target_pocket", target_pocket );
 
     jsout.end_object();
 }
@@ -5464,6 +5713,7 @@ std::unique_ptr<activity_actor> insert_item_activity_actor::deserialize( JsonVal
     data.read( "all_pockets_rigid", actor.all_pockets_rigid );
     data.read( "reopen_menu", actor.reopen_menu );
     data.read( "allow_fill_charge_item_nested", actor.allow_fill_count_by_charge_item_nested );
+    data.read( "target_pocket", actor.target_pocket );
 
     return actor.clone();
 }
@@ -7488,6 +7738,13 @@ void firstaid_activity_actor::finish( player_activity &act, Character &who )
     const bodypart_id healed = bodypart_id( act.str_values[0] );
     int charges_consumed = actor->finish_using( who, *patient,
                            *used_tool, healed );
+    // Record completed native treatment, not activity start or every healing tick.
+    if( npc *recipient = patient->as_npc() ) {
+        if( npc *medic = who.as_npc(); medic && immersion_humanity::real_active( *medic ) ) {
+            immersion_humanity::record( *recipient, *medic,
+                                        immersion_humanity::event_kind::treatment, 8, 60 * 60 );
+        }
+    }
     std::list<item>used;
     if( used_tool->has_flag( flag_SINGLE_USE ) ) {
         it.remove_item();
