@@ -143,7 +143,7 @@ inline bool matches( need wanted, const item &it )
     return ( wanted == need::food && it.is_food() && !it.is_medication() &&
              !it.made_of_from_type( phase_id::LIQUID ) ) ||
            ( wanted == need::water && ( drink_candidate( it ) || packaged_drink( it ) ) ) ||
-           ( wanted == need::medicine && it.is_medication() ) ||
+           ( wanted == need::medicine && ( it.is_medication() || it.type->get_use( "heal" ) != nullptr ) ) ||
            ( wanted == need::tools && it.is_tool() ) ||
            ( wanted == need::materials && material( it.typeId().str() ) );
 }
@@ -262,6 +262,31 @@ inline bool mutual_trust( const npc &a, const npc &b, int affinity )
     const auto *ba = immersion_humanity::find( right, a.getID().get_value() );
     return ab && ba && ab->affinity >= affinity && ba->affinity >= affinity &&
            !a.is_enemy() && !b.is_enemy();
+}
+// Community care is a consent-based extension of native allied treatment.
+inline constexpr const char *care_permission_key = "imm_allow_community_care";
+inline bool community_care_enabled( const npc &who )
+{
+    return immersion_autonomy::number( who, care_permission_key, 1 ) != 0;
+}
+inline bool community_care_allowed( const npc &medic, const npc &patient )
+{
+    if( &medic == &patient || medic.is_enemy() || patient.is_enemy() ||
+        !medic.is_active() || !patient.is_active() || medic.is_dead_state() || patient.is_dead_state() ||
+        medic.is_fake() || patient.is_fake() || medic.is_hallucination() || patient.is_hallucination() ||
+        medic.has_companion_mission() || patient.has_companion_mission() ||
+        !community_care_enabled( medic ) || !community_care_enabled( patient ) ||
+        medic.posz() != patient.posz() ) { return false; }
+    const auto l = immersion_humanity::load( medic );
+    const auto r = immersion_humanity::load( patient );
+    const auto *ab = immersion_humanity::find( l, patient.getID().get_value() );
+    const auto *ba = immersion_humanity::find( r, medic.getID().get_value() );
+    if( ( ab && ab->affinity <= -15 ) || ( ba && ba->affinity <= -15 ) ) { return false; }
+    const diag_value *home = medic.maybe_get_value( community_key );
+    const diag_value *their = patient.maybe_get_value( community_key );
+    return ( home && home->is_tripoint() && their && their->is_tripoint() &&
+             home->tripoint() == their->tripoint() ) ||
+           ( ab && ba && ab->affinity >= 20 && ba->affinity >= 20 );
 }
 } // namespace immersion_life
 #endif

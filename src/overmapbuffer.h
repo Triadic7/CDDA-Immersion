@@ -196,6 +196,17 @@ class overmapbuffer
             immersion_community::reserve_forecast food_forecast;
             immersion_community::reserve_forecast water_forecast;
         };
+        struct remembered_fixture {
+            std::string furniture;
+            std::string floor;
+            bool missing = false;
+            std::string project; // Native construction id, set only by this system.
+        };
+        std::vector<std::pair<tripoint_abs_ms, remembered_fixture>> immersion_rebuild_candidates(
+            const npc &who ) const;
+        bool immersion_rebuild_started( const npc &who, const tripoint_abs_ms &tile,
+                                       const std::string &project );
+        bool immersion_rebuild_finished( npc &who, const tripoint_abs_ms &tile );
         const community_view *immersion_community_view( const npc &who ) const;
         void immersion_note_community_change( const tripoint_abs_omt &home );
         void immersion_npc_handoff( npc &who, bool entering );
@@ -714,6 +725,7 @@ class overmapbuffer
             std::set<tripoint_abs_ms> storage_sites;
             std::set<tripoint_abs_ms> storage_avoid;
             std::map<tripoint_abs_ms, immersion_community::storage_kind> storage_kinds;
+            std::map<tripoint_abs_ms, remembered_fixture> fixtures;
             int desired = 0;
             int dispatched = 0; // actual members sent, not current living count
             int sieges = 0;

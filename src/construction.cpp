@@ -1159,6 +1159,18 @@ bool player_can_see_to_build( Character &you, const construction_group_str_id &g
     return false;
 }
 
+// Only native static furniture with no special side effects may be rebuilt
+// by independent survivors. Keep appliances, vehicles, roofs and scripts out.
+bool immersion_simple_furniture_construction( const construction &con )
+{
+    return con.post_is_furniture && !con.post_terrain.empty() &&
+           !con.vehicle_start && !con.byproduct_item_group &&
+           con.post_special == construct::done_nothing &&
+           con.do_turn_special == construct::done_nothing &&
+           std::all_of( con.post_specials.begin(), con.post_specials.end(),
+               []( auto special ) { return special == construct::done_nothing; } );
+}
+
 bool can_construct_furn_ter( const construction &con, furn_id const &f, ter_id const &t )
 {
     return std::all_of( con.pre_flags.begin(), con.pre_flags.end(), [&f, &t]( auto const & flag ) {

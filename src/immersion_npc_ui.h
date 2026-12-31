@@ -77,6 +77,8 @@ inline const char *objective_name( immersion_autonomy::goal current )
         case goal::return_home: return _( "Returning to shelter" );
         case goal::social: return _( "Socializing" );
         case goal::sleep: return _( "Sleeping" );
+        case goal::care: return _( "Treating a survivor" );
+        case goal::rebuild: return _( "Rebuilding shelter furniture" );
         case goal::none: return _( "No personal objective" );
     }
     return "";
@@ -166,6 +168,7 @@ class profile_window : public immersion_studio::window
         int value;
     };
     std::optional<priority_edit> pending_priority;
+    std::optional<std::pair<int, bool>> pending_care;
     struct permission_edit {
         ally_rule rule;
         bool enabled;
@@ -203,6 +206,12 @@ class profile_window : public immersion_studio::window
         ImGui::PushID( resident.getID().get_value() );
         if( ImGui::CollapsingHeader( _( "Voluntary work priorities" ) ) ) {
             ImGui::TextWrapped( "%s", _( "Personal needs and direct orders take precedence." ) );
+            if( resident.maybe_get_value( immersion_life::community_key ) ) {
+                bool care = immersion_life::community_care_enabled( resident );
+                if( ImGui::Checkbox( _( "Participate in volunteer medical care" ), &care ) ) {
+                    pending_care = std::make_pair( resident.getID().get_value(), care );
+                }
+            }
             for( const need resource : { need::food, need::water, need::medicine, need::tools, need::materials } ) {
                 ImGui::PushID( static_cast<int>( resource ) );
                 int value = immersion_life::work_priority( resident, resource );
@@ -541,6 +550,22 @@ class profile_window : public immersion_studio::window
             ImGui::PopFont();
             return;
         }
+        // Ctrl+Tab follows the visible tab order, skipping inaccessible pages.
+        if( !ImGui::GetIO().WantTextInput && ImGui::GetIO().KeyCtrl &&
+            ImGui::IsKeyPressed( ImGuiKey_Tab, false ) ) {
+            const int delta = ImGui::GetIO().KeyShift ? -1 : 1;
+            std::vector<int> available;
+            for( int col = 0; col < 6; ++col ) {
+                const int i = studio().at( col );
+                if( trusted || i == 0 || i == 5 ) { available.push_back( i ); }
+            }
+            if( trusted || debug_mode ) { available.push_back( 6 ); }
+            const auto previous = std::find( available.begin(), available.end(), tab );
+            const int index = previous == available.end() ? 0 :
+                static_cast<int>( previous - available.begin() );
+            const int count = static_cast<int>( available.size() );
+            tab = available[( index + delta + count ) % count];
+        }
         const char *tabs[] = { _( "Overview" ), _( "Skills" ), _( "Social" ), _( "Health" ),
                               _( "Gear" ), _( "Actions" ) };
         for( int col = 0; col < 6; ++col ) {
@@ -553,6 +578,9 @@ class profile_window : public immersion_studio::window
         ImGui::SameLine();
         ImGui::BeginDisabled( !trusted && !debug_mode );
         if( ImGui::Button( _( "Community" ) ) ) { tab = 6; }
+        if( ImGui::IsItemHovered() ) {
+            ImGui::SetTooltip( "%s", _( "Ctrl+Tab / Ctrl+Shift+Tab: next / previous page" ) );
+        }
         if( tab == 6 ) {
             ImGui::SameLine();
             if( ImGui::Button( _( "Open dashboard" ) ) ) { community_dashboard = true; }
@@ -598,6 +626,16 @@ class profile_window : public immersion_studio::window
                     }
                 }
                 pending_permission.reset();
+            }
+            if( pending_care ) {
+                for( npc &actor : g->all_npcs() ) {
+                    if( actor.getID().get_value() == pending_care->first &&
+                        immersion_life::may_suggest_work( actor ) ) {
+                        actor.set_value( immersion_life::care_permission_key, pending_care->second ? 1 : 0 );
+                        break;
+                    }
+                }
+                pending_care.reset();
             }
             if( !pending_priority ) { return; }
             for( npc &actor : g->all_npcs() ) {

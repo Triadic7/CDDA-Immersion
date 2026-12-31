@@ -303,3 +303,33 @@ numbers must not be represented as NPC gameplay outcomes.
 - Native build and test gates remain open for this follow-up. Full colony
   logistics, functional facility rebuilding, population stress, UI usability,
   and integrated siege/radio testing must not be marked complete yet.
+
+### Follow-up: native facility restoration, medical care and navigation
+
+- Independent residents retain fatigue away from home, search nearby safe indoor
+  sleep spots, and no longer reset fatigue on an unsafe sleep attempt. Native
+  followers, mission logic and ordinary combat remain authoritative.
+- Voluntary local medical assistance uses native patient assessment and first
+  aid, prioritizing bleeding and infection, with per-patient claims and
+  revocable permission through the community roster. It does not create
+  medical supplies. Danger, urgent needs, separation and loss of permission
+  interrupt treatment; the radio event is recorded only after native treatment.
+- Community censuses remember at most 32 previously observed simple furniture
+  locations per settlement. Empty, unchanged observed floors are candidates for
+  restoration, excluding changed terrain, other objects, occupied squares,
+  unsafe locations and not-yet-observed sites. Native construction recipes,
+  skills, owned components, unpowered tools and partial-construction activities
+  provide physical costs and persistent progress; no new background map loads.
+  A completion event requires actual resulting furniture. Powered projects,
+  complex infrastructure/doors, automated material reservations for each exact
+  recipe, and rebuilding without a supported native recipe remain out of scope.
+- Ctrl+Tab and Ctrl+Shift+Tab cycle available profile pages in configured order.
+  Shared theme, native hotkeys and classic fallback remain unchanged.
+- Added save-data fixture validation, care permission and priority tests,
+  plus standalone triage, rebuild classification and event encoding assertions.
+- Local standalone replay: 1,440,000 synthetic decisions, 5,000 city cases,
+  100 groups of 512, 100,000 quantity transfers; all assertions passed.
+  These are policy replays, not evidence of full-day native NPC behavior.
+- Native compilation and integrated tests remain pending for this checkpoint,
+  as do hands-on UI testing, actual reconstruction and treatment outcomes,
+  generated city profiling and end-to-end siege/evacuation/radio validation.

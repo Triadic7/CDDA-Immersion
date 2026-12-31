@@ -198,6 +198,18 @@ int main()
             c::storage_preference( c::storage_kind::general, true ) );
     assert( c::storage_preference( c::storage_kind::food, false ) == 0 );
 
+    assert( c::triage_score( true, false, false, false, false, 90, 4 ) >
+            c::triage_score( false, false, false, true, true, 50, 1 ) );
+    assert( c::triage_score( false, true, false, false, false, 50, 2 ) >
+            c::triage_score( false, true, false, false, false, 75, 2 ) );
+    assert( c::rebuildable_furniture( "f_chair" ) );
+    assert( !c::rebuildable_furniture( "f_autodoc" ) );
+    assert( c::rebuildable_floor( true, true, true, false ) );
+    assert( !c::rebuildable_floor( true, true, true, true ) );
+    assert( immersion_life::material( "2x4" ) );
+    const auto rebuilt = immersion_life::decode( immersion_life::encode(
+        { { event_kind::rebuilt, 123, 1, 2, 0 } } ) );
+    assert( rebuilt.size() == 1 && rebuilt.front().kind == event_kind::rebuilt );
     std::cout << "Policy replay: " << cities << " cities, " << population
               << " initial resident allocations; " << evaluations
               << " resident decisions, " << assigned << " assigned jobs, "

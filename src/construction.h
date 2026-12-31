@@ -131,6 +131,7 @@ bool player_can_build( Character &you, const read_only_visitable &inv, const con
 std::vector<construction *> constructions_by_group( const construction_group_str_id &group );
 std::vector<construction *> constructions_by_filter( std::function<bool( construction const & )>
         const &filter );
+bool immersion_simple_furniture_construction( const construction &con );
 void check_constructions();
 void finalize_constructions();
 

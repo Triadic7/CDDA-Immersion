@@ -204,6 +204,18 @@ TEST_CASE( "immersion_shared_storage_save_and_priority", "[immersion][npc][commu
     const auto removed = zone + point_rel_ms( 1, 0 );
     input.member( "storage_avoid", std::vector<tripoint_abs_ms>{ removed, removed,
                  project_to<coords::ms>( tripoint_abs_omt( 5, 6, 0 ) ) } );
+    input.member( "fixtures" );
+    input.start_array();
+    for( const auto &tile : { zone, project_to<coords::ms>( tripoint_abs_omt( 5, 6, 0 ) ) } ) {
+        input.start_object();
+        input.member( "tile", tile );
+        input.member( "furniture", "f_chair" );
+        input.member( "floor", "t_floor" );
+        input.member( "missing", true );
+        input.member( "project", "" );
+        input.end_object();
+    }
+    input.end_array();
     input.member( "storage_kinds" );
     input.start_array();
     for( const auto &tile : { zone, removed } ) {
@@ -228,6 +240,10 @@ TEST_CASE( "immersion_shared_storage_save_and_priority", "[immersion][npc][commu
         row.allow_omitted_members();
         CHECK( row.get_array( "storage_sites" ).size() == 1 );
         CHECK( row.get_array( "storage_avoid" ).size() == 1 );
+        CHECK( row.get_array( "fixtures" ).size() == 1 );
+        CHECK( c::triage_score( true, false, false, false, false, 90, 4 ) >
+               c::triage_score( false, false, false, true, true, 50, 1 ) );
+        CHECK_FALSE( c::rebuildable_floor( true, true, true, true ) );
         const JsonArray kinds = row.get_array( "storage_kinds" );
         REQUIRE( kinds.size() == 1 );
         for( JsonObject entry : kinds ) {
@@ -1027,6 +1043,7 @@ TEST_CASE( "immersion_npc_brain_priority_and_fallback", "[immersion][npc][brain]
     c.laid_back = true;
     c.profession = goal::repair;
     c.ambition = goal::study;
+    c.rebuild_available = true;
     c.thirst = 120;
     c.personal_need = goal::water;
     c.community_need = goal::meal;
@@ -1545,6 +1562,16 @@ TEST_CASE( "immersion_five_resident_native_dispatch", "[immersion][npc][communit
         starts.push_back( actor->pos_abs() );
         actors.push_back( actor );
     }
+    // Voluntary care must respect explicit opt-out even between co-residents.
+    const auto address = here.get_abs( origin );
+    actors[0]->set_value( immersion_life::community_key, address );
+    actors[1]->set_value( immersion_life::community_key, address );
+    CHECK( immersion_life::community_care_allowed( *actors[0], *actors[1] ) );
+    actors[1]->set_value( immersion_life::care_permission_key, 0 );
+    CHECK_FALSE( immersion_life::community_care_allowed( *actors[0], *actors[1] ) );
+    actors[0]->remove_value( immersion_life::community_key );
+    actors[1]->remove_value( immersion_life::community_key );
+    actors[1]->remove_value( immersion_life::care_permission_key );
     set_time_to_day();
     std::set<int> moved;
     for( int round = 0; round < 90; ++round ) {

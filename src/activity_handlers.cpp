@@ -2110,6 +2110,26 @@ void activity_handlers::build_do_turn( player_activity *act, Character *you )
                  you->disp_name() );
         return;
     }
+    const bool rebuild = you->is_npc() && immersion_autonomy::marked_activity( *you->as_npc() ) &&
+        immersion_autonomy::current( *you->as_npc() ) == immersion_autonomy::goal::rebuild;
+    const tripoint_abs_ms rebuild_tile = act->placement;
+    if( rebuild ) {
+        const tripoint_bub_ms tile = here.get_bub( rebuild_tile );
+        const auto sites = overmap_buffer.immersion_rebuild_candidates( *you->as_npc() );
+        const bool known = std::any_of( sites.begin(), sites.end(), [&]( const auto &site ) {
+            return site.first == rebuild_tile && site.second.project == pc->id->str_id.str() &&
+                   site.second.floor == here.ter( tile ).id().str() &&
+                   site.second.furniture == pc->id->post_terrain;
+        } );
+        if( !known || rl_dist( you->pos_bub(), tile ) > 1 ||
+            !immersion_simple_furniture_construction( pc->id.obj() ) ||
+            here.has_furn( tile ) || !here.i_at( tile ).empty() ||
+            here.veh_at( tile ) || get_creature_tracker().creature_at( tile ) ) {
+            you->cancel_activity();
+            you->set_moves( 0 );
+            return;
+        }
+    }
     you->set_activity_level( pc->id->activity_level );
     // if you ( or NPC ) are finishing someone else's started construction...
     const construction &built = pc->id.obj();
@@ -2145,6 +2165,11 @@ void activity_handlers::build_do_turn( player_activity *act, Character *you )
     if( pc->counter >= 10000000 ) {
         // Activity is canceled in complete_construction()
         complete_construction( you->as_character() );
+        if( rebuild && overmap_buffer.immersion_rebuild_finished( *you->as_npc(), rebuild_tile ) ) {
+            immersion_autonomy::confirm( *you->as_npc(), immersion_autonomy::goal::rebuild );
+            immersion_life::record( *you->as_npc(), immersion_life::event_kind::rebuilt,
+                                    you->pos_abs_omt() );
+        }
     }
 }
 

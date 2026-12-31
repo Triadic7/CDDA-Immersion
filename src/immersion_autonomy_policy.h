@@ -10,7 +10,7 @@ namespace immersion_autonomy
 {
 // Persist only bounded intent, not raw pointers or a new simulation scheduler.
 enum class goal : int { none, storage, repair, meal, water, security, study, leisure,
-                         music, rest, explore, return_home, social, sleep };
+                         music, rest, explore, return_home, social, sleep, care, rebuild };
 inline constexpr const char *goal_key = "imm_auto_goal";
 inline constexpr const char *deadline_key = "imm_auto_deadline";
 inline constexpr const char *next_key = "imm_auto_next";
@@ -37,7 +37,7 @@ inline int task_cooldown( goal task )
 }
 inline bool valid_goal( int value )
 {
-    return value >= static_cast<int>( goal::none ) && value <= static_cast<int>( goal::sleep );
+    return value >= static_cast<int>( goal::none ) && value <= static_cast<int>( goal::rebuild );
 }
 inline bool due( int now, int next )
 {

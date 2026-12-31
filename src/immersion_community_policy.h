@@ -142,6 +142,14 @@ inline std::vector<member> assign( const reserves &r, std::vector<member> reside
     }
     return residents;
 }
+// Prioritize immediate blood loss and infection over routine dressings.
+inline int triage_score( bool bleed, bool infect, bool bite, bool bandage,
+                         bool disinfect, int hp, int distance )
+{
+    return ( bleed ? 1000 : 0 ) + ( infect ? 250 : 0 ) + ( bite ? 100 : 0 ) +
+           ( bandage ? 20 : 0 ) + ( disinfect ? 10 : 0 ) +
+           ( 100 - std::clamp( hp, 0, 100 ) ) - std::clamp( distance, 0, 20 );
+}
 // These identifiers only describe observed furnishings. They do not grant
 // heat, fuel, ingredients, recipes, tools or permission to take items.
 enum class facility { none, kitchen, workshop, library, rest, water, medical, sleeping, storage, count };
@@ -157,6 +165,17 @@ inline facility classify( const std::string &id, bool workbench, bool seat )
     if( workbench ) { return facility::workshop; }
     if( seat ) { return facility::rest; }
     return facility::none;
+}
+// Rebuild only simple, previously observed freestanding furnishings.
+inline bool rebuildable_furniture( const std::string &id )
+{
+    return id == "f_chair" || id == "f_table" || id == "f_bench" ||
+           id == "f_bookcase" || id == "f_bookshelf" || id == "f_bed" ||
+           id == "f_makeshift_bed" || id == "f_counter" || id == "f_workbench";
+}
+inline bool rebuildable_floor( bool same_floor, bool empty_furniture, bool safe, bool occupied )
+{
+    return same_floor && empty_furniture && safe && !occupied;
 }
 inline constexpr std::size_t facility_count = static_cast<std::size_t>( facility::count );
 // Appended categories are save-compatible; legacy registered tiles are general.

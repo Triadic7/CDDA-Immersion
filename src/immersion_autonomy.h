@@ -65,6 +65,10 @@ inline void finish( npc &who, immersion_npc_brain::outcome result )
             who.remove_value( resume_until_key );
         }
     }
+    if( finished == goal::care ) {
+        who.remove_value( "imm_care_patient" );
+        who.remove_value( "imm_care_until" );
+    }
     who.remove_value( started_key );
     who.remove_value( goal_key );
     who.remove_value( target_key );

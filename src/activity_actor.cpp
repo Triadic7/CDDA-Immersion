@@ -7760,9 +7760,23 @@ void firstaid_activity_actor::finish( player_activity &act, Character &who )
         act.values.clear();
         return;
     }
+    const bool community_treatment = who.is_npc() && patient->is_npc() &&
+        immersion_autonomy::current( *who.as_npc() ) == immersion_autonomy::goal::care &&
+        immersion_autonomy::marked_activity( *who.as_npc() );
+    if( community_treatment && ( !immersion_life::community_care_allowed( *who.as_npc(), *patient->as_npc() ) ||
+        !who.as_npc()->immersion_safe() || !patient->as_npc()->immersion_safe() ||
+        rl_dist( who.pos_bub(), patient->pos_bub() ) > 1 ) ) {
+        act.set_to_null();
+        act.values.clear();
+        return;
+    }
     const bodypart_id healed = bodypart_id( act.str_values[0] );
     int charges_consumed = actor->finish_using( who, *patient,
                            *used_tool, healed );
+    if( community_treatment ) {
+        immersion_autonomy::confirm( *who.as_npc(), immersion_autonomy::goal::care );
+        patient->remove_value( "imm_care_received_from" );
+    }
     // Record completed native treatment, not activity start or every healing tick.
     if( npc *recipient = patient->as_npc() ) {
         if( npc *medic = who.as_npc(); medic && immersion_humanity::real_active( *medic ) ) {

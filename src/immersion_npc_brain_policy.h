@@ -46,12 +46,12 @@ inline bool resumable( goal task, outcome result )
 {
     return result == outcome::interrupted && task != goal::none &&
            task != goal::return_home && task != goal::sleep && task != goal::social &&
-           task != goal::music;
+           task != goal::music && task != goal::care;
 }
 
-constexpr std::array<goal, 10> task_ids = {
+constexpr std::array<goal, 11> task_ids = {
     goal::storage, goal::repair, goal::meal, goal::water, goal::security,
-    goal::study, goal::leisure, goal::music, goal::explore, goal::rest
+    goal::study, goal::leisure, goal::music, goal::explore, goal::rest, goal::rebuild
 };
 
 struct context {
@@ -59,6 +59,7 @@ struct context {
     int thirst = 0;
     int now = 0;
     bool independent = false;
+    bool rebuild_available = false;
     bool hostile = false;
     bool organized = false;
     bool reader = false;
@@ -129,6 +130,14 @@ inline candidate evaluate( const context &ctx, std::size_t index )
         case goal::repair:
             result.priority = tier::personal;
             result.score = 27 + ( ctx.hardworking ? 30 : 0 ) + ( ctx.organized ? 10 : 0 );
+            break;
+        case goal::rebuild:
+            if( !ctx.independent || !ctx.rebuild_available ) {
+                result.reason = rejection::unavailable;
+                return result;
+            }
+            result.priority = tier::community;
+            result.score = 30 + ( ctx.hardworking ? 20 : 0 );
             break;
         case goal::security:
             result.priority = tier::personal;
