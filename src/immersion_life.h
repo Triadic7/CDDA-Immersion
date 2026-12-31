@@ -142,7 +142,8 @@ inline bool packaged_drink( const item &it )
     }
     const auto contents = it.all_items_top();
     return contents.size() == 1 && contents.front() &&
-           drink_candidate( *contents.front() ) && contents.front()->mission_id < 0 &&
+           drink_candidate( *contents.front() ) && immersion_autonomy::safe_supply_activity( *contents.front() ) &&
+           contents.front()->mission_id < 0 &&
            contents.front()->get_owner().is_null() && contents.front()->get_old_owner().is_null();
 }
 // A whole bottle may be transferred without touching its liquid separately.
@@ -158,7 +159,7 @@ inline bool transferable_drink( const item &bottle, const faction_id &owner )
     }
     const item &drink = *contents.front();
     return drink_candidate( drink ) && drink.all_items_top().empty() &&
-           !drink.active && !drink.is_favorite && drink.mission_id < 0 &&
+           immersion_autonomy::safe_supply_activity( drink ) && !drink.is_favorite && drink.mission_id < 0 &&
            !drink.type->drop_action && !drink.has_flag( flag_id( "MISSION_ITEM" ) ) &&
            drink.get_old_owner().is_null() &&
            ( drink.get_owner().is_null() || drink.get_owner() == owner );
@@ -193,7 +194,7 @@ inline bool wanted_resource( const npc &who, const item &it )
 {
     const auto wanted = static_cast<need>( immersion_autonomy::number( who, need_key ) );
     return matches( wanted, it ) && !prototype( it.typeId().str() ) &&
-           !it.active && it.mission_id < 0 && it.get_owner().is_null() &&
+           immersion_autonomy::safe_supply_activity( it ) && it.mission_id < 0 && it.get_owner().is_null() &&
            it.get_old_owner().is_null() && !it.has_flag( flag_id( "MISSION_ITEM" ) ) &&
            ( wanted != need::food || who.will_eat( it ).success() ) &&
            ( wanted != need::water ||
@@ -208,7 +209,7 @@ inline reserves carried( npc &who )
 {
     reserves r;
     for( const item_location &loc : who.all_items_loc() ) {
-        if( !loc || loc->mission_id >= 0 || loc->active || !loc->get_old_owner().is_null() ||
+        if( !loc || loc->mission_id >= 0 || !immersion_autonomy::safe_supply_activity( *loc ) || !loc->get_old_owner().is_null() ||
             ( !loc->get_owner().is_null() && loc->get_owner() != who.get_fac_id() ) ||
             prototype( loc->typeId().str() ) ) {
             continue;

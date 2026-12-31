@@ -4549,7 +4549,8 @@ void overmapbuffer::immersion_census( overmap &om, time_point now )
             }
             const bool shared = member && counted_shared_tiles.insert( here.get_abs( tile ) ).second;
             for( const item &it : here.i_at( tile ) ) {
-                if( it.mission_id >= 0 || it.active || !it.get_old_owner().is_null() ||
+                if( it.mission_id >= 0 || !immersion_autonomy::safe_supply_activity( it ) ||
+                    !it.get_old_owner().is_null() ||
                     it.get_owner().is_null() || immersion_life::prototype( it.typeId().str() ) ) {
                     continue;
                 }

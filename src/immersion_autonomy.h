@@ -8,6 +8,7 @@
 #include "calendar.h"
 #include "math_parser_diag_value.h"
 #include "item.h"
+#include "itype.h"
 #include "immersion_autonomy_policy.h"
 #include "immersion_npc_brain_policy.h"
 #include "npc.h"
@@ -157,10 +158,22 @@ inline void confirm( npc &who, goal expected )
         who.set_value( immersion_npc_brain::confirmed_key, static_cast<int>( expected ) );
     }
 }
+// Native food and drinks are active merely to maintain temperature/rot.
+// Distinguish this passive processing from a running device or timed item;
+// do not deactivate a transferred food item or bypass native edibility.
+inline bool safe_supply_activity( const item &it )
+{
+    return !it.ethereal && ( !it.active ||
+           ( it.is_food() && it.has_temperature() && !it.is_tool() && !it.is_relic() &&
+             it.item_counter == 0 && it.countdown_point == calendar::turn_max &&
+             !it.type->countdown_action && it.type->tick_action.empty() &&
+             !it.type->drop_action && !it.type->revert_to &&
+             !it.has_flag( flag_id( "RADIO_ACTIVATION" ) ) ) );
+}
 inline bool owned_leaf( const Character &who, const item &it )
 {
     return it.is_owned_by( who, true ) && it.get_old_owner().is_null() &&
-           !it.is_favorite && !it.active && it.mission_id < 0 &&
+           !it.is_favorite && safe_supply_activity( it ) && it.mission_id < 0 &&
            !it.has_flag( flag_id( "MISSION_ITEM" ) ) && it.all_items_top().empty();
 }
 inline bool safe_identity( const npc &who, bool hostile_travel = false )

@@ -1754,6 +1754,23 @@ TEST_CASE( "immersion_five_resident_native_dispatch", "[immersion][npc][communit
     calendar::turn = original_time;
 }
 
+TEST_CASE( "immersion_passive_food_processing_is_not_active_equipment", "[immersion][npc][community]" )
+{
+    using immersion_autonomy::safe_supply_activity;
+    item drink( itype_id( "water_clean" ) );
+    REQUIRE( drink.has_temperature() );
+    REQUIRE( drink.active );
+    CHECK( safe_supply_activity( drink ) );
+    // An armed countdown must still be excluded, even on a food type.
+    drink.countdown_point = calendar::turn + 1_minutes;
+    CHECK_FALSE( safe_supply_activity( drink ) );
+    item equipment( itype_id( "test_rock" ) );
+    equipment.active = true;
+    CHECK_FALSE( safe_supply_activity( equipment ) );
+    equipment.active = false;
+    CHECK( safe_supply_activity( equipment ) );
+}
+
 // Direct native storage adapter regression: two hungry actors draw from one
 // physical stockpile. Neither a simulated item count nor the score policy counts
 // as a successful transfer here.
@@ -1830,6 +1847,8 @@ TEST_CASE( "immersion_native_shared_stock_two_consumers", "[immersion][npc][comm
     CHECK( food_id.has_value() );
     if( food_id ) {
         item food( *food_id );
+        CAPTURE( food_id->str() );
+        CHECK( immersion_autonomy::safe_supply_activity( food ) );
         const bool stacked = food.count_by_charges();
         constexpr int initial = 20;
         food.set_owner( *actors.front() );
@@ -1858,7 +1877,15 @@ TEST_CASE( "immersion_native_shared_stock_two_consumers", "[immersion][npc][comm
             return count;
         };
         CHECK( on_ground( stock ) == initial );
+        CHECK_FALSE( here.is_outside( stock ) );
+        CHECK( here.accessible_items( stock ) );
+        for( const item &stored : here.i_at( stock ) ) {
+            CHECK( immersion_autonomy::safe_supply_activity( stored ) );
+            CHECK( stored.get_var( immersion_living_world::stockpile_key ) == tag );
+            CHECK( stored.get_owner() == actors.front()->get_fac_id() );
+        }
         for( const auto &actor : actors ) {
+            CHECK( actor->sees( here, stock ) );
             CHECK( actor->immersion_safe() );
             CHECK( overmap_buffer.immersion_local_routines_allowed( *actor ) );
             CHECK( immersion_life::shortages( *actor ) == immersion_life::need::food );
@@ -1868,6 +1895,7 @@ TEST_CASE( "immersion_native_shared_stock_two_consumers", "[immersion][npc][comm
             CHECK( immersion_autonomy::number( *actor, immersion_npc_brain::dispatch_key ) ==
                    static_cast<int>( immersion_npc_brain::dispatch_stage::logistics ) );
             CHECK( held( *actor ) == ( stacked ? 4 : 1 ) );
+            CHECK( immersion_life::carried( *actor ).food == held( *actor ) );
         }
         const int withdrawn = stacked ? 4 : 1;
         int remaining = on_ground( stock );
@@ -1926,6 +1954,7 @@ TEST_CASE( "immersion_native_shared_stock_two_consumers", "[immersion][npc][comm
             CHECK( fixture_added == 3 );
         }
         CHECK( held( carrier ) == 4 );
+        CHECK( immersion_life::carried( carrier ).food == 4 );
         carrier.set_value( "imm_stock_work_changed", 1 );
         carrier.set_moves( 100 );
         CHECK( carrier.immersion_dispatch() );

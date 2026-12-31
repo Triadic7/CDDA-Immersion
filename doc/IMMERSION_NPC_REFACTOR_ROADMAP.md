@@ -527,3 +527,20 @@ a const overload preserving the same ID matching and missing-contact behavior;
 mutable lookup and relationship updates are unchanged. The native Humanity
 regression now checks const and mutable lookup identity, affinity and missing
 contacts. Windows compilation and regression execution remain validation gates.
+
+### Windows validation repair: passive food processing and logistics
+
+Run 52897434791 compiled the native game and test binary; 60/61 core and
+64/65 all-mod tests passed. The remaining shared-stock scenario could not
+withdraw or deliver real food. Source audit identified an important mismatch:
+native item construction sets active for temperature/rot processing of food
+and drinks; logistics treated all active items as dangerous or unavailable.
+A shared supply eligibility helper distinguishes passive food processing
+from timed, triggered, powered, or otherwise active equipment. It is used
+by carried reserves, physical storage retrieval/deposit/sorting, regional
+stock census, resource scavenging, social gifts and owned water purification
+inputs. Native edibility, ownership, capacity, and item insertion/removal
+checks remain in place. No item is deactivated or fabricated to satisfy a
+test. Added native checks for passive water processing, timed-item rejection,
+and real carried reserve accounting, retaining the original transfer and
+conservation assertions. Full Windows validation remains required.

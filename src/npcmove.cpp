@@ -4007,7 +4007,7 @@ bool npc::immersion_socialize()
                                          immersion_life::carried( *this ).water - immersion_life::item_portions( *loc->all_items_top().front() ) >= 2;
                     if( ( !bottled && !immersion_life::matches( recipient_need, *loc ) ) ||
                         immersion_life::prototype( loc->typeId().str() ) ||
-                        loc->active || loc->is_favorite ||
+                        !immersion_autonomy::safe_supply_activity( *loc ) || loc->is_favorite ||
                         loc->mission_id >= 0 || loc->type->drop_action ||
                         loc->has_flag( flag_id( "MISSION_ITEM" ) ) ||
                         !loc->get_old_owner().is_null() ||
@@ -5398,7 +5398,8 @@ bool npc::immersion_autonomy_step( bool &stock_checked )
                 for( const item &it : here.i_at( p ) ) {
                     if( !here.has_flag( ter_furn_flag::TFLAG_SEALED, p ) &&
                         here.sees_some_items( p, *this ) &&
-                        it.get_owner().is_null() && !it.active && it.mission_id < 0 &&
+                        it.get_owner().is_null() && immersion_autonomy::safe_supply_activity( it ) &&
+                        it.mission_id < 0 &&
                         ( it.is_food() || it.is_medication() || it.is_tool() ||
                           immersion_life::packaged_drink( it ) ||
                           immersion_life::material( it.typeId().str() ) ) ) {
@@ -6034,7 +6035,7 @@ bool npc::immersion_local_routine( bool deliberate_storage )
                ? std::min( 4, it.charges ) : 0;
     };
     const auto eligible_stock_item = [&]( const item &it ) {
-        return ours( it ) && !it.active && it.mission_id < 0 && !it.is_favorite &&
+        return ours( it ) && immersion_autonomy::safe_supply_activity( it ) && it.mission_id < 0 && !it.is_favorite &&
                !it.has_flag( flag_id( "MISSION_ITEM" ) ) && it.get_old_owner().is_null() &&
                wants_supply( it ) && [&]() {
                    if( const int quantity = shared_quantity( it ); quantity > 0 ) {
@@ -6112,7 +6113,7 @@ bool npc::immersion_local_routine( bool deliberate_storage )
                   !( immersion_life::matches( immersion_life::need::food, *loc ) &&
                      immersion_life::surplus( reserves, immersion_life::need::food ) ) ) ||
                 is_worn( *loc ) || is_wielding( *loc ) ||
-                loc->active || loc->is_favorite || loc->mission_id >= 0 || loc->type->drop_action ||
+                !immersion_autonomy::safe_supply_activity( *loc ) || loc->is_favorite || loc->mission_id >= 0 || loc->type->drop_action ||
                 loc->has_flag( flag_id( "MISSION_ITEM" ) ) || !loc->get_old_owner().is_null() ||
                 ( !loc->get_owner().is_null() && loc->get_owner() != get_fac_id() ) ||
                 loc->is_ammo() || loc->is_magazine() || loc->is_armor() || loc->is_gun() ||
@@ -6176,7 +6177,7 @@ bool npc::immersion_local_routine( bool deliberate_storage )
                               immersion_autonomy::number( *this, "imm_sort_next" ) );
     const auto sorting_target = [&]( const tripoint_bub_ms &source, const item &it ) {
         using facilities::storage_kind;
-        if( !can_sort || !shares( it ) || it.active || it.is_favorite || it.mission_id >= 0 ||
+        if( !can_sort || !shares( it ) || !immersion_autonomy::safe_supply_activity( it ) || it.is_favorite || it.mission_id >= 0 ||
             it.type->drop_action || it.has_flag( flag_id( "MISSION_ITEM" ) ) ||
             it.is_relic() || immersion_life::prototype( it.typeId().str() ) ||
             it.is_tool() || it.is_gun() || it.is_ammo() || it.is_magazine() ||
