@@ -1,0 +1,86 @@
+name: Native vanilla versus Immersion NPC benchmark
+on:
+  workflow_dispatch:
+  push:
+    branches: ['validation/npc-roadmap']
+    paths:
+      - '.github/workflows/immersion-npc-benchmark.yml'
+      - 'src/**'
+      - 'tests/immersion_upstream_benchmark_test.cpp'
+      - 'build-scripts/compare_npc_benchmarks.py'
+permissions:
+  contents: read
+concurrency:
+  group: immersion-native-benchmark-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  native-upstream-comparison:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: immersion
+      - uses: actions/checkout@v4
+        with:
+          repository: CleverRaven/Cataclysm-DDA
+          ref: 588986c1f8542ca74b7efd8ffd84594ff065b6de
+          path: vanilla
+          persist-credentials: false
+      - name: Install identical headless build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libncursesw5-dev ccache gettext parallel clang-18
+          ccache --max-size=4G
+      - name: Restore comparative compiler cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ccache
+          key: npc-compare-linux-clang18-24.04-${{ github.sha }}
+          restore-keys: npc-compare-linux-clang18-24.04-
+      - name: Verify the exact upstream game source and copy only the benchmark test
+        run: |
+          test "$(git -C vanilla rev-parse HEAD)" = 588986c1f8542ca74b7efd8ffd84594ff065b6de
+          git -C vanilla diff --exit-code
+          cp immersion/tests/immersion_upstream_benchmark_test.cpp vanilla/tests/
+          cmp immersion/tests/immersion_upstream_benchmark_test.cpp vanilla/tests/immersion_upstream_benchmark_test.cpp
+      - name: Restore exact upstream benchmark binary
+        id: vanilla-cache
+        uses: actions/cache@v4
+        with:
+          path: vanilla/tests/cata_test
+          key: npc-upstream-benchmark-ubuntu24-clang18-v1-588986c-${{ hashFiles('immersion/tests/immersion_upstream_benchmark_test.cpp') }}
+      - name: Build vanilla headless native tests
+        if: steps.vanilla-cache.outputs.cache-hit != 'true'
+        working-directory: vanilla
+        run: make -j2 RELEASE=1 LOCALIZE=0 TILES=0 SOUND=0 BACKTRACE=0 CXX="ccache clang++-18" CC="ccache clang-18" tests
+      - name: Run vanilla benchmark on the same runner
+        working-directory: vanilla
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p ../benchmark-logs
+          tests/cata_test '[native_npc_benchmark]' --rng-seed 12345 --order lex --drop-world --user-dir vanilla-benchmark 2>&1 | tee ../benchmark-logs/vanilla.txt
+          # Free compilation objects before the second build; keep cache binary.
+          rm -rf obj obj_* tests/obj tests/obj_* cataclysm.a
+      - name: Build Immersion headless native tests
+        working-directory: immersion
+        run: make -j2 RELEASE=1 LOCALIZE=0 TILES=0 SOUND=0 BACKTRACE=0 CXX="ccache clang++-18" CC="ccache clang-18" tests
+      - name: Run Immersion benchmark with native NPC systems enabled
+        working-directory: immersion
+        shell: bash
+        run: |
+          set -o pipefail
+          tests/cata_test '[native_npc_benchmark]' --rng-seed 12345 --order lex --drop-world --user-dir immersion-benchmark --option_overrides 'IMM_NPC_AUTONOMY:true,IMM_LIVING_WORLD:true,IMM_DYNAMIC_SETTLEMENTS:true,IMM_HORDE_MIGRATION:false,IMM_LONG_SIEGE:false' 2>&1 | tee ../benchmark-logs/immersion.txt
+      - name: Compare behavior and elapsed time
+        shell: bash
+        run: |
+          set -o pipefail
+          python immersion/build-scripts/compare_npc_benchmarks.py benchmark-logs/vanilla.txt benchmark-logs/immersion.txt | tee benchmark-logs/comparison.md
+          cat benchmark-logs/comparison.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-upstream-npc-comparison
+          path: benchmark-logs/
+          if-no-files-found: ignore

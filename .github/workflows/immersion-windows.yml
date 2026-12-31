@@ -197,6 +197,7 @@ jobs:
             ${{ runner.workspace }}\b\vcpkg\downloads
           key: ${{ steps.vcpkg-cache.outputs.cache-primary-key }}
       - name: Verify compiled binaries
+        id: verified-binaries
         shell: pwsh
         run: |
           foreach ($file in @('cataclysm-tiles.exe','cataclysm-tiles.stripped.pdb','zzip.exe','tools/format/json_formatter.exe')) {
@@ -248,6 +249,7 @@ jobs:
           $full = $LASTEXITCODE
           if ($core -ne 0 -or $full -ne 0) { throw "Regression tests failed: core=$core all-mods=$full" }
       - name: Run opt-in native multi-day NPC simulation
+        if: ${{ !cancelled() && steps.verified-binaries.outcome == 'success' }}
         timeout-minutes: 60
         shell: pwsh
         run: |

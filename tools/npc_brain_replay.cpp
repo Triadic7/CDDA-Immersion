@@ -113,7 +113,7 @@ static void test_lifecycle()
             } else {
                 assert( resolved == reported );
             }
-            for( int g = 0; g <= static_cast<int>( goal::rebuild ); ++g ) {
+            for( int g = 0; g <= static_cast<int>( goal::fabricate ); ++g ) {
                 const auto task = static_cast<goal>( g );
                 if( resolved == outcome::completed ) {
                     assert( !brain::resumable( task, resolved ) );

@@ -4709,6 +4709,19 @@ bool npc::immersion_autonomy_step( bool &stock_checked )
         decltype( overmap_buffer.immersion_rebuild_candidates( *this ) ){};
     const bool can_rebuild = !rebuild_sites.empty() &&
         immersion_life::work_priority( *this, immersion_life::need::materials ) > 0;
+    const auto assigned_work = independent ? overmap_buffer.immersion_community_need( *this ) :
+                               immersion_life::need::none;
+    const auto workshop_recipes = immersion_community::workshop_recipes( assigned_work );
+    const bool can_fabricate = at_home && independent && !needs_supplies &&
+        immersion_community::workshop_resource( assigned_work ) &&
+        !( assigned_work == immersion_life::need::materials && can_rebuild ) &&
+        std::any_of( workshop_recipes.begin(), workshop_recipes.end(), [&]( const char *name ) {
+            if( !name ) { return false; }
+            const recipe_id recipe( name );
+            return recipe.is_valid() && knows_recipe( &*recipe ) &&
+                   immersion_camp::order_recipe_supported( *recipe ) &&
+                   immersion_life::matches( assigned_work, item( recipe->result() ) );
+        } ) && !immersion_life::surplus( immersion_life::carried( *this ), assigned_work );
     // A live supply assignment gets a bounded physical collection attempt
     // before unrelated discretionary work. Never override a reserved facility,
     // urgent native need, return continuation or evacuation.
@@ -4722,7 +4735,7 @@ bool npc::immersion_autonomy_step( bool &stock_checked )
                     set_value( "imm_stock_work_changed", 1 );
                     if( immersion_local_routine() ) { return true; }
                 }
-            } else if( !immersion_community::prefer_local_production( assigned, can_rebuild ) &&
+            } else if( !immersion_community::prefer_local_production( assigned, can_rebuild, can_fabricate ) &&
                        immersion_life::shortages( *this, assigned ) == assigned ) {
                 find_item( true );
                 if( fetching_item ) {
@@ -4743,6 +4756,7 @@ bool npc::immersion_autonomy_step( bool &stock_checked )
     decision.independent = independent;
     decision.shelter_alert = at_home && independent && overmap_buffer.immersion_shelter_alert( *home );
     decision.rebuild_available = can_rebuild;
+    decision.workshop_available = can_fabricate;
     decision.hostile = hostile;
     decision.organized = has( habit::organized );
     decision.reader = has_trait( trait_id( "LOVES_BOOKS" ) ) || has( habit::curious );
@@ -4780,7 +4794,7 @@ bool npc::immersion_autonomy_step( bool &stock_checked )
         const auto communal = overmap_buffer.immersion_community_need( *this );
         decision.personal_need = task_for_need( personal );
         decision.community_need = communal == immersion_life::need::materials && can_rebuild ?
-                                  goal::rebuild : task_for_need( communal );
+                                  goal::rebuild : can_fabricate ? goal::fabricate : task_for_need( communal );
         immersion_life::note_shortage( *this, personal );
         // Maintain the existing saved shortage knowledge and radio semantics.
         const auto wanted = immersion_life::community_objective( personal, communal, reserves,
@@ -4801,6 +4815,7 @@ bool npc::immersion_autonomy_step( bool &stock_checked )
             case goal::meal: resource = need::food; break;
             case goal::water: resource = need::water; break;
             case goal::repair: resource = need::tools; break;
+            case goal::fabricate: resource = assigned_work; break;
             case goal::rebuild: case goal::storage: resource = need::materials; break;
             default: break;
         }
@@ -4912,7 +4927,7 @@ bool npc::immersion_autonomy_step( bool &stock_checked )
     const auto approach_facility = [&]( goal task ) {
         const bool local_water = task == goal::water && home && pos_abs_omt() == *home;
         if( !independent || ( !at_home && !local_water ) || ( task != goal::repair &&
-            task != goal::study && task != goal::leisure && task != goal::meal && !local_water ) ) {
+            task != goal::fabricate && task != goal::study && task != goal::leisure && task != goal::meal && !local_water ) ) {
             return false;
         }
         bool book = false;
@@ -4930,7 +4945,7 @@ bool npc::immersion_autonomy_step( bool &stock_checked )
                 tool |= dynamic_cast<const repair_item_actor *>( use.second.get_actor_ptr() ) != nullptr;
             }
         }
-        if( task != goal::water &&
+        if( task != goal::water && task != goal::fabricate &&
             ( task == goal::repair ? !( damaged && tool ) : task == goal::meal ? !ingredients : !book ) ) {
             return false;
         }
@@ -4954,7 +4969,7 @@ bool npc::immersion_autonomy_step( bool &stock_checked )
                 }
                 if( target ) { break; }
             }
-        } else if( task == goal::repair || task == goal::meal ) {
+        } else if( task == goal::repair || task == goal::fabricate || task == goal::meal ) {
             const auto matches_facility = [&]( const tripoint_bub_ms &p ) {
                 if( !here.inbounds( p ) || p.z() != posz() || !home ||
                     project_to<coords::omt>( here.get_abs( p ) ) != *home || here.is_outside( p ) ||
@@ -4966,7 +4981,7 @@ bool npc::immersion_autonomy_step( bool &stock_checked )
                 const auto kind = community::classify( here.furn( p ).id().str(),
                     static_cast<bool>( here.furn( p ).obj().workbench ),
                     here.has_flag_furn( ter_furn_flag::TFLAG_CAN_SIT, p ) );
-                return kind == ( task == goal::repair ? community::facility::workshop :
+                return kind == ( task != goal::meal ? community::facility::workshop :
                                   community::facility::kitchen );
             };
             // Already adjacent to the relevant furniture: no needless walking.
@@ -4978,7 +4993,7 @@ bool npc::immersion_autonomy_step( bool &stock_checked )
                     return false;
                 }
             }
-            for( const auto &bench : facility_search( task == goal::repair ?
+            for( const auto &bench : facility_search( task != goal::meal ?
                     immersion_community::facility::workshop : immersion_community::facility::kitchen ) ) {
                 if( !here.inbounds( bench ) || !sees( here, bench ) ||
                     !matches_facility( bench ) || !facility_available( bench ) ) {
@@ -5171,6 +5186,38 @@ bool npc::immersion_autonomy_step( bool &stock_checked )
             started = immersion_local_routine( true );
         } else if( task == goal::rebuild ) {
             started = rebuild_fixture();
+        } else if( task == goal::fabricate && can_fabricate && sheltered_work &&
+                   maybe_get_value( "imm_facility_resource" ) && here.can_put_items( pos_bub() ) &&
+                   here.i_at( pos_bub() ).empty() && !here.veh_at( pos_bub() ) ) {
+            // Actual observed workbench + owned inventory. The existing native
+            // craft engine consumes real ingredients and pays tool charges.
+            bool private_inventory = true;
+            for( item_location loc : all_items_loc() ) {
+                if( loc && ( !loc->is_owned_by( *this, true ) || !loc->get_old_owner().is_null() ||
+                             loc->mission_id >= 0 ) ) {
+                    private_inventory = false;
+                    break;
+                }
+            }
+            if( private_inventory ) {
+                for( const char *name : workshop_recipes ) {
+                    if( !name ) { continue; }
+                    const recipe_id recipe( name );
+                    if( !recipe.is_valid() || !knows_recipe( &*recipe ) ||
+                        !immersion_camp::order_recipe_supported( *recipe ) ||
+                        !immersion_life::matches( assigned_work, item( recipe->result() ) ) ) { continue; }
+                    craft_command command( &*recipe, 1, false, this, pos_bub() );
+                    if( command.execute_automatic( 0, true ) ) {
+                        set_value( "imm_workshop_resource", static_cast<int>( assigned_work ) );
+                        set_value( immersion_life::need_key, static_cast<int>( assigned_work ) );
+                        aut::begin( *this, task, 2 * 60 * 60 );
+                        aut::mark_activity( *this );
+                        mod_moves( -1 );
+                        started = true;
+                        break;
+                    }
+                }
+            }
         } else if( task == goal::repair && sheltered_work && ( !independent || claim_own_stand() ) ) {
             started = immersion_repair_owned();
         } else if( ( task == goal::study || task == goal::leisure ) &&
@@ -5200,6 +5247,8 @@ bool npc::immersion_autonomy_step( bool &stock_checked )
                         false, false, false, this ) > 0 ) {
                     // The container was empty; these are newly collected contents.
                     bottle->erase_var( "imm_work_withdrawn" );
+                    overmap_buffer.immersion_note_facility_use( *this, here.get_abs( source ),
+                        immersion_community::facility::water );
                     aut::begin( *this, task, 60 );
                     aut::finish( *this, true );
                     if( overmap_buffer.immersion_community_need( *this ) == immersion_life::need::water ) {
@@ -5565,12 +5614,12 @@ bool npc::immersion_autonomy_step( bool &stock_checked )
         // may fall back to a real resource search, without reporting completion.
         aut::release_facility( *this );
         if( independent && !needs_supplies &&
-            ( task == goal::water || task == goal::meal || task == goal::rebuild ) ) {
+            ( task == goal::water || task == goal::meal || task == goal::rebuild || task == goal::fabricate ) ) {
             const auto assigned = overmap_buffer.immersion_community_need( *this );
             const auto required = task == goal::water ? immersion_life::need::water :
                                   task == goal::meal ? immersion_life::need::food :
-                                  immersion_life::need::materials;
-            if( assigned == required && immersion_life::shortages( *this, assigned ) == assigned ) {
+                                  task == goal::fabricate ? assigned_work : immersion_life::need::materials;
+            if( assigned != immersion_life::need::none && assigned == required && immersion_life::shortages( *this, assigned ) == assigned ) {
                 find_item( true );
                 if( fetching_item ) {
                     pick_up_item();

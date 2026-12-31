@@ -87,10 +87,27 @@ inline work_authority authority( bool valid_ticket, bool active, bool regional_c
 }
 // Try actual local production before a generic acquisition trip. Native
 // adapters still determine feasibility; the request is not a promised yield.
-inline bool prefer_local_production( need resource, bool rebuild_available )
+inline bool workshop_resource( need resource )
+{
+    return resource == need::medicine || resource == need::tools || resource == need::materials;
+}
+// Small verified list of ordinary recipes; native eligibility and ingredient
+// checks still decide what can actually be made. No batch or free output.
+inline std::array<const char *, 4> workshop_recipes( need resource )
+{
+    switch( resource ) {
+        case need::medicine: return {{ "bandages_makeshift", "bandages", "adhesive_bandages", nullptr }};
+        case need::tools: return {{ "hammer", "screwdriver", nullptr, nullptr }};
+        case need::materials: return {{ "thread", "nail", nullptr, nullptr }};
+        default: return {{ nullptr, nullptr, nullptr, nullptr }};
+    }
+}
+inline bool prefer_local_production( need resource, bool rebuild_available,
+                                     bool workshop_available = false )
 {
     return resource == need::food || resource == need::water ||
-           ( resource == need::materials && rebuild_available );
+           ( resource == need::materials && rebuild_available ) ||
+           ( workshop_available && workshop_resource( resource ) );
 }
 inline bool assignment_changed( need old_job, need new_job )
 {
@@ -259,6 +276,7 @@ inline bool matches_commitment( need job, immersion_autonomy::goal task, need se
         case goal::repair: return job == need::tools;
         case goal::care: return job == need::medicine;
         case goal::rebuild: return job == need::materials;
+        case goal::fabricate: return workshop_resource( job ) && job == selected;
         case goal::explore: return job != need::none && job == selected;
         default: return false;
     }
@@ -319,6 +337,13 @@ inline bool rebuildable_furniture( const std::string &id )
            id == "f_makeshift_bed" || id == "f_counter" || id == "f_workbench";
 }
 // Persistent location identity is independent of observation freshness.
+// Lifetime successful-use counter of a remembered physical identity.
+inline constexpr int facility_completion_cap = 1000000;
+inline int completed_facility_use( int previous )
+{
+    return std::min( std::clamp( previous, 0, facility_completion_cap ) + 1,
+                     facility_completion_cap );
+}
 inline constexpr std::size_t facility_memory_cap = 96;
 inline constexpr int facility_memory_seconds = 6 * 60 * 60;
 enum class facility_state { unknown, observed, missing, stale };

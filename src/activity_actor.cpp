@@ -4357,10 +4357,41 @@ void craft_activity_actor::do_turn( player_activity &act, Character &crafter )
             immersion_autonomy::marked_activity( *personal_worker ) &&
             immersion_autonomy::current( *personal_worker ) == immersion_autonomy::goal::meal &&
             item( rec.result() ).is_food();
+        const bool workshop = personal_worker &&
+            immersion_autonomy::marked_activity( *personal_worker ) &&
+            immersion_autonomy::current( *personal_worker ) == immersion_autonomy::goal::fabricate;
+        const int workshop_resource = personal_worker ? immersion_autonomy::number( *personal_worker,
+                                     "imm_workshop_resource" ) : 0;
+        std::optional<tripoint_abs_ms> used_fixture;
+        if( personal_worker && ( personal_meal || workshop ) ) {
+            const auto *fixture = personal_worker->maybe_get_value( "imm_facility_resource" );
+            if( fixture && fixture->is_tripoint() ) { used_fixture = fixture->tripoint(); }
+        }
         crafter.cancel_activity();
         crafter.complete_craft( craft_copy, location );
         if( personal_meal ) {
             immersion_autonomy::confirm( *personal_worker, immersion_autonomy::goal::meal );
+            if( used_fixture ) {
+                overmap_buffer.immersion_note_facility_use( *personal_worker, *used_fixture,
+                    immersion_community::facility::kitchen );
+            }
+            personal_worker->set_value( "imm_stock_work_changed", 1 );
+        }
+        if( workshop && immersion_community::valid_work_resource( workshop_resource ) ) {
+            const auto resource = static_cast<immersion_life::need>( workshop_resource );
+            if( immersion_life::matches( resource, item( rec.result() ) ) ) {
+                immersion_autonomy::confirm( *personal_worker, immersion_autonomy::goal::fabricate );
+                if( used_fixture ) {
+                    overmap_buffer.immersion_note_facility_use( *personal_worker, *used_fixture,
+                        immersion_community::facility::workshop );
+                }
+                immersion_life::note_work( *personal_worker, resource,
+                    immersion_community::work_evidence::produced, 1 );
+                immersion_life::record( *personal_worker, immersion_life::event_kind::fabricated_supplies,
+                                        personal_worker->pos_abs_omt() );
+                personal_worker->set_value( "imm_stock_work_changed", 1 );
+                overmap_buffer.immersion_note_community_change( personal_worker->pos_abs_omt() );
+            }
         }
         if( npc *worker = crafter.as_npc(); worker && overmap_buffer.immersion_observer( *worker ) &&
             item( rec.result() ).is_food() ) {

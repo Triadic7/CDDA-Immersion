@@ -145,7 +145,7 @@ inline bool work_outcome_refresh( goal task, outcome result )
     return result != outcome::none && result != outcome::arrived &&
            ( task == goal::meal || task == goal::water || task == goal::storage ||
              task == goal::repair || task == goal::explore || task == goal::care ||
-             task == goal::rebuild );
+             task == goal::rebuild || task == goal::fabricate );
 }
 inline bool resumable( goal task, outcome result )
 {
@@ -169,9 +169,9 @@ inline bool resume_live( int now, int until, bool same_site )
            static_cast<long long>( until ) - now <= resume_seconds;
 }
 
-constexpr std::array<goal, 11> task_ids = {
+constexpr std::array<goal, 12> task_ids = {
     goal::storage, goal::repair, goal::meal, goal::water, goal::security,
-    goal::study, goal::leisure, goal::music, goal::explore, goal::rest, goal::rebuild
+    goal::study, goal::leisure, goal::music, goal::explore, goal::rest, goal::rebuild, goal::fabricate
 };
 
 struct context {
@@ -180,6 +180,7 @@ struct context {
     int now = 0;
     bool independent = false;
     bool rebuild_available = false;
+    bool workshop_available = false;
     bool shelter_alert = false;
     bool hostile = false;
     bool organized = false;
@@ -254,6 +255,14 @@ inline candidate evaluate( const context &ctx, std::size_t index )
         case goal::repair:
             result.priority = tier::personal;
             result.score = 27 + ( ctx.hardworking ? 30 : 0 ) + ( ctx.organized ? 10 : 0 );
+            break;
+        case goal::fabricate:
+            if( !ctx.independent || !ctx.workshop_available || ctx.community_need != goal::fabricate ) {
+                result.reason = rejection::unavailable;
+                return result;
+            }
+            result.priority = tier::community;
+            result.score = 32 + ( ctx.hardworking ? 15 : 0 );
             break;
         case goal::rebuild:
             if( !ctx.independent || !ctx.rebuild_available ) {

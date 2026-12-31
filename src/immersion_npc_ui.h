@@ -80,6 +80,7 @@ inline const char *objective_name( immersion_autonomy::goal current )
         case goal::sleep: return _( "Sleeping" );
         case goal::care: return _( "Treating a survivor" );
         case goal::rebuild: return _( "Rebuilding shelter furniture" );
+        case goal::fabricate: return _( "Making community supplies" );
         case goal::none: return _( "No personal objective" );
     }
     return "";
@@ -294,10 +295,11 @@ class profile_window : public immersion_studio::window
                         { facility::sleeping, _( "Beds" ) },
                         { facility::storage, _( "Storage furniture" ) }
                     };
-                    std::array<int, immersion_community::facility_count> missing{}, stale{};
+                    std::array<int, immersion_community::facility_count> missing{}, stale{}, uses{};
                     for( const auto &record : overmap_buffer.immersion_facility_memory( who ) ) {
                         const auto index = static_cast<std::size_t>( record.second.kind );
                         if( index == 0 || index >= missing.size() ) { continue; }
+                        uses[index] += record.second.completed_uses;
                         const auto state = immersion_community::memory_state( immersion_autonomy::now(),
                             to_turn<int>( record.second.observed ), record.second.missing );
                         if( state == immersion_community::facility_state::missing ) { ++missing[index]; }
@@ -307,6 +309,10 @@ class profile_window : public immersion_studio::window
                     for( const auto &row : rows ) {
                         const auto index = static_cast<std::size_t>( row.first );
                         ImGui::Text( "%s: %d", row.second, view->facilities[index] );
+                        if( uses[index] > 0 ) {
+                            ImGui::SameLine();
+                            ImGui::TextDisabled( _( "%d completed uses (remembered)" ), uses[index] );
+                        }
                         if( missing[index] || stale[index] ) {
                             ImGui::SameLine();
                             ImGui::TextDisabled( _( "%d missing, %d unverified" ), missing[index], stale[index] );

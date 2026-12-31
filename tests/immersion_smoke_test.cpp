@@ -12,6 +12,8 @@
 #include "activity_actor_definitions.h"
 #include "calendar.h"
 #include "cata_variant.h"
+#include "craft_command.h"
+#include "recipe.h"
 #include "cata_catch.h"
 #include "coordinates.h"
 #include "map.h"
@@ -429,6 +431,14 @@ TEST_CASE( "immersion_persistent_facility_authority", "[immersion][npc][communit
     CHECK( c::prefer_local_production( immersion_life::need::materials, true ) );
     CHECK_FALSE( c::prefer_local_production( immersion_life::need::materials, false ) );
     CHECK_FALSE( c::prefer_local_production( immersion_life::need::medicine, true ) );
+    CHECK( c::prefer_local_production( immersion_life::need::medicine, false, true ) );
+    CHECK( c::prefer_local_production( immersion_life::need::tools, false, true ) );
+    CHECK( c::completed_facility_use( -1 ) == 1 );
+    CHECK( c::completed_facility_use( c::facility_completion_cap ) == c::facility_completion_cap );
+    CHECK( c::matches_commitment( immersion_life::need::medicine,
+        immersion_autonomy::goal::fabricate, immersion_life::need::medicine ) );
+    CHECK_FALSE( c::matches_commitment( immersion_life::need::medicine,
+        immersion_autonomy::goal::fabricate, immersion_life::need::tools ) );
     CHECK( c::fixture_storage( c::facility::library, true ) == c::storage_kind::books );
     CHECK( c::fixture_storage( c::facility::medical, false ) == c::storage_kind::general );
     CHECK( c::observe_fixture( false, true, true, true ) == c::fixture_change::missing );
@@ -464,6 +474,8 @@ TEST_CASE( "immersion_persistent_facility_authority", "[immersion][npc][communit
     out.member( "floor", "t_floor" );
     out.member( "kind", static_cast<int>( c::facility::kitchen ) );
     out.member( "observed", calendar::turn );
+    out.member( "completed_uses", 17 );
+    out.member( "last_used", calendar::turn );
     out.end_object();
     out.start_object();
     out.member( "tile", second );
@@ -493,6 +505,9 @@ TEST_CASE( "immersion_persistent_facility_authority", "[immersion][npc][communit
     REQUIRE( restored.size() == memory.size() );
     CHECK( restored.front().second.kind == c::facility::kitchen );
     CHECK( restored.front().second.observed == calendar::turn );
+    CHECK( restored.front().second.completed_uses == 17 );
+    CHECK( restored.front().second.last_used == calendar::turn );
+    CHECK( restored.back().second.completed_uses == 0 );
     resident.set_value( immersion_life::community_key,
                         project_to<coords::ms>( tripoint_abs_omt( 9, 9, 0 ) ) );
     CHECK( state.immersion_facility_memory( resident ).empty() );
@@ -1810,12 +1825,15 @@ TEST_CASE( "immersion_autonomy_local_policy", "[immersion][autonomy]" )
 {
     using namespace immersion_autonomy;
     for( int mask = 0; mask < 64; ++mask ) {
-        auto ordered = priorities( mask & 1, mask & 2, mask & 4, mask & 8, mask & 16,
-                                  mask & 32 );
-        std::sort( ordered.begin(), ordered.end() );
-        CHECK( std::adjacent_find( ordered.begin(), ordered.end() ) == ordered.end() );
-        CHECK( ordered.front() == goal::storage );
-        CHECK( ordered.back() == goal::explore );
+        immersion_npc_brain::context ctx;
+        ctx.organized = mask & 1; ctx.reader = mask & 2; ctx.hardworking = mask & 4;
+        ctx.laid_back = mask & 8; ctx.sociable = mask & 16; ctx.wanderer = mask & 32;
+        const auto ranked = immersion_npc_brain::rank( ctx );
+        std::set<goal> unique;
+        for( const auto &entry : ranked ) { unique.insert( entry.task ); }
+        CHECK( unique.size() == immersion_npc_brain::task_ids.size() );
+        CHECK( unique.count( goal::storage ) == 1 );
+        CHECK( unique.count( goal::fabricate ) == 1 );
     }
     CHECK( local_eligible( true, true, true, false, false ) );
     CHECK_FALSE( local_eligible( true, true, false, true, true ) );
@@ -2044,6 +2062,130 @@ TEST_CASE( "immersion_passive_food_processing_is_not_active_equipment", "[immers
     CHECK_FALSE( safe_supply_activity( equipment ) );
     equipment.active = false;
     CHECK( safe_supply_activity( equipment ) );
+}
+
+TEST_CASE( "immersion_native_workshop_recipe_conserves_components", "[immersion][npc][community]" )
+{
+    override_option autonomy( "IMM_NPC_AUTONOMY", "true" );
+    override_option settlements( "IMM_DYNAMIC_SETTLEMENTS", "true" );
+    clear_map();
+    clear_avatar();
+    map &here = get_map();
+    avatar &u = get_avatar();
+    const tripoint_bub_ms original_player = u.pos_bub();
+    const time_point original_time = calendar::turn;
+    set_time_to_day();
+    const tripoint_bub_ms pos{ 60, 60, 0 };
+    for( const tripoint_bub_ms &p : here.points_in_radius( pos, 3 ) ) {
+        here.ter_set( p, ter_str_id( "t_floor" ) );
+    }
+    const tripoint_bub_ms bench = pos + point( 1, 0 );
+    here.furn_set( bench, furn_str_id( "f_workbench" ) );
+    here.build_map_cache( 0, true );
+    u.setpos( here, pos + point( 3, 3 ) );
+    auto actor = make_shared_fast<npc>();
+    actor->normalize();
+    actor->randomize( npc_class_id::NULL_ID() );
+    actor->spawn_at_precise( here.get_abs( pos ) );
+    overmap_buffer.insert_npc( actor );
+    g->load_npcs();
+    clear_character( *actor );
+    actor->setpos( here, pos );
+    const auto home = project_to<coords::omt>( here.get_abs( pos ) );
+    std::ostringstream old_world;
+    JsonOut old_json( old_world );
+    overmap_buffer.serialize_immersion_world( old_json );
+    // Register one remembered fixture, then require a real native completion
+    // to advance its statistics. No fake completed action is injected.
+    std::ostringstream fixture;
+    JsonOut fixture_json( fixture );
+    fixture_json.start_object();
+    fixture_json.member( "version", 2 );
+    for( const char *key : { "actors", "sites", "regions" } ) {
+        fixture_json.member( key );
+        fixture_json.start_array();
+        fixture_json.end_array();
+    }
+    fixture_json.member( "settlements" );
+    fixture_json.start_array();
+    fixture_json.start_object();
+    fixture_json.member( "position", home );
+    fixture_json.member( "kind", 1 );
+    fixture_json.member( "fixtures" );
+    fixture_json.start_array();
+    fixture_json.start_object();
+    fixture_json.member( "tile", here.get_abs( bench ) );
+    fixture_json.member( "furniture", "f_workbench" );
+    fixture_json.member( "floor", "t_floor" );
+    fixture_json.member( "kind", static_cast<int>( immersion_community::facility::workshop ) );
+    fixture_json.member( "observed", calendar::turn );
+    fixture_json.end_object();
+    fixture_json.end_array();
+    fixture_json.end_object();
+    fixture_json.end_array();
+    fixture_json.end_object();
+    overmap_buffer.deserialize_immersion_world( json_loader::from_string( fixture.str() ) );
+    actor->set_value( immersion_life::community_key, project_to<coords::ms>( home ) );
+    const faction_id id( "solo_workshop_native_" + std::to_string( actor->getID().get_value() ) );
+    faction *created = g->faction_manager_ptr->add_new_faction( actor->get_name(), id,
+                      faction_id( "no_faction" ) );
+    CHECK( created != nullptr );
+    if( created ) { actor->set_fac( id ); }
+    actor->mission = NPC_MISSION_NULL;
+    actor->set_attitude( NPCATT_NULL );
+    actor->set_hunger( 0 );
+    actor->set_thirst( 0 );
+    actor->set_sleepiness( 0 );
+    item pack( itype_id( "backpack" ) );
+    pack.set_owner( *actor );
+    actor->wear_item( pack, false );
+    const recipe_id recipe( "bandages_makeshift" );
+    const itype_id component( "sheet_cotton" );
+    REQUIRE( recipe.is_valid() );
+    REQUIRE( component.is_valid() );
+    actor->learn_recipe( &*recipe );
+    item material( component );
+    material.set_owner( *actor );
+    REQUIRE( actor->i_add( material, false, nullptr, nullptr, false, false ) );
+    const auto count = [&]( const itype_id &type ) {
+        int n = 0;
+        for( const auto &loc : actor->all_items_loc() ) {
+            if( loc && loc->typeId() == type ) {
+                n += immersion_life::item_portions( *loc );
+            }
+        }
+        return n;
+    };
+    REQUIRE( count( component ) == 1 );
+    CHECK( count( recipe->result() ) == 0 );
+    craft_command command( &*recipe, 1, false, &*actor, pos );
+    const bool started = command.execute_automatic( 0, true );
+    CHECK( started );
+    if( started ) {
+        CHECK( count( component ) == 0 );
+        immersion_autonomy::begin( *actor, immersion_autonomy::goal::fabricate, 2 * 60 * 60 );
+        actor->set_value( "imm_workshop_resource", static_cast<int>( immersion_life::need::medicine ) );
+        immersion_autonomy::set_facility_claim( *actor, actor->pos_abs(), 600, here.get_abs( bench ) );
+        immersion_autonomy::mark_activity( *actor );
+        for( int second = 0; second < 600 && actor->activity; ++second ) {
+            actor->set_moves( 100 );
+            actor->activity.do_turn( *actor );
+            calendar::turn += 1_seconds;
+        }
+        CHECK_FALSE( actor->activity );
+        CHECK( count( recipe->result() ) > 0 );
+        CHECK( count( component ) == 0 );
+        const auto observed = overmap_buffer.immersion_facility_memory( *actor );
+        REQUIRE( observed.size() == 1 );
+        CHECK( observed.front().second.completed_uses == 1 );
+    }
+    clear_npcs();
+    if( created ) { g->faction_manager_ptr->remove_faction( id ); }
+    here.i_clear( pos );
+    here.furn_set( bench, furn_str_id( "f_null" ) );
+    overmap_buffer.deserialize_immersion_world( json_loader::from_string( old_world.str() ) );
+    u.setpos( here, original_player );
+    calendar::turn = original_time;
 }
 
 // Direct native storage adapter regression: two hungry actors draw from one

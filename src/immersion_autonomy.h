@@ -133,6 +133,7 @@ inline void finish( npc &who, immersion_npc_brain::outcome result )
     who.remove_value( anchor_key );
     who.remove_value( deadline_key );
     who.remove_value( activity_key );
+    who.remove_value( "imm_workshop_resource" );
     release_facility( who );
     const bool urgent_wake = ( result == outcome::interrupted || result == outcome::unconfirmed ) &&
                              who.maybe_get_value( "imm_stock_urgent" );

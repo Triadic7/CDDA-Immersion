@@ -11,7 +11,7 @@
 namespace immersion_life
 {
 enum class event_kind : int { visited, scavenged, danger, returned, shared, community, arrived, stored, supplies_shared, vehicle_seen,
-                              request_food, request_medicine, request_tools, request_materials, request_water, siege_near, settlement_shortage, evacuated, resettled, read_book, repaired, prepared_food, secured, water_source, settlement_water, artifact_seen, treated_survivor, left_shortage, rebuilt, expedition_departed, expedition_surveyed, community_delivery };
+                              request_food, request_medicine, request_tools, request_materials, request_water, siege_near, settlement_shortage, evacuated, resettled, read_book, repaired, prepared_food, secured, water_source, settlement_water, artifact_seen, treated_survivor, left_shortage, rebuilt, expedition_departed, expedition_surveyed, community_delivery, fabricated_supplies };
 struct event {
     event_kind kind;
     int when;
@@ -41,7 +41,7 @@ inline std::vector<event> decode( const std::string &s )
     int kind, sent;
     event e{};
     while( out.size() < capacity && in >> kind >> e.when >> e.x >> e.y >> e.z >> sent ) {
-        if( kind < 0 || kind > static_cast<int>( event_kind::community_delivery ) ||
+        if( kind < 0 || kind > static_cast<int>( event_kind::fabricated_supplies ) ||
             e.when < 0 || e.z < -20 || e.z > 20 || ( sent != 0 && sent != 1 ) ) {
             return {};
         }

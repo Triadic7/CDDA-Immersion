@@ -1538,7 +1538,12 @@ void Character::complete_craft( item &craft, const std::optional<tripoint_bub_ms
         newits = making.create_results( batch_size, &used );
         // only wield crafted items if there's only one
         bool allow_wield = newits.size() == 1;
-        spawn_items( *this, newits, loc, relative_rot, should_heat, allow_wield );
+        // A personal autonomous craft has an owned result. Keep it with the
+        // worker if native carrying capacity permits instead of stranding it
+        // on the floor where unowned scavenging cannot retrieve it.
+        const bool personal = is_npc() && craft.get_var( "imm_auto_craft", 0.0 ) > 0;
+        spawn_items( *this, newits, personal ? std::nullopt : loc, relative_rot, should_heat,
+                     !personal && allow_wield );
         if( is_npc() && !newits.empty() ) {
             immersion_camp::record_order_completion( *as_npc(), craft );
         }

@@ -10,7 +10,7 @@ namespace immersion_autonomy
 {
 // Persist only bounded intent, not raw pointers or a new simulation scheduler.
 enum class goal : int { none, storage, repair, meal, water, security, study, leisure,
-                         music, rest, explore, return_home, social, sleep, care, rebuild };
+                         music, rest, explore, return_home, social, sleep, care, rebuild, fabricate };
 inline constexpr const char *goal_key = "imm_auto_goal";
 inline constexpr const char *deadline_key = "imm_auto_deadline";
 inline constexpr const char *next_key = "imm_auto_next";
@@ -37,7 +37,7 @@ inline int task_cooldown( goal task )
 }
 inline bool valid_goal( int value )
 {
-    return value >= static_cast<int>( goal::none ) && value <= static_cast<int>( goal::rebuild );
+    return value >= static_cast<int>( goal::none ) && value <= static_cast<int>( goal::fabricate );
 }
 inline bool due( int now, int next )
 {
@@ -100,28 +100,5 @@ inline bool local_eligible( bool eligible_identity, bool known, bool local_opt_i
     return eligible_identity && ( local_opt_in || ( !known && enrolled && living_world ) );
 }
 
-// Order varies by durable personality, not a fresh random roll every turn.
-inline std::array<goal, 10> priorities( bool organized, bool reader, bool hardworking,
-                                      bool laid_back, bool sociable, bool wanderer )
-{
-    if( organized || hardworking ) {
-        return { goal::storage, goal::repair, goal::water, goal::meal, goal::security,
-                 goal::study, goal::leisure, goal::music, goal::explore, goal::rest };
-    }
-    if( reader ) {
-        return { goal::study, goal::leisure, goal::water, goal::meal, goal::repair,
-                 goal::security, goal::music, goal::explore, goal::rest, goal::storage };
-    }
-    if( wanderer ) {
-        return { goal::water, goal::meal, goal::explore, goal::repair, goal::security,
-                 goal::study, goal::leisure, goal::music, goal::rest, goal::storage };
-    }
-    if( laid_back || sociable ) {
-        return { goal::water, goal::meal, goal::leisure, goal::music, goal::rest,
-                 goal::study, goal::repair, goal::security, goal::explore, goal::storage };
-    }
-    return { goal::water, goal::meal, goal::repair, goal::security, goal::study,
-             goal::leisure, goal::music, goal::explore, goal::rest, goal::storage };
-}
 } // namespace immersion_autonomy
 #endif

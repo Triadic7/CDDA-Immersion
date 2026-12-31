@@ -778,3 +778,61 @@ observed native gameplay. Native compilation, save/load, actual multi-day
 behavior, regional route handoff, UI and genuine upstream performance
 comparison remain acceptance gates. Do not promote to development based on
 these synthetic results alone.
+
+### Acceptance checkpoint: native workshop production and upstream comparison
+
+- **Native regression gate:** Windows run 53003211052 compiled successfully
+  but failed the passive active-water safety assertion in both smoke suites
+  (62/63 core cases and 66/67 all-mod cases passed). The subsequent staged
+  change already recognizes native DECAYS_IN_AIR processing without admitting
+  active equipment or armed countdowns. Run 53006060078 is the current
+  verification of that fix; do not weaken the regression.
+- **Workshop chain:** append a distinct fabricating goal to the same ranked
+  decision engine and work-ticket authority. Known ordinary recipes for
+  bandages, hand tools, thread and nails may be attempted for the actual
+  shortage at a real nearby workbench. The native private craft adapter checks
+  tools, recipe knowledge, permissions, capacity, ingredients, morale and
+  lighting; it consumes physical components and charges. A blocked craft falls
+  back to resource collection, not artificial yield. Successful private craft
+  outputs now go to native carrying inventory where capacity permits, instead
+  of leaving every result on the floor. Native overflow remains physical.
+  Completion marks production evidence, not communal delivery; the existing
+  physical deposit path alone credits delivery. The recipe list is explicitly
+  bounded, not a universal crafting planner; recipe-specific extraction of all
+  missing ingredients from communal storage is not yet implemented.
+- **Facility statistics:** actual native kitchen/workshop completions, repair
+  success and clean water filling at remembered fixtures accumulate bounded
+  per-fixture completion counts and last-use times. Save/load preserves the
+  counters and a complete census retains them for unchanged identities.
+  Replaced fixtures reset their counts. Physical furniture alone does not
+  prove a functioning appliance or water source, and stats are never stock.
+  The existing community panel displays remembered counts without a new UI.
+- **Native testing:** a real bandage recipe regression checks paid material,
+  resulting carried items and an actual remembered workbench use. The existing
+  native six-hour A/B, 24-hour and 48-hour scenarios remain. The Windows long
+  gate now also runs when a separate smoke assertion fails after verified
+  compilation; the failed smoke still blocks successful release.
+- **Comparative baseline:** independent CI workflow checks out pinned upstream
+  CleverRaven/Cataclysm-DDA 588986c1f8542ca74b7efd8ffd84594ff065b6de
+  and this fork, adds only identical test harness to the baseline, builds
+  both headless with the same Clang toolchain, and measures both on the same
+  runner with fixed seeds, matching one/five-resident shelter scenarios and
+  six-hour simulated intervals. Reports wall time per live NPC-turn, actual
+  movement, survival, collisions and preserved native mission. These are
+  scenario-level performance/behavior measurements, not a full game-engine
+  benchmark or a fabricated prediction. Separate concurrency means this
+  comparison does not occupy the Windows release queue. The baseline binary
+  and compiler caches can be reused with exact compatible keys.
+- **Legacy cleanup:** remove the obsolete hard-coded personality priority
+  list; its previous unit test now exercises the actual ranker. A separate
+  legacy-enabled / autonomy-disabled compatibility branch and native orders,
+  combat, needs and mission fallbacks are deliberately retained until native
+  tests pass. Deleting native logic without demonstrated parity would damage
+  compatibility; only proven redundancies are removed here.
+- **Locally executed:** C++ policy replays including 100,000 workshop
+  eligibility/statistics cases and all prior integrated conservation tests;
+  YAML parsing, exact-source audit and benchmark-parser valid/missing-input
+  synthetic tests. No complete engine or upstream executable is available in
+  this partial checkout. Windows native scenarios and real comparative
+  measurements require CI completion. Manual UI/gameplay playtesting is
+  explicitly out of scope per request.

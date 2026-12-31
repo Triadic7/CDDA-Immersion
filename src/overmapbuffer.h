@@ -204,6 +204,8 @@ class overmapbuffer
             std::string project; // Native construction id, set only by this system.
             immersion_community::facility kind = immersion_community::facility::none;
             time_point observed = calendar::before_time_starts;
+            int completed_uses = 0;
+            time_point last_used = calendar::before_time_starts;
         };
         // Read-only remembered identities; callers must revalidate actual loaded tiles.
         std::vector<std::pair<tripoint_abs_ms, remembered_fixture>> immersion_facility_memory(
@@ -213,6 +215,8 @@ class overmapbuffer
         bool immersion_rebuild_started( const npc &who, const tripoint_abs_ms &tile,
                                        const std::string &project );
         bool immersion_rebuild_finished( npc &who, const tripoint_abs_ms &tile );
+        bool immersion_note_facility_use( const npc &who, const tripoint_abs_ms &tile,
+                                          immersion_community::facility kind );
         const community_view *immersion_community_view( const npc &who ) const;
         void immersion_note_community_change( const tripoint_abs_omt &home );
         void immersion_npc_handoff( npc &who, bool entering );

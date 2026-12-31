@@ -530,6 +530,27 @@ int main()
     assert( c::community_conflict( true, 100, 100 ) );
     std::cout << "Unified work order: " << order_checks <<
         " evidence transitions and 10000 quota-conservation scenarios passed.\n";
+    for( int trial = 0; trial < 100000; ++trial ) {
+        const auto resource = static_cast<need>( rng() % 6 );
+        const bool known = rng() % 2;
+        const bool urgent = rng() % 2;
+        const bool available = known && c::workshop_resource( resource );
+        immersion_npc_brain::context ctx;
+        ctx.independent = true;
+        ctx.workshop_available = available;
+        ctx.community_need = available ? immersion_autonomy::goal::fabricate : immersion_autonomy::goal::none;
+        ctx.hunger = urgent ? 100 : 0;
+        const auto ranked = immersion_npc_brain::rank( ctx );
+        const auto entry = std::find_if( ranked.begin(), ranked.end(), []( const auto &candidate ) {
+            return candidate.task == immersion_autonomy::goal::fabricate;
+        } );
+        assert( entry != ranked.end() );
+        assert( ( entry->reason == immersion_npc_brain::rejection::none ) == ( available && !urgent ) );
+        if( available && !urgent ) { assert( entry->priority == immersion_npc_brain::tier::community ); }
+        assert( c::completed_facility_use( c::facility_completion_cap ) == c::facility_completion_cap );
+        assert( c::completed_facility_use( trial ) == trial + 1 );
+    }
+    std::cout << "Workshop eligibility and bounded facility statistics: 100000 cases passed.\n";
     const auto rebuilt = immersion_life::decode( immersion_life::encode(
         { { event_kind::rebuilt, 123, 1, 2, 0 } } ) );
     assert( rebuilt.size() == 1 && rebuilt.front().kind == event_kind::rebuilt );

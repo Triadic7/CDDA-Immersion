@@ -2427,6 +2427,8 @@ void overmapbuffer::receive_survivor_radio( time_point now, const tripoint_abs_o
                         report = _( "Heading out to look for supplies." ); break;
                     case event_kind::expedition_surveyed:
                         report = _( "Reached another area to look for supplies. Can't confirm what's available yet." ); break;
+                    case event_kind::fabricated_supplies:
+                        report = _( "Finished making some supplies at our shelter." ); break;
                     case event_kind::community_delivery:
                         report = _( "Brought some supplies back to our shared storage." ); break;
                     case event_kind::rebuilt:
@@ -3098,6 +3100,26 @@ bool overmapbuffer::immersion_rebuild_finished( npc &who, const tripoint_abs_ms 
     f->second.project.clear();
     f->second.observed = calendar::turn;
     immersion_note_community_change( home );
+    return true;
+}
+
+
+bool overmapbuffer::immersion_note_facility_use( const npc &who, const tripoint_abs_ms &tile,
+        immersion_community::facility kind )
+{
+    const auto *membership = who.maybe_get_value( immersion_life::community_key );
+    if( !get_option<bool>( "IMM_DYNAMIC_SETTLEMENTS" ) || !membership || !membership->is_tripoint() ||
+        !who.is_active() || who.is_enemy() || who.is_dead_state() || !get_map().inbounds( tile ) ||
+        rl_dist( who.pos_abs(), tile ) > 1 || tile.z() != who.posz() ) { return false; }
+    const auto home = project_to<coords::omt>( membership->tripoint() );
+    if( project_to<coords::omt>( tile ) != home ) { return false; }
+    const auto site = immersion_settlements.find( home );
+    if( site == immersion_settlements.end() || site->second.kind != 1 ) { return false; }
+    auto entry = site->second.fixtures.find( tile );
+    if( entry == site->second.fixtures.end() || entry->second.missing || entry->second.kind != kind ||
+        get_map().furn( get_map().get_bub( tile ) ).id().str() != entry->second.furniture ) { return false; }
+    entry->second.completed_uses = immersion_community::completed_facility_use( entry->second.completed_uses );
+    entry->second.last_used = calendar::turn;
     return true;
 }
 
@@ -4181,6 +4203,8 @@ void overmapbuffer::serialize_immersion_world( JsonOut &json ) const
             json.member( "project", entry.second.project );
             json.member( "kind", static_cast<int>( entry.second.kind ) );
             json.member( "observed", entry.second.observed );
+            json.member( "completed_uses", entry.second.completed_uses );
+            json.member( "last_used", entry.second.last_used );
             json.end_object();
         }
         json.end_array();
@@ -4432,6 +4456,9 @@ void overmapbuffer::deserialize_immersion_world( const JsonValue &value )
                         f.kind = static_cast<immersion_community::facility>( kind );
                     }
                     entry.read( "observed", f.observed );
+                    f.completed_uses = std::clamp( entry.get_int( "completed_uses", 0 ), 0,
+                                                  immersion_community::facility_completion_cap );
+                    if( entry.has_member( "last_used" ) ) { entry.read( "last_used", f.last_used ); }
                     if( r.kind == 1 && project_to<coords::omt>( tile ) == pos &&
                         ( f.kind != immersion_community::facility::none ||
                           immersion_community::rebuildable_furniture( f.furniture ) ) &&
@@ -4945,7 +4972,13 @@ void overmapbuffer::immersion_census( overmap &om, time_point now )
                 switch( change ) {
                     case immersion_community::fixture_change::remember:
                         if( previous != r.fixtures.end() ) {
+                            const bool same_identity = previous->second.furniture == current.furniture &&
+                                previous->second.floor == current.floor && previous->second.kind == current.kind;
+                            const int uses = same_identity ? previous->second.completed_uses : 0;
+                            const auto last_used = same_identity ? previous->second.last_used : calendar::before_time_starts;
                             previous->second = current;
+                            previous->second.completed_uses = uses;
+                            previous->second.last_used = last_used;
                         } else {
                             if( r.fixtures.size() >= immersion_community::facility_memory_cap ) {
                                 const auto stale = std::find_if( r.fixtures.begin(), r.fixtures.end(),

@@ -1275,6 +1275,12 @@ void repair_item_finish( player_activity *act, Character *you, bool no_menu )
                 fix_location, repeat == repeat_type::REFIT_ONCE || repeat == repeat_type::REFIT_FULL );
         if( no_menu && attempt == repair_item_actor::AS_SUCCESS && you->as_npc() ) {
             immersion_autonomy::confirm( *you->as_npc(), immersion_autonomy::goal::repair );
+            const auto *fixture = you->maybe_get_value( "imm_facility_resource" );
+            if( immersion_autonomy::current( *you->as_npc() ) == immersion_autonomy::goal::repair &&
+                immersion_autonomy::marked_activity( *you->as_npc() ) && fixture && fixture->is_tripoint() ) {
+                overmap_buffer.immersion_note_facility_use( *you->as_npc(), fixture->tripoint(),
+                    immersion_community::facility::workshop );
+            }
             immersion_life::record( *you->as_npc(), immersion_life::event_kind::repaired,
                                     you->pos_abs_omt() );
         }
