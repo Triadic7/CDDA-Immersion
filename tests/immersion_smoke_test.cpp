@@ -5,6 +5,7 @@
 #include <sstream>
 #include <set>
 #include <map>
+#include <optional>
 #include <chrono>
 
 #include "avatar.h"
@@ -1661,7 +1662,7 @@ TEST_CASE( "immersion_five_resident_native_dispatch", "[immersion][npc][communit
 }
 
 // Direct native storage adapter regression: two hungry actors draw from one
-// physical stack. Neither a simulated item count nor the score policy counts
+// physical stockpile. Neither a simulated item count nor the score policy counts
 // as a successful transfer here.
 TEST_CASE( "immersion_native_shared_stock_two_consumers", "[immersion][npc][community]" )
 {
@@ -1718,36 +1719,64 @@ TEST_CASE( "immersion_native_shared_stock_two_consumers", "[immersion][npc][comm
         actor->wear_item( pack, false );
         actors.push_back( actor );
     }
-    itype_id food_id;
+    // Solid food is commonly represented as individual items in this engine.
+    // A default-constructed string_id can be empty rather than the null ID:
+    // never instantiate it if no compatible test food was found.
+    std::optional<itype_id> food_id;
     for( const char *candidate : { "crackers", "granola", "bread" } ) {
         const itype_id id( candidate );
-        if( id.is_valid() ) {
-            item sample( id );
-            if( sample.count_by_charges() && sample.is_food() &&
-                actors[0]->will_eat( sample ).success() && actors[1]->will_eat( sample ).success() ) {
-                food_id = id;
-                break;
-            }
+        if( !id.is_valid() ) { continue; }
+        item sample( id );
+        if( immersion_life::matches( immersion_life::need::food, sample ) &&
+            actors[0]->will_eat( sample ).success() && actors[1]->will_eat( sample ).success() &&
+            actors[0]->can_take_that( sample ) && actors[1]->can_take_that( sample ) ) {
+            food_id = id;
+            break;
         }
     }
-    CHECK_FALSE( food_id.is_null() );
-    if( !food_id.is_null() ) {
-        item food( food_id );
-        food.charges = 20;
+    CHECK( food_id.has_value() );
+    if( food_id ) {
+        item food( *food_id );
+        const bool stacked = food.count_by_charges();
+        constexpr int initial = 20;
         food.set_owner( *actors.front() );
         food.set_var( immersion_living_world::stockpile_key, tag );
-        here.add_item_or_charges( stock, food, false );
+        if( stacked ) {
+            food.charges = initial;
+            here.add_item_or_charges( stock, food, false );
+        } else {
+            for( int i = 0; i < initial; ++i ) { here.add_item_or_charges( stock, food, false ); }
+        }
+        const auto on_ground = [&]( const tripoint_bub_ms &p ) {
+            int count = 0;
+            for( const item &it : here.i_at( p ) ) {
+                if( it.typeId() == *food_id ) { count += immersion_life::item_portions( it ); }
+            }
+            return count;
+        };
+        const auto held = [&]( npc &actor ) {
+            int count = 0;
+            for( const item_location &loc : actor.all_items_loc() ) {
+                if( loc && loc->typeId() == *food_id ) {
+                    count += immersion_life::item_portions( *loc );
+                    CHECK( loc->get_owner() == actor.get_fac_id() );
+                }
+            }
+            return count;
+        };
+        CHECK( on_ground( stock ) == initial );
         for( const auto &actor : actors ) {
+            CHECK( actor->immersion_safe() );
+            CHECK( overmap_buffer.immersion_local_routines_allowed( *actor ) );
+            CHECK( immersion_life::shortages( *actor ) == immersion_life::need::food );
             actor->set_moves( 100 );
             CHECK( actor->immersion_local_routine( true ) );
-            CHECK( actor->charges_of( food_id ) == 4 );
+            CHECK( held( *actor ) == ( stacked ? 4 : 1 ) );
         }
-        int remaining = 0;
-        for( const item &it : here.i_at( stock ) ) {
-            if( it.typeId() == food_id ) { remaining += it.charges; }
-        }
-        CHECK( remaining == 12 );
-        CHECK( remaining + actors[0]->charges_of( food_id ) + actors[1]->charges_of( food_id ) == 20 );
+        const int withdrawn = stacked ? 4 : 1;
+        int remaining = on_ground( stock );
+        CHECK( remaining == initial - 2 * withdrawn );
+        CHECK( remaining + held( *actors[0] ) + held( *actors[1] ) == initial );
 
         // The survivor now has a surplus and two physical destinations.
         // Prefer the designated kitchen even though the generic pile is saved.
@@ -1785,16 +1814,30 @@ TEST_CASE( "immersion_native_shared_stock_two_consumers", "[immersion][npc][comm
         npc &carrier = *actors.back();
         carrier.set_hunger( 0 );
         carrier.set_thirst( 0 );
+        // A separate delivery phase needs a genuine surplus. For unstacked
+        // food, seed three extra individual portions as explicit fixture inputs;
+        // the accounting below includes them, not fictional previous withdrawals.
+        int fixture_added = 0;
+        if( !stacked ) {
+            for( int i = 0; i < 3; ++i ) {
+                item extra( *food_id );
+                extra.set_owner( carrier );
+                const int before = held( carrier );
+                CHECK( static_cast<bool>( carrier.i_add( std::move( extra ), false,
+                                        nullptr, nullptr, false, false ) ) );
+                fixture_added += held( carrier ) - before;
+            }
+            CHECK( fixture_added == 3 );
+        }
+        CHECK( held( carrier ) == 4 );
         carrier.set_moves( 100 );
         CHECK( carrier.immersion_local_routine( true ) );
-        int delivered = 0;
-        for( const item &it : here.i_at( pantry ) ) {
-            if( it.typeId() == food_id ) { delivered += it.charges; }
-        }
-        CHECK( delivered == 2 );
-        CHECK( carrier.charges_of( food_id ) == 2 );
-        CHECK( remaining + delivered + actors[0]->charges_of( food_id ) +
-               carrier.charges_of( food_id ) == 20 );
+        const int delivered = on_ground( pantry );
+        CHECK( delivered == ( stacked ? 2 : 1 ) );
+        CHECK( held( carrier ) == 4 - delivered );
+        CHECK( on_ground( stock ) == remaining );
+        CHECK( remaining + delivered + held( *actors[0] ) +
+               held( carrier ) == initial + fixture_added );
         here.i_clear( pantry );
         overmap_buffer.deserialize_immersion_world( json_loader::from_string( old_world.str() ) );
     }

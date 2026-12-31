@@ -5542,7 +5542,8 @@ bool npc::immersion_local_routine( bool deliberate_storage )
     const double load = immersion_load_pressure();
     const bool organized = immersion_humanity::has_habit( getID().get_value(),
                            immersion_humanity::habit::organized );
-    bool returning = !urgent_stock && ( due || was_returning ) &&
+    const bool urgent_needs = get_hunger() >= 100 || get_thirst() >= 80;
+    bool returning = !urgent_stock && !urgent_needs && ( due || was_returning ) &&
                            ( living::return_for_storage( load, was_returning ) ||
                              ( organized && !was_returning && load >= 0.65 ) ||
                              ( deliberate_storage && load >= 0.55 ) );

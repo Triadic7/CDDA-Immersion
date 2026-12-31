@@ -411,3 +411,22 @@ numbers must not be represented as NPC gameplay outcomes.
   in the native engine locally. Full actual-game multi-NPC security, horde
   evacuation, rally-to-shelter behavior, bubble handoff, radio delivery,
   long-run performance, and player-facing UI remain acceptance gates.
+
+### Validation repair: native shared-stock contention
+
+- Run 52882270552 compiled the Windows game and regression executable, but
+  failed the same shared-stock scenario in the core (58/59 cases passed)
+  and all-mod (62/63 cases passed) suites. Its fallback food identifier was
+  empty because none of the candidates met the charge-counted-food filter;
+  constructing that invalid ID emitted the recipe lookup debug error.
+- The native scenario now selects a valid edible, carryable item and uses its
+  actual representation: a charge stack or independent solid food items.
+  Both survivors must withdraw real portions, acquire ownership, and preserve
+  total quantities. The later pantry-delivery phase accounts explicitly for
+  any additional fixture supplies and still requires an actual categorized
+  deposit without changing the original pile.
+- Voluntary storage returns no longer override urgent hunger or thirst merely
+  because the actor is heavily loaded. The native safe/capacity/insertion
+  checks are retained.
+- The corrected native scenario requires CI verification; standalone policy
+  replays alone cannot certify the physical inventory transfers.
