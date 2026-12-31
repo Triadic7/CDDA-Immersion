@@ -1,0 +1,20 @@
+[
+  {
+    "type": "field_type",
+    "id": "fd_ec_artifact_water",
+    "intensity_levels": [
+      {
+        "name": "anomalous water droplets",
+        "sym": ".",
+        "color": "light_blue",
+        "dangerous": false
+      }
+    ],
+    "description_affix": "covered_in",
+    "priority": 1,
+    "half_life": "30 seconds",
+    "phase": "liquid",
+    "display_field": true,
+    "looks_like": "fd_slime"
+  }
+]

@@ -18,6 +18,8 @@
 #include "damage.h"
 #include "debug.h"
 #include "enums.h"
+#include "enum_conversions.h"
+#include "effect.h"
 #include "field_type.h"
 #include "flexbuffer_json.h"
 #include "game_constants.h"
@@ -25,6 +27,7 @@
 #include "item.h"
 #include "item_group.h"
 #include "magic.h"
+#include "magic_enchantment.h"
 #include "mattack_actors.h"
 #include "monattack.h"
 #include "mondefense.h"
@@ -34,6 +37,7 @@
 #include "options.h"
 #include "pathfinding.h"
 #include "rng.h"
+#include "relic.h"
 #include "shearing.h"
 #include "string_formatter.h"
 #include "type_id.h"
@@ -745,6 +749,153 @@ void mon_effect_data::load( const JsonObject &jo )
     }
 }
 
+
+namespace
+{
+// Decode artifact-host configuration independently of monster and trait IDs.
+immersion_artifact::action load_artifact_action( const JsonObject &jo, bool hit )
+{
+    immersion_artifact::action a;
+    a.kind = jo.get_string( "kind" );
+    const std::set<std::string> allowed = hit ?
+        std::set<std::string>{ "effect", "stamina", "sleepiness", "mutation" } :
+        std::set<std::string>{ "field", "emission", "self_damage", "sound", "teleport", "summon" };
+    if( !allowed.count( a.kind ) ) {
+        jo.throw_error_at( "kind", "Unknown artifact action primitive" );
+    }
+    a.id = jo.get_string( "id", "" );
+    if( ( a.kind == "field" || a.kind == "emission" || a.kind == "effect" || a.kind == "summon" ) && a.id.empty() ) {
+        jo.throw_error_at( "kind", "Artifact action requires a target id" );
+    }
+    a.interval = jo.get_int( "interval_seconds", 1 );
+    a.one_in = jo.get_int( "one_in", 1 );
+    a.base = jo.get_int( "base", 0 );
+    a.per_power = jo.get_int( "per_power", 1 );
+    a.cap = jo.get_int( "cap", 1000000 );
+    a.radius = jo.get_int( "radius", 0 );
+    a.radius_threshold = jo.get_int( "radius_threshold", 1000000 );
+    a.duration = jo.get_int( "duration_seconds", 120 );
+    if( a.interval < 1 || a.one_in < 1 || a.cap < 1 || a.radius < 0 || a.duration < 1 ) {
+        jo.throw_error_at( "kind", "Invalid artifact action interval, chance, cap, radius or duration" );
+    }
+    return a;
+}
+
+void load_artifact_configuration( const JsonObject &jo, immersion_artifact::configuration &config )
+{
+    if( jo.has_object( "artifact_profile" ) ) {
+        const JsonObject data = jo.get_object( "artifact_profile" );
+        config.abilities.clear();
+        config.generation = data.get_int( "generation", 1 );
+        if( config.generation < 1 ) {
+            data.throw_error_at( "generation", "Artifact profile generation must be positive" );
+        }
+        std::set<std::string> ids;
+        for( const JsonObject def : data.get_array( "abilities" ) ) {
+            immersion_artifact::ability ability;
+            ability.id = def.get_string( "id" );
+            ability.positive = def.get_bool( "positive" );
+            ability.introduced = def.get_int( "introduced", 1 );
+            if( ability.introduced < 1 || ability.introduced > config.generation ) {
+                def.throw_error_at( "introduced", "Invalid artifact ability generation" );
+            }
+            if( ability.id.empty() || !ids.insert( ability.id ).second ) {
+                def.throw_error_at( "id", "Empty or duplicate artifact ability id" );
+            }
+            if( def.has_array( "enchantments" ) ) {
+                for( const JsonObject value : def.get_array( "enchantments" ) ) {
+                    const std::string id = value.get_string( "value" );
+                    try {
+                        io::string_to_enum<enchant_vals::mod>( id );
+                    } catch( ... ) {
+                        value.throw_error_at( "value", "Unknown artifact enchantment modifier" );
+                    }
+                    ability.enchantments.push_back( { id, value.get_int( "add", 0 ),
+                                                      value.get_float( "multiply", 0.0 ) } );
+                }
+            }
+            if( def.has_array( "monster_modifiers" ) ) {
+                const std::set<std::string> primitives = { "MELEE_SKILL", "DODGE", "STABILITY",
+                    "GRAB", "BASH", "FOOTSTEP", "MAX_HP_PERCENT" };
+                for( const JsonObject value : def.get_array( "monster_modifiers" ) ) {
+                    const std::string id = value.get_string( "value" );
+                    if( !primitives.count( id ) ) {
+                        value.throw_error_at( "value", "Unknown artifact monster modifier" );
+                    }
+                    ability.modifiers[id] += value.get_int( "add" );
+                }
+            }
+            if( def.has_array( "native_attacks" ) ) {
+                for( const std::string id : def.get_array( "native_attacks" ) ) {
+                    ability.native_attacks.push_back( id );
+                }
+            }
+            if( def.has_array( "on_move" ) ) {
+                for( const JsonObject act : def.get_array( "on_move" ) ) {
+                    auto trail = load_artifact_action( act, false );
+                    if( trail.kind != "field" && trail.kind != "emission" ) {
+                        act.throw_error_at( "kind", "Movement trails must use a field or emission" );
+                    }
+                    ability.on_move.push_back( std::move( trail ) );
+                }
+            }
+            if( def.has_array( "pulse" ) ) {
+                for( const JsonObject act : def.get_array( "pulse" ) ) {
+                    ability.pulse.push_back( load_artifact_action( act, false ) );
+                }
+            }
+            if( def.has_array( "on_hit" ) ) {
+                for( const JsonObject act : def.get_array( "on_hit" ) ) {
+                    ability.on_hit.push_back( load_artifact_action( act, true ) );
+                }
+            }
+            config.abilities.push_back( std::move( ability ) );
+        }
+    }
+    if( jo.has_object( "artifact_rules" ) ) {
+        const JsonObject data = jo.get_object( "artifact_rules" );
+        auto &rules = config.rules;
+        rules.stage = data.get_int( "stage" );
+        rules.positive_base = data.get_int( "positive_base" );
+        rules.negative_base = data.get_int( "negative_base" );
+        rules.drop_chance = data.get_int( "drop_chance" );
+        rules.relic_ruleset = data.get_string( "relic_ruleset" );
+        rules.resonance_min = data.get_int( "resonance_min" );
+        rules.resonance_max = data.get_int( "resonance_max" );
+        rules.max_attributes = data.get_int( "max_attributes" );
+        rules.max_negative_power = data.get_int( "max_negative_power" );
+        rules.positive_roll_slots.clear();
+        rules.negative_roll_slots.clear();
+        for( const JsonValue slot : data.get_array( "positive_roll_slots" ) ) {
+            rules.positive_roll_slots.push_back( slot.get_int() );
+        }
+        for( const JsonValue slot : data.get_array( "negative_roll_slots" ) ) {
+            rules.negative_roll_slots.push_back( slot.get_int() );
+        }
+        int i = 0;
+        for( const JsonValue threshold : data.get_array( "quality_thresholds" ) ) {
+            if( i >= 3 ) {
+                data.throw_error_at( "quality_thresholds", "Expected three quality thresholds" );
+            }
+            rules.quality_thresholds[i++] = threshold.get_int();
+        }
+        const auto bad_slot = []( int slot ) { return slot < 0 || slot >= 5; };
+        if( rules.stage < 1 || rules.positive_base < 0 || rules.negative_base < 0 ||
+            rules.drop_chance < 0 || rules.drop_chance > 100 || i != 3 ||
+            !std::is_sorted( rules.quality_thresholds.begin(), rules.quality_thresholds.end() ) ||
+            rules.quality_thresholds.front() < 0 || rules.quality_thresholds.back() > 100 ||
+            std::any_of( rules.positive_roll_slots.begin(), rules.positive_roll_slots.end(), bad_slot ) ||
+            std::any_of( rules.negative_roll_slots.begin(), rules.negative_roll_slots.end(), bad_slot ) ||
+            config.abilities.empty() || rules.relic_ruleset.empty() ||
+            rules.resonance_min < 0 || rules.resonance_max < rules.resonance_min ||
+            rules.resonance_max > 1000000 || rules.max_attributes < 1 ||
+            rules.max_negative_power > 0 ) {
+            data.throw_error_at( "stage", "Invalid artifact rules or missing inherited profile" );
+        }
+    }
+}
+} // namespace
+
 void mtype::load( const JsonObject &jo, const std::string &src )
 {
     bool strict = src == "dda";
@@ -755,6 +906,7 @@ void mtype::load( const JsonObject &jo, const std::string &src )
     mandatory( jo, was_loaded, "name", name );
 
     optional( jo, was_loaded, "description", description );
+    load_artifact_configuration( jo, artifact_config );
 
     assign( jo, "ascii_picture", picture_id );
 
@@ -1656,6 +1808,37 @@ void mtype::remove_regeneration_modifiers( const JsonObject &jo, std::string_vie
 void MonsterGenerator::check_monster_definitions() const
 {
     for( const mtype &mon : mon_templates->get_all() ) {
+        if( mon.artifact_config.rules.stage > 0 ) {
+            if( !relic_procgen_id( mon.artifact_config.rules.relic_ruleset ).is_valid() ) {
+                debugmsg( "Artifact host %s has an invalid relic procgen ruleset", mon.id.c_str() );
+            }
+            for( const auto &ability : mon.artifact_config.abilities ) {
+                for( const std::string &id : ability.native_attacks ) {
+                    if( !mon.has_special_attack( id ) ) {
+                        debugmsg( "Artifact ability %s refers to undefined monster attack %s",
+                                  ability.id, id );
+                    }
+                }
+                for( const auto &act : ability.on_move ) {
+                    if( ( act.kind == "field" && !field_type_str_id( act.id ).is_valid() ) ||
+                        ( act.kind == "emission" && !emit_id( act.id ).is_valid() ) ) {
+                        debugmsg( "Artifact ability %s has invalid trail %s", ability.id, act.id );
+                    }
+                }
+                for( const auto &act : ability.pulse ) {
+                    if( ( act.kind == "field" && !field_type_str_id( act.id ).is_valid() ) ||
+                        ( act.kind == "summon" && !mtype_id( act.id ).is_valid() ) ||
+                        ( act.kind == "emission" && !emit_id( act.id ).is_valid() ) ) {
+                        debugmsg( "Artifact ability %s has invalid target %s", ability.id, act.id );
+                    }
+                }
+                for( const auto &act : ability.on_hit ) {
+                    if( act.kind == "effect" && !efftype_id( act.id ).is_valid() ) {
+                        debugmsg( "Artifact ability %s has invalid effect %s", ability.id, act.id );
+                    }
+                }
+            }
+        }
         if( !mon.src.empty() && mon.src.back().second.str() == "dda" ) {
             std::string mon_id = mon.id.str();
             std::string suffix_id = mon_id.substr( 0, mon_id.find( '_' ) );

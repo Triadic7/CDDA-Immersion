@@ -30,6 +30,7 @@
 #include "effect_on_condition.h"
 #include "effect_source.h"
 #include "enums.h"
+#include "enum_conversions.h"
 #include "event.h"
 #include "event_bus.h"
 #include "explosion.h"
@@ -382,6 +383,7 @@ void monster::poly( const mtype_id &id )
         initialize_artifact( old_artifact );
     } else if( old_artifact ) {
         artifact_seed = 0;
+        artifact_generation = 1;
         artifact_spent = false;
         artifact_profile = {};
         artifact_relic.reset();
@@ -2660,12 +2662,12 @@ int monster::get_armor_type( const damage_type_id &dt, bodypart_id /*bp*/ ) cons
 
 float monster::get_hit_base() const
 {
-    return type->melee_skill + artifact_power( immersion_artifact::trait::dexterity );
+    return type->melee_skill + artifact_modifier( "MELEE_SKILL" );
 }
 
 float monster::get_dodge_base() const
 {
-    return type->sk_dodge + artifact_power( immersion_artifact::trait::dexterity );
+    return type->sk_dodge + artifact_modifier( "DODGE" );
 }
 
 float monster::hit_roll() const
@@ -2706,7 +2708,7 @@ float monster::stability_roll() const
             break;
     }
 
-    int stability = dice( type->melee_sides, type->melee_dice ) + size_bonus + 3 * artifact_power( immersion_artifact::trait::mass );
+    int stability = dice( type->melee_sides, type->melee_dice ) + size_bonus + artifact_modifier( "STABILITY" );
     if( has_effect( effect_stunned ) ) {
         stability -= rng( 1, 5 );
     }
@@ -2753,7 +2755,7 @@ int monster::get_grab_strength() const
     if( !artifact_seed ) {
         return type->grab_strength;
     }
-    return std::max( 0, type->grab_strength + 3 * artifact_power( immersion_artifact::trait::strength ) - 2 * artifact_power( immersion_artifact::trait::weak ) );
+    return std::max( 0, type->grab_strength + artifact_modifier( "GRAB" ) );
 }
 
 void monster::add_grab( bodypart_str_id bp )
@@ -2864,14 +2866,15 @@ bool monster::special_available( std::string_view special_name ) const
 {
     std::map<std::string, mon_special_attack>::const_iterator iter = special_attacks.find(
                 special_name );
-    return iter != special_attacks.end() && iter->second.enabled && iter->second.cooldown == 0;
+    return iter != special_attacks.end() && iter->second.enabled && iter->second.cooldown == 0 &&
+           artifact_attack_enabled( special_name );
 }
 
 bool monster::has_special( const std::string &special_name ) const
 {
     std::map<std::string, mon_special_attack>::const_iterator iter = special_attacks.find(
                 special_name );
-    return iter != special_attacks.end() && iter->second.enabled;
+    return iter != special_attacks.end() && iter->second.enabled && artifact_attack_enabled( special_name );
 }
 
 void monster::explode()
@@ -3148,7 +3151,7 @@ void monster::die( map *here, Creature *nkiller )
             corpse->set_var( "imm_artifact_seed", artifact_seed );
         }
         if( !artifact_spent && death_drops && !lifespan_end && artifact_relic &&
-            immersion_artifact::drops( artifact_stage(), artifact_profile.drop_roll ) ) {
+            immersion_artifact::drops( type->artifact_config.rules, artifact_profile.drop_roll ) ) {
             if( corpse ) {
                 corpse->force_insert_item( *artifact_relic, pocket_type::CONTAINER );
             } else {
@@ -3972,7 +3975,7 @@ int monster::get_hp_max( const bodypart_id & ) const
 
 int monster::get_hp_max() const
 {
-    return type->hp + type->hp * artifact_power( immersion_artifact::trait::vitality ) * 15 / 100;
+    return type->hp + type->hp * artifact_modifier( "MAX_HP_PERCENT" ) / 100;
 }
 
 int monster::get_hp( const bodypart_id & ) const
@@ -4256,13 +4259,19 @@ std::vector<std::pair<std::string, std::string>> monster::get_overlay_ids() cons
 
 int monster::artifact_stage() const
 {
-    return immersion_artifact::tier( type->id.str() );
+    return type->artifact_config.rules.stage;
 }
 
-int monster::artifact_power( immersion_artifact::trait id ) const
+int monster::artifact_power( const std::string &id ) const
 {
     return artifact_seed != 0 && !artifact_spent && !is_hallucination() ?
            artifact_profile.power( id ) : 0;
+}
+
+int monster::artifact_modifier( std::string_view id ) const
+{
+    return artifact_seed != 0 && !artifact_spent && !is_hallucination() ?
+           immersion_artifact::modifier( type->artifact_config, artifact_profile, id ) : 0;
 }
 
 bool monster::artifact_female() const
@@ -4272,7 +4281,6 @@ bool monster::artifact_female() const
 
 void monster::initialize_artifact( bool evolve )
 {
-    using immersion_artifact::trait;
     using enchant_vals::mod;
     const int stage = artifact_stage();
     if( stage == 0 || is_hallucination() ) {
@@ -4281,72 +4289,26 @@ void monster::initialize_artifact( bool evolve )
     const bool fresh = artifact_seed == 0;
     if( fresh ) {
         artifact_seed = rng( 1, std::numeric_limits<int>::max() );
+        artifact_generation = type->artifact_config.generation;
     }
-    artifact_profile = immersion_artifact::generate( artifact_seed, stage );
-    if( !artifact_spent && ( !artifact_relic || evolve ) ) {
-        relic bound;
-        enchant_cache passive;
-        passive.set_has( enchantment::has::HELD );
-        const auto power = [this]( trait id ) { return artifact_profile.power( id ); };
-        const auto add = [&]( mod id, int value ) {
-            if( value != 0 ) {
-                passive.add_value_add( id, value );
-            }
-        };
-        const auto mult = [&]( mod id, float value ) {
-            if( value != 0.0f ) {
-                passive.add_value_mult( id, value );
-            }
-        };
-        add( mod::SPEED, 18 * power( trait::speed ) - 12 * power( trait::sluggish ) -
-             4 * power( trait::burden ) );
-        add( mod::STRENGTH, 2 * power( trait::strength ) - 2 * power( trait::weak ) );
-        add( mod::DEXTERITY, power( trait::dexterity ) );
-        add( mod::PERCEPTION, power( trait::perception ) - power( trait::dulled ) );
-        add( mod::VISION_RANGE, 4 * power( trait::perception ) - 3 * power( trait::dulled ) );
-        add( mod::REGEN_HP, 2 * power( trait::regeneration ) - power( trait::decay ) );
-        add( mod::ARMOR_ALL, 3 * power( trait::fragile ) - 4 * power( trait::armor ) );
-        add( mod::LUMINATION, 3 * power( trait::light ) );
-        mult( mod::MAX_HP, 0.15f * power( trait::vitality ) );
-        mult( mod::ATTACK_SPEED, -0.16f * power( trait::acceleration ) + 0.12f * power( trait::instability ) );
-        mult( mod::FOOTSTEP_NOISE, 0.3f * power( trait::noise ) - 0.2f * power( trait::quiet ) );
-        mult( mod::TOTAL_WEIGHT, 0.15f * ( power( trait::mass ) + power( trait::burden ) ) );
-        bound.add_passive_effect( passive );
-        bool active = false;
-        const auto spell_effect = [&]( trait id, const char *spell ) {
-            if( power( id ) ) {
-                bound.add_active_effect( fake_spell( spell_id( spell ), true ) );
-                active = true;
-            }
-        };
-        // Native player relic activations, including dangerous side effects.
-        spell_effect( trait::radiation, "AEA_RADIATION" );
-        spell_effect( trait::teleport, "AEA_TELEPORT" );
-        spell_effect( trait::electricity, "AEA_STORM" );
-        spell_effect( trait::paralysis, "AEA_PARALYZE" );
-        spell_effect( trait::drain, "AEA_STAMINA_EMPTY" );
-        spell_effect( trait::mutation, "AEA_MUTATE" );
-        spell_effect( trait::light, "AEA_LIGHT" );
-        spell_effect( trait::darkness, "AEA_DIM" );
-        spell_effect( trait::nether, "AEA_SHADOWS" );
-        spell_effect( trait::acid, "AEA_ACIDBALL" );
-        spell_effect( trait::erratic, "AEA_CONFUSED" );
-        spell_effect( trait::discharge, "AEA_STORM" );
-        spell_effect( trait::noise, "AEA_NOISE" );
-        spell_effect( trait::decay, "AEA_HURTALL" );
-        relic_charge_info charge;
-        charge.type = active ? relic_recharge_type::PERIODIC : relic_recharge_type::NONE;
-        charge.has = relic_recharge_has::HELD;
-        charge.charges = active ? stage + artifact_profile.quality : 0;
-        charge.max_charges = charge.charges;
-        charge.charges_per_use = active ? 1 : 0;
-        charge.activation_time = 30_minutes;
-        bound.overwrite_charge( charge );
+    artifact_profile = immersion_artifact::generate( artifact_seed, type->artifact_config, artifact_generation );
+    if( !artifact_spent && ( !artifact_relic || evolve ||
+                             artifact_relic->get_var( "imm_native_relic", 0.0 ) == 0.0 ) ) {
+        const auto &stage_rules = type->artifact_config.rules;
+        relic_procgen_data::generation_rules loot_rules;
+        loot_rules.power_level = immersion_artifact::resonance_target( artifact_seed, stage_rules );
+        loot_rules.max_attributes = stage_rules.max_attributes;
+        loot_rules.max_negative_power = stage_rules.max_negative_power;
+        loot_rules.resonant = true;
+        const relic_procgen_id ruleset( stage_rules.relic_ruleset );
+        // Native CDDA selects the artifact form and enchantments. Evolution
+        // retains the form and rolls with the higher native power budget.
         if( !artifact_relic ) {
-            artifact_relic = cata::make_value<item>( item( itype_id( "art_teardrop" ), calendar::turn ) );
+            artifact_relic = cata::make_value<item>( ruleset->create_item( loot_rules ) );
+        } else {
+            artifact_relic->overwrite_relic( ruleset->generate( loot_rules, artifact_relic->typeId() ) );
         }
-        artifact_relic->overwrite_relic( bound );
-        artifact_relic->set_var( "immersion_artifact_quality", artifact_profile.quality );
+        artifact_relic->set_var( "imm_native_relic", 1 );
     }
     refresh_artifact_enchantments();
     set_speed_bonus( calculate_by_enchantment( get_speed_base(), mod::SPEED, true ) - get_speed_base() );
@@ -4358,10 +4320,35 @@ void monster::initialize_artifact( bool evolve )
 void monster::refresh_artifact_enchantments()
 {
     enchantment_cache->clear();
-    if( artifact_relic && !artifact_spent && !is_hallucination() ) {
-        for( const enchant_cache &ench : artifact_relic->get_proc_enchantments() ) {
-            enchantment_cache->force_add( ench );
+    if( artifact_seed && !artifact_spent && !is_hallucination() ) {
+        // Host effects are independent from the randomly generated loot relic.
+        using enchant_vals::mod;
+        std::map<mod, int> additions;
+        std::map<mod, double> multipliers;
+        for( const auto &ability : type->artifact_config.abilities ) {
+            const int power = artifact_profile.power( ability.id );
+            if( power == 0 ) {
+                continue;
+            }
+            for( const auto &value : ability.enchantments ) {
+                const mod id = io::string_to_enum<mod>( value.id );
+                additions[id] += value.add * power;
+                multipliers[id] += value.multiply * power;
+            }
         }
+        enchant_cache passive;
+        passive.set_has( enchantment::has::HELD );
+        for( const auto &value : additions ) {
+            if( value.second != 0 ) {
+                passive.add_value_add( value.first, value.second );
+            }
+        }
+        for( const auto &value : multipliers ) {
+            if( value.second != 0.0 ) {
+                passive.add_value_mult( value.first, static_cast<float>( value.second ) );
+            }
+        }
+        enchantment_cache->force_add( passive );
     }
     for( const auto &elem : *effects ) {
         for( const enchantment_id &id : elem.first->enchantments ) {
@@ -4375,7 +4362,6 @@ void monster::refresh_artifact_enchantments()
 
 void monster::process_artifact_pulse()
 {
-    using immersion_artifact::trait;
     if( !artifact_relic || artifact_spent || is_hallucination() || is_dead_state() ) {
         return;
     }
@@ -4383,60 +4369,100 @@ void monster::process_artifact_pulse()
     if( !reality_bubble().inbounds( pos_abs() ) || !here.inbounds( pos_bub() ) ) {
         return;
     }
-    if( artifact_power( trait::light ) ) {
-        here.add_field( pos_bub(), field_type_str_id( "fd_biolum" ).id(),
-                        std::min( 3, artifact_power( trait::light ) ), 0_turns );
+    for( const auto &ability : type->artifact_config.abilities ) {
+        const int power = artifact_power( ability.id );
+        if( power == 0 ) {
+            continue;
+        }
+        for( const auto &act : ability.pulse ) {
+            if( is_dead_state() ) {
+                return;
+            }
+            if( !calendar::once_every( time_duration::from_turns( act.interval ) ) ||
+                !one_in( act.one_in ) ) {
+                continue;
+            }
+            const int amount = std::min( act.cap, act.base + act.per_power * power );
+            const int radius = act.radius + static_cast<int>( power >= act.radius_threshold );
+            if( act.kind == "field" && amount > 0 ) {
+                for( const tripoint_bub_ms &p : here.points_in_radius( pos_bub(), radius, 0 ) ) {
+                    if( here.inbounds( p ) && ( radius == 0 || here.passable( p ) ) ) {
+                        here.add_field( p, field_type_str_id( act.id ).id(), amount, 0_turns );
+                    }
+                }
+            } else if( act.kind == "emission" ) {
+                here.emit_field( pos_bub(), emit_id( act.id ) );
+            } else if( act.kind == "self_damage" && amount > 0 ) {
+                apply_damage( nullptr, bodypart_id( "torso" ), amount );
+            } else if( act.kind == "sound" && amount > 0 ) {
+                sounds::sound( pos_bub(), amount, sounds::sound_t::combat,
+                               _( "an unnatural crackling." ), false, "humming", "electric" );
+            } else if( act.kind == "teleport" && amount > 0 &&
+                       !has_effect( effect_ridden ) && !has_effect( effect_grabbing ) ) {
+                const tripoint_bub_ms p = pos_bub() +
+                                         tripoint( rng( -amount, amount ), rng( -amount, amount ), 0 );
+                if( here.inbounds( p ) && !here.is_open_air( p ) && here.passable( p ) &&
+                    g->is_empty( p ) && can_move_to( p ) ) {
+                    setpos( here, p );
+                    unset_dest();
+                }
+            } else if( act.kind == "summon" ) {
+                for( const tripoint_bub_ms &p : here.points_in_radius( pos_bub(), radius, 0 ) ) {
+                    if( here.inbounds( p ) && here.passable( p ) && !here.is_open_air( p ) &&
+                        g->is_empty( p ) ) {
+                        if( monster *summoned = g->place_critter_at( mtype_id( act.id ), p ) ) {
+                            summoned->no_extra_death_drops = true;
+                            summoned->set_summon_time( time_duration::from_turns( act.duration ) );
+                            break;
+                        }
+                    }
+                }
+            }
+        }
     }
-    if( artifact_power( trait::decay ) && one_in( 4 ) ) {
-        apply_damage( nullptr, bodypart_id( "torso" ), artifact_power( trait::decay ) );
-    }
-    if( is_dead_state() || !calendar::once_every( 5_seconds ) ) {
+}
+
+// True movement trails are left on the vacated tile, not emitted periodically
+// while the creature is standing still.
+void monster::process_artifact_trail( map &here, const tripoint_bub_ms &previous )
+{
+    if( !artifact_stage() || artifact_spent || is_hallucination() ||
+        is_dead_state() || !here.inbounds( previous ) || previous == pos_bub( here ) ) {
         return;
     }
-    const auto field = [&]( trait id, const char *field_id, int max_intensity ) {
-        const int strength = artifact_power( id );
-        if( strength ) {
-            for( const tripoint_bub_ms &p : here.points_in_radius( pos_bub(), strength >= 4 ? 2 : 1, 0 ) ) {
-                if( here.inbounds( p ) && here.passable( p ) ) {
-                    here.add_field( p, field_type_str_id( field_id ).id(),
-                                    std::min( max_intensity, strength ), 0_turns );
-                }
+    for( const auto &ability : type->artifact_config.abilities ) {
+        const int power = artifact_power( ability.id );
+        if( power == 0 ) {
+            continue;
+        }
+        for( const auto &act : ability.on_move ) {
+            if( !one_in( act.one_in ) ) {
+                continue;
+            }
+            const int intensity = std::min( act.cap, act.base + act.per_power * power );
+            if( act.kind == "field" && intensity > 0 ) {
+                here.add_field( previous, field_type_str_id( act.id ).id(), intensity, 0_turns );
+            } else if( act.kind == "emission" ) {
+                here.emit_field( previous, emit_id( act.id ) );
             }
         }
-    };
-    field( trait::radiation, "fd_nuke_gas", 3 );
-    field( trait::electricity, "fd_electricity", 10 );
-    field( trait::darkness, "fd_darkness", 1 );
-    field( trait::acid, "fd_acid", 3 );
-    if( artifact_power( trait::discharge ) && one_in( 3 ) ) {
-        here.add_field( pos_bub(), field_type_str_id( "fd_electricity" ).id(), 5, 0_turns );
     }
-    if( artifact_power( trait::electricity ) || artifact_power( trait::noise ) ||
-        artifact_power( trait::discharge ) ) {
-        sounds::sound( pos_bub(), 12 + 6 * artifact_power( trait::noise ), sounds::sound_t::combat,
-                       _( "an unnatural crackling." ), false, "humming", "electric" );
-    }
-    if( ( artifact_power( trait::teleport ) || artifact_power( trait::erratic ) ) &&
-        one_in( 3 ) && !has_effect( effect_ridden ) && !has_effect( effect_grabbing ) ) {
-        const int range = 2 + artifact_power( trait::teleport ) + artifact_power( trait::erratic );
-        const tripoint_bub_ms p = pos_bub() + tripoint( rng( -range, range ), rng( -range, range ), 0 );
-        if( here.inbounds( p ) && !here.is_open_air( p ) && here.passable( p ) &&
-            g->is_empty( p ) && can_move_to( p ) ) {
-            setpos( here, p );
-            unset_dest();
-        }
-    }
-    if( artifact_power( trait::nether ) && one_in( 12 ) ) {
-        for( const tripoint_bub_ms &p : here.points_in_radius( pos_bub(), 2, 0 ) ) {
-            if( here.inbounds( p ) && here.passable( p ) && !here.is_open_air( p ) && g->is_empty( p ) ) {
-                if( monster *shadow = g->place_critter_at( mtype_id( "mon_shadow" ), p ) ) {
-                    shadow->no_extra_death_drops = true;
-                    shadow->set_summon_time( 2_minutes );
-                    break;
+}
+
+bool monster::artifact_attack_enabled( std::string_view id ) const
+{
+    bool conditional = false;
+    for( const auto &ability : type->artifact_config.abilities ) {
+        for( const std::string &attack : ability.native_attacks ) {
+            if( std::string_view( attack ) == id ) {
+                conditional = true;
+                if( artifact_power( ability.id ) > 0 ) {
+                    return true;
                 }
             }
         }
     }
+    return !conditional;
 }
 
 void monster::artifact_hit( Creature &target )
@@ -4444,15 +4470,27 @@ void monster::artifact_hit( Creature &target )
     if( !artifact_relic || artifact_spent || is_hallucination() || target.is_hallucination() ) {
         return;
     }
-    using immersion_artifact::trait;
-    const int paralysis = artifact_power( trait::paralysis );
-    if( paralysis ) {
-        target.add_effect( effect_stunned, time_duration::from_turns( paralysis ) );
-    }
-    if( Character *ch = target.as_character() ) {
-        ch->mod_stamina( -150 * artifact_power( trait::drain ) );
-        if( artifact_power( trait::mutation ) && one_in( 7 ) ) {
-            ch->mutate();
+    for( const auto &ability : type->artifact_config.abilities ) {
+        const int power = artifact_power( ability.id );
+        if( power == 0 ) {
+            continue;
+        }
+        for( const auto &act : ability.on_hit ) {
+            if( !one_in( act.one_in ) ) {
+                continue;
+            }
+            const int amount = std::min( act.cap, act.base + act.per_power * power );
+            if( act.kind == "effect" && amount > 0 ) {
+                target.add_effect( efftype_id( act.id ), time_duration::from_turns( amount ) );
+            } else if( Character *ch = target.as_character() ) {
+                if( act.kind == "stamina" ) {
+                    ch->mod_stamina( amount );
+                } else if( act.kind == "sleepiness" ) {
+                    ch->mod_sleepiness( amount );
+                } else if( act.kind == "mutation" ) {
+                    ch->mutate();
+                }
+            }
         }
     }
 }

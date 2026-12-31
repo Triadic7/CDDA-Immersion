@@ -1,8 +1,765 @@
 [
   {
     "type": "MONSTER",
-    "id": "mon_ec_artifact_zombie",
+    "abstract": "mon_ec_artifact_host",
     "copy-from": "mon_zombie",
+    "name": {
+      "str": "artifact host"
+    },
+    "artifact_profile": {
+      "abilities": [
+        {
+          "id": "speed",
+          "positive": true,
+          "enchantments": [
+            {
+              "value": "SPEED",
+              "add": 18
+            }
+          ]
+        },
+        {
+          "id": "strength",
+          "positive": true,
+          "enchantments": [
+            {
+              "value": "STRENGTH",
+              "add": 2
+            }
+          ],
+          "monster_modifiers": [
+            {
+              "value": "GRAB",
+              "add": 3
+            },
+            {
+              "value": "BASH",
+              "add": 6
+            }
+          ]
+        },
+        {
+          "id": "regeneration",
+          "positive": true,
+          "enchantments": [
+            {
+              "value": "REGEN_HP",
+              "add": 2
+            }
+          ]
+        },
+        {
+          "id": "armor",
+          "positive": true,
+          "enchantments": [
+            {
+              "value": "ARMOR_ALL",
+              "add": -4
+            }
+          ]
+        },
+        {
+          "id": "dexterity",
+          "positive": true,
+          "enchantments": [
+            {
+              "value": "DEXTERITY",
+              "add": 1
+            }
+          ],
+          "monster_modifiers": [
+            {
+              "value": "MELEE_SKILL",
+              "add": 1
+            },
+            {
+              "value": "DODGE",
+              "add": 1
+            }
+          ]
+        },
+        {
+          "id": "perception",
+          "positive": true,
+          "enchantments": [
+            {
+              "value": "PERCEPTION",
+              "add": 1
+            },
+            {
+              "value": "VISION_RANGE",
+              "add": 4
+            }
+          ]
+        },
+        {
+          "id": "vitality",
+          "positive": true,
+          "enchantments": [
+            {
+              "value": "MAX_HP",
+              "multiply": 0.15
+            }
+          ],
+          "monster_modifiers": [
+            {
+              "value": "MAX_HP_PERCENT",
+              "add": 15
+            }
+          ]
+        },
+        {
+          "id": "radiation",
+          "positive": true,
+          "pulse": [
+            {
+              "kind": "field",
+              "id": "fd_nuke_gas",
+              "interval_seconds": 5,
+              "radius": 1,
+              "radius_threshold": 4,
+              "cap": 3
+            }
+          ]
+        },
+        {
+          "id": "teleport",
+          "positive": true,
+          "pulse": [
+            {
+              "kind": "teleport",
+              "base": 2,
+              "interval_seconds": 5,
+              "one_in": 3
+            }
+          ]
+        },
+        {
+          "id": "acceleration",
+          "positive": true,
+          "enchantments": [
+            {
+              "value": "ATTACK_SPEED",
+              "multiply": -0.16
+            }
+          ]
+        },
+        {
+          "id": "electricity",
+          "positive": true,
+          "pulse": [
+            {
+              "kind": "field",
+              "id": "fd_electricity",
+              "interval_seconds": 5,
+              "radius": 1,
+              "radius_threshold": 4,
+              "cap": 10
+            },
+            {
+              "kind": "sound",
+              "base": 12,
+              "per_power": 0,
+              "interval_seconds": 5
+            }
+          ]
+        },
+        {
+          "id": "paralysis",
+          "positive": true,
+          "on_hit": [
+            {
+              "kind": "effect",
+              "id": "stunned"
+            }
+          ]
+        },
+        {
+          "id": "drain",
+          "positive": true,
+          "on_hit": [
+            {
+              "kind": "stamina",
+              "per_power": -150
+            }
+          ]
+        },
+        {
+          "id": "mutation",
+          "positive": true,
+          "on_hit": [
+            {
+              "kind": "mutation",
+              "one_in": 7
+            }
+          ]
+        },
+        {
+          "id": "light",
+          "positive": true,
+          "enchantments": [
+            {
+              "value": "LUMINATION",
+              "add": 3
+            }
+          ],
+          "pulse": [
+            {
+              "kind": "field",
+              "id": "fd_biolum",
+              "cap": 3
+            }
+          ]
+        },
+        {
+          "id": "darkness",
+          "positive": true,
+          "pulse": [
+            {
+              "kind": "field",
+              "id": "fd_darkness",
+              "interval_seconds": 5,
+              "radius": 1,
+              "radius_threshold": 4,
+              "cap": 1
+            }
+          ]
+        },
+        {
+          "id": "mass",
+          "positive": true,
+          "enchantments": [
+            {
+              "value": "TOTAL_WEIGHT",
+              "multiply": 0.15
+            }
+          ],
+          "monster_modifiers": [
+            {
+              "value": "STABILITY",
+              "add": 3
+            }
+          ]
+        },
+        {
+          "id": "quiet",
+          "positive": true,
+          "enchantments": [
+            {
+              "value": "FOOTSTEP_NOISE",
+              "multiply": -0.2
+            }
+          ],
+          "monster_modifiers": [
+            {
+              "value": "FOOTSTEP",
+              "add": -3
+            }
+          ]
+        },
+        {
+          "id": "nether",
+          "positive": true,
+          "pulse": [
+            {
+              "kind": "summon",
+              "id": "mon_shadow",
+              "radius": 2,
+              "one_in": 12,
+              "interval_seconds": 5,
+              "duration_seconds": 120
+            }
+          ]
+        },
+        {
+          "id": "acid",
+          "positive": true,
+          "pulse": [
+            {
+              "kind": "field",
+              "id": "fd_acid",
+              "interval_seconds": 5,
+              "radius": 1,
+              "radius_threshold": 4,
+              "cap": 3
+            }
+          ]
+        },
+        {
+          "id": "sluggish",
+          "positive": false,
+          "enchantments": [
+            {
+              "value": "SPEED",
+              "add": -12
+            }
+          ]
+        },
+        {
+          "id": "weak",
+          "positive": false,
+          "enchantments": [
+            {
+              "value": "STRENGTH",
+              "add": -2
+            }
+          ],
+          "monster_modifiers": [
+            {
+              "value": "GRAB",
+              "add": -2
+            },
+            {
+              "value": "BASH",
+              "add": -4
+            }
+          ]
+        },
+        {
+          "id": "decay",
+          "positive": false,
+          "enchantments": [
+            {
+              "value": "REGEN_HP",
+              "add": -1
+            }
+          ],
+          "pulse": [
+            {
+              "kind": "self_damage",
+              "one_in": 4
+            }
+          ]
+        },
+        {
+          "id": "fragile",
+          "positive": false,
+          "enchantments": [
+            {
+              "value": "ARMOR_ALL",
+              "add": 3
+            }
+          ]
+        },
+        {
+          "id": "dulled",
+          "positive": false,
+          "enchantments": [
+            {
+              "value": "PERCEPTION",
+              "add": -1
+            },
+            {
+              "value": "VISION_RANGE",
+              "add": -3
+            }
+          ]
+        },
+        {
+          "id": "instability",
+          "positive": false,
+          "enchantments": [
+            {
+              "value": "ATTACK_SPEED",
+              "multiply": 0.12
+            }
+          ]
+        },
+        {
+          "id": "noise",
+          "positive": false,
+          "enchantments": [
+            {
+              "value": "FOOTSTEP_NOISE",
+              "multiply": 0.3
+            }
+          ],
+          "monster_modifiers": [
+            {
+              "value": "FOOTSTEP",
+              "add": 4
+            }
+          ],
+          "pulse": [
+            {
+              "kind": "sound",
+              "base": 12,
+              "per_power": 6,
+              "interval_seconds": 5
+            }
+          ]
+        },
+        {
+          "id": "erratic",
+          "positive": false,
+          "pulse": [
+            {
+              "kind": "teleport",
+              "base": 2,
+              "interval_seconds": 5,
+              "one_in": 3
+            }
+          ]
+        },
+        {
+          "id": "discharge",
+          "positive": false,
+          "pulse": [
+            {
+              "kind": "field",
+              "id": "fd_electricity",
+              "base": 5,
+              "per_power": 0,
+              "interval_seconds": 5,
+              "one_in": 3
+            },
+            {
+              "kind": "sound",
+              "base": 12,
+              "per_power": 0,
+              "interval_seconds": 5
+            }
+          ]
+        },
+        {
+          "id": "burden",
+          "positive": false,
+          "enchantments": [
+            {
+              "value": "SPEED",
+              "add": -4
+            },
+            {
+              "value": "TOTAL_WEIGHT",
+              "multiply": 0.15
+            }
+          ]
+        },
+        {
+          "id": "water_trail",
+          "positive": true,
+          "on_move": [
+            {
+              "kind": "field",
+              "id": "fd_ec_artifact_water",
+              "cap": 1,
+              "one_in": 1
+            }
+          ],
+          "introduced": 2
+        },
+        {
+          "id": "smoke_trail",
+          "positive": true,
+          "on_move": [
+            {
+              "kind": "field",
+              "id": "fd_smoke",
+              "cap": 2,
+              "one_in": 2
+            }
+          ],
+          "introduced": 2
+        },
+        {
+          "id": "acid_trail",
+          "positive": true,
+          "on_move": [
+            {
+              "kind": "field",
+              "id": "fd_acid",
+              "cap": 3,
+              "one_in": 2
+            }
+          ],
+          "introduced": 2
+        },
+        {
+          "id": "fire_trail",
+          "positive": true,
+          "on_move": [
+            {
+              "kind": "field",
+              "id": "fd_fire",
+              "cap": 2,
+              "one_in": 3
+            }
+          ],
+          "introduced": 2
+        },
+        {
+          "id": "cold_trail",
+          "positive": true,
+          "on_move": [
+            {
+              "kind": "field",
+              "id": "fd_cold_air2",
+              "cap": 1,
+              "one_in": 1
+            }
+          ],
+          "introduced": 2
+        },
+        {
+          "id": "slime_trail",
+          "positive": true,
+          "on_move": [
+            {
+              "kind": "field",
+              "id": "fd_slime",
+              "cap": 2,
+              "one_in": 1
+            }
+          ],
+          "introduced": 2
+        },
+        {
+          "id": "web_trail",
+          "positive": true,
+          "on_move": [
+            {
+              "kind": "field",
+              "id": "fd_web",
+              "cap": 2,
+              "one_in": 2
+            }
+          ],
+          "introduced": 2
+        },
+        {
+          "id": "misty_aura",
+          "positive": true,
+          "pulse": [
+            {
+              "kind": "emission",
+              "id": "emit_smaller_smoke_plume",
+              "interval_seconds": 5
+            }
+          ],
+          "introduced": 2
+        },
+        {
+          "id": "heat_aura",
+          "positive": true,
+          "pulse": [
+            {
+              "kind": "emission",
+              "id": "ec_zde_heat",
+              "interval_seconds": 4
+            }
+          ],
+          "introduced": 2
+        },
+        {
+          "id": "chill_aura",
+          "positive": true,
+          "pulse": [
+            {
+              "kind": "emission",
+              "id": "ec_zde_chill",
+              "interval_seconds": 4
+            }
+          ],
+          "introduced": 2
+        },
+        {
+          "id": "dust_aura",
+          "positive": true,
+          "pulse": [
+            {
+              "kind": "emission",
+              "id": "ec_zde_dust",
+              "interval_seconds": 6
+            }
+          ],
+          "introduced": 2
+        },
+        {
+          "id": "dazzling_aura",
+          "positive": true,
+          "pulse": [
+            {
+              "kind": "emission",
+              "id": "ec_zde_dazzle",
+              "interval_seconds": 4
+            }
+          ],
+          "introduced": 2
+        },
+        {
+          "id": "toxic_aura",
+          "positive": true,
+          "pulse": [
+            {
+              "kind": "emission",
+              "id": "emit_tear_gas_leak",
+              "interval_seconds": 8
+            }
+          ],
+          "introduced": 2
+        },
+        {
+          "id": "acid_projectile",
+          "positive": true,
+          "native_attacks": [
+            "ACID"
+          ],
+          "introduced": 2
+        },
+        {
+          "id": "electric_projectile",
+          "positive": true,
+          "native_attacks": [
+            "SHOCKSTORM"
+          ],
+          "introduced": 2
+        },
+        {
+          "id": "sap_projectile",
+          "positive": true,
+          "native_attacks": [
+            "SPIT_SAP"
+          ],
+          "introduced": 2
+        },
+        {
+          "id": "paralytic_projectile",
+          "positive": true,
+          "native_attacks": [
+            "PARA_STING"
+          ],
+          "introduced": 2
+        },
+        {
+          "id": "bile_projectile",
+          "positive": true,
+          "native_attacks": [
+            "BOOMER"
+          ],
+          "introduced": 2
+        },
+        {
+          "id": "exhaustion",
+          "positive": true,
+          "on_hit": [
+            {
+              "kind": "sleepiness",
+              "per_power": 5
+            },
+            {
+              "kind": "stamina",
+              "per_power": -100
+            }
+          ],
+          "introduced": 2
+        },
+        {
+          "id": "bleeding_trail",
+          "positive": false,
+          "on_move": [
+            {
+              "kind": "field",
+              "id": "fd_blood",
+              "cap": 1,
+              "one_in": 1
+            }
+          ],
+          "pulse": [
+            {
+              "kind": "self_damage",
+              "one_in": 8
+            }
+          ],
+          "introduced": 2
+        },
+        {
+          "id": "sputtering_smoke",
+          "positive": false,
+          "on_move": [
+            {
+              "kind": "field",
+              "id": "fd_smoke",
+              "cap": 1,
+              "one_in": 2
+            }
+          ],
+          "pulse": [
+            {
+              "kind": "sound",
+              "base": 8,
+              "per_power": 2,
+              "interval_seconds": 8
+            }
+          ],
+          "introduced": 2
+        },
+        {
+          "id": "uncontrolled_shrieking",
+          "positive": false,
+          "native_attacks": [
+            "SHRIEK"
+          ],
+          "monster_modifiers": [
+            {
+              "value": "FOOTSTEP",
+              "add": 2
+            }
+          ],
+          "introduced": 2
+        },
+        {
+          "id": "brittle_exhaustion",
+          "positive": false,
+          "enchantments": [
+            {
+              "value": "SPEED",
+              "add": -6
+            }
+          ],
+          "pulse": [
+            {
+              "kind": "self_damage",
+              "one_in": 12
+            }
+          ],
+          "introduced": 2
+        }
+      ],
+      "generation": 2
+    },
+    "extend": {
+      "special_attacks": [
+        [
+          "ACID",
+          14
+        ],
+        [
+          "SHOCKSTORM",
+          18
+        ],
+        [
+          "SPIT_SAP",
+          12
+        ],
+        [
+          "PARA_STING",
+          16
+        ],
+        [
+          "BOOMER",
+          15
+        ],
+        [
+          "SHRIEK",
+          18
+        ]
+      ]
+    }
+  },
+  {
+    "type": "MONSTER",
+    "id": "mon_ec_artifact_zombie",
+    "copy-from": "mon_ec_artifact_host",
     "name": {
       "str": "Artifact Zombie"
     },
@@ -20,12 +777,34 @@
       "half_life": 90,
       "into": "mon_ec_strange_zombie"
     },
-    "dodge": 2
+    "dodge": 2,
+    "artifact_rules": {
+      "stage": 1,
+      "positive_base": 1,
+      "positive_roll_slots": [
+        0
+      ],
+      "negative_base": 0,
+      "negative_roll_slots": [
+        2
+      ],
+      "quality_thresholds": [
+        80,
+        98,
+        100
+      ],
+      "drop_chance": 5,
+      "relic_ruleset": "netherum_tunnels",
+      "resonance_min": 500,
+      "resonance_max": 1500,
+      "max_attributes": 5,
+      "max_negative_power": -1500
+    }
   },
   {
     "type": "MONSTER",
     "id": "mon_ec_strange_zombie",
-    "copy-from": "mon_zombie",
+    "copy-from": "mon_ec_artifact_host",
     "name": {
       "str": "Strange Zombie"
     },
@@ -43,12 +822,34 @@
       "half_life": 135,
       "into": "mon_ec_bizarre_zombie"
     },
-    "dodge": 3
+    "dodge": 3,
+    "artifact_rules": {
+      "stage": 2,
+      "positive_base": 2,
+      "positive_roll_slots": [
+        0
+      ],
+      "negative_base": 1,
+      "negative_roll_slots": [
+        3
+      ],
+      "quality_thresholds": [
+        45,
+        85,
+        99
+      ],
+      "drop_chance": 12,
+      "relic_ruleset": "netherum_tunnels",
+      "resonance_min": 1500,
+      "resonance_max": 3000,
+      "max_attributes": 8,
+      "max_negative_power": -3000
+    }
   },
   {
     "type": "MONSTER",
     "id": "mon_ec_bizarre_zombie",
-    "copy-from": "mon_zombie",
+    "copy-from": "mon_ec_artifact_host",
     "name": {
       "str": "Bizarre Zombie"
     },
@@ -63,7 +864,31 @@
     "vision_day": 55,
     "vision_night": 16,
     "upgrades": false,
-    "dodge": 4
+    "dodge": 4,
+    "artifact_rules": {
+      "stage": 3,
+      "positive_base": 3,
+      "positive_roll_slots": [
+        0,
+        1
+      ],
+      "negative_base": 1,
+      "negative_roll_slots": [
+        3,
+        4
+      ],
+      "quality_thresholds": [
+        15,
+        55,
+        95
+      ],
+      "drop_chance": 25,
+      "relic_ruleset": "netherum_tunnels",
+      "resonance_min": 3000,
+      "resonance_max": 6000,
+      "max_attributes": 12,
+      "max_negative_power": -6000
+    }
   },
   {
     "type": "monstergroup",

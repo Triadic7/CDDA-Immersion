@@ -36,3 +36,37 @@ warehouse worker zombie: Its work gloves are torn at the fingertips and the knee
 line cook zombie: The stained remains of a white kitchen coat and a torn apron cover this corpse. A crumpled cap remains perched on its matted hair.
 logger zombie: Damp flannel hangs from its shoulders, and thick work trousers are ripped open at the knees. Mud and bark cling to its heavy boots.
 janitor zombie: A decayed figure in a faded work jumpsuit. One trouser leg is soaked with a dried stain, and a loose key-ring clip swings from its belt.
+
+ARTIFACT HOSTS (native Immersion engine)
+The rare Artifact Zombie -> Strange Zombie -> Bizarre Zombie line has
+independent randomized monster powers and native procedural artifact loot.
+The monster does not consume its loot artifact's enchantments. Both are
+stored for the host; death attempts the existing 5/12/25% drop roll.
+On evolution the loot retains its form and gets a new native relic roll at
+the destination tier budget, while selected host traits persist and grow.
+
+artifact_zombies.json is the extension point:
+- artifact_profile.abilities: arbitrary unique IDs, positive or negative.
+  Set enchantments using CDDA enchantment modifier IDs and per-power
+  add/multiply values. monster_modifiers uses MELEE_SKILL, DODGE, STABILITY,
+  GRAB, BASH, FOOTSTEP and MAX_HP_PERCENT per-power additions.
+- pulse: periodic field, emission, self_damage, sound, teleport or summon.
+  interval_seconds, one_in, base + per_power * trait magnitude, cap, radius,
+  radius_threshold and duration_seconds set action parameters.
+- on_move: a field or emission on the vacated tile. Water is a cosmetic
+  noncollectible field, not an infinite source of drinking water.
+- on_hit: effect, stamina, sleepiness or mutation; one_in controls chance.
+- native_attacks: names from the monster's normal special_attacks list.
+  Add registered native attacks, or standard JSON monster attack objects,
+  using the base monster's extend.special_attacks. Normal cooldown and
+  targeting behavior still applies; only rolled candidates are eligible.
+- artifact_rules: tier, trait counts, quality thresholds, drop chance,
+  native relic_procgen_data ID and resonance budget range, max_attributes,
+  max_negative_power. Actual resonance can overshoot/undershoot its target
+  due to native generation. Roll slots are deterministic binary RNG draws.
+- generation / introduced: append new abilities and increment the profile
+  generation; mark new entries introduced at that generation. Saved hosts
+  keep their generation and existing seeded choices. Preserve previous
+  ability order/IDs to avoid altering existing profiles.
+No artifact item IDs or individual monster power names are required in C++.
+The water field uses a vanilla field visual fallback.

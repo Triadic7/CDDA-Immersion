@@ -2,42 +2,79 @@
 #ifndef CATA_SRC_IMMERSION_ARTIFACT_POLICY_H
 #define CATA_SRC_IMMERSION_ARTIFACT_POLICY_H
 
+#include <algorithm>
 #include <array>
 #include <cstdint>
+#include <map>
+#include <string>
 #include <string_view>
 #include <utility>
+#include <vector>
 
 namespace immersion_artifact
 {
-enum class trait : unsigned {
-    speed, strength, regeneration, armor, dexterity, perception, vitality,
-    radiation, teleport, acceleration, electricity, paralysis, drain, mutation,
-    light, darkness, mass, quiet, nether, acid,
-    sluggish, weak, decay, fragile, dulled, instability, noise, erratic,
-    discharge, burden, count
+// Abilities are named by JSON. These structures describe reusable engine
+// operations, not a fixed roster of powers or relic forms.
+struct enchantment_value {
+    std::string id;
+    int add = 0;
+    double multiply = 0.0;
 };
-constexpr int trait_count = static_cast<int>( trait::count );
+struct action {
+    std::string kind;
+    std::string id;
+    int interval = 1;
+    int one_in = 1;
+    int base = 0;
+    int per_power = 1;
+    int cap = 1000000;
+    int radius = 0;
+    int radius_threshold = 1000000;
+    int duration = 120;
+};
+struct ability {
+    std::string id;
+    bool positive = true;
+    int introduced = 1;
+    std::vector<enchantment_value> enchantments;
+    std::map<std::string, int> modifiers;
+    std::vector<std::string> native_attacks;
+    std::vector<action> on_move;
+    std::vector<action> pulse;
+    std::vector<action> on_hit;
+};
+struct stage_rules {
+    int stage = 0;
+    int positive_base = 0;
+    int negative_base = 0;
+    std::vector<int> positive_roll_slots;
+    std::vector<int> negative_roll_slots;
+    std::array<int, 3> quality_thresholds{{100, 100, 100}};
+    int drop_chance = 0;
+    std::string relic_ruleset;
+    int resonance_min = 0;
+    int resonance_max = 0;
+    int max_attributes = 0;
+    int max_negative_power = 0;
+};
+struct configuration {
+    std::vector<ability> abilities;
+    int generation = 1;
+    stage_rules rules;
+};
 struct profile {
-    std::array<int, trait_count> powers{};
-    int quality = 0; // poor, average, good, exceptional
+    std::map<std::string, int> powers;
+    int quality = 0;
     int drop_roll = 100;
     bool female = false;
     int positive_count = 0;
     int negative_count = 0;
-
-    int power( trait id ) const {
-        return powers[static_cast<unsigned>( id )];
+    int power( const std::string &id ) const {
+        const auto it = powers.find( id );
+        return it == powers.end() ? 0 : it->second;
     }
 };
-inline int tier( std::string_view id )
-{
-    if( id == "mon_ec_artifact_zombie" ) { return 1; }
-    if( id == "mon_ec_strange_zombie" ) { return 2; }
-    if( id == "mon_ec_bizarre_zombie" ) { return 3; }
-    return 0;
-}
-// Persist the seed; use a fixed versioned algorithm independent of global RNG
-// state, the order in which monsters load, and the C++ standard library.
+// Version-one RNG and selection ordering retained for existing seeds.
 inline std::uint32_t next( std::uint32_t &seed )
 {
     seed ^= seed << 13;
@@ -45,61 +82,81 @@ inline std::uint32_t next( std::uint32_t &seed )
     seed ^= seed << 5;
     return seed;
 }
-inline int quality_for( int tier, int roll )
+inline bool drops( const stage_rules &rules, int roll )
 {
-    constexpr int table[3][3] = {{80,98,100},{45,85,99},{15,55,95}};
-    if( tier < 1 || tier > 3 ) { return 0; }
-    return ( roll > table[tier-1][0] ) + ( roll > table[tier-1][1] ) +
-           ( roll > table[tier-1][2] );
+    return rules.stage > 0 && roll >= 1 && roll <= rules.drop_chance;
 }
-inline bool drops( int tier, int roll )
+template<typename T>
+inline void shuffle( std::vector<T> &ids, std::uint32_t &bits )
 {
-    return tier >= 1 && tier <= 3 && roll >= 1 &&
-           roll <= ( tier == 1 ? 5 : tier == 2 ? 12 : 25 );
-}
-template<std::size_t N>
-inline void shuffle( std::array<trait, N> &ids, std::uint32_t &bits )
-{
-    for( std::size_t i = N; i > 1; --i ) {
+    for( std::size_t i = ids.size(); i > 1; --i ) {
         std::swap( ids[i - 1], ids[next( bits ) % i] );
     }
 }
-inline profile generate( std::uint32_t seed, int stage )
+inline profile generate( std::uint32_t seed, const configuration &config, int generation = 0 )
 {
     profile out;
-    if( !seed || stage < 1 || stage > 3 ) { return out; }
+    const stage_rules &rules = config.rules;
+    if( !seed || rules.stage <= 0 ) {
+        return out;
+    }
     std::uint32_t bits = seed;
     out.female = next( bits ) % 2 != 0;
     const int quality_roll = 1 + next( bits ) % 100;
-    out.quality = quality_for( stage, quality_roll );
+    for( int threshold : rules.quality_thresholds ) {
+        out.quality += quality_roll > threshold;
+    }
     out.drop_roll = 1 + next( bits ) % 100;
-    const int first = 1 + next( bits ) % 2;
-    const int extra = next( bits ) % 2;
-    const int neg_first = next( bits ) % 2;
-    const int neg_extra = next( bits ) % 2;
-    const int neg_last = next( bits ) % 2;
-    out.positive_count = first + stage - 1 + ( stage == 3 ? extra : 0 );
-    out.negative_count = stage == 1 ? neg_first : 1 + neg_extra + ( stage == 3 ? neg_last : 0 );
-    std::array<trait, 20> positives = { trait::speed, trait::strength, trait::regeneration,
-        trait::armor, trait::dexterity, trait::perception, trait::vitality, trait::radiation,
-        trait::teleport, trait::acceleration, trait::electricity, trait::paralysis,
-        trait::drain, trait::mutation, trait::light, trait::darkness, trait::mass,
-        trait::quiet, trait::nether, trait::acid };
-    std::array<trait, 10> negatives = { trait::sluggish, trait::weak, trait::decay,
-        trait::fragile, trait::dulled, trait::instability, trait::noise, trait::erratic,
-        trait::discharge, trait::burden };
-    shuffle( positives, bits );
-    shuffle( negatives, bits );
-    // Rare mutation and nether powers stay possible at all stages. Their actual
-    // triggers are rare rather than changing their random trait frequency.
-    const int magnitude = stage + out.quality;
+    std::array<int, 5> rolls{};
+    for( int &roll : rolls ) {
+        roll = next( bits ) % 2;
+    }
+    const auto count = [&]( int base, const std::vector<int> &slots ) {
+        for( int slot : slots ) {
+            if( slot >= 0 && slot < static_cast<int>( rolls.size() ) ) {
+                base += rolls[slot];
+            }
+        }
+        return base;
+    };
+    std::vector<std::string> positive;
+    std::vector<std::string> negative;
+    for( const ability &def : config.abilities ) {
+        if( def.introduced <= ( generation > 0 ? generation : config.generation ) ) {
+            ( def.positive ? positive : negative ).push_back( def.id );
+        }
+    }
+    shuffle( positive, bits );
+    shuffle( negative, bits );
+    out.positive_count = std::clamp( count( rules.positive_base, rules.positive_roll_slots ),
+                                     0, static_cast<int>( positive.size() ) );
+    out.negative_count = std::clamp( count( rules.negative_base, rules.negative_roll_slots ),
+                                     0, static_cast<int>( negative.size() ) );
     for( int i = 0; i < out.positive_count; ++i ) {
-        out.powers[static_cast<unsigned>( positives[i] )] = magnitude + static_cast<int>( i == 0 );
+        out.powers[positive[i]] = rules.stage + out.quality + static_cast<int>( i == 0 );
     }
     for( int i = 0; i < out.negative_count; ++i ) {
-        out.powers[static_cast<unsigned>( negatives[i] )] = stage;
+        out.powers[negative[i]] = rules.stage;
     }
     return out;
+}
+// Loot rolls are independent of the host's trait rolls.
+inline int resonance_target( std::uint32_t seed, const stage_rules &rules )
+{
+    std::uint32_t bits = seed ^ 0x9e3779b9U;
+    return rules.resonance_min + next( bits ) %
+           ( 1 + rules.resonance_max - rules.resonance_min );
+}
+inline int modifier( const configuration &config, const profile &selected, std::string_view id )
+{
+    int result = 0;
+    for( const ability &def : config.abilities ) {
+        const auto it = def.modifiers.find( std::string( id ) );
+        if( it != def.modifiers.end() ) {
+            result += it->second * selected.power( def.id );
+        }
+    }
+    return result;
 }
 } // namespace immersion_artifact
 #endif

@@ -17,6 +17,7 @@
 #include "damage.h"
 #include "enum_bitset.h"
 #include "magic.h"
+#include "immersion_artifact_policy.h"
 #include "mattack_common.h"
 #include "pathfinding.h"
 #include "shearing.h"
@@ -339,6 +340,8 @@ struct mtype {
         harvest_id dissect;
         harvest_id decay;
         speed_description_id speed_desc;
+        // Optional data-driven relic host configuration, inherited through copy-from.
+        immersion_artifact::configuration artifact_config;
         // Monster upgrade variables
         mtype_id upgrade_into;
         mongroup_id upgrade_group;
