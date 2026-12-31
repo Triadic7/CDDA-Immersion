@@ -1,4 +1,6 @@
 #include <algorithm>
+#include <iostream>
+#include <tuple>
 #include <array>
 #include <cstdlib>
 #include <set>
@@ -13,6 +15,11 @@
 #include "coordinates.h"
 #include "damage.h"
 #include "map.h"
+#include "start_location.h"
+#include "mission.h"
+#include "iuse.h"
+#include "map_scale_constants.h"
+#include "line.h"
 #include "memory_fast.h"
 #include "game_inventory.h"
 #include "game.h"
@@ -1608,4 +1615,224 @@ TEST_CASE( "immersion_artifact_native_relic_save_and_evolution", "[.][immersion_
     ordinary.initialize_artifact();
     CHECK( ordinary.artifact_seed == 0 );
     CHECK_FALSE( ordinary.artifact_relic );
+}
+
+namespace
+{
+// Native, isolated shelter field study. These tests use authentic shelter map
+// generation and NPC movement/metabolism, but deliberately omit full UI input,
+// combat and avatar metabolism. Each invocation gets its own disposable world.
+void immersion_evacuee_field_study( int duration_seconds, bool autonomy, bool radio )
+{
+    override_option local( "IMM_NPC_AUTONOMY", autonomy ? "true" : "false" );
+    override_option network( "IMM_SURVIVOR_NETWORK", radio ? "true" : "false" );
+    override_option living( "IMM_LIVING_WORLD", "true" );
+    clear_map();
+    avatar &observer = get_avatar();
+    clear_character( observer, true );
+    set_time( calendar::turn_zero + 60_days + 8_hours );
+    const time_point start = calendar::turn;
+    const start_location_id location( "sloc_shelter_a" );
+    REQUIRE( location.is_valid() );
+    const auto selected = location->find_player_initial_location( point_abs_om( 0, 0 ) );
+    const tripoint_abs_omt home = selected.first;
+    REQUIRE( home != tripoint_abs_omt::invalid );
+    location->set_parameters( home, selected.second );
+    location->prepare_map( home );
+    g->load_map( project_to<coords::sm>( home ) - point( HALF_MAPSIZE, HALF_MAPSIZE ) );
+    location->place_player( observer, home );
+    map &here = get_map();
+    here.build_map_cache( 0, true );
+    REQUIRE( observer.pos_abs_omt() == home );
+    REQUIRE_FALSE( here.is_outside( observer.pos_bub() ) );
+
+    // Replicate game::create_starting_npcs with the doctor's class (the
+    // previously reported failing class); retain randomized gear and traits.
+    shared_ptr_fast<npc> resident = make_shared_fast<npc>();
+    resident->normalize();
+    resident->randomize( npc_class_id( "NC_DOCTOR" ) );
+    resident->spawn_at_precise( observer.pos_abs() + point::north_west );
+    overmap_buffer.insert_npc( resident );
+    resident->form_opinion( observer );
+    resident->set_attitude( NPCATT_NULL );
+    resident->mission = NPC_MISSION_SHELTER;
+    resident->chatbin.first_topic = "TALK_SHELTER";
+    if( !resident->has_trait( trait_id( "NPC_STARTING_NPC" ) ) ) {
+        resident->toggle_trait( trait_id( "NPC_STARTING_NPC" ) );
+    }
+    resident->set_fac( faction_id( "no_faction" ) );
+    resident->add_new_mission( mission::reserve_random( ORIGIN_OPENER_NPC, resident->pos_abs_omt(),
+                               resident->getID() ) );
+    g->load_npcs();
+    REQUIRE( resident->is_active() );
+    REQUIRE( resident->mission == NPC_MISSION_SHELTER );
+    const auto initial_missions = resident->chatbin.missions.size();
+    const tripoint_abs_ms origin = resident->pos_abs();
+
+    // Use the real off-to-on action and an ordinary full compatible battery.
+    // No hand-seeded evidence, repeated charging, or forced radio time slot.
+    item_location carried;
+    if( radio ) {
+        item receiver( itype_id( "radio" ), calendar::turn );
+        if( !receiver.magazine_current() && !receiver.magazine_default().is_null() ) {
+            receiver.put_in( item( receiver.magazine_default() ), pocket_type::MAGAZINE_WELL );
+        }
+        item *battery = receiver.magazine_current();
+        if( battery == nullptr ) {
+            battery = &receiver;
+        }
+        const itype_id ammo = battery->ammo_default();
+        REQUIRE_FALSE( ammo.is_null() );
+        battery->ammo_set( ammo, -1 );
+        REQUIRE( receiver.ammo_remaining() > 0 );
+        iuse::radio_off( &observer, &receiver, observer.pos_bub() );
+        REQUIRE( receiver.active );
+        REQUIRE( receiver.frequency == immersion_survivor_radio::frequency );
+        observer.set_wielded_item( receiver );
+        carried = observer.get_wielded_item();
+        REQUIRE( carried );
+        std::cout << "EVAC_SIM battery_initial=" << carried->ammo_remaining() << std::endl;
+    }
+
+    const std::array<const char *, 14> names = {{ "none", "storage", "repair", "meal", "water",
+        "security", "study", "leisure", "music", "rest", "explore", "return_home", "social", "sleep" }};
+    std::array<long long, 14> goals{};
+    std::array<long long, 8> idle{};
+    std::set<tripoint_abs_ms> tiles{ origin };
+    std::set<std::string> reports;
+    std::set<std::tuple<int, int, int, int, int>> observations;
+    int distance = 0;
+    int moved_ticks = 0;
+    int sleep_seconds = 0;
+    int reboot_count = 0;
+    int first_move = -1;
+    int first_report = -1;
+    int dead_at = -1;
+    int last_second = 0;
+    Messages::clear_messages();
+    std::cout << "EVAC_SIM begin autonomy=" << autonomy << " radio=" << radio
+              << " npc=" << resident->get_name() << " home=" << home.to_string()
+              << " start_inside=" << !here.is_outside( resident->pos_bub() )
+              << " missions=" << initial_missions << std::endl;
+    for( int sec = 0; sec < duration_seconds; ++sec ) {
+        last_second = sec + 1;
+        calendar::turn = start + sec * 1_seconds;
+        if( sec % 60 == 0 ) {
+            here.build_map_cache( 0, true );
+        }
+        const tripoint_abs_ms before = resident->pos_abs();
+        // Match the native game turn's local NPC processing, including effects,
+        // item use, moves and ten-second physiological updates.
+        resident->process_turn();
+        int no_progress = 0;
+        int calls = 0;
+        while( !resident->is_dead() && !resident->in_sleep_state() &&
+               resident->get_moves() > 0 && no_progress < 10 && calls < 100 ) {
+            const int before_moves = resident->get_moves();
+            resident->move();
+            ++calls;
+            if( before_moves == resident->get_moves() ) {
+                ++no_progress;
+            }
+        }
+        if( no_progress == 10 || calls == 100 ) {
+            ++reboot_count;
+            resident->reboot();
+        }
+        if( !resident->is_dead() ) {
+            resident->npc_update_body();
+        }
+        if( sec % 300 == 0 ) {
+            overmap_buffer.advance_immersion_world( calendar::turn, observer.pos_abs_omt() );
+        }
+        const tripoint_abs_ms after = resident->pos_abs();
+        if( after != before ) {
+            if( first_move < 0 ) {
+                first_move = sec;
+            }
+            ++moved_ticks;
+            distance += rl_dist( before, after );
+            tiles.insert( after );
+        }
+        const int goal = static_cast<int>( immersion_autonomy::current( *resident ) );
+        if( goal >= 0 && goal < static_cast<int>( goals.size() ) ) {
+            ++goals[goal];
+        }
+        const int why = immersion_autonomy::number( *resident, immersion_autonomy::idle_reason_key, -1 );
+        if( goal == 0 && why >= 0 && why < static_cast<int>( idle.size() ) ) {
+            ++idle[why];
+        }
+        sleep_seconds += resident->in_sleep_state() ? 1 : 0;
+
+        if( radio ) {
+            observer.process_items( &here );
+        }
+        if( sec % 60 == 0 || sec + 1 == duration_seconds ) {
+            for( const auto &entry : Messages::recent_messages( 100 ) ) {
+                if( entry.second.find( "Radio | " ) != std::string::npos &&
+                    reports.insert( entry.second ).second ) {
+                    if( first_report < 0 ) {
+                        first_report = sec;
+                    }
+                    std::cout << "EVAC_SIM radio at=" << sec << " " << entry.second << std::endl;
+                }
+            }
+            for( const auto &event : immersion_life::observations( *resident ) ) {
+                const auto key = std::make_tuple( static_cast<int>( event.kind ), event.when,
+                                                  event.x, event.y, event.z );
+                if( observations.insert( key ).second ) {
+                    std::cout << "EVAC_SIM observation type=" << static_cast<int>( event.kind )
+                              << " at=" << sec << " position=" << event.x << "," << event.y << ","
+                              << event.z << std::endl;
+                }
+            }
+        }
+        if( resident->is_dead() ) {
+            dead_at = sec;
+        }
+        if( ( sec + 1 ) % 86400 == 0 || sec + 1 == duration_seconds || dead_at >= 0 ) {
+            std::cout << "EVAC_SIM snapshot seconds=" << sec + 1 << " unique_tiles=" << tiles.size()
+                      << " movement_ticks=" << moved_ticks << " distance=" << distance
+                      << " sleep_seconds=" << sleep_seconds << " hunger=" << resident->get_hunger()
+                      << " thirst=" << resident->get_thirst() << " kcal=" << resident->get_stored_kcal()
+                      << " sleepiness=" << resident->get_sleepiness() << " hp_pct="
+                      << resident->hp_percentage() << " mission=" << static_cast<int>( resident->mission )
+                      << " observations=" << observations.size() << " radio_unique=" << reports.size()
+                      << " battery=" << ( carried ? carried->ammo_remaining() : 0 )
+                      << " active_radio=" << ( carried && carried->active )
+                      << " reboots=" << reboot_count << std::endl;
+        }
+        if( dead_at >= 0 ) {
+            break;
+        }
+    }
+    for( size_t i = 0; i < goals.size(); ++i ) {
+        std::cout << "EVAC_SIM goal=" << names[i] << " seconds=" << goals[i] << std::endl;
+    }
+    for( size_t i = 0; i < idle.size(); ++i ) {
+        std::cout << "EVAC_SIM idle_reason=" << i << " seconds=" << idle[i] << std::endl;
+    }
+    std::cout << "EVAC_SIM result seconds=" << last_second << " first_move=" << first_move
+              << " first_report_sample=" << first_report << " dead_at=" << dead_at
+              << " original_missions=" << initial_missions << " remaining_missions="
+              << resident->chatbin.missions.size() << std::endl;
+    // The study describes outcomes rather than forcing a successful life
+    // history. A motionless NPC, empty battery, or death is real evidence.
+    CHECK( last_second > 0 );
+}
+} // namespace
+
+TEST_CASE( "immersion_evacuee_radio_two_hours", "[.][evacuee_start]" )
+{
+    immersion_evacuee_field_study( 2 * 3600, true, true );
+}
+
+TEST_CASE( "immersion_evacuee_no_autonomy_control", "[.][evacuee_control]" )
+{
+    immersion_evacuee_field_study( 2 * 3600, false, false );
+}
+
+TEST_CASE( "immersion_evacuee_resident_week", "[.][evacuee_week]" )
+{
+    immersion_evacuee_field_study( 7 * 86400, true, false );
 }
